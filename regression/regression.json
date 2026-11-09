@@ -1,0 +1,13 @@
+{
+ "deck": "Wakanda v4.1",
+ "commander": "T'Challa, the Black Panther",
+ "list": "regression/wakanda_v41_deck.json",
+ "engine": "engine/oneoff_wakanda/sim_r3.py",
+ "expected": {
+  "pod_T12 (pod profile, 2000 games seed 99)": 73.2,
+  "disruption_T12 (12000 games)": 72.8,
+  "goldfish_T10 (12000 games)": 82.6,
+  "pod_win": 31.1
+ },
+ "tolerance": "noise bar: 2 x paired SE and >= 2 points"
+}
