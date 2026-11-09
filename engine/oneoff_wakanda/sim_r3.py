@@ -32,7 +32,7 @@ for _n, _c, _mv, _t, _p, _tt in (('Kuldotha Forgemaster', '{5}', 5, 'Artifact Cr
         ('Inspiring Statuary', '{3}', 3, 'Artifact', '', ''), ('Teleportation Circle', '{3}{W}', 4, 'Enchantment', '', '')):
     C.setdefault(_n, dict(cost=_c, mv=_mv, type=_t, p=_p, t=_tt, text='', prod=[]))
 import json as _json, os as _os
-_sp = '/tmp/claude-0/-home-claude/548f5c14-d2c6-572e-badc-45fe0548e2bf/scratchpad/seeds/seeddb.json'
+_sp = os.path.join(H, 'data', 'seeddb.json')
 if _os.path.exists(_sp):
     for _n, _c in _json.load(open(_sp)).items():
         if _n not in C: C[_n] = dict(cost=_c['cost'] or '', mv=_c['mv'], type=_c['type'], p=_c['p'], t=_c['t'], text=_c['text'], prod=[])

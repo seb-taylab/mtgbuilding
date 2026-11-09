@@ -1,3 +1,4 @@
+import os as _os, sys as _sys; HERE=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))); _sys.path.insert(0,HERE); _sys.path.insert(0,_os.path.join(HERE,'tools')); _os.chdir(HERE)
 """Auto-code v2: read oracle text of every legal green-white non-land card and map it to effects the Wakanda model can run.
 Classes (a card can have several):
   dork        creature with a mana ability                      -> extra mana from next turn
@@ -14,8 +15,8 @@ Classes (a card can have several):
   combat      additional combat phase
 Everything else is 'uncoded'. Thresholds are conservative: a card is coded only if a regex matches its oracle text."""
 import json, re, collections
-pool = json.load(open('/tmp/claude-0/-home-claude/548f5c14-d2c6-572e-badc-45fe0548e2bf/scratchpad/wk/univ/pool.json'))
-g1 = json.load(open('/tmp/claude-0/-home-claude/548f5c14-d2c6-572e-badc-45fe0548e2bf/scratchpad/wk/univ/gen.json'))
+pool = json.load(open('data/gw_pool.json'))
+g1 = json.load(open('data/gen.json'))
 KW = ('flying', 'double strike', 'trample', "can't be blocked", 'haste', 'indestructible', 'hexproof', 'first strike', 'vigilance', 'lifelink')
 def num(s):
     return {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'x': 3}.get(s, None) if not s.isdigit() else int(s)
@@ -75,5 +76,5 @@ for c in pool:
             if k not in ('inst', 'mass'): cats[k] += 1
 nb = sum(1 for v in GENX.values() if 'body' not in v)
 coded = len(GENX) + len(g1['GEN']) + len(g1['ROCKS'])
-json.dump(GENX, open('/tmp/claude-0/-home-claude/548f5c14-d2c6-572e-badc-45fe0548e2bf/scratchpad/seeds/genx.json', 'w'))
+json.dump(GENX, open('data/genx.json', 'w'))
 print('effect-coded (no vanilla bodies)', nb + len(g1['GEN']) + len(g1['ROCKS']), f"= {100*(nb + len(g1['GEN']) + len(g1['ROCKS']))/len(pool):.1f}%"); print('new coded', len(GENX), '| total coded', coded, f'of {len(pool)} = {100*coded/len(pool):.1f}%'); print(dict(cats))

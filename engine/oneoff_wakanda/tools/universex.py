@@ -1,8 +1,9 @@
+import os as _os, sys as _sys; HERE=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))); _sys.path.insert(0,HERE); _sys.path.insert(0,_os.path.join(HERE,'tools')); _os.chdir(HERE)
 """Universe sweep v2: every auto-coded card (GENX classes) into v4.1's least-synergy slot (Bast). Staged 1000 -> 4000 -> 12000 fresh seeds, control Bast -> Plains."""
-import sys,json,time,re; sys.path.insert(0,'wk'); sys.path.insert(0,'pod')
+import sys,json,time,re; 
 import podwin as P, sim_r3 as m
-GX=json.load(open('seeds/genx.json')); pool={c['name']:c for c in json.load(open('wk/univ/pool.json'))}
-x=json.load(open('wk/v41_final.json')); cmd=x[0]; SLOT='Bast, Panther Goddess'
+GX=json.load(open('data/genx.json')); pool={c['name']:c for c in json.load(open('data/gw_pool.json'))}
+x=json.load(open('decks/v41_final.json')); cmd=x[0]; SLOT='Bast, Panther Goddess'
 B=dict(DORK=dict(m.DORK),RAMP=dict(m.RAMP),TUT=set(m.TUTOR_HAND),HOLD=set(m.HOLD),BODY=list(m.BODY_RANK))
 def reset():
     m.GENX.clear(); m.DORK.clear(); m.DORK.update(B['DORK']); m.RAMP.clear(); m.RAMP.update(B['RAMP'])
@@ -25,7 +26,7 @@ def keep(c,e):
     return True
 if __name__=='__main__':
     cands=[c for c,e in GX.items() if keep(c,e)]
-    log=open('seeds/universex.log','w')
+    log=open('universex.log','w')
     def say(*a): print(*a,file=log,flush=True)
     say('candidates',len(cands)); reset(); b1=ev(x,1000,3001)[0]; s1=[]; t0=time.time()
     for i,c in enumerate(cands):
@@ -40,5 +41,5 @@ if __name__=='__main__':
     for a,b,c in s2[:15]:
         d=setup(c); r=ev(d,12000,3003,('pod','gold')); s3.append((round(r[0]-b3[0],1),round(r[1]-b3[1],1),c,{k:v for k,v in GX[c].items() if k in ('dork','ramp','anthem','grant','trick','tutor','reducer','draw','protect','counters','body')}))
     s3.sort(reverse=True,key=lambda r:r[0])
-    json.dump(dict(cands=len(cands),s1=s1[:80],s2=s2,base3=b3,control3=[round(c3[0]-b3[0],1),round(c3[1]-b3[1],1)],s3=s3),open('seeds/universex.json','w'),indent=0)
+    json.dump(dict(cands=len(cands),s1=s1[:80],s2=s2,base3=b3,control3=[round(c3[0]-b3[0],1),round(c3[1]-b3[1],1)],s3=s3),open('universex.json','w'),indent=0)
     say('DONE control',[round(c3[0]-b3[0],1),round(c3[1]-b3[1],1)],'base',b3); say('stage3',s3)

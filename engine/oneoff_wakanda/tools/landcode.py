@@ -1,7 +1,8 @@
+import os as _os, sys as _sys; HERE=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))); _sys.path.insert(0,HERE); _sys.path.insert(0,_os.path.join(HERE,'tools')); _os.chdir(HERE)
 """Code every legal non-basic green-white land by role (skill v5.7 Gate 3 step 5b)."""
 import json, re, collections
-D = '/tmp/claude-0/-home-claude/548f5c14-d2c6-572e-badc-45fe0548e2bf/scratchpad/lands/'
-pool = json.load(open(D + 'pool.json'))
+D = 'data/'
+pool = json.load(open(D + 'land_pool.json'))
 def acost(s):
     n = sum(int(x) for x in re.findall(r'\{(\d+)\}', s)) + len(re.findall(r'\{[GWCBRU](?:/[GWP])?\}', s)) + 3 * len(re.findall(r'\{X\}', s))
     return n
