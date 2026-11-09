@@ -133,6 +133,7 @@ A module supplies three things: (a) the extra handlers its plan needs, (b) a pol
   - Chance-based cards: Sensei's Top 0.3, Mystic Forge 0.4, Esper Sentinel 0.3, Adaptive Omnitool 0.5 (draw probability).
   - Disruption schedule: creature wipe T5–7, commander removal T3–6, artifact wipe T6–8, with the skill §2 rates.
   - `cmdout`: commander removed on T3 and T5.
+- **rev3: pace.** The table model is parameterised by pace (median first-win turn + spread, or a mix). Agents' curves are reshaped to it; `pace_sweep` runs the deck against table medians T5–T12 and returns the pod-win curve. The judge turn is the pace median + 2 (default T12), and win-by-T(n) is reported for any n.
 - **Modes:**
   - `goldfish`: 3 × 40-life opponents. Passive in the generic engine, or blocking per `abstract_table` when reproducing the one-off sim.
   - `disruption`: the skill §2 profile, injected events.

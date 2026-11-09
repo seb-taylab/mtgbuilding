@@ -1,5 +1,6 @@
 # Fun profile — Seb (defaults from stated preferences; updated by game logs and picks)
-win_target: [25, 35]        # pod win %, fair share plus an edge
+pace: {preset: casual, table_median: 10, spread: normal, mix: null}   # change per pod night; free text accepted
+win_target: [25, 35]        # pod win %, fair share plus an edge at that pace
 win_weight: 0.6
 strictness: lean
 weights:                    # BUILDER_SPEC §7.1

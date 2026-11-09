@@ -23,6 +23,12 @@ theme:                                     # any subset; empty = builder propose
   kill_route: null                         # voltron | wide | drain | spellslinger | combo | altwin | null = rank all
   style: null                              # e.g. "artifacts matter", "lifegain", "+1/+1 counters"
   strictness: lean                         # strict | lean | open (§7.2)
+pace:                                      # how fast YOUR table ends games (§9) — presets, a number, a mix, or free text
+  preset: casual                           # turbo (T4-5) | fast (T6) | mid (T8) | casual (T10) | slow (T12+) | custom
+  table_median: 10                         # custom: median turn the first player wins
+  spread: normal                           # tight | normal | wide
+  mix: null                                # e.g. {T6: 0.3, T10: 0.7} when the pod varies night to night
+  free_text: null                          # e.g. "usually over by turn 7-9, sometimes a turn-5 blowout"
 balance:
   win_target: [25, 35]                     # pod win %, fair share plus an edge; above = OVERSHOOT
   win_weight: 0.6                          # 0 = all fun, 1 = all win (§7.2)
@@ -127,3 +133,31 @@ Rules: a suggestion is shown only if it is on the frontier or within the noise b
 | M13 | Fun metrics from engine logs (all parts in 7.1); fun profile file | Wakanda v4.1 gets a full fun breakdown; re-runs on fresh seeds agree within 3 points per part |
 | M14 | Frontier + dial + suggestion menu | For Wakanda, the menu reproduces known findings (Garruk's Uprising / Eldrazi Conscription as relax-theme options; no monarch cards ever offered) |
 | M15 | Feedback loop (game logs → weights, L5 calibration) | 5 logged games change the weights in the expected direction on a test profile |
+
+## 8. Options and free format (every setting)
+Every input in §1 accepts four forms:
+1. **Preset:** a named option (e.g. pace `fast`, strictness `lean`, kill route `voltron`).
+2. **Number:** a custom value (e.g. `table_median: 7`, `win_weight: 0.45`).
+3. **Mix:** a weighted blend when reality varies (e.g. pace `{T6: 0.3, T10: 0.7}`, or two kill routes).
+4. **Free text:** plain words ("my pod is fast and swingy", "I want it to feel like Wakanda but win more", "no stax, I hate feel-bad"). The builder translates it into parameters, **echoes the parsed values back for confirmation** ("read as: pace median T7, wide spread, table-health weight +5"), and asks one question if a word is ambiguous. Free text never overrides a red line silently; a conflict is shown.
+
+Defaults come from the user's profile; anything not given falls back to it.
+
+## 9. Pace — adjustable game length and exploration
+Games end at different turns in different pods (T4, T6, T8, T10 and beyond), and a deck tuned for one pace can be wrong for another.
+
+- **Pace setting** (§1): a preset, a median turn, a mix, or free text. It drives:
+  - **The judge turn:** win before the table, P(our kill < table win). Win-by-T(n) is reported at the pace's median and median + 2 (default casual: T10 / T12, the current numbers).
+  - **The table model:** the opponent agents' first-win curve, shifted and reshaped to the chosen median and spread. Calibrated from real games when logged (L5).
+  - **The fun sweet spot:** pace median ± 2 turns. Wins far before it count as feel-bad.
+  - **The win target:** fair share plus an edge at that pace.
+- **Pace sweep (always reported):** the deck's pod win at table medians T5–T12. It shows where the deck shines and where it folds, labelled **pace fit**: fast / mid / slow / all-rounder.
+  - Example, Wakanda v4.1: 1.8% at T5, 3.8% T6, 7.5% T7, 13.3% T8, 21.3% T9, 31.0% T10, 41.8% T11, 52.8% T12 → a slow-pod deck. Measured 2026-11-09 by shifting the assumed pod's curve; the shape is an approximation until agents are real decks.
+- **Pace exploration in the builder:**
+  - Build for one pace, or **optimise across a mix** (the expected pod win over the pace distribution).
+  - **Per-pace versions:** the menu (§7.3) gains "faster version" / "slower version" options. Fast pods want a lower curve, cheap interaction, earlier kills and fewer setup turns; slow pods want bigger payoffs, resilience and recursion. Each option shows the pace sweep before and after.
+  - **Pace-flex slots:** a small set of swaps (e.g. 3–5 cards) to take a deck from casual to fast night without a rebuild, with the measured effect at each pace.
+
+| # | Milestone | Acceptance |
+|---|---|---|
+| M16 | Pace parameter, table-curve reshaping, pace sweep report, per-pace suggestions, free-text parser for all settings with echo-back | Wakanda pace sweep reproduces the numbers above within the noise bar; "my pod usually ends turn 7" parses to median T7 and asks nothing else |
