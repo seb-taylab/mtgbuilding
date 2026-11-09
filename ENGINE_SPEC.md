@@ -69,7 +69,7 @@ SIMPLIFIES = ['...']          # stated simplifications, surfaced in reports
 - **Unhandled primitive:** the card enters as its body (or does nothing if it's a spell). The game records `unmodelled_used[card]+=1`, and the sweep tool suppresses that card's delta.
 - **rev2: per-face modes.** The parser (1.6) stores each face of a multi-face card as its own Mode with its own primitives, and symbolic amounts (`X`, `var`) that the handler resolves at run time.
 - **Parser params are the handler's input.** The handler never re-reads oracle text, with one exception: plug-ins may.
-- **Who benefits (parser 1.6):** every effect record gets `beneficiary ∈ {you, opponent, each_player, target_player}`. Symmetric gifts ("you and target opponent each draw three") feed opponents through the gift modifier (skill Gate 8), not our own draw.
+- **Who benefits (planned, parser 1.7 — not yet in parse.py):** every effect record gets `beneficiary ∈ {you, opponent, each_player, target_player}`. Symmetric gifts ("you and target opponent each draw three") feed opponents through the gift modifier (skill Gate 8), not our own draw.
 
 ## 4. Rules coverage
 

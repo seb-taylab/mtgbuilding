@@ -8,7 +8,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 | L2 Generic engine | Reproduces every regression deck within the noise bar | Not started. Stopgap: `engine/oneoff_wakanda` |
 | L3 Win-route modules | Voltron · tokens · drain · spellslinger · combo · alt-win | Voltron (one-off) |
 | L4 Opponent agents | Pod win from agents | Archetype curves (`opp_sim.py`); removal unvalued |
-| L5 Calibration | Pod `calibrated` | Assumed EDHREC lists |
+| L5 Calibration | Pod `calibrated` = real lists + ≥20 logged games (statuses: assumed / partial / calibrated) | **assumed** (EDHREC lists); logs/games.csv ready |
 | L6 Deck builder | Builds the best deck for given conditions + theme (BUILDER_SPEC.md) | Designed; manual today via the skill's gates |
 
 ## Next steps (demand-driven)
@@ -39,3 +39,9 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 - Major fixed: commander to command zone is an SBA from graveyard/exile (903.9a); all doublers stack; vehicles, monarch/initiative, archenemy formula, gift modifier, `pod_win`, `kill_pieces`, cmdout turns, London mulligan; missing SBAs; parser recursion/tapper/bounce/doubler/copy/wipe fixes; read-only sampling; honest coverage metric.
 - Minor fixed: citations (702.19b + 702.2c, 514.1, layer 7a–7d, APNAP order, hexproof player vs edicts), milestone test assignment, performance target after profiling, PYTHONHASHSEED.
 - Open: agadeem/shatterskull-style front faces still miss ("return from your graveyard … any number of target"; "divided among"); tapper/doubler/counters/self_recursion need another pass; who-benefits field.
+
+## Holistic audit, 2026-11-09 (fixed in skill v5.13 and this repo)
+- Reproducible: the one-off sim is self-contained (`engine/oneoff_wakanda/`, relative paths), `reproduce.py` gives exact-seed numbers (goldfish T10 82.6, disrupt T12 85.0, pod T12 73.7, pod win 31.3). Earlier "disruption T12 72.8" was the pod profile; relabelled.
+- Lifecycle: `tools/decklist.py` (import/export/proxies), `tools/check_all.py` (Gates 7–8 incl. commander pairs, Spellbook 2-card infinites), `decks/`, `owned/`, `pods/`, `logs/games.csv`. Card data now records pull date, price and per-card text hash (errata trigger re-parse). Big data files are regenerated, not committed.
+- Skill: three tiers (Quick/Tune/Full), pace offsets for every turn number, calibration statuses with ≥20 games, winner's-curse re-tests + holdout, fun descriptors until validated, commander pair/companion/bracket checks, 5-line layman summary first.
+- Open: push to GitHub (repo must be created by Seb); record official bracket definitions with verified date in pods/seb_pod.yaml; beneficiary field (parser 1.7); real opponent lists.

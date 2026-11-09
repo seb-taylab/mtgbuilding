@@ -8,8 +8,8 @@ Goal: build strong, synergistic decks that meet a set of conditions, with select
 conditions:
   bracket: 3                 # 1-5; caps Game Changers, tutors, combos per bracket doctrine
   house_rules: {no_2card_infinite: true, allow_3card_combo: true, snowball_ok: true, max_gc: 3, finite_definite_kill: true}
-  red_lines: [monarch, initiative]        # never include
-  budget: {max_card: null, max_total: null, currency: USD}   # null = no limit; prices from Scryfall
+  red_lines: from profile               # profiles/<user>.yaml is the single source (monarch, initiative, 2-card infinites, >3 GC, multi-opponent locks, mass land denial, extra-turn chains)
+  budget: {max_card: null, max_total: null, currency: USD}   # optional; proxy pods use new_print_cap instead. Prices from Scryfall at pull time (data/universe.json price_usd)
   owned: owned.json                        # prefer owned unless a new print beats it by the noise bar
   new_print_cap: 20                        # max cards to print
   pod: {opponents: [Krenko, Mob Boss; Sephiroth, Fabled SOLDIER; "Y'shtola, Night's Blessed"], lists: assumed}
@@ -51,6 +51,7 @@ balance:
 - **Objective:** disruption win-by-T12 (or pod win once calibrated), with goldfish T10 as a veto. A synergy prior breaks ties and orders candidates. The model decides, not the prior.
 - **Cut rule:** remove the least-synergy card (link scan + oracle read + substitutes past peak). Role floors are never cut below the minimum.
 - **Candidate order:** packages for the weakest core pair first, then theme hits and seeds, then resource-map converters, then by prior.
+- **Winner's curse:** every kept swap is re-tested on fresh seeds; the final list is A/B-tested against v0 and the last shipped version on held-out seeds, and the screen→holdout shrinkage is reported.
 - **Budget:** ~1,000 full-engine candidate evaluations per build; staged 500 → 2,000 → 6,000+ games; fresh seeds for every re-test; a control arm in every final comparison.
 - **Theme strength:** each route reports its best-found deck. You choose the theme; the builder shows what it costs in win rate compared with the strongest route.
 
@@ -77,7 +78,7 @@ balance:
 |---|---|---|
 | M9 | Steps 1, 3, 6 (conditions, pool, final checks) as a CLI: `build --spec spec.yaml --dry-run` | Wakanda spec gives a pool containing every v4.1 card; final checks pass on v4.1 |
 | M10 | Step 4 synergy graph plus Step 5 local search | Starting from a random legal Wakanda v0, the search reaches within the noise bar of v4.1 on disruption T12 |
-| M11 | Step 2 theme tree and commander sweep; budget and owned constraints | "Best GW Wakanda" reproduces the T'Challa > Shuri > Black Panther, Wakandan King ranking; a budget run respects the cap |
+| M11 | Step 2 theme tree and commander sweep; budget and owned constraints | Commander ranking for GW Wakanda is stable across two fresh-seed runs (compare with the one-off sim's ranking as a consistency check, not ground truth); a budget run respects the cap |
 | M12 | Second theme end to end (Lathril elves, drain/wide) | Lathril result stable across two fresh-seed runs |
 
 ## 7. Guided suggestions — balance win rate and fun (rev 2)
@@ -99,7 +100,7 @@ Each part is 0–100 and has a weight in the user's **fun profile** (`profiles/<
 | Table health | Penalties: stax pieces, long solitaire turns (actions per turn above a cap), repeated feel-bad effects | 10 |
 | Red lines | Hard filter, not a weight: monarch / initiative, 2-card infinites, more than 3 Game Changers, mass land denial, extra-turn chains | — |
 
-**Fun = Σ(weight × part) / Σ weights.** Each reported part shows its number, so the score is never a black box.
+**v1 shows the parts as plain descriptors only (no composite).** The composite Fun = Σ(weight × part) / Σ weights is switched on only after ≥10 rated real games (logs/games.csv) show the parts track the user's ratings; until then the weights below are placeholders. Line variety counts distinct winning routes, never inconsistency.
 
 ### 7.2 The dial
 - **Win target:** default "fair share plus an edge, without overshooting". For a 4-player B3 pod that's a pod win of about 25–35%. Above that the deck is flagged OVERSHOOT (the skill's Pod-Fit verdict) and the menu offers fun-up / power-down options.
@@ -147,11 +148,11 @@ Defaults come from the user's profile; anything not given falls back to it.
 Games end at different turns in different pods (T4, T6, T8, T10 and beyond), and a deck tuned for one pace can be wrong for another.
 
 - **Pace setting** (§1): a preset, a median turn, a mix, or free text. It drives:
-  - **The judge turn:** win before the table, P(our kill < table win). Win-by-T(n) is reported at the pace's median and median + 2 (default casual: T10 / T12, the current numbers).
+  - **Every turn number is an offset from the pace median M:** T6 = M−4 (OVERSHOOT), T8 = M−2, T10 = M (veto), T12 = M+2 (judge), T14 = M+4 (stall / backup targets). Disruption event turns scale by M/10 (min T2); commander-out removals at round(0.3M) and round(0.5M). Acceptance tests run at M = 4 and M = 6.
   - **The table model:** the opponent agents' first-win curve, shifted and reshaped to the chosen median and spread. Calibrated from real games when logged (L5).
   - **The fun sweet spot:** pace median ± 2 turns. Wins far before it count as feel-bad.
   - **The win target:** fair share plus an edge at that pace.
-- **Pace sweep (always reported):** the deck's pod win at table medians T5–T12. It shows where the deck shines and where it folds, labelled **pace fit**: fast / mid / slow / all-rounder.
+- **Pace sweep (always reported, labelled approximate until opponents are real agents):** the deck's pod win at table medians T5–T12. It shows where the deck shines and where it folds, labelled **pace fit**: fast / mid / slow / all-rounder.
   - Example, Wakanda v4.1: 1.8% at T5, 3.8% T6, 7.5% T7, 13.3% T8, 21.3% T9, 31.0% T10, 41.8% T11, 52.8% T12 → a slow-pod deck. Measured 2026-11-09 by shifting the assumed pod's curve; the shape is an approximation until agents are real decks.
 - **Pace exploration in the builder:**
   - Build for one pace, or **optimise across a mix** (the expected pod win over the pace distribution).

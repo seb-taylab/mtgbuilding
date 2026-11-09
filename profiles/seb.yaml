@@ -12,7 +12,9 @@ weights:                    # BUILDER_SPEC §7.1
   decision_density: 10
   interaction: 10
   table_health: 10
-red_lines: [monarch, initiative, two_card_infinite, gc_over_3, mass_land_denial, extra_turn_chains]
+red_lines: [monarch, initiative, two_card_infinite, gc_over_3, multi_opponent_lock, mass_land_denial, extra_turn_chains]
+max_gc: 3
+new_print_cap: 20           # proxies: prints are the real cost; money is optional
 house: {snowball_ok: true, three_card_combo_ok: true, finite_definite_kill: true}
 pet_cards: []
 cut_rule: least_synergy     # never "weakest card"
