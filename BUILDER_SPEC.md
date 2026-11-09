@@ -10,7 +10,7 @@ conditions:
   house_rules: {no_2card_infinite: true, allow_3card_combo: true, snowball_ok: true, max_gc: 3, finite_definite_kill: true}
   red_lines: from profile               # profiles/<user>.yaml is the single source (monarch, initiative, 2-card infinites, >3 GC, multi-opponent locks, mass land denial, extra-turn chains)
   budget: {max_card: null, max_total: null, currency: USD}   # optional; proxy pods use new_print_cap instead. Prices from Scryfall at pull time (data/universe.json price_usd)
-  owned: owned.json                        # prefer owned unless a new print beats it by the noise bar
+  inventory: inventory/                    # collection.csv (real / printed proxy / pending) + allocations.csv (which deck each copy sits in); see §10
   new_print_cap: 20                        # max cards to print
   pod: {opponents: [Krenko, Mob Boss; Sephiroth, Fabled SOLDIER; "Y'shtola, Night's Blessed"], lists: assumed}
   must_include: [The Great Mound, Shuri's Fabricator]
@@ -162,3 +162,10 @@ Games end at different turns in different pods (T4, T6, T8, T10 and beyond), and
 | # | Milestone | Acceptance |
 |---|---|---|
 | M16 | Pace parameter, table-curve reshaping, pace sweep report, per-pace suggestions, free-text parser for all settings with echo-back | Wakanda pace sweep reproduces the numbers above within the noise bar; "my pod usually ends turn 7" parses to median T7 and asks nothing else |
+
+## 10. Inventory — what you have today and what you need
+- **Source of truth:** `inventory/collection.csv` (card, real, proxy_printed, proxy_pending) and `inventory/allocations.csv` (deck, card). Seeded from the print-list workbook (Master "Own" rows, batch 1 = printed, batch 2 = pending) and owned precons pulled from MTGJSON (`tools/inventory.py precon WakandaForever_MSC`).
+- **Every card in a build gets a status:** have (free copy) · take from another deck (names it: a conflict to resolve) · coming in the pending print batch · need to print · cheap to buy (< US$2, Scryfall price).
+- **Builder cost:** a free copy costs nothing; taking one from another deck is flagged and only kept if it beats a free alternative by the noise bar; each new print counts against `new_print_cap`. Ties go to cards you already have.
+- **After a build (Gate 10):** allocations move to the new list; new prints go to `proxy_pending`; when a batch arrives, `pending → printed`.
+- **Reports:** `needs <deck>` (shopping / print list for one deck), `conflicts` (same copy wanted by two active decks), `spares` (copies no active deck uses — the pool future builds draw from first).

@@ -15,6 +15,7 @@ One card-effect library, one engine, growing with every build. Every session loa
 | `regression/` | Regression decks, seeds and expected results. Every engine change re-runs them |
 | `tools/pull_universe.py` · `library/parse.py` | Regenerate the card data and library (not committed) |
 | `tools/decklist.py` | Import / export decklists (text, Moxfield/Archidekt text, CSV, proxy list) |
+| `tools/inventory.py` | What you own (real / printed proxy / pending), where each copy is, and what a deck still needs (`needs`, `conflicts`, `spares`, `precon`, `add`) |
 | `tools/check_all.py` | Health check for every deck (Gates 7–8); run after each B&R / GC update / set release |
 | `tools/check_constants.py` | Flags drift between the profile and the specs/tools |
 | `decks/` `owned/` `pods/` `logs/` `profiles/` | Decklists, collection, pod files, game log, fun/house profile |
