@@ -4,7 +4,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 
 | Layer | Done when | Status |
 |---|---|---|
-| L1 Card-effect library | **Non-land cards playable ≥70%**: ≥1 handler-backed primitive from a class that passed its 20-card spot-check (tags, keyword-only bodies and lands don't count); full clause-level coverage measured once L2 handlers exist | **Parser 1.6: 18,133 / 31,146 = 58.2% playable ❌ (bar not met).** Any tag or effect: 63.5%. Lands: 1,132 mana-coded, 372 with a utility effect. Per-face modes for 840+ multi-face cards. Classes still failing the spot-check (coded, not counted): tapper (~17%), doubler (static/triggered param), counters (~8%), self_recursion (~25%). The old 71% figure counted tags and lands — retired |
+| L1 Card-effect library | **Non-land cards playable ≥70%**: ≥1 handler-backed primitive from a class that passed its 20-card spot-check (tags, keyword-only bodies and lands don't count); full clause-level coverage measured once L2 handlers exist | **Parser 1.7: 19,164 / 31,146 = 61.5% playable ❌ (bar not met).** Any tag or effect: 63.4% — this is the ceiling for spot-checks alone, so the bar now needs *new* effect coverage, not more checking. Lands: 1,132 mana-coded, 371 with a utility effect. Per-face modes for 840+ multi-face cards. All coded classes have passed the spot-check except vehicle (191), copy_spell (120), proliferate (96). The old 71% figure counted tags and lands — retired |
 | L2 Generic engine | Reproduces every regression deck within the noise bar | Not started. Stopgap: `engine/oneoff_wakanda` |
 | L3 Win-route modules | Voltron · tokens · drain · spellslinger · combo · alt-win | Voltron (one-off) |
 | L4 Opponent agents | Pod win from agents | Archetype curves (`opp_sim.py`); removal unvalued |
@@ -12,7 +12,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 | L6 Deck builder | Builds the best deck for given conditions + theme (BUILDER_SPEC.md) | Designed; manual today via the skill's gates |
 
 ## Next steps (demand-driven)
-1. Spot-check the remaining classes (20 random cards each); fix any class above 5% false positives.
+1. L1 coverage push: find the biggest groups of non-land cards with no counted effect (63.4% → 70% needs ~2,000 more cards); spot-check vehicle / copy_spell / proliferate on the way.
 2. L2: generic engine core (mana, mulligan, draw, casting, combat, commander rules) plus handlers for the primitives Wakanda uses. Port the one-off card code into the library as plug-ins. Gate: Wakanda v4.1 reproduces within the noise bar.
 3. L3 / L4 with the next deck: Lathril (black: tokens, drain, sacrifice) brings the go-wide and drain modules and the first opponent agents.
 
@@ -34,17 +34,26 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 | trigger tags (cast/etb/attack/death/combat-damage) | ≤2/20 | tags, 10% bar |
 | Known parser misses | "you and target opponent each draw" counted as our draw (Secret Rendezvous) | add a who-benefits field in 1.6 |
 
+## L1 spot-check log (parser 1.7, 2026-11-09; fresh seeds, sampler prints full oracle text)
+
+| Class | Result | Fix |
+|---|---|---|
+| tapper | 1/40 (seeds 911, 912) — only a fateful-hour conditional | none; passed |
+| self_recursion | 0/20 (seed 911) | none; passed (the ~25% figure predates 1.6) |
+| doubler | 9/20 (seed 911) → 3/20 (913) → 0/20 (914) | static = "if … would … instead" replacement only; triggered/spell doubling = `one_shot`; "enters with twice that many" (Devouring Hellion) is not a doubler; all clauses captured (Doubling Season `tokens\|counters`); new fields `who` (you/all, e.g. Primal Vigor), `on` (recipient scope, e.g. Mauhúr's Army/Goblin/Orc), `src` (e.g. modular); counter kind kept (charge, energy) |
+| counters | 2/20 (911) → 2/40 (913, 914) → 0/20 (916) | tribe-only / conditional "enters with an additional" rejected ("non-X" groups kept); counters on opponents' creatures rejected (checked at the target, not the whole sentence); "if you …" and "enters with … if" conditions rejected ("if you do" and kicker kept); any one clean clause counts. Net 903 → 835 |
+
 ## Independent audit, 2026-11-09 (fixed in ENGINE_SPEC rev 2 and parser 1.6)
 - Blockers fixed: multiplayer first draw (CR 103.8c, house flag for the one-off sim); M3/M4 reproducibility (`abstract_table` profile, M3a faithful port then M3b explained deltas, unpaired noise bar); per-face parsing; keywords from Scryfall's field (menace/hexproof/flying misses).
 - Major fixed: commander to command zone is an SBA from graveyard/exile (903.9a); all doublers stack; vehicles, monarch/initiative, archenemy formula, gift modifier, `pod_win`, `kill_pieces`, cmdout turns, London mulligan; missing SBAs; parser recursion/tapper/bounce/doubler/copy/wipe fixes; read-only sampling; honest coverage metric.
 - Minor fixed: citations (702.19b + 702.2c, 514.1, layer 7a–7d, APNAP order, hexproof player vs edicts), milestone test assignment, performance target after profiling, PYTHONHASHSEED.
-- Open: agadeem/shatterskull-style front faces still miss ("return from your graveyard … any number of target"; "divided among"); tapper/doubler/counters/self_recursion need another pass; who-benefits field.
+- Open: agadeem/shatterskull-style front faces still miss ("return from your graveyard … any number of target"; "divided among"); ~~tapper/doubler/counters/self_recursion need another pass~~ (done, parser 1.7); who-benefits field (doubler has `who` since 1.7; other classes still open).
 
 ## Holistic audit, 2026-11-09 (fixed in skill v5.13 and this repo)
 - Reproducible: the one-off sim is self-contained (`engine/oneoff_wakanda/`, relative paths), `reproduce.py` gives exact-seed numbers (goldfish T10 82.6, disrupt T12 85.0, pod T12 73.7, pod win 31.3). Earlier "disruption T12 72.8" was the pod profile; relabelled.
 - Lifecycle: `tools/decklist.py` (import/export/proxies), `tools/check_all.py` (Gates 7–8 incl. commander pairs, Spellbook 2-card infinites), `decks/`, `owned/`, `pods/`, `logs/games.csv`. Card data now records pull date, price and per-card text hash (errata trigger re-parse). Big data files are regenerated, not committed.
 - Skill: three tiers (Quick/Tune/Full), pace offsets for every turn number, calibration statuses with ≥20 games, winner's-curse re-tests + holdout, fun descriptors until validated, commander pair/companion/bracket checks, 5-line layman summary first.
-- Open: push to GitHub (repo must be created by Seb); record official bracket definitions with verified date in pods/seb_pod.yaml; beneficiary field (parser 1.7); real opponent lists.
+- Open: ~~push to GitHub~~ (done: github.com/seb-taylab/mtgbuilding); record official bracket definitions with verified date in pods/seb_pod.yaml; beneficiary field (parser 1.7); real opponent lists.
 
 ## Adoption log - owner-delegated decisions
 - 29 Nov 2026 - **winota_v14 ADOPTED** (Ornithopter of Paradise -> Ethersworn Canonist). Owner: "You decide". Strict gate: REJECT on one world only

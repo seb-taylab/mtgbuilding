@@ -3,7 +3,7 @@
 Hand-verified records in library/hand.json are never overwritten. Reminder text is stripped before parsing; static effects reject
 tribe-only, conditional and until-end-of-turn matches. Each primitive maps to one engine handler (engine/HANDLERS.md)."""
 import json, re, collections, os, sys
-PARSER = '1.6'
+PARSER = '1.7'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 U = json.load(open(os.path.join(ROOT, 'data/universe.json')))
 HAND = json.load(open(os.path.join(ROOT, 'library/hand.json'))) if os.path.exists(os.path.join(ROOT, 'library/hand.json')) else {}
@@ -52,18 +52,28 @@ def parse(c):
     if m: P['token'] = dict(n=n_(m.group(1)), p=int(m.group(2)), repeat=not spell and bool(re.search(r'(whenever|at the beginning|\{t\}|: create)', t)))
     if re.search(r"create a token that's a copy", t) and not re.search(r'target opponent creates', t): P['copy'] = dict(kind='token')
     elif 'becomes a copy' in t: P['copy'] = dict(kind='becomes')
-    m = re.search(r'(twice that many|that many plus one)[^.]{0,30}(tokens|\+1/\+1 counters|counters)|(tokens?|counters?) [^.]{0,40}(twice that many|that many plus one)|double the (number of|amount of) ([a-z+/1 ]+?counters|damage)', t)
-    if m and not spell:
-        what = 'tokens' if 'token' in m.group(0) else ('+1/+1 counters' if '+1/+1' in m.group(0) else ('damage' if 'damage' in m.group(0) else 'counters'))
-        P['doubler'] = dict(what=what, factor='+1' if 'plus one' in m.group(0) else 'x2', static=True)
-    elif m: P['doubler'] = dict(what='one_shot', factor='x2', static=False)
+    # 1.7: static = a "would ... instead" replacement that benefits you (CR 616; these stack); other doubling is one-shot; "enters with twice that many" is self-scaling, not a doubler
+    reps = [m.group(0) for m in re.finditer(r'(^|\n|\. )if [^.]*would [^.]*(twice that many|that many plus one)[^.]*instead', t) if not re.search(r"opponent.s control|an opponent controls", m.group(0))]
+    if reps and not spell:
+        whats = []
+        for s in reps:
+            k = re.search(r'one or more ([a-z+/1\- ]+? )?counters', s); w = 'tokens' if 'token' in s else ('energy' if '{e}' in s else ((k.group(1) or '') + 'counters' if k else 'counters'))
+            if w not in whats: whats.append(w)
+        src = re.search(r'if an? ([a-z ]+?) (triggered |activated )?ability would', reps[0]); mine = all(re.search(r'you control|your control|your team controls|on yourself|you would (put|get)', s) for s in reps)
+        on = re.search(r'(?:be put|put [^.]*?) on (?:an?|each|that) ([a-z, ]+?) (?:you control|your team controls)', reps[0])   # recipient scope, e.g. "army, goblin, or orc" (handler decides)
+        P['doubler'] = dict(what='|'.join(whats), factor='+1' if 'plus one' in reps[0] else 'x2', static=True, who='you' if mine else 'all', **({'src': src.group(1)} if src else {}), **({'on': on.group(1)} if on else {}))
+    elif re.search(r'double the (number of [a-z+/1 ]*?counters|amount of damage)', t): P['doubler'] = dict(what='one_shot', factor='x2', static=False)
     m = re.search(ANCHOR + r'(creatures you control|other creatures you control|commander creatures you control|legendary creatures you control|attacking creatures you control) gets? \+(\d+)/\+(\d+)', ts)
     if m and int(m.group(2)) > 0 and not re.search(r'until end of turn|until your next turn|as long as|if you|for each|graveyard', sent(ts, m.start(), m.end())) and not spell and 'Equipment' not in ty and 'Aura' not in ty: P['anthem'] = int(m.group(2))
     g = re.search(ANCHOR + r'(creatures you control|other creatures you control|commander creatures you control|legendary creatures you control|attacking creatures you control) (have|gain) ([a-z ,]+?)(\.| until| as long)', ts)
     if g and not spell and g.group(4).strip() != 'until' and not re.search(r'until end of turn|until your next turn|as long as|graveyard|kicked|max speed|if ', sent(ts, g.start(), g.end())) and not re.search(r'(land|token|face-down) creatures you control', ts[max(0, g.start() - 6):g.end()]):
         kws = [k for k in KW[:9] if k in g.group(3)]
         if kws: P['grant'] = kws
-    if re.search(r'put (a|two|three|x|\d) \+1/\+1 counters? on (target|each|another target|up to one target) creature', t) or re.search(r'enters with (a|two|three|x|\d+|an additional) \+1/\+1 counter', t): P['counters'] = 1
+    # 1.7: "enters with an additional" counts only for this creature or creatures you control in general (tribe-only / conditional groups rejected);
+    #      counters given to opponents' creatures and "if you ..." conditions are rejected (kicker stays: an optional mode); any one clean clause counts
+    ms = list(re.finditer(r'put (a|two|three|x|\d) \+1/\+1 counters? on (target|each|another target|up to one target) creature', t)) + list(re.finditer(r'enters with (a|two|three|x|\d+) \+1/\+1 counter', t)) \
+        + list(re.finditer(ANCHOR + r'(this creature|each (other )?(non-?[a-z]+ )?creature you control|other (non-?[a-z]+ )?creatures you control) enters? with an additional \+1/\+1 counter', t))
+    if any(not re.search(r'^ (an opponent controls|you don.t control)', t[m.end():m.end() + 25]) and not re.search(r"\bif you\b(?! do)|counters? on it if ", sent(t, m.start(), m.end())) for m in ms): P['counters'] = 1
     # equipment / aura attach (v1 logic)
     if 'Equipment' in ty or ('Aura' in ty and 'enchant creature' in t):
         who = 'equipped creature' if 'Equipment' in ty else 'enchanted creature'
@@ -165,7 +175,8 @@ TAGS = {'cast_trigger', 'etb_trigger', 'attack_trigger', 'death_trigger', 'comba
 # classes that passed the 20-card spot-check at this parser version (others are coded but don't count toward the bar until re-checked)
 PASSED = {'removal', 'token', 'tutor', 'draw_engine', 'drain', 'burn', 'counterspell', 'sac_outlet', 'ritual', 'dork', 'rock', 'lifegain',
           'regenerate', 'protect', 'draw_spell', 'attach', 'extra_combat', 'phase', 'grant', 'anthem', 'alt_win', 'stax', 'reducer', 'ramp',
-          'trick', 'flicker', 'discard', 'impulse', 'evasive_body', 'recursion', 'team_pump', 'copy', 'scaling_body', 'firebreathing', 'attack_pump', 'artifact_token', 'prevent', 'goad'}
+          'trick', 'flicker', 'discard', 'impulse', 'evasive_body', 'recursion', 'team_pump', 'copy', 'scaling_body', 'firebreathing', 'attack_pump', 'artifact_token', 'prevent', 'goad',
+          'tapper', 'self_recursion', 'doubler', 'counters'}   # 1.7 spot-check (2026-11-09)
 def faces(c):
     tys = c['type'].split(' // '); txs = (c['text'] or '').split('\n//\n')
     if len(tys) == len(txs) and len(tys) > 1:

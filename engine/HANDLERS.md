@@ -11,7 +11,7 @@ A primitive without a handler is ⚠️ unmodelled, never scored as zero.
 | land | 1178 | yes (prod, tapped) | — |
 | burn | 1041 | no | — |
 | attach | 908 | yes | — |
-| counters | 903 | partial (static) | — |
+| counters | 835 | partial (static) | — |
 | draw_spell | 773 | yes | — |
 | recursion | 587 | no | — |
 | trick | 560 | yes | — |
@@ -31,7 +31,7 @@ A primitive without a handler is ⚠️ unmodelled, never scored as zero.
 | death_trigger | 188 | no | — |
 | reducer | 128 | yes (artifact) | — |
 | life_payoff | 127 | no | — |
-| doubler | 102 | no | — |
+| doubler | 80 | no (1.7 params: what, factor, static, who, on, src) | — |
 | stax | 97 | no | — |
 | flag_monarch | 89 | no | — |
 | anthem | 82 | yes | — |
