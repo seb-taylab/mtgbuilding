@@ -1,0 +1,7 @@
+deck: Arcum
+version: v5
+commander: Arcum Dagsson
+status: target (needs 4 prints + batch 2)
+pod: seb_pod
+kill_pieces: [Simulacrum Synthesizer, Akroma's Memorial, Nettlecyst, Retrofitter Foundry, Myr Battlesphere, Metalwork Colossus, God-Pharaoh's Statue]
+pilot: never fetch Thousand-Year Elixir before a win piece (cut anyway)
