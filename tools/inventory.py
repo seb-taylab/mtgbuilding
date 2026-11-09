@@ -87,7 +87,7 @@ def needs(deck):
     items = [(q, n) for q, n, c in DL.load(deck)]
     used = collections.defaultdict(list)
     for a in alloc:
-        if a['deck'].lower().replace(' ', '') not in (deck.lower(), deck.lower() + 'v4.1') and not a['deck'].lower().startswith(deck.lower()): used[a['card']].append(a['deck'])
+        if not a['deck'].lower().startswith(deck.lower().split('_')[0]): used[a['card']].append(a['deck'])   # versions of the same deck share copies
     out = collections.defaultdict(list)
     for q, n in items:
         if n in BASICS: out['basic land'].append(n); continue

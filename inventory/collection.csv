@@ -141,9 +141,11 @@ Crashing Drawbridge,0,1,0,
 Craterhoof Behemoth,0,1,0,
 Crop Rotation,0,1,0,
 Crystal Vein,0,3,0,
+Crystalline Entity,1,0,0,
 Cultivate,1,0,0,precon: Elven Council
 Cursed Mirror,0,1,0,
 Cursed Totem,0,1,0,
+Cybernetic Specialist,1,0,0,
 Cyclonic Rift,0,1,0,
 Círdan the Shipwright,1,0,0,precon: Elven Council
 Damping Sphere,0,2,0,
@@ -235,6 +237,7 @@ Fanatic of Rhonas,0,1,0,
 Farhaven Elf,1,0,0,precon: Elven Council
 Fatal Push,0,0,1,
 Fauna Shaman,0,1,0,
+Federation Probe,1,0,0,
 Federation Resupply,0,0,1,
 Fellwar Stone,0,1,0,
 "Ferrafor, Young Yew",1,0,0,precon: Blight Curse
@@ -634,7 +637,7 @@ Silverback Elder,0,1,0,
 Simian Spirit Guide,0,2,0,
 Simulacrum Synthesizer,0,1,0,
 Sinister Gnarlbark,1,0,0,precon: Blight Curse
-Sink into Stupor // Soporific Springs,0,2,0,
+Sink into Stupor // Soporific Springs,1,2,0,
 Skateboard,0,1,0,
 Skinrender,1,0,0,precon: Blight Curse
 "Skrelv, Defector Mite",0,1,0,
