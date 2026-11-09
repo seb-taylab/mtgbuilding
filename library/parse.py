@@ -3,7 +3,7 @@
 Hand-verified records in library/hand.json are never overwritten. Reminder text is stripped before parsing; static effects reject
 tribe-only, conditional and until-end-of-turn matches. Each primitive maps to one engine handler (engine/HANDLERS.md)."""
 import json, re, collections, os, sys
-PARSER = '1.1'
+PARSER = '1.5'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 U = json.load(open(os.path.join(ROOT, 'data/universe.json')))
 HAND = json.load(open(os.path.join(ROOT, 'library/hand.json'))) if os.path.exists(os.path.join(ROOT, 'library/hand.json')) else {}
@@ -18,6 +18,7 @@ def parse(c):
     ty = c['type']; T = re.sub(r'\([^)]*\)', '', c['text'] or ''); t = T.lower(); P = {}
     cre, art, ench, landT = 'Creature' in ty, 'Artifact' in ty, 'Enchantment' in ty, ('Land' in ty and '//' not in ty.split('—')[0] or ty.startswith('Land'))
     spell = 'Instant' in ty or 'Sorcery' in ty; inst = 'Instant' in ty
+    ts = '\n'.join(l for l in t.split('\n') if not re.match(r'^\s*[+\-\u2212]?\d+:', l))   # static text: loyalty lines removed
     # ---- mana
     if landT:
         P['land'] = dict(prod=c['prod'], tapped=bool(re.search(r'enters( the battlefield)? tapped', t) and 'unless' not in t and 'you may pay' not in t))
@@ -28,7 +29,8 @@ def parse(c):
     if spell and re.search(r'add (\{[wubrgc]\}){2,}|add (two|three) mana', t) and 'land' not in t: P['ritual'] = 1
     if re.search(r'search your library for (up to (one|two|three) )?(basic )?land cards?.{0,80}onto the battlefield|put (a|up to one|up to two) land cards? from your hand onto the battlefield|search your library for (a|up to two) (basic )?(forest|plains|island|swamp|mountain|land)[^.]{0,40}onto the battlefield', t):
         P['ramp'] = 2 if re.search(r'up to two|two basic', t) else 1
-    if re.search(r'(artifact|equipment|historic|creature|instant and sorcery|noncreature|instant|sorcery|enchantment|aura) spells you cast cost \{?\d?\}? ?less|equip abilities you activate cost \{\d\} less|spells you cast cost \{1\} less', t): P['reducer'] = 1
+    m = re.search(r'(^|\n|\. )([a-z, -]*?)spells you cast cost \{(\d)\} less', t) or re.search(r'(^|\n|\. )()equip abilities you activate cost \{(\d)\} less', t)
+    if m and 'for each' not in t[m.end():m.end() + 12]: P['reducer'] = dict(scope=(m.group(2).strip() or ('equip' if 'equip abilities' in m.group(0) else 'all')), n=int(m.group(3)))
     # ---- cards
     m = re.search(r'draw (a|two|three|four|x) cards?', t)
     if spell and m and 'each player' not in t and 'target player' not in t: P['draw_spell'] = n_(m.group(1))
@@ -48,10 +50,10 @@ def parse(c):
     if m: P['token'] = dict(n=n_(m.group(1)), p=int(m.group(2)), repeat=not spell and bool(re.search(r'(whenever|at the beginning|\{t\}|: create)', t)))
     if re.search(r"create a token that's a copy|create a copy of|becomes a copy", t): P['copy'] = 1
     if re.search(r'twice that many|double the number of|instead create twice|that many plus one|puts? twice that many', t): P['doubler'] = 1
-    m = re.search(ANCHOR + r'(creatures you control|other creatures you control|commander creatures you control|legendary creatures you control|attacking creatures you control) gets? \+(\d+)/\+(\d+)', t)
-    if m and not re.search(r'until end of turn|as long as|if you|for each', sent(t, m.start(), m.end())) and not spell and 'Equipment' not in ty and 'Aura' not in ty: P['anthem'] = int(m.group(2))
-    g = re.search(ANCHOR + r'(creatures you control|other creatures you control|commander creatures you control|legendary creatures you control|attacking creatures you control) (have|gain) ([a-z ,]+?)(\.| until| as long)', t)
-    if g and not spell and g.group(4).strip() != 'until' and 'until end of turn' not in sent(t, g.start(), g.end()):
+    m = re.search(ANCHOR + r'(creatures you control|other creatures you control|commander creatures you control|legendary creatures you control|attacking creatures you control) gets? \+(\d+)/\+(\d+)', ts)
+    if m and int(m.group(2)) > 0 and not re.search(r'until end of turn|until your next turn|as long as|if you|for each|graveyard', sent(ts, m.start(), m.end())) and not spell and 'Equipment' not in ty and 'Aura' not in ty: P['anthem'] = int(m.group(2))
+    g = re.search(ANCHOR + r'(creatures you control|other creatures you control|commander creatures you control|legendary creatures you control|attacking creatures you control) (have|gain) ([a-z ,]+?)(\.| until| as long)', ts)
+    if g and not spell and g.group(4).strip() != 'until' and not re.search(r'until end of turn|until your next turn|as long as|graveyard|kicked|max speed|if ', sent(ts, g.start(), g.end())) and not re.search(r'(land|token|face-down) creatures you control', ts[max(0, g.start() - 6):g.end()]):
         kws = [k for k in KW[:9] if k in g.group(3)]
         if kws: P['grant'] = kws
     if re.search(r'put (a|two|three|x|\d) \+1/\+1 counters? on (target|each|another target|up to one target) creature', t) or re.search(r'enters with (a|two|three|x|\d+|an additional) \+1/\+1 counter', t): P['counters'] = 1
@@ -72,17 +74,17 @@ def parse(c):
         if m or kws: P['trick'] = dict(n=n_(m.group(2)) if m else 0, kw=kws)
     if 'additional combat phase' in t: P['extra_combat'] = 1
     # ---- interaction
-    m = re.search(r'(destroy|exile) (target|each|all|up to one target|up to two target|any number of target) (attacking |tapped |nonland |noncreature )?(creature|artifact|enchantment|nonland permanent|permanent|artifact or enchantment|creature or planeswalker|planeswalker)s?', t)
+    m = re.search(r'(destroy|exile) (target|each|all|up to one target|up to two target|any number of target) (attacking |tapped |nonland |noncreature |non[a-z]+ |blocking |another )?(creature|artifact|enchantment|nonland permanent|permanent|artifact or enchantment|creature or planeswalker|planeswalker)s?', t)
     if m and 'you control' not in t[m.start():m.end() + 25] and not re.search(r'card (from|in) (a|your|an opponent.s) graveyard', t[m.start():m.end() + 30]) and not re.search(r'exile [^.]{0,40}you (control|own)[^.]*return', t):
         P['removal'] = dict(scope='wipe' if m.group(2) in ('each', 'all') else 'target', hits=m.group(4), speed='instant' if inst or 'flash' in t else 'sorcery')
     if re.search(r'(each|target) (player|opponent) sacrifices (a|an|two)', t): P.setdefault('removal', dict(scope='edict', hits='creature', speed='instant' if inst else 'sorcery'))
     m = re.search(r'deals (\d+|x) damage to (any target|target creature|each creature|target creature or planeswalker)', t)
     if m and 'removal' not in P: P['removal'] = dict(scope='wipe' if 'each creature' in m.group(2) else 'target', hits='creature', speed='instant' if inst else 'sorcery', dmg=n_(m.group(1)))
     if re.search(r'counter target (spell|noncreature spell|creature spell|instant|activated)', t): P['counterspell'] = 1
-    if re.search(r"(players|each player|your opponents|opponents) can't (cast|untap|search|draw more|gain life|activate)|spells your opponents cast cost|each player can't", t): P['stax'] = 1
+    if re.search(r"(players|each player|your opponents|opponents) can't (cast|untap|search|draw more|gain life|activate)|spells your opponents cast cost|each player can't", t) and not spell: P['stax'] = 1
     # ---- protection
-    if 'phase out' in t or 'phases out' in t:
-        if re.search(r'(you control|you phase out|your )', t): P['phase'] = dict(mass=bool(re.search(r'(creatures|permanents) you control|you phase out', t)))
+    m = re.search(r'(any number of other target creatures|target (creature|permanent|nonland permanent|artifact or creature)s? you control|any number of target nonland permanents you control|(nonland )?permanents you control|creatures you control|you and (other )?permanents you control)[^.]{0,30}phases? out', t)
+    if m and "can't phase" not in t: P['phase'] = dict(mass=not m.group(1).startswith('target'))
     if re.search(r'exile (up to (one|two) |another |any number of )?target (creature|creatures|nonland permanent|nonland permanents|artifact or creature|permanent)s?[^.]{0,30}you (control|own)[^.]*(, then return|\. return)', t): P['flicker'] = dict(inst=inst)
     if inst and re.search(r'(target creature you control|creatures you control|permanents you control|target permanent you control)[^.]{0,40}(gains? |have )?(hexproof|indestructible|protection from|shroud)', t): P['protect'] = dict(mass=bool(re.search(r'(creatures|permanents) you control', t)))
     if re.search(r'(^|\n)regenerate', t) or 'regenerate target' in t: P['regenerate'] = 1
@@ -99,17 +101,58 @@ def parse(c):
     if re.search(r'whenever (a|another|one or more) (nontoken )?(creature|artifact|equipment|land|enchantment)s? (you control )?enters?', t): P['etb_trigger'] = 1
     if re.search(r'whenever (a creature you control|one or more creatures you control|you) attacks?', t): P['attack_trigger'] = 1
     # ---- flags
-    if 'monarch' in t or 'the initiative' in t: P['flag_monarch'] = 1
-    if 'you win the game' in t or 'loses the game' in t: P['alt_win'] = 1
+    if re.search(r'becomes? the monarch|take the initiative|takes the initiative|you.re the monarch', t): P['flag_monarch'] = 1
+    if re.search(r'you win the game|(that player|target player|each opponent|target opponent) loses the game', ts) and not re.search(r'(when|whenever) (enchanted|a) player loses the game', t): P['alt_win'] = 1
     if 'channel' in t: P['mode_channel'] = 1
+    # ---- 1.3 additions (coverage push)
+    SUPPORTED_KW = ('flying', 'reach', 'vigilance', 'defender', 'haste', 'first strike', 'double strike', 'trample', 'menace', 'deathtouch', 'lifelink', 'hexproof', 'indestructible', 'flash', 'shroud', 'prowess', 'devoid', 'changeling', "this creature can't block", "this creature attacks each combat if able", 'cycling')
+    if cre:
+        rest = re.sub(r'ward \{\d+\}|ward—[^\n]*|protection from [a-z ]+|cycling \{[^}]+\}(\{[^}]+\})*|[.]', '', t)
+        for k in SUPPORTED_KW: rest = rest.replace(k, '')
+        if not re.sub(r'[\s,]+', '', rest): P['keywords_only'] = 1
+    if re.search(r'gets \+(\d+|x)/\+(\d+|x) for each|power (and toughness )?(is|are each) equal to the number of', t) and not spell: P['scaling_body'] = 1
+    m = re.search(r'target creature( an opponent controls)? gets -(\d+|x)/-(\d+|x)', t)
+    if m and 'removal' not in P: P['removal'] = dict(scope='target', hits='creature', speed='instant' if inst else 'sorcery', shrink=n_(m.group(2)))
+    if re.search(r'(each creature|all creatures|creatures your opponents control) gets? -(\d+|x)/-(\d+|x)', t) and 'removal' not in P: P['removal'] = dict(scope='wipe', hits='creature', speed='instant' if inst else 'sorcery')
+    if re.search(r'return (target|up to one target|another target) (nonland permanent|creature|permanent|artifact|enchantment)[^.]{0,40}to (its|their) owner.s hand', t) and 'removal' not in P: P['removal'] = dict(scope='bounce', hits='permanent', speed='instant' if inst else 'sorcery')
+    if re.search(r'gain control of target', t) and 'removal' not in P: P['removal'] = dict(scope='steal', hits='permanent', speed='instant' if inst else 'sorcery')
+    if re.search(r'\bfights? (target|another target|up to one target)', t) and 'removal' not in P: P['removal'] = dict(scope='fight', hits='creature', speed='instant' if inst else 'sorcery')
+    if re.search(r'(tap|untap) (target|up to (one|two) target)[^.]{0,20}(creature|permanent|artifact|land)', t): P['tapper'] = 1
+    if re.search(r'exile the top [^.]* (cards?|card) of your library[^.]*\. (until [^.]*, )?you may (play|cast)', t): P['impulse'] = 1
+    if re.search(r'\b(scry|surveil) \d|look at the top (\w+) cards? of your library', t): P['selection'] = 1
+    if re.search(r'\bmills?\b', t): P['mill'] = 1
+    if re.search(r'prevent all (combat )?damage|prevent the next', t): P['prevent'] = 1
+    if re.search(r"\bgoad|can.t block (this turn|target)|target creature can.t block", t): P['goad'] = 1
+    m = re.search(r'create (a|an|one|two|three|x|\d+) (tapped )?(treasure|food|clue|blood|map|powerstone|gold) tokens?', t)
+    if m: P['artifact_token'] = dict(kind=m.group(3), n=n_(m.group(1)))
+    if re.search(r'(target|each) (player|opponent) discards|each other player discards', t): P['discard'] = 1
+    if re.search(r'\bcrew \d', t): P['vehicle'] = 1
+    if re.search(r'(cast|play) [^.]{0,40}from (your graveyard|exile)|flashback|escape|unearth|disturb|retrace|jump-start', t): P['recursion'] = 1
+    if re.search(r'copy (target|that|it|the next) [^.]{0,20}(instant|sorcery|spell)', t): P['copy'] = 1
+    if 'proliferate' in t: P['counters'] = 1
+    if '{e}' in t: P['energy'] = 1
+    if re.search(r'(^|\n)\{[^}]+\}[^:\n]*: [^\n]*gets \+\d/\+\d until end of turn', t) and cre: P['firebreathing'] = 1
+    if re.search(r'you lose \d+ life|pay \d+ life', t): P['life_cost'] = 1
+    if 'Aura' in ty and re.search(r"enchanted (creature|permanent) (can.t attack|can.t attack or block|loses all abilities|doesn.t untap|can.t block, and its activated)", t) and 'removal' not in P: P['removal'] = dict(scope='lockdown', hits='creature', speed='sorcery')
+    if cre and re.search(r'whenever this creature (attacks|blocks|becomes blocked|deals combat damage)[^.]{0,30}(it gets \+|gets \+|put a \+1/\+1 counter on (it|this creature))', t): P['attack_pump'] = 1
+    if re.search(r'creatures you control get \+(\d+|x)/\+(\d+|x)[^.]{0,30}until end of turn', t): P['team_pump'] = 1
+    if cre and re.search(r"this creature can.t be blocked|can.t be blocked except by|this creature has (flying|menace|trample)", t): P['evasive_body'] = 1
+    if re.search(r'target (opponent|player) reveals (their|his or her) hand[^.]*\. you choose', t): P['discard'] = 1
+    if re.search(r'draw (a|two) cards?, then discard', t): P['selection'] = 1
+    if re.search(r'whenever [^.]{0,40}deals combat damage to (a player|an opponent|one or more players)', t): P['combat_damage_trigger'] = 1
+    if re.search(r'at the beginning of (combat on your turn|each combat)', t): P['begin_combat_trigger'] = 1
+    if cre and re.search(r'this creature gets \+\d/\+\d as long as|as long as [^.]{0,60}, this creature (gets|has)', t): P['conditional_body'] = 1
+    if re.search(r'when this creature dies', t): P['death_trigger'] = 1
+    if re.search(r'whenever (this creature|enchanted creature|equipped creature) (becomes blocked|blocks)', t): P['block_trigger'] = 1
+    if re.search(r'(^|\n)[^\n:]*\{t\}[^\n:]*: add [^\n]*(any color|\{[wubrgc]\})', t) and cre and 'dork' not in P: P['dork'] = dict(prod=c['prod'] or ['any'], restricted=True)
     if 'cycling' in t: P['mode_cycling'] = 1
     return P
 LIB = {}; cls = collections.Counter()
 for oid, c in U.items():
     if oid in HAND: LIB[oid] = HAND[oid]; continue
     P = parse(c)
-    real = {k: v for k, v in P.items() if k not in ('body', 'land', 'mode_channel', 'mode_cycling')}
-    if 'body' in P and P['body']['kw']: real.setdefault('evasive_body', 1)
+    real = {k: v for k, v in P.items() if k not in ('body', 'land', 'mode_channel', 'mode_cycling', 'life_cost', 'energy')}
+    if 'body' in P and P['body']['kw'] and any(k in P['body']['kw'] for k in ('flying', 'trample', 'menace', 'double strike', "can't be blocked")): real.setdefault('evasive_body', 1)
     LIB[oid] = dict(name=c['name'], ci=c['ci'], type=c['type'], mv=c['mv'], prims=P, conf='auto' if real or 'land' in P and P['land']['prod'] else 'unmodelled', parser=PARSER)
     for k in P: cls[k] += 1
 json.dump(LIB, open(os.path.join(ROOT, 'library/cardlib.json'), 'w'))
