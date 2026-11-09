@@ -1,6 +1,6 @@
 # BUILDER_SPEC — L6 deck builder
 
-Goal: build the strongest synergistic deck that meets a set of conditions, with selectable themes. It sits on top of the L1 library and the L2–L4 engine (see ENGINE_SPEC.md) and automates the skill's Gates 1–10.
+Goal: build strong, synergistic decks that meet a set of conditions, with selectable themes, and **balance win rate against fun** with guided suggestions (§7). Win rate alone is not the objective. It sits on top of the L1 library and the L2–L4 engine (see ENGINE_SPEC.md) and automates the skill's Gates 1–10.
 
 ## 1. Inputs
 
@@ -22,6 +22,12 @@ theme:                                     # any subset; empty = builder propose
   resource: Vibranium                      # theme resource for the skill tree
   kill_route: null                         # voltron | wide | drain | spellslinger | combo | altwin | null = rank all
   style: null                              # e.g. "artifacts matter", "lifegain", "+1/+1 counters"
+  strictness: lean                         # strict | lean | open (§7.2)
+balance:
+  win_target: [25, 35]                     # pod win %, fair share plus an edge; above = OVERSHOOT
+  win_weight: 0.6                          # 0 = all fun, 1 = all win (§7.2)
+  fun_profile: profiles/seb.yaml           # weights for the fun parts (§7.1)
+  pet_cards: []                            # kept unless they cost more than the noise bar
 ```
 
 ## 2. Pipeline (each step maps to skill gates)
@@ -43,9 +49,10 @@ theme:                                     # any subset; empty = builder propose
 - **Theme strength:** each route reports its best-found deck. You choose the theme; the builder shows what it costs in win rate compared with the strongest route.
 
 ## 4. Outputs
+- The win-vs-fun frontier and the chosen deck, plus a guided menu of 3–5 options (§7.3).
 - Ranked decks (best per kill route when the route is open), each with:
   - The 100-card list with role tags, "came in for" lines, owned vs new print, rarity and price.
-  - Capability line: goldfish T10 · disruption T12 · pod win (calibration status) · coverage · engine and parser version · ceiling.
+  - Capability line: goldfish T10 · disruption T12 · pod win (calibration status) · fun score with parts · theme fidelity · coverage · engine and parser version · ceiling.
   - Synergy map: core packages and their measured pair interactions.
   - Pilot guide (half a page) generated from the policy search.
 - The workbook tab and print list (skill Gate 10).
@@ -66,3 +73,57 @@ theme:                                     # any subset; empty = builder propose
 | M10 | Step 4 synergy graph plus Step 5 local search | Starting from a random legal Wakanda v0, the search reaches within the noise bar of v4.1 on disruption T12 |
 | M11 | Step 2 theme tree and commander sweep; budget and owned constraints | "Best GW Wakanda" reproduces the T'Challa > Shuri > Black Panther, Wakandan King ranking; a budget run respects the cap |
 | M12 | Second theme end to end (Lathril elves, drain/wide) | Lathril result stable across two fresh-seed runs |
+
+## 7. Guided suggestions — balance win rate and fun (rev 2)
+
+The builder doesn't just maximise win rate inside the stated theme. It scores every version on **win** and **fun**, keeps only the best trade-offs (the Pareto frontier), and offers a short menu of guided options. That menu includes options that break the stated theme when the trade is worth it.
+
+### 7.1 Fun score (measured from engine game logs, not guessed)
+Each part is 0–100 and has a weight in the user's **fun profile** (`profiles/<user>.yaml`). Defaults follow Seb's stated preferences.
+
+| Part | Measured as | Default weight |
+|---|---|---|
+| Game length | Share of our wins in the table's sweet spot (B3: T8–T12). Wins ≤T6 count as table feel-bad; stalls past T14 are boring | 15 |
+| Non-games | 100 − (mana screw + flood + mulligan-to-5 rate) | 15 |
+| Line variety | Entropy of the winning line across games (which kill route, which key cards). One-line decks score low | 15 |
+| Stacking moments | Games with a signature turn: a big multi-card synergy turn or a comeback from behind | 15 (Seb: synergy = stackable impact) |
+| Commander and theme centrality | Share of wins where the commander or theme cards dealt or enabled most of the damage | 10 |
+| Decision density | Meaningful choices per turn (castable options, attack and target choices, response windows used) | 10 |
+| Interaction both ways | We answer threats and opponents can answer ours (no hard locks, no blanket hexproof walls) | 10 |
+| Table health | Penalties: stax pieces, long solitaire turns (actions per turn above a cap), repeated feel-bad effects | 10 |
+| Red lines | Hard filter, not a weight: monarch / initiative, 2-card infinites, more than 3 Game Changers, mass land denial, extra-turn chains | — |
+
+**Fun = Σ(weight × part) / Σ weights.** Each reported part shows its number, so the score is never a black box.
+
+### 7.2 The dial
+- **Win target:** default "fair share plus an edge, without overshooting". For a 4-player B3 pod that's a pod win of about 25–35%. Above that the deck is flagged OVERSHOOT (the skill's Pod-Fit verdict) and the menu offers fun-up / power-down options.
+- **Balance setting:** `win_weight` 0–1 (default 0.6). The builder picks the frontier point that maximises win_weight × win_norm + (1 − win_weight) × fun, subject to the win target and red lines.
+- **Theme strictness:** `strict` (only on-theme cards) · `lean` (default: up to ~10 off-theme slots if each one earns its place) · `open` (theme is a starting point only).
+
+### 7.3 Guided suggestion types (menu of 3–5, each with measured deltas)
+Every option shows: pod win Δ (± noise bar) · fun Δ with the parts that moved · theme fidelity Δ (on-theme slots) · cost / new prints · rarity.
+
+| Type | Example wording |
+|---|---|
+| Relax the theme | "3 off-theme cards (Garruk's Uprising, …): +2.1 win, +6 fun (more stacking turns), theme 94% → 91%" |
+| Fun swap | "Same win rate within noise, +9 fun: more lines to win (variety 41 → 58)" |
+| Power swap | "+3.0 win, −7 fun (repetitive line, more T6 kills). Only if your pod is stronger" |
+| Alternate route | "Same theme, wide kill instead of voltron: −1 win, +12 fun, survives wipes better" |
+| Alternate commander | "Shuri at the helm: −2 win, +8 centrality" |
+| Table health | "You're overshooting your pod (38%): these 2 swaps bring it to 31% and add interaction" |
+| Pet-card slot | "Your pet card X costs 0.4 win (within noise). Keep it" |
+
+Rules: a suggestion is shown only if it is on the frontier or within the noise bar of it. Suggestions never break red lines. Off-theme suggestions name what they replace and why the theme card lost (least synergy).
+
+### 7.4 Learning the fun profile
+- **Start:** a 5-question setup (pace you enjoy, how much you want to interact, combo vs combat, theme strictness, pet cards). Defaults are prefilled from Seb's known preferences.
+- **After real games:** log `fun 1–5`, what felt good or bad, and who won on which turn. Each log updates the weights (simple Bayesian update of weights against the measured parts of the decks played), and the turn data feeds L5 calibration.
+- **Picks count as feedback too:** when you choose a menu option over the builder's top pick, that nudges the weights.
+- **Guard:** fun weights never relax red lines, and the honest win number is always shown next to the fun choice.
+
+### 7.5 Milestones
+| # | Milestone | Acceptance |
+|---|---|---|
+| M13 | Fun metrics from engine logs (all parts in 7.1); fun profile file | Wakanda v4.1 gets a full fun breakdown; re-runs on fresh seeds agree within 3 points per part |
+| M14 | Frontier + dial + suggestion menu | For Wakanda, the menu reproduces known findings (Garruk's Uprising / Eldrazi Conscription as relax-theme options; no monarch cards ever offered) |
+| M15 | Feedback loop (game logs → weights, L5 calibration) | 5 logged games change the weights in the expected direction on a test profile |
