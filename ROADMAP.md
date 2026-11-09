@@ -9,6 +9,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 | L3 Win-route modules | Voltron · tokens · drain · spellslinger · combo · alt-win | Voltron (one-off) |
 | L4 Opponent agents | Pod win from agents | Archetype curves (`opp_sim.py`); removal unvalued |
 | L5 Calibration | Pod `calibrated` | Assumed EDHREC lists |
+| L6 Deck builder | Builds the best deck for given conditions + theme (BUILDER_SPEC.md) | Designed; manual today via the skill's gates |
 
 ## Next steps (demand-driven)
 1. Spot-check the remaining classes (20 random cards each); fix any class above 5% false positives.
