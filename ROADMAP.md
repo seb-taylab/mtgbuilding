@@ -4,7 +4,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 
 | Layer | Done when | Status |
 |---|---|---|
-| L1 Card-effect library | ≥70% of cards with rules text coded; spot-check false positives ≤5% per effect class (≤10% per synergy tag) | **Parser 1.5: 22,902 / 32,278 = 71.0% coded ✅** (17,838 = 55.3% with a playable effect; the rest are synergy tags only). By type: lands 99% · planeswalkers 91% · instants 77% · artifacts 71% · sorceries 71% · creatures 66% · enchantments 59%. By colour: W 70% · B 68% · U 67% · R 66% · C 66% · G 64% · multicolour 77%. Spot-check table below |
+| L1 Card-effect library | **Non-land cards playable ≥70%**: ≥1 handler-backed primitive from a class that passed its 20-card spot-check (tags, keyword-only bodies and lands don't count); full clause-level coverage measured once L2 handlers exist | **Parser 1.6: 18,133 / 31,146 = 58.2% playable ❌ (bar not met).** Any tag or effect: 63.5%. Lands: 1,132 mana-coded, 372 with a utility effect. Per-face modes for 840+ multi-face cards. Classes still failing the spot-check (coded, not counted): tapper (~17%), doubler (static/triggered param), counters (~8%), self_recursion (~25%). The old 71% figure counted tags and lands — retired |
 | L2 Generic engine | Reproduces every regression deck within the noise bar | Not started. Stopgap: `engine/oneoff_wakanda` |
 | L3 Win-route modules | Voltron · tokens · drain · spellslinger · combo · alt-win | Voltron (one-off) |
 | L4 Opponent agents | Pod win from agents | Archetype curves (`opp_sim.py`); removal unvalued |
@@ -33,3 +33,9 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 | doubler, copy, counters, flicker | ~2/20 (loose) | watch; tighten when a deck depends on them |
 | trigger tags (cast/etb/attack/death/combat-damage) | ≤2/20 | tags, 10% bar |
 | Known parser misses | "you and target opponent each draw" counted as our draw (Secret Rendezvous) | add a who-benefits field in 1.6 |
+
+## Independent audit, 2026-11-09 (fixed in ENGINE_SPEC rev 2 and parser 1.6)
+- Blockers fixed: multiplayer first draw (CR 103.8c, house flag for the one-off sim); M3/M4 reproducibility (`abstract_table` profile, M3a faithful port then M3b explained deltas, unpaired noise bar); per-face parsing; keywords from Scryfall's field (menace/hexproof/flying misses).
+- Major fixed: commander to command zone is an SBA from graveyard/exile (903.9a); all doublers stack; vehicles, monarch/initiative, archenemy formula, gift modifier, `pod_win`, `kill_pieces`, cmdout turns, London mulligan; missing SBAs; parser recursion/tapper/bounce/doubler/copy/wipe fixes; read-only sampling; honest coverage metric.
+- Minor fixed: citations (702.19b + 702.2c, 514.1, layer 7a–7d, APNAP order, hexproof player vs edicts), milestone test assignment, performance target after profiling, PYTHONHASHSEED.
+- Open: agadeem/shatterskull-style front faces still miss ("return from your graveyard … any number of target"; "divided among"); tapper/doubler/counters/self_recursion need another pass; who-benefits field.
