@@ -44,6 +44,15 @@ A primitive without a handler is ⚠️ unmodelled, never scored as zero.
 | mode_channel | 41 | no | — |
 | phase | 30 | yes (equipment stays) | — |
 | ritual | 25 | no | — |
+| draw_trigger *(1.8)* | 879 | no | — |
+| self_grow *(1.8)* | 879 | no | — |
+| mana *(1.8)* | 507 | no | — |
+| self_pump *(1.8)* | 354 | no | — |
+| dig *(1.8)* | 292 | no | — |
+| pump_target *(1.8)* | 285 | no | — |
+| gy_hate *(1.8)* | 195 | no | — |
+
+Counts above the 1.8 rows predate parser 1.8; current counts for every class are in `library/coverage.txt` (1.8 extended removal → 4,702, burn → 1,160, drain → 573, protect → 197, discard → 467, impulse → 178, counterspell → 479, artifact_token → 688, lifegain → 1,578).
 
 ## Deck sims built 15 Nov 2026 (core.py + base.py + one module per deck)
 | Module | Deck | Engine modelled | Kill modelled |

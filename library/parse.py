@@ -3,7 +3,7 @@
 Hand-verified records in library/hand.json are never overwritten. Reminder text is stripped before parsing; static effects reject
 tribe-only, conditional and until-end-of-turn matches. Each primitive maps to one engine handler (engine/HANDLERS.md)."""
 import json, re, collections, os, sys
-PARSER = '1.7'
+PARSER = '1.8'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 U = json.load(open(os.path.join(ROOT, 'data/universe.json')))
 HAND = json.load(open(os.path.join(ROOT, 'library/hand.json'))) if os.path.exists(os.path.join(ROOT, 'library/hand.json')) else {}
@@ -168,6 +168,67 @@ def parse(c):
     if re.search(r'whenever (this creature|enchanted creature|equipped creature) (becomes blocked|blocks)', t): P['block_trigger'] = 1
     if re.search(r'(^|\n)[^\n:]*\{t\}[^\n:]*: add [^\n]*(any color|\{[wubrgc]\})', t) and cre and 'dork' not in P: P['dork'] = dict(prod=c['prod'] or ['any'], restricted=True)
     if 'cycling' in t: P['mode_cycling'] = 1
+    # ---- 1.8 coverage push. Older and legendary cards name themselves ("put a +1/+1 counter on Helga"), so self-references accept the name
+    nm = [x.strip().lower() for x in c['name'].split(' // ')]; nm += [x.split(',')[0] for x in nm if ',' in x]
+    SELF = r'(?:this (?:creature|artifact|vehicle|permanent)|' + '|'.join(re.escape(x) for x in nm if len(x) > 2) + r')'
+    m = re.search(r'(when|whenever|at the beginning of)([^.]{0,90}), (you may )?(you )?draw (a|two|three|x) cards?', t) or re.search(r'()()if you do, ()(you )?draw (a|two|three|x) cards?', t)
+    if m and 'draw_engine' not in P:
+        tr = m.group(2)
+        P['draw_trigger'] = dict(n='var' if t[m.end():m.end() + 10].startswith(' for each') else n_(m.group(5)), on='etb' if 'enters' in tr else 'dies' if re.search(r'dies|put into a graveyard', tr) else 'attack' if 'attack' in tr
+                                 else 'cast' if 'cast' in tr else 'turn' if m.group(1) == 'at the beginning of' else 'other', optional=bool(m.group(3)) or not m.group(1))
+    m = re.search(r'put (a|an|one|two|three|x|that many|\d+) \+1/\+1 counters? on ' + SELF + r'\b', t) \
+        or re.search(r'(?:when|whenever) ' + SELF + r' [^,.]{0,40}, put (a|an|one|two|three|x|that many|\d+) \+1/\+1 counters? on it\b', t)   # "whenever Alesha attacks, put a counter on it"
+    if m and cre: P['self_grow'] = dict(n='var' if re.match(r' for each', t[m.end():]) else n_(m.group(1)))
+    m = re.search(SELF + r' gets \+(\d+|x)/[+-](\d+|x) until end of turn', t)
+    if m and cre and not ({'firebreathing', 'attack_pump'} & set(P)) and m.group(1) != '0': P['self_pump'] = dict(n=n_(m.group(1)))
+    m = re.search(r'look at the top (\w+) cards? of your library[^.]*\.[^.]*?\b(put|reveal) (one|a|an|up to (one|two|three)|two|three|any number|all|that card|it|x)\b[^.]{0,90}into your hand', t) \
+        or re.search(r'reveal the top (\w+) cards? of your library\.[^.]*?\b(put) (all|one|a|an|up to (one|two)|two|any number)\b[^.]{0,90}into your hand', t)
+    if m and 'tutor' not in P:
+        w = m.group(1); f = re.search(r'(?:reveal|put) (?:a|an|up to \w+|all) ([a-z0-9{}, /-]+?) cards? (?:from among|revealed)', t[m.start():m.end() + 60])   # filter, e.g. "creature or land"
+        P['dig'] = dict(look=n_(w) if w in NUM or w.isdigit() else dict(six=6, seven=7, eight=8, nine=9, ten=10).get(w, 'var'), take='all' if m.group(3) == 'all' else 'some', filter=f.group(1) if f else None)
+    if 'removal' not in P:
+        if re.search(r'deals damage equal to (its|their|this creature.s|' + SELF + r'.s) power to (target|another target|up to one target|any target) (creature|planeswalker|creature or planeswalker|creature an opponent controls|creature you don.t control)\b', t):
+            P['removal'] = dict(scope='bite', hits='creature', speed='instant' if inst else 'sorcery')
+        elif m := re.search(r'put (a|two|three|x|\d) -1/-1 counters? on (target|each|up to one target) creature( an opponent controls| you don.t control)?\b', t):
+            P['removal'] = dict(scope='wipe' if m.group(2) == 'each' else 'target', hits='creature', speed='instant' if inst else 'sorcery', shrink='counters')
+        elif 'Aura' in ty and (m := re.search(r'enchanted creature gets [+-]\d+/-(\d+)', t)) and int(m.group(1)) >= 1:
+            P['removal'] = dict(scope='lockdown', hits='creature', speed='sorcery', shrink=int(m.group(1)))
+        # adjective lists ("target white creature", "nonartifact, nonblack creature", "attacking or blocking"), lands, walls, equipment, auras
+        elif (m := re.search(r'(destroy|exile) (target|another target|up to one target|up to two target) ([a-z, -]{0,40}? )?(creature|artifact|enchantment|nonland permanent|permanent|land|planeswalker|equipment|aura|wall)s?\b', t)) \
+                and not re.search(r'^[^.]{0,25}(you control|card|from (a|your|an opponent.s) graveyard)', t[m.end():]) and 'card' not in (m.group(3) or '') and not re.search(r'you control|you own', m.group(0)):
+            P['removal'] = dict(scope='target', hits=m.group(4), speed='instant' if inst or 'flash' in t else 'sorcery')
+        elif m := re.search(r'deals (\d+|x) damage to (target (attacking |blocking |attacking or blocking |tapped |untapped )creature|each (attacking |blocking |tapped |untapped |attacking or blocking )?creatures?|each of up to (\w+) targets?|each of (one|two|three) targets?|any other target)', t):
+            P['removal'] = dict(scope='wipe' if m.group(2).startswith('each creature') or m.group(2).startswith('each attacking') or m.group(2).startswith('each blocking') or m.group(2).startswith('each tapped') else 'target', hits='creature', speed='instant' if inst else 'sorcery', dmg=n_(m.group(1)))
+    if re.search(r'you gain life equal to', t): P['lifegain'] = 1
+    if 'drain' not in P and (m := re.search(r'(that player|defending player|its controller|each player|that creature.s controller) loses (\d+|x|that much|one) life', t)) and 'draws' not in sent(t, m.start(), m.end()):
+        P['drain'] = dict(each=m.group(1) == 'each player', n='var' if t[m.end():m.end() + 10].startswith(' for each') else n_(m.group(2)) if m.group(2) != 'that much' else 2, who='all' if m.group(1) == 'each player' else 'opponent')
+    m = re.search(r'(^|\n)[^\n:]*: (target creature you control|another target creature you control|target permanent you control|target artifact or creature you control|target creature|this creature|' + SELF + r') gains? (protection from|indestructible|hexproof|shroud)', t)
+    if 'protect' not in P and (m or ('Aura' in ty and re.search(r'enchanted creature has (protection from|shroud|hexproof|indestructible)', t))):
+        P['protect'] = dict(mass=False, via='aura' if 'Aura' in ty and 'enchanted creature has' in t else 'ability', self=bool(m and re.search(r'this creature|' + SELF, m.group(2))))
+    if re.search(r'exile (target|up to (one|two|three) target|all) (cards? from (a|an opponent.s|target player.s) graveyard|[a-z ]+ cards? from (a|an opponent.s) graveyard)|exile (target player.s|each opponent.s|target opponent.s|all|all opponents.) graveyards?', t):
+        P['gy_hate'] = 1
+    # mana not covered by land / dork / rock / ritual: signets and filters, sacrifice-for-mana, triggered mana, land auras ("its controller adds an additional")
+    m = re.search(r'(^|\n|: |\. |, |then |controller )(add|adds( an additional)?) (\{[wubrgcs]\}|one mana|two mana|three mana|x mana|mana of any|an amount of|one additional mana)', t)
+    if m and not landT and not ({'dork', 'rock', 'ritual', 'land'} & set(P)):
+        line = t[t.rfind('\n', 0, m.start()) + 1:m.start()]
+        P['mana'] = dict(kind='sac' if re.search(r'sacrifice (this|' + SELF + r')|exile this card from your hand', line) else 'aura' if 'Aura' in ty or 'enchanted' in line else 'trigger' if re.search(r'(^|— )(when|whenever|at the beginning)', line) else 'spell' if spell else 'filter' if m.group(1) == ': ' and re.search(r'\{\d+\}', line) else 'repeat',
+                         restricted='spend this mana only' in t)
+    # non-spell pumps on another creature (abilities and triggers); spells are 'trick'
+    m = re.search(r'target creature( you control)? gets \+(\d+|x)/\+(\d+|x)[^.]{0,30}until end of turn', t)
+    if m and not spell and m.group(2) != '0': P['pump_target'] = dict(n=n_(m.group(2)))
+    # fallbacks for passed classes (only when the original rule missed): single-card impulse ("exile the top card" never matched the 1.3 rule),
+    # burn/discard to "that player", X/X and mixed artifact tokens, investigate, wider counterspells
+    if 'impulse' not in P and re.search(r'exile the top (card|(\w+ )?cards?) of your library[^.]*\. (until [^.]*, )?you may (play|cast)', t): P['impulse'] = 1
+    if 'burn' not in P and 'drain' not in P and (m := re.search(r'deals (\d+|x) damage to (that player|defending player|its controller|target player or planeswalker|each other player)', t)):
+        P['burn'] = dict(each=m.group(2) == 'each other player', n=n_(m.group(1)))
+    if 'discard' not in P and re.search(r'(that player|defending player|each player) discards', t): P['discard'] = 1
+    if 'token' not in P and (m := re.search(r'create (a|an|one|two|three|four|five|x|that many|\d+) [^.]{0,60}?(\d+|x)/(\d+|x) [^.]{0,40}creature tokens?', t)):
+        P['token'] = dict(n=n_(m.group(1)), p=n_(m.group(2)), repeat=not spell and bool(re.search(r'(whenever|at the beginning|\{t\}|: create)', t)))
+    if 'artifact_token' not in P:
+        m = re.search(r'create (a|an|one|two|three|x|that many|\d+) (tapped )?(treasure|food|clue|blood|map|powerstone|gold)(, [a-z]+,)? (or [a-z]+ )?tokens?', t)
+        if m: P['artifact_token'] = dict(kind=m.group(3) if not m.group(5) else 'choice', n=n_(m.group(1)))
+        elif re.search(r'\binvestigate\b', t): P['artifact_token'] = dict(kind='clue', n='var' if re.search(r'investigate (twice|x times|that many|for each)', t) else 1)
+    if 'counterspell' not in P and re.search(r'counter (target|that|up to one target) ([a-z, ]+ )?(spell|ability)\b', t) and not re.search(r'counter (target|that) [a-z ]*\bcounter|whenever you cast [^.]*, counter that spell', t): P['counterspell'] = 1
     return P
 TAGS = {'cast_trigger', 'etb_trigger', 'attack_trigger', 'death_trigger', 'combat_damage_trigger', 'begin_combat_trigger', 'block_trigger',
         'life_payoff', 'conditional_body', 'mill', 'energy', 'life_cost', 'selection', 'body', 'land', 'mode_channel', 'mode_cycling',
@@ -176,7 +237,8 @@ TAGS = {'cast_trigger', 'etb_trigger', 'attack_trigger', 'death_trigger', 'comba
 PASSED = {'removal', 'token', 'tutor', 'draw_engine', 'drain', 'burn', 'counterspell', 'sac_outlet', 'ritual', 'dork', 'rock', 'lifegain',
           'regenerate', 'protect', 'draw_spell', 'attach', 'extra_combat', 'phase', 'grant', 'anthem', 'alt_win', 'stax', 'reducer', 'ramp',
           'trick', 'flicker', 'discard', 'impulse', 'evasive_body', 'recursion', 'team_pump', 'copy', 'scaling_body', 'firebreathing', 'attack_pump', 'artifact_token', 'prevent', 'goad',
-          'tapper', 'self_recursion', 'doubler', 'counters'}   # 1.7 spot-check (2026-11-09)
+          'tapper', 'self_recursion', 'doubler', 'counters',   # 1.7 spot-check (2026-11-09)
+          'draw_trigger', 'self_grow', 'self_pump', 'dig', 'gy_hate', 'mana', 'pump_target'}   # 1.8 spot-check (2026-11-09)
 def faces(c):
     tys = c['type'].split(' // '); txs = (c['text'] or '').split('\n//\n')
     if len(tys) == len(txs) and len(tys) > 1:

@@ -4,7 +4,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 
 | Layer | Done when | Status |
 |---|---|---|
-| L1 Card-effect library | **Non-land cards playable ≥70%**: ≥1 handler-backed primitive from a class that passed its 20-card spot-check (tags, keyword-only bodies and lands don't count); full clause-level coverage measured once L2 handlers exist | **Parser 1.7: 19,164 / 31,146 = 61.5% playable ❌ (bar not met).** Any tag or effect: 63.4% — this is the ceiling for spot-checks alone, so the bar now needs *new* effect coverage, not more checking. Lands: 1,132 mana-coded, 371 with a utility effect. Per-face modes for 840+ multi-face cards. All coded classes have passed the spot-check except vehicle (191), copy_spell (120), proliferate (96). The old 71% figure counted tags and lands — retired |
+| L1 Card-effect library | **Non-land cards playable ≥70%**: ≥1 handler-backed primitive from a class that passed its 20-card spot-check (tags, keyword-only bodies and lands don't count); full clause-level coverage measured once L2 handlers exist | **Parser 1.8: 21,868 / 31,146 = 70.2% playable ✅ (bar met, thin margin: ~60 cards).** Any tag or effect: 71.7%. Lands: 1,132 mana-coded, 412 with a utility effect. Per-face modes for 840+ multi-face cards. Not yet spot-checked (coded, not counted): vehicle, copy_spell, proliferate. Next L1 gate is clause-level coverage once L2 handlers exist. The old 71% figure counted tags and lands — retired |
 | L2 Generic engine | Reproduces every regression deck within the noise bar | Not started. Stopgap: `engine/oneoff_wakanda` |
 | L3 Win-route modules | Voltron · tokens · drain · spellslinger · combo · alt-win | Voltron (one-off) |
 | L4 Opponent agents | Pod win from agents | Archetype curves (`opp_sim.py`); removal unvalued |
@@ -12,7 +12,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 | L6 Deck builder | Builds the best deck for given conditions + theme (BUILDER_SPEC.md) | Designed; manual today via the skill's gates |
 
 ## Next steps (demand-driven)
-1. L1 coverage push: find the biggest groups of non-land cards with no counted effect (63.4% → 70% needs ~2,000 more cards); spot-check vehicle / copy_spell / proliferate on the way.
+1. L1 hardening (small): spot-check vehicle / copy_spell / proliferate; add a `who` field to burn/discard/counterspell (many 1.8 additions hit *any* player: Eidolon of the Great Revel, Pyrostatic Pillar, Putrefaction).
 2. L2: generic engine core (mana, mulligan, draw, casting, combat, commander rules) plus handlers for the primitives Wakanda uses. Port the one-off card code into the library as plug-ins. Gate: Wakanda v4.1 reproduces within the noise bar.
 3. L3 / L4 with the next deck: Lathril (black: tokens, drain, sacrifice) brings the go-wide and drain modules and the first opponent agents.
 
@@ -42,6 +42,32 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 | self_recursion | 0/20 (seed 911) | none; passed (the ~25% figure predates 1.6) |
 | doubler | 9/20 (seed 911) → 3/20 (913) → 0/20 (914) | static = "if … would … instead" replacement only; triggered/spell doubling = `one_shot`; "enters with twice that many" (Devouring Hellion) is not a doubler; all clauses captured (Doubling Season `tokens\|counters`); new fields `who` (you/all, e.g. Primal Vigor), `on` (recipient scope, e.g. Mauhúr's Army/Goblin/Orc), `src` (e.g. modular); counter kind kept (charge, energy) |
 | counters | 2/20 (911) → 2/40 (913, 914) → 0/20 (916) | tribe-only / conditional "enters with an additional" rejected ("non-X" groups kept); counters on opponents' creatures rejected (checked at the target, not the whole sentence); "if you …" and "enters with … if" conditions rejected ("if you do" and kicker kept); any one clean clause counts. Net 903 → 835 |
+
+## L1 coverage push (parser 1.8, 2026-11-09): 61.5% → 70.2%
+
+Gap profiled by clause mining; each new rule spot-checked on 20 fresh random cards (new additions only for extended classes). Fixed and re-sampled where marked.
+
+| Class | New | Result | Notes |
+|---|---|---|---|
+| draw_trigger (new) | ~880 | 1/20 → 0/20 | "when/whenever/at the beginning … draw N", "if you do, draw"; `n`, `on` (etb/dies/attack/cast/turn/other), `optional`; "for each" → `var` |
+| self_grow (new) | ~880 | 2/20 param → 0/20; additions 0/10 | +1/+1 counters on itself; self-reference accepts the card's own name (older/legendary templating) and "… attacks, put a counter on it" |
+| self_pump (new) | ~350 | 0/20; additions 0/10 | temporary self pump from triggers/abilities not already firebreathing/attack_pump; +N/−N included |
+| dig (new) | ~290 | 0/20 | look at top N, put some into hand; `look` (six–ten parsed), `take`, `filter` ("creature or land", "hero") |
+| gy_hate (new) | 195 | 1/20 (borderline: Mnemonic Deluge) | exile cards from graveyards / whole graveyards |
+| mana (new) | ~510 | 1/20 (borderline: Glamorous Outlaw fixing) | signets/filters, sacrifice-for-mana, triggered mana, land auras (Utopia Sprawl), Spawn makers; `kind`, `restricted` |
+| pump_target (new) | 285 | 0/20 | non-spell "target creature gets +N/+N until end of turn" (spells stay `trick`) |
+| removal (extended) | ~560 | 1/20 → 0/20; 0/20 | bite; −1/−1 counters (each → wipe); weakening auras; adjective targets; land destruction (single target, not MLD); damage to attacking/blocking/tapped |
+| drain (extended) | 156 | 1/20 → fixed | that player / defending player / its controller / each player loses N (`who`); not when the same player draws |
+| protect (extended) | 118 | 0/20 | activated and aura protection/indestructible/hexproof/shroud (Mother and Giver of Runes) |
+| lifegain (extended) | 162 | 0/20 | "you gain life equal to" |
+| impulse (extended) | 105 | 1/20 (Soulfire Eruption) | **bug fix:** the 1.3 rule never matched "exile the top card" (single-card impulse) |
+| burn (extended) | 119 | 1/20 (Aura Barbs) | damage to that player / defending player / its controller; many are symmetric — `who` field open |
+| counterspell (extended) | 92 | 1/20 → fixed | "counter that spell", typed spells, "spell or ability"; own-spell drawbacks (Grandmother Goby) excluded |
+| discard (extended) | 108 | 1/20 (Robber Fly wheel) | that player / defending player discards |
+| token (extended) | 53 | 0/20 | X/X tokens |
+| artifact_token (extended) | 148 | 0/20 | investigate, "that many", "a Clue, Food, or Treasure" |
+
+No tag present in 1.7 was lost; 2 multi-face records now show the front face's new tag in the merged summary (both faces still in `modes`).
 
 ## Independent audit, 2026-11-09 (fixed in ENGINE_SPEC rev 2 and parser 1.6)
 - Blockers fixed: multiplayer first draw (CR 103.8c, house flag for the one-off sim); M3/M4 reproducibility (`abstract_table` profile, M3a faithful port then M3b explained deltas, unpaired noise bar); per-face parsing; keywords from Scryfall's field (menace/hexproof/flying misses).
