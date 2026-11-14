@@ -1,0 +1,98 @@
+# Commander
+1 Animar, Soul of Elements
+# Deck
+1 Apex Devastator
+1 Arbor Elf
+1 Arid Mesa
+1 Augur of Autumn
+1 Avenger of Zendikar
+1 Beast Whisperer
+1 Beast Within
+1 Birds of Paradise
+1 Bloodstained Mire
+1 Boseiju, Who Endures
+1 Botanical Sanctum
+1 Brazen Borrower // Petty Theft
+1 Breeding Pool
+1 Cavern of Souls
+1 Chord of Calling
+1 Coiling Oracle
+1 Command Tower
+1 Counterspell
+1 Craterhoof Behemoth
+1 Deflecting Swat
+1 Delighted Halfling
+1 Duskwatch Recruiter // Krallenhorde Howler
+1 Eladamri, Korvecdal
+1 Eldritch Evolution
+1 Elvish Mystic
+1 Etali, Primal Conqueror // Etali, Primal Sickness
+1 Eternal Witness
+1 Exotic Orchard
+1 Fanatic of Rhonas
+1 Fauna Shaman
+1 Fierce Empath
+1 Fierce Guardianship
+1 Finale of Devastation
+1 Flusterstorm
+4 Forest
+1 Formidable Speaker
+1 Gaea's Cradle
+1 Garruk's Uprising
+1 Green Sun's Zenith
+1 Guardian Project
+1 Heroic Intervention
+1 Hydroid Krasis
+1 Imperial Recruiter
+2 Island
+1 Karplusan Forest
+1 Ketria Triome
+1 Kogla, the Titan Ape
+1 Lightning Bolt
+1 Lightning Greaves
+1 Lotus Cobra
+1 Maelstrom Wanderer
+1 Mana Confluence
+1 Misty Rainforest
+1 Mountain
+1 Mulldrifter
+1 Mystic Snake
+1 Natural Order
+1 Paradise Druid
+1 Phyrexian Metamorph
+1 Pongify
+1 Primordial Sage
+1 Prismatic Vista
+1 Rattleclaw Mystic
+1 Reclamation Sage
+1 Regal Force
+1 Rhythm of the Wild
+1 Sakura-Tribe Elder
+1 Selvala, Heart of the Wilds
+1 Sol Ring
+1 Soul of the Harvest
+1 Spirebluff Canal
+1 Steam Vents
+1 Stomping Ground
+1 Summoner's Pact
+1 Swan Song
+1 Sylvan Library
+1 Taiga
+1 Talon Gates of Madara
+1 Thragtusk
+1 Thundering Falls
+1 Tireless Provisioner
+1 Tireless Tracker
+1 Training Center
+1 Tropical Island
+1 Veil of Summer
+1 Venser, Shaper Savant
+1 Verdant Catacombs
+1 Volcanic Island
+1 Walking Ballista
+1 Windswept Heath
+1 Wood Elves
+1 Wooded Foothills
+1 Woodland Bellower
+1 Yavimaya Coast
+1 Yavimaya, Cradle of Growth

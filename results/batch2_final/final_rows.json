@@ -1,0 +1,994 @@
+[
+[
+"Animar, Soul of Elements",
+"Legendary Creature",
+"Animar",
+"Commander",
+1,
+""
+],
+[
+"Apex Devastator",
+"Creature",
+"Animar",
+"Finisher",
+1,
+""
+],
+[
+"Avenger of Zendikar",
+"Creature",
+"Animar",
+"Finisher",
+1,
+""
+],
+[
+"Beast Whisperer",
+"Creature",
+"Animar",
+"Value creature",
+1,
+""
+],
+[
+"Beast Within",
+"Instant",
+"Wakanda, Animar, Galadriel",
+"Interaction",
+1,
+""
+],
+[
+"Botanical Sanctum",
+"Land",
+"Animar, Galadriel",
+"Land",
+1,
+""
+],
+[
+"Breeding Pool",
+"Land",
+"Animar, Galadriel",
+"Land",
+1,
+""
+],
+[
+"Coiling Oracle",
+"Creature",
+"Animar",
+"Value creature",
+1,
+""
+],
+[
+"Command Tower",
+"Land",
+"Wakanda, Winota, Yuriko, Animar, Galadriel, Auntie Ool",
+"Land",
+1,
+""
+],
+[
+"Etali, Primal Conqueror // Etali, Primal Sickness",
+"Legendary Creature",
+"Animar",
+"Finisher",
+1,
+""
+],
+[
+"Fierce Empath",
+"Creature",
+"Animar",
+"Tutor",
+1,
+""
+],
+[
+"Garruk's Uprising",
+"Enchantment",
+"Animar",
+"Engine",
+1,
+""
+],
+[
+"Guardian Project",
+"Enchantment",
+"Animar",
+"Engine",
+1,
+""
+],
+[
+"Heroic Intervention",
+"Instant",
+"Wakanda, Animar, Galadriel",
+"Interaction",
+1,
+""
+],
+[
+"Hydroid Krasis",
+"Creature",
+"Animar",
+"Finisher",
+1,
+""
+],
+[
+"Imperial Recruiter",
+"Creature",
+"Winota, Animar",
+"Interaction creature",
+1,
+""
+],
+[
+"Karplusan Forest",
+"Land",
+"Animar",
+"Land",
+1,
+""
+],
+[
+"Ketria Triome",
+"Land",
+"Animar",
+"Land",
+1,
+""
+],
+[
+"Maelstrom Wanderer",
+"Legendary Creature",
+"Animar",
+"Finisher",
+1,
+""
+],
+[
+"Mulldrifter",
+"Creature",
+"Animar",
+"Value creature",
+1,
+""
+],
+[
+"Mystic Snake",
+"Creature",
+"Animar",
+"Interaction creature",
+1,
+""
+],
+[
+"Primordial Sage",
+"Creature",
+"Animar",
+"Value creature",
+1,
+""
+],
+[
+"Rattleclaw Mystic",
+"Creature",
+"Animar",
+"Ramp",
+1,
+""
+],
+[
+"Reclamation Sage",
+"Creature",
+"Animar, Galadriel",
+"Interaction creature",
+1,
+""
+],
+[
+"Rhythm of the Wild",
+"Enchantment",
+"Animar",
+"Engine",
+1,
+""
+],
+[
+"Sakura-Tribe Elder",
+"Creature",
+"Animar",
+"Ramp",
+1,
+""
+],
+[
+"Soul of the Harvest",
+"Creature",
+"Animar",
+"Value creature",
+1,
+""
+],
+[
+"Stomping Ground",
+"Land",
+"Animar, Auntie Ool",
+"Land",
+1,
+""
+],
+[
+"Taiga",
+"Land",
+"Animar, Auntie Ool",
+"Land",
+1,
+""
+],
+[
+"Thragtusk",
+"Creature",
+"Animar",
+"Interaction creature",
+1,
+""
+],
+[
+"Tropical Island",
+"Land",
+"Animar, Galadriel",
+"Land",
+1,
+""
+],
+[
+"Venser, Shaper Savant",
+"Legendary Creature",
+"Animar",
+"Interaction creature",
+1,
+""
+],
+[
+"Yavimaya Coast",
+"Land",
+"Animar",
+"Land",
+1,
+""
+],
+[
+"Akroma's Memorial",
+"Legendary Artifact",
+"Arcum",
+"Win con: flying/haste team",
+1,
+""
+],
+[
+"Command Chair",
+"Artifact",
+"Arcum",
+"For Tidal Bore",
+1,
+""
+],
+[
+"Counterspell",
+"Instant",
+"Arcum, Yuriko, Animar",
+"Counter",
+3,
+""
+],
+[
+"Memnite",
+"Artifact Creature",
+"Arcum, Winota",
+"0-cost sacrifice fodder for Arcum",
+2,
+""
+],
+[
+"Myr Battlesphere",
+"Artifact Creature",
+"Arcum",
+"Win con: big attacker",
+1,
+""
+],
+[
+"Ornithopter",
+"Artifact Creature",
+"Arcum, Winota, Yuriko",
+"In the 99",
+2,
+""
+],
+[
+"Phyrexian Walker",
+"Artifact Creature",
+"Arcum, Winota",
+"In the 99",
+1,
+""
+],
+[
+"Retrofitter Foundry",
+"Artifact",
+"Arcum",
+"Engine: fodder + redundancy without Synthesizer",
+1,
+""
+],
+[
+"Adaptive Omnitool",
+"Artifact",
+"Wakanda",
+"Kill: power (+1/+1 per artifact)",
+1,
+""
+],
+[
+"Rogue's Passage",
+"Land",
+"Wakanda",
+"Evasion: unblockable",
+1,
+""
+],
+[
+"Captain Jean-Luc Picard",
+"Legendary Creature",
+"Winota",
+"For Witch Enchanter",
+1,
+""
+],
+[
+"Flawless Maneuver",
+"Instant",
+"Wakanda, Winota",
+"In the 99 (for Sanctum Prelate)",
+1,
+""
+],
+[
+"Goblin Rabblemaster",
+"Creature",
+"Winota",
+"Non-Human attacker; makes a Goblin attacker every turn",
+1,
+""
+],
+[
+"Khan, Despot by Design",
+"Legendary Creature",
+"Winota",
+"For Aven Interrupter",
+1,
+""
+],
+[
+"Kira Nerys, Firebrand",
+"Legendary Creature",
+"Winota",
+"For Eidolon of Rhetoric",
+1,
+""
+],
+[
+"Legion Loyalist",
+"Creature",
+"Winota",
+"Haste non-Human attacker (replaces Magus of the Moon)",
+1,
+""
+],
+[
+"Legion Warboss",
+"Creature",
+"Winota",
+"Non-Human attacker; makes a Goblin attacker every turn",
+1,
+""
+],
+[
+"Linvala, Keeper of Silence",
+"Legendary Creature",
+"Winota",
+"In the 99 (for Vryn Wingmare)",
+1,
+""
+],
+[
+"Mother of Runes",
+"Creature",
+"Wakanda, Winota",
+"In the 99 (for Simian Spirit Guide)",
+1,
+""
+],
+[
+"Own the Day",
+"Sorcery",
+"Winota",
+"For Esper Sentinel",
+1,
+""
+],
+[
+"Arcane Denial",
+"Instant",
+"Yuriko",
+"Interaction",
+1,
+""
+],
+[
+"Armus, Skin of Evil",
+"Legendary Creature",
+"Yuriko",
+"For Feed the Swarm",
+1,
+""
+],
+[
+"Baleful Strix",
+"Artifact Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Biting-Palm Ninja",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Brainstorm",
+"Instant",
+"Yuriko",
+"Top-deck control",
+1,
+""
+],
+[
+"Brazen Borrower // Petty Theft",
+"Creature",
+"Yuriko, Animar",
+"Enabler",
+2,
+""
+],
+[
+"Changeling Outcast",
+"Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Cloak and Phaser",
+"Sorcery",
+"Yuriko",
+"For Night's Whisper",
+1,
+""
+],
+[
+"Commit // Memory",
+"Instant // Sorcery",
+"Yuriko",
+"Big reveal",
+1,
+""
+],
+[
+"Consider",
+"Instant",
+"Yuriko",
+"Top-deck control",
+1,
+""
+],
+[
+"Dauthi Voidwalker",
+"Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Deadly Rollick",
+"Instant",
+"Yuriko",
+"Interaction",
+1,
+""
+],
+[
+"Dig Through Time",
+"Instant",
+"Yuriko",
+"Big reveal",
+1,
+""
+],
+[
+"Dimir Signet",
+"Artifact",
+"Yuriko",
+"Ramp",
+1,
+""
+],
+[
+"Dokuchi Silencer",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Fabled Passage",
+"Land",
+"Yuriko",
+"Land",
+1,
+""
+],
+[
+"Faerie Mastermind",
+"Creature",
+"Arcum, Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Faerie Seer",
+"Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Fallen Shinobi",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Fatal Push",
+"Instant",
+"Yuriko",
+"Interaction",
+1,
+""
+],
+[
+"Gingerbrute",
+"Artifact Creature",
+"Winota, Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Gul Dukat, Colonial Prefect",
+"Legendary Creature",
+"Yuriko",
+"For Toxic Deluge",
+1,
+""
+],
+[
+"Gurmag Angler",
+"Creature",
+"Yuriko",
+"Big reveal",
+1,
+""
+],
+[
+"Gush",
+"Instant",
+"Yuriko",
+"Big reveal",
+1,
+""
+],
+[
+"Higure, the Still Wind",
+"Legendary Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Hope of Ghirapur",
+"Legendary Artifact Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Infernal Grasp",
+"Instant",
+"Yuriko, Auntie Ool",
+"Interaction",
+1,
+""
+],
+[
+"Ingenious Infiltrator",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Kaito Shizuki",
+"Legendary Planeswalker",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Lim-D\u00fbl's Vault",
+"Instant",
+"Yuriko",
+"Top-deck control",
+1,
+""
+],
+[
+"Mind Stone",
+"Artifact",
+"Arcum, Yuriko",
+"Ramp",
+1,
+""
+],
+[
+"Mist-Cloaked Herald",
+"Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Mistblade Shinobi",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Moon-Circuit Hacker",
+"Enchantment Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Murktide Regent",
+"Creature",
+"Yuriko",
+"Big reveal",
+1,
+""
+],
+[
+"Mystic Sanctuary",
+"Land",
+"Yuriko",
+"Land",
+1,
+""
+],
+[
+"Ninja of the Deep Hours",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Opt",
+"Instant",
+"Yuriko, Galadriel",
+"Top-deck control",
+1,
+""
+],
+[
+"Ponder",
+"Sorcery",
+"Yuriko",
+"Top-deck control",
+1,
+""
+],
+[
+"Preordain",
+"Sorcery",
+"Yuriko, Galadriel",
+"Top-deck control",
+1,
+""
+],
+[
+"Prismatic Vista",
+"Land",
+"Yuriko, Animar",
+"Land",
+1,
+""
+],
+[
+"Prosperous Thief",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"River of Tears",
+"Land",
+"Yuriko",
+"Land",
+1,
+""
+],
+[
+"Sakashima's Student",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Satoru Umezawa",
+"Legendary Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Signal Pest",
+"Artifact Creature",
+"Winota, Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Silver-Fur Master",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Slither Blade",
+"Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Snuff Out",
+"Instant",
+"Yuriko",
+"Interaction",
+1,
+""
+],
+[
+"Spectral Sailor",
+"Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Sunken Hollow",
+"Land",
+"Yuriko",
+"Land",
+1,
+""
+],
+[
+"Takenuma, Abandoned Mire",
+"Legendary Land",
+"Yuriko",
+"Land",
+1,
+""
+],
+[
+"Talisman of Dominance",
+"Artifact",
+"Yuriko",
+"Ramp",
+1,
+""
+],
+[
+"Tetsuko Umezawa, Fugitive",
+"Legendary Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Thousand-Faced Shadow",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Throat Slitter",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Tormented Soul",
+"Creature",
+"Yuriko",
+"Enabler",
+1,
+""
+],
+[
+"Treasure Cruise",
+"Sorcery",
+"Yuriko",
+"Big reveal",
+1,
+""
+],
+[
+"Undercity Sewers",
+"Land",
+"Yuriko",
+"Land",
+1,
+""
+],
+[
+"Underground River",
+"Land",
+"Yuriko",
+"Land",
+1,
+""
+],
+[
+"Walker of Secret Ways",
+"Creature",
+"Yuriko",
+"Ninja",
+1,
+""
+],
+[
+"Yuriko, the Tiger's Shadow",
+"Legendary Creature",
+"Yuriko",
+"Commander",
+1,
+""
+],
+[
+"Arcane Signet",
+"Artifact",
+"Wakanda, Arcum, Yuriko, Galadriel, Auntie Ool",
+"Arcum uses one in place of The Holodeck; your 4 copies are all in decks",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Batterskull",
+"Artifact",
+"Wakanda, Galadriel",
+"Wakanda final plays it; your copy is in Galadriel",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Inscription of Abundance",
+"Instant",
+"Wakanda, Galadriel",
+"Wakanda final plays it; your copy is in Galadriel",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Kogla, the Titan Ape",
+"Legendary Creature",
+"Animar, Galadriel",
+"Animar and Galadriel both play it; you have 1",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Phyrexian Metamorph",
+"Artifact Creature",
+"Arcum, Animar, Galadriel",
+"Arcum, Animar and Galadriel all play it; you have 2",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Rapid Hybridization",
+"Instant",
+"Yuriko, Galadriel",
+"Yuriko and Galadriel both play it; you have 1",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Snap",
+"Instant",
+"Yuriko, Galadriel",
+"Yuriko and Galadriel both play it; you have 1",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Swiftfoot Boots",
+"Artifact",
+"Wakanda, Galadriel",
+"Wakanda swaps Greaves for Boots; your copy is in Galadriel",
+1,
+"NEW (added 14 Nov)"
+],
+[
+"Veil of Summer",
+"Instant",
+"Wakanda, Animar, Galadriel",
+"Wakanda final plays it; your 2 copies are in Animar and Galadriel",
+1,
+"NEW (added 14 Nov)"
+]
+]

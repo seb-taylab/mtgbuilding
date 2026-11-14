@@ -1,0 +1,468 @@
+{
+ "final_deck": [
+  "T'Challa, the Black Panther",
+  "Shuri, the Black Panther",
+  "Fireshrieker",
+  "Genji Glove",
+  "Holy Avenger",
+  "Plains",
+  "Colossus Hammer",
+  "Commander's Plate",
+  "Blackblade Reforged",
+  "The Great Mound",
+  "Sword of Fire and Ice",
+  "Adaptive Omnitool",
+  "Tamiyo's Safekeeping",
+  "Vibranium Strike Gauntlets",
+  "Umezawa's Jitte",
+  "Grafted Exoskeleton",
+  "Kaldra Compleat",
+  "Swordsman's Steel",
+  "Bilbo's Ring",
+  "Shadowspear",
+  "Storm, Queen of Wakanda",
+  "Stoneforge Mystic",
+  "Steelshaper's Gift",
+  "Federation Resupply",
+  "Hammer of Nazahn",
+  "Rogue's Passage",
+  "Brightglass Gearhulk",
+  "Aetherflux Reservoir",
+  "Captain America, Liberator",
+  "Puresteel Paladin",
+  "Bast, Panther Goddess",
+  "Ardenn, Intrepid Archaeologist",
+  "Swiftfoot Boots",
+  "Forge Anew",
+  "Forest",
+  "The One Ring",
+  "Sylvan Library",
+  "Hulkbuster Armor",
+  "Mother of Runes",
+  "Giver of Runes",
+  "Chrome Mox",
+  "Flawless Maneuver",
+  "Heroic Intervention",
+  "Clever Concealment",
+  "Silence",
+  "Orim's Chant",
+  "Swords to Plowshares",
+  "Path to Exile",
+  "Dispatch",
+  "Generous Gift",
+  "Beast Within",
+  "Force of Vigor",
+  "Vanquish the Horde",
+  "Reprieve",
+  "Ironsoul Enforcer",
+  "Plains",
+  "Sol Ring",
+  "Arcane Signet",
+  "Talisman of Unity",
+  "Mox Opal",
+  "Birds of Paradise",
+  "Shuri's Fabricator",
+  "Kuldotha Forgemaster",
+  "Avacyn's Pilgrim",
+  "Utopia Sprawl",
+  "Nature's Lore",
+  "Three Visits",
+  "Ancient Den",
+  "Tree of Tales",
+  "Urza's Saga",
+  "Inventors' Fair",
+  "Ancient Tomb",
+  "Boseiju, Who Endures",
+  "Eiganjo, Seat of the Empire",
+  "Brushland",
+  "Temple Garden",
+  "Savannah",
+  "Windswept Heath",
+  "Horizon Canopy",
+  "Sunpetal Grove",
+  "Command Tower",
+  "Lush Portico",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains"
+ ],
+ "pend": [
+  "Ardenn, Intrepid Archaeologist",
+  "Avacyn's Pilgrim",
+  "Clever Concealment",
+  "Fireshrieker",
+  "Reprieve",
+  "Three Visits",
+  "Federation Resupply",
+  "Bilbo's Ring",
+  "Captain America, Liberator",
+  "Forge Anew",
+  "Holy Avenger",
+  "Adaptive Omnitool",
+  "Swordsman's Steel",
+  "Hulkbuster Armor",
+  "Ironsoul Enforcer",
+  "Rogue's Passage",
+  "Sword of Fire and Ice"
+ ],
+ "free": [
+  "Chimil, the Inner Sun",
+  "Veil of Summer",
+  "Batterskull",
+  "Akroma's Will",
+  "Sram, Senior Edificer",
+  "Ranger-Captain of Eos",
+  "Chord of Calling",
+  "Open the Armory",
+  "Nature's Rhythm",
+  "Inscription of Abundance",
+  "Thran Dynamo",
+  "Tezzeret, Cruel Captain",
+  "Mox Amber",
+  "Harmonize",
+  "Conqueror's Flail"
+ ],
+ "screen_base": 71.9,
+ "screen": {
+  "Ardenn, Intrepid Archaeologist": [
+   [
+    72.5,
+    "Nature's Rhythm"
+   ],
+   [
+    71.9,
+    "Harmonize"
+   ],
+   [
+    71.5,
+    "Chord of Calling"
+   ]
+  ],
+  "Avacyn's Pilgrim": [
+   [
+    73.9,
+    "Tezzeret, Cruel Captain"
+   ],
+   [
+    72.9,
+    "Chord of Calling"
+   ],
+   [
+    72.3,
+    "Akroma's Will"
+   ]
+  ],
+  "Clever Concealment": [
+   [
+    72.3,
+    "Chord of Calling"
+   ],
+   [
+    72.1,
+    "Nature's Rhythm"
+   ],
+   [
+    71.3,
+    "Akroma's Will"
+   ]
+  ],
+  "Fireshrieker": [
+   [
+    74.3,
+    "Harmonize"
+   ],
+   [
+    73.6,
+    "Open the Armory"
+   ],
+   [
+    73.2,
+    "Conqueror's Flail"
+   ]
+  ],
+  "Reprieve": [
+   [
+    73.4,
+    "Mox Amber"
+   ],
+   [
+    73.3,
+    "Open the Armory"
+   ],
+   [
+    72.9,
+    "Nature's Rhythm"
+   ]
+  ],
+  "Three Visits": [
+   [
+    72.3,
+    "Chimil, the Inner Sun"
+   ],
+   [
+    72.1,
+    "Open the Armory"
+   ],
+   [
+    71.7,
+    "Nature's Rhythm"
+   ]
+  ],
+  "Federation Resupply": [
+   [
+    70.4,
+    "Harmonize"
+   ],
+   [
+    70.3,
+    "Open the Armory"
+   ],
+   [
+    70.3,
+    "Chord of Calling"
+   ]
+  ],
+  "Bilbo's Ring": [
+   [
+    72.3,
+    "Mox Amber"
+   ],
+   [
+    71.9,
+    "Thran Dynamo"
+   ],
+   [
+    71.9,
+    "Chord of Calling"
+   ]
+  ],
+  "Captain America, Liberator": [
+   [
+    71.3,
+    "Tezzeret, Cruel Captain"
+   ],
+   [
+    70.9,
+    "Harmonize"
+   ],
+   [
+    70.8,
+    "Chord of Calling"
+   ]
+  ],
+  "Forge Anew": [
+   [
+    72.8,
+    "Harmonize"
+   ],
+   [
+    72.7,
+    "Batterskull"
+   ],
+   [
+    72.5,
+    "Open the Armory"
+   ]
+  ],
+  "Holy Avenger": [
+   [
+    74.8,
+    "Nature's Rhythm"
+   ],
+   [
+    73.3,
+    "Tezzeret, Cruel Captain"
+   ],
+   [
+    73.3,
+    "Open the Armory"
+   ]
+  ],
+  "Adaptive Omnitool": [
+   [
+    64.7,
+    "Mox Amber"
+   ],
+   [
+    63.7,
+    "Harmonize"
+   ],
+   [
+    63.5,
+    "Open the Armory"
+   ]
+  ],
+  "Swordsman's Steel": [
+   [
+    70.9,
+    "Nature's Rhythm"
+   ],
+   [
+    70.8,
+    "Mox Amber"
+   ],
+   [
+    70.5,
+    "Thran Dynamo"
+   ]
+  ],
+  "Hulkbuster Armor": [
+   [
+    71.1,
+    "Open the Armory"
+   ],
+   [
+    70.9,
+    "Sram, Senior Edificer"
+   ],
+   [
+    70.3,
+    "Batterskull"
+   ]
+  ],
+  "Ironsoul Enforcer": [
+   [
+    72.6,
+    "Harmonize"
+   ],
+   [
+    72.1,
+    "Thran Dynamo"
+   ],
+   [
+    71.8,
+    "Chord of Calling"
+   ]
+  ],
+  "Rogue's Passage": [
+   [
+    70.3,
+    "Plains"
+   ],
+   [
+    68.6,
+    "Forest"
+   ]
+  ],
+  "Sword of Fire and Ice": [
+   [
+    73.3,
+    "Open the Armory"
+   ],
+   [
+    72.1,
+    "Tezzeret, Cruel Captain"
+   ],
+   [
+    72.1,
+    "Mox Amber"
+   ]
+  ]
+ },
+ "confirm_base": [
+  71.1,
+  79.5
+ ],
+ "confirm": {
+  "Ardenn, Intrepid Archaeologist": {
+   "alt": "Nature's Rhythm",
+   "pod": 0.3,
+   "gold": -0.7
+  },
+  "Avacyn's Pilgrim": {
+   "alt": "Tezzeret, Cruel Captain",
+   "pod": -1.3,
+   "gold": -0.9
+  },
+  "Clever Concealment": {
+   "alt": "Chord of Calling",
+   "pod": 0.9,
+   "gold": -0.7
+  },
+  "Fireshrieker": {
+   "alt": "Harmonize",
+   "pod": -1.3,
+   "gold": 0.0
+  },
+  "Reprieve": {
+   "alt": "Mox Amber",
+   "pod": -0.4,
+   "gold": -1.6
+  },
+  "Three Visits": {
+   "alt": "Chimil, the Inner Sun",
+   "pod": -0.2,
+   "gold": -0.2
+  },
+  "Federation Resupply": {
+   "alt": "Harmonize",
+   "pod": 1.1,
+   "gold": 1.5
+  },
+  "Bilbo's Ring": {
+   "alt": "Mox Amber",
+   "pod": 0.4,
+   "gold": 0.2
+  },
+  "Captain America, Liberator": {
+   "alt": "Tezzeret, Cruel Captain",
+   "pod": 0.6,
+   "gold": -0.1
+  },
+  "Forge Anew": {
+   "alt": "Harmonize",
+   "pod": -0.5,
+   "gold": -0.7
+  },
+  "Holy Avenger": {
+   "alt": "Nature's Rhythm",
+   "pod": -2.1,
+   "gold": -1.0
+  },
+  "Adaptive Omnitool": {
+   "alt": "Mox Amber",
+   "pod": 7.5,
+   "gold": 6.4
+  },
+  "Swordsman's Steel": {
+   "alt": "Nature's Rhythm",
+   "pod": 0.3,
+   "gold": -0.1
+  },
+  "Hulkbuster Armor": {
+   "alt": "Open the Armory",
+   "pod": 1.2,
+   "gold": 0.7
+  },
+  "Ironsoul Enforcer": {
+   "alt": "Harmonize",
+   "pod": 0.4,
+   "gold": -0.8
+  },
+  "Rogue's Passage": {
+   "alt": "Plains",
+   "pod": 2.0,
+   "gold": 0.7
+  },
+  "Sword of Fire and Ice": {
+   "alt": "Open the Armory",
+   "pod": 0.0,
+   "gold": -1.6
+  }
+ }
+}

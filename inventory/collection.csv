@@ -3,7 +3,7 @@ Aberrant Return,1,0,0,precon: Blight Curse
 Academy Ruins,0,1,0,
 Adaptive Omnitool,0,0,1,
 Aether Vial,0,1,0,
-Aetherflux Reservoir,0,1,1,
+Aetherflux Reservoir,0,1,0,
 Agatha's Soul Cauldron,0,1,0,
 Akroma's Memorial,0,0,1,
 Akroma's Will,0,1,0,
@@ -20,12 +20,12 @@ Apex Devastator,0,0,1,
 Aphetto Alchemist,0,1,0,
 Arbor Elf,1,1,0,precon: Elven Council
 Arcane Denial,0,0,1,
-Arcane Signet,3,1,0,precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
+Arcane Signet,3,1,1,precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
 Archfiend of Ifnir,1,0,0,precon: Blight Curse
 Archivist of Oghma,0,1,0,
 Archon of Emeria,0,1,0,
 Arcum Dagsson,0,1,0,
-"Ardenn, Intrepid Archaeologist",0,1,1,
+"Ardenn, Intrepid Archaeologist",0,0,0,"not printed (Seb, 9 Nov) — batch 2 only"
 Arena of Glory,0,1,0,
 Argothian Elder,0,1,0,
 Arid Archway,0,1,0,
@@ -39,7 +39,7 @@ Assassin's Trophy,1,0,0,precon: Blight Curse
 Augur of Autumn,0,1,0,
 "Auntie Ool, Cursewretch",1,0,0,precon: Blight Curse
 Auratouched Mage,0,1,0,
-Avacyn's Pilgrim,0,0,1,
+Avacyn's Pilgrim,0,0,0,
 Aven Interrupter,0,1,0,
 Aven Mindcensor,0,1,0,
 Avenger of Zendikar,0,0,1,
@@ -48,14 +48,14 @@ Badlands,0,1,0,
 Baleful Strix,0,0,1,
 Barkform Harvester,0,1,0,
 Basalt Monolith,0,2,0,
-"Bast, Panther Goddess",1,0,1,precon: Wakanda Forever
+"Bast, Panther Goddess",1,0,0,precon: Wakanda Forever
 Battered Golem,0,1,0,
-Batterskull,0,1,0,
+Batterskull,0,1,1,
 Bayou,1,0,0,own (Staples (any deck))
 Beast Whisperer,0,0,1,
 Beast Within,2,0,1,precon: Elven Council; precon: Wakanda Forever
 Beastrider Vanguard,0,1,0,
-Bilbo's Ring,0,0,1,
+Bilbo's Ring,0,0,0,
 Binding the Old Gods,1,0,0,precon: Blight Curse
 Birds of Paradise,2,0,0,own (Ashaya); precon: Wakanda Forever
 Biting-Palm Ninja,0,0,1,
@@ -67,7 +67,7 @@ Blade Historian,0,1,0,
 Blinkmoth Nexus,0,1,0,
 Blood Crypt,0,1,0,
 Bloodfire Dwarf,0,1,0,
-Bloodstained Mire,0,3,1,
+Bloodstained Mire,0,3,0,
 Bloombrute,1,0,0,own (Wakanda)
 Blooming Marsh,0,1,0,
 Blossoming Tortoise,0,1,0,
@@ -89,7 +89,7 @@ Candelabra of Tawnos,0,1,0,
 Canopy Vista,1,0,0,precon: Wakanda Forever
 Canyon Slough,1,0,0,precon: Blight Curse
 Captain America's Motorcycle,0,1,0,
-"Captain America, Liberator",0,0,1,
+"Captain America, Liberator",0,0,0,
 Captain Jean-Luc Picard,0,0,1,
 Carnifex Demon,1,0,0,precon: Blight Curse
 Carpet of Flowers,0,1,0,
@@ -113,7 +113,7 @@ Citanul Flute,0,1,0,
 City of Brass,1,0,0,own (Winota)
 City of Traitors,0,3,0,
 Clarion Conqueror,0,1,0,
-Clever Concealment,0,0,1,
+Clever Concealment,0,0,0,
 Clifftop Retreat,0,1,0,
 Cloak and Phaser,0,0,1,
 Clock of Omens,0,2,0,
@@ -239,7 +239,7 @@ Farhaven Elf,1,0,0,precon: Elven Council
 Fatal Push,0,0,1,
 Fauna Shaman,0,1,0,
 Federation Probe,1,0,0,
-Federation Resupply,0,0,1,
+Federation Resupply,0,0,0,
 Fellwar Stone,0,1,0,
 "Ferrafor, Young Yew",1,0,0,precon: Blight Curse
 Festering Thicket,1,0,0,precon: Blight Curse
@@ -252,11 +252,11 @@ Filigree Sages,0,1,0,
 Finale of Devastation,0,2,0,
 Firdoch Core,0,1,0,
 Fire Covenant,1,0,0,precon: Blight Curse
-Fireshrieker,0,0,1,
+Fireshrieker,0,0,0,
 Flare of Duplication,0,1,0,
 Flawless Maneuver,0,1,1,
 Fleecemane Lion,1,0,0,precon: Wakanda Forever
-Fleet Captain Christopher Pike,0,0,1,
+Fleet Captain Christopher Pike,0,0,0,
 Flooded Grove,1,0,0,precon: Elven Council
 Flooded Strand,1,2,0,own (Staples (any deck))
 Flourishing Defenses,1,0,0,precon: Blight Curse
@@ -267,7 +267,7 @@ Force of Negation,1,1,0,own (Iron Man)
 Force of Vigor,0,1,0,
 Force of Will,1,1,0,own (Iron Man)
 Forest,33,0,0,precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
-Forge Anew,0,0,1,
+Forge Anew,0,0,0,
 Formidable Speaker,0,1,0,
 Fortified Village,1,0,0,precon: Wakanda Forever
 "Fíli and Kíli, Joyous",0,1,0,
@@ -333,13 +333,13 @@ High-Speed Hoverbike,0,1,0,
 Hinterland Harbor,1,1,0,precon: Elven Council
 Hoarder's Greed,1,0,0,precon: Blight Curse
 Holdout Settlement,0,1,0,
-Holy Avenger,0,0,1,
+Holy Avenger,0,0,0,
 Hope Tender,0,1,0,
 Hope of Ghirapur,0,0,1,
 Horizon Canopy,0,1,0,
 Hornet Queen,1,0,0,precon: Elven Council
 Howlsquad Heavy,0,1,0,
-Hulkbuster Armor,0,0,1,
+Hulkbuster Armor,0,0,0,
 Hydroid Krasis,0,0,1,
 Idol of Oblivion,0,1,0,
 Ifnir Deadlands,1,0,0,precon: Blight Curse
@@ -351,21 +351,21 @@ Infernal Grasp,1,0,1,precon: Blight Curse
 Ingenious Infiltrator,0,0,1,
 Ingenious Smith,1,0,0,precon: Wakanda Forever
 Inkmoth Nexus,0,1,0,
-Inscription of Abundance,1,0,0,precon: Elven Council
+Inscription of Abundance,1,0,1,precon: Elven Council
 Inspiring Vantage,0,1,0,
 Into the Flood Maw,0,2,0,
 Invasion Submersible,0,1,0,
 "Invasion of Ikoria // Zilortha, Apex of Ikoria",0,1,0,
 Inventors' Fair,0,3,0,
 "Iron Man, Titan of Innovation",0,1,0,
-Ironsoul Enforcer,0,0,1,
+Ironsoul Enforcer,0,0,0,
 Island,11,0,0,precon: Elven Council
 Isochron Scepter,1,1,0,own (Wakanda)
 Isolated Chapel,0,1,0,
 Izzet Signet,0,1,0,
 Jeska's Will,0,1,0,
 Kaito Shizuki,0,0,1,
-Kaldra Compleat,0,1,1,
+Kaldra Compleat,0,1,0,
 Karn's Bastion,1,0,0,own (Wakanda)
 Karplusan Forest,0,0,1,
 "Kavaron, Memorial World",0,1,0,
@@ -378,8 +378,8 @@ King Solomon's Frogs,1,0,0,precon: Wakanda Forever
 Knowledge Pool,0,1,0,
 Knuckles the Echidna,0,1,0,
 Kodama of the East Tree,0,2,0,
-"Kogla, the Titan Ape",0,1,0,
-Kor Outfitter,0,0,1,
+"Kogla, the Titan Ape",0,1,1,
+Kor Outfitter,0,0,0,
 Krark-Clan Ironworks,0,1,0,
 Kuldotha Forgemaster,0,1,0,
 Kulrath Knight,1,0,0,precon: Blight Curse
@@ -397,7 +397,7 @@ Liberated Dwarf,0,1,0,
 "Liberator, Urza's Battlethopter",0,1,0,
 Lifecraft Engine,0,1,0,
 Lightning Bolt,0,2,0,
-Lightning Greaves,2,1,1,own (Wakanda); precon: Elven Council
+Lightning Greaves,2,1,0,own (Wakanda); precon: Elven Council
 Lignify,1,0,0,precon: Elven Council
 "Liliana, Death Wielder",1,0,0,precon: Blight Curse
 Lim-Dûl's Vault,0,0,1,
@@ -428,7 +428,7 @@ Mana Vault,1,4,0,own (Magda); own (Wakanda)
 Manakin,0,1,0,
 Manifold Key,0,1,0,
 March of Swirling Mist,0,1,0,
-Marsh Flats,1,1,1,own (Staples (any deck))
+Marsh Flats,1,1,0,own (Staples (any deck))
 Martial Coup,1,0,0,precon: Wakanda Forever
 "Marvin, Murderous Mimic",0,1,0,
 Maskwood Nexus,0,1,0,
@@ -488,7 +488,7 @@ Nature's Rhythm,0,1,0,
 Necroskitter,1,0,0,precon: Blight Curse
 Needleverge Pathway // Pillarverge Pathway,0,1,0,
 Nesting Grounds,1,0,0,precon: Blight Curse
-Nettlecyst,0,1,1,
+Nettlecyst,0,1,0,
 Nevinyrral's Disk,0,1,0,
 Nexus of Becoming,0,1,0,
 Night's Whisper,1,0,0,precon: Blight Curse
@@ -515,7 +515,7 @@ Pact of Negation,1,1,0,own (Iron Man)
 "Padeem, Consul of Innovation",0,1,0,
 Painful Truths,1,0,0,precon: Blight Curse
 Palace Jailer,1,0,0,precon: Wakanda Forever
-Palladium Myr,0,0,1,
+Palladium Myr,0,0,0,
 Panther Habit,1,0,0,precon: Wakanda Forever
 Panther Robot,1,0,0,precon: Wakanda Forever
 Paradise Druid,1,0,0,precon: Elven Council
@@ -524,12 +524,12 @@ Path to Exile,0,2,0,
 Persist,1,0,0,precon: Blight Curse
 Peter Parker's Camera,0,2,0,
 "Phelia, Exuberant Shepherd",0,1,0,
-Phyrexian Metamorph,0,2,0,
+Phyrexian Metamorph,0,2,1,
 Phyrexian Revoker,0,1,0,
 Phyrexian Walker,0,1,1,
 Pinnacle Monk // Mystic Peak,0,1,0,
 Pithing Needle,0,1,0,
-Plague Myr,0,0,1,
+Plague Myr,0,0,0,
 Plains,12,0,0,precon: Wakanda Forever
 Plateau,0,2,0,
 Plea for Power,1,0,0,precon: Elven Council
@@ -561,7 +561,7 @@ Rakdos Carnarium,1,0,0,precon: Blight Curse
 Rampant Growth,1,0,0,precon: Elven Council
 Ranger-Captain of Eos,0,2,0,
 "Raph & Leo, Sibling Rivals",0,1,0,
-Rapid Hybridization,0,1,0,
+Rapid Hybridization,0,1,1,
 Rattleclaw Mystic,0,0,1,
 Razorverge Thicket,2,0,0,own (Staples (any deck)); precon: Wakanda Forever
 Realm Seekers,1,0,0,precon: Elven Council
@@ -574,7 +574,7 @@ Regal Force,0,1,0,
 Rejuvenating Springs,1,1,0,precon: Elven Council
 Relic of Legends,0,1,0,
 Remote Farm,0,1,0,
-Reprieve,0,0,1,
+Reprieve,0,0,0,
 Repurposing Bay,0,2,0,
 Reshape,0,1,0,
 Rest in Peace,0,1,0,
@@ -605,7 +605,7 @@ Savannah,1,0,0,own (Staples (any deck)); own (Wakanda)
 Scalding Tarn,0,2,0,
 Scattered Groves,1,0,0,precon: Wakanda Forever
 Scavenger Grounds,1,0,0,precon: Wakanda Forever
-"Scotty, Chief Engineer",0,0,1,
+"Scotty, Chief Engineer",0,0,0,
 Scour for Scrap,0,1,0,
 Scourglass,1,0,0,precon: Wakanda Forever
 Scrubland,1,0,0,own (Staples (any deck))
@@ -618,7 +618,7 @@ Seat of the Synod,0,2,0,
 Seeds of Renewal,1,0,0,precon: Elven Council
 Selfless Spirit,0,1,0,
 "Selvala, Heart of the Wilds",0,1,0,
-Sensei's Divining Top,1,1,1,own (Wakanda)
+Sensei's Divining Top,1,1,0,own (Wakanda)
 Serra Ascendant,0,1,0,
 Sewer-veillance Cam,0,2,0,
 Shadowspear,0,1,0,
@@ -648,7 +648,7 @@ Skinrender,1,0,0,precon: Blight Curse
 Slither Blade,0,0,1,
 Smoldering Marsh,1,0,0,precon: Blight Curse
 Smothering Tithe,1,0,0,own (Wakanda)
-Snap,0,1,0,
+Snap,0,1,1,
 Snuff Out,0,0,1,
 "Sokenzan, Crucible of Defiance",0,1,0,
 Sol Ring,4,4,0,own (Magda); precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
@@ -665,7 +665,7 @@ Spectral Sailor,0,0,1,
 Spellskite,0,1,0,
 Spire Garden,0,1,0,
 Spire of Industry,0,1,0,
-Spirebluff Canal,0,1,1,
+Spirebluff Canal,0,1,0,
 Spirit of the Labyrinth,0,1,0,
 Springheart Nantuko,0,1,0,
 Springleaf Drum,0,2,0,
@@ -694,12 +694,12 @@ Survival of the Fittest,0,1,0,
 Survivors' Encampment,0,1,0,
 Swamp,8,0,0,precon: Blight Curse
 Swan Song,2,1,0,own (Iron Man); precon: Elven Council
-Swiftfoot Boots,0,1,0,
+Swiftfoot Boots,0,1,1,
 Sword of Feast and Famine,0,1,0,
-Sword of Fire and Ice,0,1,1,
+Sword of Fire and Ice,0,1,0,
 Sword of the Animist,1,0,0,precon: Wakanda Forever
 Swords to Plowshares,1,1,0,own (Wakanda)
-Swordsman's Steel,0,0,1,
+Swordsman's Steel,0,0,0,
 Sylvan Library,1,1,0,own (Wakanda)
 Sylvan Offering,1,0,0,precon: Elven Council
 Sylvan Safekeeper,0,1,0,
@@ -729,7 +729,7 @@ Tezzeret the Seeker,0,1,0,
 The Arkenstone // Seek the Heart,1,0,0,own (Wakanda)
 The Cabbage Merchant,0,1,0,
 The Great Mound,1,0,0,precon: Wakanda Forever
-The Holodeck,0,0,1,
+The Holodeck,0,0,0,
 The Immortal Sun,0,1,0,
 The Mycosynth Gardens,0,1,0,
 The One Ring,0,3,0,
@@ -744,7 +744,7 @@ Thousand-Year Elixir,0,1,0,
 Thragtusk,0,0,1,
 Thran Dynamo,1,0,0,precon: Wakanda Forever
 Three Tree Mascot,0,1,0,
-Three Visits,0,0,1,
+Three Visits,0,0,0,
 Throat Slitter,0,0,1,
 Throne of the High City,1,0,0,precon: Wakanda Forever
 Thundering Falls,0,1,0,
@@ -794,9 +794,9 @@ Valorous Stance,1,0,0,precon: Wakanda Forever
 Vanquish the Horde,1,0,0,precon: Wakanda Forever
 Vault of Champions,0,1,0,
 Vedalken Orrery,0,1,0,
-Veil of Summer,1,1,0,own (Wakanda)
+Veil of Summer,1,1,1,own (Wakanda)
 "Venser, Shaper Savant",0,0,1,
-Verdant Catacombs,1,1,1,own (Staples (any deck))
+Verdant Catacombs,1,1,0,own (Staples (any deck))
 Vernal Fen,1,0,0,precon: Blight Curse
 Vesuva,0,1,0,
 Vexing Bauble,0,3,0,

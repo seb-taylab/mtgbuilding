@@ -1,0 +1,296 @@
+{
+ "base": [
+  74.63333333333333,
+  24.65
+ ],
+ "screen": {
+  "Akroma's Memorial": [
+   [
+    89.1,
+    "Arcane Signet"
+   ],
+   [
+    88.1,
+    "Roaming Throne"
+   ],
+   [
+    88.0,
+    "Lavaspur Boots"
+   ]
+  ],
+  "Command Chair": [
+   [
+    97.1,
+    "Dream's Grip"
+   ],
+   [
+    96.1,
+    "Panther Robot"
+   ],
+   [
+    95.7,
+    "Thought Vessel"
+   ]
+  ],
+  "Counterspell": [
+   [
+    102.6,
+    "BLANK"
+   ],
+   [
+    101.5,
+    "Arcane Signet"
+   ],
+   [
+    101.4,
+    "Aphetto Alchemist"
+   ]
+  ],
+  "Fleet Captain Christopher Pike": [
+   [
+    102.3,
+    "Barkform Harvester"
+   ],
+   [
+    101.1,
+    "Panther Robot"
+   ],
+   [
+    100.7,
+    "Aphetto Alchemist"
+   ]
+  ],
+  "Memnite": [
+   [
+    100.5,
+    "Cybernetic Specialist"
+   ],
+   [
+    98.7,
+    "Battered Golem"
+   ],
+   [
+    98.6,
+    "Barkform Harvester"
+   ]
+  ],
+  "Myr Battlesphere": [
+   [
+    97.1,
+    "Aphetto Alchemist"
+   ],
+   [
+    96.4,
+    "Thought Vessel"
+   ],
+   [
+    95.3,
+    "Lavaspur Boots"
+   ]
+  ],
+  "Ornithopter": [
+   [
+    99.8,
+    "Panther Robot"
+   ],
+   [
+    99.5,
+    "Thought Vessel"
+   ],
+   [
+    98.1,
+    "Lavaspur Boots"
+   ]
+  ],
+  "Palladium Myr": [
+   [
+    101.4,
+    "Panther Robot"
+   ],
+   [
+    100.5,
+    "Aphetto Alchemist"
+   ],
+   [
+    99.2,
+    "Battered Golem"
+   ]
+  ],
+  "Phyrexian Walker": [
+   [
+    99.8,
+    "Dream's Grip"
+   ],
+   [
+    99.8,
+    "Colossal Whale"
+   ],
+   [
+    98.3,
+    "Panther Robot"
+   ]
+  ],
+  "Plague Myr": [
+   [
+    100.5,
+    "Cybernetic Specialist"
+   ],
+   [
+    100.0,
+    "Voltaic Key"
+   ],
+   [
+    100.0,
+    "Panther Robot"
+   ]
+  ],
+  "Retrofitter Foundry": [
+   [
+    89.7,
+    "Battered Golem"
+   ],
+   [
+    89.2,
+    "Barkform Harvester"
+   ],
+   [
+    89.0,
+    "Voltaic Key"
+   ]
+  ],
+  "Scotty, Chief Engineer": [
+   [
+    102.1,
+    "Colossal Whale"
+   ],
+   [
+    101.5,
+    "Cybernetic Specialist"
+   ],
+   [
+    100.9,
+    "Thought Vessel"
+   ]
+  ],
+  "The Holodeck": [
+   [
+    103.6,
+    "Arcane Signet"
+   ],
+   [
+    101.7,
+    "Thought Vessel"
+   ],
+   [
+    100.5,
+    "Meteor Golem"
+   ]
+  ],
+  "Nettlecyst": [
+   [
+    79.1,
+    "Barkform Harvester"
+   ],
+   [
+    78.0,
+    "Battered Golem"
+   ],
+   [
+    77.5,
+    "Federation Probe"
+   ]
+  ]
+ },
+ "confirm": {
+  "Akroma's Memorial": {
+   "alt": "Arcane Signet",
+   "disrupt": 7.5,
+   "no_synth": 3.9
+  },
+  "Command Chair": {
+   "alt": "Dream's Grip",
+   "disrupt": 3.1,
+   "no_synth": 4.1
+  },
+  "Counterspell": {
+   "alt": "BLANK",
+   "disrupt": 1.2,
+   "no_synth": 0.7
+  },
+  "Fleet Captain Christopher Pike": {
+   "alt": "Barkform Harvester",
+   "disrupt": -0.8,
+   "no_synth": 0.3
+  },
+  "Memnite": {
+   "alt": "Cybernetic Specialist",
+   "disrupt": 3.4,
+   "no_synth": 1.0
+  },
+  "Myr Battlesphere": {
+   "alt": "Aphetto Alchemist",
+   "disrupt": 1.7,
+   "no_synth": 4.4
+  },
+  "Ornithopter": {
+   "alt": "Panther Robot",
+   "disrupt": 2.9,
+   "no_synth": -0.1
+  },
+  "Palladium Myr": {
+   "alt": "Panther Robot",
+   "disrupt": -0.1,
+   "no_synth": -0.4
+  },
+  "Phyrexian Walker": {
+   "alt": "Dream's Grip",
+   "disrupt": 1.9,
+   "no_synth": 1.1
+  },
+  "Plague Myr": {
+   "alt": "Cybernetic Specialist",
+   "disrupt": 1.3,
+   "no_synth": 0.8
+  },
+  "Retrofitter Foundry": {
+   "alt": "Battered Golem",
+   "disrupt": 3.0,
+   "no_synth": 9.4
+  },
+  "Scotty, Chief Engineer": {
+   "alt": "Colossal Whale",
+   "disrupt": 0.2,
+   "no_synth": 0.7
+  },
+  "The Holodeck": {
+   "alt": "Arcane Signet",
+   "disrupt": -1.1,
+   "no_synth": -0.4
+  },
+  "Nettlecyst": {
+   "alt": "Barkform Harvester",
+   "disrupt": 1.9,
+   "no_synth": 20.7
+  }
+ },
+ "free": [
+  "Aphetto Alchemist",
+  "Arcane Signet",
+  "Barkform Harvester",
+  "Battered Golem",
+  "Colossal Whale",
+  "Cybernetic Specialist",
+  "Dream's Grip",
+  "Federation Probe",
+  "Grim Poppet",
+  "Lavaspur Boots",
+  "Meteor Golem",
+  "Panther Robot",
+  "Roaming Throne",
+  "Sink into Stupor",
+  "Thought Vessel",
+  "Thousand-Year Elixir",
+  "Voltaic Key",
+  "BLANK"
+ ]
+}

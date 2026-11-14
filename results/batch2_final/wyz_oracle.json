@@ -1,0 +1,1358 @@
+{
+"Animar, Soul of Elements": {
+"mc": "{G}{U}{R}",
+"type": "Legendary Creature \u2014 Elemental",
+"text": "Protection from white and from black\nWhenever you cast a creature spell, put a +1/+1 counter on Animar.\nCreature spells you cast cost {1} less to cast for each +1/+1 counter on Animar.",
+"pt": [
+"1",
+"1"
+],
+"usd": "27.34",
+"set": "2x2",
+"rel": "2022-07-08"
+},
+"Apex Devastator": {
+"mc": "{8}{G}{G}",
+"type": "Creature \u2014 Chimera Hydra",
+"text": "Cascade, cascade, cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Multiple instances of cascade each trigger separately.)",
+"pt": [
+"10",
+"10"
+],
+"usd": "8.20",
+"set": "cmr",
+"rel": "2020-11-20"
+},
+"Arcane Denial": {
+"mc": "{1}{U}",
+"type": "Instant",
+"text": "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\nYou draw a card at the beginning of the next turn's upkeep.",
+"pt": [
+null,
+null
+],
+"usd": "3.23",
+"set": "msc",
+"rel": "2026-06-26"
+},
+"Armus, Skin of Evil": {
+"mc": "{5}{B}{B}",
+"type": "Legendary Creature \u2014 Ooze Horror",
+"text": "Menace\nAt the beginning of your end step, target opponent discards two cards.\n{2}{B}, Discard this card: Target creature gets -4/-4 until end of turn.",
+"pt": [
+"6",
+"6"
+],
+"usd": "0.23",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Avenger of Zendikar": {
+"mc": "{5}{G}{G}",
+"type": "Creature \u2014 Elemental",
+"text": "When this creature enters, create a 0/1 green Plant creature token for each land you control.\nLandfall \u2014 Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+"pt": [
+"5",
+"5"
+],
+"usd": "0.60",
+"set": "ecc",
+"rel": "2026-01-23"
+},
+"Baleful Strix": {
+"mc": "{U}{B}",
+"type": "Artifact Creature \u2014 Bird",
+"text": "Flying, deathtouch\nWhen this creature enters, draw a card.",
+"pt": [
+"1",
+"1"
+],
+"usd": "7.34",
+"set": "otc",
+"rel": "2024-04-19"
+},
+"Beast Whisperer": {
+"mc": "{2}{G}{G}",
+"type": "Creature \u2014 Elf Druid",
+"text": "Whenever you cast a creature spell, draw a card.",
+"pt": [
+"2",
+"3"
+],
+"usd": "9.66",
+"set": "clu",
+"rel": "2024-02-23"
+},
+"Beast Within": {
+"mc": "{2}{G}",
+"type": "Instant",
+"text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+"pt": [
+null,
+null
+],
+"usd": "0.25",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Biting-Palm Ninja": {
+"mc": "{2}{B}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {2}{B}\nThis creature enters with a menace counter on it.\nWhenever this creature deals combat damage to a player, you may remove a menace counter from it. When you do, that player reveals their hand and you choose a nonland card from it. Exile that card.",
+"pt": [
+"3",
+"3"
+],
+"usd": "0.37",
+"set": "neo",
+"rel": "2022-02-18"
+},
+"Bloodstained Mire": {
+"mc": "",
+"type": "Land",
+"text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+"pt": [
+null,
+null
+],
+"usd": "20.42",
+"set": "mh3",
+"rel": "2024-06-14"
+},
+"Botanical Sanctum": {
+"mc": "",
+"type": "Land",
+"text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {G} or {U}.",
+"pt": [
+null,
+null
+],
+"usd": "1.98",
+"set": "otj",
+"rel": "2024-04-19"
+},
+"Brainstorm": {
+"mc": "{U}",
+"type": "Instant",
+"text": "Draw three cards, then put two cards from your hand on top of your library in any order.",
+"pt": [
+null,
+null
+],
+"usd": "0.29",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Brazen Borrower // Petty Theft": {
+"mc": "{1}{U}{U} // {1}{U}",
+"type": "Creature \u2014 Faerie Rogue // Instant \u2014 Adventure",
+"text": "Flash\nFlying\nThis creature can block only creatures with flying. // Return target nonland permanent an opponent controls to its owner's hand.",
+"pt": [
+"3",
+"1"
+],
+"usd": "0.50",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Breeding Pool": {
+"mc": "",
+"type": "Land \u2014 Forest Island",
+"text": "({T}: Add {G} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+"pt": [
+null,
+null
+],
+"usd": "5.49",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Captain Jean-Luc Picard": {
+"mc": "{2}{W}",
+"type": "Legendary Creature \u2014 Human Officer",
+"text": "Other creatures you control get +1/+1.\nWhenever you cast a creature or Spacecraft spell, create a 1/1 red Officer creature token.\nTap seven untapped Officers you control: Search your library for a Spacecraft card, put it onto the battlefield with seven charge counters on it, then shuffle.",
+"pt": [
+"2",
+"3"
+],
+"usd": "8.26",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Changeling Outcast": {
+"mc": "{B}",
+"type": "Creature \u2014 Shapeshifter",
+"text": "Changeling (This card is every creature type.)\nThis creature can't block and can't be blocked.",
+"pt": [
+"1",
+"1"
+],
+"usd": "2.46",
+"set": "otc",
+"rel": "2024-04-19"
+},
+"Cloak and Phaser": {
+"mc": "{8}{U}",
+"type": "Sorcery",
+"text": "Strange new worlds \u2014 This spell costs {X} less to cast, where X is the number of differently named lands you control.\nCreate two 2/2 black Romulan creature tokens. Draw two cards, then discard a card.",
+"pt": [
+null,
+null
+],
+"usd": "0.14",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Coiling Oracle": {
+"mc": "{G}{U}",
+"type": "Creature \u2014 Snake Elf Druid",
+"text": "When this creature enters, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.25",
+"set": "rvr",
+"rel": "2024-01-12"
+},
+"Command Tower": {
+"mc": "",
+"type": "Land",
+"text": "{T}: Add one mana of any color in your commander's color identity.",
+"pt": [
+null,
+null
+],
+"usd": "0.28",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Commit // Memory": {
+"mc": "{3}{U} // {4}{U}{U}",
+"type": "Instant // Sorcery",
+"text": "Put target spell or nonland permanent into its owner's library second from the top. // Aftermath (Cast this spell only from your graveyard. Then exile it.)\nEach player shuffles their hand and graveyard into their library, then draws seven cards.",
+"pt": [
+null,
+null
+],
+"usd": "0.36",
+"set": "lcc",
+"rel": "2023-11-17"
+},
+"Consider": {
+"mc": "{U}",
+"type": "Instant",
+"text": "Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\nDraw a card.",
+"pt": [
+null,
+null
+],
+"usd": "0.34",
+"set": "tle",
+"rel": "2025-11-21"
+},
+"Counterspell": {
+"mc": "{U}{U}",
+"type": "Instant",
+"text": "Counter target spell.",
+"pt": [
+null,
+null
+],
+"usd": "3.99",
+"set": "dsc",
+"rel": "2024-09-27"
+},
+"Dauthi Voidwalker": {
+"mc": "{B}{B}",
+"type": "Creature \u2014 Dauthi Rogue",
+"text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nIf a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.\n{T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play it this turn without paying its mana cost.",
+"pt": [
+"3",
+"2"
+],
+"usd": "6.02",
+"set": "tdc",
+"rel": "2025-04-11"
+},
+"Deadly Rollick": {
+"mc": "{3}{B}",
+"type": "Instant",
+"text": "If you control a commander, you may cast this spell without paying its mana cost.\nExile target creature.",
+"pt": [
+null,
+null
+],
+"usd": "28.34",
+"set": "cmm",
+"rel": "2023-08-04"
+},
+"Dig Through Time": {
+"mc": "{6}{U}{U}",
+"type": "Instant",
+"text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nLook at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+"pt": [
+null,
+null
+],
+"usd": "0.31",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Dimir Signet": {
+"mc": "{2}",
+"type": "Artifact",
+"text": "{1}, {T}: Add {U}{B}.",
+"pt": [
+null,
+null
+],
+"usd": "0.43",
+"set": "frc",
+"rel": "2026-10-02"
+},
+"Dokuchi Silencer": {
+"mc": "{1}{B}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {1}{B} ({1}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may discard a creature card. When you do, destroy target creature or planeswalker that player controls.",
+"pt": [
+"2",
+"1"
+],
+"usd": "0.29",
+"set": "neo",
+"rel": "2022-02-18"
+},
+"Etali, Primal Conqueror // Etali, Primal Sickness": {
+"mc": "{5}{R}{R}",
+"type": "Legendary Creature \u2014 Elder Dinosaur // Legendary Creature \u2014 Phyrexian Elder Dinosaur",
+"text": "Trample\nWhen Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs.\n{9}{G/P}: Transform Etali. Activate only as a sorcery. // Trample, indestructible\nWhenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)",
+"pt": [
+null,
+null
+],
+"usd": "29.80",
+"set": "mom",
+"rel": "2023-04-21"
+},
+"Fabled Passage": {
+"mc": "",
+"type": "Land",
+"text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+"pt": [
+null,
+null
+],
+"usd": "0.35",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Faerie Mastermind": {
+"mc": "{1}{U}",
+"type": "Creature \u2014 Faerie Rogue",
+"text": "Flash\nFlying\nWhenever an opponent draws their second card each turn, you draw a card.\n{3}{U}: Each player draws a card.",
+"pt": [
+"2",
+"1"
+],
+"usd": "12.52",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Faerie Seer": {
+"mc": "{U}",
+"type": "Creature \u2014 Faerie Wizard",
+"text": "Flying\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.42",
+"set": "j25",
+"rel": "2024-11-15"
+},
+"Fallen Shinobi": {
+"mc": "{3}{U}{B}",
+"type": "Creature \u2014 Zombie Ninja",
+"text": "Ninjutsu {2}{U}{B} ({2}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, that player exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana costs.",
+"pt": [
+"5",
+"4"
+],
+"usd": "7.24",
+"set": "otc",
+"rel": "2024-04-19"
+},
+"Fatal Push": {
+"mc": "{B}",
+"type": "Instant",
+"text": "Destroy target creature if it has mana value 2 or less.\nRevolt \u2014 Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn.",
+"pt": [
+null,
+null
+],
+"usd": "0.88",
+"set": "2xm",
+"rel": "2020-08-07"
+},
+"Fierce Empath": {
+"mc": "{2}{G}",
+"type": "Creature \u2014 Elf",
+"text": "When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.14",
+"set": "fdn",
+"rel": "2024-11-15"
+},
+"Flawless Maneuver": {
+"mc": "{2}{W}",
+"type": "Instant",
+"text": "If you control a commander, you may cast this spell without paying its mana cost.\nCreatures you control gain indestructible until end of turn.",
+"pt": [
+null,
+null
+],
+"usd": "7.75",
+"set": "frc",
+"rel": "2026-10-02"
+},
+"Garruk's Uprising": {
+"mc": "{2}{G}",
+"type": "Enchantment",
+"text": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.\nCreatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever a creature you control with power 4 or greater enters, draw a card.",
+"pt": [
+null,
+null
+],
+"usd": "0.57",
+"set": "ecc",
+"rel": "2026-01-23"
+},
+"Gingerbrute": {
+"mc": "{1}",
+"type": "Artifact Creature \u2014 Food Golem",
+"text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\n{1}: This creature can't be blocked this turn except by creatures with haste.\n{2}, {T}, Sacrifice this creature: You gain 3 life.",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.35",
+"set": "j25",
+"rel": "2024-11-15"
+},
+"Goblin Rabblemaster": {
+"mc": "{2}{R}",
+"type": "Creature \u2014 Goblin Warrior",
+"text": "Other Goblin creatures you control attack each combat if able.\nAt the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste.\nWhenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Goblin.",
+"pt": [
+"2",
+"2"
+],
+"usd": "0.69",
+"set": "j25",
+"rel": "2024-11-15"
+},
+"Guardian Project": {
+"mc": "{3}{G}",
+"type": "Enchantment",
+"text": "Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card.",
+"pt": [
+null,
+null
+],
+"usd": "3.18",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Gul Dukat, Colonial Prefect": {
+"mc": "{4}{B}{B}{B}",
+"type": "Legendary Creature \u2014 Cardassian Rogue",
+"text": "Menace\nAt the beginning of each end step, each opponent loses life equal to the life that player lost this turn. You gain life equal to the life lost this way. (Damage causes loss of life.)",
+"pt": [
+"6",
+"6"
+],
+"usd": "1.34",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Gurmag Angler": {
+"mc": "{6}{B}",
+"type": "Creature \u2014 Zombie Fish",
+"text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)",
+"pt": [
+"5",
+"5"
+],
+"usd": "0.25",
+"set": "uma",
+"rel": "2018-12-07"
+},
+"Gush": {
+"mc": "{4}{U}",
+"type": "Instant",
+"text": "You may return two Islands you control to their owner's hand rather than pay this spell's mana cost.\nDraw two cards.",
+"pt": [
+null,
+null
+],
+"usd": "3.73",
+"set": "jvc",
+"rel": "2014-12-05"
+},
+"Heroic Intervention": {
+"mc": "{1}{G}",
+"type": "Instant",
+"text": "Permanents you control gain hexproof and indestructible until end of turn.",
+"pt": [
+null,
+null
+],
+"usd": "6.98",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Higure, the Still Wind": {
+"mc": "{3}{U}{U}",
+"type": "Legendary Creature \u2014 Human Ninja",
+"text": "Ninjutsu {2}{U}{U} ({2}{U}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever Higure deals combat damage to a player, you may search your library for a Ninja card, reveal it, put it into your hand, then shuffle.\n{2}: Target Ninja creature can't be blocked this turn.",
+"pt": [
+"3",
+"4"
+],
+"usd": "15.38",
+"set": "pca",
+"rel": "2016-11-25"
+},
+"Hope of Ghirapur": {
+"mc": "{1}",
+"type": "Legendary Artifact Creature \u2014 Thopter",
+"text": "Flying\nSacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+"pt": [
+"1",
+"1"
+],
+"usd": "2.14",
+"set": "aer",
+"rel": "2017-01-20"
+},
+"Hydroid Krasis": {
+"mc": "{X}{G}{U}",
+"type": "Creature \u2014 Jellyfish Hydra Beast",
+"text": "When you cast this spell, you gain half X life and draw half X cards. Round down each time.\nFlying, trample\nThis creature enters with X +1/+1 counters on it.",
+"pt": [
+"0",
+"0"
+],
+"usd": "0.33",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Imperial Recruiter": {
+"mc": "{2}{R}",
+"type": "Creature \u2014 Human Advisor",
+"text": "When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.",
+"pt": [
+"1",
+"1"
+],
+"usd": "11.59",
+"set": "mh2",
+"rel": "2021-06-18"
+},
+"Infernal Grasp": {
+"mc": "{1}{B}",
+"type": "Instant",
+"text": "Destroy target creature. You lose 2 life.",
+"pt": [
+null,
+null
+],
+"usd": "0.36",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Ingenious Infiltrator": {
+"mc": "{2}{U}{B}",
+"type": "Creature \u2014 Vedalken Ninja",
+"text": "Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, draw a card.",
+"pt": [
+"2",
+"3"
+],
+"usd": "1.99",
+"set": "mh1",
+"rel": "2019-06-14"
+},
+"Kaito Shizuki": {
+"mc": "{1}{U}{B}",
+"type": "Legendary Planeswalker \u2014 Kaito",
+"text": "At the beginning of your end step, if Kaito entered this turn, he phases out.\n+1: Draw a card. Then discard a card unless you attacked this turn.\n\u22122: Create a 1/1 blue Ninja creature token with \"This token can't be blocked.\"\n\u22127: You get an emblem with \"Whenever a creature you control deals combat damage to a player, search your library for a blue or black creature card, put it onto the battlefield, then shuffle.\"",
+"pt": [
+null,
+null
+],
+"usd": "1.47",
+"set": "neo",
+"rel": "2022-02-18"
+},
+"Karplusan Forest": {
+"mc": "",
+"type": "Land",
+"text": "{T}: Add {C}.\n{T}: Add {R} or {G}. This land deals 1 damage to you.",
+"pt": [
+null,
+null
+],
+"usd": "0.64",
+"set": "eoc",
+"rel": "2025-08-01"
+},
+"Ketria Triome": {
+"mc": "",
+"type": "Land \u2014 Forest Island Mountain",
+"text": "({T}: Add {G}, {U}, or {R}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+"pt": [
+null,
+null
+],
+"usd": "17.05",
+"set": "iko",
+"rel": "2020-04-24"
+},
+"Khan, Despot by Design": {
+"mc": "{4}{R}",
+"type": "Legendary Creature \u2014 Human Rogue",
+"text": "Trample\nWhen Khan enters, he deals 1 damage to each opponent and each creature your opponents control.",
+"pt": [
+"5",
+"4"
+],
+"usd": "0.18",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Kira Nerys, Firebrand": {
+"mc": "{1}{R}{W}",
+"type": "Legendary Creature \u2014 Bajoran Soldier",
+"text": "Trample\nIf a creature you control would enter while you control an attacking creature, instead it enters tapped and attacking.\nWhenever another creature you control enters, it gets +1/+1 until end of turn.",
+"pt": [
+"4",
+"3"
+],
+"usd": "0.32",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Legion Loyalist": {
+"mc": "{R}",
+"type": "Creature \u2014 Goblin Soldier",
+"text": "Haste\nBattalion \u2014 Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.",
+"pt": [
+"1",
+"1"
+],
+"usd": "4.22",
+"set": "gtc",
+"rel": "2013-02-01"
+},
+"Legion Warboss": {
+"mc": "{2}{R}",
+"type": "Creature \u2014 Goblin Soldier",
+"text": "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\nAt the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.",
+"pt": [
+"2",
+"2"
+],
+"usd": "0.42",
+"set": "tdc",
+"rel": "2025-04-11"
+},
+"Lightning Greaves": {
+"mc": "{2}",
+"type": "Artifact \u2014 Equipment",
+"text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\nEquip {0}",
+"pt": [
+null,
+null
+],
+"usd": "2.58",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Lim-D\u00fbl's Vault": {
+"mc": "{U}{B}",
+"type": "Instant",
+"text": "Look at the top five cards of your library. As many times as you choose, you may pay 1 life, put those cards on the bottom of your library in any order, then look at the top five cards of your library. Then shuffle and put the last cards you looked at this way on top in any order.",
+"pt": [
+null,
+null
+],
+"usd": "5.03",
+"set": "c13",
+"rel": "2013-11-01"
+},
+"Linvala, Keeper of Silence": {
+"mc": "{2}{W}{W}",
+"type": "Legendary Creature \u2014 Angel",
+"text": "Flying\nActivated abilities of creatures your opponents control can't be activated.",
+"pt": [
+"3",
+"4"
+],
+"usd": "21.92",
+"set": "jmp",
+"rel": "2020-07-17"
+},
+"Maelstrom Wanderer": {
+"mc": "{5}{G}{U}{R}",
+"type": "Legendary Creature \u2014 Elemental",
+"text": "Creatures you control have haste.\nCascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)",
+"pt": [
+"7",
+"5"
+],
+"usd": "0.35",
+"set": "ecc",
+"rel": "2026-01-23"
+},
+"Marsh Flats": {
+"mc": "",
+"type": "Land",
+"text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+"pt": [
+null,
+null
+],
+"usd": "32.30",
+"set": "mh2",
+"rel": "2021-06-18"
+},
+"Mind Stone": {
+"mc": "{2}",
+"type": "Artifact",
+"text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+"pt": [
+null,
+null
+],
+"usd": "0.25",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Mist-Cloaked Herald": {
+"mc": "{U}",
+"type": "Creature \u2014 Merfolk Warrior",
+"text": "This creature can't be blocked.",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.32",
+"set": "msc",
+"rel": "2026-06-26"
+},
+"Mistblade Shinobi": {
+"mc": "{2}{U}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may return target creature that player controls to its owner's hand.",
+"pt": [
+"1",
+"1"
+],
+"usd": "3.41",
+"set": "pca",
+"rel": "2016-11-25"
+},
+"Moon-Circuit Hacker": {
+"mc": "{1}{U}",
+"type": "Enchantment Creature \u2014 Human Ninja",
+"text": "Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card unless this creature entered this turn.",
+"pt": [
+"2",
+"1"
+],
+"usd": "0.27",
+"set": "j25",
+"rel": "2024-11-15"
+},
+"Mother of Runes": {
+"mc": "{W}",
+"type": "Creature \u2014 Human Cleric",
+"text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+"pt": [
+"1",
+"1"
+],
+"usd": "11.06",
+"set": "clb",
+"rel": "2022-06-10"
+},
+"Mulldrifter": {
+"mc": "{4}{U}",
+"type": "Creature \u2014 Elemental",
+"text": "Flying\nWhen this creature enters, draw two cards.\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+"pt": [
+"2",
+"2"
+],
+"usd": "0.39",
+"set": "ecc",
+"rel": "2026-01-23"
+},
+"Murktide Regent": {
+"mc": "{5}{U}{U}",
+"type": "Creature \u2014 Dragon",
+"text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nFlying\nThis creature enters with a +1/+1 counter on it for each instant and sorcery card exiled with it.\nWhenever an instant or sorcery card leaves your graveyard, put a +1/+1 counter on this creature.",
+"pt": [
+"3",
+"3"
+],
+"usd": "6.12",
+"set": "mh2",
+"rel": "2021-06-18"
+},
+"Mystic Sanctuary": {
+"mc": "",
+"type": "Land \u2014 Island",
+"text": "({T}: Add {U}.)\nThis land enters tapped unless you control three or more other Islands.\nWhen this land enters untapped, you may put target instant or sorcery card from your graveyard on top of your library.",
+"pt": [
+null,
+null
+],
+"usd": "1.41",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Mystic Snake": {
+"mc": "{1}{G}{U}{U}",
+"type": "Creature \u2014 Snake",
+"text": "Flash\nWhen this creature enters, counter target spell.",
+"pt": [
+"2",
+"2"
+],
+"usd": "1.55",
+"set": "a25",
+"rel": "2018-03-16"
+},
+"Ninja of the Deep Hours": {
+"mc": "{3}{U}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
+"pt": [
+"2",
+"2"
+],
+"usd": "1.67",
+"set": "j25",
+"rel": "2024-11-15"
+},
+"Opt": {
+"mc": "{U}",
+"type": "Instant",
+"text": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
+"pt": [
+null,
+null
+],
+"usd": "0.30",
+"set": "tdc",
+"rel": "2025-04-11"
+},
+"Ornithopter": {
+"mc": "{0}",
+"type": "Artifact Creature \u2014 Thopter",
+"text": "Flying",
+"pt": [
+"0",
+"2"
+],
+"usd": "0.34",
+"set": "dmr",
+"rel": "2023-01-13"
+},
+"Own the Day": {
+"mc": "{4}{R}{R}",
+"type": "Sorcery",
+"text": "Battlefront \u2014 This spell costs {1} less to cast for each opponent you attacked this turn.\nUntap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+"pt": [
+null,
+null
+],
+"usd": "1.96",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Ponder": {
+"mc": "{U}",
+"type": "Sorcery",
+"text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
+"pt": [
+null,
+null
+],
+"usd": "0.60",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Preordain": {
+"mc": "{U}",
+"type": "Sorcery",
+"text": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+"pt": [
+null,
+null
+],
+"usd": "0.86",
+"set": "tdc",
+"rel": "2025-04-11"
+},
+"Primordial Sage": {
+"mc": "{4}{G}{G}",
+"type": "Creature \u2014 Spirit",
+"text": "Whenever you cast a creature spell, you may draw a card.",
+"pt": [
+"4",
+"5"
+],
+"usd": "1.25",
+"set": "jmp",
+"rel": "2020-07-17"
+},
+"Prismatic Vista": {
+"mc": "",
+"type": "Land",
+"text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+"pt": [
+null,
+null
+],
+"usd": "28.06",
+"set": "mh1",
+"rel": "2019-06-14"
+},
+"Prosperous Thief": {
+"mc": "{2}{U}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever one or more Ninja or Rogue creatures you control deal combat damage to a player, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+"pt": [
+"3",
+"2"
+],
+"usd": "0.19",
+"set": "j25",
+"rel": "2024-11-15"
+},
+"Rattleclaw Mystic": {
+"mc": "{1}{G}",
+"type": "Creature \u2014 Human Shaman",
+"text": "{T}: Add {G}, {U}, or {R}.\nMorph {2} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, add {G}{U}{R}.",
+"pt": [
+"2",
+"1"
+],
+"usd": "0.73",
+"set": "ktk",
+"rel": "2014-09-26"
+},
+"Reclamation Sage": {
+"mc": "{2}{G}",
+"type": "Creature \u2014 Elf Shaman",
+"text": "When this creature enters, you may destroy target artifact or enchantment.",
+"pt": [
+"2",
+"1"
+],
+"usd": "0.34",
+"set": "fdn",
+"rel": "2024-11-15"
+},
+"Rhythm of the Wild": {
+"mc": "{1}{R}{G}",
+"type": "Enchantment",
+"text": "Creature spells you control can't be countered.\nNontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)",
+"pt": [
+null,
+null
+],
+"usd": "4.83",
+"set": "rvr",
+"rel": "2024-01-12"
+},
+"River of Tears": {
+"mc": "",
+"type": "Land",
+"text": "{T}: Add {U}. If you played a land this turn, add {B} instead.",
+"pt": [
+null,
+null
+],
+"usd": "0.37",
+"set": "mkc",
+"rel": "2024-02-09"
+},
+"Sakashima's Student": {
+"mc": "{2}{U}{U}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nYou may have this creature enter as a copy of any creature on the battlefield, except it's a Ninja in addition to its other creature types.",
+"pt": [
+"0",
+"0"
+],
+"usd": "21.38",
+"set": "pca",
+"rel": "2016-11-25"
+},
+"Sakura-Tribe Elder": {
+"mc": "{1}{G}",
+"type": "Creature \u2014 Snake Shaman",
+"text": "Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.40",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Satoru Umezawa": {
+"mc": "{1}{U}{B}",
+"type": "Legendary Creature \u2014 Human Ninja",
+"text": "Whenever you activate a ninjutsu ability, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. This ability triggers only once each turn.\nEach creature card in your hand has ninjutsu {2}{U}{B}.",
+"pt": [
+"2",
+"4"
+],
+"usd": "0.50",
+"set": "neo",
+"rel": "2022-02-18"
+},
+"Sensei's Divining Top": {
+"mc": "{1}",
+"type": "Artifact",
+"text": "{1}: Look at the top three cards of your library, then put them back in any order.\n{T}: Draw a card, then put this artifact on top of its owner's library.",
+"pt": [
+null,
+null
+],
+"usd": "38.52",
+"set": "2x2",
+"rel": "2022-07-08"
+},
+"Signal Pest": {
+"mc": "{1}",
+"type": "Artifact Creature \u2014 Pest",
+"text": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nThis creature can't be blocked except by creatures with flying or reach.",
+"pt": [
+"0",
+"1"
+],
+"usd": "0.35",
+"set": "mbs",
+"rel": "2011-02-04"
+},
+"Silver-Fur Master": {
+"mc": "{U}{B}",
+"type": "Creature \u2014 Rat Ninja",
+"text": "Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nNinjutsu abilities you activate cost {1} less to activate.\nOther Ninja and Rogue creatures you control get +1/+1.",
+"pt": [
+"2",
+"2"
+],
+"usd": "0.37",
+"set": "neo",
+"rel": "2022-02-18"
+},
+"Slither Blade": {
+"mc": "{U}",
+"type": "Creature \u2014 Snake Rogue",
+"text": "This creature can't be blocked.",
+"pt": [
+"1",
+"2"
+],
+"usd": "2.16",
+"set": "otc",
+"rel": "2024-04-19"
+},
+"Snuff Out": {
+"mc": "{3}{B}",
+"type": "Instant",
+"text": "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.\nDestroy target nonblack creature. It can't be regenerated.",
+"pt": [
+null,
+null
+],
+"usd": "13.41",
+"set": "gvl",
+"rel": "2014-12-05"
+},
+"Soul of the Harvest": {
+"mc": "{4}{G}{G}",
+"type": "Creature \u2014 Elemental",
+"text": "Trample\nWhenever another nontoken creature you control enters, you may draw a card.",
+"pt": [
+"6",
+"6"
+],
+"usd": "1.62",
+"set": "jmp",
+"rel": "2020-07-17"
+},
+"Spectral Sailor": {
+"mc": "{U}",
+"type": "Creature \u2014 Spirit Pirate",
+"text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\n{3}{U}: Draw a card.",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.28",
+"set": "fdn",
+"rel": "2026-04-24"
+},
+"Spirebluff Canal": {
+"mc": "",
+"type": "Land",
+"text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {U} or {R}.",
+"pt": [
+null,
+null
+],
+"usd": "4.02",
+"set": "otj",
+"rel": "2024-04-19"
+},
+"Stomping Ground": {
+"mc": "",
+"type": "Land \u2014 Mountain Forest",
+"text": "({T}: Add {R} or {G}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+"pt": [
+null,
+null
+],
+"usd": "5.25",
+"set": "trk",
+"rel": "2026-11-13"
+},
+"Sunken Hollow": {
+"mc": "",
+"type": "Land \u2014 Island Swamp",
+"text": "({T}: Add {U} or {B}.)\nThis land enters tapped unless you control two or more basic lands.",
+"pt": [
+null,
+null
+],
+"usd": "0.43",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Taiga": {
+"mc": "",
+"type": "Land \u2014 Mountain Forest",
+"text": "({T}: Add {R} or {G}.)",
+"pt": [
+null,
+null
+],
+"usd": null,
+"set": "vma",
+"rel": "2014-06-16"
+},
+"Takenuma, Abandoned Mire": {
+"mc": "",
+"type": "Legendary Land",
+"text": "{T}: Add {B}.\nChannel \u2014 {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.",
+"pt": [
+null,
+null
+],
+"usd": "12.27",
+"set": "neo",
+"rel": "2022-02-18"
+},
+"Talisman of Dominance": {
+"mc": "{2}",
+"type": "Artifact",
+"text": "{T}: Add {C}.\n{T}: Add {U} or {B}. This artifact deals 1 damage to you.",
+"pt": [
+null,
+null
+],
+"usd": "0.30",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Tetsuko Umezawa, Fugitive": {
+"mc": "{1}{U}",
+"type": "Legendary Creature \u2014 Human Rogue",
+"text": "Creatures you control with power or toughness 1 or less can't be blocked.",
+"pt": [
+"1",
+"3"
+],
+"usd": "0.22",
+"set": "fra",
+"rel": "2026-10-02"
+},
+"Thousand-Faced Shadow": {
+"mc": "{U}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {2}{U}{U} ({2}{U}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nFlying\nWhen this creature enters from your hand, if it's attacking, create a token that's a copy of another target attacking creature. The token enters tapped and attacking.",
+"pt": [
+"1",
+"1"
+],
+"usd": "2.09",
+"set": "neo",
+"rel": "2022-02-18"
+},
+"Thragtusk": {
+"mc": "{4}{G}",
+"type": "Creature \u2014 Beast",
+"text": "When this creature enters, you gain 5 life.\nWhen this creature leaves the battlefield, create a 3/3 green Beast creature token.",
+"pt": [
+"5",
+"3"
+],
+"usd": "0.30",
+"set": "ncc",
+"rel": "2022-04-29"
+},
+"Throat Slitter": {
+"mc": "{4}{B}",
+"type": "Creature \u2014 Rat Ninja",
+"text": "Ninjutsu {2}{B} ({2}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, destroy target nonblack creature that player controls.",
+"pt": [
+"2",
+"2"
+],
+"usd": "3.44",
+"set": "pca",
+"rel": "2016-11-25"
+},
+"Tormented Soul": {
+"mc": "{B}",
+"type": "Creature \u2014 Spirit",
+"text": "This creature can't block and can't be blocked.",
+"pt": [
+"1",
+"1"
+],
+"usd": "0.56",
+"set": "pca",
+"rel": "2016-11-25"
+},
+"Treasure Cruise": {
+"mc": "{7}{U}",
+"type": "Sorcery",
+"text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDraw three cards.",
+"pt": [
+null,
+null
+],
+"usd": "0.30",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Tropical Island": {
+"mc": "",
+"type": "Land \u2014 Forest Island",
+"text": "({T}: Add {G} or {U}.)",
+"pt": [
+null,
+null
+],
+"usd": null,
+"set": "vma",
+"rel": "2014-06-16"
+},
+"Undercity Sewers": {
+"mc": "",
+"type": "Land \u2014 Island Swamp",
+"text": "({T}: Add {U} or {B}.)\nThis land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+"pt": [
+null,
+null
+],
+"usd": "15.19",
+"set": "mkm",
+"rel": "2024-02-09"
+},
+"Underground River": {
+"mc": "",
+"type": "Land",
+"text": "{T}: Add {C}.\n{T}: Add {U} or {B}. This land deals 1 damage to you.",
+"pt": [
+null,
+null
+],
+"usd": "0.38",
+"set": "trc",
+"rel": "2026-11-13"
+},
+"Venser, Shaper Savant": {
+"mc": "{2}{U}{U}",
+"type": "Legendary Creature \u2014 Human Wizard",
+"text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen Venser enters, return target spell or permanent to its owner's hand.",
+"pt": [
+"2",
+"2"
+],
+"usd": "0.44",
+"set": "j25",
+"rel": "2024-11-15"
+},
+"Verdant Catacombs": {
+"mc": "",
+"type": "Land",
+"text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle.",
+"pt": [
+null,
+null
+],
+"usd": "29.03",
+"set": "mh2",
+"rel": "2021-06-18"
+},
+"Walker of Secret Ways": {
+"mc": "{2}{U}",
+"type": "Creature \u2014 Human Ninja",
+"text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, look at that player's hand.\n{1}{U}: Return target Ninja you control to its owner's hand. Activate only during your turn.",
+"pt": [
+"1",
+"2"
+],
+"usd": "1.73",
+"set": "pca",
+"rel": "2016-11-25"
+},
+"Yavimaya Coast": {
+"mc": "",
+"type": "Land",
+"text": "{T}: Add {C}.\n{T}: Add {G} or {U}. This land deals 1 damage to you.",
+"pt": [
+null,
+null
+],
+"usd": "0.38",
+"set": "soc",
+"rel": "2026-04-24"
+},
+"Yuriko, the Tiger's Shadow": {
+"mc": "{1}{U}{B}",
+"type": "Legendary Creature \u2014 Human Ninja",
+"text": "Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.",
+"pt": [
+"1",
+"3"
+],
+"usd": "3.15",
+"set": "cmm",
+"rel": "2023-08-04"
+}
+}
