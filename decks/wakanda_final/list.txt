@@ -1,4 +1,6 @@
-1 T'Challa, the Black Panther *CMDR*
+# Commander
+1 T'Challa, the Black Panther
+# Deck
 1 Adaptive Omnitool
 1 Aetherflux Reservoir
 1 Akroma's Will

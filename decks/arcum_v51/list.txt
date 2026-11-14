@@ -1,4 +1,6 @@
-1 Arcum Dagsson *CMDR*
+# Commander
+1 Arcum Dagsson
+# Deck
 1 Academy Ruins
 1 Agatha's Soul Cauldron
 1 Akroma's Memorial
