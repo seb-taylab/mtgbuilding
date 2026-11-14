@@ -1,0 +1,820 @@
+{
+ "loo": [
+  [
+   -3.5,
+   "Unwinding Clock"
+  ],
+  [
+   -3.2,
+   "Sewer-veillance Cam"
+  ],
+  [
+   -2.9,
+   "Dramatic Reversal"
+  ],
+  [
+   -2.8,
+   "Lotus Petal"
+  ],
+  [
+   -2.2,
+   "Liberator, Urza's Battlethopter"
+  ],
+  [
+   -2.2,
+   "Phyrexian Metamorph"
+  ],
+  [
+   -2.1,
+   "Ornithopter of Paradise"
+  ],
+  [
+   -1.8,
+   "Spellskite"
+  ],
+  [
+   -1.4,
+   "Barkform Harvester"
+  ],
+  [
+   -1.3,
+   "Sculpting Steel"
+  ],
+  [
+   -1.2,
+   "Repurposing Bay"
+  ],
+  [
+   -0.9,
+   "Faerie Mastermind"
+  ],
+  [
+   -0.9,
+   "Lightning Greaves"
+  ],
+  [
+   -0.8,
+   "Mind Stone"
+  ],
+  [
+   -0.7,
+   "Ornithopter"
+  ],
+  [
+   -0.7,
+   "Tezzeret the Seeker"
+  ],
+  [
+   -0.6,
+   "Cybernetic Specialist"
+  ],
+  [
+   -0.6,
+   "Whir of Invention"
+  ],
+  [
+   -0.3,
+   "Invasion Submersible"
+  ],
+  [
+   -0.2,
+   "Machine God's Effigy"
+  ],
+  [
+   -0.2,
+   "Marvin, Murderous Mimic"
+  ],
+  [
+   -0.2,
+   "Voltaic Servant"
+  ],
+  [
+   -0.1,
+   "Colossal Whale"
+  ],
+  [
+   -0.1,
+   "Twiddle"
+  ],
+  [
+   -0.0,
+   "Counterspell"
+  ],
+  [
+   0.1,
+   "Encroaching Mycosynth"
+  ],
+  [
+   0.1,
+   "Mind Over Matter"
+  ],
+  [
+   0.1,
+   "Sai, Master Thopterist"
+  ],
+  [
+   0.4,
+   "Dross Scorpion"
+  ],
+  [
+   0.4,
+   "God-Pharaoh's Statue"
+  ],
+  [
+   0.4,
+   "Padeem, Consul of Innovation"
+  ],
+  [
+   0.4,
+   "Portal to Phyrexia"
+  ],
+  [
+   0.5,
+   "Crystalline Entity"
+  ],
+  [
+   0.8,
+   "Thopter Spy Network"
+  ],
+  [
+   0.9,
+   "Nexus of Becoming"
+  ],
+  [
+   1.1,
+   "Transmute Artifact"
+  ],
+  [
+   1.2,
+   "Silver Myr"
+  ],
+  [
+   1.3,
+   "Manakin"
+  ],
+  [
+   1.3,
+   "Memnite"
+  ],
+  [
+   1.4,
+   "Shield Sphere"
+  ],
+  [
+   1.4,
+   "Tomb Trawler"
+  ],
+  [
+   1.5,
+   "Metalwork Colossus"
+  ],
+  [
+   1.5,
+   "Myr Convert"
+  ],
+  [
+   1.6,
+   "An Offer You Can't Refuse"
+  ],
+  [
+   1.7,
+   "Mystic Remora"
+  ],
+  [
+   1.7,
+   "Phyrexian Walker"
+  ],
+  [
+   1.8,
+   "Arcane Signet"
+  ],
+  [
+   1.8,
+   "Panther Robot"
+  ],
+  [
+   1.9,
+   "Basalt Monolith"
+  ],
+  [
+   2.0,
+   "Hangarback Walker"
+  ],
+  [
+   2.0,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   2.4,
+   "Crashing Drawbridge"
+  ],
+  [
+   2.5,
+   "Etherium Sculptor"
+  ],
+  [
+   2.7,
+   "Corridor Monitor"
+  ],
+  [
+   2.7,
+   "Myr Battlesphere"
+  ],
+  [
+   3.0,
+   "Urza, Lord High Artificer"
+  ],
+  [
+   3.2,
+   "Mox Opal"
+  ],
+  [
+   4.0,
+   "Everflowing Chalice"
+  ],
+  [
+   4.1,
+   "Blightsteel Colossus"
+  ],
+  [
+   4.8,
+   "Metalworker"
+  ],
+  [
+   6.0,
+   "Sol Ring"
+  ],
+  [
+   6.7,
+   "Command Chair"
+  ],
+  [
+   10.9,
+   "Retrofitter Foundry"
+  ],
+  [
+   21.1,
+   "Akroma's Memorial"
+  ],
+  [
+   23.0,
+   "Nettlecyst"
+  ],
+  [
+   37.8,
+   "Simulacrum Synthesizer"
+  ]
+ ],
+ "screen": [
+  [
+   5.2,
+   "Thran Dynamo"
+  ],
+  [
+   4.4,
+   "Worn Powerstone"
+  ],
+  [
+   4.4,
+   "Thought Monitor"
+  ],
+  [
+   4.3,
+   "Prismatic Lens"
+  ],
+  [
+   4.3,
+   "Fellwar Stone"
+  ],
+  [
+   4.3,
+   "Coldsteel Heart"
+  ],
+  [
+   3.9,
+   "Master of Etherium"
+  ],
+  [
+   2.7,
+   "Lavaspur Boots"
+  ],
+  [
+   2.6,
+   "Battered Golem"
+  ],
+  [
+   2.3,
+   "Spine of Ish Sah"
+  ],
+  [
+   2.1,
+   "Thought Vessel"
+  ],
+  [
+   1.9,
+   "Whirler Rogue"
+  ],
+  [
+   1.7,
+   "Vibranium Mining Mech"
+  ],
+  [
+   1.7,
+   "Vedalken Orrery"
+  ],
+  [
+   1.7,
+   "Trading Post"
+  ],
+  [
+   1.7,
+   "Panther Habit"
+  ],
+  [
+   1.7,
+   "Nevinyrral's Disk"
+  ],
+  [
+   1.7,
+   "Mystic Forge"
+  ],
+  [
+   1.7,
+   "Maskwood Nexus"
+  ],
+  [
+   1.7,
+   "Krark-Clan Ironworks"
+  ],
+  [
+   1.7,
+   "Kimoyo Beads"
+  ],
+  [
+   1.7,
+   "Helm of the Host"
+  ],
+  [
+   1.7,
+   "Erratic Portal"
+  ],
+  [
+   1.2,
+   "Whispersilk Cloak"
+  ],
+  [
+   1.2,
+   "Umbral Mantle"
+  ],
+  [
+   1.2,
+   "Tangle Wire"
+  ],
+  [
+   1.2,
+   "Sword of Fire and Ice"
+  ],
+  [
+   1.2,
+   "Sword of Feast and Famine"
+  ],
+  [
+   1.2,
+   "Storage Matrix"
+  ],
+  [
+   1.2,
+   "Staff of Domination"
+  ],
+  [
+   1.2,
+   "Rings of Brighthearth"
+  ],
+  [
+   1.2,
+   "Relic of Legends"
+  ],
+  [
+   1.2,
+   "Model of Unity"
+  ],
+  [
+   1.2,
+   "Mithril Coat"
+  ],
+  [
+   1.2,
+   "Lothl\u00f3rien Blade"
+  ],
+  [
+   1.2,
+   "Lifecraft Engine"
+  ],
+  [
+   1.2,
+   "Kill Switch"
+  ],
+  [
+   1.2,
+   "Firdoch Core"
+  ],
+  [
+   1.2,
+   "Ensnaring Bridge"
+  ],
+  [
+   1.2,
+   "Commander's Sphere"
+  ],
+  [
+   1.2,
+   "Cloudstone Curio"
+  ],
+  [
+   1.2,
+   "Chief of the Foundry"
+  ],
+  [
+   1.1,
+   "Shuri, Wakandan Inventor"
+  ],
+  [
+   1.0,
+   "Clock of Omens"
+  ],
+  [
+   1.0,
+   "Chromatic Orrery"
+  ],
+  [
+   0.9,
+   "Darksteel Forge"
+  ],
+  [
+   0.8,
+   "Palladium Myr"
+  ],
+  [
+   0.7,
+   "Solemn Simulacrum"
+  ],
+  [
+   0.2,
+   "Steel Overseer"
+  ],
+  [
+   -0.1,
+   "Voltaic Key"
+  ],
+  [
+   -0.2,
+   "Winter Moon"
+  ],
+  [
+   -0.2,
+   "Unlicensed Hearse"
+  ],
+  [
+   -0.2,
+   "Umezawa's Jitte"
+  ],
+  [
+   -0.2,
+   "Torpor Orb"
+  ],
+  [
+   -0.2,
+   "Strionic Resonator"
+  ],
+  [
+   -0.2,
+   "Stalactite Dagger"
+  ],
+  [
+   -0.2,
+   "Prized Statue"
+  ],
+  [
+   -0.2,
+   "Null Rod"
+  ],
+  [
+   -0.2,
+   "Mirror of Galadriel"
+  ],
+  [
+   -0.2,
+   "Meteor Golem"
+  ],
+  [
+   -0.2,
+   "Liquimetal Torque"
+  ],
+  [
+   -0.2,
+   "Isochron Scepter"
+  ],
+  [
+   -0.2,
+   "Idol of Oblivion"
+  ],
+  [
+   -0.2,
+   "High-Speed Hoverbike"
+  ],
+  [
+   -0.2,
+   "Grinding Station"
+  ],
+  [
+   -0.2,
+   "Flywheel Racer"
+  ],
+  [
+   -0.2,
+   "Disruptor Flute"
+  ],
+  [
+   -0.2,
+   "Defense Grid"
+  ],
+  [
+   -0.2,
+   "Damping Sphere"
+  ],
+  [
+   -0.2,
+   "Cursed Totem"
+  ],
+  [
+   -0.2,
+   "Agatha's Soul Cauldron"
+  ],
+  [
+   -0.3,
+   "Filigree Sages"
+  ],
+  [
+   -0.3,
+   "Universal Automaton"
+  ],
+  [
+   -0.3,
+   "Mox Amber"
+  ],
+  [
+   -0.3,
+   "Clown Car"
+  ],
+  [
+   -0.3,
+   "Federation Probe"
+  ],
+  [
+   -0.6,
+   "Vexing Bauble"
+  ],
+  [
+   -0.6,
+   "Springleaf Drum"
+  ],
+  [
+   -0.6,
+   "Skateboard"
+  ],
+  [
+   -0.6,
+   "Sensei's Divining Top"
+  ],
+  [
+   -0.6,
+   "Pithing Needle"
+  ],
+  [
+   -0.6,
+   "Peter Parker's Camera"
+  ],
+  [
+   -0.6,
+   "Manifold Key"
+  ],
+  [
+   -0.6,
+   "Grafdigger's Cage"
+  ],
+  [
+   -0.6,
+   "Commander's Plate"
+  ],
+  [
+   -0.6,
+   "Candelabra of Tawnos"
+  ],
+  [
+   -0.6,
+   "Amulet of Vigor"
+  ],
+  [
+   -0.6,
+   "Altar of the Brood"
+  ],
+  [
+   -0.9,
+   "Walking Ballista"
+  ],
+  [
+   -1.1,
+   "Esoteric Duplicator"
+  ],
+  [
+   -1.2,
+   "Three Tree Mascot"
+  ],
+  [
+   -1.2,
+   "Ugin's Nexus"
+  ],
+  [
+   -1.2,
+   "Mind's Eye"
+  ],
+  [
+   -1.2,
+   "Gilded Lotus"
+  ],
+  [
+   -1.3,
+   "The Immortal Sun"
+  ],
+  [
+   -1.3,
+   "N'Yami-Class Mother Ship"
+  ],
+  [
+   -1.3,
+   "Mycosynth Lattice"
+  ],
+  [
+   -1.3,
+   "Knowledge Pool"
+  ],
+  [
+   -1.3,
+   "Coveted Jewel"
+  ],
+  [
+   -1.3,
+   "Chrome Dome"
+  ],
+  [
+   -1.4,
+   "Soulless Jailer"
+  ],
+  [
+   -1.7,
+   "Imposter Mech"
+  ],
+  [
+   -2.0,
+   "Kuldotha Forgemaster"
+  ],
+  [
+   -2.0,
+   "Citanul Flute"
+  ],
+  [
+   -2.5,
+   "Roaming Throne"
+  ],
+  [
+   -5.7,
+   "Thousand-Year Elixir"
+  ]
+ ],
+ "accepted": [
+  [
+   "Unwinding Clock",
+   "Thought Monitor",
+   5.2
+  ],
+  [
+   "Dramatic Reversal",
+   "Thran Dynamo",
+   3.1
+  ]
+ ],
+ "fin": {
+  "v5.2": {
+   "disrupt_T12": 77.5,
+   "no_synth": 38.9,
+   "gold_T10": 78.2
+  },
+  "v5.3": {
+   "disrupt_T12": 80.3,
+   "no_synth": 42.7,
+   "gold_T10": 79.9
+  }
+ },
+ "deck": [
+  "Arcum Dagsson",
+  "Academy Ruins",
+  "Blightsteel Colossus",
+  "An Offer You Can't Refuse",
+  "Ancient Tomb",
+  "Myr Battlesphere",
+  "Basalt Monolith",
+  "Blinkmoth Nexus",
+  "Cavern of Souls",
+  "Thopter Spy Network",
+  "City of Traitors",
+  "Sai, Master Thopterist",
+  "Corridor Monitor",
+  "Crashing Drawbridge",
+  "Crystal Vein",
+  "Metalwork Colossus",
+  "Dross Scorpion",
+  "Encroaching Mycosynth",
+  "Faerie Mastermind",
+  "Flusterstorm",
+  "Force of Negation",
+  "Force of Will",
+  "Gemstone Caverns",
+  "God-Pharaoh's Statue",
+  "Hall of the Bandit Lord",
+  "Hangarback Walker",
+  "Inkmoth Nexus",
+  "Colossal Whale",
+  "Invasion Submersible",
+  "Inventors' Fair",
+  "Whir of Invention",
+  "Retrofitter Foundry",
+  "Liberator, Urza's Battlethopter",
+  "Lightning Greaves",
+  "Lotus Petal",
+  "Machine God's Effigy",
+  "Island",
+  "Manakin",
+  "Marvin, Murderous Mimic",
+  "Barkform Harvester",
+  "Metalworker",
+  "Minamo, School at Water's Edge",
+  "Mind Over Matter",
+  "Urza, Lord High Artificer",
+  "Mishra's Factory",
+  "Etherium Sculptor",
+  "Mox Opal",
+  "Myr Convert",
+  "Mystic Remora",
+  "Nexus of Becoming",
+  "Ornithopter of Paradise",
+  "Otawara, Soaring City",
+  "Crystalline Entity",
+  "Padeem, Consul of Innovation",
+  "Phyrexian Metamorph",
+  "Portal to Phyrexia",
+  "Repurposing Bay",
+  "Saprazzan Skerry",
+  "Sculpting Steel",
+  "Seat of the Synod",
+  "Sewer-veillance Cam",
+  "Shield Sphere",
+  "Silver Myr",
+  "Simulacrum Synthesizer",
+  "Arcane Signet",
+  "Everflowing Chalice",
+  "Sol Ring",
+  "Spellskite",
+  "Island",
+  "Swan Song",
+  "Tezzeret the Seeker",
+  "Tezzeret, Cruel Captain",
+  "The Mycosynth Gardens",
+  "Nettlecyst",
+  "Command Chair",
+  "Tomb Trawler",
+  "Transmute Artifact",
+  "Trickbind",
+  "Twiddle",
+  "Thought Monitor",
+  "Urza's Saga",
+  "Akroma's Memorial",
+  "Voltaic Servant",
+  "Thran Dynamo",
+  "Counterspell",
+  "Memnite",
+  "Mind Stone",
+  "Ornithopter",
+  "Panther Robot",
+  "Phyrexian Walker",
+  "Cybernetic Specialist",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Island"
+ ]
+}

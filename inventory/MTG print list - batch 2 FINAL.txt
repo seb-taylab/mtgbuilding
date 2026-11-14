@@ -1,5 +1,5 @@
-MTG print list - batch 2 FINAL v2 (14 Nov 2026) - 107 copies, 103 cards
-Replaces the earlier batch 2 (147), batch 3 (4) and FINAL v1 (129).
+MTG print list - batch 2 FINAL v3 (14 Nov 2026) - 109 copies, 105 cards. CONFIRMED.
+Replaces every earlier batch 2 / batch 3 list.
 
 1 x Adaptive Omnitool
 1 x Aesi, Tyrant of Gyre Strait
@@ -94,7 +94,9 @@ Replaces the earlier batch 2 (147), batch 3 (4) and FINAL v1 (129).
 1 x Tatyova, Steward of Tides
 1 x Tetsuko Umezawa, Fugitive
 1 x Thopter Spy Network
+1 x Thought Monitor
 1 x Thousand-Faced Shadow
+1 x Thran Dynamo
 1 x Throat Slitter
 1 x Tormented Soul
 1 x Treasure Cruise
@@ -105,4 +107,4 @@ Replaces the earlier batch 2 (147), batch 3 (4) and FINAL v1 (129).
 1 x World Shaper
 1 x Yuriko, the Tiger's Shadow
 
-Basic lands still short (buy real): Island 8, Plains 3, Swamp 3, Mountain 1
+Not printed - buy real basics: Island 8, Plains 3, Swamp 3, Mountain 1
