@@ -1,0 +1,534 @@
+{
+ "loo": [
+  [
+   -0.8,
+   "Commander's Plate"
+  ],
+  [
+   -0.8,
+   "Nature's Lore"
+  ],
+  [
+   -0.7,
+   "Swiftfoot Boots"
+  ],
+  [
+   -0.5,
+   "Umezawa's Jitte"
+  ],
+  [
+   -0.4,
+   "Giver of Runes"
+  ],
+  [
+   -0.4,
+   "Ranger-Captain of Eos"
+  ],
+  [
+   -0.3,
+   "Force of Vigor"
+  ],
+  [
+   -0.2,
+   "Batterskull"
+  ],
+  [
+   -0.2,
+   "Harmonize"
+  ],
+  [
+   -0.2,
+   "Path to Exile"
+  ],
+  [
+   -0.1,
+   "Arcane Signet"
+  ],
+  [
+   -0.1,
+   "Vanquish the Horde"
+  ],
+  [
+   0.0,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   0.1,
+   "Silence"
+  ],
+  [
+   0.1,
+   "Tamiyo's Safekeeping"
+  ],
+  [
+   0.2,
+   "Sram, Senior Edificer"
+  ],
+  [
+   0.3,
+   "Beast Within"
+  ],
+  [
+   0.4,
+   "Chrome Mox"
+  ],
+  [
+   0.5,
+   "Flawless Maneuver"
+  ],
+  [
+   0.5,
+   "Shuri, the Black Panther"
+  ],
+  [
+   0.6,
+   "Dispatch"
+  ],
+  [
+   0.6,
+   "Generous Gift"
+  ],
+  [
+   0.7,
+   "Birds of Paradise"
+  ],
+  [
+   0.7,
+   "Mox Amber"
+  ],
+  [
+   0.7,
+   "Orim's Chant"
+  ],
+  [
+   0.8,
+   "Bast, Panther Goddess"
+  ],
+  [
+   0.8,
+   "Swords to Plowshares"
+  ],
+  [
+   0.8,
+   "Utopia Sprawl"
+  ],
+  [
+   0.9,
+   "Colossus Hammer"
+  ],
+  [
+   1.0,
+   "Conqueror's Flail"
+  ],
+  [
+   1.0,
+   "Storm, Queen of Wakanda"
+  ],
+  [
+   1.2,
+   "Shuri's Fabricator"
+  ],
+  [
+   1.3,
+   "Kaldra Compleat"
+  ],
+  [
+   1.3,
+   "Mox Opal"
+  ],
+  [
+   1.4,
+   "Grafted Exoskeleton"
+  ],
+  [
+   1.4,
+   "Puresteel Paladin"
+  ],
+  [
+   1.4,
+   "Talisman of Unity"
+  ],
+  [
+   1.6,
+   "Blackblade Reforged"
+  ],
+  [
+   1.6,
+   "Hammer of Nazahn"
+  ],
+  [
+   1.7,
+   "Sol Ring"
+  ],
+  [
+   1.8,
+   "Inscription of Abundance"
+  ],
+  [
+   1.9,
+   "Aetherflux Reservoir"
+  ],
+  [
+   1.9,
+   "Heroic Intervention"
+  ],
+  [
+   1.9,
+   "Stoneforge Mystic"
+  ],
+  [
+   1.9,
+   "Thran Dynamo"
+  ],
+  [
+   2.1,
+   "Akroma's Will"
+  ],
+  [
+   2.1,
+   "Chord of Calling"
+  ],
+  [
+   2.1,
+   "The One Ring"
+  ],
+  [
+   2.3,
+   "Mother of Runes"
+  ],
+  [
+   2.3,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   2.7,
+   "Veil of Summer"
+  ],
+  [
+   2.9,
+   "Open the Armory"
+  ],
+  [
+   2.9,
+   "Steelshaper's Gift"
+  ],
+  [
+   2.9,
+   "Sylvan Library"
+  ],
+  [
+   2.9,
+   "Vibranium Strike Gauntlets"
+  ],
+  [
+   3.0,
+   "Kuldotha Forgemaster"
+  ],
+  [
+   3.0,
+   "Nature's Rhythm"
+  ],
+  [
+   3.1,
+   "Brightglass Gearhulk"
+  ],
+  [
+   3.9,
+   "Genji Glove"
+  ],
+  [
+   4.1,
+   "Shadowspear"
+  ],
+  [
+   7.5,
+   "Adaptive Omnitool"
+  ]
+ ],
+ "screen": [
+  [
+   77.2,
+   "Sensei's Divining Top"
+  ],
+  [
+   76.1,
+   "Summoner's Pact"
+  ],
+  [
+   76.1,
+   "Nakia, Wakandan Operative"
+  ],
+  [
+   76.1,
+   "M'Baku, Jabari Chieftain"
+  ],
+  [
+   75.7,
+   "Chromatic Orrery"
+  ],
+  [
+   75.5,
+   "Sylvan Tutor"
+  ],
+  [
+   75.5,
+   "Midnight Angel Armor"
+  ],
+  [
+   75.5,
+   "Green Sun's Zenith"
+  ],
+  [
+   75.4,
+   "Mystic Forge"
+  ],
+  [
+   75.3,
+   "Meteor Golem"
+  ],
+  [
+   75.2,
+   "Tataru Taru"
+  ],
+  [
+   75.2,
+   "Lightning Greaves"
+  ],
+  [
+   75.2,
+   "Ingenious Smith"
+  ],
+  [
+   75.1,
+   "The Immortal Sun"
+  ],
+  [
+   75.0,
+   "Relic of Legends"
+  ],
+  [
+   75.0,
+   "Model of Unity"
+  ],
+  [
+   75.0,
+   "Llanowar Elves"
+  ],
+  [
+   75.0,
+   "Firdoch Core"
+  ],
+  [
+   75.0,
+   "Esper Sentinel"
+  ],
+  [
+   75.0,
+   "Elvish Mystic"
+  ],
+  [
+   75.0,
+   "Commander's Sphere"
+  ],
+  [
+   74.9,
+   "Wose Pathfinder"
+  ],
+  [
+   74.9,
+   "Priest of Titania"
+  ],
+  [
+   74.9,
+   "Paradise Druid"
+  ],
+  [
+   74.9,
+   "Palace Jailer"
+  ],
+  [
+   74.9,
+   "Fanatic of Rhonas"
+  ],
+  [
+   74.9,
+   "Eladamri's Call"
+  ],
+  [
+   74.9,
+   "Devoted Druid"
+  ],
+  [
+   74.8,
+   "N'Yami-Class Mother Ship"
+  ],
+  [
+   74.8,
+   "Mycosynth Lattice"
+  ],
+  [
+   74.8,
+   "Knowledge Pool"
+  ],
+  [
+   74.8,
+   "Coveted Jewel"
+  ],
+  [
+   74.8,
+   "Blossoming Tortoise"
+  ],
+  [
+   74.7,
+   "Woodland Bellower"
+  ],
+  [
+   74.7,
+   "The Spear of Bashenga"
+  ],
+  [
+   74.6,
+   "Traveling Chocobo"
+  ],
+  [
+   74.6,
+   "The Cabbage Merchant"
+  ],
+  [
+   74.6,
+   "Reclamation Sage"
+  ],
+  [
+   74.6,
+   "Okoye, Mighty and Adored"
+  ],
+  [
+   74.6,
+   "Nissa, Resurgent Animist"
+  ]
+ ],
+ "accepted": [
+  [
+   "Commander's Plate",
+   "M'Baku, Jabari Chieftain",
+   2.6
+  ],
+  [
+   "Umezawa's Jitte",
+   "Sylvan Tutor",
+   2.0
+  ]
+ ],
+ "fin": {
+  "before": {
+   "pod": 73.1,
+   "gold": 83.4
+  },
+  "after": {
+   "pod": 76.8,
+   "gold": 86.5
+  }
+ },
+ "deck": [
+  "T'Challa, the Black Panther",
+  "Shuri, the Black Panther",
+  "Conqueror's Flail",
+  "Genji Glove",
+  "Inscription of Abundance",
+  "Plains",
+  "Colossus Hammer",
+  "M'Baku, Jabari Chieftain",
+  "Blackblade Reforged",
+  "The Great Mound",
+  "Akroma's Will",
+  "Adaptive Omnitool",
+  "Tamiyo's Safekeeping",
+  "Vibranium Strike Gauntlets",
+  "Sylvan Tutor",
+  "Grafted Exoskeleton",
+  "Kaldra Compleat",
+  "Nature's Rhythm",
+  "Mox Amber",
+  "Shadowspear",
+  "Storm, Queen of Wakanda",
+  "Stoneforge Mystic",
+  "Steelshaper's Gift",
+  "Harmonize",
+  "Hammer of Nazahn",
+  "Rogue's Passage",
+  "Brightglass Gearhulk",
+  "Aetherflux Reservoir",
+  "Tezzeret, Cruel Captain",
+  "Puresteel Paladin",
+  "Bast, Panther Goddess",
+  "Veil of Summer",
+  "Swiftfoot Boots",
+  "Batterskull",
+  "Forest",
+  "The One Ring",
+  "Sylvan Library",
+  "Open the Armory",
+  "Mother of Runes",
+  "Giver of Runes",
+  "Chrome Mox",
+  "Flawless Maneuver",
+  "Heroic Intervention",
+  "Chord of Calling",
+  "Silence",
+  "Orim's Chant",
+  "Swords to Plowshares",
+  "Path to Exile",
+  "Dispatch",
+  "Generous Gift",
+  "Beast Within",
+  "Force of Vigor",
+  "Vanquish the Horde",
+  "Sram, Senior Edificer",
+  "Thran Dynamo",
+  "Plains",
+  "Sol Ring",
+  "Arcane Signet",
+  "Talisman of Unity",
+  "Mox Opal",
+  "Birds of Paradise",
+  "Shuri's Fabricator",
+  "Kuldotha Forgemaster",
+  "Ranger-Captain of Eos",
+  "Utopia Sprawl",
+  "Nature's Lore",
+  "Chimil, the Inner Sun",
+  "Ancient Den",
+  "Tree of Tales",
+  "Urza's Saga",
+  "Inventors' Fair",
+  "Ancient Tomb",
+  "Boseiju, Who Endures",
+  "Eiganjo, Seat of the Empire",
+  "Brushland",
+  "Temple Garden",
+  "Savannah",
+  "Windswept Heath",
+  "Horizon Canopy",
+  "Sunpetal Grove",
+  "Command Tower",
+  "Lush Portico",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains"
+ ]
+}

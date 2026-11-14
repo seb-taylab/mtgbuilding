@@ -1,127 +1,108 @@
-MTG print list - batch 2 FINAL (14 Nov 2026) - 129 copies, 124 cards
-Replaces 'batch 2' (147) and 'batch 3' (4).
+MTG print list - batch 2 FINAL v2 (14 Nov 2026) - 107 copies, 103 cards
+Replaces the earlier batch 2 (147), batch 3 (4) and FINAL v1 (129).
 
 1 x Adaptive Omnitool
+1 x Aesi, Tyrant of Gyre Strait
 1 x Akroma's Memorial
-1 x Animar, Soul of Elements
-1 x Apex Devastator
-1 x Arcane Denial
-1 x Arcane Signet
+1 x Ancient Greenwarden
 1 x Armus, Skin of Evil
 1 x Avenger of Zendikar
+1 x Azusa, Lost but Seeking
 1 x Baleful Strix
-1 x Batterskull
-1 x Beast Whisperer
-1 x Beast Within
 1 x Biting-Palm Ninja
-1 x Botanical Sanctum
+1 x Blightsteel Colossus
 1 x Brainstorm
-2 x Brazen Borrower // Petty Theft
-1 x Breeding Pool
+1 x Brazen Borrower // Petty Theft
+1 x Burgeoning
 1 x Captain Jean-Luc Picard
 1 x Changeling Outcast
 1 x Cloak and Phaser
 1 x Coiling Oracle
 1 x Command Chair
-1 x Command Tower
 1 x Commit // Memory
 1 x Consider
 3 x Counterspell
+1 x Crucible of Worlds
 1 x Dauthi Voidwalker
 1 x Deadly Rollick
 1 x Dig Through Time
-1 x Dimir Signet
 1 x Dokuchi Silencer
-1 x Etali, Primal Conqueror // Etali, Primal Sickness
+1 x Dryad of the Ilysian Grove
+1 x Everflowing Chalice
+1 x Exploration
 1 x Fabled Passage
 1 x Faerie Mastermind
 1 x Faerie Seer
 1 x Fallen Shinobi
 1 x Fatal Push
-1 x Fierce Empath
 1 x Flawless Maneuver
-1 x Garruk's Uprising
 1 x Gingerbrute
 1 x Goblin Rabblemaster
-1 x Guardian Project
 1 x Gul Dukat, Colonial Prefect
 1 x Gurmag Angler
 1 x Gush
-1 x Heroic Intervention
+1 x Harrow
 1 x Higure, the Still Wind
 1 x Hope of Ghirapur
 1 x Hydroid Krasis
-1 x Imperial Recruiter
 1 x Infernal Grasp
 1 x Ingenious Infiltrator
-1 x Inscription of Abundance
 1 x Kaito Shizuki
-1 x Karplusan Forest
-1 x Ketria Triome
 1 x Khan, Despot by Design
 1 x Kira Nerys, Firebrand
-1 x Kogla, the Titan Ape
 1 x Legion Loyalist
 1 x Legion Warboss
 1 x Lim-Dûl's Vault
 1 x Linvala, Keeper of Silence
-1 x Maelstrom Wanderer
 2 x Memnite
 1 x Mind Stone
 1 x Mist-Cloaked Herald
 1 x Mistblade Shinobi
 1 x Moon-Circuit Hacker
 1 x Mother of Runes
-1 x Mulldrifter
 1 x Murktide Regent
 1 x Myr Battlesphere
 1 x Mystic Sanctuary
-1 x Mystic Snake
 1 x Ninja of the Deep Hours
-1 x Opt
+1 x Oracle of Mul Daya
 2 x Ornithopter
 1 x Own the Day
-1 x Phyrexian Metamorph
 1 x Phyrexian Walker
 1 x Ponder
-1 x Preordain
-1 x Primordial Sage
-1 x Prismatic Vista
 1 x Prosperous Thief
-1 x Rapid Hybridization
-1 x Rattleclaw Mystic
-1 x Reclamation Sage
+1 x Rampaging Baloths
+1 x Ramunap Excavator
+1 x Retreat to Coralhelm
 1 x Retrofitter Foundry
-1 x Rhythm of the Wild
 1 x River of Tears
 1 x Rogue's Passage
+1 x Sai, Master Thopterist
 1 x Sakashima's Student
 1 x Sakura-Tribe Elder
 1 x Satoru Umezawa
 1 x Signal Pest
 1 x Silver-Fur Master
+1 x Simic Growth Chamber
+1 x Six
 1 x Slither Blade
-1 x Snap
 1 x Snuff Out
-1 x Soul of the Harvest
 1 x Spectral Sailor
-1 x Stomping Ground
+1 x Splendid Reclamation
 1 x Sunken Hollow
-1 x Swiftfoot Boots
-1 x Taiga
 1 x Takenuma, Abandoned Mire
 1 x Talisman of Dominance
+1 x Tatyova, Steward of Tides
 1 x Tetsuko Umezawa, Fugitive
+1 x Thopter Spy Network
 1 x Thousand-Faced Shadow
-1 x Thragtusk
 1 x Throat Slitter
 1 x Tormented Soul
 1 x Treasure Cruise
-1 x Tropical Island
 1 x Undercity Sewers
 1 x Underground River
-1 x Veil of Summer
-1 x Venser, Shaper Savant
+1 x Uro, Titan of Nature's Wrath
 1 x Walker of Secret Ways
-1 x Yavimaya Coast
+1 x World Shaper
 1 x Yuriko, the Tiger's Shadow
+
+Basic lands still short (buy real): Island 8, Plains 3, Swamp 3, Mountain 1
