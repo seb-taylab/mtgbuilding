@@ -44,3 +44,13 @@ A primitive without a handler is ⚠️ unmodelled, never scored as zero.
 | mode_channel | 41 | no | — |
 | phase | 30 | yes (equipment stays) | — |
 | ritual | 25 | no | — |
+
+## Deck sims built 15 Nov 2026 (core.py + base.py + one module per deck)
+| Module | Deck | Engine modelled | Kill modelled |
+|---|---|---|---|
+| sim_landfall.py | aesi_landfall_v3 | extra land drops, fetch = 2 landfalls, land recursion, Aesi/Tatyova draws | Craterhoof on Avenger/Scute/Baloths/Field tokens, Tatyova flying lands |
+| sim_winota.py | winota_v2 | non-Human attack -> top-6 Human onto battlefield attacking | combat with Blade Historian x2, Angrath x2, Picard anthem, extra combats |
+| sim_korvold.py | korvold | every sacrifice = counter + card, Manufactor tripling, free outlets | Korvold commander damage, Devil/Artist/Bombardment drain, Revel, Torment, 3-card loops |
+| sim_yuriko.py | yuriko_v2 | evasive bodies -> ninjutsu (Yuriko first), top-of-library setup | Yuriko reveal drain (each opponent), Gul Dukat doubling, combat |
+Modes: gold / disrupt / pod (see core.py docstring). Calibration: assumed (0 logged games) - use for comparing versions of a deck, not exact turns.
+Known gaps: interaction cards are only "held protection"; opponents' creatures/blocks are abstract; Yuriko's ninjas on the battlefield get blocked like any ground creature.

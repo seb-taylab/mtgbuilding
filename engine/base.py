@@ -1,0 +1,100 @@
+"""Generic pilot: land drops, commander, priority casting, generic ramp/draw spells, simple combat."""
+import re
+from core import card, pips, Perm
+
+WORD = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
+
+class Base:
+    CMD_EARLY = True          # cast commander as soon as possible
+    HOLD = set()              # cards never cast proactively (held as protection / combo spares)
+    def setup(s, g): pass
+    def extra_drops(s, g): return 0
+    # -------- classification --------
+    def is_ramp(s, g, c):
+        t = g.text(c)
+        return bool(re.search(r'search your library for [^.]*land card[^.]*onto the battlefield', t, re.I)) or \
+               (g.producer(c) is not None and card(c)['mv'] <= 4) or c in ('Lotus Petal',)
+    def draw_n(s, g, c):
+        t = g.text(c)
+        m = re.search(r'\bdraw (a|an|one|two|three|four|five|seven|\d+) cards?', t, re.I)
+        if not m or 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']: return 0
+        w = m.group(1).lower(); return WORD.get(w, int(w) if w.isdigit() else 1)
+    def priority(s, g, c):
+        u = card(c); t = u['type']
+        if c in s.HOLD: return None
+        if 'Instant' in t and g.PROTECT.search(g.text(c)): return None
+        if s.is_ramp(g, c): return 90 - u['mv']
+        if s.draw_n(g, c): return 60
+        if 'Instant' in t and re.search(r'(destroy|exile) target', g.text(c), re.I): return None   # removal held
+        return 50 + u['mv']
+    # -------- main phase --------
+    def land_drops(s, g):
+        allowed = 1 + s.extra_drops(g)
+        while g.drops_used < allowed:
+            lands = [c for c in g.hand if g.is_land(c)]
+            if not lands: break
+            lands.sort(key=lambda c: (bool(re.search('enters tapped', g.text(c))) and g.T > 2, 'Basic' in card(c)['type']))
+            g.drops_used += 1; g.play_land(lands[0])
+    def want_cmd(s, g): return s.CMD_EARLY
+    def main(s, g, second=False):
+        s.land_drops(g)
+        for _ in range(30):
+            if g.dead(): return
+            if g.cmd_zone and s.want_cmd(g) and g.can_pay(card(g.cmd)['cost'], g.tax):
+                g.pay(card(g.cmd)['cost'], g.tax); g.cmd_zone = False; g.enter(g.cmd); g.stats['cmd_cast'] += 1
+                s.land_drops(g); continue
+            opts = [(s.priority(g, c), c) for c in g.hand if not g.is_land(c)]
+            opts = sorted([o for o in opts if o[0] is not None], reverse=True)
+            cast = False
+            for pr, c in opts:
+                cost, extra = s.cost(g, c)
+                if g.can_pay(cost, extra):
+                    g.pay(cost, extra); g.hand.remove(c); s.resolve(g, c); cast = True; break
+            if not cast: break
+            s.land_drops(g)
+    def cost(s, g, c): return card(c)['cost'], 0
+    def resolve(s, g, c):
+        u = card(c); t = u['type']
+        if any(x in t for x in ('Creature', 'Artifact', 'Enchantment', 'Planeswalker', 'Battle')) and 'Instant' not in t and 'Sorcery' not in t:
+            g.enter(c); return
+        txt = g.text(c)
+        m = re.search(r'search your library for (up to )?(a|one|two|three)? ?(basic )?land cards?', txt, re.I)
+        if m and 'onto the battlefield' in txt:
+            n = WORD.get((m.group(2) or 'a').lower(), 1)
+            g.put_lands(n, tapped='tapped' in txt)
+            if 'into your hand' in txt and n == 1 and re.search('two basic', txt): g.put_lands(0)
+        n = s.draw_n(g, c)
+        if n: g.draw(n)
+        s.on_spell(g, c)
+        g.gy.append(c)
+    # -------- hooks --------
+    def on_spell(s, g, c): pass
+    def on_enter(s, g, p): pass
+    def on_token(s, g, p): pass
+    def on_sac(s, g, p): pass
+    def on_land(s, g, p): pass
+    def upkeep(s, g): pass
+    def end_step(s, g): pass
+    def after_wipe(s, g): pass
+    def engine_target(s, g): return next((p for p in g.bf if p.name == g.cmd), None)
+    # -------- combat helper --------
+    def attackers(s, g):
+        out = []
+        for p in g.bf:
+            if p.sick or p.tapped or not g.is_cre_perm(p): continue
+            if p.token and p.p + p.ctr + p.tmp <= 0: continue
+            if not p.token and re.search(r"can't attack|Defender", g.text(p.name)) and 'animated' not in p.tags: continue
+            out.append(p)
+        return out
+    def evasive(s, g, p):
+        if 'flying' in p.tags or 'unblockable' in p.tags: return True
+        if p.token: return False
+        t = g.text(p.name); kw = card(p.name).get('kw') or []
+        return 'Flying' in kw or "can't be blocked" in t or 'Menace' in kw or 'Trample' in kw
+    def swing(s, g, atk, power):
+        """Return (connected attackers, total damage) after the table's blockers eat the biggest non-evasive ones."""
+        k = g.blockers()
+        ground = sorted([p for p in atk if not s.evasive(g, p)], key=power, reverse=True)
+        blocked = set(ground[:k])
+        hit = [p for p in atk if p not in blocked]
+        return hit, sum(power(p) for p in hit)
