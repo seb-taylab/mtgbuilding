@@ -5,10 +5,10 @@ sys.path.insert(0,S+'mtg-engine/tools'); import decklist as DL
 U,i=DL.universe(); canon=lambda n: U[i[n.lower()]]['name'] if n.lower() in i else n
 DECKS=[('Wakanda','wakanda_v3',"Wakanda v3 — T'Challa","Kill: T'Challa voltron (Genji Glove, Colossus Hammer, Kaldra) with Puresteel Paladin equip {0}. Sim: win by T12 vs pod 79.2%, goldfish T10 89.7%."),
  ('Arcum','arcum_v53','Arcum v5.3',"Fetch Simulacrum Synthesizer, then Thousand-Year Elixir. Kill: Constructs + Akroma's Memorial; Blightsteel, Portal, Statue. Sim: disruption T12 80.3%."),
- ('Winota','winota_v2','Winota v2','Non-Humans attack → Humans from the top. v2: Rograkh, Ornithopter of Paradise, Hope of Ghirapur, Battlefield Forge in; Clarion Conqueror (shut off your own Vial/Vault/Mother) out. Judgement only.'),
- ('Yuriko','yuriko_v2','Yuriko v2','Ninjutsu tempo; Yuriko reveals high mana value; Gul Dukat doubles. Judgement only.'),
- ('Landfall (Aesi)','aesi_landfall_v3','Landfall v3 — Aesi','Kill: Craterhoof on Avenger/Scute/Field tokens; Tatyova flying lands. v3: Reliquary Tower, Tatyova Benthic Druid, Nature\'s Lore, Three Visits in. Judgement only.'),
- ('Korvold','korvold','Korvold (new)','Every sacrifice = Korvold counter + card. Kill: Korvold commander damage, Mayhem Devil/Bombardment/Blood Artist drain, Revel in Riches.')]
+ ('Winota','winota_v2','Winota v2','Non-Humans attack → Humans from the top. v2: Rograkh, Ornithopter of Paradise, Hope of Ghirapur, Battlefield Forge in; Clarion Conqueror (shut off your own Vial/Vault/Mother) out. Sim (15 Nov): goldfish win by T10 96%; vs pod win by T12 86.5%, pod win 57.7%.'),
+ ('Yuriko','yuriko_v2','Yuriko v2','Ninjutsu tempo; Yuriko reveals high mana value; Gul Dukat doubles. Sim (15 Nov): goldfish T10 73%; vs pod T12 38.0%, pod win 14.0% — weak to blockers and wipes.'),
+ ('Landfall (Aesi)','aesi_landfall_v3','Landfall v3 — Aesi','Kill: Craterhoof on Avenger/Scute/Field tokens; Tatyova flying lands. v3: Reliquary Tower, Tatyova Benthic Druid, Nature\'s Lore, Three Visits in. Sim (15 Nov): goldfish T10 67%; vs pod T12 72.8%, pod win 33.1%.'),
+ ('Korvold','korvold','Korvold (new)','Every sacrifice = Korvold counter + card. Kill: Korvold commander damage, Mayhem Devil/Bombardment/Blood Artist drain, Revel in Riches. Sim (15 Nov): goldfish T10 65%; vs pod T12 62.5%, pod win 22.1%.')]
 SP=[('Arcum','The Peregrine Dynamo','Print','Tezzeret the Seeker + Peregrine Dynamo + Sol Ring (or Thran Dynamo / Chalice / Basalt) = infinite mana → Retrofitter Foundry Constructs'),
 ('Arcum','Drafna, Founder of Lat-Nam','Print',"Drafna + Urza + Sai = endless Thopters; Akroma's Memorial gives haste"),
 ('Yuriko','Peregrine Drake','Print','Thousand-Faced Shadow + Drake + Moon-Circuit Hacker or Mistblade Shinobi = infinite combat damage'),

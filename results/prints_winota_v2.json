@@ -1,0 +1,83 @@
+{
+ "base": [
+  86.5,
+  57.7
+ ],
+ "cards": {
+  "Battlefield Forge": {
+   "t12": 0.4,
+   "podwin": 0.6,
+   "interaction": false
+  },
+  "Captain Jean-Luc Picard": {
+   "t12": 0.4,
+   "podwin": 0.9,
+   "interaction": false
+  },
+  "Flawless Maneuver": {
+   "t12": 0.0,
+   "podwin": 0.4,
+   "interaction": false
+  },
+  "Goblin Rabblemaster": {
+   "t12": 0.6,
+   "podwin": 1.6,
+   "interaction": false
+  },
+  "Hope of Ghirapur": {
+   "t12": -0.4,
+   "podwin": 0.2,
+   "interaction": true
+  },
+  "Khan, Despot by Design": {
+   "t12": 0.1,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Kira Nerys, Firebrand": {
+   "t12": -0.1,
+   "podwin": -0.2,
+   "interaction": false
+  },
+  "Legion Loyalist": {
+   "t12": -0.3,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Legion Warboss": {
+   "t12": 0.6,
+   "podwin": 1.7,
+   "interaction": false
+  },
+  "Linvala, Keeper of Silence": {
+   "t12": 0.5,
+   "podwin": -0.2,
+   "interaction": false
+  },
+  "Memnite": {
+   "t12": 0.1,
+   "podwin": 0.6,
+   "interaction": false
+  },
+  "Mother of Runes": {
+   "t12": -0.8,
+   "podwin": -0.7,
+   "interaction": true
+  },
+  "Ornithopter of Paradise": {
+   "t12": -0.2,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Own the Day": {
+   "t12": -1.2,
+   "podwin": -0.9,
+   "interaction": false
+  },
+  "Rograkh, Son of Rohgahh": {
+   "t12": -0.1,
+   "podwin": 0.0,
+   "interaction": false
+  }
+ }
+}

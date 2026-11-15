@@ -1,0 +1,143 @@
+{
+ "base": [
+  72.8,
+  33.1
+ ],
+ "cards": {
+  "Aesi, Tyrant of Gyre Strait": {
+   "t12": -1.0,
+   "podwin": -1.1,
+   "interaction": false
+  },
+  "Ancient Greenwarden": {
+   "t12": -1.4,
+   "podwin": -1.1,
+   "interaction": false
+  },
+  "Avenger of Zendikar": {
+   "t12": 6.9,
+   "podwin": 5.5,
+   "interaction": false
+  },
+  "Azusa, Lost but Seeking": {
+   "t12": -1.9,
+   "podwin": -0.7,
+   "interaction": false
+  },
+  "Burgeoning": {
+   "t12": -1.9,
+   "podwin": -1.0,
+   "interaction": false
+  },
+  "Coiling Oracle": {
+   "t12": -0.5,
+   "podwin": -0.4,
+   "interaction": false
+  },
+  "Counterspell": {
+   "t12": -1.1,
+   "podwin": -0.8,
+   "interaction": true
+  },
+  "Crucible of Worlds": {
+   "t12": 2.1,
+   "podwin": 1.5,
+   "interaction": false
+  },
+  "Dryad of the Ilysian Grove": {
+   "t12": -0.9,
+   "podwin": -0.6,
+   "interaction": false
+  },
+  "Exploration": {
+   "t12": -1.3,
+   "podwin": -0.4,
+   "interaction": false
+  },
+  "Harrow": {
+   "t12": 0.4,
+   "podwin": 0.4,
+   "interaction": false
+  },
+  "Hydroid Krasis": {
+   "t12": -3.3,
+   "podwin": -1.3,
+   "interaction": false
+  },
+  "Nature's Lore": {
+   "t12": -2.5,
+   "podwin": -1.1,
+   "interaction": false
+  },
+  "Oracle of Mul Daya": {
+   "t12": 0.7,
+   "podwin": 0.4,
+   "interaction": false
+  },
+  "Rampaging Baloths": {
+   "t12": -2.3,
+   "podwin": -1.4,
+   "interaction": false
+  },
+  "Ramunap Excavator": {
+   "t12": 2.4,
+   "podwin": 1.3,
+   "interaction": false
+  },
+  "Reliquary Tower": {
+   "t12": 0.6,
+   "podwin": 0.3,
+   "interaction": false
+  },
+  "Retreat to Coralhelm": {
+   "t12": -2.6,
+   "podwin": -1.5,
+   "interaction": false
+  },
+  "Sakura-Tribe Elder": {
+   "t12": 0.2,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Simic Growth Chamber": {
+   "t12": 0.8,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Six": {
+   "t12": -1.4,
+   "podwin": -1.1,
+   "interaction": false
+  },
+  "Splendid Reclamation": {
+   "t12": -1.1,
+   "podwin": -0.5,
+   "interaction": false
+  },
+  "Tatyova, Benthic Druid": {
+   "t12": 0.3,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Tatyova, Steward of Tides": {
+   "t12": -1.5,
+   "podwin": -0.9,
+   "interaction": false
+  },
+  "Three Visits": {
+   "t12": 0.4,
+   "podwin": 0.3,
+   "interaction": false
+  },
+  "Uro, Titan of Nature's Wrath": {
+   "t12": -0.8,
+   "podwin": -0.6,
+   "interaction": false
+  },
+  "World Shaper": {
+   "t12": -2.3,
+   "podwin": -1.4,
+   "interaction": false
+  }
+ }
+}

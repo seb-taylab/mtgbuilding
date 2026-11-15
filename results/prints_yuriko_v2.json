@@ -1,0 +1,298 @@
+{
+ "base": [
+  38.0,
+  14.0
+ ],
+ "cards": {
+  "Armus, Skin of Evil": {
+   "t12": -0.1,
+   "podwin": 0.0,
+   "interaction": false
+  },
+  "Baleful Strix": {
+   "t12": 2.5,
+   "podwin": 0.7,
+   "interaction": false
+  },
+  "Biting-Palm Ninja": {
+   "t12": 1.0,
+   "podwin": 0.3,
+   "interaction": false
+  },
+  "Brainstorm": {
+   "t12": 0.8,
+   "podwin": 0.3,
+   "interaction": false
+  },
+  "Brazen Borrower // Petty Theft": {
+   "t12": -2.1,
+   "podwin": -0.6,
+   "interaction": true
+  },
+  "Changeling Outcast": {
+   "t12": 0.0,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Cloak and Phaser": {
+   "t12": 2.7,
+   "podwin": 1.0,
+   "interaction": false
+  },
+  "Commit // Memory": {
+   "t12": -1.6,
+   "podwin": -0.2,
+   "interaction": false
+  },
+  "Consider": {
+   "t12": -0.5,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Counterspell": {
+   "t12": -0.8,
+   "podwin": -0.3,
+   "interaction": true
+  },
+  "Dauthi Voidwalker": {
+   "t12": 0.8,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Deadly Rollick": {
+   "t12": -0.6,
+   "podwin": -0.2,
+   "interaction": true
+  },
+  "Dig Through Time": {
+   "t12": -1.5,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Dokuchi Silencer": {
+   "t12": 0.8,
+   "podwin": 0.4,
+   "interaction": true
+  },
+  "Fabled Passage": {
+   "t12": 0.3,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Faerie Mastermind": {
+   "t12": 0.5,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Faerie Seer": {
+   "t12": 0.1,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Fallen Shinobi": {
+   "t12": 1.0,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Fatal Push": {
+   "t12": -1.1,
+   "podwin": -0.6,
+   "interaction": true
+  },
+  "Gingerbrute": {
+   "t12": 2.1,
+   "podwin": 0.6,
+   "interaction": false
+  },
+  "Gul Dukat, Colonial Prefect": {
+   "t12": 3.9,
+   "podwin": 1.3,
+   "interaction": false
+  },
+  "Gurmag Angler": {
+   "t12": -0.2,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Gush": {
+   "t12": -0.9,
+   "podwin": -0.2,
+   "interaction": false
+  },
+  "Higure, the Still Wind": {
+   "t12": 1.4,
+   "podwin": 0.6,
+   "interaction": false
+  },
+  "Hope of Ghirapur": {
+   "t12": 1.1,
+   "podwin": 0.3,
+   "interaction": true
+  },
+  "Ingenious Infiltrator": {
+   "t12": 3.1,
+   "podwin": 1.1,
+   "interaction": false
+  },
+  "Kaito Shizuki": {
+   "t12": -1.4,
+   "podwin": -0.6,
+   "interaction": false
+  },
+  "Lim-D\u00fbl's Vault": {
+   "t12": -1.4,
+   "podwin": -0.6,
+   "interaction": false
+  },
+  "Mind Stone": {
+   "t12": -0.6,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Mist-Cloaked Herald": {
+   "t12": 1.0,
+   "podwin": 0.0,
+   "interaction": false
+  },
+  "Mistblade Shinobi": {
+   "t12": 1.2,
+   "podwin": 0.7,
+   "interaction": true
+  },
+  "Moon-Circuit Hacker": {
+   "t12": 2.3,
+   "podwin": 1.0,
+   "interaction": false
+  },
+  "Murktide Regent": {
+   "t12": 0.0,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Mystic Sanctuary": {
+   "t12": 0.0,
+   "podwin": 0.0,
+   "interaction": false
+  },
+  "Ninja of the Deep Hours": {
+   "t12": 1.9,
+   "podwin": 0.8,
+   "interaction": false
+  },
+  "Ornithopter": {
+   "t12": 0.6,
+   "podwin": 0.4,
+   "interaction": false
+  },
+  "Ponder": {
+   "t12": -0.4,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Prosperous Thief": {
+   "t12": 1.0,
+   "podwin": 0.5,
+   "interaction": false
+  },
+  "River of Tears": {
+   "t12": 1.2,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Sakashima's Student": {
+   "t12": 1.8,
+   "podwin": 0.5,
+   "interaction": false
+  },
+  "Satoru Umezawa": {
+   "t12": 0.5,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Signal Pest": {
+   "t12": -0.2,
+   "podwin": -0.2,
+   "interaction": false
+  },
+  "Silver-Fur Master": {
+   "t12": 1.9,
+   "podwin": 0.7,
+   "interaction": false
+  },
+  "Slither Blade": {
+   "t12": 1.1,
+   "podwin": 0.4,
+   "interaction": false
+  },
+  "Snuff Out": {
+   "t12": -0.8,
+   "podwin": -0.2,
+   "interaction": true
+  },
+  "Spectral Sailor": {
+   "t12": 0.5,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Sunken Hollow": {
+   "t12": 0.7,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Takenuma, Abandoned Mire": {
+   "t12": 1.0,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Talisman of Dominance": {
+   "t12": -0.3,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Tetsuko Umezawa, Fugitive": {
+   "t12": 5.9,
+   "podwin": 2.4,
+   "interaction": false
+  },
+  "Thousand-Faced Shadow": {
+   "t12": 1.2,
+   "podwin": 0.5,
+   "interaction": false
+  },
+  "Throat Slitter": {
+   "t12": 0.0,
+   "podwin": 0.2,
+   "interaction": true
+  },
+  "Tormented Soul": {
+   "t12": 0.3,
+   "podwin": 0.0,
+   "interaction": false
+  },
+  "Treasure Cruise": {
+   "t12": 2.5,
+   "podwin": 0.9,
+   "interaction": false
+  },
+  "Undercity Sewers": {
+   "t12": 0.2,
+   "podwin": 0.0,
+   "interaction": false
+  },
+  "Underground River": {
+   "t12": 1.0,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Walker of Secret Ways": {
+   "t12": 0.5,
+   "podwin": 0.3,
+   "interaction": true
+  },
+  "Yuriko, the Tiger's Shadow": {
+   "t12": 1.0,
+   "podwin": 0.5,
+   "interaction": false
+  }
+ }
+}

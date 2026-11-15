@@ -1,0 +1,258 @@
+{
+ "base": [
+  62.5,
+  22.1
+ ],
+ "cards": {
+  "Academy Manufactor": {
+   "t12": 0.9,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Ashnod's Altar": {
+   "t12": -0.2,
+   "podwin": -0.2,
+   "interaction": false
+  },
+  "Awakening Zone": {
+   "t12": 0.0,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Bastion of Remembrance": {
+   "t12": -0.8,
+   "podwin": -0.6,
+   "interaction": false
+  },
+  "Beast Within": {
+   "t12": -0.8,
+   "podwin": -0.6,
+   "interaction": true
+  },
+  "Big Score": {
+   "t12": 2.8,
+   "podwin": 0.6,
+   "interaction": false
+  },
+  "Black Market Connections": {
+   "t12": -1.1,
+   "podwin": -0.7,
+   "interaction": false
+  },
+  "Blood Artist": {
+   "t12": 0.0,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Bojuka Bog": {
+   "t12": -0.5,
+   "podwin": -0.5,
+   "interaction": true
+  },
+  "Chaos Warp": {
+   "t12": -0.6,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Crucible of Worlds": {
+   "t12": -1.4,
+   "podwin": -0.6,
+   "interaction": false
+  },
+  "Deadly Dispute": {
+   "t12": 2.2,
+   "podwin": 0.7,
+   "interaction": false
+  },
+  "Deadly Rollick": {
+   "t12": -0.5,
+   "podwin": -0.4,
+   "interaction": true
+  },
+  "Diabolic Intent": {
+   "t12": -1.3,
+   "podwin": -0.5,
+   "interaction": false
+  },
+  "Eternal Witness": {
+   "t12": -0.4,
+   "podwin": 0.0,
+   "interaction": true
+  },
+  "Farseek": {
+   "t12": -1.7,
+   "podwin": -0.5,
+   "interaction": false
+  },
+  "Gilded Goose": {
+   "t12": 3.1,
+   "podwin": 0.9,
+   "interaction": false
+  },
+  "Goblin Bombardment": {
+   "t12": -1.0,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Goldspan Dragon": {
+   "t12": 0.9,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Harrow": {
+   "t12": 3.0,
+   "podwin": 0.8,
+   "interaction": false
+  },
+  "Heroic Intervention": {
+   "t12": -0.8,
+   "podwin": -0.2,
+   "interaction": false
+  },
+  "High Market": {
+   "t12": -0.4,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Juri, Master of the Revue": {
+   "t12": 0.0,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Korvold, Fae-Cursed King": {
+   "t12": 0.5,
+   "podwin": 0.3,
+   "interaction": false
+  },
+  "Life from the Loam": {
+   "t12": 0.7,
+   "podwin": 0.0,
+   "interaction": false
+  },
+  "Mahadi, Emporium Master": {
+   "t12": 0.6,
+   "podwin": 0.4,
+   "interaction": false
+  },
+  "Mayhem Devil": {
+   "t12": -0.7,
+   "podwin": -0.4,
+   "interaction": false
+  },
+  "Mirkwood Bats": {
+   "t12": -0.4,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Nature's Lore": {
+   "t12": -2.0,
+   "podwin": -0.8,
+   "interaction": false
+  },
+  "Phyrexian Tower": {
+   "t12": 0.3,
+   "podwin": -0.1,
+   "interaction": false
+  },
+  "Pitiless Plunderer": {
+   "t12": 1.2,
+   "podwin": 0.6,
+   "interaction": false
+  },
+  "Ramunap Excavator": {
+   "t12": -1.3,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Reassembling Skeleton": {
+   "t12": 0.9,
+   "podwin": 0.5,
+   "interaction": false
+  },
+  "Revel in Riches": {
+   "t12": 0.1,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Ruthless Technomancer": {
+   "t12": 1.5,
+   "podwin": 0.7,
+   "interaction": true
+  },
+  "Sakura-Tribe Elder": {
+   "t12": 1.2,
+   "podwin": 0.7,
+   "interaction": false
+  },
+  "Skullclamp": {
+   "t12": -0.7,
+   "podwin": -0.4,
+   "interaction": false
+  },
+  "Springbloom Druid": {
+   "t12": 2.4,
+   "podwin": 0.8,
+   "interaction": false
+  },
+  "Sylvan Library": {
+   "t12": -1.5,
+   "podwin": -0.6,
+   "interaction": false
+  },
+  "Tireless Provisioner": {
+   "t12": 1.5,
+   "podwin": 1.5,
+   "interaction": false
+  },
+  "Tireless Tracker": {
+   "t12": 0.7,
+   "podwin": 0.4,
+   "interaction": false
+  },
+  "Torment of Hailfire": {
+   "t12": 1.0,
+   "podwin": 0.2,
+   "interaction": false
+  },
+  "Toxic Deluge": {
+   "t12": -1.6,
+   "podwin": -0.7,
+   "interaction": false
+  },
+  "Unexpected Windfall": {
+   "t12": 2.8,
+   "podwin": 1.1,
+   "interaction": false
+  },
+  "Verdant Catacombs": {
+   "t12": 1.2,
+   "podwin": 0.1,
+   "interaction": false
+  },
+  "Village Rites": {
+   "t12": 0.8,
+   "podwin": 0.3,
+   "interaction": false
+  },
+  "Viscera Seer": {
+   "t12": -1.3,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Warren Soultrader": {
+   "t12": 0.6,
+   "podwin": -0.3,
+   "interaction": false
+  },
+  "Ziatora, the Incinerator": {
+   "t12": 3.3,
+   "podwin": 1.2,
+   "interaction": false
+  },
+  "Zulaport Cutthroat": {
+   "t12": 0.0,
+   "podwin": -0.5,
+   "interaction": false
+  }
+ }
+}
