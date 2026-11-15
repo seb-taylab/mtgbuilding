@@ -1,4 +1,4 @@
-MTG print list - batch 2 FINAL (15 Nov 2026) - 110 copies: 107 for 5 decks + 3 combo spares.
+MTG print list - batch 2 FINAL (15 Nov 2026) - 112 copies: 109 for 5 decks + 3 combo spares.
 
 1 x Academy Manufactor
 1 x Adaptive Omnitool
@@ -17,6 +17,7 @@ MTG print list - batch 2 FINAL (15 Nov 2026) - 110 copies: 107 for 5 decks + 3 c
 1 x Blightsteel Colossus
 1 x Blood Artist
 1 x Bojuka Bog
+1 x Boros Signet
 1 x Burgeoning
 1 x Captain Jean-Luc Picard
 1 x Chaos Warp
@@ -32,6 +33,7 @@ MTG print list - batch 2 FINAL (15 Nov 2026) - 110 copies: 107 for 5 decks + 3 c
 1 x Everflowing Chalice
 1 x Exploration
 1 x Farseek
+1 x Flare of Fortitude
 1 x Flawless Maneuver
 1 x Gilded Goose
 1 x Goblin Bombardment
@@ -45,9 +47,11 @@ MTG print list - batch 2 FINAL (15 Nov 2026) - 110 copies: 107 for 5 decks + 3 c
 1 x Juri, Master of the Revue
 1 x Khan, Despot by Design
 1 x Kira Nerys, Firebrand
+1 x Kodama's Reach
 1 x Korvold, Fae-Cursed King
 1 x Legion Loyalist
 1 x Legion Warboss
+1 x Leyline Axe
 1 x Life from the Loam
 1 x Linvala, Keeper of Silence
 1 x Mahadi, Emporium Master
@@ -56,27 +60,26 @@ MTG print list - batch 2 FINAL (15 Nov 2026) - 110 copies: 107 for 5 decks + 3 c
 1 x Mirkwood Bats
 1 x Mother of Runes
 1 x Myr Battlesphere
-2 x Nature's Lore
+1 x Nature's Lore
 1 x Oracle of Mul Daya
 1 x Ornithopter
 1 x Ornithopter of Paradise
-1 x Own the Day
 1 x Phyrexian Tower
 1 x Phyrexian Walker
 1 x Pitiless Plunderer
-1 x Rampaging Baloths
 2 x Ramunap Excavator
 1 x Reassembling Skeleton
 1 x Reliquary Tower
 1 x Retreat to Coralhelm
-1 x Retrofitter Foundry
 1 x Revel in Riches
 1 x Rograkh, Son of Rohgahh
 1 x Rogue's Passage
+1 x Roiling Regrowth
 1 x Ruthless Technomancer
 1 x Sai, Master Thopterist
 2 x Sakura-Tribe Elder
 1 x Simic Growth Chamber
+1 x Simic Signet
 1 x Six
 1 x Skullclamp
 1 x Splendid Reclamation
@@ -97,7 +100,7 @@ MTG print list - batch 2 FINAL (15 Nov 2026) - 110 copies: 107 for 5 decks + 3 c
 1 x Village Rites
 1 x Viscera Seer
 1 x Warren Soultrader
-1 x World Shaper
+1 x Whirler Rogue
 1 x Ziatora, the Incinerator
 1 x Zulaport Cutthroat
 

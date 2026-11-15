@@ -1,0 +1,1543 @@
+{
+ "loo": [
+  [
+   -2.45,
+   "Ancient Greenwarden"
+  ],
+  [
+   -2.3,
+   "Rampaging Baloths"
+  ],
+  [
+   -1.85,
+   "World Shaper"
+  ],
+  [
+   -1.7,
+   "Nature's Lore"
+  ],
+  [
+   -1.65,
+   "Badgermole Cub"
+  ],
+  [
+   -1.55,
+   "Augur of Autumn"
+  ],
+  [
+   -1.55,
+   "Stone-Seeder Hierophant"
+  ],
+  [
+   -1.35,
+   "Nissa, Resurgent Animist"
+  ],
+  [
+   -1.25,
+   "Hydroid Krasis"
+  ],
+  [
+   -1.2,
+   "Retreat to Coralhelm"
+  ],
+  [
+   -1.15,
+   "Six"
+  ],
+  [
+   -1.15,
+   "Tatyova, Steward of Tides"
+  ],
+  [
+   -1.1,
+   "Sylvan Library"
+  ],
+  [
+   -1.1,
+   "Tireless Tracker"
+  ],
+  [
+   -1.0,
+   "Burgeoning"
+  ],
+  [
+   -1.0,
+   "Elvish Reclaimer"
+  ],
+  [
+   -0.6,
+   "Ashaya, Soul of the Wild"
+  ],
+  [
+   -0.45,
+   "Dryad of the Ilysian Grove"
+  ],
+  [
+   -0.35,
+   "Harrow"
+  ],
+  [
+   -0.15,
+   "Lotus Cobra"
+  ],
+  [
+   -0.05,
+   "Coiling Oracle"
+  ],
+  [
+   0.05,
+   "Oracle of Mul Daya"
+  ],
+  [
+   0.05,
+   "Rampant Growth"
+  ],
+  [
+   0.05,
+   "Tatyova, Benthic Druid"
+  ],
+  [
+   0.15,
+   "Sakura-Tribe Elder"
+  ],
+  [
+   0.25,
+   "Exploration"
+  ],
+  [
+   0.35,
+   "Azusa, Lost but Seeking"
+  ],
+  [
+   0.35,
+   "Growth Spiral"
+  ],
+  [
+   0.4,
+   "Genesis Wave"
+  ],
+  [
+   0.45,
+   "Lightning Greaves"
+  ],
+  [
+   0.5,
+   "Scute Swarm"
+  ],
+  [
+   0.5,
+   "Uro, Titan of Nature's Wrath"
+  ],
+  [
+   0.55,
+   "L\u00f3rien Revealed"
+  ],
+  [
+   0.7,
+   "Finale of Devastation"
+  ],
+  [
+   0.7,
+   "Lumra, Bellow of the Woods"
+  ],
+  [
+   0.9,
+   "Cultivate"
+  ],
+  [
+   1.0,
+   "Splendid Reclamation"
+  ],
+  [
+   1.0,
+   "Tireless Provisioner"
+  ],
+  [
+   1.2,
+   "Three Visits"
+  ],
+  [
+   1.35,
+   "Sol Ring"
+  ],
+  [
+   1.9,
+   "Conduit of Worlds"
+  ],
+  [
+   1.9,
+   "Green Sun's Zenith"
+  ],
+  [
+   1.9,
+   "Natural Order"
+  ],
+  [
+   2.25,
+   "Ramunap Excavator"
+  ],
+  [
+   3.1,
+   "Crucible of Worlds"
+  ],
+  [
+   7.95,
+   "Avenger of Zendikar"
+  ],
+  [
+   8.05,
+   "Craterhoof Behemoth"
+  ]
+ ],
+ "screen": [
+  [
+   3.75,
+   "Sail into the West"
+  ],
+  [
+   2.7,
+   "Simic Signet"
+  ],
+  [
+   2.4,
+   "Mox Opal"
+  ],
+  [
+   2.4,
+   "Mox Amber"
+  ],
+  [
+   2.4,
+   "Lotus Petal"
+  ],
+  [
+   2.4,
+   "Force of Negation"
+  ],
+  [
+   2.4,
+   "Daze"
+  ],
+  [
+   2.4,
+   "Basalt Monolith"
+  ],
+  [
+   2.2,
+   "Roiling Regrowth"
+  ],
+  [
+   2.2,
+   "Kodama's Reach"
+  ],
+  [
+   2.2,
+   "Entish Restoration"
+  ],
+  [
+   1.7,
+   "Elven Farsight"
+  ],
+  [
+   1.55,
+   "Preordain"
+  ],
+  [
+   1.55,
+   "Opt"
+  ],
+  [
+   1.45,
+   "Urban Evolution"
+  ],
+  [
+   1.45,
+   "Springleaf Drum"
+  ],
+  [
+   1.45,
+   "Harmonize"
+  ],
+  [
+   1.3,
+   "Plea for Power"
+  ],
+  [
+   1.0,
+   "Wood Elves"
+  ],
+  [
+   1.0,
+   "Explore"
+  ],
+  [
+   0.9,
+   "Octopus Form"
+  ],
+  [
+   0.9,
+   "Mental Misstep"
+  ],
+  [
+   0.9,
+   "March of Swirling Mist"
+  ],
+  [
+   0.9,
+   "Llanowar Elves"
+  ],
+  [
+   0.9,
+   "Legolas's Quick Reflexes"
+  ],
+  [
+   0.9,
+   "Flusterstorm"
+  ],
+  [
+   0.9,
+   "Elvish Mystic"
+  ],
+  [
+   0.9,
+   "An Offer You Can't Refuse"
+  ],
+  [
+   0.85,
+   "Thought Vessel"
+  ],
+  [
+   0.85,
+   "Prized Statue"
+  ],
+  [
+   0.85,
+   "Flywheel Racer"
+  ],
+  [
+   0.85,
+   "Fellwar Stone"
+  ],
+  [
+   0.85,
+   "Arcane Signet"
+  ],
+  [
+   0.8,
+   "Liquimetal Torque"
+  ],
+  [
+   0.8,
+   "Birds of Paradise"
+  ],
+  [
+   0.6,
+   "Wild Growth"
+  ],
+  [
+   0.6,
+   "Voltaic Key"
+  ],
+  [
+   0.6,
+   "Vexing Bauble"
+  ],
+  [
+   0.6,
+   "Sylvan Offering"
+  ],
+  [
+   0.6,
+   "Skateboard"
+  ],
+  [
+   0.6,
+   "Simic Charm"
+  ],
+  [
+   0.6,
+   "Sensei's Divining Top"
+  ],
+  [
+   0.6,
+   "Pithing Needle"
+  ],
+  [
+   0.6,
+   "Peter Parker's Camera"
+  ],
+  [
+   0.6,
+   "Negate"
+  ],
+  [
+   0.6,
+   "Muddle the Mixture"
+  ],
+  [
+   0.6,
+   "Manifold Key"
+  ],
+  [
+   0.6,
+   "Mana Drain"
+  ],
+  [
+   0.6,
+   "Lavaspur Boots"
+  ],
+  [
+   0.6,
+   "Grafdigger's Cage"
+  ],
+  [
+   0.6,
+   "Concordant Crossroads"
+  ],
+  [
+   0.6,
+   "Commander's Plate"
+  ],
+  [
+   0.6,
+   "Carpet of Flowers"
+  ],
+  [
+   0.6,
+   "Candelabra of Tawnos"
+  ],
+  [
+   0.6,
+   "Broken Bond"
+  ],
+  [
+   0.6,
+   "Arcane Denial"
+  ],
+  [
+   0.6,
+   "Ancestral Communion"
+  ],
+  [
+   0.6,
+   "Amulet of Vigor"
+  ],
+  [
+   0.6,
+   "Altar of the Brood"
+  ],
+  [
+   0.6,
+   "Agatha's Soul Cauldron"
+  ],
+  [
+   0.55,
+   "Sewer-veillance Cam"
+  ],
+  [
+   0.55,
+   "Reality Shift"
+  ],
+  [
+   0.55,
+   "Rapid Hybridization"
+  ],
+  [
+   0.55,
+   "Mystic Remora"
+  ],
+  [
+   0.55,
+   "Dream's Grip"
+  ],
+  [
+   0.55,
+   "Clown Car"
+  ],
+  [
+   0.55,
+   "Cloudstone Curio"
+  ],
+  [
+   0.55,
+   "Chord of Calling"
+  ],
+  [
+   0.55,
+   "Chain of Vapor"
+  ],
+  [
+   0.45,
+   "Swiftfoot Boots"
+  ],
+  [
+   0.45,
+   "Summer Bloom"
+  ],
+  [
+   0.45,
+   "Strionic Resonator"
+  ],
+  [
+   0.45,
+   "Stalactite Dagger"
+  ],
+  [
+   0.45,
+   "Snap"
+  ],
+  [
+   0.45,
+   "Null Rod"
+  ],
+  [
+   0.45,
+   "Mirror of Galadriel"
+  ],
+  [
+   0.45,
+   "Lignify"
+  ],
+  [
+   0.45,
+   "Isochron Scepter"
+  ],
+  [
+   0.45,
+   "Imposter Mech"
+  ],
+  [
+   0.45,
+   "Idol of Oblivion"
+  ],
+  [
+   0.45,
+   "High-Speed Hoverbike"
+  ],
+  [
+   0.45,
+   "Grinding Station"
+  ],
+  [
+   0.45,
+   "Garruk's Uprising"
+  ],
+  [
+   0.45,
+   "Farseek"
+  ],
+  [
+   0.45,
+   "Fabricate"
+  ],
+  [
+   0.45,
+   "Esoteric Duplicator"
+  ],
+  [
+   0.45,
+   "Ensnaring Bridge"
+  ],
+  [
+   0.45,
+   "Druid Class"
+  ],
+  [
+   0.45,
+   "Dramatic Reversal"
+  ],
+  [
+   0.45,
+   "Does Machines"
+  ],
+  [
+   0.45,
+   "Disruptor Flute"
+  ],
+  [
+   0.45,
+   "Defense Grid"
+  ],
+  [
+   0.45,
+   "Damping Sphere"
+  ],
+  [
+   0.45,
+   "Cursed Totem"
+  ],
+  [
+   0.45,
+   "Contagion Clasp"
+  ],
+  [
+   0.45,
+   "Awaken the Woods"
+  ],
+  [
+   0.4,
+   "Emrakul, the Promised End"
+  ],
+  [
+   0.35,
+   "Search for Tomorrow"
+  ],
+  [
+   0.35,
+   "Bristly Bill, Spine Sower"
+  ],
+  [
+   0.35,
+   "Beastrider Vanguard"
+  ],
+  [
+   0.3,
+   "Courser of Kruphix"
+  ],
+  [
+   0.3,
+   "Chrome Dome"
+  ],
+  [
+   0.3,
+   "Battered Golem"
+  ],
+  [
+   0.3,
+   "Arwen, Weaver of Hope"
+  ],
+  [
+   0.3,
+   "Aphetto Alchemist"
+  ],
+  [
+   0.25,
+   "Winter Moon"
+  ],
+  [
+   0.25,
+   "Unlicensed Hearse"
+  ],
+  [
+   0.25,
+   "Umezawa's Jitte"
+  ],
+  [
+   0.25,
+   "Torpor Orb"
+  ],
+  [
+   0.25,
+   "Tidal Bore"
+  ],
+  [
+   0.25,
+   "Reshape"
+  ],
+  [
+   0.2,
+   "Zuri, Warrior of Wakanda"
+  ],
+  [
+   0.2,
+   "Universal Automaton"
+  ],
+  [
+   0.2,
+   "Three Tree Mascot"
+  ],
+  [
+   0.2,
+   "Sylvan Safekeeper"
+  ],
+  [
+   0.2,
+   "Sakura-Tribe Scout"
+  ],
+  [
+   0.2,
+   "Quirion Ranger"
+  ],
+  [
+   0.2,
+   "Phyrexian Revoker"
+  ],
+  [
+   0.2,
+   "Outland Liberator // Frenzied Trapbreaker"
+  ],
+  [
+   0.2,
+   "Mithril Coat"
+  ],
+  [
+   0.2,
+   "Magus of the Candelabra"
+  ],
+  [
+   0.2,
+   "Lothl\u00f3rien Blade"
+  ],
+  [
+   0.2,
+   "Lifecraft Engine"
+  ],
+  [
+   0.2,
+   "Legolas Greenleaf"
+  ],
+  [
+   0.2,
+   "Kill Switch"
+  ],
+  [
+   0.2,
+   "Invasion of Ikoria // Zilortha, Apex of Ikoria"
+  ],
+  [
+   0.2,
+   "Hope Tender"
+  ],
+  [
+   0.2,
+   "Federation Probe"
+  ],
+  [
+   0.2,
+   "Fauna Shaman"
+  ],
+  [
+   0.2,
+   "Evolution Sage"
+  ],
+  [
+   0.2,
+   "Elvish Warmaster"
+  ],
+  [
+   0.2,
+   "Elvish Visionary"
+  ],
+  [
+   0.2,
+   "Eladamri, Korvecdal"
+  ],
+  [
+   0.2,
+   "Duskwatch Recruiter // Krallenhorde Howler"
+  ],
+  [
+   0.2,
+   "Destiny Spinner"
+  ],
+  [
+   0.2,
+   "Arbor Elf"
+  ],
+  [
+   0.2,
+   "Allosaurus Shepherd"
+  ],
+  [
+   0.15,
+   "Walking Ballista"
+  ],
+  [
+   0.15,
+   "Transmute Artifact"
+  ],
+  [
+   0.15,
+   "Springheart Nantuko"
+  ],
+  [
+   0.15,
+   "Soulless Jailer"
+  ],
+  [
+   0.15,
+   "Scryb Ranger"
+  ],
+  [
+   0.15,
+   "Ruin Crab"
+  ],
+  [
+   0.15,
+   "Priest of Titania"
+  ],
+  [
+   0.15,
+   "Lady Octopus, Inspired Inventor"
+  ],
+  [
+   0.15,
+   "Haldir, L\u00f3rien Lieutenant"
+  ],
+  [
+   0.15,
+   "Formidable Speaker"
+  ],
+  [
+   0.15,
+   "Fanatic of Rhonas"
+  ],
+  [
+   0.15,
+   "Erestor of the Council"
+  ],
+  [
+   0.15,
+   "Emry, Lurker of the Loch"
+  ],
+  [
+   0.15,
+   "Elvish Spirit Guide"
+  ],
+  [
+   0.15,
+   "Dosan the Falling Leaf"
+  ],
+  [
+   0.15,
+   "Devoted Druid"
+  ],
+  [
+   0.1,
+   "Puca's Covenant"
+  ],
+  [
+   0.1,
+   "Coveted Jewel"
+  ],
+  [
+   0.05,
+   "Wose Pathfinder"
+  ],
+  [
+   0.05,
+   "Paradise Druid"
+  ],
+  [
+   0.05,
+   "Mirkwood Elk"
+  ],
+  [
+   0.05,
+   "Learn from the Past"
+  ],
+  [
+   0.05,
+   "Gilded Lotus"
+  ],
+  [
+   0.05,
+   "Channeler Initiate"
+  ],
+  [
+   0.0,
+   "Woodland Bellower"
+  ],
+  [
+   0.0,
+   "Wakanda Forever!"
+  ],
+  [
+   0.0,
+   "W'Kabi, Shield of the Nation"
+  ],
+  [
+   0.0,
+   "The Immortal Sun"
+  ],
+  [
+   0.0,
+   "N'Yami-Class Mother Ship"
+  ],
+  [
+   0.0,
+   "Mycosynth Lattice"
+  ],
+  [
+   0.0,
+   "Kogla, the Titan Ape"
+  ],
+  [
+   0.0,
+   "Kodama of the East Tree"
+  ],
+  [
+   0.0,
+   "Knowledge Pool"
+  ],
+  [
+   0.0,
+   "Grappling Kraken"
+  ],
+  [
+   0.0,
+   "Elvish Archdruid"
+  ],
+  [
+   0.0,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   -0.05,
+   "Walk the Aeons"
+  ],
+  [
+   -0.05,
+   "Roil Elemental"
+  ],
+  [
+   -0.05,
+   "Realm Seekers"
+  ],
+  [
+   -0.05,
+   "Multani, Yavimaya's Avatar"
+  ],
+  [
+   -0.05,
+   "Mossborn Hydra"
+  ],
+  [
+   -0.05,
+   "Mole Man, Moloid Master"
+  ],
+  [
+   -0.05,
+   "Mirkwood Trapper"
+  ],
+  [
+   -0.05,
+   "Loot, Exuberant Explorer"
+  ],
+  [
+   -0.1,
+   "Tromokratis"
+  ],
+  [
+   -0.1,
+   "Portal to Phyrexia"
+  ],
+  [
+   -0.1,
+   "Koma, World-Eater"
+  ],
+  [
+   -0.1,
+   "Enduring Vitality"
+  ],
+  [
+   -0.1,
+   "Darksteel Forge"
+  ],
+  [
+   -0.1,
+   "Chromatic Orrery"
+  ],
+  [
+   -0.1,
+   "Arixmethes, Slumbering Isle"
+  ],
+  [
+   -0.15,
+   "Wan Shi Tong, Librarian"
+  ],
+  [
+   -0.15,
+   "Umbral Mantle"
+  ],
+  [
+   -0.15,
+   "Trap the Trespassers"
+  ],
+  [
+   -0.15,
+   "Thousand-Year Elixir"
+  ],
+  [
+   -0.15,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   -0.15,
+   "Tangle Wire"
+  ],
+  [
+   -0.15,
+   "Sword of Fire and Ice"
+  ],
+  [
+   -0.15,
+   "Sword of Feast and Famine"
+  ],
+  [
+   -0.15,
+   "Storage Matrix"
+  ],
+  [
+   -0.15,
+   "Staff of Domination"
+  ],
+  [
+   -0.15,
+   "Spelunking"
+  ],
+  [
+   -0.15,
+   "Silverback Elder"
+  ],
+  [
+   -0.15,
+   "Selvala, Heart of the Wilds"
+  ],
+  [
+   -0.15,
+   "Sculpting Steel"
+  ],
+  [
+   -0.15,
+   "Rings of Brighthearth"
+  ],
+  [
+   -0.15,
+   "Retreat to Kazandu"
+  ],
+  [
+   -0.15,
+   "Repurposing Bay"
+  ],
+  [
+   -0.2,
+   "Verdant Kraken"
+  ],
+  [
+   -0.2,
+   "Trinket Mage"
+  ],
+  [
+   -0.2,
+   "Trench Behemoth"
+  ],
+  [
+   -0.2,
+   "Traveling Chocobo"
+  ],
+  [
+   -0.2,
+   "The Cabbage Merchant"
+  ],
+  [
+   -0.2,
+   "Territory Culler"
+  ],
+  [
+   -0.2,
+   "Seeds of Renewal"
+  ],
+  [
+   -0.2,
+   "Scourge of Fleets"
+  ],
+  [
+   -0.2,
+   "Regal Force"
+  ],
+  [
+   -0.2,
+   "Nezahal, Primal Tide"
+  ],
+  [
+   -0.2,
+   "Meteor Golem"
+  ],
+  [
+   -0.2,
+   "Koma, Cosmos Serpent"
+  ],
+  [
+   -0.2,
+   "Hullbreaker Horror"
+  ],
+  [
+   -0.2,
+   "Hornet Queen"
+  ],
+  [
+   -0.2,
+   "Grim Poppet"
+  ],
+  [
+   -0.2,
+   "Ferrafor, Young Yew"
+  ],
+  [
+   -0.2,
+   "Cultivator Colossus"
+  ],
+  [
+   -0.25,
+   "Zendikar's Roil"
+  ],
+  [
+   -0.25,
+   "Yavimaya Elder"
+  ],
+  [
+   -0.25,
+   "Wickersmith's Tools"
+  ],
+  [
+   -0.25,
+   "Virtue of Knowledge // Vantress Visions"
+  ],
+  [
+   -0.25,
+   "Ugin's Nexus"
+  ],
+  [
+   -0.25,
+   "Travel Through Caradhras"
+  ],
+  [
+   -0.25,
+   "Song of E\u00e4rendil"
+  ],
+  [
+   -0.25,
+   "Relic of Legends"
+  ],
+  [
+   -0.25,
+   "Raise the Palisade"
+  ],
+  [
+   -0.25,
+   "Overwhelming Stampede"
+  ],
+  [
+   -0.25,
+   "Model of Unity"
+  ],
+  [
+   -0.25,
+   "Mind's Eye"
+  ],
+  [
+   -0.25,
+   "Gandalf, Westward Voyager"
+  ],
+  [
+   -0.25,
+   "Flourishing Defenses"
+  ],
+  [
+   -0.25,
+   "Firdoch Core"
+  ],
+  [
+   -0.25,
+   "Doubling Season"
+  ],
+  [
+   -0.25,
+   "Commander's Sphere"
+  ],
+  [
+   -0.25,
+   "Citanul Flute"
+  ],
+  [
+   -0.25,
+   "Asceticism"
+  ],
+  [
+   -0.3,
+   "Yisan, the Wanderer Bard"
+  ],
+  [
+   -0.3,
+   "Windswift Slice"
+  ],
+  [
+   -0.3,
+   "Whispersilk Cloak"
+  ],
+  [
+   -0.3,
+   "Sword of the Animist"
+  ],
+  [
+   -0.3,
+   "Murkfiend Liege"
+  ],
+  [
+   -0.3,
+   "Loyal Guardian"
+  ],
+  [
+   -0.3,
+   "Khalni Heart Expedition"
+  ],
+  [
+   -0.3,
+   "Devastation Tide"
+  ],
+  [
+   -0.35,
+   "Terastodon"
+  ],
+  [
+   -0.35,
+   "Slinn Voda, the Rising Deep"
+  ],
+  [
+   -0.35,
+   "C\u00edrdan the Shipwright"
+  ],
+  [
+   -0.4,
+   "Stormtide Leviathan"
+  ],
+  [
+   -0.4,
+   "Meloku the Clouded Mirror"
+  ],
+  [
+   -0.4,
+   "Last March of the Ents"
+  ],
+  [
+   -0.4,
+   "Greensleeves, Maro-Sorcerer"
+  ],
+  [
+   -0.4,
+   "Elrond of the White Council"
+  ],
+  [
+   -0.4,
+   "Acidic Slime"
+  ],
+  [
+   -0.5,
+   "Vibranium Mining Mech"
+  ],
+  [
+   -0.6,
+   "Wayward Swordtooth"
+  ],
+  [
+   -0.7,
+   "Clock of Omens"
+  ],
+  [
+   -0.85,
+   "Celeborn the Wise"
+  ],
+  [
+   -0.85,
+   "Blossoming Tortoise"
+  ],
+  [
+   -0.9,
+   "Argothian Elder"
+  ],
+  [
+   -1.05,
+   "Yeva, Nature's Herald"
+  ],
+  [
+   -1.05,
+   "Wickerbough Elder"
+  ],
+  [
+   -1.05,
+   "Scapeshift"
+  ],
+  [
+   -1.05,
+   "Roaming Throne"
+  ],
+  [
+   -1.05,
+   "Planar Engineering"
+  ],
+  [
+   -1.05,
+   "Galadriel, Elven-Queen"
+  ],
+  [
+   -1.1,
+   "Whelming Wave"
+  ],
+  [
+   -1.1,
+   "Vedalken Orrery"
+  ],
+  [
+   -1.1,
+   "Unwinding Clock"
+  ],
+  [
+   -1.1,
+   "Trading Post"
+  ],
+  [
+   -1.1,
+   "Springbloom Druid"
+  ],
+  [
+   -1.1,
+   "Solemn Simulacrum"
+  ],
+  [
+   -1.1,
+   "Skyshroud Claim"
+  ],
+  [
+   -1.1,
+   "Scour for Scrap"
+  ],
+  [
+   -1.1,
+   "Panther Habit"
+  ],
+  [
+   -1.1,
+   "Nevinyrral's Disk"
+  ],
+  [
+   -1.1,
+   "Mystic Forge"
+  ],
+  [
+   -1.1,
+   "Mindbreak Trap"
+  ],
+  [
+   -1.1,
+   "Maskwood Nexus"
+  ],
+  [
+   -1.1,
+   "Krark-Clan Ironworks"
+  ],
+  [
+   -1.1,
+   "Kimoyo Beads"
+  ],
+  [
+   -1.1,
+   "Helm of the Host"
+  ],
+  [
+   -1.1,
+   "Greater Good"
+  ],
+  [
+   -1.1,
+   "Galadhrim Ambush"
+  ],
+  [
+   -1.1,
+   "Farhaven Elf"
+  ],
+  [
+   -1.1,
+   "Erratic Portal"
+  ],
+  [
+   -1.25,
+   "Saryth, the Viper's Fang"
+  ],
+  [
+   -1.25,
+   "Radagast, Wizard of Wilds"
+  ],
+  [
+   -1.25,
+   "Ley Weaver"
+  ],
+  [
+   -1.25,
+   "Icetill Explorer"
+  ],
+  [
+   -1.25,
+   "Filigree Sages"
+  ],
+  [
+   -1.25,
+   "Elvish Piper"
+  ],
+  [
+   -1.3,
+   "Phyrexian Metamorph"
+  ]
+ ],
+ "accepted": [
+  [
+   "Ancient Greenwarden",
+   "Sail into the West",
+   4.5
+  ],
+  [
+   "Rampaging Baloths",
+   "Simic Signet",
+   3.2
+  ],
+  [
+   "World Shaper",
+   "Force of Negation",
+   2.8
+  ],
+  [
+   "Nature's Lore",
+   "Roiling Regrowth",
+   3.0
+  ],
+  [
+   "Badgermole Cub",
+   "Kodama's Reach",
+   3.2
+  ],
+  [
+   "Augur of Autumn",
+   "Daze",
+   2.8
+  ],
+  [
+   "Stone-Seeder Hierophant",
+   "Mox Opal",
+   3.6
+  ],
+  [
+   "Nissa, Resurgent Animist",
+   "Mox Amber",
+   3.0
+  ]
+ ],
+ "fin": {
+  "before": {
+   "pod_T8": 11.5,
+   "pod_T10": 43.4,
+   "pod_T12": 73.3,
+   "pod_win": 33.5,
+   "gold_T8": 26.6
+  },
+  "after": {
+   "pod_T8": 29.1,
+   "pod_T10": 67.4,
+   "pod_T12": 88.7,
+   "pod_win": 48.4,
+   "gold_T8": 46.1
+  }
+ },
+ "deck": [
+  "Aesi, Tyrant of Gyre Strait",
+  "Misty Rainforest",
+  "Flooded Strand",
+  "Polluted Delta",
+  "Scalding Tarn",
+  "Verdant Catacombs",
+  "Windswept Heath",
+  "Wooded Foothills",
+  "Evolving Wilds",
+  "Terramorphic Expanse",
+  "Ash Barrens",
+  "Breeding Pool",
+  "Tropical Island",
+  "Hinterland Harbor",
+  "Flooded Grove",
+  "Botanical Sanctum",
+  "Dreamroot Cascade",
+  "Thornwood Falls",
+  "Lonely Sandbar",
+  "Tranquil Thicket",
+  "Yavimaya, Cradle of Growth",
+  "Boseiju, Who Endures",
+  "Command Tower",
+  "Field of the Dead",
+  "Castle Garenbrig",
+  "Shifting Woodland",
+  "Dryad Arbor",
+  "Simic Growth Chamber",
+  "Vineglimmer Snarl",
+  "Rejuvenating Springs",
+  "Reliquary Tower",
+  "Exploration",
+  "Burgeoning",
+  "Azusa, Lost but Seeking",
+  "Oracle of Mul Daya",
+  "Dryad of the Ilysian Grove",
+  "Ashaya, Soul of the Wild",
+  "Lumra, Bellow of the Woods",
+  "Ramunap Excavator",
+  "Crucible of Worlds",
+  "Cultivate",
+  "Sol Ring",
+  "Lotus Cobra",
+  "Rampant Growth",
+  "Growth Spiral",
+  "Tireless Provisioner",
+  "Daze",
+  "Sowing Mycospawn",
+  "Sakura-Tribe Elder",
+  "Harrow",
+  "Roiling Regrowth",
+  "Tireless Tracker",
+  "Sylvan Library",
+  "Uro, Titan of Nature's Wrath",
+  "Hydroid Krasis",
+  "L\u00f3rien Revealed",
+  "Eternal Witness",
+  "Coiling Oracle",
+  "Mox Amber",
+  "Avenger of Zendikar",
+  "Scute Swarm",
+  "Sail into the West",
+  "Craterhoof Behemoth",
+  "Simic Signet",
+  "Tatyova, Steward of Tides",
+  "Mox Opal",
+  "Splendid Reclamation",
+  "Conduit of Worlds",
+  "Six",
+  "Force of Negation",
+  "Elvish Reclaimer",
+  "Natural Order",
+  "Green Sun's Zenith",
+  "Finale of Devastation",
+  "Fierce Guardianship",
+  "Swan Song",
+  "Counterspell",
+  "Pact of Negation",
+  "Beast Within",
+  "Pongify",
+  "Reclamation Sage",
+  "Heroic Intervention",
+  "Sink into Stupor // Soporific Springs",
+  "Into the Flood Maw",
+  "Lightning Greaves",
+  "Mystic Confluence",
+  "Veil of Summer",
+  "Retreat to Coralhelm",
+  "Three Visits",
+  "Genesis Wave",
+  "Kodama's Reach",
+  "Tatyova, Benthic Druid",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Island",
+  "Island",
+  "Island"
+ ],
+ "cmd": "Aesi, Tyrant of Gyre Strait"
+}

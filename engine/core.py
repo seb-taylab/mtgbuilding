@@ -203,7 +203,7 @@ class Game:
             n -= d
 
     # ---------------- protection held up ----------------
-    PROTECT = re.compile(r'Counter target|counter target spell|gain(s)? indestructible|protection from|phase out|hexproof', re.I)
+    PROTECT = re.compile(r'Counter target|counter target spell|gain(s)? indestructible|protection from|phase out|hexproof|change the target', re.I)
     def try_protect(s):
         for c in list(s.hand):
             if 'Instant' not in card(c)['type'] or not s.PROTECT.search(s.text(c)): continue

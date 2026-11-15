@@ -87,6 +87,7 @@ Blossoming Tortoise,0,1,0,
 Blowfly Infestation,1,0,0,precon: Blight Curse
 Bojuka Bog,0,0,1,batch 2 final
 "Boromir, Warden of the Tower",0,1,0,
+Boros Signet,0,0,1,batch 2 final
 "Boseiju, Who Endures",1,1,0,own (Wakanda)
 Botanical Sanctum,0,1,0,
 Bottle-Cap Blast,0,1,0,
@@ -283,6 +284,7 @@ Firdoch Core,0,1,0,
 Fire Covenant,1,0,0,precon: Blight Curse
 Fireshrieker,0,0,0,
 Flare of Duplication,0,1,0,
+Flare of Fortitude,0,0,1,batch 2 final
 Flawless Maneuver,0,1,1,
 Fleecemane Lion,1,0,0,precon: Wakanda Forever
 Fleet Captain Christopher Pike,0,0,0,
@@ -415,6 +417,7 @@ King Solomon's Frogs,1,0,0,precon: Wakanda Forever
 Knowledge Pool,0,1,0,
 Knuckles the Echidna,0,1,0,
 Kodama of the East Tree,0,2,0,
+Kodama's Reach,0,0,1,batch 2 final
 "Kogla, the Titan Ape",0,1,0,
 Kor Outfitter,0,0,0,
 "Korvold, Fae-Cursed King",0,0,1,batch 2 final
@@ -431,6 +434,7 @@ Legion Warboss,0,0,1,
 Legolas Greenleaf,1,0,0,precon: Elven Council
 Legolas's Quick Reflexes,0,1,0,
 Ley Weaver,0,1,0,
+Leyline Axe,0,0,1,batch 2 final
 Liberated Dwarf,0,1,0,
 "Liberator, Urza's Battlethopter",0,1,0,
 Life from the Loam,0,0,1,batch 2 final
@@ -527,7 +531,7 @@ Mystical Tutor,1,0,0,own (Iron Man)
 N'Yami-Class Mother Ship,1,0,0,precon: Wakanda Forever
 "Nakia, Wakandan Operative",1,0,0,precon: Wakanda Forever
 Natural Order,0,1,0,
-Nature's Lore,1,0,2,precon: Wakanda Forever
+Nature's Lore,1,0,1,precon: Wakanda Forever
 Nature's Rhythm,0,1,0,
 Necroskitter,1,0,0,precon: Blight Curse
 Needleverge Pathway // Pillarverge Pathway,0,1,0,
@@ -556,7 +560,7 @@ Outland Liberator // Frenzied Trapbreaker,0,1,0,
 Overgrown Farmland,0,1,0,
 Overgrown Tomb,0,1,0,
 Overwhelming Stampede,2,0,0,precon: Elven Council; precon: Wakanda Forever
-Own the Day,0,0,1,
+Own the Day,0,0,0,
 Pact of Negation,1,1,0,own (Iron Man)
 "Padeem, Consul of Innovation",0,1,0,
 Painful Truths,1,0,0,precon: Blight Curse
@@ -608,7 +612,7 @@ Quirion Ranger,0,1,0,
 "Ragavan, Nimble Pilferer",0,1,0,
 Raise the Palisade,1,0,0,precon: Elven Council
 Rakdos Carnarium,1,0,0,precon: Blight Curse
-Rampaging Baloths,0,0,1,batch 2 final v2
+Rampaging Baloths,0,0,0,batch 2 final v2
 Rampant Growth,1,0,0,precon: Elven Council
 Ramunap Excavator,0,0,2,batch 2 final v2
 Ranger-Captain of Eos,0,2,0,
@@ -633,7 +637,7 @@ Repurposing Bay,0,2,0,
 Reshape,0,1,0,
 Rest in Peace,0,1,0,
 Retreat to Coralhelm,0,0,1,batch 2 final v2
-Retrofitter Foundry,0,0,1,
+Retrofitter Foundry,0,0,0,
 Return the Favor,0,1,0,
 Revel in Riches,0,0,1,batch 2 final
 Rhystic Study,1,1,0,own (Iron Man)
@@ -647,6 +651,7 @@ Roaming Throne,0,1,0,
 Rockfall Vale,0,1,0,
 "Rograkh, Son of Rohgahh",0,0,1,batch 2 final
 Rogue's Passage,0,0,1,
+Roiling Regrowth,0,0,1,batch 2 final
 Rootbound Crag,1,1,0,precon: Blight Curse
 Royal Talon Fighter Jet,1,0,0,precon: Wakanda Forever
 Ruthless Technomancer,0,0,1,batch 2 final
@@ -700,6 +705,7 @@ Silver-Fur Master,0,0,0,
 Silverback Elder,0,1,0,
 Simian Spirit Guide,0,2,0,
 Simic Growth Chamber,0,0,1,batch 2 final v2
+Simic Signet,0,0,1,batch 2 final
 Simulacrum Synthesizer,0,1,0,
 Sinister Gnarlbark,1,0,0,precon: Blight Curse
 Sink into Stupor // Soporific Springs,1,2,0,
@@ -900,6 +906,7 @@ War Room,0,1,0,
 Warren Soultrader,0,0,1,batch 2 final
 Watery Grave,0,1,0,
 Whir of Invention,0,1,0,
+Whirler Rogue,0,0,1,batch 2 final
 Whispersilk Cloak,2,0,0,precon: Elven Council; precon: Wakanda Forever
 White Orchid Phantom,0,1,0,
 Wickerbough Elder,1,0,0,precon: Blight Curse
@@ -916,7 +923,7 @@ Wooded Foothills,0,3,0,
 Woodland Bellower,0,1,0,
 Woodland Cemetery,1,1,0,precon: Blight Curse
 Woodland Stream,1,0,0,precon: Elven Council
-World Shaper,0,0,1,batch 2 final v2
+World Shaper,0,0,0,batch 2 final v2
 Worldly Tutor,1,0,0,own (Ashaya)
 Wose Pathfinder,1,0,0,precon: Elven Council
 Xorn,0,1,0,

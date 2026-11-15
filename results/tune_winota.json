@@ -1,0 +1,1215 @@
+{
+ "loo": [
+  [
+   -1.8,
+   "Aether Vial"
+  ],
+  [
+   -1.75,
+   "Redirect Lightning"
+  ],
+  [
+   -1.7,
+   "Recruiter of the Guard"
+  ],
+  [
+   -1.6,
+   "Deflecting Swat"
+  ],
+  [
+   -1.55,
+   "Own the Day"
+  ],
+  [
+   -1.5,
+   "Imperial Recruiter"
+  ],
+  [
+   -1.25,
+   "Black Widow, Agile Avenger"
+  ],
+  [
+   -1.25,
+   "Thalia, Heretic Cathar"
+  ],
+  [
+   -1.2,
+   "Gingerbrute"
+  ],
+  [
+   -1.15,
+   "Professional Face-Breaker"
+  ],
+  [
+   -0.9,
+   "Thalia, Guardian of Thraben"
+  ],
+  [
+   -0.85,
+   "Aven Mindcensor"
+  ],
+  [
+   -0.85,
+   "Solitude"
+  ],
+  [
+   -0.65,
+   "Talisman of Conviction"
+  ],
+  [
+   -0.6,
+   "Silence"
+  ],
+  [
+   -0.55,
+   "Ethersworn Canonist"
+  ],
+  [
+   -0.5,
+   "Legion Loyalist"
+  ],
+  [
+   -0.45,
+   "Ranger-Captain of Eos"
+  ],
+  [
+   -0.35,
+   "Phyrexian Walker"
+  ],
+  [
+   -0.3,
+   "Voice of Victory"
+  ],
+  [
+   -0.25,
+   "Ornithopter"
+  ],
+  [
+   -0.2,
+   "Ornithopter of Paradise"
+  ],
+  [
+   -0.2,
+   "Yuffie, Materia Hunter"
+  ],
+  [
+   -0.1,
+   "Archivist of Oghma"
+  ],
+  [
+   -0.1,
+   "Rograkh, Son of Rohgahh"
+  ],
+  [
+   0.0,
+   "Khan, Despot by Design"
+  ],
+  [
+   0.0,
+   "Kira Nerys, Firebrand"
+  ],
+  [
+   0.1,
+   "White Orchid Phantom"
+  ],
+  [
+   0.15,
+   "Serra Ascendant"
+  ],
+  [
+   0.2,
+   "F\u00edli and K\u00edli, Joyous"
+  ],
+  [
+   0.3,
+   "Linvala, Keeper of Silence"
+  ],
+  [
+   0.55,
+   "Phelia, Exuberant Shepherd"
+  ],
+  [
+   0.6,
+   "Myrel, Shield of Argive"
+  ],
+  [
+   0.65,
+   "Grand Abolisher"
+  ],
+  [
+   0.65,
+   "Hope of Ghirapur"
+  ],
+  [
+   0.75,
+   "Quicksilver, Brash Blur"
+  ],
+  [
+   0.85,
+   "Memnite"
+  ],
+  [
+   0.9,
+   "Archon of Emeria"
+  ],
+  [
+   0.95,
+   "Mox Opal"
+  ],
+  [
+   1.0,
+   "Ocelot Pride"
+  ],
+  [
+   1.1,
+   "Ragavan, Nimble Pilferer"
+  ],
+  [
+   1.3,
+   "Captain Jean-Luc Picard"
+  ],
+  [
+   1.55,
+   "Chrome Mox"
+  ],
+  [
+   1.6,
+   "Greymond, Avacyn's Stalwart"
+  ],
+  [
+   1.7,
+   "Mox Amber"
+  ],
+  [
+   1.95,
+   "Signal Pest"
+  ],
+  [
+   2.15,
+   "Lotus Petal"
+  ],
+  [
+   2.35,
+   "Loyal Apprentice"
+  ],
+  [
+   2.35,
+   "Sol Ring"
+  ],
+  [
+   2.5,
+   "Raph & Leo, Sibling Rivals"
+  ],
+  [
+   2.95,
+   "Mana Vault"
+  ],
+  [
+   3.15,
+   "Legion Warboss"
+  ],
+  [
+   3.2,
+   "Goblin Rabblemaster"
+  ],
+  [
+   3.5,
+   "Howlsquad Heavy"
+  ],
+  [
+   5.1,
+   "Blade Historian"
+  ],
+  [
+   5.25,
+   "Angrath's Marauders"
+  ],
+  [
+   11.95,
+   "Combat Celebrant"
+  ]
+ ],
+ "screen": [
+  [
+   2.9,
+   "Flare of Fortitude"
+  ],
+  [
+   2.5,
+   "Tibalt's Trickery"
+  ],
+  [
+   2.15,
+   "Cathartic Reunion"
+  ],
+  [
+   1.8,
+   "Springleaf Drum"
+  ],
+  [
+   1.75,
+   "Red Elemental Blast"
+  ],
+  [
+   1.75,
+   "Goldhound"
+  ],
+  [
+   1.65,
+   "Boros Signet"
+  ],
+  [
+   1.6,
+   "Phoenix Chick"
+  ],
+  [
+   1.45,
+   "Dwarven Mauler"
+  ],
+  [
+   1.45,
+   "Basalt Monolith"
+  ],
+  [
+   1.4,
+   "Magda, the Hoardmaster"
+  ],
+  [
+   1.4,
+   "Magda, Brazen Outlaw"
+  ],
+  [
+   1.4,
+   "Hexing Squelcher"
+  ],
+  [
+   1.35,
+   "Spark Mage"
+  ],
+  [
+   1.3,
+   "Walking Ballista"
+  ],
+  [
+   1.3,
+   "Universal Automaton"
+  ],
+  [
+   1.3,
+   "Slicer, Hired Muscle // Slicer, High-Speed Antagonist"
+  ],
+  [
+   1.3,
+   "Liberated Dwarf"
+  ],
+  [
+   1.3,
+   "Goblin Welder"
+  ],
+  [
+   1.3,
+   "Enslaved Dwarf"
+  ],
+  [
+   1.3,
+   "Dwarven Trader"
+  ],
+  [
+   1.3,
+   "Dwarven Scorcher"
+  ],
+  [
+   1.3,
+   "Dwarven Grunt"
+  ],
+  [
+   1.3,
+   "Bloodfire Dwarf"
+  ],
+  [
+   1.3,
+   "Alseid of Life's Bounty"
+  ],
+  [
+   1.25,
+   "Valorous Stance"
+  ],
+  [
+   1.25,
+   "Spirit of the Labyrinth"
+  ],
+  [
+   1.25,
+   "Charismatic Conqueror"
+  ],
+  [
+   1.25,
+   "Boros Charm"
+  ],
+  [
+   1.2,
+   "Three Tree Mascot"
+  ],
+  [
+   1.2,
+   "Phyrexian Revoker"
+  ],
+  [
+   1.15,
+   "Prized Statue"
+  ],
+  [
+   1.15,
+   "Goblin Engineer"
+  ],
+  [
+   1.15,
+   "Flywheel Racer"
+  ],
+  [
+   1.15,
+   "Fellwar Stone"
+  ],
+  [
+   1.15,
+   "Dwarven Armorer"
+  ],
+  [
+   1.15,
+   "Arcane Signet"
+  ],
+  [
+   1.1,
+   "Knuckles the Echidna"
+  ],
+  [
+   1.1,
+   "Cavalry Pegasus"
+  ],
+  [
+   1.05,
+   "\u00d3in the Brave"
+  ],
+  [
+   1.0,
+   "Zealous Conscripts"
+  ],
+  [
+   1.0,
+   "Lena, Selfless Champion"
+  ],
+  [
+   1.0,
+   "Chrome Dome"
+  ],
+  [
+   1.0,
+   "Captain of the Watch"
+  ],
+  [
+   1.0,
+   "Auratouched Mage"
+  ],
+  [
+   0.95,
+   "Tataru Taru"
+  ],
+  [
+   0.9,
+   "Samut, Hazoret's Champion"
+  ],
+  [
+   0.9,
+   "Rionya, Fire Dancer"
+  ],
+  [
+   0.85,
+   "Soulless Jailer"
+  ],
+  [
+   0.85,
+   "Lightning, Army of One"
+  ],
+  [
+   0.75,
+   "Vryn Wingmare"
+  ],
+  [
+   0.75,
+   "Vizier of Remedies"
+  ],
+  [
+   0.75,
+   "Twinshot Sniper"
+  ],
+  [
+   0.75,
+   "Treasure Nabber"
+  ],
+  [
+   0.75,
+   "Treasonous Ogre"
+  ],
+  [
+   0.75,
+   "Thought Vessel"
+  ],
+  [
+   0.75,
+   "Thalia, the Survivor"
+  ],
+  [
+   0.75,
+   "Skyclave Apparition"
+  ],
+  [
+   0.75,
+   "Simian Spirit Guide"
+  ],
+  [
+   0.75,
+   "Liquimetal Torque"
+  ],
+  [
+   0.75,
+   "Gogo, Mysterious Mime"
+  ],
+  [
+   0.75,
+   "Dwarven Bloodboiler"
+  ],
+  [
+   0.75,
+   "Clarion Conqueror"
+  ],
+  [
+   0.75,
+   "Aven Interrupter"
+  ],
+  [
+   0.7,
+   "Village Pillagers"
+  ],
+  [
+   0.7,
+   "Plundering Barbarian"
+  ],
+  [
+   0.7,
+   "Evangel of Heliod"
+  ],
+  [
+   0.7,
+   "Dora Milaje Elite"
+  ],
+  [
+   0.65,
+   "Sanctum Prelate"
+  ],
+  [
+   0.65,
+   "Heliod, Sun-Crowned"
+  ],
+  [
+   0.65,
+   "Esper Sentinel"
+  ],
+  [
+   0.65,
+   "Battered Golem"
+  ],
+  [
+   0.6,
+   "Solemn Simulacrum"
+  ],
+  [
+   0.6,
+   "Roaming Throne"
+  ],
+  [
+   0.6,
+   "Ingenious Smith"
+  ],
+  [
+   0.6,
+   "Eidolon of Rhetoric"
+  ],
+  [
+   0.6,
+   "Dauntless Dismantler"
+  ],
+  [
+   0.55,
+   "The Arkenstone // Seek the Heart"
+  ],
+  [
+   0.5,
+   "Pia and Kiran Nalaar"
+  ],
+  [
+   0.5,
+   "Magus of the Moon"
+  ],
+  [
+   0.5,
+   "Hatut Zeraze Strike Force"
+  ],
+  [
+   0.5,
+   "Goldnight Commander"
+  ],
+  [
+   0.35,
+   "Meteor Golem"
+  ],
+  [
+   0.35,
+   "Loyal Retainers"
+  ],
+  [
+   0.35,
+   "Grim Poppet"
+  ],
+  [
+   0.35,
+   "Geist-Honored Monk"
+  ],
+  [
+   0.35,
+   "Everett K. Ross, Hapless Attach\u00e9"
+  ],
+  [
+   0.35,
+   "Cursed Mirror"
+  ],
+  [
+   0.3,
+   "Gilded Lotus"
+  ],
+  [
+   0.25,
+   "Alexios, Deimos of Kosmos"
+  ],
+  [
+   0.15,
+   "Wickersmith's Tools"
+  ],
+  [
+   0.15,
+   "Relic of Legends"
+  ],
+  [
+   0.15,
+   "Model of Unity"
+  ],
+  [
+   0.15,
+   "Firdoch Core"
+  ],
+  [
+   0.15,
+   "Coveted Jewel"
+  ],
+  [
+   0.15,
+   "Commander's Sphere"
+  ],
+  [
+   0.15,
+   "Chromatic Orrery"
+  ],
+  [
+   0.0,
+   "Windcrag Siege"
+  ],
+  [
+   0.0,
+   "Voltaic Key"
+  ],
+  [
+   0.0,
+   "Vibranium Mining Mech"
+  ],
+  [
+   0.0,
+   "Vexing Bauble"
+  ],
+  [
+   0.0,
+   "Vedalken Orrery"
+  ],
+  [
+   0.0,
+   "Unwinding Clock"
+  ],
+  [
+   0.0,
+   "Untimely Malfunction"
+  ],
+  [
+   0.0,
+   "Ugin's Nexus"
+  ],
+  [
+   0.0,
+   "Trading Post"
+  ],
+  [
+   0.0,
+   "The Immortal Sun"
+  ],
+  [
+   0.0,
+   "Sudden Shock"
+  ],
+  [
+   0.0,
+   "Skateboard"
+  ],
+  [
+   0.0,
+   "Sensei's Divining Top"
+  ],
+  [
+   0.0,
+   "Scourglass"
+  ],
+  [
+   0.0,
+   "Rite of Flame"
+  ],
+  [
+   0.0,
+   "Pyrokinesis"
+  ],
+  [
+   0.0,
+   "Portal to Phyrexia"
+  ],
+  [
+   0.0,
+   "Pithing Needle"
+  ],
+  [
+   0.0,
+   "Peter Parker's Camera"
+  ],
+  [
+   0.0,
+   "Panther Habit"
+  ],
+  [
+   0.0,
+   "Nevinyrral's Disk"
+  ],
+  [
+   0.0,
+   "N'Yami-Class Mother Ship"
+  ],
+  [
+   0.0,
+   "Mystic Forge"
+  ],
+  [
+   0.0,
+   "Mycosynth Lattice"
+  ],
+  [
+   0.0,
+   "Molten Duplication"
+  ],
+  [
+   0.0,
+   "Mind's Eye"
+  ],
+  [
+   0.0,
+   "Midnight Angel Armor"
+  ],
+  [
+   0.0,
+   "Maskwood Nexus"
+  ],
+  [
+   0.0,
+   "Manifold Key"
+  ],
+  [
+   0.0,
+   "Lightning Bolt"
+  ],
+  [
+   0.0,
+   "Lavaspur Boots"
+  ],
+  [
+   0.0,
+   "Lasting Tarfire"
+  ],
+  [
+   0.0,
+   "Krark-Clan Ironworks"
+  ],
+  [
+   0.0,
+   "Knowledge Pool"
+  ],
+  [
+   0.0,
+   "Kimoyo Beads"
+  ],
+  [
+   0.0,
+   "Helm of the Host"
+  ],
+  [
+   0.0,
+   "Grafdigger's Cage"
+  ],
+  [
+   0.0,
+   "Ghostfire Slice"
+  ],
+  [
+   0.0,
+   "Generous Gift"
+  ],
+  [
+   0.0,
+   "Galvanic Blast"
+  ],
+  [
+   0.0,
+   "Flare of Duplication"
+  ],
+  [
+   0.0,
+   "Erratic Portal"
+  ],
+  [
+   0.0,
+   "Emrakul, the Promised End"
+  ],
+  [
+   0.0,
+   "Dragon Fodder"
+  ],
+  [
+   0.0,
+   "Divine Visitation"
+  ],
+  [
+   0.0,
+   "Darksteel Forge"
+  ],
+  [
+   0.0,
+   "Commander's Plate"
+  ],
+  [
+   0.0,
+   "Clown Car"
+  ],
+  [
+   0.0,
+   "Clock of Omens"
+  ],
+  [
+   0.0,
+   "Citanul Flute"
+  ],
+  [
+   0.0,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   0.0,
+   "Chaos Warp"
+  ],
+  [
+   0.0,
+   "Chain Reaction"
+  ],
+  [
+   0.0,
+   "Cathartic Pyre"
+  ],
+  [
+   0.0,
+   "Captain America's Motorcycle"
+  ],
+  [
+   0.0,
+   "Candelabra of Tawnos"
+  ],
+  [
+   0.0,
+   "Burning Curiosity"
+  ],
+  [
+   0.0,
+   "Breath of Fury"
+  ],
+  [
+   0.0,
+   "Bottle-Cap Blast"
+  ],
+  [
+   0.0,
+   "Bolt Bend"
+  ],
+  [
+   0.0,
+   "Blasphemous Act"
+  ],
+  [
+   0.0,
+   "Amulet of Vigor"
+  ],
+  [
+   0.0,
+   "Altar of the Brood"
+  ],
+  [
+   0.0,
+   "Abrade"
+  ],
+  [
+   -0.1,
+   "Sigarda's Aid"
+  ],
+  [
+   -0.1,
+   "Royal Talon Fighter Jet"
+  ],
+  [
+   -0.1,
+   "Return the Favor"
+  ],
+  [
+   -0.1,
+   "Orim's Chant"
+  ],
+  [
+   -0.1,
+   "Martial Coup"
+  ],
+  [
+   -0.1,
+   "Deafening Silence"
+  ],
+  [
+   -0.15,
+   "Winter Moon"
+  ],
+  [
+   -0.15,
+   "Whispersilk Cloak"
+  ],
+  [
+   -0.15,
+   "Unlicensed Hearse"
+  ],
+  [
+   -0.15,
+   "Umezawa's Jitte"
+  ],
+  [
+   -0.15,
+   "Umbral Mantle"
+  ],
+  [
+   -0.15,
+   "Torpor Orb"
+  ],
+  [
+   -0.15,
+   "Thousand-Year Elixir"
+  ],
+  [
+   -0.15,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   -0.15,
+   "Tangle Wire"
+  ],
+  [
+   -0.15,
+   "Sword of Fire and Ice"
+  ],
+  [
+   -0.15,
+   "Sword of Feast and Famine"
+  ],
+  [
+   -0.15,
+   "Swiftfoot Boots"
+  ],
+  [
+   -0.15,
+   "Strionic Resonator"
+  ],
+  [
+   -0.15,
+   "Storage Matrix"
+  ],
+  [
+   -0.15,
+   "Stalactite Dagger"
+  ],
+  [
+   -0.15,
+   "Staff of Domination"
+  ],
+  [
+   -0.15,
+   "Sculpting Steel"
+  ],
+  [
+   -0.15,
+   "Rule of Law"
+  ],
+  [
+   -0.15,
+   "Rings of Brighthearth"
+  ],
+  [
+   -0.15,
+   "Rest in Peace"
+  ],
+  [
+   -0.15,
+   "Raise the Alarm"
+  ],
+  [
+   -0.15,
+   "Null Rod"
+  ],
+  [
+   -0.15,
+   "Mithril Coat"
+  ],
+  [
+   -0.15,
+   "Mirror of Galadriel"
+  ],
+  [
+   -0.15,
+   "Lothl\u00f3rien Blade"
+  ],
+  [
+   -0.15,
+   "Lightning Greaves"
+  ],
+  [
+   -0.15,
+   "Lifecraft Engine"
+  ],
+  [
+   -0.15,
+   "Kill Switch"
+  ],
+  [
+   -0.15,
+   "Isochron Scepter"
+  ],
+  [
+   -0.15,
+   "Idol of Oblivion"
+  ],
+  [
+   -0.15,
+   "High-Speed Hoverbike"
+  ],
+  [
+   -0.15,
+   "High Noon"
+  ],
+  [
+   -0.15,
+   "Grinding Station"
+  ],
+  [
+   -0.15,
+   "Ghostly Prison"
+  ],
+  [
+   -0.15,
+   "Ensnaring Bridge"
+  ],
+  [
+   -0.15,
+   "Disruptor Flute"
+  ],
+  [
+   -0.15,
+   "Defense Grid"
+  ],
+  [
+   -0.15,
+   "Damping Sphere"
+  ],
+  [
+   -0.15,
+   "Cursed Totem"
+  ],
+  [
+   -0.15,
+   "Contagion Clasp"
+  ],
+  [
+   -0.15,
+   "Cloudstone Curio"
+  ],
+  [
+   -0.15,
+   "Agatha's Soul Cauldron"
+  ],
+  [
+   -0.75,
+   "Sword of the Animist"
+  ]
+ ],
+ "accepted": [
+  [
+   "Aether Vial",
+   "Flare of Fortitude",
+   2.7
+  ],
+  [
+   "Redirect Lightning",
+   "Boros Signet",
+   3.0
+  ],
+  [
+   "Deflecting Swat",
+   "Tibalt's Trickery",
+   3.2
+  ],
+  [
+   "Black Widow, Agile Avenger",
+   "Springleaf Drum",
+   2.6
+  ]
+ ],
+ "fin": {
+  "before": {
+   "pod_T8": 48.5,
+   "pod_T10": 69.5,
+   "pod_T12": 87.0,
+   "pod_win": 57.7,
+   "gold_T8": 87.1
+  },
+  "after": {
+   "pod_T8": 56.9,
+   "pod_T10": 76.3,
+   "pod_T12": 90.4,
+   "pod_win": 63.5,
+   "gold_T8": 89.7
+  }
+ },
+ "deck": [
+  "Winota, Joiner of Forces",
+  "Flare of Fortitude",
+  "Ancient Tomb",
+  "Angrath's Marauders",
+  "Archivist of Oghma",
+  "Archon of Emeria",
+  "Arena of Glory",
+  "Arid Mesa",
+  "Aven Mindcensor",
+  "Springleaf Drum",
+  "Blade Historian",
+  "Bloodstained Mire",
+  "Boromir, Warden of the Tower",
+  "Captain Jean-Luc Picard",
+  "Cathar Commando",
+  "Cavern of Souls",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Rograkh, Son of Rohgahh",
+  "Clifftop Retreat",
+  "Combat Celebrant",
+  "Command Tower",
+  "Battlefield Forge",
+  "Tibalt's Trickery",
+  "Eiganjo, Seat of the Empire",
+  "Ethersworn Canonist",
+  "Flawless Maneuver",
+  "Flooded Strand",
+  "F\u00edli and K\u00edli, Joyous",
+  "Gemstone Caverns",
+  "Gingerbrute",
+  "Giver of Runes",
+  "Goblin Rabblemaster",
+  "Grand Abolisher",
+  "Greymond, Avacyn's Stalwart",
+  "Howlsquad Heavy",
+  "Imperial Recruiter",
+  "Inspiring Vantage",
+  "Khan, Despot by Design",
+  "Kira Nerys, Firebrand",
+  "Legion Loyalist",
+  "Legion Warboss",
+  "Linvala, Keeper of Silence",
+  "Lotus Petal",
+  "Loyal Apprentice",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Memnite",
+  "Mother of Runes",
+  "Mountain",
+  "Mox Amber",
+  "Mox Opal",
+  "Myrel, Shield of Argive",
+  "Needleverge Pathway // Pillarverge Pathway",
+  "Ocelot Pride",
+  "Ornithopter",
+  "Own the Day",
+  "Path to Exile",
+  "Phelia, Exuberant Shepherd",
+  "Hope of Ghirapur",
+  "Phyrexian Walker",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plateau",
+  "Professional Face-Breaker",
+  "Pyroblast",
+  "Quicksilver, Brash Blur",
+  "Ragavan, Nimble Pilferer",
+  "Ranger-Captain of Eos",
+  "Raph & Leo, Sibling Rivals",
+  "Recruiter of the Guard",
+  "Boros Signet",
+  "Remote Farm",
+  "Sacred Foundry",
+  "Selfless Spirit",
+  "Serra Ascendant",
+  "Signal Pest",
+  "Silence",
+  "Skrelv, Defector Mite",
+  "Sokenzan, Crucible of Defiance",
+  "Sol Ring",
+  "Solitude",
+  "Spectator Seating",
+  "Ornithopter of Paradise",
+  "Sunbaked Canyon",
+  "Sundown Pass",
+  "Swords to Plowshares",
+  "Talisman of Conviction",
+  "Thalia, Guardian of Thraben",
+  "Thalia, Heretic Cathar",
+  "Touch the Spirit Realm",
+  "Urza's Saga",
+  "Voice of Victory",
+  "White Orchid Phantom",
+  "Windswept Heath",
+  "Yuffie, Materia Hunter"
+ ],
+ "cmd": "Winota, Joiner of Forces"
+}

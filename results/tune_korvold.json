@@ -1,0 +1,1658 @@
+{
+ "loo": [
+  [
+   -1.0,
+   "Nature's Lore"
+  ],
+  [
+   -0.85,
+   "Eldritch Evolution"
+  ],
+  [
+   -0.8,
+   "Deflecting Swat"
+  ],
+  [
+   -0.75,
+   "Chaos Warp"
+  ],
+  [
+   -0.7,
+   "Finale of Devastation"
+  ],
+  [
+   -0.6,
+   "Toxic Deluge"
+  ],
+  [
+   -0.5,
+   "Goblin Bombardment"
+  ],
+  [
+   -0.45,
+   "Bastion of Remembrance"
+  ],
+  [
+   -0.35,
+   "Birds of Paradise"
+  ],
+  [
+   -0.35,
+   "Lightning Greaves"
+  ],
+  [
+   -0.35,
+   "Mayhem Devil"
+  ],
+  [
+   -0.35,
+   "Ramunap Excavator"
+  ],
+  [
+   -0.35,
+   "Village Rites"
+  ],
+  [
+   -0.25,
+   "Diabolic Intent"
+  ],
+  [
+   -0.25,
+   "Sylvan Library"
+  ],
+  [
+   -0.15,
+   "Skullclamp"
+  ],
+  [
+   -0.1,
+   "Farseek"
+  ],
+  [
+   -0.1,
+   "Sol Ring"
+  ],
+  [
+   -0.05,
+   "Ignoble Hierarch"
+  ],
+  [
+   -0.05,
+   "Warren Soultrader"
+  ],
+  [
+   -0.05,
+   "Zulaport Cutthroat"
+  ],
+  [
+   -0.0,
+   "Academy Manufactor"
+  ],
+  [
+   -0.0,
+   "Arcane Signet"
+  ],
+  [
+   0.05,
+   "Ashnod's Altar"
+  ],
+  [
+   0.05,
+   "Crucible of Worlds"
+  ],
+  [
+   0.05,
+   "Xorn"
+  ],
+  [
+   0.1,
+   "Awakening Zone"
+  ],
+  [
+   0.1,
+   "Crop Rotation"
+  ],
+  [
+   0.1,
+   "Goldspan Dragon"
+  ],
+  [
+   0.1,
+   "Harrow"
+  ],
+  [
+   0.1,
+   "Llanowar Elves"
+  ],
+  [
+   0.15,
+   "Black Market Connections"
+  ],
+  [
+   0.2,
+   "Gilded Goose"
+  ],
+  [
+   0.2,
+   "Juri, Master of the Revue"
+  ],
+  [
+   0.2,
+   "Mana Vault"
+  ],
+  [
+   0.2,
+   "Viscera Seer"
+  ],
+  [
+   0.25,
+   "Torment of Hailfire"
+  ],
+  [
+   0.3,
+   "Revel in Riches"
+  ],
+  [
+   0.35,
+   "Big Score"
+  ],
+  [
+   0.35,
+   "Blood Artist"
+  ],
+  [
+   0.35,
+   "Delighted Halfling"
+  ],
+  [
+   0.35,
+   "Tireless Tracker"
+  ],
+  [
+   0.4,
+   "Life from the Loam"
+  ],
+  [
+   0.4,
+   "Mahadi, Emporium Master"
+  ],
+  [
+   0.4,
+   "Professional Face-Breaker"
+  ],
+  [
+   0.45,
+   "Unexpected Windfall"
+  ],
+  [
+   0.45,
+   "Ziatora, the Incinerator"
+  ],
+  [
+   0.55,
+   "Mirkwood Bats"
+  ],
+  [
+   0.55,
+   "Reassembling Skeleton"
+  ],
+  [
+   0.6,
+   "Lotus Petal"
+  ],
+  [
+   0.6,
+   "Sakura-Tribe Elder"
+  ],
+  [
+   0.7,
+   "Springbloom Druid"
+  ],
+  [
+   0.95,
+   "Pitiless Plunderer"
+  ],
+  [
+   0.95,
+   "Tireless Provisioner"
+  ],
+  [
+   1.05,
+   "Deadly Dispute"
+  ],
+  [
+   2.0,
+   "Jeska's Will"
+  ]
+ ],
+ "screen": [
+  [
+   1.95,
+   "Tibalt's Trickery"
+  ],
+  [
+   1.0,
+   "Red Elemental Blast"
+  ],
+  [
+   0.95,
+   "Mox Amber"
+  ],
+  [
+   0.9,
+   "Veil of Summer"
+  ],
+  [
+   0.9,
+   "Entish Restoration"
+  ],
+  [
+   0.8,
+   "Mox Opal"
+  ],
+  [
+   0.8,
+   "Magda, Brazen Outlaw"
+  ],
+  [
+   0.7,
+   "Springleaf Drum"
+  ],
+  [
+   0.65,
+   "Kodama's Reach"
+  ],
+  [
+   0.6,
+   "Legolas's Quick Reflexes"
+  ],
+  [
+   0.6,
+   "Basalt Monolith"
+  ],
+  [
+   0.55,
+   "Infernal Grasp"
+  ],
+  [
+   0.55,
+   "Harmonize"
+  ],
+  [
+   0.55,
+   "Cultivate"
+  ],
+  [
+   0.5,
+   "Prized Statue"
+  ],
+  [
+   0.5,
+   "Paradise Druid"
+  ],
+  [
+   0.5,
+   "Mirkwood Elk"
+  ],
+  [
+   0.45,
+   "Vexing Bauble"
+  ],
+  [
+   0.45,
+   "Torpor Orb"
+  ],
+  [
+   0.45,
+   "Terminate"
+  ],
+  [
+   0.45,
+   "Rite of Flame"
+  ],
+  [
+   0.45,
+   "Quirion Ranger"
+  ],
+  [
+   0.45,
+   "Panther Habit"
+  ],
+  [
+   0.45,
+   "Liberated Dwarf"
+  ],
+  [
+   0.45,
+   "Dwarven Grunt"
+  ],
+  [
+   0.4,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   0.4,
+   "Talisman of Resilience"
+  ],
+  [
+   0.4,
+   "Null Rod"
+  ],
+  [
+   0.4,
+   "Damping Sphere"
+  ],
+  [
+   0.35,
+   "Spark Mage"
+  ],
+  [
+   0.35,
+   "Old Gnawbone"
+  ],
+  [
+   0.35,
+   "Enslaved Dwarf"
+  ],
+  [
+   0.35,
+   "Elves of Deep Shadow"
+  ],
+  [
+   0.35,
+   "Cloudstone Curio"
+  ],
+  [
+   0.35,
+   "Cathartic Reunion"
+  ],
+  [
+   0.3,
+   "Travel Through Caradhras"
+  ],
+  [
+   0.3,
+   "Three Visits"
+  ],
+  [
+   0.3,
+   "Sword of Feast and Famine"
+  ],
+  [
+   0.3,
+   "Rampant Growth"
+  ],
+  [
+   0.3,
+   "Mithril Coat"
+  ],
+  [
+   0.3,
+   "Fellwar Stone"
+  ],
+  [
+   0.3,
+   "Exploration Broodship"
+  ],
+  [
+   0.3,
+   "Dwarven Armorer"
+  ],
+  [
+   0.3,
+   "Cabal Ritual"
+  ],
+  [
+   0.3,
+   "Altar of the Brood"
+  ],
+  [
+   0.25,
+   "Wickersmith's Tools"
+  ],
+  [
+   0.25,
+   "Thought Vessel"
+  ],
+  [
+   0.25,
+   "Priest of Titania"
+  ],
+  [
+   0.25,
+   "Legolas Greenleaf"
+  ],
+  [
+   0.25,
+   "Icetill Explorer"
+  ],
+  [
+   0.25,
+   "Concordant Crossroads"
+  ],
+  [
+   0.25,
+   "Abrupt Decay"
+  ],
+  [
+   0.2,
+   "Zuri, Warrior of Wakanda"
+  ],
+  [
+   0.2,
+   "Umezawa's Jitte"
+  ],
+  [
+   0.2,
+   "Silverback Elder"
+  ],
+  [
+   0.2,
+   "Roiling Regrowth"
+  ],
+  [
+   0.2,
+   "Rings of Brighthearth"
+  ],
+  [
+   0.2,
+   "Rain of Filth"
+  ],
+  [
+   0.2,
+   "Magus of the Candelabra"
+  ],
+  [
+   0.2,
+   "Liquimetal Torque"
+  ],
+  [
+   0.2,
+   "Ley Weaver"
+  ],
+  [
+   0.2,
+   "Lavaspur Boots"
+  ],
+  [
+   0.2,
+   "Exploration"
+  ],
+  [
+   0.2,
+   "Ensnaring Bridge"
+  ],
+  [
+   0.2,
+   "Elvish Spirit Guide"
+  ],
+  [
+   0.2,
+   "Defense Grid"
+  ],
+  [
+   0.2,
+   "Dark Ritual"
+  ],
+  [
+   0.2,
+   "Commander's Sphere"
+  ],
+  [
+   0.15,
+   "Winter Moon"
+  ],
+  [
+   0.15,
+   "Wild Growth"
+  ],
+  [
+   0.15,
+   "Walking Ballista"
+  ],
+  [
+   0.15,
+   "Voltaic Key"
+  ],
+  [
+   0.15,
+   "Tree of Perdition"
+  ],
+  [
+   0.15,
+   "Tinder Wall"
+  ],
+  [
+   0.15,
+   "Skateboard"
+  ],
+  [
+   0.15,
+   "Selvala, Heart of the Wilds"
+  ],
+  [
+   0.15,
+   "Scryb Ranger"
+  ],
+  [
+   0.15,
+   "Redirect Lightning"
+  ],
+  [
+   0.15,
+   "Portal to Phyrexia"
+  ],
+  [
+   0.15,
+   "Idol of Oblivion"
+  ],
+  [
+   0.15,
+   "Haldir, L\u00f3rien Lieutenant"
+  ],
+  [
+   0.15,
+   "Goblin Welder"
+  ],
+  [
+   0.15,
+   "Everlasting Torment"
+  ],
+  [
+   0.15,
+   "Emrakul, the Promised End"
+  ],
+  [
+   0.15,
+   "Elvish Mystic"
+  ],
+  [
+   0.15,
+   "Elvish Archdruid"
+  ],
+  [
+   0.15,
+   "Deathrite Shaman"
+  ],
+  [
+   0.15,
+   "Citanul Flute"
+  ],
+  [
+   0.15,
+   "Chord of Calling"
+  ],
+  [
+   0.1,
+   "Sword of the Animist"
+  ],
+  [
+   0.1,
+   "Sudden Shock"
+  ],
+  [
+   0.1,
+   "Squandered Resources"
+  ],
+  [
+   0.1,
+   "Springheart Nantuko"
+  ],
+  [
+   0.1,
+   "Sensei's Divining Top"
+  ],
+  [
+   0.1,
+   "Roaming Throne"
+  ],
+  [
+   0.1,
+   "Rhythm of the Wild"
+  ],
+  [
+   0.1,
+   "Puppeteer Clique"
+  ],
+  [
+   0.1,
+   "Persist"
+  ],
+  [
+   0.1,
+   "Parallel Lives"
+  ],
+  [
+   0.1,
+   "Mind's Eye"
+  ],
+  [
+   0.1,
+   "Marionette Apprentice"
+  ],
+  [
+   0.1,
+   "Magus of the Moon"
+  ],
+  [
+   0.1,
+   "Grafdigger's Cage"
+  ],
+  [
+   0.1,
+   "Disruptor Flute"
+  ],
+  [
+   0.1,
+   "Clock of Omens"
+  ],
+  [
+   0.1,
+   "Chrome Dome"
+  ],
+  [
+   0.05,
+   "Wickerbough Elder"
+  ],
+  [
+   0.05,
+   "Victimize"
+  ],
+  [
+   0.05,
+   "Vibranium Mining Mech"
+  ],
+  [
+   0.05,
+   "Universal Automaton"
+  ],
+  [
+   0.05,
+   "Trading Post"
+  ],
+  [
+   0.05,
+   "Tangle Wire"
+  ],
+  [
+   0.05,
+   "Talisman of Indulgence"
+  ],
+  [
+   0.05,
+   "Reanimate"
+  ],
+  [
+   0.05,
+   "Puca's Covenant"
+  ],
+  [
+   0.05,
+   "Phyrexian Revoker"
+  ],
+  [
+   0.05,
+   "Meteor Golem"
+  ],
+  [
+   0.05,
+   "Impulsive Pilferer"
+  ],
+  [
+   0.05,
+   "Glissa Sunslayer"
+  ],
+  [
+   0.05,
+   "Gilded Lotus"
+  ],
+  [
+   0.05,
+   "Fauna Shaman"
+  ],
+  [
+   0.05,
+   "Entomb"
+  ],
+  [
+   0.05,
+   "Eladamri, Korvecdal"
+  ],
+  [
+   0.05,
+   "Cursed Totem"
+  ],
+  [
+   0.05,
+   "Chain Reaction"
+  ],
+  [
+   0.05,
+   "Candelabra of Tawnos"
+  ],
+  [
+   0.05,
+   "Black Sun's Zenith"
+  ],
+  [
+   0.05,
+   "Auntie Ool, Cursewretch"
+  ],
+  [
+   0.05,
+   "Agatha's Soul Cauldron"
+  ],
+  [
+   0.05,
+   "Aberrant Return"
+  ],
+  [
+   0.0,
+   "Wose Pathfinder"
+  ],
+  [
+   0.0,
+   "Umbral Mantle"
+  ],
+  [
+   0.0,
+   "Thousand-Year Elixir"
+  ],
+  [
+   0.0,
+   "Squee, the Immortal"
+  ],
+  [
+   0.0,
+   "Sinister Gnarlbark"
+  ],
+  [
+   0.0,
+   "Peter Parker's Camera"
+  ],
+  [
+   0.0,
+   "Painful Truths"
+  ],
+  [
+   0.0,
+   "Midnight Banshee"
+  ],
+  [
+   0.0,
+   "Loyal Guardian"
+  ],
+  [
+   0.0,
+   "Lightning Bolt"
+  ],
+  [
+   0.0,
+   "Grim Hireling"
+  ],
+  [
+   0.0,
+   "Farhaven Elf"
+  ],
+  [
+   0.0,
+   "Elven Farsight"
+  ],
+  [
+   0.0,
+   "Dwarven Scorcher"
+  ],
+  [
+   0.0,
+   "Dwarven Mauler"
+  ],
+  [
+   0.0,
+   "Culling the Weak"
+  ],
+  [
+   0.0,
+   "Clown Car"
+  ],
+  [
+   0.0,
+   "Channeler Initiate"
+  ],
+  [
+   0.0,
+   "Breath of Fury"
+  ],
+  [
+   0.0,
+   "Arbor Elf"
+  ],
+  [
+   0.0,
+   "Ancient Copper Dragon"
+  ],
+  [
+   0.0,
+   "Amulet of Vigor"
+  ],
+  [
+   -0.05,
+   "\u00d3in the Brave"
+  ],
+  [
+   -0.05,
+   "Woodland Bellower"
+  ],
+  [
+   -0.05,
+   "W'Kabi, Shield of the Nation"
+  ],
+  [
+   -0.05,
+   "Village Pillagers"
+  ],
+  [
+   -0.05,
+   "The Reaper, King No More"
+  ],
+  [
+   -0.05,
+   "Sylvan Safekeeper"
+  ],
+  [
+   -0.05,
+   "Stalactite Dagger"
+  ],
+  [
+   -0.05,
+   "Smaug, Wicked Worm"
+  ],
+  [
+   -0.05,
+   "Six"
+  ],
+  [
+   -0.05,
+   "Simian Spirit Guide"
+  ],
+  [
+   -0.05,
+   "Orcish Lumberjack"
+  ],
+  [
+   -0.05,
+   "Noxious Revival"
+  ],
+  [
+   -0.05,
+   "Nadier's Nightblade"
+  ],
+  [
+   -0.05,
+   "N'Yami-Class Mother Ship"
+  ],
+  [
+   -0.05,
+   "Model of Unity"
+  ],
+  [
+   -0.05,
+   "Manifold Key"
+  ],
+  [
+   -0.05,
+   "Lotus Cobra"
+  ],
+  [
+   -0.05,
+   "Invasion of Ikoria // Zilortha, Apex of Ikoria"
+  ],
+  [
+   -0.05,
+   "Hexing Squelcher"
+  ],
+  [
+   -0.05,
+   "Ferrafor, Young Yew"
+  ],
+  [
+   -0.05,
+   "Fanatic of Rhonas"
+  ],
+  [
+   -0.05,
+   "Evolution Sage"
+  ],
+  [
+   -0.05,
+   "Eventide's Shadow"
+  ],
+  [
+   -0.05,
+   "Elvish Warmaster"
+  ],
+  [
+   -0.05,
+   "Dwarven Trader"
+  ],
+  [
+   -0.05,
+   "Dwarven Bloodboiler"
+  ],
+  [
+   -0.05,
+   "Dusk Urchins"
+  ],
+  [
+   -0.05,
+   "Commander's Plate"
+  ],
+  [
+   -0.05,
+   "Celeborn the Wise"
+  ],
+  [
+   -0.05,
+   "Captain America's Motorcycle"
+  ],
+  [
+   -0.1,
+   "Treasure Nabber"
+  ],
+  [
+   -0.1,
+   "Treasonous Ogre"
+  ],
+  [
+   -0.1,
+   "Traveling Chocobo"
+  ],
+  [
+   -0.1,
+   "The Scorpion God"
+  ],
+  [
+   -0.1,
+   "The Reaver Cleaver"
+  ],
+  [
+   -0.1,
+   "The Gitrog Monster"
+  ],
+  [
+   -0.1,
+   "Splendid Reclamation"
+  ],
+  [
+   -0.1,
+   "Mazirek, Kraul Death Priest"
+  ],
+  [
+   -0.1,
+   "Magda, the Hoardmaster"
+  ],
+  [
+   -0.1,
+   "Lothl\u00f3rien Blade"
+  ],
+  [
+   -0.1,
+   "Kimoyo Beads"
+  ],
+  [
+   -0.1,
+   "Hope Tender"
+  ],
+  [
+   -0.1,
+   "Grinding Station"
+  ],
+  [
+   -0.1,
+   "Grim Poppet"
+  ],
+  [
+   -0.1,
+   "Goblin Engineer"
+  ],
+  [
+   -0.1,
+   "Ghostfire Slice"
+  ],
+  [
+   -0.1,
+   "Fire Covenant"
+  ],
+  [
+   -0.1,
+   "Enduring Vitality"
+  ],
+  [
+   -0.1,
+   "Elvish Visionary"
+  ],
+  [
+   -0.1,
+   "Duskwatch Recruiter // Krallenhorde Howler"
+  ],
+  [
+   -0.1,
+   "Dosan the Falling Leaf"
+  ],
+  [
+   -0.1,
+   "Coveted Jewel"
+  ],
+  [
+   -0.1,
+   "Contagion Clasp"
+  ],
+  [
+   -0.1,
+   "Chromatic Orrery"
+  ],
+  [
+   -0.1,
+   "Chatterfang, Squirrel General"
+  ],
+  [
+   -0.1,
+   "Archfiend of Ifnir"
+  ],
+  [
+   -0.15,
+   "Wood Elves"
+  ],
+  [
+   -0.15,
+   "Wakanda Forever!"
+  ],
+  [
+   -0.15,
+   "Three Tree Mascot"
+  ],
+  [
+   -0.15,
+   "The Immortal Sun"
+  ],
+  [
+   -0.15,
+   "The Cabbage Merchant"
+  ],
+  [
+   -0.15,
+   "Sylvan Offering"
+  ],
+  [
+   -0.15,
+   "Soulless Jailer"
+  ],
+  [
+   -0.15,
+   "Ragavan, Nimble Pilferer"
+  ],
+  [
+   -0.15,
+   "Prossh, Skyraider of Kher"
+  ],
+  [
+   -0.15,
+   "Night's Whisper"
+  ],
+  [
+   -0.15,
+   "Nevinyrral's Disk"
+  ],
+  [
+   -0.15,
+   "Molten Duplication"
+  ],
+  [
+   -0.15,
+   "Maskwood Nexus"
+  ],
+  [
+   -0.15,
+   "Last March of the Ents"
+  ],
+  [
+   -0.15,
+   "High-Speed Hoverbike"
+  ],
+  [
+   -0.15,
+   "Hapatra, Vizier of Poisons"
+  ],
+  [
+   -0.15,
+   "Galadhrim Ambush"
+  ],
+  [
+   -0.15,
+   "Crime Novelist"
+  ],
+  [
+   -0.15,
+   "Burning Curiosity"
+  ],
+  [
+   -0.15,
+   "Bloodfire Dwarf"
+  ],
+  [
+   -0.15,
+   "Argothian Elder"
+  ],
+  [
+   -0.15,
+   "Ancestral Communion"
+  ],
+  [
+   -0.2,
+   "Yeva, Nature's Herald"
+  ],
+  [
+   -0.2,
+   "Windswift Slice"
+  ],
+  [
+   -0.2,
+   "Sword of Fire and Ice"
+  ],
+  [
+   -0.2,
+   "Swiftfoot Boots"
+  ],
+  [
+   -0.2,
+   "Skinrender"
+  ],
+  [
+   -0.2,
+   "Return the Favor"
+  ],
+  [
+   -0.2,
+   "Plundering Barbarian"
+  ],
+  [
+   -0.2,
+   "Phyrexian Altar"
+  ],
+  [
+   -0.2,
+   "Massacre Girl, Known Killer"
+  ],
+  [
+   -0.2,
+   "Liliana, Death Wielder"
+  ],
+  [
+   -0.2,
+   "Kodama of the East Tree"
+  ],
+  [
+   -0.2,
+   "Kill Switch"
+  ],
+  [
+   -0.2,
+   "Incremental Blight"
+  ],
+  [
+   -0.2,
+   "Hoarder's Greed"
+  ],
+  [
+   -0.2,
+   "Flywheel Racer"
+  ],
+  [
+   -0.2,
+   "Cursed Mirror"
+  ],
+  [
+   -0.2,
+   "Culling Ritual"
+  ],
+  [
+   -0.2,
+   "Blowfly Infestation"
+  ],
+  [
+   -0.25,
+   "Unlicensed Hearse"
+  ],
+  [
+   -0.25,
+   "Territory Culler"
+  ],
+  [
+   -0.25,
+   "Strionic Resonator"
+  ],
+  [
+   -0.25,
+   "Staff of Domination"
+  ],
+  [
+   -0.25,
+   "Slicer, Hired Muscle // Slicer, High-Speed Antagonist"
+  ],
+  [
+   -0.25,
+   "Saryth, the Viper's Fang"
+  ],
+  [
+   -0.25,
+   "Relic of Legends"
+  ],
+  [
+   -0.25,
+   "Hornet Queen"
+  ],
+  [
+   -0.25,
+   "Flare of Duplication"
+  ],
+  [
+   -0.25,
+   "Firdoch Core"
+  ],
+  [
+   -0.25,
+   "Devoted Druid"
+  ],
+  [
+   -0.25,
+   "Destiny Spinner"
+  ],
+  [
+   -0.25,
+   "Darksteel Forge"
+  ],
+  [
+   -0.25,
+   "Cathartic Pyre"
+  ],
+  [
+   -0.25,
+   "Bottle-Cap Blast"
+  ],
+  [
+   -0.25,
+   "Allosaurus Shepherd"
+  ],
+  [
+   -0.3,
+   "Untimely Malfunction"
+  ],
+  [
+   -0.3,
+   "Seeds of Renewal"
+  ],
+  [
+   -0.3,
+   "Oft-Nabbed Goat"
+  ],
+  [
+   -0.3,
+   "Hearthhull, the Worldseed"
+  ],
+  [
+   -0.3,
+   "Grave Titan"
+  ],
+  [
+   -0.3,
+   "Erratic Portal"
+  ],
+  [
+   -0.3,
+   "Carpet of Flowers"
+  ],
+  [
+   -0.3,
+   "Battered Golem"
+  ],
+  [
+   -0.3,
+   "Animate Dead"
+  ],
+  [
+   -0.35,
+   "Vedalken Orrery"
+  ],
+  [
+   -0.35,
+   "Sculpting Steel"
+  ],
+  [
+   -0.35,
+   "Kogla, the Titan Ape"
+  ],
+  [
+   -0.35,
+   "Gogo, Mysterious Mime"
+  ],
+  [
+   -0.35,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   -0.35,
+   "Bootleggers' Stash"
+  ],
+  [
+   -0.35,
+   "Blossoming Tortoise"
+  ],
+  [
+   -0.4,
+   "Ugin's Nexus"
+  ],
+  [
+   -0.4,
+   "Flourishing Defenses"
+  ],
+  [
+   -0.4,
+   "Braids, Arisen Nightmare"
+  ],
+  [
+   -0.4,
+   "Binding the Old Gods"
+  ],
+  [
+   -0.45,
+   "Vraska, Betrayal's Sting"
+  ],
+  [
+   -0.45,
+   "Twinshot Sniper"
+  ],
+  [
+   -0.45,
+   "Soul Snuffers"
+  ],
+  [
+   -0.45,
+   "Regal Force"
+  ],
+  [
+   -0.45,
+   "Pithing Needle"
+  ],
+  [
+   -0.45,
+   "Overwhelming Stampede"
+  ],
+  [
+   -0.45,
+   "Outland Liberator // Frenzied Trapbreaker"
+  ],
+  [
+   -0.45,
+   "Mystic Forge"
+  ],
+  [
+   -0.45,
+   "Lifecraft Engine"
+  ],
+  [
+   -0.45,
+   "Krark-Clan Ironworks"
+  ],
+  [
+   -0.45,
+   "Knuckles the Echidna"
+  ],
+  [
+   -0.45,
+   "Isochron Scepter"
+  ],
+  [
+   -0.45,
+   "Greater Good"
+  ],
+  [
+   -0.45,
+   "Dread Tiller"
+  ],
+  [
+   -0.45,
+   "Doubling Season"
+  ],
+  [
+   -0.45,
+   "Carnifex Demon"
+  ],
+  [
+   -0.45,
+   "Blasphemous Act"
+  ],
+  [
+   -0.45,
+   "Asceticism"
+  ],
+  [
+   -0.45,
+   "Arwen, Weaver of Hope"
+  ],
+  [
+   -0.5,
+   "Whispersilk Cloak"
+  ],
+  [
+   -0.5,
+   "Szarel, Genesis Shepherd"
+  ],
+  [
+   -0.5,
+   "Solemn Simulacrum"
+  ],
+  [
+   -0.5,
+   "Realm Seekers"
+  ],
+  [
+   -0.5,
+   "Mycosynth Lattice"
+  ],
+  [
+   -0.5,
+   "Mirror of Galadriel"
+  ],
+  [
+   -0.5,
+   "Lasting Tarfire"
+  ],
+  [
+   -0.5,
+   "Kulrath Knight"
+  ],
+  [
+   -0.5,
+   "Galvanic Blast"
+  ],
+  [
+   -0.5,
+   "Brass's Bounty"
+  ],
+  [
+   -0.5,
+   "Beastrider Vanguard"
+  ],
+  [
+   -0.55,
+   "Yisan, the Wanderer Bard"
+  ],
+  [
+   -0.55,
+   "Rionya, Fire Dancer"
+  ],
+  [
+   -0.55,
+   "Pyrokinesis"
+  ],
+  [
+   -0.55,
+   "Lignify"
+  ],
+  [
+   -0.55,
+   "Knowledge Pool"
+  ],
+  [
+   -0.55,
+   "Formidable Speaker"
+  ],
+  [
+   -0.6,
+   "Necroskitter"
+  ],
+  [
+   -0.65,
+   "Unwinding Clock"
+  ],
+  [
+   -0.65,
+   "Elvish Piper"
+  ],
+  [
+   -0.65,
+   "Aftermath Analyst"
+  ],
+  [
+   -0.7,
+   "Helm of the Host"
+  ],
+  [
+   -0.8,
+   "Scute Swarm"
+  ],
+  [
+   -0.85,
+   "Storage Matrix"
+  ]
+ ],
+ "accepted": [],
+ "fin": {
+  "before": {
+   "pod_T8": 2.2,
+   "pod_T10": 18.9,
+   "pod_T12": 60.9,
+   "pod_win": 21.7,
+   "gold_T8": 12.5
+  },
+  "after": {
+   "pod_T8": 2.1,
+   "pod_T10": 18.9,
+   "pod_T12": 61.1,
+   "pod_win": 21.6,
+   "gold_T8": 12.5
+  }
+ },
+ "deck": [
+  "Korvold, Fae-Cursed King",
+  "Sol Ring",
+  "Mana Vault",
+  "Arcane Signet",
+  "Birds of Paradise",
+  "Ignoble Hierarch",
+  "Llanowar Elves",
+  "Delighted Halfling",
+  "Sakura-Tribe Elder",
+  "Farseek",
+  "Nature's Lore",
+  "Lotus Petal",
+  "Gilded Goose",
+  "Tireless Provisioner",
+  "Pitiless Plunderer",
+  "Academy Manufactor",
+  "Deadly Dispute",
+  "Big Score",
+  "Unexpected Windfall",
+  "Crucible of Worlds",
+  "Ziatora, the Incinerator",
+  "Black Market Connections",
+  "Professional Face-Breaker",
+  "Xorn",
+  "Ruthless Technomancer",
+  "Warren Soultrader",
+  "Tireless Tracker",
+  "Reassembling Skeleton",
+  "Awakening Zone",
+  "Mahadi, Emporium Master",
+  "Harrow",
+  "Springbloom Druid",
+  "Ashnod's Altar",
+  "Viscera Seer",
+  "Goblin Bombardment",
+  "Village Rites",
+  "Mayhem Devil",
+  "Blood Artist",
+  "Zulaport Cutthroat",
+  "Bastion of Remembrance",
+  "Mirkwood Bats",
+  "Juri, Master of the Revue",
+  "Revel in Riches",
+  "Goldspan Dragon",
+  "Torment of Hailfire",
+  "Sylvan Library",
+  "Skullclamp",
+  "Jeska's Will",
+  "Eternal Witness",
+  "Life from the Loam",
+  "Ramunap Excavator",
+  "Crop Rotation",
+  "Diabolic Intent",
+  "Eldritch Evolution",
+  "Finale of Devastation",
+  "Assassin's Trophy",
+  "Beast Within",
+  "Putrefy",
+  "Chaos Warp",
+  "Deadly Rollick",
+  "Deflecting Swat",
+  "Heroic Intervention",
+  "Toxic Deluge",
+  "Pyroblast",
+  "Lightning Greaves",
+  "Command Tower",
+  "Exotic Orchard",
+  "Mana Confluence",
+  "Savage Lands",
+  "Riveteers Overlook",
+  "Evolving Wilds",
+  "Terramorphic Expanse",
+  "Bloodstained Mire",
+  "Wooded Foothills",
+  "Windswept Heath",
+  "Misty Rainforest",
+  "Arid Mesa",
+  "Verdant Catacombs",
+  "Taiga",
+  "Bayou",
+  "Woodland Cemetery",
+  "Dragonskull Summit",
+  "Rootbound Crag",
+  "Rockfall Vale",
+  "Deathcap Glade",
+  "Haunted Ridge",
+  "Overgrown Tomb",
+  "Blood Crypt",
+  "Stomping Ground",
+  "Phyrexian Tower",
+  "High Market",
+  "Bojuka Bog",
+  "Badlands",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Swamp",
+  "Swamp",
+  "Mountain",
+  "Mountain"
+ ],
+ "cmd": "Korvold, Fae-Cursed King"
+}

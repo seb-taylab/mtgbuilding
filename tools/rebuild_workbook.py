@@ -3,11 +3,11 @@ from openpyxl.styles import Font,PatternFill
 S='/tmp/claude-0/-home-claude/548f5c14-d2c6-572e-badc-45fe0548e2bf/scratchpad/'
 sys.path.insert(0,S+'mtg-engine/tools'); import decklist as DL
 U,i=DL.universe(); canon=lambda n: U[i[n.lower()]]['name'] if n.lower() in i else n
-DECKS=[('Wakanda','wakanda_v3',"Wakanda v3 — T'Challa","Kill: T'Challa voltron (Genji Glove, Colossus Hammer, Kaldra) with Puresteel Paladin equip {0}. Sim: win by T12 vs pod 79.2%, goldfish T10 89.7%."),
- ('Arcum','arcum_v53','Arcum v5.3',"Fetch Simulacrum Synthesizer, then Thousand-Year Elixir. Kill: Constructs + Akroma's Memorial; Blightsteel, Portal, Statue. Sim: disruption T12 80.3%."),
- ('Winota','winota_v2','Winota v2','Non-Humans attack → Humans from the top. v2: Rograkh, Ornithopter of Paradise, Hope of Ghirapur, Battlefield Forge in; Clarion Conqueror (shut off your own Vial/Vault/Mother) out. Sim (15 Nov): goldfish win by T10 96%; vs pod win by T12 86.5%, pod win 57.7%.'),
- ('Landfall (Aesi)','aesi_landfall_v3','Landfall v3 — Aesi','Kill: Craterhoof on Avenger/Scute/Field tokens; Tatyova flying lands. v3: Reliquary Tower, Tatyova Benthic Druid, Nature\'s Lore, Three Visits in. Sim (15 Nov): goldfish T10 67%; vs pod T12 72.8%, pod win 33.1%.'),
- ('Korvold','korvold','Korvold (new)','Every sacrifice = Korvold counter + card. Kill: Korvold commander damage, Mayhem Devil/Bombardment/Blood Artist drain, Revel in Riches. Sim (15 Nov): goldfish T10 65%; vs pod T12 62.5%, pod win 22.1%.')]
+DECKS=[('Wakanda','wakanda_v4',"Wakanda v4 — T'Challa","Kill: T'Challa voltron (Genji Glove, Colossus Hammer, Kaldra) with Puresteel Paladin equip {0}. v4 (16 Nov, aim win by T8): Shuri out, Leyline Axe in. Sim vs pod: win by T8 16.8%, T12 80.3%, pod win 39.1%."),
+ ('Arcum','arcum_v54','Arcum v5.4',"Fetch Simulacrum Synthesizer, then Thousand-Year Elixir. Kill: Constructs + Akroma's Memorial; Blightsteel, Portal, Statue. v5.4 (aim T8): Retrofitter Foundry out, Whirler Rogue in — faster (with disruption win by T8 14% → 18%) but weaker if Synthesizer never shows (43% → 34%)."),
+ ('Winota','winota_v3','Winota v3','Non-Humans attack → Humans from the top. v3 (aim T8): Own the Day → Flare of Fortitude, Black Widow → Boros Signet. Sim vs pod: win by T8 54.1%, T12 89.3%, pod win 61.9%.'),
+ ('Landfall (Aesi)','aesi_landfall_v4','Landfall v4 — Aesi','Kill: Craterhoof on Avenger/Scute/Field tokens; Tatyova flying lands. v4 (aim T8): Simic Signet, Kodama\'s Reach, Roiling Regrowth, Force of Negation in; Rampaging Baloths, World Shaper, Nature\'s Lore, Badgermole Cub out. Sim vs pod: win by T8 18.7%, T12 81.1%, pod win 40.4%.'),
+ ('Korvold','korvold','Korvold (new)','Every sacrifice = Korvold counter + card. Kill: Korvold commander damage, Mayhem Devil/Bombardment/Blood Artist drain, Revel in Riches. Sim vs pod: win by T8 2%, T12 61%, pod win 21.7% — no single card moved its turn-8 rate.')]
 SP=[('Arcum','The Peregrine Dynamo','Print','Tezzeret the Seeker + Peregrine Dynamo + Sol Ring (or Thran Dynamo / Chalice / Basalt) = infinite mana → Retrofitter Foundry Constructs'),
 ('Arcum','Drafna, Founder of Lat-Nam','Print',"Drafna + Urza + Sai = endless Thopters; Akroma's Memorial gives haste"),
 ('Landfall (Aesi)','Kodama of the East Tree','Have (in Spares)','Kodama + Simic Growth Chamber + Scute Swarm / Baloths / Field of the Dead = infinite landfall and tokens'),
