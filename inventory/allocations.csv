@@ -178,6 +178,7 @@ Winota,Archon of Emeria,1,have
 Winota,Arena of Glory,1,have
 Winota,Arid Mesa,1,have
 Winota,Aven Mindcensor,1,have
+Winota,Battlefield Forge,1,batch 2 print
 Winota,"Black Widow, Agile Avenger",1,have
 Winota,Blade Historian,1,have
 Winota,Bloodstained Mire,1,have
@@ -188,11 +189,9 @@ Winota,Cavern of Souls,1,have
 Winota,Chrome Mox,1,have
 Winota,City of Brass,1,have
 Winota,City of Traitors,1,have
-Winota,Clarion Conqueror,1,have
 Winota,Clifftop Retreat,1,have
 Winota,Combat Celebrant,1,have
 Winota,Command Tower,1,have
-Winota,Crystal Vein,1,have
 Winota,Deflecting Swat,1,have
 Winota,"Eiganjo, Seat of the Empire",1,have
 Winota,Ethersworn Canonist,1,have
@@ -205,6 +204,7 @@ Winota,Giver of Runes,1,have
 Winota,Goblin Rabblemaster,1,batch 2 print
 Winota,Grand Abolisher,1,have
 Winota,"Greymond, Avacyn's Stalwart",1,have
+Winota,Hope of Ghirapur,1,batch 2 print
 Winota,Howlsquad Heavy,1,have
 Winota,Imperial Recruiter,1,have
 Winota,Inspiring Vantage,1,have
@@ -227,12 +227,13 @@ Winota,"Myrel, Shield of Argive",1,have
 Winota,Needleverge Pathway // Pillarverge Pathway,1,have
 Winota,Ocelot Pride,1,have
 Winota,Ornithopter,1,have
+Winota,Ornithopter of Paradise,1,batch 2 print
 Winota,Own the Day,1,batch 2 print
 Winota,Path to Exile,1,have
 Winota,"Phelia, Exuberant Shepherd",1,have
-Winota,Phyrexian Revoker,1,have
 Winota,Phyrexian Walker,1,have
-Winota,Plains,4,have
+Winota,Plains,1,have
+Winota,Plains,3,buy basic
 Winota,Plateau,1,have
 Winota,Professional Face-Breaker,1,have
 Winota,Pyroblast,1,have
@@ -243,6 +244,7 @@ Winota,"Raph & Leo, Sibling Rivals",1,have
 Winota,Recruiter of the Guard,1,have
 Winota,Redirect Lightning,1,have
 Winota,Remote Farm,1,have
+Winota,"Rograkh, Son of Rohgahh",1,batch 2 print
 Winota,Sacred Foundry,1,have
 Winota,Selfless Spirit,1,have
 Winota,Serra Ascendant,1,have
@@ -253,7 +255,6 @@ Winota,"Sokenzan, Crucible of Defiance",1,have
 Winota,Sol Ring,1,have
 Winota,Solitude,1,have
 Winota,Spectator Seating,1,have
-Winota,Spirit of the Labyrinth,1,have
 Winota,Sunbaked Canyon,1,have
 Winota,Sundown Pass,1,have
 Winota,Swords to Plowshares,1,have
@@ -308,7 +309,7 @@ Yuriko,"Higure, the Still Wind",1,batch 2 print
 Yuriko,Hope of Ghirapur,1,batch 2 print
 Yuriko,Infernal Grasp,1,batch 2 print
 Yuriko,Ingenious Infiltrator,1,batch 2 print
-Yuriko,Island,5,have
+Yuriko,Island,5,buy basic
 Yuriko,Kaito Shizuki,1,batch 2 print
 Yuriko,Lim-Dûl's Vault,1,batch 2 print
 Yuriko,Marsh Flats,1,have
@@ -370,7 +371,6 @@ Landfall (Aesi),Avenger of Zendikar,1,batch 2 print
 Landfall (Aesi),"Azusa, Lost but Seeking",1,batch 2 print
 Landfall (Aesi),Badgermole Cub,1,have
 Landfall (Aesi),Beast Within,1,have
-Landfall (Aesi),Blossoming Tortoise,1,have
 Landfall (Aesi),"Boseiju, Who Endures",1,have
 Landfall (Aesi),Botanical Sanctum,1,have
 Landfall (Aesi),Breeding Pool,1,have
@@ -404,16 +404,16 @@ Landfall (Aesi),Heroic Intervention,1,have
 Landfall (Aesi),Hinterland Harbor,1,have
 Landfall (Aesi),Hydroid Krasis,1,batch 2 print
 Landfall (Aesi),Into the Flood Maw,1,have
-Landfall (Aesi),Island,3,have
+Landfall (Aesi),Island,3,buy basic
 Landfall (Aesi),Lightning Greaves,1,have
 Landfall (Aesi),Lonely Sandbar,1,have
 Landfall (Aesi),Lotus Cobra,1,have
 Landfall (Aesi),"Lumra, Bellow of the Woods",1,have
 Landfall (Aesi),Lórien Revealed,1,have
-Landfall (Aesi),Mistrise Village,1,have
 Landfall (Aesi),Misty Rainforest,1,have
 Landfall (Aesi),Mystic Confluence,1,have
 Landfall (Aesi),Natural Order,1,have
+Landfall (Aesi),Nature's Lore,1,batch 2 print
 Landfall (Aesi),"Nissa, Resurgent Animist",1,have
 Landfall (Aesi),Oracle of Mul Daya,1,batch 2 print
 Landfall (Aesi),Pact of Negation,1,have
@@ -424,6 +424,7 @@ Landfall (Aesi),Rampant Growth,1,have
 Landfall (Aesi),Ramunap Excavator,1,batch 2 print
 Landfall (Aesi),Reclamation Sage,1,have
 Landfall (Aesi),Rejuvenating Springs,1,have
+Landfall (Aesi),Reliquary Tower,1,batch 2 print
 Landfall (Aesi),Retreat to Coralhelm,1,batch 2 print
 Landfall (Aesi),Sakura-Tribe Elder,1,batch 2 print
 Landfall (Aesi),Scalding Tarn,1,have
@@ -437,11 +438,12 @@ Landfall (Aesi),Sowing Mycospawn,1,have
 Landfall (Aesi),Splendid Reclamation,1,batch 2 print
 Landfall (Aesi),Stone-Seeder Hierophant,1,have
 Landfall (Aesi),Swan Song,1,have
-Landfall (Aesi),Sword of the Animist,1,have
 Landfall (Aesi),Sylvan Library,1,have
+Landfall (Aesi),"Tatyova, Benthic Druid",1,batch 2 print
 Landfall (Aesi),"Tatyova, Steward of Tides",1,batch 2 print
 Landfall (Aesi),Terramorphic Expanse,1,have
 Landfall (Aesi),Thornwood Falls,1,have
+Landfall (Aesi),Three Visits,1,batch 2 print
 Landfall (Aesi),Tireless Provisioner,1,have
 Landfall (Aesi),Tireless Tracker,1,have
 Landfall (Aesi),Tranquil Thicket,1,have
@@ -451,7 +453,6 @@ Landfall (Aesi),Veil of Summer,1,have
 Landfall (Aesi),Verdant Catacombs,1,have
 Landfall (Aesi),Vineglimmer Snarl,1,have
 Landfall (Aesi),Windswept Heath,1,have
-Landfall (Aesi),Wood Elves,1,have
 Landfall (Aesi),Wooded Foothills,1,have
 Landfall (Aesi),World Shaper,1,batch 2 print
 Landfall (Aesi),"Yavimaya, Cradle of Growth",1,have
@@ -505,7 +506,8 @@ Auntie Ool,Luxury Suite,1,have
 Auntie Ool,"Massacre Girl, Known Killer",1,have
 Auntie Ool,Massacre Wurm,1,batch 2 print
 Auntie Ool,Midnight Banshee,1,have
-Auntie Ool,Mountain,4,have
+Auntie Ool,Mountain,3,have
+Auntie Ool,Mountain,1,buy basic
 Auntie Ool,Necroskitter,1,have
 Auntie Ool,Nest of Scarabs,1,batch 2 print
 Auntie Ool,Nesting Grounds,1,have
@@ -525,7 +527,8 @@ Auntie Ool,Spire Garden,1,have
 Auntie Ool,Staff of Compleation,1,batch 2 print
 Auntie Ool,Stomping Ground,1,have
 Auntie Ool,Survival of the Fittest,1,have
-Auntie Ool,Swamp,8,have
+Auntie Ool,Swamp,5,have
+Auntie Ool,Swamp,3,buy basic
 Auntie Ool,Taiga,1,have
 Auntie Ool,Terminate,1,have
 Auntie Ool,"The Reaper, King No More",1,have
@@ -540,3 +543,99 @@ Auntie Ool,Wickersmith's Tools,1,have
 Auntie Ool,Woodland Cemetery,1,have
 Auntie Ool,Worldly Tutor,1,have
 Auntie Ool,"Yawgmoth, Thran Physician",1,batch 2 print
+Korvold,Abrupt Decay,1,batch 2 print
+Korvold,Academy Manufactor,1,batch 2 print
+Korvold,Arcane Signet,1,batch 2 print
+Korvold,Arid Mesa,1,have
+Korvold,Ashnod's Altar,1,batch 2 print
+Korvold,Assassin's Trophy,1,batch 2 print
+Korvold,Awakening Zone,1,batch 2 print
+Korvold,Bastion of Remembrance,1,batch 2 print
+Korvold,Beast Within,1,batch 2 print
+Korvold,Big Score,1,batch 2 print
+Korvold,Birds of Paradise,1,have
+Korvold,Black Market Connections,1,batch 2 print
+Korvold,Blood Artist,1,batch 2 print
+Korvold,Blood Crypt,1,batch 2 print
+Korvold,Bloodstained Mire,1,have
+Korvold,Bojuka Bog,1,batch 2 print
+Korvold,Chaos Warp,1,batch 2 print
+Korvold,Command Tower,1,batch 2 print
+Korvold,Crop Rotation,1,have
+Korvold,Crucible of Worlds,1,batch 2 print
+Korvold,Deadly Dispute,1,batch 2 print
+Korvold,Deadly Rollick,1,batch 2 print
+Korvold,Deathcap Glade,1,have
+Korvold,Deflecting Swat,1,have
+Korvold,Delighted Halfling,1,have
+Korvold,Diabolic Intent,1,batch 2 print
+Korvold,Dragonskull Summit,1,have
+Korvold,Eldritch Evolution,1,have
+Korvold,Eternal Witness,1,batch 2 print
+Korvold,Evolving Wilds,1,have
+Korvold,Exotic Orchard,1,have
+Korvold,Fabled Passage,1,batch 2 print
+Korvold,Farseek,1,batch 2 print
+Korvold,Finale of Devastation,1,have
+Korvold,Forest,3,have
+Korvold,Gilded Goose,1,batch 2 print
+Korvold,Goblin Bombardment,1,batch 2 print
+Korvold,Goldspan Dragon,1,batch 2 print
+Korvold,Harrow,1,batch 2 print
+Korvold,Haunted Ridge,1,have
+Korvold,Heroic Intervention,1,batch 2 print
+Korvold,High Market,1,batch 2 print
+Korvold,Ignoble Hierarch,1,batch 2 print
+Korvold,Jeska's Will,1,have
+Korvold,"Juri, Master of the Revue",1,batch 2 print
+Korvold,"Korvold, Fae-Cursed King",1,batch 2 print
+Korvold,Life from the Loam,1,batch 2 print
+Korvold,Lightning Greaves,1,have
+Korvold,Llanowar Elves,1,have
+Korvold,Lotus Petal,1,have
+Korvold,"Mahadi, Emporium Master",1,batch 2 print
+Korvold,Mana Confluence,1,have
+Korvold,Mana Vault,1,have
+Korvold,Mayhem Devil,1,batch 2 print
+Korvold,Mirkwood Bats,1,batch 2 print
+Korvold,Misty Rainforest,1,have
+Korvold,Mountain,2,buy basic
+Korvold,Myriad Landscape,1,batch 2 print
+Korvold,Nature's Lore,1,batch 2 print
+Korvold,Overgrown Tomb,1,batch 2 print
+Korvold,Phyrexian Tower,1,batch 2 print
+Korvold,Pitiless Plunderer,1,batch 2 print
+Korvold,Prismatic Vista,1,batch 2 print
+Korvold,Professional Face-Breaker,1,have
+Korvold,Pyroblast,1,have
+Korvold,Ramunap Excavator,1,batch 2 print
+Korvold,Reassembling Skeleton,1,batch 2 print
+Korvold,Revel in Riches,1,batch 2 print
+Korvold,Riveteers Overlook,1,have
+Korvold,Rockfall Vale,1,have
+Korvold,Rootbound Crag,1,have
+Korvold,Ruthless Technomancer,1,batch 2 print
+Korvold,Sakura-Tribe Elder,1,batch 2 print
+Korvold,Savage Lands,1,have
+Korvold,Skullclamp,1,batch 2 print
+Korvold,Sol Ring,1,have
+Korvold,Springbloom Druid,1,batch 2 print
+Korvold,Stomping Ground,1,batch 2 print
+Korvold,Swamp,2,buy basic
+Korvold,Sylvan Library,1,batch 2 print
+Korvold,Terramorphic Expanse,1,have
+Korvold,Tireless Provisioner,1,batch 2 print
+Korvold,Tireless Tracker,1,batch 2 print
+Korvold,Torment of Hailfire,1,batch 2 print
+Korvold,Toxic Deluge,1,batch 2 print
+Korvold,Unexpected Windfall,1,batch 2 print
+Korvold,Verdant Catacombs,1,batch 2 print
+Korvold,Village Rites,1,batch 2 print
+Korvold,Viscera Seer,1,batch 2 print
+Korvold,Warren Soultrader,1,batch 2 print
+Korvold,Windswept Heath,1,have
+Korvold,Wooded Foothills,1,have
+Korvold,Woodland Cemetery,1,have
+Korvold,Xorn,1,have
+Korvold,"Ziatora, the Incinerator",1,batch 2 print
+Korvold,Zulaport Cutthroat,1,batch 2 print

@@ -1,122 +1,183 @@
-MTG print list - batch 2 FINAL (15 Nov 2026) - 126 copies: 121 for the decks + 5 combo spares.
+MTG print list - batch 2 FINAL (15 Nov 2026) - 195 copies: 190 for 7 decks (incl. Korvold) + 5 combo spares.
 
+1 x Abrupt Decay
+1 x Academy Manufactor
 1 x Adaptive Omnitool
 1 x Aesi, Tyrant of Gyre Strait
 1 x Akroma's Memorial
 1 x Ancient Greenwarden
+1 x Arcane Signet
 1 x Armus, Skin of Evil
+1 x Ashnod's Altar
+1 x Assassin's Trophy
 1 x Avenger of Zendikar
+1 x Awakening Zone
 1 x Azusa, Lost but Seeking
 1 x Baleful Strix
+1 x Bastion of Remembrance
+1 x Battlefield Forge
+1 x Beast Within
+1 x Big Score
 1 x Biting-Palm Ninja
+1 x Black Market Connections
 1 x Blightsteel Colossus
+1 x Blood Artist
+1 x Blood Crypt
+1 x Bojuka Bog
 1 x Brainstorm
 1 x Brazen Borrower // Petty Theft
 1 x Burgeoning
 1 x Cankerbloom
 1 x Captain Jean-Luc Picard
 1 x Changeling Outcast
+1 x Chaos Warp
 1 x Cloak and Phaser
 1 x Coiling Oracle
 1 x Command Chair
+1 x Command Tower
 1 x Commit // Memory
 1 x Consider
 1 x Contagion Engine
 3 x Counterspell
-1 x Crucible of Worlds
+2 x Crucible of Worlds
 1 x Crumbling Ashes
 1 x Darkness Descends
 1 x Dauthi Voidwalker
-1 x Deadly Rollick
+1 x Deadly Dispute
+2 x Deadly Rollick
 1 x Demonic Tutor
+1 x Diabolic Intent
 1 x Dig Through Time
 1 x Dokuchi Silencer
 1 x Dryad of the Ilysian Grove
+1 x Eternal Witness
 1 x Everflowing Chalice
 1 x Exploration
-1 x Fabled Passage
+2 x Fabled Passage
 1 x Faerie Mastermind
 1 x Faerie Seer
 1 x Fallen Shinobi
+1 x Farseek
 1 x Fatal Push
 1 x Flawless Maneuver
+1 x Gilded Goose
 1 x Gingerbrute
+1 x Goblin Bombardment
 1 x Goblin Rabblemaster
+1 x Goldspan Dragon
 1 x Grim Affliction
 1 x Gul Dukat, Colonial Prefect
 1 x Gurmag Angler
 1 x Gush
-1 x Harrow
+2 x Harrow
+1 x Heroic Intervention
+1 x High Market
 1 x Higure, the Still Wind
-1 x Hope of Ghirapur
+2 x Hope of Ghirapur
 1 x Hydroid Krasis
+1 x Ignoble Hierarch
 1 x Infernal Grasp
 1 x Ingenious Infiltrator
+1 x Juri, Master of the Revue
 1 x Kaito Shizuki
 1 x Khan, Despot by Design
 1 x Kira Nerys, Firebrand
+1 x Korvold, Fae-Cursed King
 1 x Legion Loyalist
 1 x Legion Warboss
+1 x Life from the Loam
 1 x Lim-Dûl's Vault
 1 x Linvala, Keeper of Silence
+1 x Mahadi, Emporium Master
 1 x Massacre Wurm
+1 x Mayhem Devil
 2 x Memnite
 1 x Mind Stone
+1 x Mirkwood Bats
 1 x Mist-Cloaked Herald
 1 x Mistblade Shinobi
 1 x Moon-Circuit Hacker
 1 x Mother of Runes
 1 x Murktide Regent
 1 x Myr Battlesphere
+1 x Myriad Landscape
 1 x Mystic Sanctuary
+2 x Nature's Lore
 1 x Nest of Scarabs
 1 x Ninja of the Deep Hours
 1 x Oracle of Mul Daya
 2 x Ornithopter
+1 x Ornithopter of Paradise
+1 x Overgrown Tomb
 1 x Own the Day
 1 x Persistent Constrictor
+1 x Phyrexian Tower
 1 x Phyrexian Walker
+1 x Pitiless Plunderer
 1 x Ponder
+1 x Prismatic Vista
 1 x Prosperous Thief
 1 x Rampaging Baloths
-1 x Ramunap Excavator
+2 x Ramunap Excavator
+1 x Reassembling Skeleton
+1 x Reliquary Tower
 1 x Retreat to Coralhelm
 1 x Retrofitter Foundry
+1 x Revel in Riches
 1 x River of Tears
+1 x Rograkh, Son of Rohgahh
 1 x Rogue's Passage
+1 x Ruthless Technomancer
 1 x Sai, Master Thopterist
 1 x Sakashima's Student
-1 x Sakura-Tribe Elder
+2 x Sakura-Tribe Elder
 1 x Satoru Umezawa
 1 x Scheming Aspirant
 1 x Signal Pest
 1 x Silver-Fur Master
 1 x Simic Growth Chamber
 1 x Six
+1 x Skullclamp
 1 x Slither Blade
 1 x Snuff Out
 1 x Spectral Sailor
 1 x Splendid Reclamation
+1 x Springbloom Druid
 1 x Staff of Compleation
+1 x Stomping Ground
 1 x Sunken Hollow
+1 x Sylvan Library
 1 x Takenuma, Abandoned Mire
 1 x Talisman of Dominance
+1 x Tatyova, Benthic Druid
 1 x Tatyova, Steward of Tides
 1 x Tetsuko Umezawa, Fugitive
 1 x Thopter Spy Network
 1 x Thought Monitor
 1 x Thousand-Faced Shadow
 1 x Thran Dynamo
+1 x Three Visits
 1 x Throat Slitter
+1 x Tireless Provisioner
+1 x Tireless Tracker
+1 x Torment of Hailfire
 1 x Tormented Soul
+1 x Toxic Deluge
 1 x Treasure Cruise
 1 x Undercity Sewers
 1 x Underground River
+1 x Unexpected Windfall
 1 x Uro, Titan of Nature's Wrath
+1 x Verdant Catacombs
+1 x Village Rites
+1 x Viscera Seer
 1 x Walker of Secret Ways
+1 x Warren Soultrader
 1 x World Shaper
 1 x Yawgmoth, Thran Physician
 1 x Yuriko, the Tiger's Shadow
+1 x Ziatora, the Incinerator
+1 x Zulaport Cutthroat
 
 Combo spares (3-card infinites, not in the 99):
 1 x The Peregrine Dynamo   [Arcum]
@@ -126,4 +187,4 @@ Combo spares (3-card infinites, not in the 99):
 1 x Ivy Lane Denizen   [Auntie Ool]
 (Kodama of the East Tree: you have it - no print)
 
-Not printed - buy real basics: Island 8, Plains 3, Swamp 3, Mountain 1
+Not printed - buy real basics: Island 8, Mountain 3, Plains 3, Swamp 5
