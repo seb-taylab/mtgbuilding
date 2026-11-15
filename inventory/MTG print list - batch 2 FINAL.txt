@@ -1,4 +1,4 @@
-MTG print list - batch 2 FINAL v3 (14 Nov 2026) - 109 copies, 105 cards. CONFIRMED.
+MTG print list - batch 2 FINAL v3 (15 Nov 2026) - 114 copies: 109 for the decks + 5 combo spares. CONFIRMED.
 Replaces every earlier batch 2 / batch 3 list.
 
 1 x Adaptive Omnitool
@@ -106,5 +106,13 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Walker of Secret Ways
 1 x World Shaper
 1 x Yuriko, the Tiger's Shadow
+
+Combo spares (3-card infinites, not in the 99):
+1 x The Peregrine Dynamo   [Arcum]
+1 x Drafna, Founder of Lat-Nam   [Arcum]
+1 x Peregrine Drake   [Yuriko]
+1 x Sakura-Tribe Scout   [Landfall (Aesi)]
+1 x Ivy Lane Denizen   [Auntie Ool]
+(Kodama of the East Tree: you have it - no print)
 
 Not printed - buy real basics: Island 8, Plains 3, Swamp 3, Mountain 1
