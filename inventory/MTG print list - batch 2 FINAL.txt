@@ -1,5 +1,4 @@
-MTG print list - batch 2 FINAL v3 (15 Nov 2026) - 114 copies: 109 for the decks + 5 combo spares. CONFIRMED.
-Replaces every earlier batch 2 / batch 3 list.
+MTG print list - batch 2 FINAL (15 Nov 2026) - 126 copies: 121 for the decks + 5 combo spares.
 
 1 x Adaptive Omnitool
 1 x Aesi, Tyrant of Gyre Strait
@@ -14,6 +13,7 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Brainstorm
 1 x Brazen Borrower // Petty Theft
 1 x Burgeoning
+1 x Cankerbloom
 1 x Captain Jean-Luc Picard
 1 x Changeling Outcast
 1 x Cloak and Phaser
@@ -21,10 +21,14 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Command Chair
 1 x Commit // Memory
 1 x Consider
+1 x Contagion Engine
 3 x Counterspell
 1 x Crucible of Worlds
+1 x Crumbling Ashes
+1 x Darkness Descends
 1 x Dauthi Voidwalker
 1 x Deadly Rollick
+1 x Demonic Tutor
 1 x Dig Through Time
 1 x Dokuchi Silencer
 1 x Dryad of the Ilysian Grove
@@ -38,6 +42,7 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Flawless Maneuver
 1 x Gingerbrute
 1 x Goblin Rabblemaster
+1 x Grim Affliction
 1 x Gul Dukat, Colonial Prefect
 1 x Gurmag Angler
 1 x Gush
@@ -54,6 +59,7 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Legion Warboss
 1 x Lim-Dûl's Vault
 1 x Linvala, Keeper of Silence
+1 x Massacre Wurm
 2 x Memnite
 1 x Mind Stone
 1 x Mist-Cloaked Herald
@@ -63,10 +69,12 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Murktide Regent
 1 x Myr Battlesphere
 1 x Mystic Sanctuary
+1 x Nest of Scarabs
 1 x Ninja of the Deep Hours
 1 x Oracle of Mul Daya
 2 x Ornithopter
 1 x Own the Day
+1 x Persistent Constrictor
 1 x Phyrexian Walker
 1 x Ponder
 1 x Prosperous Thief
@@ -80,6 +88,7 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Sakashima's Student
 1 x Sakura-Tribe Elder
 1 x Satoru Umezawa
+1 x Scheming Aspirant
 1 x Signal Pest
 1 x Silver-Fur Master
 1 x Simic Growth Chamber
@@ -88,6 +97,7 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Snuff Out
 1 x Spectral Sailor
 1 x Splendid Reclamation
+1 x Staff of Compleation
 1 x Sunken Hollow
 1 x Takenuma, Abandoned Mire
 1 x Talisman of Dominance
@@ -105,6 +115,7 @@ Replaces every earlier batch 2 / batch 3 list.
 1 x Uro, Titan of Nature's Wrath
 1 x Walker of Secret Ways
 1 x World Shaper
+1 x Yawgmoth, Thran Physician
 1 x Yuriko, the Tiger's Shadow
 
 Combo spares (3-card infinites, not in the 99):
