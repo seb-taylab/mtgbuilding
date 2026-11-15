@@ -6,12 +6,10 @@ U,i=DL.universe(); canon=lambda n: U[i[n.lower()]]['name'] if n.lower() in i els
 DECKS=[('Wakanda','wakanda_v3',"Wakanda v3 — T'Challa","Kill: T'Challa voltron (Genji Glove, Colossus Hammer, Kaldra) with Puresteel Paladin equip {0}. Sim: win by T12 vs pod 79.2%, goldfish T10 89.7%."),
  ('Arcum','arcum_v53','Arcum v5.3',"Fetch Simulacrum Synthesizer, then Thousand-Year Elixir. Kill: Constructs + Akroma's Memorial; Blightsteel, Portal, Statue. Sim: disruption T12 80.3%."),
  ('Winota','winota_v2','Winota v2','Non-Humans attack → Humans from the top. v2: Rograkh, Ornithopter of Paradise, Hope of Ghirapur, Battlefield Forge in; Clarion Conqueror (shut off your own Vial/Vault/Mother) out. Sim (15 Nov): goldfish win by T10 96%; vs pod win by T12 86.5%, pod win 57.7%.'),
- ('Yuriko','yuriko_v2','Yuriko v2','Ninjutsu tempo; Yuriko reveals high mana value; Gul Dukat doubles. Sim (15 Nov): goldfish T10 73%; vs pod T12 38.0%, pod win 14.0% — weak to blockers and wipes.'),
  ('Landfall (Aesi)','aesi_landfall_v3','Landfall v3 — Aesi','Kill: Craterhoof on Avenger/Scute/Field tokens; Tatyova flying lands. v3: Reliquary Tower, Tatyova Benthic Druid, Nature\'s Lore, Three Visits in. Sim (15 Nov): goldfish T10 67%; vs pod T12 72.8%, pod win 33.1%.'),
  ('Korvold','korvold','Korvold (new)','Every sacrifice = Korvold counter + card. Kill: Korvold commander damage, Mayhem Devil/Bombardment/Blood Artist drain, Revel in Riches. Sim (15 Nov): goldfish T10 65%; vs pod T12 62.5%, pod win 22.1%.')]
 SP=[('Arcum','The Peregrine Dynamo','Print','Tezzeret the Seeker + Peregrine Dynamo + Sol Ring (or Thran Dynamo / Chalice / Basalt) = infinite mana → Retrofitter Foundry Constructs'),
 ('Arcum','Drafna, Founder of Lat-Nam','Print',"Drafna + Urza + Sai = endless Thopters; Akroma's Memorial gives haste"),
-('Yuriko','Peregrine Drake','Print','Thousand-Faced Shadow + Drake + Moon-Circuit Hacker or Mistblade Shinobi = infinite combat damage'),
 ('Landfall (Aesi)','Kodama of the East Tree','Have (in Spares)','Kodama + Simic Growth Chamber + Scute Swarm / Baloths / Field of the Dead = infinite landfall and tokens'),
 ('Landfall (Aesi)','Sakura-Tribe Scout','Print','Retreat to Coralhelm + Simic Growth Chamber + Scout = infinite landfall')]
 dem={k:collections.Counter({canon(n):q for q,n,c in DL.load(v)}) for k,_,v,_ in [(a,None,b,None) for a,b,_,_ in DECKS]}
@@ -88,7 +86,7 @@ for tab,d,ver,note in DECKS:
     npend=sum(x[5] for x in items); sput([tab,ver,100-npend,npend,note])
 rows=sorted([(n,U[i[n.lower()]]['type'].split(' — ')[0],', '.join(recv[n]),role.get(n,''),q) for n,q in need.items()],key=lambda x:(x[2].split(', ')[0],x[0]))
 dt=sum(x[4] for x in rows); ns=sum(1 for x in SP if x[2]=='Print')
-sr[0]+=1; sput([f'Batch 2 print: {dt} copies for the 6 decks + {ns} combo spares = {dt+ns}. Buy real basics: '+', '.join(f'{b} {q}' for b,q in sorted(basics_short.items()))],B)
+sr[0]+=1; sput([f'Batch 2 print: {dt} copies for the 5 decks + {ns} combo spares = {dt+ns}. Buy real basics: '+', '.join(f'{b} {q}' for b,q in sorted(basics_short.items()))],B)
 for col,w in zip('ABCDE',(18,26,14,16,110)): s.column_dimensions[col].width=w
 b,br,bput=sheet('Batch 2 print (FINAL)')
 bput([f'Batch 2 print — FINAL — {dt+ns} copies ({dt} for the decks + {ns} combo spares)'],H)
@@ -112,7 +110,7 @@ for col,w in zip('ABCD',(40,12,16,30)): sp.column_dimensions[col].width=w
 wb._sheets=[wb['Start here'],wb['Batch 2 print (FINAL)']]+[wb['Deck - '+d[0]] for d in DECKS]+[wb['Spares (free to use)']]
 wb.save(P)
 with open('/mnt/user-data/outputs/MTG print list - batch 2 FINAL.txt','w') as f:
-    f.write(f"MTG print list - batch 2 FINAL (15 Nov 2026) - {dt+ns} copies: {dt} for 6 decks + {ns} combo spares.\n\n")
+    f.write(f"MTG print list - batch 2 FINAL (15 Nov 2026) - {dt+ns} copies: {dt} for 5 decks + {ns} combo spares.\n\n")
     for x in sorted(rows): f.write(f"{x[4]} x {x[0]}\n")
     f.write('\nCombo spares (3-card infinites, not in the 99):\n'+''.join(f'1 x {n}   [{d}]\n' for d,n,src,w in SP if src=='Print')+'(Kodama of the East Tree: you have it - no print)\n\nNot printed - buy real basics: '+', '.join(f'{k} {v}' for k,v in sorted(basics_short.items()))+'\n')
 c=S+'mtg-engine/inventory/collection.csv'; rs=list(csv.DictReader(open(c))); seen=set(); spn={n for d,n,src,w in SP if src=='Print'}
