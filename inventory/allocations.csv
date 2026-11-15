@@ -307,7 +307,7 @@ Yuriko,Gurmag Angler,1,batch 2 print
 Yuriko,Gush,1,batch 2 print
 Yuriko,"Higure, the Still Wind",1,batch 2 print
 Yuriko,Hope of Ghirapur,1,batch 2 print
-Yuriko,Infernal Grasp,1,batch 2 print
+Yuriko,Infernal Grasp,1,have
 Yuriko,Ingenious Infiltrator,1,batch 2 print
 Yuriko,Island,5,buy basic
 Yuriko,Kaito Shizuki,1,batch 2 print
@@ -456,111 +456,25 @@ Landfall (Aesi),Windswept Heath,1,have
 Landfall (Aesi),Wooded Foothills,1,have
 Landfall (Aesi),World Shaper,1,batch 2 print
 Landfall (Aesi),"Yavimaya, Cradle of Growth",1,have
-Auntie Ool,Aberrant Return,1,have
-Auntie Ool,Arcane Signet,1,have
-Auntie Ool,Assassin's Trophy,1,have
-Auntie Ool,"Auntie Ool, Cursewretch",1,have
-Auntie Ool,Badlands,1,have
-Auntie Ool,Bayou,1,have
-Auntie Ool,Binding the Old Gods,1,have
-Auntie Ool,Black Sun's Zenith,1,have
-Auntie Ool,Blackcleave Cliffs,1,have
-Auntie Ool,Blood Crypt,1,have
-Auntie Ool,Blooming Marsh,1,have
-Auntie Ool,Cankerbloom,1,batch 2 print
-Auntie Ool,Carnifex Demon,1,have
-Auntie Ool,Channeler Initiate,1,have
-Auntie Ool,Cinder Glade,1,have
-Auntie Ool,Command Tower,1,have
-Auntie Ool,Commander's Sphere,1,have
-Auntie Ool,Contagion Clasp,1,have
-Auntie Ool,Contagion Engine,1,batch 2 print
-Auntie Ool,Copperline Gorge,1,have
-Auntie Ool,Crumbling Ashes,1,batch 2 print
-Auntie Ool,Darkness Descends,1,batch 2 print
-Auntie Ool,Demonic Tutor,1,batch 2 print
-Auntie Ool,Devoted Druid,1,have
-Auntie Ool,Doubling Season,1,have
-Auntie Ool,Dragonskull Summit,1,have
-Auntie Ool,Dread Tiller,1,have
-Auntie Ool,Eventide's Shadow,1,have
-Auntie Ool,Everlasting Torment,1,have
-Auntie Ool,Evolution Sage,1,have
-Auntie Ool,Fire Covenant,1,have
-Auntie Ool,Flourishing Defenses,1,have
-Auntie Ool,Forest,6,have
-Auntie Ool,Glissa Sunslayer,1,have
-Auntie Ool,Grave Titan,1,have
-Auntie Ool,Grim Affliction,1,batch 2 print
-Auntie Ool,Grim Poppet,1,have
-Auntie Ool,"Hapatra, Vizier of Poisons",1,have
-Auntie Ool,Harmonize,1,have
-Auntie Ool,Ifnir Deadlands,1,have
-Auntie Ool,Ignoble Hierarch,1,have
-Auntie Ool,Incremental Blight,1,have
-Auntie Ool,Infernal Grasp,1,have
-Auntie Ool,Kulrath Knight,1,have
-Auntie Ool,Lasting Tarfire,1,have
-Auntie Ool,"Liliana, Death Wielder",1,have
-Auntie Ool,Luxury Suite,1,have
-Auntie Ool,"Massacre Girl, Known Killer",1,have
-Auntie Ool,Massacre Wurm,1,batch 2 print
-Auntie Ool,Midnight Banshee,1,have
-Auntie Ool,Mountain,3,have
-Auntie Ool,Mountain,1,buy basic
-Auntie Ool,Necroskitter,1,have
-Auntie Ool,Nest of Scarabs,1,batch 2 print
-Auntie Ool,Nesting Grounds,1,have
-Auntie Ool,Overgrown Tomb,1,have
-Auntie Ool,Persist,1,have
-Auntie Ool,Persistent Constrictor,1,batch 2 print
-Auntie Ool,Puca's Covenant,1,have
-Auntie Ool,Putrefy,1,have
-Auntie Ool,Rootbound Crag,1,have
-Auntie Ool,Scheming Aspirant,1,batch 2 print
-Auntie Ool,Sinister Gnarlbark,1,have
-Auntie Ool,Skinrender,1,have
-Auntie Ool,Smoldering Marsh,1,have
-Auntie Ool,Sol Ring,1,have
-Auntie Ool,Soul Snuffers,1,have
-Auntie Ool,Spire Garden,1,have
-Auntie Ool,Staff of Compleation,1,batch 2 print
-Auntie Ool,Stomping Ground,1,have
-Auntie Ool,Survival of the Fittest,1,have
-Auntie Ool,Swamp,5,have
-Auntie Ool,Swamp,3,buy basic
-Auntie Ool,Taiga,1,have
-Auntie Ool,Terminate,1,have
-Auntie Ool,"The Reaper, King No More",1,have
-Auntie Ool,The Scorpion God,1,have
-Auntie Ool,Tree of Perdition,1,have
-Auntie Ool,Undergrowth Stadium,1,have
-Auntie Ool,Vernal Fen,1,have
-Auntie Ool,Village Pillagers,1,have
-Auntie Ool,"Vraska, Betrayal's Sting",1,have
-Auntie Ool,Wickerbough Elder,1,have
-Auntie Ool,Wickersmith's Tools,1,have
-Auntie Ool,Woodland Cemetery,1,have
-Auntie Ool,Worldly Tutor,1,have
-Auntie Ool,"Yawgmoth, Thran Physician",1,batch 2 print
-Korvold,Abrupt Decay,1,batch 2 print
 Korvold,Academy Manufactor,1,batch 2 print
-Korvold,Arcane Signet,1,batch 2 print
+Korvold,Arcane Signet,1,have
 Korvold,Arid Mesa,1,have
 Korvold,Ashnod's Altar,1,batch 2 print
-Korvold,Assassin's Trophy,1,batch 2 print
+Korvold,Assassin's Trophy,1,have
 Korvold,Awakening Zone,1,batch 2 print
+Korvold,Badlands,1,have
 Korvold,Bastion of Remembrance,1,batch 2 print
+Korvold,Bayou,1,have
 Korvold,Beast Within,1,batch 2 print
 Korvold,Big Score,1,batch 2 print
 Korvold,Birds of Paradise,1,have
 Korvold,Black Market Connections,1,batch 2 print
 Korvold,Blood Artist,1,batch 2 print
-Korvold,Blood Crypt,1,batch 2 print
+Korvold,Blood Crypt,1,have
 Korvold,Bloodstained Mire,1,have
 Korvold,Bojuka Bog,1,batch 2 print
 Korvold,Chaos Warp,1,batch 2 print
-Korvold,Command Tower,1,batch 2 print
+Korvold,Command Tower,1,have
 Korvold,Crop Rotation,1,have
 Korvold,Crucible of Worlds,1,batch 2 print
 Korvold,Deadly Dispute,1,batch 2 print
@@ -574,7 +488,6 @@ Korvold,Eldritch Evolution,1,have
 Korvold,Eternal Witness,1,batch 2 print
 Korvold,Evolving Wilds,1,have
 Korvold,Exotic Orchard,1,have
-Korvold,Fabled Passage,1,batch 2 print
 Korvold,Farseek,1,batch 2 print
 Korvold,Finale of Devastation,1,have
 Korvold,Forest,3,have
@@ -585,7 +498,7 @@ Korvold,Harrow,1,batch 2 print
 Korvold,Haunted Ridge,1,have
 Korvold,Heroic Intervention,1,batch 2 print
 Korvold,High Market,1,batch 2 print
-Korvold,Ignoble Hierarch,1,batch 2 print
+Korvold,Ignoble Hierarch,1,have
 Korvold,Jeska's Will,1,have
 Korvold,"Juri, Master of the Revue",1,batch 2 print
 Korvold,"Korvold, Fae-Cursed King",1,batch 2 print
@@ -599,14 +512,13 @@ Korvold,Mana Vault,1,have
 Korvold,Mayhem Devil,1,batch 2 print
 Korvold,Mirkwood Bats,1,batch 2 print
 Korvold,Misty Rainforest,1,have
-Korvold,Mountain,2,buy basic
-Korvold,Myriad Landscape,1,batch 2 print
+Korvold,Mountain,2,have
 Korvold,Nature's Lore,1,batch 2 print
-Korvold,Overgrown Tomb,1,batch 2 print
+Korvold,Overgrown Tomb,1,have
 Korvold,Phyrexian Tower,1,batch 2 print
 Korvold,Pitiless Plunderer,1,batch 2 print
-Korvold,Prismatic Vista,1,batch 2 print
 Korvold,Professional Face-Breaker,1,have
+Korvold,Putrefy,1,have
 Korvold,Pyroblast,1,have
 Korvold,Ramunap Excavator,1,batch 2 print
 Korvold,Reassembling Skeleton,1,batch 2 print
@@ -620,9 +532,10 @@ Korvold,Savage Lands,1,have
 Korvold,Skullclamp,1,batch 2 print
 Korvold,Sol Ring,1,have
 Korvold,Springbloom Druid,1,batch 2 print
-Korvold,Stomping Ground,1,batch 2 print
-Korvold,Swamp,2,buy basic
+Korvold,Stomping Ground,1,have
+Korvold,Swamp,2,have
 Korvold,Sylvan Library,1,batch 2 print
+Korvold,Taiga,1,have
 Korvold,Terramorphic Expanse,1,have
 Korvold,Tireless Provisioner,1,batch 2 print
 Korvold,Tireless Tracker,1,batch 2 print

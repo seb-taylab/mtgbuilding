@@ -57,7 +57,7 @@ Korvold, Fae-Cursed King
 1 Finale of Devastation
 1 Assassin's Trophy
 1 Beast Within
-1 Abrupt Decay
+1 Putrefy
 1 Chaos Warp
 1 Deadly Rollick
 1 Deflecting Swat
@@ -78,8 +78,8 @@ Korvold, Fae-Cursed King
 1 Misty Rainforest
 1 Arid Mesa
 1 Verdant Catacombs
-1 Fabled Passage
-1 Prismatic Vista
+1 Taiga
+1 Bayou
 1 Woodland Cemetery
 1 Dragonskull Summit
 1 Rootbound Crag
@@ -92,7 +92,7 @@ Korvold, Fae-Cursed King
 1 Phyrexian Tower
 1 High Market
 1 Bojuka Bog
-1 Myriad Landscape
+1 Badlands
 3 Forest
 2 Swamp
 2 Mountain

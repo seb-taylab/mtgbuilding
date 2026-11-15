@@ -1,6 +1,6 @@
 card,real,proxy_printed,proxy_pending,note
 Aberrant Return,1,0,0,precon: Blight Curse
-Abrupt Decay,0,0,1,batch 2 final
+Abrupt Decay,0,0,0,batch 2 final
 Academy Manufactor,0,0,1,batch 2 final
 Academy Ruins,0,1,0,
 Adaptive Omnitool,0,0,1,
@@ -24,7 +24,7 @@ Apex Devastator,0,0,0,
 Aphetto Alchemist,0,1,0,
 Arbor Elf,1,1,0,precon: Elven Council
 Arcane Denial,0,0,0,
-Arcane Signet,3,1,1,precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
+Arcane Signet,3,1,0,precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
 Archfiend of Ifnir,1,0,0,precon: Blight Curse
 Archivist of Oghma,0,1,0,
 Archon of Emeria,0,1,0,
@@ -40,7 +40,7 @@ Asceticism,1,1,0,precon: Elven Council
 Ash Barrens,1,0,0,precon: Elven Council
 "Ashaya, Soul of the Wild",0,1,0,
 Ashnod's Altar,0,0,1,batch 2 final
-Assassin's Trophy,1,0,1,precon: Blight Curse
+Assassin's Trophy,1,0,0,precon: Blight Curse
 Augur of Autumn,0,1,0,
 "Auntie Ool, Cursewretch",1,0,0,precon: Blight Curse
 Auratouched Mage,0,1,0,
@@ -78,7 +78,7 @@ Blade Historian,0,1,0,
 Blightsteel Colossus,0,0,1,batch 2 final v2
 Blinkmoth Nexus,0,1,0,
 Blood Artist,0,0,1,batch 2 final
-Blood Crypt,0,1,1,
+Blood Crypt,0,1,0,
 Bloodfire Dwarf,0,1,0,
 Bloodstained Mire,0,3,0,
 Bloombrute,1,0,0,own (Wakanda)
@@ -101,7 +101,7 @@ Burgeoning,0,0,1,batch 2 final v2
 Buried Ruin,0,1,0,
 Burning Curiosity,1,0,0,precon: Blight Curse
 Candelabra of Tawnos,0,1,0,
-Cankerbloom,0,0,1,batch 2 final
+Cankerbloom,0,0,0,batch 2 final
 Canopy Vista,1,0,0,precon: Wakanda Forever
 Canyon Slough,1,0,0,precon: Blight Curse
 Captain America's Motorcycle,0,1,0,
@@ -141,7 +141,7 @@ Colossal Whale,1,0,0,precon: Elven Council
 Colossus Hammer,0,1,0,
 Combat Celebrant,0,1,0,
 Command Chair,0,0,1,
-Command Tower,4,1,1,own (Winota); precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
+Command Tower,4,1,0,own (Winota); precon: Blight Curse; precon: Elven Council; precon: Wakanda Forever
 Commander's Plate,0,1,0,
 Commander's Sphere,2,0,0,precon: Blight Curse; precon: Elven Council
 Commit // Memory,0,0,1,
@@ -151,7 +151,7 @@ Conduit of Worlds,1,0,0,precon: Wakanda Forever
 Conqueror's Flail,0,1,0,
 Consider,0,0,1,
 Contagion Clasp,1,0,0,precon: Blight Curse
-Contagion Engine,0,0,1,batch 2 final
+Contagion Engine,0,0,0,batch 2 final
 Copperline Gorge,0,1,0,
 Corridor Monitor,0,1,0,
 Counterspell,0,0,3,
@@ -160,7 +160,7 @@ Crashing Drawbridge,0,1,0,
 Craterhoof Behemoth,0,1,0,
 Crop Rotation,0,1,0,
 Crucible of Worlds,0,0,2,batch 2 final v2
-Crumbling Ashes,0,0,1,batch 2 final
+Crumbling Ashes,0,0,0,batch 2 final
 Crystal Vein,0,3,0,
 Crystalline Entity,1,0,0,
 Cultivate,1,0,0,precon: Elven Council
@@ -170,7 +170,7 @@ Cybernetic Specialist,1,0,0,
 Cyclonic Rift,0,1,0,
 Círdan the Shipwright,1,0,0,precon: Elven Council
 Damping Sphere,0,2,0,
-Darkness Descends,0,0,1,batch 2 final
+Darkness Descends,0,0,0,batch 2 final
 Darkslick Shores,0,1,0,
 Darksteel Forge,0,1,0,
 Dauthi Voidwalker,0,0,1,
@@ -182,7 +182,7 @@ Deathcap Glade,0,1,0,
 Defense Grid,0,1,0,
 Deflecting Swat,0,3,0,
 Delighted Halfling,0,1,0,
-Demonic Tutor,0,0,1,batch 2 final
+Demonic Tutor,0,0,0,batch 2 final
 Deserted Beach,0,1,0,
 Deserted Temple,0,1,0,
 Destiny Spinner,0,1,0,
@@ -257,7 +257,7 @@ Evolution Sage,1,0,0,precon: Blight Curse
 Evolving Wilds,2,0,0,precon: Blight Curse; precon: Wakanda Forever
 Exotic Orchard,3,1,0,own (Wakanda); precon: Blight Curse; precon: Elven Council
 Exploration,0,0,1,batch 2 final v2
-Fabled Passage,0,0,2,
+Fabled Passage,0,0,1,
 Fabricate,0,1,0,
 Faerie Mastermind,0,1,1,
 Faerie Seer,0,0,1,
@@ -337,7 +337,7 @@ Great Furnace,0,2,0,
 Greater Good,1,0,0,precon: Wakanda Forever
 Green Sun's Zenith,0,1,0,
 "Greymond, Avacyn's Stalwart",0,1,0,
-Grim Affliction,0,0,1,batch 2 final
+Grim Affliction,0,0,0,batch 2 final
 Grim Monolith,1,1,0,own (Iron Man)
 Grim Poppet,1,0,0,precon: Blight Curse
 Grinding Station,0,1,0,
@@ -378,11 +378,11 @@ Hulkbuster Armor,0,0,0,
 Hydroid Krasis,0,0,1,
 Idol of Oblivion,0,1,0,
 Ifnir Deadlands,1,0,0,precon: Blight Curse
-Ignoble Hierarch,1,0,1,precon: Blight Curse
+Ignoble Hierarch,1,0,0,precon: Blight Curse
 Imperial Recruiter,0,1,0,
 Imposter Mech,0,2,0,
 Incremental Blight,1,0,0,precon: Blight Curse
-Infernal Grasp,1,0,1,precon: Blight Curse
+Infernal Grasp,1,0,0,precon: Blight Curse
 Ingenious Infiltrator,0,0,1,
 Ingenious Smith,1,0,0,precon: Wakanda Forever
 Inkmoth Nexus,0,1,0,
@@ -397,7 +397,7 @@ Ironsoul Enforcer,0,0,0,
 Island,11,0,0,precon: Elven Council
 Isochron Scepter,1,1,0,own (Wakanda)
 Isolated Chapel,0,1,0,
-Ivy Lane Denizen,0,0,1,combo spare
+Ivy Lane Denizen,0,0,0,combo spare
 Izzet Signet,0,1,0,
 Jeska's Will,0,1,0,
 "Juri, Master of the Revue",0,0,1,batch 2 final
@@ -473,7 +473,7 @@ Martial Coup,1,0,0,precon: Wakanda Forever
 "Marvin, Murderous Mimic",0,1,0,
 Maskwood Nexus,0,1,0,
 "Massacre Girl, Known Killer",1,0,0,precon: Blight Curse
-Massacre Wurm,0,0,1,batch 2 final
+Massacre Wurm,0,0,0,batch 2 final
 Mayhem Devil,0,0,1,batch 2 final
 Maze of Ith,0,1,0,
 Memnite,0,0,2,
@@ -517,7 +517,7 @@ Mycosynth Lattice,0,1,0,
 Myr Battlesphere,0,0,1,
 Myr Convert,0,1,0,
 "Myrel, Shield of Argive",0,1,0,
-Myriad Landscape,0,0,1,batch 2 final
+Myriad Landscape,0,0,0,batch 2 final
 Mystic Confluence,1,0,0,precon: Elven Council
 Mystic Forge,0,1,0,
 Mystic Remora,1,1,0,own (Iron Man)
@@ -531,7 +531,7 @@ Nature's Lore,1,0,2,precon: Wakanda Forever
 Nature's Rhythm,0,1,0,
 Necroskitter,1,0,0,precon: Blight Curse
 Needleverge Pathway // Pillarverge Pathway,0,1,0,
-Nest of Scarabs,0,0,1,batch 2 final
+Nest of Scarabs,0,0,0,batch 2 final
 Nesting Grounds,1,0,0,precon: Blight Curse
 Nettlecyst,0,1,0,
 Nevinyrral's Disk,0,1,0,
@@ -554,7 +554,7 @@ Ornithopter of Paradise,0,1,1,
 "Otawara, Soaring City",1,1,0,own (Iron Man)
 Outland Liberator // Frenzied Trapbreaker,0,1,0,
 Overgrown Farmland,0,1,0,
-Overgrown Tomb,0,1,1,
+Overgrown Tomb,0,1,0,
 Overwhelming Stampede,2,0,0,precon: Elven Council; precon: Wakanda Forever
 Own the Day,0,0,1,
 Pact of Negation,1,1,0,own (Iron Man)
@@ -569,7 +569,7 @@ Path of Ancestry,2,0,0,precon: Blight Curse; precon: Wakanda Forever
 Path to Exile,0,2,0,
 Peregrine Drake,0,0,1,combo spare
 Persist,1,0,0,precon: Blight Curse
-Persistent Constrictor,0,0,1,batch 2 final
+Persistent Constrictor,0,0,0,batch 2 final
 Peter Parker's Camera,0,2,0,
 "Phelia, Exuberant Shepherd",0,1,0,
 Phyrexian Metamorph,0,2,0,
@@ -591,7 +591,7 @@ Portal to Phyrexia,0,2,0,
 Preordain,1,0,0,precon: Elven Council
 Priest of Titania,0,1,0,
 Primordial Sage,0,0,0,
-Prismatic Vista,1,0,1,own (Ashaya)
+Prismatic Vista,1,0,0,own (Ashaya)
 Prized Statue,0,1,0,
 Professional Face-Breaker,0,2,0,
 Prosperous Thief,0,0,1,
@@ -665,7 +665,7 @@ Savannah,1,0,0,own (Staples (any deck)); own (Wakanda)
 Scalding Tarn,0,2,0,
 Scattered Groves,1,0,0,precon: Wakanda Forever
 Scavenger Grounds,1,0,0,precon: Wakanda Forever
-Scheming Aspirant,0,0,1,batch 2 final
+Scheming Aspirant,0,0,0,batch 2 final
 "Scotty, Chief Engineer",0,0,0,
 Scour for Scrap,0,1,0,
 Scourglass,1,0,0,precon: Wakanda Forever
@@ -736,12 +736,12 @@ Springbloom Druid,0,0,1,batch 2 final
 Springheart Nantuko,0,1,0,
 Springleaf Drum,0,2,0,
 "Sram, Senior Edificer",0,1,0,
-Staff of Compleation,0,0,1,batch 2 final
+Staff of Compleation,0,0,0,batch 2 final
 Staff of Domination,0,1,0,
 Stalactite Dagger,0,1,0,
 Steam Vents,0,2,0,
 Steelshaper's Gift,0,1,0,
-Stomping Ground,0,1,1,
+Stomping Ground,0,1,0,
 Stone-Seeder Hierophant,0,1,0,
 Stoneforge Mystic,0,1,0,
 Storage Matrix,0,1,0,
@@ -922,7 +922,7 @@ Wose Pathfinder,1,0,0,precon: Elven Council
 Xorn,0,1,0,
 Yavimaya Coast,0,0,0,
 "Yavimaya, Cradle of Growth",0,1,0,
-"Yawgmoth, Thran Physician",0,0,1,batch 2 final
+"Yawgmoth, Thran Physician",0,0,0,batch 2 final
 "Yeva, Nature's Herald",0,1,0,
 "Yisan, the Wanderer Bard",0,1,0,
 "Yuffie, Materia Hunter",0,1,0,
