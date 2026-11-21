@@ -20,6 +20,7 @@ TOKEN_EACH_COMBAT = {'Goblin Rabblemaster': 'Goblin', 'Legion Warboss': 'Goblin'
 def human(c): return 'Human' in card(c)['type']
 
 class Winota(Base):
+    KEY = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Khan, Despot by Design', 'Captain Jean-Luc Picard', 'Goblin Rabblemaster', 'Legion Warboss']
     def setup(s, g):
         if 'Quicksilver, Brash Blur' in g.hand: g.hand.remove('Quicksilver, Brash Blur'); g.enter('Quicksilver, Brash Blur', sick=False)
     def priority(s, g, c):
@@ -32,7 +33,7 @@ class Winota(Base):
         return super().priority(g, c)
     def cost(s, g, c):
         if c == 'Ragavan, Nimble Pilferer': return '{1}{R}', 0   # dash
-        return card(c)['cost'], 0
+        return super().cost(g, c)
     def on_enter(s, g, p):
         if p.name in ('Ragavan, Nimble Pilferer', 'Gingerbrute', 'Legion Loyalist', 'Fíli and Kíli, Joyous', 'Rograkh, Son of Rohgahh' and None): p.sick = False
         if p.name == 'Khan, Despot by Design': g.drain(1)

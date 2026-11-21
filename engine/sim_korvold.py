@@ -17,6 +17,7 @@ DRAIN_DIES = {'Blood Artist', 'Zulaport Cutthroat', 'Bastion of Remembrance'}
 KORV = 'Korvold, Fae-Cursed King'
 
 class Korvold(Base):
+    KEY = ['Mayhem Devil', 'Pitiless Plunderer', 'Academy Manufactor', "Ashnod's Altar", 'Revel in Riches', 'Goblin Bombardment', 'Tireless Provisioner', 'Blood Artist']
     def setup(s, g): g.loop_done = False
     def make(s, g, kind, n=1):
         if g.on('Academy Manufactor') and kind in ('treasure', 'clue', 'food'):
@@ -43,7 +44,7 @@ class Korvold(Base):
     def cost(s, g, c):
         if c == 'Torment of Hailfire':
             return '{B}{B}', max(0, g.avail() - 2)
-        return card(c)['cost'], 0
+        return super().cost(g, c)
     def want_cmd(s, g): return True
     # -------- fodder & sacrifice --------
     def fodder(s, g, creature=False):

@@ -109,6 +109,8 @@ class Game:
             if 'land' in p.tags: out.append([p, s.land_colours(p.name), 1])
             elif 'treasure' in p.tags: out.append([p, set(s.ci), 1])
             else:
+                if p.name == 'Mox Opal' and sum(1 for q in s.bf if 'Artifact' in (card(q.name)['type'] if not q.token else '') or 'artifact' in q.tags) < 3: continue
+                if p.name == 'Mox Amber' and not any((not q.token) and 'Legendary' in card(q.name)['type'] and ('Creature' in card(q.name)['type'] or 'Planeswalker' in card(q.name)['type']) for q in s.bf): continue
                 pr = s.producer(p.name) if not p.token else None
                 if pr and not (p.sick and s.is_cre(p.name)): out.append([p, pr[0], pr[1]])
         return out
@@ -144,7 +146,9 @@ class Game:
         perm = Perm(c, sick=sick, token=token, p=pw, t=tg, tags=tags)
         if u and 'Haste' in (u.get('kw') or []): perm.sick = False
         s.bf.append(perm)
-        if not token: s.mod.on_enter(s, perm)
+        if not token:
+            if hasattr(s.mod, 'generic_etb'): s.mod.generic_etb(s, perm)
+            s.mod.on_enter(s, perm)
         else: s.mod.on_token(s, perm)
         return perm
     def leave(s, perm, to='gy'):

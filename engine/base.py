@@ -18,6 +18,7 @@ class Base:
         t = g.text(c)
         m = re.search(r'\bdraw (a|an|one|two|three|four|five|seven|\d+) cards?', t, re.I)
         if not m or 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']: return 0
+        if re.search(r'each player', t, re.I): return 0        # symmetric wheels / votes are not free cards
         w = m.group(1).lower(); return WORD.get(w, int(w) if w.isdigit() else 1)
     def priority(s, g, c):
         u = card(c); t = u['type']
@@ -49,10 +50,47 @@ class Base:
             for pr, c in opts:
                 cost, extra = s.cost(g, c)
                 if g.can_pay(cost, extra):
-                    g.pay(cost, extra); g.hand.remove(c); s.resolve(g, c); cast = True; break
+                    g.pay(cost, extra); g.hand.remove(c)
+                    if getattr(g, 'vial_free', None) == c: g.vial_used = g.T; g.vial_free = None; g.stats['vial'] += 1
+                    s.resolve(g, c); cast = True; break
             if not cast: break
             s.land_drops(g)
-    def cost(s, g, c): return card(c)['cost'], 0
+    def cost(s, g, c):
+        if g.on('Aether Vial') and 'Creature' in card(c)['type'] and not getattr(g, 'vial_used', -1) == g.T:
+            n = min(3, g.T - getattr(g, 'vial_T', 99))
+            if card(c)['mv'] <= n: g.vial_free = c; return '', 0
+        return card(c)['cost'], 0
+    # -------- tutors --------
+    KEY = []
+    TUT = re.compile(r'search your library for (?:an?|one) ([^.]*?)card([^.]*(?:\.[^.]*)?)', re.I)
+    def tutor_pick(s, g, kind, cond):
+        def fits(x):
+            u = card(x); t = u['type']
+            if 'Land' in t and 'land' not in kind: return False
+            for k in ('creature', 'artifact', 'equipment', 'enchantment', 'instant', 'sorcery'):
+                if k in kind and k.title() not in t and not ('instant or sorcery' in kind and ('Instant' in t or 'Sorcery' in t)): return False
+            m = re.search(r'(power|toughness|mana value) (\d+) or less', cond)
+            if m:
+                v = {'power': u['p'], 'toughness': u['t'], 'mana value': u['mv']}[m.group(1)]
+                try:
+                    if float(v) > int(m.group(2)): return False
+                except Exception: return False
+            return True
+        pool = [x for x in g.lib if fits(x)]
+        if not pool: return None
+        for k in s.KEY:
+            if k in pool: return k
+        return max(pool, key=lambda x: card(x)['mv'])
+    def do_tutor(s, g, c):
+        m = s.TUT.search(g.text(c))
+        if not m or 'into your hand' not in m.group(0) or 'land card' in m.group(0).lower(): return False
+        pick = s.tutor_pick(g, m.group(1).lower(), m.group(2).lower())
+        if pick: g.lib.remove(pick); g.hand.append(pick); g.stats['tutored'] += 1
+        return True
+    def generic_etb(s, g, p):
+        if p.name == 'Aether Vial': g.vial_T = g.T
+        if 'Creature' in card(p.name)['type'] or 'Artifact' in card(p.name)['type']:
+            if re.search(r'When [^.]* enters[^.]*search your library', g.text(p.name)): s.do_tutor(g, p.name)
     def resolve(s, g, c):
         u = card(c); t = u['type']
         if any(x in t for x in ('Creature', 'Artifact', 'Enchantment', 'Planeswalker', 'Battle')) and 'Instant' not in t and 'Sorcery' not in t:
@@ -65,6 +103,7 @@ class Base:
             if 'into your hand' in txt and n == 1 and re.search('two basic', txt): g.put_lands(0)
         n = s.draw_n(g, c)
         if n: g.draw(n)
+        if not m: s.do_tutor(g, c)
         s.on_spell(g, c)
         g.gy.append(c)
     # -------- hooks --------

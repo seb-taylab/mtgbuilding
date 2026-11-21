@@ -16,6 +16,7 @@ RECUR = {'Ramunap Excavator', 'Crucible of Worlds', 'Conduit of Worlds'}
 FETCH = re.compile(r'Sacrifice [^:]*: Search your library for', re.I)
 
 class Landfall(Base):
+    KEY = ['Craterhoof Behemoth', 'Avenger of Zendikar', 'Scute Swarm', 'Exploration', 'Azusa, Lost but Seeking', 'Tatyova, Steward of Tides']
     HOLD = {'Craterhoof Behemoth'}
     def extra_drops(s, g):
         e = 0
@@ -65,7 +66,7 @@ class Landfall(Base):
     def cost(s, g, c):
         if c in ('Green Sun\'s Zenith', 'Finale of Devastation'):
             return card(c)['cost'], 8 if 'Craterhoof Behemoth' in g.lib and s.hoof_lethal(g)[0] else 7
-        return card(c)['cost'], 0
+        return super().cost(g, c)
     def resolve(s, g, c):
         if c in TUTOR:
             tgt = 'Craterhoof Behemoth' if 'Craterhoof Behemoth' in g.lib and s.hoof_lethal(g)[0] or 'Avenger of Zendikar' not in g.lib else 'Avenger of Zendikar'
