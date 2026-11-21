@@ -9,7 +9,6 @@ MTG print list - batch 2 FINAL (15 Nov 2026) - 112 copies: 109 for 5 decks + 3 c
 1 x Avenger of Zendikar
 1 x Awakening Zone
 1 x Azusa, Lost but Seeking
-1 x Bastion of Remembrance
 1 x Battlefield Forge
 1 x Beast Within
 1 x Big Score
@@ -29,6 +28,7 @@ MTG print list - batch 2 FINAL (15 Nov 2026) - 112 copies: 109 for 5 decks + 3 c
 1 x Deadly Rollick
 1 x Diabolic Intent
 1 x Dryad of the Ilysian Grove
+1 x Embercleave
 1 x Eternal Witness
 1 x Everflowing Chalice
 1 x Exploration

@@ -159,14 +159,42 @@ class Korvold(Base):
             q = s.fodder(g, creature=True)
             if q: pw = max(1, q.p + q.ctr); g.sacrifice(q); g.damage(pw); s.make(g, 'treasure', pw)
     # -------- combat --------
+    EQUIP = {'Embercleave': (0, 1, True, False), 'Sword of Feast and Famine': ('{2}', 2, False, False), 'Grafted Exoskeleton': ('{2}', 2, False, True),
+             'Sword of Fire and Ice': ('{2}', 2, False, False), 'Rancor': (0, 2, False, False)}
+    def suit_up(s, g):
+        k = next((p for p in g.bf if p.name == KORV), None)
+        if not k: return
+        g.korv_gear = getattr(g, 'korv_gear', set()) & {p.name for p in g.bf}
+        for p in g.bf:
+            if p.name in s.EQUIP and p.name not in g.korv_gear:
+                cost = s.EQUIP[p.name][0]
+                if cost == 0 or g.can_pay(cost):
+                    if cost: g.pay(cost)
+                    g.korv_gear.add(p.name)
     def combat(s, g):
+        s.suit_up(g)
         atk = s.attackers(g)
         if not atk: return
         k = next((p for p in atk if p.name == KORV), None)
         if k: s.sac_one(g)
-        pw = lambda p: p.p + p.ctr + p.tmp
+        gear = getattr(g, 'korv_gear', set()) if k else set()
+        if k and 'Embercleave' in g.hand:
+            red = max(0, 6 - len(atk))
+            if g.can_pay('{R}{R}', max(0, red - 2)):
+                g.pay('{R}{R}', max(0, red - 2)); g.hand.remove('Embercleave'); g.enter('Embercleave'); gear = gear | {'Embercleave'}; g.korv_gear = gear
+        bonus = sum(s.EQUIP[e][1] for e in gear)
+        dbl = 2 if any(s.EQUIP[e][2] for e in gear) else 1
+        infect = any(s.EQUIP[e][3] for e in gear)
+        pw = lambda p: p.p + p.ctr + p.tmp + (bonus if p is k else 0)
         hit, dmg = s.swing(g, atk, pw)
-        if k and k in hit: g.damage(pw(k), cmd=True); dmg -= pw(k)
+        if k and k in hit:
+            kd = pw(k) * dbl; dmg -= pw(k)
+            if infect and g.alive():
+                g.poison = getattr(g, 'poison', [0, 0, 0])
+                tgt = min(g.alive(), key=lambda j: 10 - g.poison[j])
+                g.poison[tgt] += kd
+                if g.poison[tgt] >= 10: g.life[tgt] = 0; g.stats['poison_kill'] += 1
+            elif not infect: g.damage(kd, cmd=True)
         g.damage(dmg)
         if hit and g.on('Professional Face-Breaker'): s.make(g, 'treasure')
         if any(p.name == 'Goldspan Dragon' for p in atk): s.make(g, 'treasure')
