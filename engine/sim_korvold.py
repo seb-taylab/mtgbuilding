@@ -12,8 +12,20 @@ import core
 from core import card
 from base import Base
 
-OUTLET = {"Ashnod's Altar", 'Viscera Seer', 'Goblin Bombardment', 'Warren Soultrader'}
-DRAIN_DIES = {'Blood Artist', 'Zulaport Cutthroat', 'Bastion of Remembrance'}
+OUTLET = {"Ashnod's Altar", 'Viscera Seer', 'Goblin Bombardment', 'Warren Soultrader', 'Phyrexian Altar', 'Carrion Feeder'}
+RECUR = {'Reassembling Skeleton', 'Gravecrawler', 'Bloodsoaked Champion', 'Cult Conscript'}
+# 3-card loops (Commander Spellbook-checked); each needs a payoff on the battlefield to win
+LOOPS = [({'Pitiless Plunderer', "Ashnod's Altar", 'Reassembling Skeleton'}, 'any'),
+         ({'Pitiless Plunderer', "Ashnod's Altar", 'Bloodsoaked Champion'}, 'any'),
+         ({'Pitiless Plunderer', "Ashnod's Altar", 'Cult Conscript'}, 'any'),
+         ({'Pitiless Plunderer', 'Phyrexian Altar', 'Reassembling Skeleton'}, 'any'),
+         ({'Warren Soultrader', 'Gravecrawler'}, 'artist'),
+         ({'Pitiless Plunderer', "Ashnod's Altar", 'Gravecrawler', 'Warren Soultrader'}, 'any'),
+         ({'Pitiless Plunderer', 'Viscera Seer', 'Gravecrawler', 'Warren Soultrader'}, 'any'),
+         ({'Pitiless Plunderer', 'Carrion Feeder', 'Gravecrawler', 'Warren Soultrader'}, 'any'),
+         ({'Pitiless Plunderer', 'Goblin Bombardment', 'Gravecrawler', 'Warren Soultrader'}, 'self')]
+PAYOFF = {'Mayhem Devil', 'Blood Artist', 'Zulaport Cutthroat', 'Goblin Bombardment', 'Mirkwood Bats', 'Falkenrath Noble'}
+DRAIN_DIES = {'Blood Artist', 'Zulaport Cutthroat', 'Bastion of Remembrance', 'Falkenrath Noble'}
 KORV = 'Korvold, Fae-Cursed King'
 
 class Korvold(Base):
@@ -103,6 +115,13 @@ class Korvold(Base):
         if g.on('Tireless Provisioner'): s.make(g, 'treasure')
         if g.on('Tireless Tracker'): s.make(g, 'clue')
     def resolve(s, g, c):
+        if c in ('Entomb', 'Buried Alive'):
+            n = 1 if c == 'Entomb' else 3
+            for x in [x for x in ['Reassembling Skeleton', 'Gravecrawler', 'Bloodsoaked Champion', 'Cult Conscript'] if x in g.lib][:n]:
+                g.lib.remove(x); g.gy.append(x)
+            g.gy.append(c); return
+        return s._resolve(g, c)
+    def _resolve(s, g, c):
         if c == 'Deadly Dispute':
             s.sac_one(g); g.draw(2); s.make(g, 'treasure'); g.gy.append(c); return
         if c in ('Big Score', 'Unexpected Windfall'):
@@ -136,14 +155,36 @@ class Korvold(Base):
             for p in [p for p in g.bf if p.token and g.is_cre_perm(p)]:
                 g.sacrifice(p)
                 if g.on('Goblin Bombardment'): g.damage(1)
+    def have(s, g, n): return g.on(n) or (n in RECUR and n in g.gy)
     def loops(s, g):
         if g.loop_done: return
-        if g.on('Pitiless Plunderer') and g.on("Ashnod's Altar") and (g.on('Reassembling Skeleton') or 'Reassembling Skeleton' in g.gy):
-            if g.on('Mayhem Devil') or any(g.on(d) for d in DRAIN_DIES) or g.on('Goblin Bombardment') or g.on('Mirkwood Bats'):
-                g.loop_done = True; g.stats['loop_win'] += 1
-                for k in range(3): g.life[k] = 0
+        for pieces, pay in LOOPS:
+            if all(s.have(g, n) for n in pieces):
+                ok = True if pay == 'self' else (g.on('Blood Artist') or g.on('Falkenrath Noble')) if pay == 'artist' else any(g.on(x) for x in PAYOFF)
+                if pay == 'artist' and not ok and (g.on('Zulaport Cutthroat') or g.on('Mayhem Devil')):
+                    ok = max([g.life[k] for k in g.alive()] or [0]) <= 34     # life-limited, still enough
+                if ok:
+                    g.loop_done = True; g.stats['loop_win'] += 1
+                    for k in range(3): g.life[k] = 0
+                    return
         if g.on('Mahadi, Emporium Master') and g.on('Revel in Riches') and any(g.on(o) for o in OUTLET):
             g.revel_armed = True
+    def tutor_pick(s, g, kind, cond):
+        # fetch the piece that completes the most-assembled loop, else the payoff, else default
+        best = None
+        for pieces, pay in LOOPS:
+            missing = [n for n in pieces if not s.have(g, n) and n not in g.hand]
+            pays = ['Blood Artist'] if pay == 'artist' else list(PAYOFF)
+            if not any(g.on(x) or x in g.hand for x in pays): missing.append(next((x for x in pays if x in g.lib), None))
+            missing = [m for m in missing if m]
+            if missing and all(m in g.lib for m in missing) and (best is None or len(missing) < len(best)): best = missing
+        if best:
+            for m in best:
+                if super().tutor_pick.__func__ and True:
+                    u = card(m)['type']
+                    if 'creature' in kind and 'Creature' not in u: continue
+                    return m
+        return super().tutor_pick(g, kind, cond)
     def upkeep(s, g):
         tr = sum(1 for p in g.bf if 'treasure' in p.tags)
         if g.on('Revel in Riches') and (tr >= 10 or getattr(g, 'revel_armed', False)):

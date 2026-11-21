@@ -366,48 +366,50 @@ Korvold,Arcane Signet,1,have
 Korvold,Arid Mesa,1,have
 Korvold,Ashnod's Altar,1,batch 2 print
 Korvold,Assassin's Trophy,1,have
-Korvold,Awakening Zone,1,batch 2 print
 Korvold,Badlands,1,have
 Korvold,Bayou,1,have
 Korvold,Beast Within,1,batch 2 print
 Korvold,Big Score,1,batch 2 print
 Korvold,Birds of Paradise,1,have
-Korvold,Black Market Connections,1,batch 2 print
 Korvold,Blood Artist,1,batch 2 print
 Korvold,Blood Crypt,1,have
+Korvold,Bloodsoaked Champion,1,batch 2 print
 Korvold,Bloodstained Mire,1,have
 Korvold,Bojuka Bog,1,batch 2 print
+Korvold,Buried Alive,1,batch 2 print
+Korvold,Carrion Feeder,1,batch 2 print
 Korvold,Chaos Warp,1,batch 2 print
 Korvold,Command Tower,1,have
-Korvold,Crop Rotation,1,have
-Korvold,Crucible of Worlds,1,batch 2 print
+Korvold,Cult Conscript,1,batch 2 print
 Korvold,Deadly Dispute,1,batch 2 print
 Korvold,Deadly Rollick,1,batch 2 print
 Korvold,Deathcap Glade,1,have
-Korvold,Deflecting Swat,1,have
 Korvold,Delighted Halfling,1,have
+Korvold,Demonic Tutor,1,batch 2 print
 Korvold,Diabolic Intent,1,batch 2 print
 Korvold,Dragonskull Summit,1,have
 Korvold,Eldritch Evolution,1,have
 Korvold,Embercleave,1,batch 2 print
+Korvold,Entomb,1,batch 2 print
 Korvold,Eternal Witness,1,batch 2 print
 Korvold,Evolving Wilds,1,have
 Korvold,Exotic Orchard,1,have
+Korvold,Falkenrath Noble,1,batch 2 print
 Korvold,Farseek,1,batch 2 print
 Korvold,Finale of Devastation,1,have
 Korvold,Forest,3,have
 Korvold,Gilded Goose,1,batch 2 print
 Korvold,Goblin Bombardment,1,batch 2 print
-Korvold,Goldspan Dragon,1,batch 2 print
+Korvold,Gravecrawler,1,batch 2 print
+Korvold,Grim Tutor,1,batch 2 print
 Korvold,Harrow,1,batch 2 print
 Korvold,Haunted Ridge,1,have
 Korvold,Heroic Intervention,1,batch 2 print
 Korvold,High Market,1,batch 2 print
 Korvold,Ignoble Hierarch,1,have
+Korvold,Imperial Recruiter,1,have
 Korvold,Jeska's Will,1,have
-Korvold,"Juri, Master of the Revue",1,batch 2 print
 Korvold,"Korvold, Fae-Cursed King",1,batch 2 print
-Korvold,Life from the Loam,1,batch 2 print
 Korvold,Lightning Greaves,1,have
 Korvold,Llanowar Elves,1,have
 Korvold,Lotus Petal,1,have
@@ -426,7 +428,6 @@ Korvold,Pitiless Plunderer,1,batch 2 print
 Korvold,Professional Face-Breaker,1,have
 Korvold,Putrefy,1,have
 Korvold,Pyroblast,1,have
-Korvold,Ramunap Excavator,1,batch 2 print
 Korvold,Reassembling Skeleton,1,batch 2 print
 Korvold,Revel in Riches,1,batch 2 print
 Korvold,Riveteers Overlook,1,have
@@ -442,9 +443,9 @@ Korvold,Swamp,2,have
 Korvold,Sylvan Library,1,batch 2 print
 Korvold,Taiga,1,have
 Korvold,Terramorphic Expanse,1,have
+Korvold,Tibalt's Trickery,1,have
 Korvold,Tireless Provisioner,1,batch 2 print
 Korvold,Tireless Tracker,1,batch 2 print
-Korvold,Torment of Hailfire,1,batch 2 print
 Korvold,Toxic Deluge,1,batch 2 print
 Korvold,Unexpected Windfall,1,batch 2 print
 Korvold,Verdant Catacombs,1,have
@@ -455,5 +456,4 @@ Korvold,Windswept Heath,1,have
 Korvold,Wooded Foothills,1,have
 Korvold,Woodland Cemetery,1,have
 Korvold,Xorn,1,have
-Korvold,"Ziatora, the Incinerator",1,batch 2 print
 Korvold,Zulaport Cutthroat,1,batch 2 print

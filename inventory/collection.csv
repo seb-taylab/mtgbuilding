@@ -48,7 +48,7 @@ Avacyn's Pilgrim,0,0,0,
 Aven Interrupter,0,1,0,
 Aven Mindcensor,0,1,0,
 Avenger of Zendikar,0,0,1,
-Awakening Zone,0,0,1,batch 2 final
+Awakening Zone,0,0,0,batch 2 final
 "Azusa, Lost but Seeking",0,0,1,batch 2 final v2
 Badgermole Cub,0,1,0,
 Badlands,0,1,0,
@@ -69,7 +69,7 @@ Bilbo's Ring,0,0,0,
 Binding the Old Gods,1,0,0,precon: Blight Curse
 Birds of Paradise,2,0,0,own (Ashaya); precon: Wakanda Forever
 Biting-Palm Ninja,0,0,0,
-Black Market Connections,0,0,1,batch 2 final
+Black Market Connections,0,0,0,batch 2 final
 Black Sun's Zenith,1,0,0,precon: Blight Curse
 "Black Widow, Agile Avenger",0,1,0,
 Blackblade Reforged,0,1,0,
@@ -80,6 +80,7 @@ Blinkmoth Nexus,0,1,0,
 Blood Artist,0,0,1,batch 2 final
 Blood Crypt,0,1,0,
 Bloodfire Dwarf,0,1,0,
+Bloodsoaked Champion,0,0,1,batch 2 final
 Bloodstained Mire,0,3,0,
 Bloombrute,1,0,0,own (Wakanda)
 Blooming Marsh,0,1,0,
@@ -99,6 +100,7 @@ Breeding Pool,0,1,0,
 Brightglass Gearhulk,0,1,0,
 Brushland,0,1,0,
 Burgeoning,0,0,1,batch 2 final v2
+Buried Alive,0,0,1,batch 2 final
 Buried Ruin,0,1,0,
 Burning Curiosity,1,0,0,precon: Blight Curse
 Candelabra of Tawnos,0,1,0,
@@ -110,6 +112,7 @@ Captain America's Motorcycle,0,1,0,
 Captain Jean-Luc Picard,0,0,1,
 Carnifex Demon,1,0,0,precon: Blight Curse
 Carpet of Flowers,0,1,0,
+Carrion Feeder,0,0,1,batch 2 final
 Castle Garenbrig,0,1,0,
 Cathar Commando,0,1,0,
 Cathartic Pyre,1,0,0,precon: Blight Curse
@@ -160,10 +163,11 @@ Coveted Jewel,1,0,0,precon: Wakanda Forever
 Crashing Drawbridge,0,1,0,
 Craterhoof Behemoth,0,1,0,
 Crop Rotation,0,1,0,
-Crucible of Worlds,0,0,2,batch 2 final v2
+Crucible of Worlds,0,0,1,batch 2 final v2
 Crumbling Ashes,0,0,0,batch 2 final
 Crystal Vein,0,3,0,
 Crystalline Entity,1,0,0,
+Cult Conscript,0,0,1,batch 2 final
 Cultivate,1,0,0,precon: Elven Council
 Cursed Mirror,0,1,0,
 Cursed Totem,0,1,0,
@@ -183,7 +187,7 @@ Deathcap Glade,0,1,0,
 Defense Grid,0,1,0,
 Deflecting Swat,0,3,0,
 Delighted Halfling,0,1,0,
-Demonic Tutor,0,0,0,batch 2 final
+Demonic Tutor,0,0,1,batch 2 final
 Deserted Beach,0,1,0,
 Deserted Temple,0,1,0,
 Destiny Spinner,0,1,0,
@@ -243,6 +247,7 @@ Enduring Vitality,0,1,0,
 Enlightened Tutor,1,1,0,own (Wakanda)
 Enslaved Dwarf,0,1,0,
 Ensnaring Bridge,0,1,0,
+Entomb,0,0,1,batch 2 final
 Erestor of the Council,1,0,0,precon: Elven Council
 Erratic Portal,0,1,0,
 Esoteric Duplicator,0,1,0,
@@ -263,6 +268,7 @@ Fabled Passage,0,0,0,
 Fabricate,0,1,0,
 Faerie Mastermind,0,1,0,
 Faerie Seer,0,0,0,
+Falkenrath Noble,0,0,1,batch 2 final
 Fallen Shinobi,0,0,0,
 Fanatic of Rhonas,0,1,0,
 Farhaven Elf,1,0,0,precon: Elven Council
@@ -329,13 +335,14 @@ Goblin Welder,0,1,0,
 God-Pharaoh's Statue,0,1,0,
 Godless Shrine,0,1,0,
 "Gogo, Mysterious Mime",0,1,0,
-Goldspan Dragon,0,0,1,batch 2 final
+Goldspan Dragon,0,0,0,batch 2 final
 Golgari Rot Farm,1,0,0,precon: Blight Curse
 Grafdigger's Cage,0,3,0,
 Grafted Exoskeleton,0,1,0,
 Grand Abolisher,1,1,0,own (Wakanda)
 Grave Titan,1,0,0,precon: Blight Curse
 Grave Venerations,1,0,0,precon: Blight Curse
+Gravecrawler,0,0,1,batch 2 final
 Great Furnace,0,2,0,
 Greater Good,1,0,0,precon: Wakanda Forever
 Green Sun's Zenith,0,1,0,
@@ -343,6 +350,7 @@ Green Sun's Zenith,0,1,0,
 Grim Affliction,0,0,0,batch 2 final
 Grim Monolith,1,1,0,own (Iron Man)
 Grim Poppet,1,0,0,precon: Blight Curse
+Grim Tutor,0,0,1,batch 2 final
 Grinding Station,0,1,0,
 Growth Spiral,1,0,0,precon: Elven Council
 Gruul Turf,1,0,0,precon: Blight Curse
@@ -403,7 +411,7 @@ Isolated Chapel,0,1,0,
 Ivy Lane Denizen,0,0,0,combo spare
 Izzet Signet,0,1,0,
 Jeska's Will,0,1,0,
-"Juri, Master of the Revue",0,0,1,batch 2 final
+"Juri, Master of the Revue",0,0,0,batch 2 final
 Kaito Shizuki,0,0,0,
 Kaldra Compleat,0,1,0,
 Karn's Bastion,1,0,0,own (Wakanda)
@@ -438,7 +446,7 @@ Ley Weaver,0,1,0,
 Leyline Axe,0,0,1,batch 2 final
 Liberated Dwarf,0,1,0,
 "Liberator, Urza's Battlethopter",0,1,0,
-Life from the Loam,0,0,1,batch 2 final
+Life from the Loam,0,0,0,batch 2 final
 Lifecraft Engine,0,1,0,
 Lightning Bolt,0,2,0,
 Lightning Greaves,2,1,0,own (Wakanda); precon: Elven Council
@@ -615,7 +623,7 @@ Raise the Palisade,1,0,0,precon: Elven Council
 Rakdos Carnarium,1,0,0,precon: Blight Curse
 Rampaging Baloths,0,0,0,batch 2 final v2
 Rampant Growth,1,0,0,precon: Elven Council
-Ramunap Excavator,0,0,2,batch 2 final v2
+Ramunap Excavator,0,0,1,batch 2 final v2
 Ranger-Captain of Eos,0,2,0,
 "Raph & Leo, Sibling Rivals",0,1,0,
 Rapid Hybridization,0,1,0,
@@ -832,7 +840,7 @@ Tidal Bore,0,1,0,
 Tireless Provisioner,0,1,1,
 Tireless Tracker,0,1,1,
 Tomb Trawler,0,1,0,
-Torment of Hailfire,0,0,1,batch 2 final
+Torment of Hailfire,0,0,0,batch 2 final
 Tormented Soul,0,0,0,
 Torpor Orb,0,2,0,
 Touch the Spirit Realm,0,1,0,
@@ -935,7 +943,7 @@ Yavimaya Coast,0,0,0,
 "Yisan, the Wanderer Bard",0,1,0,
 "Yuffie, Materia Hunter",0,1,0,
 "Yuriko, the Tiger's Shadow",0,0,0,
-"Ziatora, the Incinerator",0,0,1,batch 2 final
+"Ziatora, the Incinerator",0,0,0,batch 2 final
 Zulaport Cutthroat,0,0,1,batch 2 final
 "Zuri, Warrior of Wakanda",1,0,0,precon: Wakanda Forever
 Óin the Brave,0,1,0,
