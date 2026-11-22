@@ -1,6 +1,6 @@
 """Generic pilot: land drops, commander, priority casting, generic ramp/draw spells, simple combat."""
 import re
-from core import card, pips, Perm, ctl
+from core import card, pips, Perm, ctl, SILENCE
 
 WORD = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 
@@ -31,6 +31,7 @@ class Base:
     def priority(s, g, c):
         u = card(c); t = u['type']
         if c in s.HOLD: return None
+        if SILENCE.search(g.text(c)): return None                       # held for the kill turn
         if g.T < 3 and 'Sorcery' in t and ctl(c)[0]: return None      # no target worth a removal spell yet
         if 'Instant' in t and g.PROTECT.search(g.text(c)): return None
         if s.is_ramp(g, c): return 90 - u['mv']
@@ -50,8 +51,9 @@ class Base:
         s.land_drops(g)
         for _ in range(30):
             if g.dead(): return
+            if g.one_spell and g.casts >= 1: break                          # our own Rule of Law effect binds us too
             if g.cmd_zone and s.want_cmd(g) and g.can_pay(card(g.cmd)['cost'], g.tax):
-                g.pay(card(g.cmd)['cost'], g.tax); g.cmd_zone = False; g.enter(g.cmd); g.stats['cmd_cast'] += 1
+                g.pay(card(g.cmd)['cost'], g.tax); g.cmd_zone = False; g.casts += 1; g.enter(g.cmd); g.stats['cmd_cast'] += 1
                 s.land_drops(g); continue
             opts = [(s.priority(g, c), c) for c in g.hand if not g.is_land(c)]
             opts = sorted([o for o in opts if o[0] is not None], reverse=True)
@@ -59,7 +61,7 @@ class Base:
             for pr, c in opts:
                 cost, extra = s.cost(g, c)
                 if g.can_pay(cost, extra):
-                    g.pay(cost, extra); g.hand.remove(c)
+                    g.pay(cost, extra); g.hand.remove(c); g.casts += 1
                     if getattr(g, 'vial_free', None) == c: g.vial_used = g.T; g.vial_free = None; g.stats['vial'] += 1
                     s.resolve(g, c); cast = True; break
             if not cast: break

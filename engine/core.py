@@ -21,27 +21,36 @@ CT, CG, ANN = 2.0, 1.6, 0.3                    # caps on targeted / table-wide d
 CTRL_ETB = re.compile(r'(when|whenever)[^.]*enters[^.]*(destroy|exile) (up to \w+ )?(other |another )?target (creature|artifact|enchantment|permanent|nonland|noncreature|planeswalker)', re.I)
 FLICKER = re.compile(r'exile (another )?target (creature|nonland permanent|permanent) you control, then return', re.I)
 _CTL = {}
+# How much each kind of table-wide control slows each opponent of Seb's pod: (Krenko goblins, Sephiroth sacrifice, Y'shtola spells).
+# Assumptions from what each deck leans on; change here if the pod changes.
+PODW = dict(tax=(.3, .6, 1.0), one=(.5, .7, 1.0), tapped=(1.0, .6, .3), atk=(1.0, .5, .2), act=(1.0, .4, .2), art=(.2, .3, .4),
+            edict=(.3, .6, .8), sweep=(1.0, .8, .4), hand=(1.0, 1.0, 1.0))
+MUSTP, MUST, MUSTLATE = 0.35, 2.0, 0.7   # chance a game has a threat that must be answered; turns the table speeds up if we can't / can only answer a turn late
+HOSER = re.compile(r'target (white|blue|black|red|green|multicolored|colorless) (spell|permanent|creature)|if it.s (white|blue|black|red|green)', re.I)
+SILENCE = re.compile(r"opponents can't cast spells this turn", re.I)
 def ctl(n):
     """Board-control value of a card, in 'answers' (1 answer = IVAL turns of delay).
     Returns (shot_t, shot_g, turn_t, turn_g, ann): one-off answers when it resolves/enters, and answers per turn while it stays on the battlefield.
     _t slows only the fastest opponent (the next one takes over); _g slows the whole table (tax, lock pieces, one-sided wipes, each-opponent edicts)."""
     if n in _CTL: return _CTL[n]
     u = card(n); t = (u['text'] or ''); L = t.lower(); ty = u['type']; perm = 'Instant' not in ty and 'Sorcery' not in ty
-    st = sg = tt = tg = 0.0; ann = 0
+    st = tt = 0.0; ann = 0; sg = [0.0, 0.0, 0.0]; tg = [0.0, 0.0, 0.0]
+    def add(vec, v, cls):
+        for k in range(3): vec[k] += v * PODW[cls][k]
     opp = r"(your opponents control|you don't control|an opponent controls)"
-    if re.search(r'(destroy|exile|return) (all|each) [^.]*' + opp, L) or re.search(r'(creatures|permanents) your opponents control get -\d+/-\d+', L): sg += 2      # one-sided sweep
-    elif re.search(r'(each opponent|each other player) sacrifices', L) and not re.search(r'at the beginning|whenever', L): sg += 0.7
+    if re.search(r'(destroy|exile|return) (all|each) [^.]*' + opp, L) or re.search(r'(creatures|permanents) your opponents control get -\d+/-\d+', L): add(sg, 2, 'sweep')      # one-sided sweep
+    elif re.search(r'(each opponent|each other player) sacrifices', L) and not re.search(r'at the beginning|whenever', L): add(sg, 0.7, 'edict')
     if perm:
         if CTRL_ETB.search(t) and 'you control' not in L.split('enters')[-1][:90]: st += 1
         elif re.search(r'when[^.]*enters[^.]*(gain control of target|deals? [3-9x] damage to (any target|target creature)|fights? (up to one )?(other )?target|target opponent sacrifices|return (up to one )?(other )?target (creature|nonland permanent|permanent)[^.]*owner.s hand)', L): st += 0.8
         # lock / tax pieces: slow everybody
-        if re.search(r'spells[^.]*(your opponents cast )?cost \{\d\} more', L): tg += 0.4
-        if re.search(r'(your opponents|opponents) control enter (the battlefield )?tapped', L): tg += 0.4
-        if re.search(r"can't cast more than one spell each turn|can't cast more than one noncreature spell|each player[^.]*can't cast additional", L): tg += 0.5
-        if re.search(r"can't attack you[^.]*unless", L): tg += 0.3
-        if re.search(r"(your opponents control|creatures)[^.]*can't be activated|opponents can't (activate|search)", L): tg += 0.4
-        elif re.search(r"activated abilities of [^.]*can't be activated", L): tg += 0.2      # symmetric hate (also hits our own rocks): half value. Land-denial orbs are deliberately not valued (Bracket 3: no mass land denial)
-        if re.search(r'at the beginning of [^.]*(upkeep|end step)[^.]*(each opponent|each other player|each player) sacrifices', L): tg += 0.6
+        if re.search(r'spells[^.]*(your opponents cast )?cost \{\d\} more', L): add(tg, 0.4, 'tax')
+        if re.search(r'(your opponents|opponents) control enter (the battlefield )?tapped', L): add(tg, 0.4, 'tapped')
+        if re.search(r"can't cast more than one spell each turn|can't cast more than one noncreature spell|each player[^.]*can't cast additional", L): add(tg, 0.5, 'one')
+        if re.search(r"can't attack you[^.]*unless", L): add(tg, 0.4, 'atk')
+        if re.search(r"(your opponents control|creatures)[^.]*can't be activated|opponents can't (activate|search)", L): add(tg, 0.5, 'act')
+        elif re.search(r"activated abilities of [^.]*can't be activated", L): add(tg, 0.4, 'art')      # symmetric hate (also hits our own rocks): half value. Land-denial orbs are deliberately not valued (Bracket 3: no mass land denial)
+        if re.search(r'at the beginning of [^.]*(upkeep|end step)[^.]*(each opponent|each other player|each player) sacrifices', L): add(tg, 0.6, 'edict')
         # repeatable spot control: slows the fastest opponent
         m = re.search(r'^([^:\n]*): (tap|destroy|exile) (up to one )?(another )?target ([a-z ]{0,18})?(creature|permanent|artifact|nonland)([^.]*)', L, re.M)
         if m and 'you control' not in m.group(7) and 'discard' not in m.group(1) and 'Land' not in ty:
@@ -50,19 +59,21 @@ def ctl(n):
         if re.search(r'whenever [^.]*(attacks|deals combat damage)[^.]*(destroy|exile|tap|gain control of) (up to one )?(other )?target', L): tt += 0.5
         m = re.search(r'annihilator (\d)', L)
         if m: ann = int(m.group(1))
+        if re.search(r"opponents can't cast spells from anywhere other than", L): add(tg, 1.0, 'hand')            # shuts off commanders
+        if 'Aura' in ty and re.search(r'enchant (creature|permanent)', L) and re.search(r"loses all abilities|is a [a-z ]*land|can't attack or block[^.]*activated abilities can't", L): st += 1   # aura removal (Song of the Dryads, Imprisoned in the Moon)
     else:
         if 'Sorcery' in ty and re.search(r'(destroy|exile) (up to (one|two) )?target (creature|artifact|enchantment|permanent|nonland|planeswalker)|gain control of target|return target (creature|nonland permanent|permanent)[^.]*owner.s hand|target (opponent|player) sacrifices|deals? [3-9x] damage to (any target|target creature)', L) and 'you control' not in L[:60]: st += 1
-    _CTL[n] = (st, sg, tt, tg, ann); return _CTL[n]
+    _CTL[n] = (st, tuple(sg), tt, tuple(tg), ann); return _CTL[n]
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import decklist as DL
 U, IDX = DL.universe()
 
 PROF = {'gold': dict(cmd=0, wipe=0, stop=0, engine=0, block=False),
         'disrupt': dict(cmd=.5, wipe=.6, stop=.3, engine=.0, block=True),
-        'pod': dict(cmd=.75, wipe=.68, stop=.4, engine=.5, block=True),
+        'pod': dict(cmd=.75, wipe=.68, stop=.4, engine=.5, block=True, must=MUSTP),
         # archenemy: the table has spotted us as the threat and focuses us - a second commander removal, a second lethal stop.
         # Why: measured 4-player data shows even decks two brackets above the table win only ~30%, i.e. leaders get ganged up on.
-        'arch': dict(cmd=.9, wipe=.8, stop=.6, engine=.7, block=True, again=.6, stops=2)}
+        'arch': dict(cmd=.9, wipe=.8, stop=.6, engine=.7, block=True, again=.6, stops=2, must=MUSTP)}
 KEEP_MODE = 'smart'   # 'smart' uses the deck module's keep() rule
 NUM = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 WUBRG = 'WUBRG'
@@ -101,8 +112,9 @@ class Game:
         s.cmd_out_T = rng.choice([3, 4, 5, 6]) if rng.random() < s.prof['cmd'] else 99
         s.wipe_T = rng.choice([5, 6, 7]) if rng.random() < s.prof['wipe'] else 99
         s.eng_T = rng.choice([4, 5, 6, 7]) if rng.random() < s.prof['engine'] else 99
-        s.stop_p = s.prof['stop']; s.stats = collections.Counter(); s.delay = 0.0; s.gdelay = 0.0; s.idelay = 0.0
+        s.stop_p = s.prof['stop']; s.stats = collections.Counter(); s.delay = 0.0; s.gd = [0.0, 0.0, 0.0]; s.idelay = 0.0; s.no_art = False; s.one_spell = False; s.casts = 0
         s.cmd_out_T2 = s.cmd_out_T + rng.choice([2, 3]) if s.prof.get('again') and s.cmd_out_T < 99 and rng.random() < s.prof['again'] else 99
+        s.must_T = rng.choice([4, 5, 6, 7]) if s.prof.get('must') and rng.random() < s.prof['must'] else 99
         s.mulligan()
         mod.setup(s)
 
@@ -157,8 +169,10 @@ class Game:
                     if p.sick: continue                      # creature-land (Ashaya Forest) still summoning sick
                     pr = s.producer(p.name); out.append([p, {'G'} | (pr[0] if pr else set()), max(1, pr[1] if pr else 1)])
                 else: out.append([p, s.land_colours(p.name), 1])
-            elif 'treasure' in p.tags: out.append([p, set(s.ci), 1])
+            elif 'treasure' in p.tags:
+                if not s.no_art: out.append([p, set(s.ci), 1])
             else:
+                if s.no_art and not p.token and 'Artifact' in card(p.name)['type']: continue      # our own Stony Silence shuts our rocks off
                 if p.name == 'Mox Opal' and sum(1 for q in s.bf if 'Artifact' in (card(q.name)['type'] if not q.token else '') or 'artifact' in q.tags) < 3: continue
                 if p.name == 'Mox Amber' and not any((not q.token) and 'Legendary' in card(q.name)['type'] and ('Creature' in card(q.name)['type'] or 'Planeswalker' in card(q.name)['type']) for q in s.bf): continue
                 pr = s.producer(p.name) if not p.token else None
@@ -199,6 +213,9 @@ class Game:
         if not token:
             if hasattr(s.mod, 'generic_etb'): s.mod.generic_etb(s, perm)
             s.control_shot(c)
+            Lc = (u['text'] or '').lower()
+            if re.search(r"activated abilities of artifacts can't be activated", Lc): s.no_art = True
+            if re.search(r"can't cast more than one spell each turn|each player[^.]*can't cast additional", Lc): s.one_spell = True
             s.mod.on_enter(s, perm)
         else: s.mod.on_token(s, perm)
         return perm
@@ -287,7 +304,7 @@ class Game:
     def cast_cmd_cost(s): return s.tax
     def run(s):
         while s.T < s.maxT:
-            s.T += 1; s.lost_turn = [0, 0, 0]; s.drops_used = 0
+            s.T += 1; s.lost_turn = [0, 0, 0]; s.drops_used = 0; s.casts = 0
             for p in s.bf: p.tapped = False; p.sick = False; p.tmp = 0
             s.mod.upkeep(s)
             if s.dead(): return s.T
@@ -297,7 +314,7 @@ class Game:
             before = [l for l in s.life]
             s.mod.combat(s)
             if s.dead():
-                if s.rng.random() < s.stop_p and s.stop_used < s.prof.get('stops', 1) and not s.try_protect('stop'):
+                if s.rng.random() < s.stop_p and s.stop_used < s.prof.get('stops', 1) and not s.silence() and not s.try_protect('stop'):
                     s.stop_used += 1; s.life = before; s.stats['lethal_stopped'] += 1
                 else: return s.T
             s.mod.main(s, second=True)
@@ -328,6 +345,7 @@ class Game:
         if s.T + 1 == s.eng_T:
             tgt = s.mod.engine_target(s)
             if tgt and not s.try_protect('target'): s.leave(tgt); s.stats['engine_removed'] += 1
+        if s.T + 1 == s.must_T: s.must_answer()
         s.interact()
     REMOVAL = re.compile(r'(destroy|exile) target (creature|artifact|enchantment|permanent|nonland|planeswalker)|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)', re.I)
     def interact(s):
@@ -337,9 +355,10 @@ class Game:
             if p.token: continue
             st, sg, tt, tg, ann = ctl(p.name)
             if tt: s.delay = min(CT, s.delay + IVAL * tt * LOCK)
-            if tg: s.gdelay = min(CG, s.gdelay + IVAL * tg * LOCK)
+            for k in range(3):
+                if tg[k]: s.gd[k] = min(CG, s.gd[k] + IVAL * tg[k] * LOCK)
             if ann and not p.sick: s.delay = min(CT, s.delay + ANN * ann); s.stats['annihilate'] += 1   # each attack strips permanents from the defender
-            if tt or tg: s.stats['lock_turns'] += 1
+            if tt or any(tg): s.stats['lock_turns'] += 1
         if s.delay < CT and any(not p.token and ctl(p.name)[0] for p in s.bf):      # flicker a removal body at instant speed = another answer
             f = next((c for c in s.hand if 'Instant' in card(c)['type'] and FLICKER.search(s.text(c)) and s.pool_left >= card(c)['mv']), None)
             if f and s.rng.random() < IQ:
@@ -349,7 +368,7 @@ class Game:
         for c in s.hand:
             u = card(c); t = s.text(c)
             if 'Instant' not in u['type'] or not s.REMOVAL.search(t): continue
-            if re.search(r'target (white|blue|black|red|green|multicolored|colorless) (spell|permanent|creature)|if it.s (white|blue|black|red|green)', t, re.I): continue   # colour-hosers (Red Elemental Blast) are not general answers
+            if HOSER.search(t): continue   # colour-hosers (Red Elemental Blast) are not general answers
             if re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I): continue
             free = 'rather than pay' in t
             if not (free or s.pool_left >= u['mv']): continue
@@ -366,7 +385,35 @@ class Game:
         if not IVAL or not s.prof['wipe'] or s.T < 3: return
         st, sg = ctl(c)[:2]
         if st: s.delay = min(CT, s.delay + IVAL * st); s.stats['body_answers'] += 1
-        if sg: s.gdelay = min(CG, s.gdelay + IVAL * sg); s.stats['table_answers'] += 1
+        if any(sg):
+            for k in range(3): s.gd[k] = min(CG, s.gd[k] + IVAL * sg[k])
+            s.stats['table_answers'] += 1
+    def silence(s):
+        """Silence-type spell on the kill turn: the table cannot respond."""
+        if any(not p.token and re.search(r"opponents can't cast spells during your turn", s.text(p.name), re.I) for p in s.bf): return True
+        c = next((c for c in s.hand if SILENCE.search(s.text(c)) and s.can_pay(card(c)['cost'])), None)
+        if not c: return False
+        s.pay(card(c)['cost']); s.hand.remove(c); s.gy.append(c); s.stats['silenced'] += 1; return True
+    def must_answer(s):
+        """An opponent lands a threat that takes over the game unless it is answered now (a combo piece, a commander engine).
+        Instant removal / a counter / a flash or evoke removal body answers it; repeatable control already on board answers it;
+        a sorcery-speed answer in hand answers it a turn late; with nothing, the table speeds up by MUST turns."""
+        s.stats['must_seen'] += 1; best = None
+        for c in s.hand:
+            u = card(c); t = s.text(c); ty = u['type']
+            inst = 'Instant' in ty and s.REMOVAL.search(t) and not HOSER.search(t) and not (re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I))
+            body = 'Instant' not in ty and ctl(c)[0] and ('Flash' in (u.get('kw') or []) or 'Evoke' in (u.get('kw') or []))
+            if not (inst or body): continue
+            free = 'rather than pay' in t or (body and 'Evoke' in (u.get('kw') or []) and '{' not in t.split('Evoke')[-1][:12])
+            if free or s.pool_left >= u['mv']:
+                if best is None or (free, -u['mv']) > (best[1], -best[2]): best = (c, free, u['mv'])
+        if best:
+            c, free, mv = best; s.hand.remove(c); s.gy.append(c)
+            if not free: s.pool_left -= int(mv)
+            s.stats['must_answered'] += 1; return
+        if any(not p.token and (ctl(p.name)[2] or ctl(p.name)[4]) for p in s.bf): s.stats['must_answered'] += 1; return
+        late = any(ctl(c)[0] or ('Instant' in card(c)['type'] and s.REMOVAL.search(s.text(c)) and not HOSER.search(s.text(c))) for c in s.hand)
+        s.delay -= MUSTLATE if late else MUST; s.stats['must_late' if late else 'must_missed'] += 1
     def is_cre_perm(s, p): return 'creature' in p.tags or (not p.token and s.is_cre(p.name)) or 'animated' in p.tags
     def blockers(s):
         if not s.prof['block']: return 0
@@ -381,8 +428,9 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
     for _ in range(N):
         g = Game(deck, cmd, mod, random.Random(rng.random()), mode, maxT)
         t = g.run(); K[t] += 1; ST.update(g.stats)
-        w = _pwin(max(t, FLOOR), round(g.delay, 1), round(g.gdelay, 1)) if t < 99 else 0.0
-        pw += w; G.append((t, w, g.stats.get('mull', 0), g.stats.get('open_lands', 0), round(g.delay, 1), round(g.gdelay, 1)))
+        dt = round(g.delay, 1); gd = tuple(round(x, 1) for x in g.gd)
+        w = _pwin(max(t, FLOOR), dt, gd) if t < 99 else 0.0
+        pw += w; G.append((t, w, g.stats.get('mull', 0), g.stats.get('open_lands', 0), dt, gd))
     R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1); R.games = G
     return R, {k: v / N for k, v in ST.items()}
 
@@ -390,26 +438,25 @@ class KDist(dict): pw = None; games = None
 FLOOR = int(os.environ.get('FLOOR', '6'))   # house rule: everybody plays a turn 6 - earlier kills are held back to turn 6
 SEAT = os.environ.get('SEAT', 'avg')        # avg = random seat | first = we act before an opponent killing the same turn | last = after
 def _tab():
-    """Sorted kill turns of the three modelled opponents, one row per simulated table."""
+    """Kill turns of the three modelled opponents (Krenko, Sephiroth, Y'shtola), one row per simulated table."""
     global _TAB
     if _TAB is None:
+        import numpy as np
         sys.path.insert(0, os.path.join(HERE, 'oneoff_wakanda')); import opp_sim as O
-        D = O.dists(8000, seed=7); _TAB = [tuple(sorted(x)) for x in zip(*D.values())]
+        D = O.dists(8000, seed=7); _TAB = np.array(list(zip(*D.values())), dtype=float)
     return _TAB
 _PW = {}
-def _pwin(t, dt=0.0, dg=0.0, seat=None):
-    """P(we kill on turn t before any opponent wins). dt slows only the fastest opponent (the second-fastest then sets the pace);
-    dg slows the whole table. Fractional delays are spread linearly over the two neighbouring turns. Same-turn races go by seat."""
-    seat = seat or SEAT; k = (t, dt, dg, seat)
+def _pwin(t, dt=0.0, gd=(0.0, 0.0, 0.0), seat=None):
+    """P(we kill on turn t before any opponent wins). gd slows each opponent by its own amount (lock pieces hit some decks harder);
+    dt then slows only whoever is fastest (the second-fastest sets the pace after that; negative = an unanswered threat speeds them up).
+    Fractional turns are spread linearly over the two neighbouring turns. Same-turn races go by seat."""
+    import numpy as np
+    seat = seat or SEAT; k = (t, dt, gd, seat)
     if k in _PW: return _PW[k]
-    tab = _tab(); tie = {'first': 1.0, 'last': 0.0}.get(seat); acc = 0.0
-    for a, b, c in tab:
-        x = min(a + dt, b) + dg; lo = int(x); f = x - lo
-        tied = 1 + (b == a and dt == 0) + (c == a and dt == 0)
-        tw = tie if tie is not None else (1.0 / (tied + 1) if tied > 1 else 0.5)
-        for turn, wgt in ((lo, 1 - f), (lo + 1, f)):
-            if wgt: acc += wgt * (1.0 if turn > t else tw if turn == t else 0.0)
-    _PW[k] = acc / len(tab); return _PW[k]
+    X = np.sort(_tab() + np.array(gd), axis=1); x = np.minimum(X[:, 0] + dt, X[:, 1]) if dt >= 0 else X[:, 0] + dt
+    lo = np.floor(x); f = x - lo; tw = {'first': 1.0, 'last': 0.0}.get(seat, 0.5)
+    W = lambda turn: np.where(turn > t, 1.0, np.where(turn == t, tw, 0.0))
+    _PW[k] = float(((1 - f) * W(lo) + f * W(lo + 1)).mean()); return _PW[k]
 
 def cum(K, t): return round(100 * sum(v for k, v in K.items() if k <= t), 1)
 
@@ -417,8 +464,8 @@ _TAB = None
 def podwin(K, shift=0, seat=None):
     """Chance we win before any opponent in the assumed pod (opp_sim models); same-turn races go by seat order."""
     if shift == 0 and seat is None and getattr(K, 'pw', None) is not None: return K.pw
-    if getattr(K, 'games', None): return round(100 * sum(_pwin(max(g[0], FLOOR), g[4], g[5] + shift, seat) for g in K.games if g[0] < 99) / len(K.games), 1)
-    return round(100 * sum(p * _pwin(max(t, FLOOR), 0.0, shift, seat) for t, p in K.items() if t < 99), 1)
+    if getattr(K, 'games', None): return round(100 * sum(_pwin(max(g[0], FLOOR), g[4], tuple(x + shift for x in g[5]), seat) for g in K.games if g[0] < 99) / len(K.games), 1)
+    return round(100 * sum(p * _pwin(max(t, FLOOR), 0.0, (shift,) * 3, seat) for t, p in K.items() if t < 99), 1)
 
 def load(deckname):
     L = DL.load(deckname); cmd = next(n for q, n, c in L if c)
