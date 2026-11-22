@@ -68,6 +68,7 @@ class Vivi(Base):
         if c == 'Past in Flames':
             return 66 if sum(1 for x in g.gy if card(x)['mv'] <= 2 and ('Instant' in card(x)['type'] or 'Sorcery' in card(x)['type'])) >= 4 else None
         if c in WHEEL: return 62 if len(g.hand) <= 3 else None
+        if c == 'Cathartic Reunion': return 60 if len(g.hand) >= 3 else None
         if c == 'Mystic Remora': return 58
         if c in ('Swiftfoot Boots', 'Whispersilk Cloak', 'Key to the City'): return 70 if v else None
         if 'Creature' in t: return 55
@@ -135,6 +136,7 @@ class Vivi(Base):
         if c in ('Brainstorm', 'Ponder', 'Preordain', 'Opt', 'Consider', 'Gitaxian Probe', 'Serum Visions', 'Sleight of Hand'):
             g.draw(1); g.gy.append(c); return
         if c == 'Expressive Iteration': g.draw(2); g.gy.append(c); return
+        if c == 'Cathartic Reunion': s.discard(g, 2); g.draw(3); g.gy.append(c); return
         if c == 'Big Score': s.discard(g, 1); g.draw(2); g.make('treasure'); g.make('treasure'); g.gy.append(c); return
         if c == 'Strike It Rich': g.make('treasure'); g.gy.append(c); return
         if c == 'Treasure Cruise': g.draw(3); g.gy.append(c); return

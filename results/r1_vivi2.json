@@ -1,0 +1,1455 @@
+{
+ "loo": [
+  [
+   -1.45,
+   "Grapeshot"
+  ],
+  [
+   -0.55,
+   "Guttersnipe"
+  ],
+  [
+   -0.4,
+   "Storm-Kiln Artist"
+  ],
+  [
+   -0.3,
+   "Frantic Search"
+  ],
+  [
+   0.3,
+   "Faithless Looting"
+  ],
+  [
+   0.3,
+   "Whispersilk Cloak"
+  ],
+  [
+   0.4,
+   "Imperial Recruiter"
+  ],
+  [
+   0.5,
+   "Gut Shot"
+  ],
+  [
+   0.6,
+   "Coruscation Mage"
+  ],
+  [
+   0.6,
+   "Fellwar Stone"
+  ],
+  [
+   0.75,
+   "Firebrand Archer"
+  ],
+  [
+   0.8,
+   "Veyran, Voice of Duality"
+  ],
+  [
+   0.85,
+   "Key to the City"
+  ],
+  [
+   0.9,
+   "Big Score"
+  ],
+  [
+   0.95,
+   "Sol Ring"
+  ],
+  [
+   1.0,
+   "Seething Song"
+  ],
+  [
+   1.1,
+   "Birgi, God of Storytelling // Harnfel, Horn of Bounty"
+  ],
+  [
+   1.15,
+   "Lightning Bolt"
+  ],
+  [
+   1.2,
+   "Brainstorm"
+  ],
+  [
+   1.2,
+   "Consider"
+  ],
+  [
+   1.25,
+   "Desperate Ritual"
+  ],
+  [
+   1.25,
+   "Merchant Scroll"
+  ],
+  [
+   1.35,
+   "Izzet Signet"
+  ],
+  [
+   1.5,
+   "Ponder"
+  ],
+  [
+   1.65,
+   "Strike It Rich"
+  ],
+  [
+   1.7,
+   "Deflecting Swat"
+  ],
+  [
+   1.7,
+   "Mox Amber"
+  ],
+  [
+   1.7,
+   "Sleight of Hand"
+  ],
+  [
+   1.75,
+   "Harmonic Prodigy"
+  ],
+  [
+   1.8,
+   "Gitaxian Probe"
+  ],
+  [
+   1.8,
+   "Pyretic Ritual"
+  ],
+  [
+   1.95,
+   "Aetherflux Reservoir"
+  ],
+  [
+   2.05,
+   "Arcane Signet"
+  ],
+  [
+   2.15,
+   "Talisman of Creativity"
+  ],
+  [
+   2.25,
+   "Lotus Petal"
+  ],
+  [
+   2.25,
+   "Rite of Flame"
+  ],
+  [
+   2.3,
+   "Mishra's Bauble"
+  ],
+  [
+   2.4,
+   "Opt"
+  ],
+  [
+   2.5,
+   "Preordain"
+  ],
+  [
+   2.55,
+   "Expressive Iteration"
+  ],
+  [
+   2.65,
+   "Mana Vault"
+  ],
+  [
+   2.75,
+   "Past in Flames"
+  ],
+  [
+   2.9,
+   "Jeska's Will"
+  ],
+  [
+   2.9,
+   "Urza's Bauble"
+  ],
+  [
+   3.15,
+   "Serum Visions"
+  ],
+  [
+   3.6,
+   "Mystic Remora"
+  ],
+  [
+   3.95,
+   "Archmage Emeritus"
+  ],
+  [
+   4.0,
+   "Wheel of Fortune"
+  ],
+  [
+   4.5,
+   "Treasure Cruise"
+  ],
+  [
+   6.1,
+   "Niv-Mizzet, Visionary"
+  ],
+  [
+   6.4,
+   "Windfall"
+  ],
+  [
+   8.15,
+   "Tandem Lookout"
+  ],
+  [
+   10.15,
+   "Ophidian Eye"
+  ],
+  [
+   11.65,
+   "Curiosity"
+  ]
+ ],
+ "screen": [
+  [
+   9.8,
+   "Dizzy Spell"
+  ],
+  [
+   5.5,
+   "Cathartic Reunion"
+  ],
+  [
+   3.5,
+   "Solve the Equation"
+  ],
+  [
+   3.35,
+   "Jeweled Amulet"
+  ],
+  [
+   3.35,
+   "Everflowing Chalice"
+  ],
+  [
+   2.9,
+   "Paradise Mantle"
+  ],
+  [
+   2.65,
+   "Springleaf Drum"
+  ],
+  [
+   2.55,
+   "Fabricate"
+  ],
+  [
+   2.35,
+   "Scour for Scrap"
+  ],
+  [
+   2.25,
+   "Mana Geyser"
+  ],
+  [
+   2.25,
+   "Learn from the Past"
+  ],
+  [
+   2.2,
+   "Twisted Image"
+  ],
+  [
+   2.2,
+   "Overmaster"
+  ],
+  [
+   2.05,
+   "Enter the Enigma"
+  ],
+  [
+   2.05,
+   "Borne Upon a Wind"
+  ],
+  [
+   2.05,
+   "Boomerang Basics"
+  ],
+  [
+   1.95,
+   "Daze"
+  ],
+  [
+   1.85,
+   "Basalt Monolith"
+  ],
+  [
+   1.8,
+   "Force of Negation"
+  ],
+  [
+   1.65,
+   "Mox Opal"
+  ],
+  [
+   1.55,
+   "Wild Ride"
+  ],
+  [
+   1.55,
+   "Vandalblast"
+  ],
+  [
+   1.55,
+   "Slip Out the Back"
+  ],
+  [
+   1.5,
+   "Prized Statue"
+  ],
+  [
+   1.5,
+   "Flywheel Racer"
+  ],
+  [
+   1.45,
+   "Will of the Jeskai"
+  ],
+  [
+   1.45,
+   "Plea for Power"
+  ],
+  [
+   1.45,
+   "Monstrous Rage"
+  ],
+  [
+   1.45,
+   "Mizzix's Mastery"
+  ],
+  [
+   1.45,
+   "Into the Flood Maw"
+  ],
+  [
+   1.45,
+   "Galvanic Blast"
+  ],
+  [
+   1.45,
+   "Flashback"
+  ],
+  [
+   1.45,
+   "Fire Magic"
+  ],
+  [
+   1.45,
+   "Dream's Grip"
+  ],
+  [
+   1.45,
+   "Clown Car"
+  ],
+  [
+   1.45,
+   "Chain Reaction"
+  ],
+  [
+   1.45,
+   "Boltwave"
+  ],
+  [
+   1.4,
+   "Thought Vessel"
+  ],
+  [
+   1.4,
+   "Mind Stone"
+  ],
+  [
+   1.4,
+   "Liquimetal Torque"
+  ],
+  [
+   1.35,
+   "Lightning Greaves"
+  ],
+  [
+   1.35,
+   "Glamdring, Foe-hammer // Gleam of Death"
+  ],
+  [
+   1.3,
+   "Trinket Mage"
+  ],
+  [
+   1.3,
+   "Tidal Bore"
+  ],
+  [
+   1.3,
+   "Sword of the Animist"
+  ],
+  [
+   1.3,
+   "Sudden Shock"
+  ],
+  [
+   1.3,
+   "Molten Duplication"
+  ],
+  [
+   1.3,
+   "Final Fortune"
+  ],
+  [
+   1.25,
+   "Wickersmith's Tools"
+  ],
+  [
+   1.25,
+   "Trap the Trespassers"
+  ],
+  [
+   1.25,
+   "Stock Up"
+  ],
+  [
+   1.25,
+   "Savor the Moment"
+  ],
+  [
+   1.25,
+   "Reshape"
+  ],
+  [
+   1.25,
+   "Relic of Legends"
+  ],
+  [
+   1.25,
+   "Raise the Palisade"
+  ],
+  [
+   1.25,
+   "Narset's Reversal"
+  ],
+  [
+   1.25,
+   "Model of Unity"
+  ],
+  [
+   1.25,
+   "Light Up the Stage"
+  ],
+  [
+   1.25,
+   "Haze of Rage"
+  ],
+  [
+   1.25,
+   "Haste Magic"
+  ],
+  [
+   1.25,
+   "Ghostfire Slice"
+  ],
+  [
+   1.25,
+   "Flow State"
+  ],
+  [
+   1.25,
+   "Flare of Duplication"
+  ],
+  [
+   1.25,
+   "Firdoch Core"
+  ],
+  [
+   1.25,
+   "Finale of Revelation"
+  ],
+  [
+   1.25,
+   "Dramatic Reversal"
+  ],
+  [
+   1.25,
+   "Devastation Tide"
+  ],
+  [
+   1.25,
+   "Commander's Sphere"
+  ],
+  [
+   1.25,
+   "Combat Tutorial"
+  ],
+  [
+   1.25,
+   "Chromatic Orrery"
+  ],
+  [
+   1.25,
+   "Chaos Warp"
+  ],
+  [
+   1.25,
+   "Chandra's Ignition"
+  ],
+  [
+   1.25,
+   "Cathartic Pyre"
+  ],
+  [
+   1.25,
+   "Burning Curiosity"
+  ],
+  [
+   1.25,
+   "Brain Freeze"
+  ],
+  [
+   1.2,
+   "Winter Moon"
+  ],
+  [
+   1.2,
+   "Voltaic Key"
+  ],
+  [
+   1.2,
+   "Vexing Bauble"
+  ],
+  [
+   1.2,
+   "Unlicensed Hearse"
+  ],
+  [
+   1.2,
+   "Umezawa's Jitte"
+  ],
+  [
+   1.2,
+   "Transmute Artifact"
+  ],
+  [
+   1.2,
+   "Torpor Orb"
+  ],
+  [
+   1.2,
+   "Strionic Resonator"
+  ],
+  [
+   1.2,
+   "Stalactite Dagger"
+  ],
+  [
+   1.2,
+   "Skateboard"
+  ],
+  [
+   1.2,
+   "Sensei's Divining Top"
+  ],
+  [
+   1.2,
+   "Sapphire Medallion"
+  ],
+  [
+   1.2,
+   "Ruby Medallion"
+  ],
+  [
+   1.2,
+   "Pithing Needle"
+  ],
+  [
+   1.2,
+   "Peter Parker's Camera"
+  ],
+  [
+   1.2,
+   "Null Rod"
+  ],
+  [
+   1.2,
+   "Mirror of Galadriel"
+  ],
+  [
+   1.2,
+   "Manifold Key"
+  ],
+  [
+   1.2,
+   "Lavaspur Boots"
+  ],
+  [
+   1.2,
+   "Grafdigger's Cage"
+  ],
+  [
+   1.2,
+   "Commander's Plate"
+  ],
+  [
+   1.2,
+   "Candelabra of Tawnos"
+  ],
+  [
+   1.2,
+   "Blasphemous Act"
+  ],
+  [
+   1.2,
+   "Amulet of Vigor"
+  ],
+  [
+   1.2,
+   "Altar of the Brood"
+  ],
+  [
+   1.15,
+   "Resonating Lute"
+  ],
+  [
+   1.15,
+   "Isochron Scepter"
+  ],
+  [
+   1.15,
+   "Idol of Oblivion"
+  ],
+  [
+   1.15,
+   "High-Speed Hoverbike"
+  ],
+  [
+   1.15,
+   "Grinding Station"
+  ],
+  [
+   1.15,
+   "Disruptor Flute"
+  ],
+  [
+   1.15,
+   "Defense Grid"
+  ],
+  [
+   1.15,
+   "Damping Sphere"
+  ],
+  [
+   1.15,
+   "Cursed Totem"
+  ],
+  [
+   1.15,
+   "Contagion Clasp"
+  ],
+  [
+   1.15,
+   "Agatha's Soul Cauldron"
+  ],
+  [
+   1.1,
+   "Mindbreak Trap"
+  ],
+  [
+   1.1,
+   "Cursed Mirror"
+  ],
+  [
+   1.05,
+   "Wizard's Staff"
+  ],
+  [
+   1.05,
+   "Vedalken Orrery"
+  ],
+  [
+   1.05,
+   "Unwinding Clock"
+  ],
+  [
+   1.05,
+   "Trading Post"
+  ],
+  [
+   1.05,
+   "Ral, Crackling Wit"
+  ],
+  [
+   1.05,
+   "Portal to Phyrexia"
+  ],
+  [
+   1.05,
+   "Panther Habit"
+  ],
+  [
+   1.05,
+   "Nevinyrral's Disk"
+  ],
+  [
+   1.05,
+   "Mystic Forge"
+  ],
+  [
+   1.05,
+   "Maskwood Nexus"
+  ],
+  [
+   1.05,
+   "Krark-Clan Ironworks"
+  ],
+  [
+   1.05,
+   "Kimoyo Beads"
+  ],
+  [
+   1.05,
+   "Helm of the Host"
+  ],
+  [
+   1.05,
+   "Erratic Portal"
+  ],
+  [
+   1.05,
+   "Darksteel Forge"
+  ],
+  [
+   1.05,
+   "Clock of Omens"
+  ],
+  [
+   1.05,
+   "Breath of Fury"
+  ],
+  [
+   1.0,
+   "Ugin's Nexus"
+  ],
+  [
+   1.0,
+   "Sigil of Sleep"
+  ],
+  [
+   1.0,
+   "Sewer-veillance Cam"
+  ],
+  [
+   1.0,
+   "Mind's Eye"
+  ],
+  [
+   1.0,
+   "Gilded Lotus"
+  ],
+  [
+   1.0,
+   "Does Machines"
+  ],
+  [
+   1.0,
+   "Citanul Flute"
+  ],
+  [
+   1.0,
+   "Captain America's Motorcycle"
+  ],
+  [
+   1.0,
+   "Astrologian's Planisphere"
+  ],
+  [
+   1.0,
+   "Artist's Talent"
+  ],
+  [
+   0.95,
+   "Wizard Class"
+  ],
+  [
+   0.95,
+   "Umbral Mantle"
+  ],
+  [
+   0.95,
+   "Thousand-Year Elixir"
+  ],
+  [
+   0.95,
+   "Tangle Wire"
+  ],
+  [
+   0.95,
+   "Sword of Fire and Ice"
+  ],
+  [
+   0.95,
+   "Sword of Feast and Famine"
+  ],
+  [
+   0.95,
+   "Storage Matrix"
+  ],
+  [
+   0.95,
+   "Staff of Domination"
+  ],
+  [
+   0.95,
+   "Sculpting Steel"
+  ],
+  [
+   0.95,
+   "Rings of Brighthearth"
+  ],
+  [
+   0.95,
+   "Repurposing Bay"
+  ],
+  [
+   0.95,
+   "Propaganda"
+  ],
+  [
+   0.95,
+   "Mithril Coat"
+  ],
+  [
+   0.95,
+   "Lothl\u00f3rien Blade"
+  ],
+  [
+   0.95,
+   "Lifecraft Engine"
+  ],
+  [
+   0.95,
+   "Kill Switch"
+  ],
+  [
+   0.95,
+   "Fiery Inscription"
+  ],
+  [
+   0.95,
+   "Esoteric Duplicator"
+  ],
+  [
+   0.95,
+   "Ensnaring Bridge"
+  ],
+  [
+   0.95,
+   "Cloudstone Curio"
+  ],
+  [
+   0.95,
+   "Amphibian Downpour"
+  ],
+  [
+   0.9,
+   "Vibranium Mining Mech"
+  ],
+  [
+   0.9,
+   "Lasting Tarfire"
+  ],
+  [
+   0.9,
+   "Imposter Mech"
+  ],
+  [
+   0.9,
+   "Electrostatic Field"
+  ],
+  [
+   0.85,
+   "Thousand-Year Storm"
+  ],
+  [
+   0.85,
+   "The Immortal Sun"
+  ],
+  [
+   0.85,
+   "Pyrokinesis"
+  ],
+  [
+   0.85,
+   "N'Yami-Class Mother Ship"
+  ],
+  [
+   0.85,
+   "Mycosynth Lattice"
+  ],
+  [
+   0.85,
+   "Knowledge Pool"
+  ],
+  [
+   0.85,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   0.8,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   0.8,
+   "Coveted Jewel"
+  ],
+  [
+   0.75,
+   "Young Pyromancer"
+  ],
+  [
+   0.75,
+   "Prismari, the Inspiration"
+  ],
+  [
+   0.7,
+   "Virtue of Knowledge // Vantress Visions"
+  ],
+  [
+   0.7,
+   "Virtue of Courage // Embereth Blaze"
+  ],
+  [
+   0.7,
+   "Bottle-Cap Blast"
+  ],
+  [
+   0.65,
+   "Third Path Iconoclast"
+  ],
+  [
+   0.65,
+   "Bria, Riptide Rogue"
+  ],
+  [
+   0.6,
+   "Universal Automaton"
+  ],
+  [
+   0.6,
+   "Three Tree Mascot"
+  ],
+  [
+   0.6,
+   "The Emperor of Palamecia // The Lord Master of Hell"
+  ],
+  [
+   0.6,
+   "Phyrexian Revoker"
+  ],
+  [
+   0.6,
+   "Meteor Golem"
+  ],
+  [
+   0.6,
+   "Gogo, Mysterious Mime"
+  ],
+  [
+   0.6,
+   "Filigree Sages"
+  ],
+  [
+   0.55,
+   "Samut, Tyrant of Naktamun"
+  ],
+  [
+   0.55,
+   "Island"
+  ],
+  [
+   0.5,
+   "Spellskite"
+  ],
+  [
+   0.5,
+   "Soulless Jailer"
+  ],
+  [
+   0.5,
+   "Niv-Mizzet, Parun"
+  ],
+  [
+   0.5,
+   "Iron Man, Titan of Innovation"
+  ],
+  [
+   0.5,
+   "Chrome Dome"
+  ],
+  [
+   0.45,
+   "Walking Ballista"
+  ],
+  [
+   0.45,
+   "Magda, the Hoardmaster"
+  ],
+  [
+   0.45,
+   "Magda, Brazen Outlaw"
+  ],
+  [
+   0.45,
+   "Knuckles the Echidna"
+  ],
+  [
+   0.45,
+   "Federation Probe"
+  ],
+  [
+   0.45,
+   "Emrakul, the Promised End"
+  ],
+  [
+   0.45,
+   "Dwarven Mauler"
+  ],
+  [
+   0.45,
+   "Dwarven Grunt"
+  ],
+  [
+   0.4,
+   "Twinshot Sniper"
+  ],
+  [
+   0.4,
+   "Treasonous Ogre"
+  ],
+  [
+   0.4,
+   "Talrand, Sky Summoner"
+  ],
+  [
+   0.4,
+   "Solemn Simulacrum"
+  ],
+  [
+   0.4,
+   "Slicer, Hired Muscle // Slicer, High-Speed Antagonist"
+  ],
+  [
+   0.4,
+   "Roaming Throne"
+  ],
+  [
+   0.4,
+   "Hullbreaker Horror"
+  ],
+  [
+   0.4,
+   "Grim Poppet"
+  ],
+  [
+   0.35,
+   "\u00d3in the Brave"
+  ],
+  [
+   0.35,
+   "Wan Shi Tong, Librarian"
+  ],
+  [
+   0.35,
+   "Stormcatch Mentor"
+  ],
+  [
+   0.35,
+   "Ral, Monsoon Mage // Ral, Leyline Prodigy"
+  ],
+  [
+   0.35,
+   "Ragavan, Nimble Pilferer"
+  ],
+  [
+   0.35,
+   "Kessig Flamebreather"
+  ],
+  [
+   0.35,
+   "Goblin Welder"
+  ],
+  [
+   0.35,
+   "Geist of Saint Thalia"
+  ],
+  [
+   0.35,
+   "Enslaved Dwarf"
+  ],
+  [
+   0.35,
+   "Dwarven Trader"
+  ],
+  [
+   0.35,
+   "Dwarven Scorcher"
+  ],
+  [
+   0.35,
+   "Dragon's Rage Channeler"
+  ],
+  [
+   0.35,
+   "Bloodfire Dwarf"
+  ],
+  [
+   0.3,
+   "Village Pillagers"
+  ],
+  [
+   0.3,
+   "Rionya, Fire Dancer"
+  ],
+  [
+   0.3,
+   "Quicksilver Elemental"
+  ],
+  [
+   0.3,
+   "Hexing Squelcher"
+  ],
+  [
+   0.25,
+   "Phyrexian Metamorph"
+  ],
+  [
+   0.25,
+   "Balmor, Battlemage Captain"
+  ],
+  [
+   0.2,
+   "Spark Mage"
+  ],
+  [
+   0.2,
+   "Liberated Dwarf"
+  ],
+  [
+   0.2,
+   "Goblin Engineer"
+  ],
+  [
+   0.2,
+   "Goblin Electromancer"
+  ],
+  [
+   0.2,
+   "Dwarven Bloodboiler"
+  ],
+  [
+   0.2,
+   "Dwarven Armorer"
+  ],
+  [
+   0.2,
+   "Battered Golem"
+  ],
+  [
+   0.2,
+   "Baral, Chief of Compliance"
+  ],
+  [
+   0.2,
+   "Aphetto Alchemist"
+  ],
+  [
+   0.15,
+   "Spellseeker"
+  ],
+  [
+   0.15,
+   "Archmage of Runes"
+  ],
+  [
+   0.1,
+   "Dualcaster Mage"
+  ],
+  [
+   0.05,
+   "Lady Octopus, Inspired Inventor"
+  ],
+  [
+   0.05,
+   "Electro, Assaulting Battery"
+  ],
+  [
+   0.0,
+   "Ghyrson Starn, Kelermorph"
+  ],
+  [
+   -0.05,
+   "Emry, Lurker of the Loch"
+  ],
+  [
+   -0.05,
+   "Drift of Phantasms"
+  ],
+  [
+   -0.1,
+   "Treasure Nabber"
+  ],
+  [
+   -0.1,
+   "Simian Spirit Guide"
+  ],
+  [
+   -0.1,
+   "Misdirection"
+  ],
+  [
+   -0.1,
+   "Magus of the Moon"
+  ],
+  [
+   -0.15,
+   "Valley Floodcaller"
+  ],
+  [
+   -0.15,
+   "Plundering Barbarian"
+  ],
+  [
+   -0.15,
+   "Gandalf, Goblins' Bane // Flameshape"
+  ],
+  [
+   -0.15,
+   "Crackle with Power"
+  ],
+  [
+   -0.3,
+   "Spell Pierce"
+  ],
+  [
+   -0.3,
+   "Red Elemental Blast"
+  ],
+  [
+   -0.3,
+   "Pyroblast"
+  ],
+  [
+   -0.3,
+   "Mental Misstep"
+  ],
+  [
+   -0.3,
+   "March of Swirling Mist"
+  ],
+  [
+   -0.5,
+   "Mana Sculpt"
+  ],
+  [
+   -0.6,
+   "Shore Up"
+  ],
+  [
+   -0.6,
+   "Secret Identity"
+  ],
+  [
+   -0.6,
+   "Redirect Lightning"
+  ],
+  [
+   -0.6,
+   "Octopus Form"
+  ],
+  [
+   -0.6,
+   "Magic Damper"
+  ],
+  [
+   -0.65,
+   "Untimely Malfunction"
+  ],
+  [
+   -0.65,
+   "Return the Favor"
+  ],
+  [
+   -0.65,
+   "Negate"
+  ],
+  [
+   -0.65,
+   "Muddle the Mixture"
+  ],
+  [
+   -0.65,
+   "Izzet Charm"
+  ],
+  [
+   -0.65,
+   "Flame of Anor"
+  ],
+  [
+   -0.8,
+   "Abrade"
+  ]
+ ],
+ "accepted": [
+  [
+   "Grapeshot",
+   "Dizzy Spell",
+   8.5
+  ],
+  [
+   "Guttersnipe",
+   "Cathartic Reunion",
+   4.0
+  ],
+  [
+   "Storm-Kiln Artist",
+   "Solve the Equation",
+   2.6
+  ],
+  [
+   "Faithless Looting",
+   "Fabricate",
+   2.7
+  ]
+ ],
+ "fin": {
+  "before": {
+   "pod_T8": 43.4,
+   "pod_T10": 58.8,
+   "pod_T12": 72.5,
+   "pod_win": 49.6,
+   "gold_T8": 58.9
+  },
+  "after": {
+   "pod_T8": 56.5,
+   "pod_T10": 72.5,
+   "pod_T12": 83.8,
+   "pod_win": 61.0,
+   "gold_T8": 71.5
+  }
+ },
+ "deck": [
+  "Vivi Ornitier",
+  "Sol Ring",
+  "Arcane Signet",
+  "Talisman of Creativity",
+  "Izzet Signet",
+  "Fellwar Stone",
+  "Lotus Petal",
+  "Mana Vault",
+  "Mox Amber",
+  "Rite of Flame",
+  "Seething Song",
+  "Pyretic Ritual",
+  "Desperate Ritual",
+  "Niv-Mizzet, Visionary",
+  "Curiosity",
+  "Ophidian Eye",
+  "Tandem Lookout",
+  "Harmonic Prodigy",
+  "Veyran, Voice of Duality",
+  "Solve the Equation",
+  "Archmage Emeritus",
+  "Cathartic Reunion",
+  "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+  "Coruscation Mage",
+  "Firebrand Archer",
+  "Whispersilk Cloak",
+  "Merchant Scroll",
+  "Key to the City",
+  "Mishra's Bauble",
+  "Urza's Bauble",
+  "Brainstorm",
+  "Ponder",
+  "Preordain",
+  "Opt",
+  "Consider",
+  "Gitaxian Probe",
+  "Frantic Search",
+  "Fabricate",
+  "Windfall",
+  "Wheel of Fortune",
+  "Expressive Iteration",
+  "Serum Visions",
+  "Sleight of Hand",
+  "Big Score",
+  "Strike It Rich",
+  "Mystic Remora",
+  "Past in Flames",
+  "Dizzy Spell",
+  "Jeska's Will",
+  "Treasure Cruise",
+  "Aetherflux Reservoir",
+  "Imperial Recruiter",
+  "Fierce Guardianship",
+  "Counterspell",
+  "Swan Song",
+  "An Offer You Can't Refuse",
+  "Flusterstorm",
+  "Deflecting Swat",
+  "Pact of Negation",
+  "Arcane Denial",
+  "Mana Drain",
+  "Lightning Bolt",
+  "Snap",
+  "Chain of Vapor",
+  "Pongify",
+  "Rapid Hybridization",
+  "Swiftfoot Boots",
+  "Command Tower",
+  "Steam Vents",
+  "Volcanic Island",
+  "Sulfur Falls",
+  "Spirebluff Canal",
+  "Shivan Reef",
+  "Stormcarved Coast",
+  "Thundering Falls",
+  "Training Center",
+  "Riverpyre Verge",
+  "Fiery Islet",
+  "Cascade Bluffs",
+  "Mana Confluence",
+  "City of Brass",
+  "Scalding Tarn",
+  "Polluted Delta",
+  "Flooded Strand",
+  "Bloodstained Mire",
+  "Misty Rainforest",
+  "Arid Mesa",
+  "Wooded Foothills",
+  "Rogue's Passage",
+  "Mystic Sanctuary",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Gut Shot",
+  "Mountain",
+  "Mountain",
+  "Mountain",
+  "Mountain"
+ ],
+ "cmd": "Vivi Ornitier"
+}
