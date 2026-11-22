@@ -34,6 +34,7 @@ for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__), '..', 'inve
 for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__), '..', 'inventory', 'allocations.csv'))):
     if r['source'] == 'have' and r['card'].lower() in core.IDX: used[core.card(r['card'])['name']] += int(r['qty'])
 pool += [n for n in own if own[n] > used[n]] if os.environ.get('OWNED', '1') == '1' else []
+pool += [x.strip() for x in os.environ.get('EXTRA', '').split('|') if x.strip()]
 pool = [core.card(n)['name'] for n in dict.fromkeys(pool) if ok(n)]
 pool = [n for n in pool if n not in D and 'Land' not in core.card(n)['type'] and (gc_in < 3 or not core.card(n).get('gc'))]
 if BASIC: pool.append(BASIC)

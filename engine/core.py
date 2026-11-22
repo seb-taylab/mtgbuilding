@@ -15,7 +15,10 @@ Scope (stated, not hidden):
 import json, os, random, re, collections, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 IVAL = float(os.environ.get('IVAL', '0.4'))   # turns the fastest opponent is slowed per answer we spend on them (0 = old model)
-ICAP = 1.2; IQ = 0.5                           # max total delay per game; chance per opp round a threat worth answering appears
+ICAP = 1.2; IQ = 0.5; CCAP = 2.4; ANN = 0.3   # CCAP: total delay cap once board-control engines count; ANN: delay per annihilator point per attack
+CTRL_ETB = re.compile(r'(when|whenever)[^.]*enters[^.]*(destroy|exile) (up to one )?(other |another )?target (creature|artifact|enchantment|permanent|nonland|planeswalker)', re.I)
+FLICKER = re.compile(r'exile (another )?target (creature|nonland permanent|permanent) you control, then return', re.I)
+# (ICAP: max delay from instant answers per game; IQ: chance per opp round a threat worth answering appears)
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import decklist as DL
 U, IDX = DL.universe()
@@ -161,6 +164,8 @@ class Game:
         s.bf.append(perm)
         if not token:
             if hasattr(s.mod, 'generic_etb'): s.mod.generic_etb(s, perm)
+            if IVAL and s.T >= 3 and s.prof['wipe'] and 'you control' not in (u['text'] or '').split('enters')[-1][:90] and CTRL_ETB.search(u['text'] or ''):
+                s.delay = min(CCAP, s.delay + IVAL); s.stats['etb_answers'] += 1      # removal stapled to a body (Solitude, Skyclave Apparition)
             s.mod.on_enter(s, perm)
         else: s.mod.on_token(s, perm)
         return perm
@@ -294,7 +299,17 @@ class Game:
     REMOVAL = re.compile(r'(destroy|exile) target (creature|artifact|enchantment|permanent|nonland|planeswalker)|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)', re.I)
     def interact(s):
         """Spend leftover mana on an opponent's threat: each answer slows the fastest opponent by IVAL turns (capped)."""
-        if not IVAL or s.prof['wipe'] == 0 or s.T < 3 or s.delay >= ICAP or s.rng.random() > IQ: return
+        if not IVAL or s.prof['wipe'] == 0 or s.T < 3: return
+        for p in s.bf:                                   # annihilator: every attack strips permanents from the defender
+            if p.token or p.sick: continue
+            m = re.search(r'Annihilator (\d)', s.text(p.name))
+            if m: s.delay = min(CCAP, s.delay + ANN * int(m.group(1))); s.stats['annihilate'] += 1
+        etb = any(not p.token and CTRL_ETB.search(s.text(p.name)) for p in s.bf)
+        if etb and s.delay < CCAP:                       # flicker a removal body at instant speed = a second answer
+            f = next((c for c in s.hand if 'Instant' in card(c)['type'] and FLICKER.search(s.text(c)) and s.pool_left >= card(c)['mv']), None)
+            if f and s.rng.random() < IQ:
+                s.hand.remove(f); s.gy.append(f); s.pool_left -= int(card(f)['mv']); s.delay = min(CCAP, s.delay + IVAL); s.stats['flicker_answers'] += 1
+        if s.delay >= ICAP or s.rng.random() > IQ: return
         opts = []
         for c in s.hand:
             u = card(c); t = s.text(c)
