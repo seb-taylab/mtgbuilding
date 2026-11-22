@@ -349,6 +349,7 @@ class Game:
         for c in s.hand:
             u = card(c); t = s.text(c)
             if 'Instant' not in u['type'] or not s.REMOVAL.search(t): continue
+            if re.search(r'target (white|blue|black|red|green|multicolored|colorless) (spell|permanent|creature)|if it.s (white|blue|black|red|green)', t, re.I): continue   # colour-hosers (Red Elemental Blast) are not general answers
             if re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I): continue
             free = 'rather than pay' in t
             if not (free or s.pool_left >= u['mv']): continue

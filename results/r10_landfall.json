@@ -1,0 +1,728 @@
+{
+ "loo": [
+  [
+   -3.63,
+   "Lumra, Bellow of the Woods"
+  ],
+  [
+   -3.56,
+   "Hydroid Krasis"
+  ],
+  [
+   -3.3,
+   "Mystic Confluence"
+  ],
+  [
+   -3.22,
+   "Retreat to Coralhelm"
+  ],
+  [
+   -3.21,
+   "Dryad of the Ilysian Grove"
+  ],
+  [
+   -2.9,
+   "Ancient Greenwarden"
+  ],
+  [
+   -2.09,
+   "Lightning Greaves"
+  ],
+  [
+   -2.06,
+   "Into the Flood Maw"
+  ],
+  [
+   -2.02,
+   "Uro, Titan of Nature's Wrath"
+  ],
+  [
+   -1.94,
+   "Coiling Oracle"
+  ],
+  [
+   -1.94,
+   "Reclamation Sage"
+  ],
+  [
+   -1.89,
+   "Green Sun's Zenith"
+  ],
+  [
+   -1.78,
+   "Six"
+  ],
+  [
+   -1.75,
+   "Elvish Reclaimer"
+  ],
+  [
+   -1.75,
+   "Stone-Seeder Hierophant"
+  ],
+  [
+   -1.47,
+   "Sowing Mycospawn"
+  ],
+  [
+   -1.28,
+   "Exploration"
+  ],
+  [
+   -1.16,
+   "Scute Swarm"
+  ],
+  [
+   -1.11,
+   "Beast Within"
+  ],
+  [
+   -1.11,
+   "Swan Song"
+  ],
+  [
+   -1.0,
+   "Tireless Tracker"
+  ],
+  [
+   -0.98,
+   "Pongify"
+  ],
+  [
+   -0.96,
+   "Finale of Devastation"
+  ],
+  [
+   -0.58,
+   "Lotus Cobra"
+  ],
+  [
+   -0.48,
+   "Tatyova, Benthic Druid"
+  ],
+  [
+   -0.38,
+   "Augur of Autumn"
+  ],
+  [
+   -0.2,
+   "Counterspell"
+  ],
+  [
+   -0.12,
+   "Growth Spiral"
+  ],
+  [
+   -0.07,
+   "Kodama's Reach"
+  ],
+  [
+   0.23,
+   "Three Visits"
+  ],
+  [
+   0.27,
+   "Azusa, Lost but Seeking"
+  ],
+  [
+   0.33,
+   "Sakura-Tribe Elder"
+  ],
+  [
+   0.35,
+   "Eternal Witness"
+  ],
+  [
+   0.39,
+   "Natural Order"
+  ],
+  [
+   0.39,
+   "Sylvan Library"
+  ],
+  [
+   0.55,
+   "Harrow"
+  ],
+  [
+   0.87,
+   "Pact of Negation"
+  ],
+  [
+   0.93,
+   "Ashaya, Soul of the Wild"
+  ],
+  [
+   1.0,
+   "Nissa, Resurgent Animist"
+  ],
+  [
+   1.04,
+   "Burgeoning"
+  ],
+  [
+   1.3,
+   "Tireless Provisioner"
+  ],
+  [
+   1.32,
+   "Conduit of Worlds"
+  ],
+  [
+   1.38,
+   "Force of Negation"
+  ],
+  [
+   1.4,
+   "Splendid Reclamation"
+  ],
+  [
+   1.6,
+   "Cultivate"
+  ],
+  [
+   1.65,
+   "Rampant Growth"
+  ],
+  [
+   1.65,
+   "Roiling Regrowth"
+  ],
+  [
+   1.69,
+   "Crucible of Worlds"
+  ],
+  [
+   1.72,
+   "L\u00f3rien Revealed"
+  ],
+  [
+   1.73,
+   "Genesis Wave"
+  ],
+  [
+   1.82,
+   "Entish Restoration"
+  ],
+  [
+   1.99,
+   "Oracle of Mul Daya"
+  ],
+  [
+   2.13,
+   "Sol Ring"
+  ],
+  [
+   2.17,
+   "Ramunap Excavator"
+  ],
+  [
+   2.74,
+   "Fierce Guardianship"
+  ],
+  [
+   3.48,
+   "Simic Signet"
+  ],
+  [
+   6.98,
+   "Craterhoof Behemoth"
+  ],
+  [
+   12.13,
+   "Avenger of Zendikar"
+  ]
+ ],
+ "screen": [
+  [
+   3.16,
+   "Scourge of Fleets"
+  ],
+  [
+   2.68,
+   "Manglehorn"
+  ],
+  [
+   2.52,
+   "Island"
+  ],
+  [
+   2.22,
+   "Terastodon"
+  ],
+  [
+   2.03,
+   "Search for Tomorrow"
+  ],
+  [
+   1.88,
+   "Thought Vessel"
+  ],
+  [
+   1.77,
+   "Acidic Slime"
+  ],
+  [
+   1.76,
+   "Kogla, the Titan Ape"
+  ],
+  [
+   1.76,
+   "Artisan of Kozilek"
+  ],
+  [
+   1.64,
+   "Arcane Signet"
+  ],
+  [
+   1.59,
+   "Simic Charm"
+  ],
+  [
+   1.59,
+   "Birds of Paradise"
+  ],
+  [
+   1.57,
+   "Explore"
+  ],
+  [
+   1.54,
+   "Rampaging Baloths"
+  ],
+  [
+   1.54,
+   "Kozilek, Butcher of Truth"
+  ],
+  [
+   1.54,
+   "Agent of Treachery"
+  ],
+  [
+   1.53,
+   "Ulamog's Crusher"
+  ],
+  [
+   1.52,
+   "An Offer You Can't Refuse"
+  ],
+  [
+   1.49,
+   "Negate"
+  ],
+  [
+   1.49,
+   "Mana Drain"
+  ],
+  [
+   1.49,
+   "Arcane Denial"
+  ],
+  [
+   1.48,
+   "Trygon Predator"
+  ],
+  [
+   1.45,
+   "Ulamog, the Infinite Gyre"
+  ],
+  [
+   1.41,
+   "Pathrazer of Ulamog"
+  ],
+  [
+   1.26,
+   "Roil Elemental"
+  ],
+  [
+   1.25,
+   "It That Betrays"
+  ],
+  [
+   1.22,
+   "Urban Evolution"
+  ],
+  [
+   1.18,
+   "Ravenform"
+  ],
+  [
+   1.13,
+   "Slinn Voda, the Rising Deep"
+  ],
+  [
+   1.13,
+   "Courser of Kruphix"
+  ],
+  [
+   1.11,
+   "Thieving Skydiver"
+  ],
+  [
+   1.11,
+   "Loot, Exuberant Explorer"
+  ],
+  [
+   1.1,
+   "Mossborn Hydra"
+  ],
+  [
+   1.09,
+   "Stormtide Leviathan"
+  ],
+  [
+   1.04,
+   "Tishana's Tidebinder"
+  ],
+  [
+   1.03,
+   "Traveling Chocobo"
+  ],
+  [
+   0.82,
+   "Essence Flux"
+  ],
+  [
+   0.77,
+   "Wayward Swordtooth"
+  ],
+  [
+   0.74,
+   "Rapid Hybridization"
+  ],
+  [
+   0.73,
+   "Broken Bond"
+  ],
+  [
+   0.67,
+   "Trench Behemoth"
+  ],
+  [
+   0.67,
+   "Nezahal, Primal Tide"
+  ],
+  [
+   0.67,
+   "Koma, World-Eater"
+  ],
+  [
+   0.67,
+   "Hullbreaker Horror"
+  ],
+  [
+   0.66,
+   "Koma, Cosmos Serpent"
+  ],
+  [
+   0.65,
+   "Imprisoned in the Moon"
+  ],
+  [
+   0.63,
+   "Verdant Kraken"
+  ],
+  [
+   0.63,
+   "Cultivator Colossus"
+  ],
+  [
+   0.61,
+   "Frost Titan"
+  ],
+  [
+   0.57,
+   "Swiftfoot Boots"
+  ],
+  [
+   0.56,
+   "Kodama of the East Tree"
+  ],
+  [
+   0.55,
+   "Multani, Yavimaya's Avatar"
+  ],
+  [
+   0.41,
+   "Propaganda"
+  ],
+  [
+   0.34,
+   "Garruk's Uprising"
+  ],
+  [
+   0.3,
+   "Sakura-Tribe Scout"
+  ],
+  [
+   0.2,
+   "Collector Ouphe"
+  ],
+  [
+   0.18,
+   "Khalni Heart Expedition"
+  ],
+  [
+   0.08,
+   "Arixmethes, Slumbering Isle"
+  ],
+  [
+   0.0,
+   "Springheart Nantuko"
+  ],
+  [
+   -0.03,
+   "Summer Bloom"
+  ],
+  [
+   -0.03,
+   "Nature's Lore"
+  ],
+  [
+   -0.03,
+   "Kenrith's Transformation"
+  ],
+  [
+   -0.03,
+   "Farseek"
+  ],
+  [
+   -0.03,
+   "Druid Class"
+  ],
+  [
+   -0.03,
+   "Curse of the Swine"
+  ],
+  [
+   -0.05,
+   "Spelunking"
+  ],
+  [
+   -0.05,
+   "Song of the Dryads"
+  ],
+  [
+   -0.05,
+   "Retreat to Kazandu"
+  ],
+  [
+   -0.06,
+   "Murkfiend Liege"
+  ],
+  [
+   -0.07,
+   "Meloku the Clouded Mirror"
+  ],
+  [
+   -0.08,
+   "Greensleeves, Maro-Sorcerer"
+  ],
+  [
+   -0.23,
+   "Icetill Explorer"
+  ],
+  [
+   -0.25,
+   "Displacer Kitten"
+  ],
+  [
+   -0.26,
+   "Aetherize"
+  ],
+  [
+   -0.38,
+   "Zendikar's Roil"
+  ],
+  [
+   -0.46,
+   "Icy Manipulator"
+  ],
+  [
+   -0.47,
+   "Opposition"
+  ],
+  [
+   -0.8,
+   "Whelming Wave"
+  ],
+  [
+   -0.8,
+   "Skyshroud Claim"
+  ],
+  [
+   -1.18,
+   "Scapeshift"
+  ],
+  [
+   -1.46,
+   "Planar Engineering"
+  ]
+ ],
+ "accepted": [
+  [
+   "Hydroid Krasis",
+   "Manglehorn",
+   1.09,
+   0.77,
+   1.4
+  ],
+  [
+   "Mystic Confluence",
+   "Island",
+   1.46,
+   0.71,
+   2.2
+  ],
+  [
+   "Retreat to Coralhelm",
+   "Scourge of Fleets",
+   2.43,
+   2.08,
+   2.78
+  ],
+  [
+   "Ancient Greenwarden",
+   "Search for Tomorrow",
+   2.05,
+   1.46,
+   2.64
+  ],
+  [
+   "Lightning Greaves",
+   "Arcane Signet",
+   1.26,
+   0.61,
+   1.9
+  ],
+  [
+   "Into the Flood Maw",
+   "Simic Charm",
+   0.82,
+   0.57,
+   1.08
+  ]
+ ],
+ "noise": [],
+ "fin": {
+  "before": {
+   "pod_T8": 27.2,
+   "pod_T10": 68.5,
+   "pod_T12": 90.1,
+   "pod_win": 53.7,
+   "first": 59.7,
+   "last": 47.7
+  },
+  "after": {
+   "pod_T8": 30.0,
+   "pod_T10": 73.3,
+   "pod_T12": 92.6,
+   "pod_win": 64.6,
+   "first": 70.3,
+   "last": 58.9
+  }
+ },
+ "deck": [
+  "Aesi, Tyrant of Gyre Strait",
+  "Search for Tomorrow",
+  "Ash Barrens",
+  "Ashaya, Soul of the Wild",
+  "Augur of Autumn",
+  "Avenger of Zendikar",
+  "Azusa, Lost but Seeking",
+  "Beast Within",
+  "Boseiju, Who Endures",
+  "Botanical Sanctum",
+  "Breeding Pool",
+  "Burgeoning",
+  "Castle Garenbrig",
+  "Coiling Oracle",
+  "Command Tower",
+  "Conduit of Worlds",
+  "Counterspell",
+  "Craterhoof Behemoth",
+  "Crucible of Worlds",
+  "Cultivate",
+  "Dreamroot Cascade",
+  "Dryad Arbor",
+  "Dryad of the Ilysian Grove",
+  "Elvish Reclaimer",
+  "Eternal Witness",
+  "Evolving Wilds",
+  "Exploration",
+  "Field of the Dead",
+  "Fierce Guardianship",
+  "Finale of Devastation",
+  "Flooded Grove",
+  "Flooded Strand",
+  "Force of Negation",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Genesis Wave",
+  "Green Sun's Zenith",
+  "Growth Spiral",
+  "Harrow",
+  "Heroic Intervention",
+  "Hinterland Harbor",
+  "Manglehorn",
+  "Simic Charm",
+  "Island",
+  "Island",
+  "Island",
+  "Kodama's Reach",
+  "Arcane Signet",
+  "Otawara, Soaring City",
+  "Lotus Cobra",
+  "Lumra, Bellow of the Woods",
+  "L\u00f3rien Revealed",
+  "Misty Rainforest",
+  "Island",
+  "Natural Order",
+  "Nissa, Resurgent Animist",
+  "Oracle of Mul Daya",
+  "Pact of Negation",
+  "Polluted Delta",
+  "Pongify",
+  "Rampant Growth",
+  "Ramunap Excavator",
+  "Reclamation Sage",
+  "Rejuvenating Springs",
+  "Reliquary Tower",
+  "Scourge of Fleets",
+  "Roiling Regrowth",
+  "Sakura-Tribe Elder",
+  "Scalding Tarn",
+  "Scute Swarm",
+  "Shifting Woodland",
+  "Simic Growth Chamber",
+  "Simic Signet",
+  "Sink into Stupor // Soporific Springs",
+  "Six",
+  "Sol Ring",
+  "Sowing Mycospawn",
+  "Splendid Reclamation",
+  "Stone-Seeder Hierophant",
+  "Swan Song",
+  "Sylvan Library",
+  "Tatyova, Benthic Druid",
+  "Entish Restoration",
+  "Terramorphic Expanse",
+  "Prismatic Vista",
+  "Three Visits",
+  "Tireless Provisioner",
+  "Tireless Tracker",
+  "Mistrise Village",
+  "Tropical Island",
+  "Uro, Titan of Nature's Wrath",
+  "Veil of Summer",
+  "Verdant Catacombs",
+  "Vineglimmer Snarl",
+  "Windswept Heath",
+  "Wooded Foothills",
+  "Yavimaya, Cradle of Growth"
+ ],
+ "cmd": "Aesi, Tyrant of Gyre Strait"
+}
