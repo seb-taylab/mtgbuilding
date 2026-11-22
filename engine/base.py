@@ -8,6 +8,14 @@ class Base:
     CMD_EARLY = True          # cast commander as soon as possible
     HOLD = set()              # cards never cast proactively (held as protection / combo spares)
     def setup(s, g): pass
+    def keep(s, g, hand):
+        """Smart keep: 2-5 lands AND at least 3 mana sources counting cheap rocks/dorks, plus at least one spell castable by turn 2."""
+        lands = [c for c in hand if g.is_land(c)]; nl = len(lands)
+        rocks = sum(1 for c in hand if not g.is_land(c) and card(c)['mv'] <= 2 and (g.producer(c) or c in ('Lotus Petal',)))
+        early = sum(1 for c in hand if not g.is_land(c) and card(c)['mv'] <= 2)
+        if nl < 2 and not (nl == 1 and rocks >= 2): return False
+        if nl > 5: return False
+        return nl + rocks >= 3 and (early >= 1 or nl >= 4)
     def extra_drops(s, g): return 0
     # -------- classification --------
     def is_ramp(s, g, c):

@@ -97,6 +97,11 @@ class Landfall(Base):
     # -------- triggers --------
     def on_enter(s, g, p):
         n = p.name
+        if n == 'Ashaya, Soul of the Wild':          # nontoken creatures become Forest lands (they tap for G once unsick)
+            for q in g.bf:
+                if not q.token and g.is_cre(q.name): q.tags |= {'land'}
+        elif g.on('Ashaya, Soul of the Wild') and not p.token and g.is_cre(n):
+            p.tags |= {'land'}; g.stats['ashaya_landfall'] += 1; g.landfall(p)
         if n == 'Avenger of Zendikar':
             for _ in range(g.n_lands()): g.enter('Plant', token=True, p=0, t=1, tags=('creature', 'plant'))
         elif n == 'Craterhoof Behemoth':

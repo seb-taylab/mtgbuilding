@@ -21,6 +21,7 @@ U, IDX = DL.universe()
 PROF = {'gold': dict(cmd=0, wipe=0, stop=0, engine=0, block=False),
         'disrupt': dict(cmd=.5, wipe=.6, stop=.3, engine=.0, block=True),
         'pod': dict(cmd=.75, wipe=.68, stop=.4, engine=.5, block=True)}
+KEEP_MODE = 'smart'   # 'smart' uses the deck module's keep() rule
 NUM = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 WUBRG = 'WUBRG'
 
@@ -66,7 +67,8 @@ class Game:
         for size in (7, 7, 6):
             hand = s.lib[:7]
             nl = sum(1 for c in hand if s.is_land(c))
-            if 2 <= nl <= 5 or size == 6:
+            keep = s.mod.keep(s, hand) if hasattr(s.mod, 'keep') and KEEP_MODE == 'smart' else 2 <= nl <= 5
+            if keep or size == 6:
                 s.hand = hand; s.lib = s.lib[7:]
                 if size == 6:   # put the worst card on the bottom
                     worst = max(s.hand, key=lambda c: (s.is_land(c) and nl > 3, card(c)['mv']))

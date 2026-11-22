@@ -26,13 +26,13 @@ pool = []
 for cl in j['container']['json_dict']['cardlists']:
     for cv in cl['cardviews']:
         inc = cv.get('num_decks', 0) / max(1, cv.get('potential_decks', 1))
-        if inc >= 0.08: pool.append(cv['name'])
+        if inc >= float(os.environ.get('MININC', '0.08')): pool.append(cv['name'])
 own = collections.Counter(); used = collections.Counter()
 for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__), '..', 'inventory', 'collection.csv'))):
     if r['card'].lower() in core.IDX: own[core.card(r['card'])['name']] += int(r['real'] or 0) + int(r['proxy_printed'] or 0)
 for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__), '..', 'inventory', 'allocations.csv'))):
     if r['source'] == 'have' and r['card'].lower() in core.IDX: used[core.card(r['card'])['name']] += int(r['qty'])
-pool += [n for n in own if own[n] > used[n]]
+pool += [n for n in own if own[n] > used[n]] if os.environ.get('OWNED', '1') == '1' else []
 pool = [core.card(n)['name'] for n in dict.fromkeys(pool) if ok(n)]
 pool = [n for n in pool if n not in D and 'Land' not in core.card(n)['type'] and (gc_in < 3 or not core.card(n).get('gc'))]
 if BASIC: pool.append(BASIC)

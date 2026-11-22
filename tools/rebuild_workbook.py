@@ -62,7 +62,7 @@ def sheet(t):
     return ws,r,put
 # Start here
 s,sr,sput=sheet('Start here')
-sput(['MTG decks — current state (15 Nov 2026)'],H)
+sput(['MTG decks — current state (22 Nov 2026)'],H)
 sput(['One tab per deck (100 cards, legal, ≤3 Game Changers, no 2-card infinites, no monarch). Yellow rows = coming in batch 2. Old versions are in the archive workbook.'])
 sr[0]+=1; sput(['Deck','Version','Cards you have','Coming in batch 2','How it wins'],B,fill)
 recv=collections.defaultdict(list)
