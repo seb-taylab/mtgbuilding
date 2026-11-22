@@ -22,7 +22,10 @@ U, IDX = DL.universe()
 
 PROF = {'gold': dict(cmd=0, wipe=0, stop=0, engine=0, block=False),
         'disrupt': dict(cmd=.5, wipe=.6, stop=.3, engine=.0, block=True),
-        'pod': dict(cmd=.75, wipe=.68, stop=.4, engine=.5, block=True)}
+        'pod': dict(cmd=.75, wipe=.68, stop=.4, engine=.5, block=True),
+        # archenemy: the table has spotted us as the threat and focuses us - a second commander removal, a second lethal stop.
+        # Why: measured 4-player data shows even decks two brackets above the table win only ~30%, i.e. leaders get ganged up on.
+        'arch': dict(cmd=.9, wipe=.8, stop=.6, engine=.7, block=True, again=.6, stops=2)}
 KEEP_MODE = 'smart'   # 'smart' uses the deck module's keep() rule
 NUM = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 WUBRG = 'WUBRG'
@@ -50,6 +53,7 @@ class Perm:
 
 class Game:
     def __init__(s, deck, cmd, mod, rng, mode='gold', maxT=14):
+        if mode == 'mix': mode = 'arch' if rng.random() < 0.5 else 'pod'   # half the games the table focuses us
         s.rng, s.mod, s.mode, s.prof, s.maxT = rng, mod, mode, PROF[mode], maxT
         s.cmd = cmd; s.ci = set(card(cmd)['ci'])
         s.lib = [c for c in deck if c != cmd]; rng.shuffle(s.lib)
@@ -61,6 +65,7 @@ class Game:
         s.wipe_T = rng.choice([5, 6, 7]) if rng.random() < s.prof['wipe'] else 99
         s.eng_T = rng.choice([4, 5, 6, 7]) if rng.random() < s.prof['engine'] else 99
         s.stop_p = s.prof['stop']; s.stats = collections.Counter(); s.delay = 0.0
+        s.cmd_out_T2 = s.cmd_out_T + rng.choice([2, 3]) if s.prof.get('again') and s.cmd_out_T < 99 and rng.random() < s.prof['again'] else 99
         s.mulligan()
         mod.setup(s)
 
@@ -71,12 +76,12 @@ class Game:
             nl = sum(1 for c in hand if s.is_land(c))
             keep = s.mod.keep(s, hand) if hasattr(s.mod, 'keep') and KEEP_MODE == 'smart' else 2 <= nl <= 5
             if keep or size == 6:
-                s.hand = hand; s.lib = s.lib[7:]
+                s.hand = hand; s.lib = s.lib[7:]; s.stats['open_lands'] = nl
                 if size == 6:   # put the worst card on the bottom
                     worst = max(s.hand, key=lambda c: (s.is_land(c) and nl > 3, card(c)['mv']))
                     s.hand.remove(worst); s.lib.append(worst)
                 return
-            s.rng.shuffle(s.lib)
+            s.rng.shuffle(s.lib); s.stats['mull'] += 1
     def draw(s, n=1):
         for _ in range(n):
             if not s.lib: s.decked = True; return
@@ -254,8 +259,8 @@ class Game:
             before = [l for l in s.life]
             s.mod.combat(s)
             if s.dead():
-                if s.rng.random() < s.stop_p and not s.stop_used and not s.try_protect('stop'):
-                    s.stop_used = True; s.life = before; s.stats['lethal_stopped'] += 1
+                if s.rng.random() < s.stop_p and s.stop_used < s.prof.get('stops', 1) and not s.try_protect('stop'):
+                    s.stop_used += 1; s.life = before; s.stats['lethal_stopped'] += 1
                 else: return s.T
             s.mod.main(s, second=True)
             s.mod.end_step(s)
@@ -264,7 +269,7 @@ class Game:
             s.opponents_turns()
         return 99
     def opponents_turns(s):
-        if s.T + 1 == s.cmd_out_T and not s.cmd_zone:
+        if s.T + 1 in (s.cmd_out_T, s.cmd_out_T2) and not s.cmd_zone:
             if any(p.name in ('Swiftfoot Boots', 'Lightning Greaves', 'Whispersilk Cloak') for p in s.bf) and s.rng.random() < .6:   # hexproof/shroud stops targeted removal, not edicts or bounce-all
                 s.stats['shielded'] += 1
             elif not s.try_protect('target'):
@@ -314,37 +319,50 @@ def _int(x):
     try: return int(x)
     except Exception: return 0
 
-def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14):
-    rng = random.Random(seed); K = collections.Counter(); ST = collections.Counter(); pw = 0.0
+def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
+    rng = random.Random(seed); K = collections.Counter(); ST = collections.Counter(); pw = 0.0; G = []
     for _ in range(N):
         g = Game(deck, cmd, mod, random.Random(rng.random()), mode, maxT)
         t = g.run(); K[t] += 1; ST.update(g.stats)
-        if t < 99: pw += _pwin(t, g.delay)
-    R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1)
+        w = _pwin(t, g.delay) if t < 99 else 0.0
+        pw += w
+        if trace: G.append((t, w, g.stats.get('mull', 0), g.stats.get('open_lands', 0)))
+    R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1); R.games = G
     return R, {k: v / N for k, v in ST.items()}
 
-class KDist(dict): pw = None
+class KDist(dict): pw = None; games = None
+SEAT = os.environ.get('SEAT', 'avg')   # avg = random seat (default) | first = we always act before a tied opponent | last = always after
 def _tab():
+    """Fastest-opponent kill turn -> {how many opponents kill on that same turn: games}. Seat order decides same-turn races."""
     global _TAB
     if _TAB is None:
         sys.path.insert(0, os.path.join(HERE, 'oneoff_wakanda')); import opp_sim as O
-        D = O.dists(8000, seed=7); _TAB = collections.Counter(min(a, b, c) for a, b, c in zip(*D.values()))
+        D = O.dists(8000, seed=7); _TAB = collections.defaultdict(collections.Counter)
+        for trio in zip(*D.values()):
+            m = min(trio); _TAB[m][sum(1 for x in trio if x == m)] += 1
     return _TAB
-def _pwin(t, d=0.0):
+def _tie(cnt, seat=None):
+    """P(we act before every opponent that kills on the same turn). Random seat: 1/(k+1) for k tied opponents."""
+    seat = seat or SEAT; n = sum(cnt.values())
+    if not n: return 0.0
+    if seat == 'first': return 1.0
+    if seat == 'last': return 0.0
+    return sum(v / (k + 1) for k, v in cnt.items()) / n
+def _pwin(t, d=0.0, seat=None):
     """P(we kill on turn t before the fastest opponent), opponents slowed by d turns (linear between whole shifts)."""
-    tab = _tab(); n = sum(tab.values()); lo = int(d); f = d - lo
-    def at(sh): return sum(v for k, v in tab.items() if k + sh > t) / n + 0.5 * tab.get(t - sh, 0) / n
+    tab = _tab(); n = sum(sum(c.values()) for c in tab.values()); lo = int(d); f = d - lo
+    def at(sh):
+        e = tab.get(t - sh)
+        return sum(sum(c.values()) for k, c in tab.items() if k + sh > t) / n + (_tie(e, seat) * sum(e.values()) / n if e else 0.0)
     return (1 - f) * at(lo) + f * at(lo + 1)
 
 def cum(K, t): return round(100 * sum(v for k, v in K.items() if k <= t), 1)
 
 _TAB = None
-def podwin(K, shift=0):
-    """Chance we win before the fastest opponent in the assumed pod (opp_sim models), ties split."""
-    if shift == 0 and getattr(K, 'pw', None) is not None: return K.pw
-    _tab(); n = sum(_TAB.values()); tab = {t + shift: v / n for t, v in _TAB.items()}
-    gt = lambda t: sum(v for k, v in tab.items() if k > t); eq = lambda t: tab.get(t, 0)
-    return round(100 * sum(p * (gt(t) + 0.5 * eq(t)) for t, p in K.items() if t < 99), 1)
+def podwin(K, shift=0, seat=None):
+    """Chance we win before the fastest opponent in the assumed pod (opp_sim models); same-turn races go by seat order."""
+    if shift == 0 and seat is None and getattr(K, 'pw', None) is not None: return K.pw
+    return round(100 * sum(p * _pwin(t, shift, seat) for t, p in K.items() if t < 99), 1)
 
 def load(deckname):
     L = DL.load(deckname); cmd = next(n for q, n, c in L if c)

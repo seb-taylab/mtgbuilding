@@ -136,6 +136,7 @@ class Landfall(Base):
                 if g.lf_n <= 2: g.draw(1); g.stats['nissa_draw'] += 1
             elif p.name == 'Stone-Seeder Hierophant' and not p.sick and g.lf_n <= 3:
                 g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
+        nsc = sum(1 for q in g.bf if q.name == 'Scute Swarm' or 'scute' in q.tags)   # running count (was recounted per Scute: quadratic)
         for p in list(g.bf):
             if p.name == 'Lotus Cobra': g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
             elif p.name == 'Tireless Provisioner': g.make('treasure')
@@ -145,8 +146,8 @@ class Landfall(Base):
                 l = next((q for q in g.bf if 'land' in q.tags and 'animated' not in q.tags), None)
                 if l: l.tags |= {'animated', 'flying'}; l.p = 3; l.t = 3; l.sick = False
             elif p.name == 'Scute Swarm' or ('scute' in p.tags):
-                if sum(1 for q in g.bf if q.name == 'Scute Swarm' or 'scute' in q.tags) > 400: continue
-                if nl >= 6: g.enter('Scute Swarm', token=True, p=1, t=1, tags=('creature', 'scute'))
+                if nsc > 400: continue
+                if nl >= 6: g.enter('Scute Swarm', token=True, p=1, t=1, tags=('creature', 'scute')); nsc += 1
                 else: g.make((1, 1, ('Insect',)))
         for p in g.bf:
             if 'plant' in p.tags and 'Avenger of Zendikar' in names: p.ctr += 1
