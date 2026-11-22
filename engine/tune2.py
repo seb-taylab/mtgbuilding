@@ -36,7 +36,8 @@ pool += [n for n in own if own[n] > used[n]] if os.environ.get('OWNED', '1') == 
 pool = [core.card(n)['name'] for n in dict.fromkeys(pool) if ok(n)]
 pool = [n for n in pool if n not in D and 'Land' not in core.card(n)['type'] and (gc_in < 3 or not core.card(n).get('gc'))]
 if BASIC: pool.append(BASIC)
-INTER = re.compile(r'counter target|destroy target|exile target|return target|protection from|indestructible|hexproof', re.I)
+# removal and counters are now valued by core.interact (IVAL); only partially-modelled protection stays uncuttable
+INTER = re.compile(r'protection from|indestructible|hexproof|phase out' if core.IVAL else r'counter target|destroy target|exile target|return target|protection from|indestructible|hexproof', re.I)
 def obj(d, N, seed):
     K, _ = mod.run(d, CMD, N, seed, 'pod'); return core.cum(K, 8) + core.podwin(K) / 2, K
 t0 = time.time()

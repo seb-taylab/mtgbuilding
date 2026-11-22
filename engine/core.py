@@ -14,6 +14,8 @@ Scope (stated, not hidden):
 """
 import json, os, random, re, collections, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+IVAL = float(os.environ.get('IVAL', '0.4'))   # turns the fastest opponent is slowed per answer we spend on them (0 = old model)
+ICAP = 1.2; IQ = 0.5                           # max total delay per game; chance per opp round a threat worth answering appears
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import decklist as DL
 U, IDX = DL.universe()
@@ -58,7 +60,7 @@ class Game:
         s.cmd_out_T = rng.choice([3, 4, 5, 6]) if rng.random() < s.prof['cmd'] else 99
         s.wipe_T = rng.choice([5, 6, 7]) if rng.random() < s.prof['wipe'] else 99
         s.eng_T = rng.choice([4, 5, 6, 7]) if rng.random() < s.prof['engine'] else 99
-        s.stop_p = s.prof['stop']; s.stats = collections.Counter()
+        s.stop_p = s.prof['stop']; s.stats = collections.Counter(); s.delay = 0.0
         s.mulligan()
         mod.setup(s)
 
@@ -108,7 +110,11 @@ class Game:
         out = []
         for p in s.bf:
             if p.tapped: continue
-            if 'land' in p.tags: out.append([p, s.land_colours(p.name), 1])
+            if 'land' in p.tags:
+                if not p.token and 'Land' not in card(p.name)['type'] and s.is_cre(p.name):
+                    if p.sick: continue                      # creature-land (Ashaya Forest) still summoning sick
+                    pr = s.producer(p.name); out.append([p, {'G'} | (pr[0] if pr else set()), max(1, pr[1] if pr else 1)])
+                else: out.append([p, s.land_colours(p.name), 1])
             elif 'treasure' in p.tags: out.append([p, set(s.ci), 1])
             else:
                 if p.name == 'Mox Opal' and sum(1 for q in s.bf if 'Artifact' in (card(q.name)['type'] if not q.token else '') or 'artifact' in q.tags) < 3: continue
@@ -279,6 +285,26 @@ class Game:
         if s.T + 1 == s.eng_T:
             tgt = s.mod.engine_target(s)
             if tgt and not s.try_protect('target'): s.leave(tgt); s.stats['engine_removed'] += 1
+        s.interact()
+    REMOVAL = re.compile(r'(destroy|exile) target (creature|artifact|enchantment|permanent|nonland|planeswalker)|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)', re.I)
+    def interact(s):
+        """Spend leftover mana on an opponent's threat: each answer slows the fastest opponent by IVAL turns (capped)."""
+        if not IVAL or s.prof['wipe'] == 0 or s.T < 3 or s.delay >= ICAP or s.rng.random() > IQ: return
+        opts = []
+        for c in s.hand:
+            u = card(c); t = s.text(c)
+            if 'Instant' not in u['type'] or not s.REMOVAL.search(t): continue
+            if re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I): continue
+            free = 'rather than pay' in t
+            if not (free or s.pool_left >= u['mv']): continue
+            ctr = bool(re.search(r'counter target', t, re.I))
+            if ctr and sum(1 for x in s.hand if 'Instant' in card(x)['type'] and s.PROTECT.search(s.text(x))) < 2: continue   # keep the last counter as protection
+            opts.append((ctr, u['mv'], c, free))
+        if not opts: return
+        ctr, mv, c, free = min(opts)
+        s.hand.remove(c); s.gy.append(c)
+        if not free: s.pool_left -= int(mv)
+        s.delay = min(ICAP, s.delay + IVAL); s.stats['answers'] += 1
     def is_cre_perm(s, p): return 'creature' in p.tags or (not p.token and s.is_cre(p.name)) or 'animated' in p.tags
     def blockers(s):
         if not s.prof['block']: return 0
@@ -289,22 +315,34 @@ def _int(x):
     except Exception: return 0
 
 def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14):
-    rng = random.Random(seed); K = collections.Counter(); ST = collections.Counter()
+    rng = random.Random(seed); K = collections.Counter(); ST = collections.Counter(); pw = 0.0
     for _ in range(N):
         g = Game(deck, cmd, mod, random.Random(rng.random()), mode, maxT)
-        K[g.run()] += 1; ST.update(g.stats)
-    return {t: v / N for t, v in K.items()}, {k: v / N for k, v in ST.items()}
+        t = g.run(); K[t] += 1; ST.update(g.stats)
+        if t < 99: pw += _pwin(t, g.delay)
+    R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1)
+    return R, {k: v / N for k, v in ST.items()}
+
+class KDist(dict): pw = None
+def _tab():
+    global _TAB
+    if _TAB is None:
+        sys.path.insert(0, os.path.join(HERE, 'oneoff_wakanda')); import opp_sim as O
+        D = O.dists(8000, seed=7); _TAB = collections.Counter(min(a, b, c) for a, b, c in zip(*D.values()))
+    return _TAB
+def _pwin(t, d=0.0):
+    """P(we kill on turn t before the fastest opponent), opponents slowed by d turns (linear between whole shifts)."""
+    tab = _tab(); n = sum(tab.values()); lo = int(d); f = d - lo
+    def at(sh): return sum(v for k, v in tab.items() if k + sh > t) / n + 0.5 * tab.get(t - sh, 0) / n
+    return (1 - f) * at(lo) + f * at(lo + 1)
 
 def cum(K, t): return round(100 * sum(v for k, v in K.items() if k <= t), 1)
 
 _TAB = None
 def podwin(K, shift=0):
     """Chance we win before the fastest opponent in the assumed pod (opp_sim models), ties split."""
-    global _TAB
-    if _TAB is None:
-        sys.path.insert(0, os.path.join(HERE, 'oneoff_wakanda')); import opp_sim as O
-        D = O.dists(8000, seed=7); _TAB = collections.Counter(min(a, b, c) for a, b, c in zip(*D.values()))
-    n = sum(_TAB.values()); tab = {t + shift: v / n for t, v in _TAB.items()}
+    if shift == 0 and getattr(K, 'pw', None) is not None: return K.pw
+    _tab(); n = sum(_TAB.values()); tab = {t + shift: v / n for t, v in _TAB.items()}
     gt = lambda t: sum(v for k, v in tab.items() if k > t); eq = lambda t: tab.get(t, 0)
     return round(100 * sum(p * (gt(t) + 0.5 * eq(t)) for t, p in K.items() if t < 99), 1)
 
