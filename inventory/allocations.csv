@@ -170,7 +170,7 @@ Arcum,"Urza, Lord High Artificer",1,have
 Arcum,Voltaic Servant,1,have
 Arcum,Whir of Invention,1,have
 Arcum,Whirler Rogue,1,batch 2 print
-Winota,Aether Vial,1,have
+Winota,Alseid of Life's Bounty,1,batch 2 print
 Winota,Ancient Tomb,1,have
 Winota,Angrath's Marauders,1,have
 Winota,Archivist of Oghma,1,have
@@ -204,7 +204,6 @@ Winota,Gingerbrute,1,have
 Winota,Giver of Runes,1,have
 Winota,Goblin Rabblemaster,1,batch 2 print
 Winota,Grand Abolisher,1,have
-Winota,"Greymond, Avacyn's Stalwart",1,have
 Winota,Hope of Ghirapur,1,batch 2 print
 Winota,Howlsquad Heavy,1,have
 Winota,Inspiring Vantage,1,have
@@ -232,15 +231,13 @@ Winota,Path to Exile,1,have
 Winota,"Phelia, Exuberant Shepherd",1,have
 Winota,Phyrexian Walker,1,have
 Winota,Plains,1,have
-Winota,Plains,3,buy basic
+Winota,Plains,5,buy basic
 Winota,Plateau,1,have
-Winota,Professional Face-Breaker,1,have
 Winota,Pyroblast,1,have
 Winota,"Quicksilver, Brash Blur",1,have
 Winota,"Ragavan, Nimble Pilferer",1,have
 Winota,Ranger-Captain of Eos,1,have
 Winota,"Raph & Leo, Sibling Rivals",1,have
-Winota,Recruiter of the Guard,1,have
 Winota,Redirect Lightning,1,have
 Winota,"Rograkh, Son of Rohgahh",1,batch 2 print
 Winota,Sacred Foundry,1,have
@@ -252,6 +249,7 @@ Winota,"Skrelv, Defector Mite",1,have
 Winota,"Sokenzan, Crucible of Defiance",1,have
 Winota,Sol Ring,1,have
 Winota,Solitude,1,have
+Winota,Soulless Jailer,1,have
 Winota,Spectator Seating,1,have
 Winota,Springleaf Drum,1,have
 Winota,Sunbaked Canyon,1,have
@@ -268,7 +266,7 @@ Winota,Windswept Heath,1,have
 Winota,"Winota, Joiner of Forces",1,have
 Winota,"Yuffie, Materia Hunter",1,have
 Landfall (Aesi),"Aesi, Tyrant of Gyre Strait",1,batch 2 print
-Landfall (Aesi),Ancient Greenwarden,1,batch 2 print
+Landfall (Aesi),Arcane Signet,1,have
 Landfall (Aesi),Ash Barrens,1,have
 Landfall (Aesi),"Ashaya, Soul of the Wild",1,have
 Landfall (Aesi),Augur of Autumn,1,have
@@ -291,6 +289,7 @@ Landfall (Aesi),Dreamroot Cascade,1,have
 Landfall (Aesi),Dryad Arbor,1,have
 Landfall (Aesi),Dryad of the Ilysian Grove,1,batch 2 print
 Landfall (Aesi),Elvish Reclaimer,1,have
+Landfall (Aesi),Entish Restoration,1,batch 2 print
 Landfall (Aesi),Eternal Witness,1,have
 Landfall (Aesi),Evolving Wilds,1,have
 Landfall (Aesi),Exploration,1,batch 2 print
@@ -307,17 +306,14 @@ Landfall (Aesi),Growth Spiral,1,have
 Landfall (Aesi),Harrow,1,batch 2 print
 Landfall (Aesi),Heroic Intervention,1,have
 Landfall (Aesi),Hinterland Harbor,1,have
-Landfall (Aesi),Hydroid Krasis,1,batch 2 print
-Landfall (Aesi),Into the Flood Maw,1,have
-Landfall (Aesi),Island,3,buy basic
+Landfall (Aesi),Island,4,buy basic
 Landfall (Aesi),Kodama's Reach,1,batch 2 print
-Landfall (Aesi),Lightning Greaves,1,have
 Landfall (Aesi),Lotus Cobra,1,have
 Landfall (Aesi),"Lumra, Bellow of the Woods",1,have
 Landfall (Aesi),Lórien Revealed,1,have
+Landfall (Aesi),Manglehorn,1,batch 2 print
 Landfall (Aesi),Mistrise Village,1,have
 Landfall (Aesi),Misty Rainforest,1,have
-Landfall (Aesi),Mystic Confluence,1,have
 Landfall (Aesi),Natural Order,1,have
 Landfall (Aesi),"Nissa, Resurgent Animist",1,have
 Landfall (Aesi),Oracle of Mul Daya,1,batch 2 print
@@ -331,12 +327,14 @@ Landfall (Aesi),Ramunap Excavator,1,batch 2 print
 Landfall (Aesi),Reclamation Sage,1,have
 Landfall (Aesi),Rejuvenating Springs,1,have
 Landfall (Aesi),Reliquary Tower,1,batch 2 print
-Landfall (Aesi),Retreat to Coralhelm,1,batch 2 print
 Landfall (Aesi),Roiling Regrowth,1,batch 2 print
 Landfall (Aesi),Sakura-Tribe Elder,1,batch 2 print
 Landfall (Aesi),Scalding Tarn,1,have
+Landfall (Aesi),Scourge of Fleets,1,batch 2 print
 Landfall (Aesi),Scute Swarm,1,have
+Landfall (Aesi),Search for Tomorrow,1,batch 2 print
 Landfall (Aesi),Shifting Woodland,1,have
+Landfall (Aesi),Simic Charm,1,batch 2 print
 Landfall (Aesi),Simic Growth Chamber,1,batch 2 print
 Landfall (Aesi),Simic Signet,1,batch 2 print
 Landfall (Aesi),Sink into Stupor // Soporific Springs,1,have
@@ -348,7 +346,6 @@ Landfall (Aesi),Stone-Seeder Hierophant,1,have
 Landfall (Aesi),Swan Song,1,have
 Landfall (Aesi),Sylvan Library,1,have
 Landfall (Aesi),"Tatyova, Benthic Druid",1,batch 2 print
-Landfall (Aesi),"Tatyova, Steward of Tides",1,batch 2 print
 Landfall (Aesi),Terramorphic Expanse,1,have
 Landfall (Aesi),Three Visits,1,batch 2 print
 Landfall (Aesi),Tireless Provisioner,1,have
@@ -363,13 +360,12 @@ Landfall (Aesi),Wooded Foothills,1,have
 Landfall (Aesi),"Yavimaya, Cradle of Growth",1,have
 Vivi,Aetherflux Reservoir,1,batch 2 print
 Vivi,An Offer You Can't Refuse,1,have
-Vivi,Arcane Denial,1,batch 2 print
 Vivi,Arcane Signet,1,have
 Vivi,Archmage Emeritus,1,batch 2 print
 Vivi,Arid Mesa,1,have
 Vivi,Big Score,1,batch 2 print
-Vivi,"Birgi, God of Storytelling // Harnfel, Horn of Bounty",1,batch 2 print
 Vivi,Bloodstained Mire,1,have
+Vivi,Borne Upon a Wind,1,batch 2 print
 Vivi,Brainstorm,1,batch 2 print
 Vivi,Cascade Bluffs,1,batch 2 print
 Vivi,Cathartic Reunion,1,have
@@ -378,7 +374,6 @@ Vivi,City of Brass,1,batch 2 print
 Vivi,Command Tower,1,have
 Vivi,Consider,1,batch 2 print
 Vivi,Coruscation Mage,1,batch 2 print
-Vivi,Counterspell,1,batch 2 print
 Vivi,Curiosity,1,batch 2 print
 Vivi,Deflecting Swat,1,have
 Vivi,Desperate Ritual,1,batch 2 print
@@ -389,6 +384,7 @@ Vivi,Fellwar Stone,1,have
 Vivi,Fiery Islet,1,batch 2 print
 Vivi,Flooded Strand,1,have
 Vivi,Flusterstorm,1,have
+Vivi,Force of Negation,1,batch 2 print
 Vivi,Frantic Search,1,batch 2 print
 Vivi,Gamble,1,have
 Vivi,Gitaxian Probe,1,batch 2 print
@@ -403,6 +399,7 @@ Vivi,Lightning Bolt,1,have
 Vivi,Lotus Petal,1,have
 Vivi,Mana Confluence,1,have
 Vivi,Mana Drain,1,batch 2 print
+Vivi,Mana Geyser,1,batch 2 print
 Vivi,Mana Vault,1,have
 Vivi,Merchant Scroll,1,batch 2 print
 Vivi,Mishra's Bauble,1,batch 2 print
@@ -420,10 +417,8 @@ Vivi,Paradise Mantle,1,batch 2 print
 Vivi,Past in Flames,1,batch 2 print
 Vivi,Polluted Delta,1,have
 Vivi,Ponder,1,batch 2 print
-Vivi,Pongify,1,batch 2 print
 Vivi,Preordain,1,have
 Vivi,Pyretic Ritual,1,batch 2 print
-Vivi,Rapid Hybridization,1,have
 Vivi,Rite of Flame,1,have
 Vivi,Riverpyre Verge,1,batch 2 print
 Vivi,Rogue's Passage,1,batch 2 print
@@ -440,14 +435,16 @@ Vivi,Steam Vents,1,have
 Vivi,Stormcarved Coast,1,have
 Vivi,Strike It Rich,1,batch 2 print
 Vivi,Sulfur Falls,1,have
-Vivi,Swan Song,1,have
 Vivi,Swiftfoot Boots,1,batch 2 print
 Vivi,Talisman of Creativity,1,have
 Vivi,Tandem Lookout,1,batch 2 print
+Vivi,Thought Vessel,1,have
 Vivi,Thundering Falls,1,have
 Vivi,Training Center,1,have
 Vivi,Treasure Cruise,1,batch 2 print
+Vivi,Twisted Image,1,batch 2 print
 Vivi,Urza's Bauble,1,batch 2 print
+Vivi,Vandalblast,1,batch 2 print
 Vivi,"Veyran, Voice of Duality",1,batch 2 print
 Vivi,Vivi Ornitier,1,batch 2 print
 Vivi,Volcanic Island,1,have

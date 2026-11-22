@@ -288,6 +288,7 @@ class Game:
             if 'Instant' not in card(c)['type']: continue
             swap = bool(s.SWAP.search(t)) and 'target spell' in t
             if not (s.PROTECT.search(t) or swap): continue
+            if HOSER.search(t): continue                    # a blue-only counter is not general protection
             if swap and kind == 'wipe': continue            # redirect spells do nothing to a wrath
             free = 'without paying its mana cost' in t and not s.cmd_zone or 'rather than pay' in t
             if not (free or s.pool_left >= card(c)['mv']): continue
