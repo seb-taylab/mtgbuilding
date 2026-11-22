@@ -1,6 +1,6 @@
 """Generic pilot: land drops, commander, priority casting, generic ramp/draw spells, simple combat."""
 import re
-from core import card, pips, Perm
+from core import card, pips, Perm, ctl
 
 WORD = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 
@@ -31,6 +31,7 @@ class Base:
     def priority(s, g, c):
         u = card(c); t = u['type']
         if c in s.HOLD: return None
+        if g.T < 3 and 'Sorcery' in t and ctl(c)[0]: return None      # no target worth a removal spell yet
         if 'Instant' in t and g.PROTECT.search(g.text(c)): return None
         if s.is_ramp(g, c): return 90 - u['mv']
         if s.draw_n(g, c): return 60
@@ -103,7 +104,7 @@ class Base:
         u = card(c); t = u['type']
         if any(x in t for x in ('Creature', 'Artifact', 'Enchantment', 'Planeswalker', 'Battle')) and 'Instant' not in t and 'Sorcery' not in t:
             g.enter(c); return
-        txt = g.text(c)
+        txt = g.text(c); g.control_shot(c)
         m = re.search(r'search your library for (up to )?(a|one|two|three)? ?(basic )?land cards?', txt, re.I)
         if m and 'onto the battlefield' in txt:
             n = WORD.get((m.group(2) or 'a').lower(), 1)

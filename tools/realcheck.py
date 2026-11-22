@@ -9,8 +9,7 @@ deck, modname = sys.argv[1:3]; N = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 mod = importlib.import_module(modname); D, cmd = core.load(deck)
 K, ST = core.run(D, cmd, mod.MOD, N, 31337, 'pod', trace=True)
 mu = collections.Counter(g[2] for g in K.games); ol = collections.Counter(g[3] for g in K.games)
-tab = core._tab(); n = sum(sum(c.values()) for c in tab.values()); opp = []
-for k, c in tab.items(): opp += [k] * sum(c.values())
+opp = [a for a, b, c in core._tab()]
 import random; r = random.Random(5); ends = sorted(min(g[0], r.choice(opp)) for g in K.games)
 print(deck, 'lands in deck', sum(1 for c in D if 'Land' in core.card(c)['type']))
 print('  keep 7 / one mulligan / two:', [round(100 * mu[i] / N) for i in range(3)], '(real 64 / 24 / 12)')
