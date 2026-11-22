@@ -44,7 +44,7 @@ import math
 NC = int(os.environ.get('NC', '6000')); MODE = os.environ.get('MODE', 'mix')
 def games(d, N, seed):
     K, _ = mod.run.__globals__['core'].run(d, CMD, mod.MOD, N, seed, MODE, trace=True)
-    return [100.0 * (t <= 8) + 50.0 * w for t, w, _, _ in K.games], K
+    return [100.0 * (t <= 8) + 50.0 * w for t, w, *_ in K.games], K
 def diff(base, d, N, seed):
     x, _ = games(d, N, seed); dd = [b - a for a, b in zip(base, x)]; m = sum(dd) / N
     se = math.sqrt(sum((v - m) ** 2 for v in dd) / (N - 1) / N); return m, se
