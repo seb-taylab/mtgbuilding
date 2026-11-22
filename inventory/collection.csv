@@ -14,7 +14,7 @@ Allosaurus Shepherd,0,1,0,
 Alseid of Life's Bounty,0,0,1,batch 2 final
 Altar of the Brood,0,1,0,
 Amulet of Vigor,0,1,0,
-An Offer You Can't Refuse,0,2,0,
+An Offer You Can't Refuse,0,2,1,
 Ancestral Communion,1,0,0,precon: Wakanda Forever
 Ancient Den,0,1,0,
 Ancient Greenwarden,0,0,0,batch 2 final v2
@@ -225,7 +225,7 @@ Dreamroot Cascade,0,1,0,
 Dross Scorpion,0,1,0,
 Drowned Catacomb,0,1,0,
 Dryad Arbor,0,1,0,
-Dryad of the Ilysian Grove,0,0,1,batch 2 final v2
+Dryad of the Ilysian Grove,0,0,0,batch 2 final v2
 Dusk Urchins,1,0,0,precon: Blight Curse
 Duskwatch Recruiter // Krallenhorde Howler,0,1,0,
 Dwarven Armorer,0,1,0,
@@ -566,6 +566,7 @@ Nature's Lore,1,0,0,precon: Wakanda Forever
 Nature's Rhythm,0,1,0,
 Necroskitter,1,0,0,precon: Blight Curse
 Needleverge Pathway // Pillarverge Pathway,0,1,0,
+Negate,0,0,1,batch 2 final
 Nest of Scarabs,0,0,0,batch 2 final
 Nesting Grounds,1,0,0,precon: Blight Curse
 Nettlecyst,0,1,0,
@@ -752,7 +753,7 @@ Simic Signet,0,0,1,batch 2 final
 Simulacrum Synthesizer,0,1,0,
 Sinister Gnarlbark,1,0,0,precon: Blight Curse
 Sink into Stupor // Soporific Springs,1,2,0,
-Six,0,0,1,batch 2 final v2
+Six,0,0,0,batch 2 final v2
 Skateboard,0,1,0,
 Skinrender,1,0,0,precon: Blight Curse
 "Skrelv, Defector Mite",0,1,0,
@@ -915,6 +916,7 @@ Universal Automaton,0,1,0,
 Unlicensed Hearse,0,1,0,
 Untimely Malfunction,0,1,0,
 Unwinding Clock,0,2,0,
+Urban Evolution,0,0,1,batch 2 final
 "Uro, Titan of Nature's Wrath",0,0,1,batch 2 final v2
 Urza's Bauble,0,0,1,batch 2 final
 Urza's Cave,0,1,0,

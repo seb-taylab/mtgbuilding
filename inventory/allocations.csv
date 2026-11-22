@@ -266,6 +266,7 @@ Winota,Windswept Heath,1,have
 Winota,"Winota, Joiner of Forces",1,have
 Winota,"Yuffie, Materia Hunter",1,have
 Landfall (Aesi),"Aesi, Tyrant of Gyre Strait",1,batch 2 print
+Landfall (Aesi),An Offer You Can't Refuse,1,batch 2 print
 Landfall (Aesi),Arcane Signet,1,have
 Landfall (Aesi),Ash Barrens,1,have
 Landfall (Aesi),"Ashaya, Soul of the Wild",1,have
@@ -273,6 +274,7 @@ Landfall (Aesi),Augur of Autumn,1,have
 Landfall (Aesi),Avenger of Zendikar,1,batch 2 print
 Landfall (Aesi),"Azusa, Lost but Seeking",1,batch 2 print
 Landfall (Aesi),Beast Within,1,have
+Landfall (Aesi),Birds of Paradise,1,have
 Landfall (Aesi),"Boseiju, Who Endures",1,have
 Landfall (Aesi),Botanical Sanctum,1,have
 Landfall (Aesi),Breeding Pool,1,have
@@ -287,7 +289,6 @@ Landfall (Aesi),Crucible of Worlds,1,batch 2 print
 Landfall (Aesi),Cultivate,1,have
 Landfall (Aesi),Dreamroot Cascade,1,have
 Landfall (Aesi),Dryad Arbor,1,have
-Landfall (Aesi),Dryad of the Ilysian Grove,1,batch 2 print
 Landfall (Aesi),Elvish Reclaimer,1,have
 Landfall (Aesi),Entish Restoration,1,batch 2 print
 Landfall (Aesi),Eternal Witness,1,have
@@ -306,7 +307,7 @@ Landfall (Aesi),Growth Spiral,1,have
 Landfall (Aesi),Harrow,1,batch 2 print
 Landfall (Aesi),Heroic Intervention,1,have
 Landfall (Aesi),Hinterland Harbor,1,have
-Landfall (Aesi),Island,4,buy basic
+Landfall (Aesi),Island,5,buy basic
 Landfall (Aesi),Kodama's Reach,1,batch 2 print
 Landfall (Aesi),Lotus Cobra,1,have
 Landfall (Aesi),"Lumra, Bellow of the Woods",1,have
@@ -315,6 +316,7 @@ Landfall (Aesi),Manglehorn,1,batch 2 print
 Landfall (Aesi),Mistrise Village,1,have
 Landfall (Aesi),Misty Rainforest,1,have
 Landfall (Aesi),Natural Order,1,have
+Landfall (Aesi),Negate,1,batch 2 print
 Landfall (Aesi),"Nissa, Resurgent Animist",1,have
 Landfall (Aesi),Oracle of Mul Daya,1,batch 2 print
 Landfall (Aesi),"Otawara, Soaring City",1,have
@@ -338,19 +340,16 @@ Landfall (Aesi),Simic Charm,1,batch 2 print
 Landfall (Aesi),Simic Growth Chamber,1,batch 2 print
 Landfall (Aesi),Simic Signet,1,batch 2 print
 Landfall (Aesi),Sink into Stupor // Soporific Springs,1,have
-Landfall (Aesi),Six,1,batch 2 print
 Landfall (Aesi),Sol Ring,1,have
-Landfall (Aesi),Sowing Mycospawn,1,have
 Landfall (Aesi),Splendid Reclamation,1,batch 2 print
-Landfall (Aesi),Stone-Seeder Hierophant,1,have
 Landfall (Aesi),Swan Song,1,have
 Landfall (Aesi),Sylvan Library,1,have
 Landfall (Aesi),"Tatyova, Benthic Druid",1,batch 2 print
 Landfall (Aesi),Terramorphic Expanse,1,have
 Landfall (Aesi),Three Visits,1,batch 2 print
 Landfall (Aesi),Tireless Provisioner,1,have
-Landfall (Aesi),Tireless Tracker,1,have
 Landfall (Aesi),Tropical Island,1,have
+Landfall (Aesi),Urban Evolution,1,batch 2 print
 Landfall (Aesi),"Uro, Titan of Nature's Wrath",1,batch 2 print
 Landfall (Aesi),Veil of Summer,1,have
 Landfall (Aesi),Verdant Catacombs,1,have
