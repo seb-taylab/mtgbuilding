@@ -324,13 +324,14 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
     for _ in range(N):
         g = Game(deck, cmd, mod, random.Random(rng.random()), mode, maxT)
         t = g.run(); K[t] += 1; ST.update(g.stats)
-        w = _pwin(t, g.delay) if t < 99 else 0.0
+        w = _pwin(max(t, FLOOR), g.delay) if t < 99 else 0.0
         pw += w
         if trace: G.append((t, w, g.stats.get('mull', 0), g.stats.get('open_lands', 0)))
     R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1); R.games = G
     return R, {k: v / N for k, v in ST.items()}
 
 class KDist(dict): pw = None; games = None
+FLOOR = int(os.environ.get('FLOOR', '6'))   # house rule: everybody plays a turn 6 - earlier kills are held back to turn 6
 SEAT = os.environ.get('SEAT', 'avg')   # avg = random seat (default) | first = we always act before a tied opponent | last = always after
 def _tab():
     """Fastest-opponent kill turn -> {how many opponents kill on that same turn: games}. Seat order decides same-turn races."""
@@ -362,7 +363,7 @@ _TAB = None
 def podwin(K, shift=0, seat=None):
     """Chance we win before the fastest opponent in the assumed pod (opp_sim models); same-turn races go by seat order."""
     if shift == 0 and seat is None and getattr(K, 'pw', None) is not None: return K.pw
-    return round(100 * sum(p * _pwin(t, shift, seat) for t, p in K.items() if t < 99), 1)
+    return round(100 * sum(p * _pwin(max(t, FLOOR), shift, seat) for t, p in K.items() if t < 99), 1)
 
 def load(deckname):
     L = DL.load(deckname); cmd = next(n for q, n, c in L if c)
