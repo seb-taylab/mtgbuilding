@@ -1,0 +1,177 @@
+"""Landfall (Aesi, Tyrant of Gyre Strait) model.
+Engine: extra land drops (Aesi, Exploration, Azusa, Dryad, Oracle, Burgeoning) + fetchlands (2 landfalls each) + land recursion
+(Ramunap / Crucible / Conduit replay fetches; Lumra, Splendid Reclamation, World Shaper return lands).
+Payoffs modelled: Aesi / Tatyova Benthic Druid draws, Lotus Cobra mana, Tireless Provisioner treasure,
+Scute Swarm (copies at 6+ lands), Avenger plants, Rampaging Baloths, Field of the Dead, Tatyova Steward land creatures,
+Craterhoof (cast only when it kills or the board is wide). Tutors (Natural Order, GSZ, Finale) fetch Craterhoof or Avenger.
+Not modelled: Retreat to Coralhelm scry/untap, opponents' life gain, our own life total."""
+import re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import core
+from core import card
+from base import Base
+
+TUTOR = {'Natural Order', "Green Sun's Zenith", 'Finale of Devastation', 'Eldritch Evolution'}
+RECUR = {'Ramunap Excavator', 'Crucible of Worlds', 'Conduit of Worlds'}
+FETCH = re.compile(r'Sacrifice [^:]*: Search your library for', re.I)
+
+class Landfall(Base):
+    KEY = ['Craterhoof Behemoth', 'Avenger of Zendikar', 'Scute Swarm', 'Exploration', 'Azusa, Lost but Seeking', 'Tatyova, Steward of Tides']
+    HOLD = {'Craterhoof Behemoth'}
+    def extra_drops(s, g):
+        e = 0
+        for p in g.bf:
+            e += {'Aesi, Tyrant of Gyre Strait': 1, 'Exploration': 1, 'Azusa, Lost but Seeking': 2, 'Dryad of the Ilysian Grove': 1,
+                  'Oracle of Mul Daya': 1, 'Mina and Denn, Wildborn': 1, 'Tatyova, Benthic Druid': 0}.get(p.name, 0)
+        return e
+    def land_drops(s, g):
+        allowed = 1 + s.extra_drops(g)
+        while g.drops_used < allowed:
+            if any(p.name == 'Oracle of Mul Daya' for p in g.bf) and g.lib and g.is_land(g.lib[0]):
+                g.hand.insert(0, g.lib.pop(0))
+            lands = [c for c in g.hand if g.is_land(c)]
+            if lands:
+                lands.sort(key=lambda c: (not FETCH.search(g.text(c)), bool(re.search('enters tapped', g.text(c)))))
+                g.drops_used += 1; g.play_land(lands[0]); continue
+            fet = [c for c in g.gy if g.is_land(c) and FETCH.search(g.text(c))]
+            if fet and any(p.name in RECUR for p in g.bf):
+                c = fet[0]; g.gy.remove(c); g.hand.append(c); g.drops_used += 1; g.play_land(c); continue
+            break
+    def hoof_lethal(s, g, extra_creatures=0):
+        cre = [p for p in g.bf if g.is_cre_perm(p)]
+        X = len(cre) + 1 + extra_creatures
+        atk = [p for p in cre if not p.sick]
+        dmg = sum(max(0, s.pw(p)) + X for p in atk) + 5 + X
+        need = sum(g.life[k] for k in g.alive())
+        k = g.blockers()   # blockers die to trample; lose only their toughness (~2 each)
+        return dmg - 2 * k >= need, X
+    def pw(s, p):
+        if 'plant' in p.tags: return p.p + p.ctr + p.tmp
+        if p.name == 'Lumra, Bellow of the Woods' and not p.token: return p.p + p.tmp
+        return p.p + p.ctr + p.tmp
+    def priority(s, g, c):
+        if c == 'Craterhoof Behemoth':
+            ok, X = s.hoof_lethal(g)
+            return 200 if ok or X >= 8 else None
+        if c in TUTOR:
+            ok, X = s.hoof_lethal(g)
+            if 'Craterhoof Behemoth' in g.lib and (ok or X >= 8): return 190
+            if 'Avenger of Zendikar' in g.lib and g.n_lands() >= 6: return 70
+            return None
+        if c in ('Exploration', 'Burgeoning', 'Azusa, Lost but Seeking', 'Dryad of the Ilysian Grove', 'Oracle of Mul Daya', 'Lotus Cobra'): return 95
+        if c in ('Scute Swarm', 'Avenger of Zendikar', 'Rampaging Baloths', 'Tireless Provisioner', 'Tatyova, Steward of Tides', 'Tatyova, Benthic Druid'): return 75
+        if c in ('Splendid Reclamation', 'World Shaper', 'Lumra, Bellow of the Woods', 'Six'):
+            return 72 if sum(1 for x in g.gy if g.is_land(x)) >= 3 else 30
+        return super().priority(g, c)
+    def cost(s, g, c):
+        if c in ('Green Sun\'s Zenith', 'Finale of Devastation'):
+            return card(c)['cost'], 8 if 'Craterhoof Behemoth' in g.lib and s.hoof_lethal(g)[0] else 7
+        return super().cost(g, c)
+    def resolve(s, g, c):
+        if c in TUTOR:
+            tgt = 'Craterhoof Behemoth' if 'Craterhoof Behemoth' in g.lib and s.hoof_lethal(g)[0] or 'Avenger of Zendikar' not in g.lib else 'Avenger of Zendikar'
+            if c == 'Eldritch Evolution':
+                fod = next((p for p in g.bf if p.token and g.is_cre_perm(p)), None)
+                if fod: g.sacrifice(fod)
+            if tgt in g.lib: g.lib.remove(tgt); g.enter(tgt)
+            g.gy.append(c); return
+        if c == 'Growth Spiral': g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.gy.append(c); return
+        if c == 'Harrow':
+            l = next((p for p in g.bf if 'land' in p.tags and p.tapped), None)
+            if l: g.sacrifice(l)
+            g.put_lands(2, tapped=False); g.gy.append(c); return
+        if c == 'Three Visits': g.put_lands(1, tapped=False); g.gy.append(c); return
+        if c == 'Splendid Reclamation' or c == 'World Shaper' and False:
+            for x in [x for x in g.gy if g.is_land(x)]:
+                g.gy.remove(x); p = g.enter(x, sick=False, tags=('land',)); p.tapped = True; g.landfall(p)
+            g.gy.append(c); return
+        if c == 'Genesis Wave':
+            for _ in range(min(6, g.avail())):
+                if not g.lib: break
+                x = g.lib.pop(0)
+                if g.is_land(x): p = g.enter(x, sick=False, tags=('land',)); g.landfall(p)
+                elif card(x)['mv'] <= 6 and 'Instant' not in card(x)['type'] and 'Sorcery' not in card(x)['type']: g.enter(x)
+                else: g.gy.append(x)
+            g.gy.append(c); return
+        super().resolve(g, c)
+    # -------- triggers --------
+    def on_enter(s, g, p):
+        n = p.name
+        if n == 'Avenger of Zendikar':
+            for _ in range(g.n_lands()): g.enter('Plant', token=True, p=0, t=1, tags=('creature', 'plant'))
+        elif n == 'Craterhoof Behemoth':
+            X = sum(1 for q in g.bf if g.is_cre_perm(q))
+            for q in g.bf:
+                if g.is_cre_perm(q): q.tmp += X
+            p.sick = False; g.stats['hoof'] += 1
+        elif n == 'Sakura-Tribe Elder':
+            g.sacrifice(p); g.put_lands(1, tapped=True)
+        elif n == 'Lumra, Bellow of the Woods':
+            for _ in range(4):
+                if g.lib: g.gy.append(g.lib.pop(0))
+            for x in [x for x in g.gy if g.is_land(x)]:
+                g.gy.remove(x); q = g.enter(x, sick=False, tags=('land',)); q.tapped = True; g.landfall(q)
+        elif n == 'Uro, Titan of Nature\'s Wrath':
+            g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.sacrifice(p)
+        elif n == 'Wood Elves': g.put_lands(1, tapped=False)
+        elif n == 'Tireless Tracker': pass
+        elif n in ('Eternal Witness', 'Coiling Oracle'): g.draw(1)
+        if 'Creature' in card(n)['type'] and n == 'Lumra, Bellow of the Woods': p.p = g.n_lands()
+    def on_land(s, g, land):
+        names = [p.name for p in list(g.bf)]
+        nl = g.n_lands()
+        if 'Aesi, Tyrant of Gyre Strait' in names: g.draw(1)
+        if 'Tatyova, Benthic Druid' in names: g.draw(1)
+        if 'Tireless Tracker' in names: g.make('clue')
+        for p in list(g.bf):
+            if p.name == 'Lotus Cobra': g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
+            elif p.name == 'Tireless Provisioner': g.make('treasure')
+            elif p.name == 'Rampaging Baloths': g.make((4, 4, ('Beast',)))
+            elif p.name == 'Field of the Dead' and len({q.name for q in g.bf if 'land' in q.tags}) >= 7: g.make((2, 2, ('Zombie',)))
+            elif p.name == 'Tatyova, Steward of Tides' and nl >= 7:
+                l = next((q for q in g.bf if 'land' in q.tags and 'animated' not in q.tags), None)
+                if l: l.tags |= {'animated', 'flying'}; l.p = 3; l.t = 3; l.sick = False
+            elif p.name == 'Scute Swarm' or ('scute' in p.tags):
+                if sum(1 for q in g.bf if q.name == 'Scute Swarm' or 'scute' in q.tags) > 400: continue
+                if nl >= 6: g.enter('Scute Swarm', token=True, p=1, t=1, tags=('creature', 'scute'))
+                else: g.make((1, 1, ('Insect',)))
+        for p in g.bf:
+            if 'plant' in p.tags and 'Avenger of Zendikar' in names: p.ctr += 1
+        if 'Tatyova, Steward of Tides' in names:
+            for q in g.bf:
+                if 'animated' in q.tags: q.tags.add('flying')
+    def on_token(s, g, p): pass
+    def end_step(s, g):
+        for p in [p for p in g.bf if 'temp' in p.tags]: g.leave(p)
+        if g.on('Burgeoning'):
+            for _ in range(3):
+                l = next((c for c in g.hand if g.is_land(c)), None)
+                if not l: break
+                g.play_land(l)
+    # -------- combat --------
+    def combat(s, g):
+        atk = [p for p in s.attackers(g) if p.name != 'Aesi, Tyrant of Gyre Strait' or g.T >= 9]
+        atk += [p for p in g.bf if 'animated' in p.tags and not p.tapped and p not in atk]
+        if not atk: return
+        hit, dmg = s.swing(g, atk, s.pw)
+        hoof = any(p.name == 'Craterhoof Behemoth' for p in g.bf)
+        if hoof:   # trample: blocked creatures still push damage past ~2 toughness
+            blocked = [p for p in atk if p not in hit]
+            dmg += sum(max(0, s.pw(p) - 2) for p in blocked)
+        cmd_part = sum(s.pw(p) for p in hit if p.name == g.cmd)
+        g.damage(cmd_part, cmd=True); g.damage(dmg - cmd_part)
+    def after_wipe(s, g): pass
+    def engine_target(s, g):
+        for n in ('Aesi, Tyrant of Gyre Strait', 'Avenger of Zendikar', 'Scute Swarm', 'Exploration', 'Azusa, Lost but Seeking'):
+            p = next((p for p in g.bf if p.name == n and not p.token), None)
+            if p: return p
+
+MOD = Landfall()
+def run(deck, cmd, N=4000, seed=1, mode='gold'): return core.run(deck, cmd, MOD, N, seed, mode)
+
+if __name__ == '__main__':
+    d, c = core.load(sys.argv[1] if len(sys.argv) > 1 else 'aesi_landfall_v3')
+    for mode in ('gold', 'disrupt', 'pod'):
+        K, ST = run(d, c, 3000, 11, mode)
+        print(mode, 'T8', core.cum(K, 8), 'T10', core.cum(K, 10), 'T12', core.cum(K, 12), 'podwin' if mode == 'pod' else '', core.podwin(K) if mode == 'pod' else '',
+              {k: round(v, 2) for k, v in ST.items()})

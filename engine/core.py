@@ -257,7 +257,9 @@ class Game:
         return 99
     def opponents_turns(s):
         if s.T + 1 == s.cmd_out_T and not s.cmd_zone:
-            if not s.try_protect('target'):
+            if any(p.name in ('Swiftfoot Boots', 'Lightning Greaves', 'Whispersilk Cloak') for p in s.bf) and s.rng.random() < .6:   # hexproof/shroud stops targeted removal, not edicts or bounce-all
+                s.stats['shielded'] += 1
+            elif not s.try_protect('target'):
                 p = next(p for p in s.bf if p.name == s.cmd); s.leave(p); s.stats['cmd_removed'] += 1
         if s.T + 1 == s.wipe_T:
             spirit = next((p for p in s.bf if p.name in ('Selfless Spirit',)), None)

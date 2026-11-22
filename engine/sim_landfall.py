@@ -123,6 +123,14 @@ class Landfall(Base):
         if 'Aesi, Tyrant of Gyre Strait' in names: g.draw(1)
         if 'Tatyova, Benthic Druid' in names: g.draw(1)
         if 'Tireless Tracker' in names: g.make('clue')
+        if g.T != getattr(g, 'lf_T', -1): g.lf_T = g.T; g.lf_n = 0
+        g.lf_n += 1
+        for p in list(g.bf):
+            if p.name == 'Nissa, Resurgent Animist':
+                g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
+                if g.lf_n <= 2: g.draw(1); g.stats['nissa_draw'] += 1
+            elif p.name == 'Stone-Seeder Hierophant' and not p.sick and g.lf_n <= 3:
+                g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
         for p in list(g.bf):
             if p.name == 'Lotus Cobra': g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
             elif p.name == 'Tireless Provisioner': g.make('treasure')
@@ -140,6 +148,8 @@ class Landfall(Base):
         if 'Tatyova, Steward of Tides' in names:
             for q in g.bf:
                 if 'animated' in q.tags: q.tags.add('flying')
+    def upkeep(s, g):
+        if g.on('Sylvan Library') and g.T <= 8: g.draw(1); g.stats['library'] += 1   # pay 4 life for one extra card while life is high
     def on_token(s, g, p): pass
     def end_step(s, g):
         for p in [p for p in g.bf if 'temp' in p.tags]: g.leave(p)
