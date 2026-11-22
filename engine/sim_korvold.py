@@ -239,6 +239,11 @@ class Korvold(Base):
         g.damage(dmg)
         if hit and g.on('Professional Face-Breaker'): s.make(g, 'treasure')
         if any(p.name == 'Goldspan Dragon' for p in atk): s.make(g, 'treasure')
+    def before_wipe(s, g):
+        """In response to a wrath: with a free sac outlet out, sacrifice every creature for Korvold cards / drain triggers."""
+        if not any(g.on(o) for o in OUTLET): return
+        for p in [p for p in g.bf if g.is_cre_perm(p) and 'indestructible' not in p.tags and p.name != KORV and p.name not in OUTLET]:
+            g.sacrifice(p); g.stats['sac_in_response'] += 1
     def engine_target(s, g):
         for n in (KORV, 'Pitiless Plunderer', 'Mayhem Devil', 'Academy Manufactor'):
             p = next((p for p in g.bf if p.name == n), None)

@@ -208,16 +208,29 @@ class Game:
 
     # ---------------- protection held up ----------------
     PROTECT = re.compile(r'Counter target|counter target spell|gain(s)? indestructible|protection from|phase out|hexproof|change the target', re.I)
-    def try_protect(s):
+    SINGLE = re.compile(r'(?<!any number of )target (creature|permanent|artifact)[^.]*you control', re.I)
+    SWAP = re.compile(r'choose new targets|change the target', re.I)
+    def try_protect(s, kind='any'):
+        """kind: 'wipe' (mass removal), 'target' (one-target removal), 'stop' (lethal answered).
+        Returns 'all' (fully stopped), 'one' (single-target protection used on a wipe: only the commander survives) or False."""
+        best = None
         for c in list(s.hand):
-            if 'Instant' not in card(c)['type'] or not s.PROTECT.search(s.text(c)): continue
-            free = 'without paying its mana cost' in s.text(c) and not s.cmd_zone or 'rather than pay' in s.text(c)
-            if free or s.pool_left >= card(c)['mv']:
-                s.hand.remove(c); s.gy.append(c)
-                if not free: s.pool_left -= int(card(c)['mv'])
-                s.stats['protected'] += 1
-                return True
-        return False
+            t = s.text(c)
+            if 'Instant' not in card(c)['type']: continue
+            swap = bool(s.SWAP.search(t)) and 'target spell' in t
+            if not (s.PROTECT.search(t) or swap): continue
+            if swap and kind == 'wipe': continue            # redirect spells do nothing to a wrath
+            free = 'without paying its mana cost' in t and not s.cmd_zone or 'rather than pay' in t
+            if not (free or s.pool_left >= card(c)['mv']): continue
+            single = bool(s.SINGLE.search(t)) and not re.search(r'counter target', t, re.I)
+            res = 'one' if (single and kind == 'wipe') else 'all'
+            if best is None or (res == 'all' and best[1] == 'one'): best = (c, res, free)
+        if not best: return False
+        c, res, free = best
+        s.hand.remove(c); s.gy.append(c)
+        if not free: s.pool_left -= int(card(c)['mv'])
+        s.stats['protected'] += 1
+        return res
 
     # ---------------- turn ----------------
     def cast_cmd_cost(s): return s.tax
@@ -233,7 +246,7 @@ class Game:
             before = [l for l in s.life]
             s.mod.combat(s)
             if s.dead():
-                if s.rng.random() < s.stop_p and not s.stop_used and not s.try_protect():
+                if s.rng.random() < s.stop_p and not s.stop_used and not s.try_protect('stop'):
                     s.stop_used = True; s.life = before; s.stats['lethal_stopped'] += 1
                 else: return s.T
             s.mod.main(s, second=True)
@@ -244,16 +257,24 @@ class Game:
         return 99
     def opponents_turns(s):
         if s.T + 1 == s.cmd_out_T and not s.cmd_zone:
-            if not s.try_protect():
+            if not s.try_protect('target'):
                 p = next(p for p in s.bf if p.name == s.cmd); s.leave(p); s.stats['cmd_removed'] += 1
         if s.T + 1 == s.wipe_T:
-            if not s.try_protect():
-                for p in [p for p in s.bf if s.is_cre_perm(p) and 'indestructible' not in p.tags]: s.leave(p)
-                s.stats['wiped'] += 1
-                s.mod.after_wipe(s)
+            spirit = next((p for p in s.bf if p.name in ('Selfless Spirit',)), None)
+            if spirit:                                    # sac it in response: everything else survives
+                s.leave(spirit); s.stats['protected'] += 1
+            else:
+                r = s.try_protect('wipe')
+                if r != 'all':
+                    hook = getattr(s.mod, 'before_wipe', None)
+                    if hook: hook(s)
+                    keep = s.mod.engine_target(s) if r == 'one' else None
+                    for p in [p for p in s.bf if s.is_cre_perm(p) and 'indestructible' not in p.tags and p is not keep]: s.leave(p)
+                    s.stats['wiped'] += 1
+                    s.mod.after_wipe(s)
         if s.T + 1 == s.eng_T:
             tgt = s.mod.engine_target(s)
-            if tgt and not s.try_protect(): s.leave(tgt); s.stats['engine_removed'] += 1
+            if tgt and not s.try_protect('target'): s.leave(tgt); s.stats['engine_removed'] += 1
     def is_cre_perm(s, p): return 'creature' in p.tags or (not p.token and s.is_cre(p.name)) or 'animated' in p.tags
     def blockers(s):
         if not s.prof['block']: return 0
