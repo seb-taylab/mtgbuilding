@@ -25,7 +25,8 @@ _CTL = {}
 # Assumptions from what each deck leans on; change here if the pod changes.
 PODW = dict(tax=(.3, .6, 1.0), one=(.5, .7, 1.0), tapped=(1.0, .6, .3), atk=(1.0, .5, .2), act=(1.0, .4, .2), art=(.2, .3, .4),
             edict=(.3, .6, .8), sweep=(1.0, .8, .4), hand=(1.0, 1.0, 1.0))
-MUSTP, MUST, MUSTLATE = 0.35, 2.0, 0.7   # chance a game has a threat that must be answered; turns the table speeds up if we can't / can only answer a turn late
+MUSTP, MUST, MUSTLATE = float(os.environ.get('MUSTP', '0.35')), float(os.environ.get('MUST', '2.0')), 0.7   # chance a game has a threat that must be answered; turns the table speeds up if we can't / can only answer a turn late
+HOLDMANA = int(os.environ.get('HOLDMANA', '0'))   # pilot policy: from turn 4, keep mana open for the cheapest instant answer in hand (0 = tap out)
 HOSER = re.compile(r'target (white|blue|black|red|green|multicolored|colorless) (spell|permanent|creature)|if it.s (white|blue|black|red|green)', re.I)
 SILENCE = re.compile(r"opponents can't cast spells this turn", re.I)
 def ctl(n):
@@ -386,8 +387,16 @@ class Game:
         st, sg = ctl(c)[:2]
         if st: s.delay = min(CT, s.delay + IVAL * st); s.stats['body_answers'] += 1
         if any(sg):
-            for k in range(3): s.gd[k] = min(CG, s.gd[k] + IVAL * sg[k])
+            f = 1.0
+            if 'number of islands you control' in s.text(c).lower():      # Scourge of Fleets: only as good as our Island count
+                f = min(1.0, sum(1 for p in s.bf if 'land' in p.tags and not p.token and 'Island' in card(p.name)['type']) / 5.0)
+            for k in range(3): s.gd[k] = min(CG, s.gd[k] + IVAL * sg[k] * f)
             s.stats['table_answers'] += 1
+    def reserve(s):
+        """Mana the pilot keeps open under the HOLDMANA policy: the cheapest instant answer in hand (2 or less), turn 4 on, until the threat has shown."""
+        if not HOLDMANA or s.T < 4 or s.T >= s.must_T or not s.prof.get('must'): return 0
+        mv = [card(c)['mv'] for c in s.hand if 'Instant' in card(c)['type'] and s.REMOVAL.search(s.text(c)) and not HOSER.search(s.text(c)) and 'rather than pay' not in s.text(c)]
+        return int(min(mv)) if mv and min(mv) <= 2 else 0
     def silence(s):
         """Silence-type spell on the kill turn: the table cannot respond."""
         if any(not p.token and re.search(r"opponents can't cast spells during your turn", s.text(p.name), re.I) for p in s.bf): return True

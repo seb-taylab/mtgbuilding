@@ -58,8 +58,10 @@ class Base:
             opts = [(s.priority(g, c), c) for c in g.hand if not g.is_land(c)]
             opts = sorted([o for o in opts if o[0] is not None], reverse=True)
             cast = False
+            rsv = g.reserve()
             for pr, c in opts:
                 cost, extra = s.cost(g, c)
+                if rsv and g.avail() - card(c)['mv'] - extra < rsv and not (g.dead()): continue    # keep the answer mana open
                 if g.can_pay(cost, extra):
                     g.pay(cost, extra); g.hand.remove(c); g.casts += 1
                     if getattr(g, 'vial_free', None) == c: g.vial_used = g.T; g.vial_free = None; g.stats['vial'] += 1
