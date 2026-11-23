@@ -1,0 +1,83 @@
+# Commander
+T'Challa, the Black Panther
+# Deck
+1 Adaptive Omnitool
+1 Aetherflux Reservoir
+1 Akroma's Will
+1 Ancient Den
+1 Ancient Tomb
+1 Arcane Signet
+1 Bast, Panther Goddess
+1 Loran's Escape
+1 Beast Within
+1 Birds of Paradise
+1 Blackblade Reforged
+1 Boseiju, Who Endures
+1 Brightglass Gearhulk
+1 Brushland
+1 Chimil, the Inner Sun
+1 Chord of Calling
+1 Fellwar Stone
+1 Colossus Hammer
+1 Command Tower
+1 Conqueror's Flail
+1 Dispatch
+1 Eiganjo, Seat of the Empire
+1 Eladamri's Call
+1 Flawless Maneuver
+1 Force of Vigor
+10 Forest
+1 Generous Gift
+1 Genji Glove
+1 Giver of Runes
+1 Grafted Exoskeleton
+1 Hammer of Nazahn
+1 Harmonize
+1 Heroic Intervention
+1 Horizon Canopy
+1 Ardenn, Intrepid Archaeologist
+1 Inventors' Fair
+1 Stonehewer Giant
+1 Tyvar's Stand
+1 Selesnya Signet
+1 Lush Portico
+1 Machinist's Arsenal
+1 Mox Amber
+1 Mox Opal
+1 Nature's Lore
+1 Nature's Rhythm
+1 Open the Armory
+1 Orim's Chant
+1 Path to Exile
+11 Plains
+1 Puresteel Paladin
+1 Rogue's Passage
+1 Savannah
+1 Shadowspear
+1 Shuri's Fabricator
+1 Silence
+1 Sol Ring
+1 Sram, Senior Edificer
+1 Steelshaper's Gift
+1 Stoneforge Mystic
+1 Sigarda's Aid
+1 Summoner's Pact
+1 Sunpetal Grove
+1 Swiftfoot Boots
+1 Swords to Plowshares
+1 Sylvan Library
+1 Sylvan Tutor
+1 Talisman of Unity
+1 Tamiyo's Safekeeping
+1 Temple Garden
+1 Tezzeret, Cruel Captain
+1 The Great Mound
+1 The One Ring
+1 Thran Dynamo
+1 Tree of Tales
+1 Urza's Saga
+1 Utopia Sprawl
+1 Vanquish the Horde
+1 Veil of Summer
+1 Vibranium Strike Gauntlets
+1 Windswept Heath

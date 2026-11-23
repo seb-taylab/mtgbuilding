@@ -154,13 +154,19 @@ class Game:
     def producer(s, c):
         """(colours, amount) if a nonland permanent taps for mana."""
         t = re.sub(r'\([^)]*\)', '', s.text(c))          # reminder text (a token's mana ability) is not this card's ability
-        m = re.search(r'\{T\}(?:, [^:]*)?: Add ([^.]*)', t)
-        if not m or 'Land' in card(c)['type']: return None
-        add = m.group(1)
-        if 'any color' in add or 'any one color' in add: cols = set(s.ci)
-        else: cols = set(re.findall(r'\{([WUBRGC])\}', add)) or {'C'}
-        amt = max(1, len(re.findall(r'\{[WUBRGC]\}', add)))
-        if re.search(r'Add \{[WUBRGC]\} or \{', add) or ' or ' in add: amt = 1
+        if 'Land' in card(c)['type']: return None
+        cols, amt = set(), 0
+        for m in re.finditer(r'((?:\{[0-9WUBRGCX]+\}, )*)\{T\}(?:, [^:]*)?: Add ([^.]*)', t):      # every mana ability; a Signet's {1} comes off what it makes
+            add = m.group(2); paid = sum(int(x) if x.isdigit() else 1 for x in re.findall(r'\{([0-9WUBRGC]+)\}', m.group(1)))
+            if 'any color' in add or 'any one color' in add: cs = set(s.ci)
+            else: cs = set(re.findall(r'\{([WUBRGC])\}', add)) or {'C'}
+            a = max(1, len(re.findall(r'\{[WUBRGC]\}', add)))
+            if re.search(r'Add \{[WUBRGC]\} or \{', add) or ' or ' in add: a = 1
+            a -= paid
+            if a <= 0: continue
+            cols |= cs; amt = max(amt, a)
+        if not amt: return None
+        if cols - {'C'}: cols = cols if len(cols) > 1 else cols
         return cols, amt
 
     # ---------------- mana ----------------
@@ -181,6 +187,8 @@ class Game:
                 if s.no_art and not p.token and 'Artifact' in card(p.name)['type']: continue      # our own Stony Silence shuts our rocks off
                 if p.name == 'Mox Opal' and sum(1 for q in s.bf if 'Artifact' in (card(q.name)['type'] if not q.token else '') or 'artifact' in q.tags) < 3: continue
                 if p.name == 'Mox Amber' and not any((not q.token) and 'Legendary' in card(q.name)['type'] and ('Creature' in card(q.name)['type'] or 'Planeswalker' in card(q.name)['type']) for q in s.bf): continue
+                if 'spent' in p.tags: continue                 # Mana Vault and the Monoliths do not untap by themselves: one burst
+                if p.name == 'Springleaf Drum' and not any(q is not p and s.is_cre_perm(q) and not q.tapped for q in s.bf): continue   # needs a creature to tap
                 pr = s.producer(p.name) if not p.token else None
                 if pr and not (p.sick and s.is_cre(p.name)): out.append([p, pr[0], pr[1]])
         return out
@@ -204,6 +212,7 @@ class Game:
         if not dry:
             for p, _, _ in used:
                 p.tapped = True
+                if p.name in ('Mana Vault', 'Grim Monolith', 'Basalt Monolith'): p.tags.add('spent')
                 if 'treasure' in p.tags: s.sacrifice(p)
                 elif not p.token and re.search(r'\{T\}, Sacrifice (this artifact|' + re.escape(p.name) + r')[^:]*: Add', s.text(p.name)): s.sacrifice(p)   # Lotus Petal is one mana, once
         return True

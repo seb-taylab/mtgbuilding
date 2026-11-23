@@ -15,13 +15,13 @@ Wakanda,Brightglass Gearhulk,1,have
 Wakanda,Brushland,1,have
 Wakanda,"Chimil, the Inner Sun",1,have
 Wakanda,Chord of Calling,1,have
-Wakanda,Chrome Mox,1,have
 Wakanda,Colossus Hammer,1,have
 Wakanda,Command Tower,1,have
 Wakanda,Conqueror's Flail,1,have
 Wakanda,Dispatch,1,have
 Wakanda,"Eiganjo, Seat of the Empire",1,have
 Wakanda,Eladamri's Call,1,have
+Wakanda,Fellwar Stone,1,batch 2 print
 Wakanda,Flawless Maneuver,1,have
 Wakanda,Force of Vigor,1,have
 Wakanda,Forest,10,have
@@ -34,12 +34,9 @@ Wakanda,Harmonize,1,have
 Wakanda,Heroic Intervention,1,have
 Wakanda,Horizon Canopy,1,have
 Wakanda,Inventors' Fair,1,have
-Wakanda,Kaldra Compleat,1,have
-Wakanda,Kuldotha Forgemaster,1,have
-Wakanda,Leyline Axe,1,batch 2 print
 Wakanda,Loran's Escape,1,batch 2 print
 Wakanda,Lush Portico,1,have
-Wakanda,Mother of Runes,1,have
+Wakanda,Machinist's Arsenal,1,batch 2 print
 Wakanda,Mox Amber,1,have
 Wakanda,Mox Opal,1,have
 Wakanda,Nature's Lore,1,have
@@ -51,6 +48,7 @@ Wakanda,Plains,11,have
 Wakanda,Puresteel Paladin,1,have
 Wakanda,Rogue's Passage,1,batch 2 print
 Wakanda,Savannah,1,have
+Wakanda,Selesnya Signet,1,batch 2 print
 Wakanda,Shadowspear,1,have
 Wakanda,Shuri's Fabricator,1,have
 Wakanda,Sigarda's Aid,1,have
@@ -59,6 +57,7 @@ Wakanda,Sol Ring,1,have
 Wakanda,"Sram, Senior Edificer",1,have
 Wakanda,Steelshaper's Gift,1,have
 Wakanda,Stoneforge Mystic,1,have
+Wakanda,Stonehewer Giant,1,batch 2 print
 Wakanda,Summoner's Pact,1,have
 Wakanda,Sunpetal Grove,1,have
 Wakanda,Swiftfoot Boots,1,have
@@ -74,6 +73,7 @@ Wakanda,The Great Mound,1,have
 Wakanda,The One Ring,1,have
 Wakanda,Thran Dynamo,1,have
 Wakanda,Tree of Tales,1,have
+Wakanda,Tyvar's Stand,1,batch 2 print
 Wakanda,Urza's Saga,1,have
 Wakanda,Utopia Sprawl,1,have
 Wakanda,Vanquish the Horde,1,have
@@ -219,7 +219,7 @@ Winota,Mana Confluence,1,have
 Winota,Mana Vault,1,have
 Winota,Marsh Flats,1,have
 Winota,Memnite,1,batch 2 print
-Winota,Mother of Runes,1,batch 2 print
+Winota,Mother of Runes,1,have
 Winota,Mountain,1,have
 Winota,Mox Amber,1,have
 Winota,Mox Opal,1,have

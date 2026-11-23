@@ -1,0 +1,43 @@
+"""Tuner that never cuts control: python3 tune_keep.py <deck> <module> "<in1|in2|...>" <out json> [games]
+1. Leave-one-out on every nonland card that is not removal, a counter, a wipe or a lock -> the weakest slots.
+2. Screen every candidate in the weakest slot. 3. Greedy: best candidate per weak slot, kept only if the paired 95% range is above zero.
+4. Re-test the whole new list against the old one on fresh shuffles."""
+import sys, importlib, math, json, re
+import core
+deck, modname, IN, out = sys.argv[1], sys.argv[2], sys.argv[3].split('|'), sys.argv[4]; N = int(sys.argv[5]) if len(sys.argv) > 5 else 3000
+mod = importlib.import_module(modname); D, C = core.load(deck)
+CTRL = re.compile(r'destroy (all|target|each|up to)|exile (all|target|each|up to)|counter target|return (all|target|each)[^.]*to (its|their) owner|can\'t cast|each opponent sacrifices', re.I)
+def control(n):
+    try: c = core.ctl(n); v = any((sum(x) if hasattr(x, '__len__') else x) for x in c)
+    except Exception: v = False
+    return v or bool(CTRL.search(core.card(n)['text'] or ''))
+def rows(d, seed): return [(100.0 * (g[0] <= 8) + 50.0 * g[1], 100.0 * g[1]) for g in mod.run(d, C, N, seed, 'mix')[0].games]
+def ci(x): m = sum(x) / len(x); sd = math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1)); h = 1.96 * sd / math.sqrt(len(x)); return round(m, 2), round(m - h, 2), round(m + h, 2)
+def gain(A, B, i=0): return ci([b[i] - a[i] for a, b in zip(A, B)])
+gc = sum(1 for n in set(D) if core.card(n).get('gc'))
+IN = [core.card(n)['name'] for n in IN if n.lower() in core.IDX and core.card(n)['name'] not in D and not (gc >= 3 and core.card(n).get('gc')) and set(core.card(n)['ci']) <= set(core.card(C)['ci'])]
+A = rows(D, 11); slots = []
+for c in dict.fromkeys(D):
+    if c == C or 'Land' in core.card(c)['type'] or control(c): continue
+    d = list(D); d[d.index(c)] = 'Wastes'; slots.append((gain(A, rows(d, 11))[0], c))
+slots.sort(reverse=True); print('weakest non-control slots (gain from blanking the card):', slots[:10], flush=True)
+weak = [c for _, c in slots[:7]]
+sc = []
+for c in IN:
+    d = list(D); d[d.index(weak[0])] = c; sc.append((gain(A, rows(d, 11))[0], c))
+sc.sort(reverse=True); print('screen in slot', weak[0], ':', sc, flush=True)
+top = [c for v, c in sc[:9] if v > 0]; cur = list(D); acc = []
+for s in weak:
+    B0 = rows(cur, 12); best = None
+    for c in top:
+        if c in cur: continue
+        d = list(cur); d[d.index(s)] = c; g = gain(B0, rows(d, 12))
+        if best is None or g[0] > best[0][0]: best = (g, c)
+    if best and best[0][1] > 0:
+        d = list(cur); d[d.index(s)] = best[1]; g2 = gain(rows(cur, 13), rows(d, 13))          # fresh shuffles
+        if g2[1] > 0: cur = d; acc.append((s, best[1], g2)); print('ACCEPT', s, '->', best[1], g2, flush=True); continue
+        print('failed fresh re-test', s, '->', best[1], g2, flush=True)
+    else: print('keep', s, best, flush=True)
+X, Y = rows(D, 14), rows(cur, 14)
+print('WHOLE LIST on fresh shuffles: score', gain(X, Y), 'pod win', gain(X, Y, 1), flush=True)
+json.dump(dict(accepted=acc, deck=cur, cmd=C, slots=slots, screen=sc), open(out, 'w'), indent=1)

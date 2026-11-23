@@ -19,6 +19,7 @@ EQP = {'Colossus Hammer': 10, 'Kaldra Compleat': 5, 'Batterskull': 4, 'Vibranium
 DORKS = ('Birds of Paradise', 'Mother of Runes', 'Giver of Runes', 'Llanowar Elves', 'Elvish Mystic', "Avacyn's Pilgrim", 'Stoneforge Mystic')
 CRE_TUT = ['Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer', 'Storm, Queen of Wakanda', 'Brightglass Gearhulk', 'Bast, Panther Goddess', 'Kuldotha Forgemaster']
 _EQ = {}
+GENJI_FIRST = os.environ.get('GENJI', '1') == '1'
 def eqinfo(n):
     """power, per-thing scaling, keywords, equip cost, auto-attach - printed table first, parsed from the text otherwise."""
     if n in _EQ: return _EQ[n]
@@ -34,7 +35,7 @@ def eqinfo(n):
     if re.search(r"equipped creature[^.]*can't be blocked", L): kw.add('unblockable')
     if 'loses flying' in L: kw.discard('flying')
     ec = [int(x) for x in re.findall(r'equip \{(\d+)\}', L)]
-    auto = bool(re.search(r'when (this equipment|' + re.escape(n.lower()) + r') enters[^.]*attach it to target creature you control', L))
+    auto = bool(re.search(r'when (this equipment|' + re.escape(n.lower()) + r') enters[^.]*attach it to target (legendary )?creature you control', L))
     _EQ[n] = dict(p=pw, sc=sc, kw=kw, cost=(min(ec) if ec else 2), leg=(3 if n == 'Blackblade Reforged' else None), auto=auto, germ='living weapon' in L)
     return _EQ[n]
 def is_eq(c): return 'Equipment' in card(c)['type']
@@ -83,13 +84,14 @@ class Wakanda(Base):
         old = g.att.get(id(e)); g.att[id(e)] = car
         if old is not None and old is not car and old in g.bf and 'germ' in old.tags: g.bf.remove(old)     # a bare 0/0 Germ dies
         if 'indestructible' in eqinfo(e.name)['kw']: car.tags.add('indestructible')
+        if 'haste' in eqinfo(e.name)['kw']: car.sick = False
     def free_equip(s, g): return g.on('Puresteel Paladin') and s.n_art(g) >= 3 or g.on('Ardenn, Intrepid Archaeologist')
     def equip_cost(s, g, e, car):
         if s.free_equip(g): return 0
-        i = eqinfo(e.name)
-        if i['leg'] and not car.token and 'Legendary' in card(car.name)['type']: return i['leg']
-        if e.name == 'Blackblade Reforged': return 7
-        return i['cost']
+        i = eqinfo(e.name); off = 1 if g.on('Auriok Steelshaper') else 0
+        if i['leg'] and not car.token and 'Legendary' in card(car.name)['type']: return max(0, i['leg'] - off)
+        if e.name == 'Blackblade Reforged': return 7 - off
+        return max(0, i['cost'] - off)
     # ---------------- mana: Vibranium pays for artifacts and abilities only ----------------
     def _lock(s, g): v = [p for p in g.bf if 'vib' in p.tags and not p.tapped]; [setattr(p, 'tapped', True) for p in v]; return v
     def can(s, g, cost, extra=0, art=True):
@@ -103,11 +105,12 @@ class Wakanda(Base):
         u = card(c); t = u['type']
         if c in ('Inscription of Abundance',): return None           # used at combat
         if c == 'Summoner\'s Pact' and g.T < 4: return None
-        if c in ("Steelshaper's Gift", 'Open the Armory', 'Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer'): return 80 - u['mv']
+        if c in ("Steelshaper's Gift", 'Open the Armory', 'Enlightened Tutor', 'Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer'): return 80 - u['mv']
+        if c == 'Genji Glove': return 79                              # the extra combat comes down before any other equipment
         if is_eq(c):
             i = eqinfo(c); return 70 + (4 if i['kw'] & {'double strike', 'trample', 'flying', 'unblockable'} else 0) + min(6, i['p']) - u['mv']
         if c in ('Mother of Runes', 'Giver of Runes'): return 66
-        if c in ("Nature's Lore", 'Three Visits', 'Farseek', 'Rampant Growth', 'Skyshroud Claim', 'Utopia Sprawl'): return 90 - u['mv']
+        if c in ("Nature's Lore", 'Three Visits', 'Farseek', 'Rampant Growth', 'Skyshroud Claim', 'Utopia Sprawl', 'Wild Growth'): return 90 - u['mv']
         return super().priority(g, c)
     def main(s, g, second=False):
         if g.stats['lethal_stopped'] > g.stops_seen and g.snap:       # the table answered the kill: undo commander damage and poison too
@@ -137,6 +140,7 @@ class Wakanda(Base):
         s.abilities(g); s.equip_pass(g); s.spare(g)
     def eq_pick(s, g, limit=99, pool=None):
         pool = g.lib if pool is None else pool; car = s.carrier(g); have = {e.name for e in s.equips(g)} | set(g.hand)
+        if GENJI_FIRST and 'Genji Glove' in pool and limit >= 5 and 'Genji Glove' not in have: return 'Genji Glove'   # the only extra-combat card: every tutor gets it first
         haveinfo = [eqinfo(n) for n in have if n.lower() in core.IDX and is_eq(n)]
         ev = any(i['kw'] & {'trample', 'flying', 'unblockable'} for i in haveinfo); ds = any('double strike' in i['kw'] for i in haveinfo)
         cheap = g.on('Puresteel Paladin') or g.on('Hammer of Nazahn') or 'Puresteel Paladin' in g.hand or g.on('Stoneforge Mystic')
@@ -161,6 +165,10 @@ class Wakanda(Base):
         pool = [n for n in g.lib if g.is_cre(n) and card(n)['mv'] <= limit]
         return max(pool, key=lambda n: card(n)['mv']) if pool else None
     def resolve(s, g, c):
+        if c == 'Enlightened Tutor':                                   # artifact to the top of the library
+            e = s.eq_pick(g)
+            if e: g.lib.remove(e); g.lib.insert(0, e); g.stats['tutored'] += 1
+            g.gy.append(c); return
         if c in ("Steelshaper's Gift", 'Open the Armory'):
             p = s.eq_pick(g)
             if p: g.lib.remove(p); g.hand.append(p); g.stats['tutored'] += 1
@@ -178,7 +186,7 @@ class Wakanda(Base):
             g.gy.append(c); return
         if c in ("Nature's Lore", 'Three Visits', 'Farseek', 'Rampant Growth', 'Skyshroud Claim'):      # 'a Forest card' ramp the generic rule misses
             g.put_lands(2 if c == 'Skyshroud Claim' else 1, tapped=c in ('Farseek', 'Rampant Growth')); g.gy.append(c); return
-        if c == 'Utopia Sprawl':
+        if c in ('Utopia Sprawl', 'Wild Growth'):
             g.enter('Sprawl', token=True, sick=False, tags=('src', 'any')); return
         super().resolve(g, c)
     def on_enter(s, g, p):
@@ -188,6 +196,10 @@ class Wakanda(Base):
         if n == 'Chrome Mox':
             x = next((h for h in sorted(g.hand, key=lambda h: card(h)['mv'], reverse=True) if not g.is_land(h) and not is_art(h) and h not in s.KEY), None)
             if x: g.hand.remove(x)
+            else: g.bf.remove(p); return
+        if n == 'Mox Diamond':
+            x = next((h for h in g.hand if g.is_land(h)), None)
+            if x and g.n_lands() + sum(1 for h in g.hand if g.is_land(h)) >= 3: g.hand.remove(x)
             else: g.bf.remove(p); return
         if n == 'Stoneforge Mystic':
             e = s.eq_pick(g)
@@ -200,6 +212,10 @@ class Wakanda(Base):
             e = s.small_pick(g)
             if e: g.lib.remove(e); g.hand.append(e)
         if n == "Urza's Saga": g.saga[id(p)] = g.T
+        if n == 'Weapons Vendor': g.draw(1)
+        if n == 'Kor Outfitter':
+            car = s.carrier(g); loose = [e for e in s.equips(g) if car and g.att.get(id(e)) is not car]
+            if loose: s.attach(g, max(loose, key=lambda e: s.equip_cost(g, e, car)), car)
         if is_eq(n):
             i = eqinfo(n)
             if g.on('Puresteel Paladin'): g.draw(1)
@@ -216,6 +232,10 @@ class Wakanda(Base):
             big = [e for e in g.hand if is_eq(e) and card(e)['mv'] >= 3]
             if big and s.can(g, '{1}{W}'):
                 e = max(big, key=lambda e: card(e)['mv']); s.spend(g, '{1}{W}'); sfm.tapped = True; g.hand.remove(e); g.enter(e); g.stats['stoneforge'] += 1
+        sh = next((p for p in g.bf if p.name == 'Stonehewer Giant' and not p.sick and not p.tapped), None)
+        if sh and s.can(g, '{1}{W}'):
+            e = s.eq_pick(g); car = s.carrier(g)
+            if e and car: s.spend(g, '{1}{W}'); sh.tapped = True; g.lib.remove(e); pe = g.enter(e); s.attach(g, pe, car); g.stats['tutored'] += 1
         fm = next((p for p in g.bf if p.name == 'Kuldotha Forgemaster' and not p.sick and not p.tapped), None)
         if fm:
             fod = [p for p in g.bf if 'vib' in p.tags or p.name in ('Chrome Mox', 'Mox Amber') and not p.token][:3]
@@ -233,9 +253,13 @@ class Wakanda(Base):
         have = s.kws(g, car)
         def rank(e):
             i = eqinfo(e.name); c = s.equip_cost(g, e, car)
-            return (-(bool(i['kw'] & {'trample', 'flying', 'unblockable'}) and not have & {'trample', 'flying', 'unblockable'}), -('double strike' in i['kw'] and 'double strike' not in have), c - i['p'] - (5 if i['sc'] else 0))
+            return (e.name != 'Genji Glove', -(bool(i['kw'] & {'trample', 'flying', 'unblockable'}) and not have & {'trample', 'flying', 'unblockable'}), -('double strike' in i['kw'] and 'double strike' not in have), c - i['p'] - (5 if i['sc'] else 0))
+        movers = [p for p in g.bf if p.name in ('Brass Squire', 'Auriok Windwalker') and not p.sick and not p.tapped]
+        vendor = g.on('Weapons Vendor')
         for e in sorted(todo, key=rank):
             c = s.equip_cost(g, e, car)
+            if movers and c > 0 and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf): movers.pop().tapped = True; s.attach(g, e, car); g.stats['equips'] += 1; continue
+            if vendor and c > 1 and s.can(g, '{1}'): vendor = False; s.spend(g, '{1}'); s.attach(g, e, car); g.stats['equips'] += 1; continue
             if eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and c > 3: continue        # the Germ keeps swinging on its own
             if s.can(g, s.gen(c)): s.spend(g, s.gen(c)); s.attach(g, e, car); g.stats['equips'] += 1
     def spare(s, g):

@@ -288,7 +288,7 @@ Fatal Push,0,0,0,
 Fauna Shaman,0,1,0,
 Federation Probe,1,0,0,
 Federation Resupply,0,0,0,
-Fellwar Stone,0,1,0,
+Fellwar Stone,0,1,1,
 "Ferrafor, Young Yew",1,0,0,precon: Blight Curse
 Festering Thicket,1,0,0,precon: Blight Curse
 Field of Ruin,1,0,0,precon: Elven Council
@@ -460,7 +460,7 @@ Legion Warboss,0,0,1,
 Legolas Greenleaf,1,0,0,precon: Elven Council
 Legolas's Quick Reflexes,0,1,0,
 Ley Weaver,0,1,0,
-Leyline Axe,0,0,1,batch 2 final
+Leyline Axe,0,0,0,batch 2 final
 Liberated Dwarf,0,1,0,
 "Liberator, Urza's Battlethopter",0,1,0,
 Life from the Loam,0,0,0,batch 2 final
@@ -488,6 +488,7 @@ Luxury Suite,0,1,0,
 Lórien Revealed,1,0,0,precon: Elven Council
 "M'Baku, Jabari Chieftain",1,0,0,precon: Wakanda Forever
 Machine God's Effigy,0,1,0,
+Machinist's Arsenal,0,0,1,batch 2 final
 Maelstrom Wanderer,0,0,0,
 "Magda, Brazen Outlaw",0,1,0,
 "Magda, the Hoardmaster",0,1,0,
@@ -540,7 +541,7 @@ Model of Unity,1,0,0,precon: Elven Council
 Molten Duplication,0,1,0,
 Moon-Circuit Hacker,0,0,0,
 Morphic Pool,0,1,0,
-Mother of Runes,0,1,1,
+Mother of Runes,0,1,0,
 Mountain,4,0,0,precon: Blight Curse
 Mox Amber,0,4,0,
 Mox Diamond,1,4,0,own (Wakanda)
@@ -724,6 +725,7 @@ Search for Tomorrow,0,0,1,batch 2 final
 Seat of the Synod,0,2,0,
 Seeds of Renewal,1,0,0,precon: Elven Council
 Seething Song,0,0,1,batch 2 final
+Selesnya Signet,0,0,1,batch 2 final
 Selfless Spirit,0,1,0,
 "Selvala, Heart of the Wilds",0,1,0,
 Sensei's Divining Top,1,1,0,own (Wakanda)
@@ -797,6 +799,7 @@ Steelshaper's Gift,0,1,0,
 Stomping Ground,0,1,0,
 Stone-Seeder Hierophant,0,1,0,
 Stoneforge Mystic,0,1,0,
+Stonehewer Giant,0,0,1,batch 2 final
 Storage Matrix,0,1,0,
 "Storm, Queen of Wakanda",1,0,0,precon: Wakanda Forever
 Stormcarved Coast,0,1,0,
@@ -905,6 +908,7 @@ Tundra,1,0,0,own (Staples (any deck))
 Twiddle,0,1,0,
 Twinshot Sniper,0,1,0,
 Twisted Image,0,0,1,batch 2 final
+Tyvar's Stand,0,0,1,batch 2 final
 Ugin's Nexus,0,1,0,
 Umbral Mantle,0,1,0,
 Umezawa's Jitte,0,1,0,
