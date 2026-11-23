@@ -456,6 +456,15 @@ def _tab():
         D = O.dists(8000, seed=7); _TAB = np.array(list(zip(*D.values())), dtype=float)
     return _TAB
 _PW = {}
+PODSRC = os.environ.get('PODSRC', 'forge')    # forge = measured elimination clock | model = old goldfish opponent sims (we never die early)
+DSHIFT = float(os.environ.get('DSHIFT', '0'))  # stress test: shift the measured clock (a human pilot survives longer than the computer)
+_DEATH = None
+def _death():
+    global _DEATH
+    if _DEATH is None:
+        import numpy as np, json
+        _DEATH = np.array(sum(json.load(open(os.path.join(HERE, 'forge_death.json'))).values(), []), dtype=float)
+    return _DEATH
 def _pwin(t, dt=0.0, gd=(0.0, 0.0, 0.0), seat=None):
     """P(we kill on turn t before any opponent wins). gd slows each opponent by its own amount (lock pieces hit some decks harder);
     dt then slows only whoever is fastest (the second-fastest sets the pace after that; negative = an unanswered threat speeds them up).
@@ -463,6 +472,12 @@ def _pwin(t, dt=0.0, gd=(0.0, 0.0, 0.0), seat=None):
     import numpy as np
     seat = seat or SEAT; k = (t, dt, gd, seat)
     if k in _PW: return _PW[k]
+    if PODSRC == 'forge':
+        # measured clock: the first turn we no longer get, from 46 logged Forge games of Seb's decks vs the real Krenko / Sephiroth / Y'shtola lists.
+        # We win only if our kill turn comes before it. Table-wide control delays it by its average effect; spot answers by half (three decks share the job).
+        x = _death() + DSHIFT + sum(gd) / 3 + (dt * 0.5 if dt >= 0 else dt * 0.5)
+        lo = np.floor(x); f = x - lo; W = lambda turn: np.where(turn > t, 1.0, 0.0)
+        _PW[k] = float(((1 - f) * W(lo) + f * W(lo + 1)).mean()); return _PW[k]
     X = np.sort(_tab() + np.array(gd), axis=1); x = np.minimum(X[:, 0] + dt, X[:, 1]) if dt >= 0 else X[:, 0] + dt
     lo = np.floor(x); f = x - lo; tw = {'first': 1.0, 'last': 0.0}.get(seat, 0.5)
     W = lambda turn: np.where(turn > t, 1.0, np.where(turn == t, tw, 0.0))
