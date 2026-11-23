@@ -84,6 +84,12 @@ class Winota(Base):
         if g.on('Grand Abolisher') or g.on('Myrel, Shield of Argive'): g.stop_p = 0
         else: g.stop_p = g.prof['stop']
     def engine_target(s, g): return next((p for p in g.bf if p.name == g.cmd), None)
+    def cmd_shield(s, g):
+        """Mother / Giver of Runes and Skrelv give Winota protection each turn; Alseid does it once."""
+        if any(p.name in ('Mother of Runes', 'Giver of Runes', 'Skrelv, Defector Mite') and not p.sick for p in g.bf) and g.rng.random() < .7: return True
+        a = next((p for p in g.bf if p.name == "Alseid of Life's Bounty"), None)
+        if a and g.rng.random() < .7: g.leave(a); return True
+        return False
 
 MOD = Winota()
 def run(deck, cmd, N=4000, seed=1, mode='gold'): return core.run(deck, cmd, MOD, N, seed, mode)

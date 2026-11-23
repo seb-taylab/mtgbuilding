@@ -157,6 +157,7 @@ class Game:
         if 'Land' in card(c)['type']: return None
         cols, amt = set(), 0
         for m in re.finditer(r'((?:\{[0-9WUBRGCX]+\}, )*)\{T\}(?:, [^:]*)?: Add ([^.]*)', t):      # every mana ability; a Signet's {1} comes off what it makes
+            if re.match(r' *Spend this mana only', t[m.end() + 1:]) or t[:m.start()].rstrip().endswith('Max speed —'): continue   # restricted or locked mana is not general mana
             add = m.group(2); paid = sum(int(x) if x.isdigit() else 1 for x in re.findall(r'\{([0-9WUBRGC]+)\}', m.group(1)))
             if 'any color' in add or 'any one color' in add: cs = set(s.ci)
             else: cs = set(re.findall(r'\{([WUBRGC])\}', add)) or {'C'}
@@ -178,7 +179,7 @@ class Game:
                 if not p.token and 'Land' not in card(p.name)['type'] and s.is_cre(p.name):
                     if p.sick: continue                      # creature-land (Ashaya Forest) still summoning sick
                     pr = s.producer(p.name); out.append([p, {'G'} | (pr[0] if pr else set()), max(1, pr[1] if pr else 1)])
-                else: out.append([p, s.land_colours(p.name), 1])
+                else: out.append([p, s.land_colours(p.name), 2 if p.name in ('Ancient Tomb', 'City of Traitors') else 1])
             elif 'treasure' in p.tags:
                 if not s.no_art: out.append([p, set(s.ci), 1])
             elif 'src' in p.tags:                           # module-made mana sources (Vibranium tokens, land auras): colourless unless tagged 'any'
@@ -350,7 +351,7 @@ class Game:
             elif not s.try_protect('target'):
                 p = next(p for p in s.bf if p.name == s.cmd); s.leave(p); s.stats['cmd_removed'] += 1
         if s.T + 1 == s.wipe_T:
-            spirit = next((p for p in s.bf if p.name in ('Selfless Spirit',)), None)
+            spirit = next((p for p in s.bf if p.name in ('Selfless Spirit', 'Boromir, Warden of the Tower')), None)
             if spirit:                                    # sac it in response: everything else survives
                 s.leave(spirit); s.stats['protected'] += 1
             else:
@@ -367,7 +368,7 @@ class Game:
             if tgt and not s.try_protect('target'): s.leave(tgt); s.stats['engine_removed'] += 1
         if s.T + 1 == s.must_T: s.must_answer()
         s.interact()
-    REMOVAL = re.compile(r'(destroy|exile) target (creature|artifact|enchantment|permanent|nonland|planeswalker)|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)', re.I)
+    REMOVAL = re.compile(r'(destroy|exile) (up to (one|two|three) )?target (creature|artifact|artifacts|enchantment|permanent|nonland|planeswalker)|exile that creature|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)', re.I)
     def interact(s):
         """Spend leftover mana on an opponent's threat: each answer slows the fastest opponent by IVAL turns (capped)."""
         if not IVAL or s.prof['wipe'] == 0 or s.T < 3: return
@@ -419,6 +420,8 @@ class Game:
     def silence(s):
         """Silence-type spell on the kill turn: the table cannot respond."""
         if any(not p.token and re.search(r"opponents can't cast spells during your turn", s.text(p.name), re.I) for p in s.bf): return True
+        rc = next((p for p in s.bf if not p.token and re.search(r"Sacrifice this creature: Your opponents can't cast noncreature spells this turn", s.text(p.name), re.I)), None)
+        if rc: s.leave(rc); s.stats['silenced'] += 1; return True      # Ranger-Captain of Eos
         c = next((c for c in s.hand if SILENCE.search(s.text(c)) and s.can_pay(card(c)['cost'])), None)
         if not c:                                         # one-player versions (Orim's Chant): right only when that player holds the answer
             c = next((c for c in s.hand if c in getattr(s.mod, 'HALF_SILENCE', ()) and s.can_pay(card(c)['cost'])), None)

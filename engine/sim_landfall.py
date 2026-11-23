@@ -27,7 +27,7 @@ class Landfall(Base):
     def land_drops(s, g):
         allowed = 1 + s.extra_drops(g)
         while g.drops_used < allowed:
-            if any(p.name == 'Oracle of Mul Daya' for p in g.bf) and g.lib and g.is_land(g.lib[0]):
+            if any(p.name in ('Oracle of Mul Daya', 'Augur of Autumn') for p in g.bf) and g.lib and g.is_land(g.lib[0]):
                 g.hand.insert(0, g.lib.pop(0))
             lands = [c for c in g.hand if g.is_land(c)]
             if lands:

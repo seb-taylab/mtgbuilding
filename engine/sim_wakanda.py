@@ -30,7 +30,7 @@ def eqinfo(n):
         k = m.group(2); sc = (int(m.group(1)), 'artifact' if 'artifact' in k else 'land' if 'land' in k else 'equipment' if 'equipment' in k else 'creature' if 'creature' in k else 'color' if 'color' in k else None)
         if sc[1] and n not in EQP: pw = 0
         if n == "Conqueror's Flail": sc = None
-    body = L.split('equip {')[0]
+    body = ' '.join(x for x in re.split(r'\.|\n', L.split('equip {')[0]) if 'equipped creature' in x)       # only what the Equipment gives its wearer
     kw = {k for k in ('double strike', 'trample', 'flying', 'infect', 'indestructible', 'hexproof', 'shroud', 'haste') if re.search(r'(has|have|and|,) [^.]*' + k, body)}
     if re.search(r"equipped creature[^.]*can't be blocked", L): kw.add('unblockable')
     if 'loses flying' in L: kw.discard('flying')
@@ -104,7 +104,7 @@ class Wakanda(Base):
         if c in s.HOLD: return None
         u = card(c); t = u['type']
         if c in ('Inscription of Abundance',): return None           # used at combat
-        if c == 'Summoner\'s Pact' and g.T < 4: return None
+        if c == 'Summoner\'s Pact' and g.n_lands() < 5: return None
         if c in ("Steelshaper's Gift", 'Open the Armory', 'Enlightened Tutor', 'Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer'): return 80 - u['mv']
         if c == 'Genji Glove': return 79                              # the extra combat comes down before any other equipment
         if is_eq(c):
@@ -154,15 +154,17 @@ class Wakanda(Base):
             return v
         c = [n for n in pool if is_eq(n) and card(n)['mv'] <= limit]
         return max(c, key=score) if c else None
-    def small_pick(s, g):
+    def small_pick(s, g, art_only=True):
         """Best artifact / creature of mana value 1 or less still in the library (Gearhulk, Tezzeret, Urza's Saga)."""
-        for n in (['Colossus Hammer'] if (g.on('Puresteel Paladin') or g.on('Hammer of Nazahn')) else []) + ['Shadowspear', 'Sol Ring', 'Colossus Hammer', 'Mother of Runes', 'Giver of Runes', 'Mox Opal', 'Mox Amber', 'Chrome Mox', 'Birds of Paradise']:
+        wide = [] if art_only else ["Sigarda's Aid", 'Mother of Runes', 'Giver of Runes', 'Birds of Paradise', 'Utopia Sprawl']
+        for n in (['Colossus Hammer'] if (g.on('Puresteel Paladin') or g.on('Hammer of Nazahn') or g.on("Sigarda's Aid")) else []) + wide[:1] + ['Shadowspear', 'Sol Ring', 'Colossus Hammer'] + wide[1:] + ['Mox Opal', 'Mox Amber', 'Chrome Mox', 'Lotus Petal']:
             if n in g.lib: return n
         return next((n for n in g.lib if card(n)['mv'] <= 1 and is_art(n) and not g.is_land(n)), None)
-    def cre_pick(s, g, limit=99):
+    def cre_pick(s, g, limit=99, green=False):
+        ok = lambda n: not green or 'G' in card(n)['ci']
         for n in CRE_TUT:
-            if n in g.lib and card(n)['mv'] <= limit and not g.on(n) and n not in g.hand: return n
-        pool = [n for n in g.lib if g.is_cre(n) and card(n)['mv'] <= limit]
+            if n in g.lib and card(n)['mv'] <= limit and not g.on(n) and n not in g.hand and ok(n): return n
+        pool = [n for n in g.lib if g.is_cre(n) and card(n)['mv'] <= limit and ok(n)]
         return max(pool, key=lambda n: card(n)['mv']) if pool else None
     def resolve(s, g, c):
         if c == 'Enlightened Tutor':                                   # artifact to the top of the library
@@ -174,7 +176,8 @@ class Wakanda(Base):
             if p: g.lib.remove(p); g.hand.append(p); g.stats['tutored'] += 1
             g.gy.append(c); return
         if c in ("Eladamri's Call", 'Sylvan Tutor', "Summoner's Pact", "Worldly Tutor"):
-            p = s.cre_pick(g)
+            p = s.cre_pick(g, green=(c == "Summoner's Pact"))
+            if c == "Summoner's Pact": g.pact = g.T + 1
             if p:
                 g.lib.remove(p); g.stats['tutored'] += 1
                 if c in ('Sylvan Tutor', 'Worldly Tutor'): g.lib.insert(0, p)
@@ -206,7 +209,7 @@ class Wakanda(Base):
             if e: g.lib.remove(e); g.hand.append(e); g.stats['tutored'] += 1
         if n == 'Brightglass Gearhulk':
             for _ in range(2):
-                e = s.small_pick(g)
+                e = s.small_pick(g, art_only=False)
                 if e: g.lib.remove(e); g.hand.append(e)
         if n == 'Tezzeret, Cruel Captain':
             e = s.small_pick(g)
@@ -263,12 +266,16 @@ class Wakanda(Base):
             if eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and c > 3: continue        # the Germ keeps swinging on its own
             if s.can(g, s.gen(c)): s.spend(g, s.gen(c)); s.attach(g, e, car); g.stats['equips'] += 1
     def spare(s, g):
+        fair = next((p for p in g.bf if p.name == "Inventors' Fair" and not p.tapped), None)     # {4}, T, sacrifice: artifact to hand (Genji Glove first)
+        if fair and s.n_art(g) >= 3 and g.T >= 5 and not g.on('Genji Glove') and 'Genji Glove' not in g.hand and 'Genji Glove' in g.lib and g.avail() >= 5 and s.can(g, '{4}'):
+            s.spend(g, '{4}'); g.leave(fair); g.lib.remove('Genji Glove'); g.hand.append('Genji Glove'); g.stats['tutored'] += 1
         mound = next((p for p in g.bf if p.name == 'The Great Mound' and not p.tapped), None)
         if mound and g.avail() >= 4 and s.can(g, '{3}'): s.spend(g, '{3}'); mound.tapped = True; s.vib(g, 1)
     # ---------------- turn hooks ----------------
     def upkeep(s, g):
         if g.on('The One Ring'): g.ring += 1; g.draw(min(g.ring, 3))
         if g.on('Sylvan Library'): g.draw(1)
+        if getattr(g, 'pact', 0) == g.T: g.pact = 0; s.spend(g, '{2}{G}{G}', art=False)      # Summoner's Pact comes due
         if g.T >= 4: g.mylife -= 3 if g.prof['block'] else 0                     # the table chips at us from turn 4 (estimate)
         g.att = {k: v for k, v in g.att.items() if v in g.bf}
     def end_step(s, g):

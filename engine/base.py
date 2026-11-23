@@ -36,7 +36,7 @@ class Base:
         if 'Instant' in t and g.PROTECT.search(g.text(c)): return None
         if s.is_ramp(g, c): return 90 - u['mv']
         if s.draw_n(g, c): return 60
-        if 'Instant' in t and re.search(r'(destroy|exile) target', g.text(c), re.I): return None   # removal held
+        if 'Instant' in t and g.REMOVAL.search(g.text(c)) and not re.search(r'counter target', g.text(c), re.I) and not re.search(r'return target', g.text(c), re.I) or 'Instant' in t and re.search(r'(destroy|exile) target', g.text(c), re.I): return None   # removal held
         return 50 + u['mv']
     # -------- main phase --------
     def land_drops(s, g):

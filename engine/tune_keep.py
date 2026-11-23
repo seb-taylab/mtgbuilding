@@ -6,27 +6,36 @@ import sys, importlib, math, json, re
 import core
 deck, modname, IN, out = sys.argv[1], sys.argv[2], sys.argv[3].split('|'), sys.argv[4]; N = int(sys.argv[5]) if len(sys.argv) > 5 else 3000
 mod = importlib.import_module(modname); D, C = core.load(deck)
+import os
+if IN and IN[0].startswith('edh:'):                     # most-played cards for the commander (EDHREC) plus any extras after it
+    j = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'b2', 'edh', IN[0][4:] + '.json'))); pool = []
+    for cl in j['container']['json_dict']['cardlists']:
+        for cv in cl['cardviews']:
+            if cv.get('num_decks', 0) / max(1, cv.get('potential_decks', 1)) >= float(os.environ.get('MININC', '0.12')): pool.append(cv['name'])
+    IN = pool + IN[1:]
+BAD = re.compile(r'monarch|initiative', re.I)
+IN = [n for n in dict.fromkeys(IN) if n.lower() in core.IDX and 'Land' not in core.card(n)['type'] and not BAD.search(core.card(n)['text'] or '')]
 CTRL = re.compile(r'destroy (all|target|each|up to)|exile (all|target|each|up to)|counter target|return (all|target|each)[^.]*to (its|their) owner|can\'t cast|each opponent sacrifices', re.I)
 def control(n):
     try: c = core.ctl(n); v = any((sum(x) if hasattr(x, '__len__') else x) for x in c)
     except Exception: v = False
     return v or bool(CTRL.search(core.card(n)['text'] or ''))
-def rows(d, seed): return [(100.0 * (g[0] <= 8) + 50.0 * g[1], 100.0 * g[1]) for g in mod.run(d, C, N, seed, 'mix')[0].games]
+def rows(d, seed, n=None): return [(100.0 * (g[0] <= 8) + 50.0 * g[1], 100.0 * g[1]) for g in mod.run(d, C, n or N, seed, 'mix')[0].games]
 def ci(x): m = sum(x) / len(x); sd = math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1)); h = 1.96 * sd / math.sqrt(len(x)); return round(m, 2), round(m - h, 2), round(m + h, 2)
 def gain(A, B, i=0): return ci([b[i] - a[i] for a, b in zip(A, B)])
 gc = sum(1 for n in set(D) if core.card(n).get('gc'))
 IN = [core.card(n)['name'] for n in IN if n.lower() in core.IDX and core.card(n)['name'] not in D and not (gc >= 3 and core.card(n).get('gc')) and set(core.card(n)['ci']) <= set(core.card(C)['ci'])]
-A = rows(D, 11); slots = []
+A = rows(D, 11, N // 2); slots = []
 for c in dict.fromkeys(D):
     if c == C or 'Land' in core.card(c)['type'] or control(c): continue
-    d = list(D); d[d.index(c)] = 'Wastes'; slots.append((gain(A, rows(d, 11))[0], c))
+    d = list(D); d[d.index(c)] = 'Wastes'; slots.append((gain(A, rows(d, 11, N // 2))[0], c))
 slots.sort(reverse=True); print('weakest non-control slots (gain from blanking the card):', slots[:10], flush=True)
 weak = [c for _, c in slots[:7]]
-sc = []
+sc = []; A3 = rows(D, 15, N // 3)
 for c in IN:
-    d = list(D); d[d.index(weak[0])] = c; sc.append((gain(A, rows(d, 11))[0], c))
-sc.sort(reverse=True); print('screen in slot', weak[0], ':', sc, flush=True)
-top = [c for v, c in sc[:9] if v > 0]; cur = list(D); acc = []
+    d = list(D); d[d.index(weak[0])] = c; sc.append((gain(A3, rows(d, 15, N // 3))[0], c))
+sc.sort(reverse=True); print('screen in slot', weak[0], ':', sc[:25], flush=True)
+top = [c for v, c in sc[:10] if v > 0]; cur = list(D); acc = []
 for s in weak:
     B0 = rows(cur, 12); best = None
     for c in top:

@@ -121,7 +121,7 @@ class Vivi(Base):
         if c in RITUAL: s.temp_mana(g, RITUAL[c]); g.gy.append(c); return
         if c == 'Manamorphose': s.temp_mana(g, 2); g.draw(1); g.gy.append(c); return
         if c == 'Gut Shot': g.damage(1); g.gy.append(c); return
-        if c == 'Mana Geyser': s.temp_mana(g, min(15, 3 * min(g.T, 6))); g.gy.append(c); return
+        if c == 'Mana Geyser': s.temp_mana(g, min(14, 2 * min(g.T, 7)))   # opponents' lands tapped on their last turn: about two in three; g.gy.append(c); return
         if c in ("Mishra's Bauble", "Urza's Bauble"): g.draw(1); g.gy.append(c); return        # sac now, draw next upkeep ≈ draw now
         if c in WHEEL:
             g.gy += g.hand; g.hand = []; s.draw_cap(g, 7); g.gy.append(c); return
