@@ -205,6 +205,7 @@ class Game:
             for p, _, _ in used:
                 p.tapped = True
                 if 'treasure' in p.tags: s.sacrifice(p)
+                elif not p.token and re.search(r'\{T\}, Sacrifice (this artifact|' + re.escape(p.name) + r')[^:]*: Add', s.text(p.name)): s.sacrifice(p)   # Lotus Petal is one mana, once
         return True
     def can_pay(s, cost, extra=0): return s.pay(cost, extra, dry=True)
 
@@ -410,6 +411,9 @@ class Game:
         """Silence-type spell on the kill turn: the table cannot respond."""
         if any(not p.token and re.search(r"opponents can't cast spells during your turn", s.text(p.name), re.I) for p in s.bf): return True
         c = next((c for c in s.hand if SILENCE.search(s.text(c)) and s.can_pay(card(c)['cost'])), None)
+        if not c:                                         # one-player versions (Orim's Chant): right only when that player holds the answer
+            c = next((c for c in s.hand if c in getattr(s.mod, 'HALF_SILENCE', ()) and s.can_pay(card(c)['cost'])), None)
+            if c and s.rng.random() >= 0.5: s.pay(card(c)['cost']); s.hand.remove(c); s.gy.append(c); return False
         if not c: return False
         s.pay(card(c)['cost']); s.hand.remove(c); s.gy.append(c); s.stats['silenced'] += 1; return True
     def must_answer(s):

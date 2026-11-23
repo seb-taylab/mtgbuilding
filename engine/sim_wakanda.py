@@ -5,7 +5,8 @@ free attach, Blackblade's legendary cost; living-weapon Germs; Genji Glove extra
 Stoneforge, Steelshaper's Gift, Open the Armory, Gearhulk, Tezzeret, Urza's Saga, Forgemaster, creature tutors; One Ring / Sylvan Library /
 Sram / Puresteel / Gauntlets / Omnitool / Chimil card flow; Rogue's Passage, The Great Mound; Mother / Giver of Runes shielding the commander.
 A carrier kills one opponent per combat (trample does not spill over), so three opponents need three connecting combats.
-Not modelled: Aetherflux Reservoir's 50-life shot, opponents' edicts and artifact wipes, lifelink racing, Vanquish the Horde (held)."""
+Lifelink (Shadowspear, Batterskull) feeds Aetherflux Reservoir's 50-life shot; our life drops 3 a turn from turn 4 (estimate).
+Not modelled: opponents' edicts and artifact wipes, Vanquish the Horde (held)."""
 import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
@@ -40,11 +41,13 @@ def is_eq(c): return 'Equipment' in card(c)['type']
 def is_art(c): return 'Artifact' in card(c)['type']
 
 class Wakanda(Base):
-    HOLD = {'Vanquish the Horde', "Akroma's Will"}
+    HOLD = {'Vanquish the Horde', "Akroma's Will", "Orim's Chant"}
+    HALF_SILENCE = ("Orim's Chant",)
     KEY = ['Leyline Axe', 'Shadowspear', 'Vibranium Strike Gauntlets', 'Genji Glove', 'Blackblade Reforged', 'Hammer of Nazahn', 'Kaldra Compleat', 'Colossus Hammer']
     # ---------------- state ----------------
     def setup(s, g):
         g.att = {}; g.poison = [0, 0, 0]; g.ring = 0; g.saga = {}; g.snap = None; g.stops_seen = 0; g.tez = False
+        g.mylife = 40
         if 'Leyline Axe' in g.hand: g.hand.remove('Leyline Axe'); g.enter('Leyline Axe')
     def vib(s, g, n=1):
         for _ in range(n):
@@ -104,6 +107,7 @@ class Wakanda(Base):
         if is_eq(c):
             i = eqinfo(c); return 70 + (4 if i['kw'] & {'double strike', 'trample', 'flying', 'unblockable'} else 0) + min(6, i['p']) - u['mv']
         if c in ('Mother of Runes', 'Giver of Runes'): return 66
+        if c in ("Nature's Lore", 'Three Visits', 'Farseek', 'Rampant Growth', 'Skyshroud Claim', 'Utopia Sprawl'): return 90 - u['mv']
         return super().priority(g, c)
     def main(s, g, second=False):
         if g.stats['lethal_stopped'] > g.stops_seen and g.snap:       # the table answered the kill: undo commander damage and poison too
@@ -172,6 +176,8 @@ class Wakanda(Base):
             p = s.cre_pick(g, 2)
             if p: g.lib.remove(p); g.enter(p); g.stats['tutored'] += 1
             g.gy.append(c); return
+        if c in ("Nature's Lore", 'Three Visits', 'Farseek', 'Rampant Growth', 'Skyshroud Claim'):      # 'a Forest card' ramp the generic rule misses
+            g.put_lands(2 if c == 'Skyshroud Claim' else 1, tapped=c in ('Farseek', 'Rampant Growth')); g.gy.append(c); return
         if c == 'Utopia Sprawl':
             g.enter('Sprawl', token=True, sick=False, tags=('src', 'any')); return
         super().resolve(g, c)
@@ -239,6 +245,7 @@ class Wakanda(Base):
     def upkeep(s, g):
         if g.on('The One Ring'): g.ring += 1; g.draw(min(g.ring, 3))
         if g.on('Sylvan Library'): g.draw(1)
+        if g.T >= 4: g.mylife -= 3 if g.prof['block'] else 0                     # the table chips at us from turn 4 (estimate)
         g.att = {k: v for k, v in g.att.items() if v in g.bf}
     def end_step(s, g):
         if g.on('Chimil, the Inner Sun'):
@@ -258,7 +265,7 @@ class Wakanda(Base):
         return max(on, key=lambda e: eqinfo(e.name)['p'] + (5 if eqinfo(e.name)['sc'] else 0) + (4 if 'double strike' in eqinfo(e.name)['kw'] else 0)) if on else None
     def after_wipe(s, g): g.att = {k: v for k, v in g.att.items() if v in g.bf}
     # ---------------- combat ----------------
-    def hit(s, g, dmg, cmd=False, infect=False):
+    def hit(s, g, dmg, cmd=False, infect=False, link=False):
         """One creature's combat damage goes to one opponent: the one it finishes fastest. Returns True if it connected with a living player."""
         al = g.alive()
         if not al or dmg <= 0: return False
@@ -269,7 +276,9 @@ class Wakanda(Base):
             if g.poison[k] >= 10: g.life[k] = 0
         else: g.life[k] -= dmg
         if cmd: g.cdmg[k] += dmg
-        g.lost_turn[k] += dmg; return True
+        g.lost_turn[k] += dmg
+        if link: g.mylife += dmg
+        return True
     def one_combat(s, g, car, first):
         atk = [p for p in s.attackers(g) if p is car or s.power(g, p) >= 2 and p.name not in DORKS]
         if g.on('Bast, Panther Goddess') and g.count(g.is_cre_perm) < 3: atk = [p for p in atk if p.name != 'Bast, Panther Goddess']
@@ -302,13 +311,14 @@ class Wakanda(Base):
         if not blocked:
             dmg = pw * (2 if ds else 1)
             if 'trample' in k and not (k & {'flying', 'unblockable'}) and g.blockers() and g.rng.random() < 0.5: dmg = max(0, dmg - 3 * (2 if ds else 1) + (3 if ds else 0))   # a chump soaks ~3
-            if s.hit(g, dmg, cmd, inf) and any(e.name == 'Vibranium Strike Gauntlets' for e in s.on_carrier(g, lead)): g.draw(1)
+            link = any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, lead))
+            if s.hit(g, dmg, cmd, inf, link) and any(e.name == 'Vibranium Strike Gauntlets' for e in s.on_carrier(g, lead)): g.draw(1)
         others = [p for p in atk if p is not lead]
         kblock = max(0, g.blockers() - (1 if blocked else 0))
         ground = sorted([p for p in others if not (s.kws(g, p) & {'flying', 'unblockable', 'trample'})], key=lambda p: s.power(g, p), reverse=True)
         for p in others:
             if p in ground[:kblock]: continue
-            s.hit(g, s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1), p.name == g.cmd, 'infect' in s.kws(g, p))
+            s.hit(g, s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1), p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)))
         for p in atk: p.tags.discard('flying') if (p.token or 'Flying' not in (card(p.name).get('kw') or [])) else None
         again = first and any(e.name == 'Genji Glove' for e in s.on_carrier(g, lead))
         if again: lead.tapped = False
@@ -317,6 +327,10 @@ class Wakanda(Base):
         g.snap = (list(g.cdmg), list(g.poison))
         car = s.carrier(g)
         if s.one_combat(g, car, True) and not g.dead(): s.one_combat(g, car, False)
+        if g.on('Aetherflux Reservoir'):
+            g.mylife += max(1, g.casts) * (g.casts + 1) // 2                       # 1 + 2 + ... for the spells cast this turn
+            while g.mylife >= 51 and g.alive():                                   # pay 50 life: 50 damage to the healthiest opponent left
+                k = max(g.alive(), key=lambda k: g.life[k]); g.mylife -= 50; g.life[k] -= 50; g.lost_turn[k] += 50; g.stats['reservoir_shots'] += 1
 
 MOD = Wakanda()
 def run(deck, cmd, N=4000, seed=1, mode='gold'): return core.run(deck, cmd, MOD, N, seed, mode)
