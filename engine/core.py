@@ -75,6 +75,9 @@ PROF = {'gold': dict(cmd=0, wipe=0, stop=0, engine=0, block=False),
         # archenemy: the table has spotted us as the threat and focuses us - a second commander removal, a second lethal stop.
         # Why: measured 4-player data shows even decks two brackets above the table win only ~30%, i.e. leaders get ganged up on.
         'arch': dict(cmd=.9, wipe=.8, stop=.6, engine=.7, block=True, again=.6, stops=2, must=MUSTP)}
+# When the table's first board wipe lands. measured = the 19 first wipes cast by the real Krenko / Sephiroth / Y'shtola lists in 45 logged Forge games
+# (median round 7, as late as 10); old = the earlier guess of turns 5-7.
+WIPE_T = [5, 6, 7] if os.environ.get('WIPET') == 'old' else [5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10]
 KEEP_MODE = 'smart'   # 'smart' uses the deck module's keep() rule
 NUM = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 WUBRG = 'WUBRG'
@@ -111,7 +114,7 @@ class Game:
         s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]
         s.T = 0; s.drops_used = 0; s.pool_left = 0; s.stop_used = False
         s.cmd_out_T = rng.choice([3, 4, 5, 6]) if rng.random() < s.prof['cmd'] else 99
-        s.wipe_T = rng.choice([5, 6, 7]) if rng.random() < s.prof['wipe'] else 99
+        s.wipe_T = rng.choice(WIPE_T) if rng.random() < s.prof['wipe'] else 99
         s.eng_T = rng.choice([4, 5, 6, 7]) if rng.random() < s.prof['engine'] else 99
         s.stop_p = s.prof['stop']; s.stats = collections.Counter(); s.delay = 0.0; s.gd = [0.0, 0.0, 0.0]; s.idelay = 0.0; s.no_art = False; s.one_spell = False; s.casts = 0
         s.cmd_out_T2 = s.cmd_out_T + rng.choice([2, 3]) if s.prof.get('again') and s.cmd_out_T < 99 and rng.random() < s.prof['again'] else 99
@@ -290,6 +293,7 @@ class Game:
             if not (s.PROTECT.search(t) or swap): continue
             if HOSER.search(t): continue                    # a blue-only counter is not general protection
             if swap and kind == 'wipe': continue            # redirect spells do nothing to a wrath
+            if kind == 'wipe' and re.search(r'counter target [^.]*that targets', t, re.I) and not re.search(r'indestructible|phase out', t, re.I): continue   # Dawn Charm-style counters miss a wrath
             free = 'without paying its mana cost' in t and not s.cmd_zone or 'rather than pay' in t
             if not (free or s.pool_left >= card(c)['mv']): continue
             single = bool(s.SINGLE.search(t)) and not re.search(r'counter target', t, re.I)
