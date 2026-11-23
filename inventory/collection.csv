@@ -163,7 +163,7 @@ Contagion Clasp,1,0,0,precon: Blight Curse
 Contagion Engine,0,0,0,batch 2 final
 Copperline Gorge,0,1,0,
 Corridor Monitor,0,1,0,
-Coruscation Mage,0,0,1,batch 2 final
+Coruscation Mage,0,0,0,batch 2 final
 Counterspell,0,0,2,
 Coveted Jewel,1,0,0,precon: Wakanda Forever
 Crashing Drawbridge,0,1,0,
@@ -256,6 +256,7 @@ Enduring Vitality,0,1,0,
 Enlightened Tutor,1,1,0,own (Wakanda)
 Enslaved Dwarf,0,1,0,
 Ensnaring Bridge,0,1,0,
+Enter the Enigma,0,0,1,batch 2 final
 Entish Restoration,0,0,1,batch 2 final
 Entomb,0,0,0,batch 2 final
 Erestor of the Council,1,0,0,precon: Elven Council
@@ -300,6 +301,7 @@ Fight for the Throne,1,0,0,precon: Wakanda Forever
 Filigree Sages,0,1,0,
 Finale of Devastation,0,2,0,
 Firdoch Core,0,1,0,
+Fire // Ice,0,0,1,batch 2 final
 Fire Covenant,1,0,0,precon: Blight Curse
 Fireshrieker,0,0,0,
 Flare of Duplication,0,1,0,
@@ -939,7 +941,7 @@ Verdant Catacombs,1,1,0,own (Staples (any deck))
 Vernal Fen,1,0,0,precon: Blight Curse
 Vesuva,0,1,0,
 Vexing Bauble,0,3,0,
-"Veyran, Voice of Duality",0,0,1,batch 2 final
+"Veyran, Voice of Duality",0,0,0,batch 2 final
 Vibranium Mining Mech,1,0,0,precon: Wakanda Forever
 Vibranium Strike Gauntlets,1,0,0,precon: Wakanda Forever
 Village Pillagers,1,0,0,precon: Blight Curse

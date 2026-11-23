@@ -19,7 +19,7 @@ CTRL = re.compile(r'destroy (all|target|each|up to)|exile (all|target|each|up to
 def control(n):
     try: c = core.ctl(n); v = any((sum(x) if hasattr(x, '__len__') else x) for x in c)
     except Exception: v = False
-    return v or bool(CTRL.search(core.card(n)['text'] or ''))
+    return v or bool(CTRL.search(core.card(n)['text'] or '')) or bool(core.Game.REMOVAL.search(core.card(n)['text'] or ''))
 def rows(d, seed, n=None): return [(100.0 * (g[0] <= 8) + 50.0 * g[1], 100.0 * g[1]) for g in mod.run(d, C, n or N, seed, 'mix')[0].games]
 def ci(x): m = sum(x) / len(x); sd = math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1)); h = 1.96 * sd / math.sqrt(len(x)); return round(m, 2), round(m - h, 2), round(m + h, 2)
 def gain(A, B, i=0): return ci([b[i] - a[i] for a, b in zip(A, B)])

@@ -157,7 +157,8 @@ class Game:
         if 'Land' in card(c)['type']: return None
         cols, amt = set(), 0
         for m in re.finditer(r'((?:\{[0-9WUBRGCX]+\}, )*)\{T\}(?:, [^:]*)?: Add ([^.]*)', t):      # every mana ability; a Signet's {1} comes off what it makes
-            if re.match(r' *Spend this mana only', t[m.end() + 1:]) or t[:m.start()].rstrip().endswith('Max speed —'): continue   # restricted or locked mana is not general mana
+            if re.match(r' *Spend this mana only', t[m.end() + 1:]) or t[:m.start()].rstrip().endswith('Max speed —'): continue
+            if re.search(r'\{T\}, (Remove [^:]*counter|Sacrifice this creature)[^:]*: Add', m.group(0), re.I): continue   # stored mana (Jeweled Amulet) and sacrifice-me dorks (Goldhound) are not steady mana   # restricted or locked mana is not general mana
             add = m.group(2); paid = sum(int(x) if x.isdigit() else 1 for x in re.findall(r'\{([0-9WUBRGC]+)\}', m.group(1)))
             if 'any color' in add or 'any one color' in add: cs = set(s.ci)
             else: cs = set(re.findall(r'\{([WUBRGC])\}', add)) or {'C'}

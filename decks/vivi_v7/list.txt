@@ -18,12 +18,12 @@ Vivi Ornitier
 1 Ophidian Eye
 1 Tandem Lookout
 1 Harmonic Prodigy
-1 Veyran, Voice of Duality
+1 Enter the Enigma
 1 Solve the Equation
 1 Archmage Emeritus
 1 Cathartic Reunion
 1 Force of Negation
-1 Coruscation Mage
+1 Fire // Ice
 1 Paradise Mantle
 1 Whispersilk Cloak
 1 Merchant Scroll
@@ -36,7 +36,7 @@ Vivi Ornitier
 1 Opt
 1 Consider
 1 Gitaxian Probe
-1 Fire // Ice
+1 Frantic Search
 1 Fabricate
 1 Windfall
 1 Wheel of Fortune

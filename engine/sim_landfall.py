@@ -154,6 +154,13 @@ class Landfall(Base):
         if 'Tatyova, Steward of Tides' in names:
             for q in g.bf:
                 if 'animated' in q.tags: q.tags.add('flying')
+    def reclaim(s, g):
+        """Elvish Reclaimer: {2}, T, sacrifice a land: any land from the library, tapped. One extra landfall a turn."""
+        r = next((p for p in g.bf if p.name == 'Elvish Reclaimer' and not p.sick and not p.tapped), None)
+        if not r or g.n_lands() < 4 or not g.can_pay('{2}'): return
+        land = next((p for p in g.bf if 'land' in p.tags and not p.token and 'Basic' in card(p.name)['type'] and p.tapped), None) or next((p for p in g.bf if 'land' in p.tags and not p.token and 'Basic' in card(p.name)['type']), None)
+        if not land: return
+        g.pay('{2}'); r.tapped = True; g.sacrifice(land); g.put_lands(1, tapped=True); g.stats['reclaimer'] += 1
     def upkeep(s, g):
         if g.on('Sylvan Library') and g.T <= 8: g.draw(1); g.stats['library'] += 1   # pay 4 life for one extra card while life is high
     def on_token(s, g, p): pass
@@ -166,6 +173,7 @@ class Landfall(Base):
                 g.play_land(l)
     # -------- combat --------
     def combat(s, g):
+        s.reclaim(g)
         atk = [p for p in s.attackers(g) if p.name != 'Aesi, Tyrant of Gyre Strait' or g.T >= 9]
         atk += [p for p in g.bf if 'animated' in p.tags and not p.tapped and p not in atk]
         if not atk: return
