@@ -153,7 +153,7 @@ class Game:
         return {x for x in prod if x in WUBRG or x == 'C'} or {'C'}
     def producer(s, c):
         """(colours, amount) if a nonland permanent taps for mana."""
-        t = s.text(c)
+        t = re.sub(r'\([^)]*\)', '', s.text(c))          # reminder text (a token's mana ability) is not this card's ability
         m = re.search(r'\{T\}(?:, [^:]*)?: Add ([^.]*)', t)
         if not m or 'Land' in card(c)['type']: return None
         add = m.group(1)
@@ -175,6 +175,8 @@ class Game:
                 else: out.append([p, s.land_colours(p.name), 1])
             elif 'treasure' in p.tags:
                 if not s.no_art: out.append([p, set(s.ci), 1])
+            elif 'src' in p.tags:                           # module-made mana sources (Vibranium tokens, land auras): colourless unless tagged 'any'
+                if not (s.no_art and 'artifact' in p.tags): out.append([p, set(s.ci) if 'any' in p.tags else {'C'}, 1])
             else:
                 if s.no_art and not p.token and 'Artifact' in card(p.name)['type']: continue      # our own Stony Silence shuts our rocks off
                 if p.name == 'Mox Opal' and sum(1 for q in s.bf if 'Artifact' in (card(q.name)['type'] if not q.token else '') or 'artifact' in q.tags) < 3: continue
@@ -332,6 +334,8 @@ class Game:
     def opponents_turns(s):
         if s.T + 1 in (s.cmd_out_T, s.cmd_out_T2) and not s.cmd_zone:
             if any(p.name in ('Swiftfoot Boots', 'Lightning Greaves', 'Whispersilk Cloak') for p in s.bf) and s.rng.random() < .6:   # hexproof/shroud stops targeted removal, not edicts or bounce-all
+                s.stats['shielded'] += 1
+            elif getattr(s.mod, 'cmd_shield', None) and s.mod.cmd_shield(s):      # deck-specific shields (Mother of Runes, indestructible equipment)
                 s.stats['shielded'] += 1
             elif not s.try_protect('target'):
                 p = next(p for p in s.bf if p.name == s.cmd); s.leave(p); s.stats['cmd_removed'] += 1
