@@ -32,18 +32,25 @@ class Base:
         t = re.sub(r'(whenever|when|if)[^.]*deals combat damage[^.]*\.', '', t, flags=re.I)
         if re.search(r'each player', t, re.I): return 0        # symmetric wheels / votes are not free cards
         num = lambda w: WORD.get(w.lower(), int(w) if w.isdigit() else 1)
-        net = 0.0; drew = False
+        if re.search(r'roll a d20', t, re.I):                    # d20 outcomes are alternatives: count the common one (1-9)
+            t = re.sub(r'\n\d+\s*[—-]\s*\d*\s*\n(?!1\s*[—-]).*', '', '\n'.join(re.split(r'\n(?=\d+\s*[—-])', t)[:2]), flags=re.S)
+        net = 0.0; drew = False; base_draw = 0.0
         for sent in re.split(r'(?<=[.])\s+|\n', t):
+            m = re.search(r'\bdraw (a|an|one|two|three|four|five|six|seven|\d+) cards? instead|instead[^.]*\bdraw (a|an|one|two|three|four|five|six|seven|\d+) cards?', sent, re.I)
+            if re.match(r'\s*otherwise', sent, re.I): continue      # "Otherwise, draw N": the other branch of the same choice
+            if m:                                               # "If <condition>, draw N instead": an alternative, not extra cards
+                k = num(m.group(1) or m.group(2)); w = 0.5 if re.search(r'kicked|landfall|had a land enter', sent, re.I) else 0.0
+                net += max(0.0, k - base_draw) * w; drew = True; continue
             if re.search(r'opponent|target player|that player', sent, re.I) and not re.search(r'^\s*(then )?draw', sent, re.I) and not re.search(r'if (they|no player)[^,]*, (you )?draw', sent, re.I): continue
             for m in re.finditer(r'\bdraw (a|an|one|two|three|four|five|six|seven|\d+) cards?', sent, re.I):
                 k = num(m.group(1))
                 if re.search(r'at the beginning of the next|next turn', sent, re.I): k *= 0.6        # delayed (Library of Lat-Nam)
                 if re.search(r'if (they|no player)', sent, re.I): k *= 0.6                         # the opponent chooses (Distant Memories)
-                net += k; drew = True
+                net += k; drew = True; base_draw = k
             for m in re.finditer(r'discard (a|an|one|two|three|four|five|\d+) cards?', sent, re.I):
                 if re.search(r'unless', sent, re.I): net -= num(m.group(1)) * 0.5
                 else: net -= num(m.group(1)) + (0.5 if 'at random' in sent else 0)
-            for m in re.finditer(r'put (a|one|two|three|\d+) cards? from your hand (on top|on the bottom)', sent, re.I): net -= num(m.group(1))
+            for m in re.finditer(r'put (a|one|two|three|\d+) cards? from your hand (both )?(on top|on the bottom)', sent, re.I): net -= num(m.group(1))
             if re.search(r'discard the rest|discard your hand', sent, re.I): net = min(net, 1)
         if not drew: return 0
         return max(0, int(round(net)))
