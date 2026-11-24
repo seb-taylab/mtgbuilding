@@ -369,9 +369,24 @@ class Game:
             s.mod.main(s, second=True)
             s.mod.end_step(s)
             if s.dead(): return s.T
+            s.cleanup()
             s.pool_left = s.avail()
             s.opponents_turns()
         return 99
+    def cleanup(s):
+        """Cleanup step: discard down to the maximum hand size (7, minus 3 for each Inspired Idea-style card we cast; none with Reliquary Tower effects).
+        The pilot pitches spare lands once 5 are in play, otherwise the most expensive spells; a deck module can choose instead (discard_pick)."""
+        if HANDMAX == 0: return
+        if any(not p.token and re.search(r'no maximum hand size', s.text(p.name), re.I) for p in s.bf): return
+        mx = max(0, 7 - 3 * sum(1 for c in s.gy if re.search(r'maximum hand size is reduced by three', s.text(c), re.I)))
+        while len(s.hand) > mx:
+            pick = getattr(s.mod, 'discard_pick', None)
+            c = pick(s) if pick else None
+            if c is None:
+                lands = [c for c in s.hand if 'Land' in card(c)['type']]
+                inplay = sum(1 for p in s.bf if 'land' in p.tags and not p.token)
+                c = lands[0] if lands and inplay >= 5 and len(lands) > 1 else max(s.hand, key=lambda c: (0 if 'Land' in card(c)['type'] else 1, card(c)['mv']))
+            s.hand.remove(c); s.gy.append(c); s.stats['eot_discard'] += 1
     def opponents_turns(s):
         if s.T + 1 in (s.cmd_out_T, s.cmd_out_T2) and not s.cmd_zone:
             if any(p.name in ('Swiftfoot Boots', 'Lightning Greaves', 'Whispersilk Cloak') for p in s.bf) and s.rng.random() < .6:   # hexproof/shroud stops targeted removal, not edicts or bounce-all
@@ -498,7 +513,17 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
     R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1); R.games = G
     return R, {k: v / N for k, v in ST.items()}
 
+# Drawbacks the sim does not charge: the card hands an opponent something, shrinks our hand, or taxes a later upkeep.
+# A search never accepts such a card on its own (FLAGOK=1 overrides); adopt.py shows them for a person to read.
+GIFT = re.compile(r"its controller (creates|may cast|may search|reveals|draws|gains|puts)|that player (creates|may cast|may search|draws|puts [^.]* onto the battlefield)"
+                  r"|(each|target|an) opponent (draws|creates|may (draw|search|put|cast|return))|each player (draws|may draw|may put|creates|returns)"
+                  r"|an opponent gains control|at the beginning of your next upkeep, pay|opponents? (may )?(scry|investigate)", re.I)
+def gift(n):
+    """The drawback phrase in card n's text the sim does not charge, or None."""
+    m = GIFT.search(re.sub(r'\([^)]*\)', '', card(n)['text'] or '')); return m.group(0) if m else None
+
 class KDist(dict): pw = None; games = None
+HANDMAX = int(os.environ.get('HANDMAX', '1'))    # 1 = discard to hand size at cleanup | 0 = old behaviour (no hand limit)
 FLOOR = int(os.environ.get('FLOOR', '6'))   # house rule: everybody plays a turn 6 - earlier kills are held back to turn 6
 SEAT = os.environ.get('SEAT', 'avg')        # avg = random seat | first = we act before an opponent killing the same turn | last = after
 def _tab():
