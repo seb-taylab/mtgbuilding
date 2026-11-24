@@ -398,7 +398,7 @@ class Game:
             if tgt and not s.try_protect('target'): s.leave(tgt); s.stats['engine_removed'] += 1
         if s.T + 1 == s.must_T: s.must_answer()
         s.interact()
-    REMOVAL = re.compile(r'(destroy|exile) (up to (one|two|three) )?target (creature|artifact|artifacts|enchantment|permanent|nonland|planeswalker)|exile that creature|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)', re.I)
+    REMOVAL = re.compile(r'(destroy|exile) (up to (one|two|three) )?target (creature|artifact|artifacts|enchantment|permanent|nonland|planeswalker)|exile that creature|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)|deals? ([3-9]|x) damage to (any target|target creature)', re.I)
     def interact(s):
         """Spend leftover mana on an opponent's threat: each answer slows the fastest opponent by IVAL turns (capped)."""
         if not IVAL or s.prof['wipe'] == 0 or s.T < 3: return

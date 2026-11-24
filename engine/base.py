@@ -29,6 +29,8 @@ class Base:
         A draw for an opponent (Wheel and Deal), a draw granted to a creature, a delayed or opponent-chosen draw counts less or not at all."""
         if 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']: return 0
         t = re.sub(r'"[^"]*"', '', g.text(c))
+        t = re.sub(r'\([^)]*\)', '', t)                                           # reminder text
+        t = re.sub(r'(?im)^\s*(\w+)?cycling\b.*$', '', t)                         # cycling is a different use of the card, not extra cards
         t = re.sub(r'(whenever|when|if)[^.]*deals combat damage[^.]*\.', '', t, flags=re.I)
         if re.search(r'each player', t, re.I): return 0        # symmetric wheels / votes are not free cards
         num = lambda w: WORD.get(w.lower(), int(w) if w.isdigit() else 1)
