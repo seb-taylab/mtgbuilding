@@ -1,4 +1,4 @@
-"""Tuner that never cuts control: python3 tune_keep.py <deck> <module> "<in1|in2|...>" <out json> [games]
+"""Tuner (KEEPCTL=1 never cuts control; KEEPCTL=0 lets every card be cut - robust.py then has to pass in every situation): python3 tune_keep.py <deck> <module> "<in1|in2|...>" <out json> [games]
 1. Leave-one-out on every nonland card that is not removal, a counter, a wipe or a lock -> the weakest slots.
 2. Screen every candidate in the weakest slot. 3. Greedy: best candidate per weak slot, kept only if the paired 95% range is above zero.
 4. Re-test the whole new list against the old one on fresh shuffles."""
@@ -31,9 +31,9 @@ gc = sum(1 for n in set(D) if core.card(n).get('gc'))
 IN = [core.card(n)['name'] for n in IN if n.lower() in core.IDX and (core.card(n)['name'] not in D or 'Basic' in core.card(n)['type']) and not (gc >= 3 and core.card(n).get('gc')) and set(core.card(n)['ci']) <= set(core.card(C)['ci'])]
 A = rows(D, 11, N // 2); slots = []
 for c in dict.fromkeys(D):
-    if c == C or 'Land' in core.card(c)['type'] or control(c): continue
+    if c == C or 'Land' in core.card(c)['type'] or (os.environ.get('KEEPCTL', '1') == '1' and control(c)): continue
     d = list(D); d[d.index(c)] = 'Wastes'; slots.append((gain(A, rows(d, 11, N // 2))[0], c))
-slots.sort(reverse=True); print('weakest non-control slots (gain from blanking the card):', slots[:10], flush=True)
+slots.sort(reverse=True); print('weakest slots (gain from blanking the card):', slots[:10], flush=True)
 weak = [c for _, c in slots[:7]]
 if len(IN) > 250:                                    # whole-pool search: a quick first cut, then the usual screen on the survivors
     NA = int(os.environ.get('NA', '200')); A0 = rows(D, 16, NA); first = []
