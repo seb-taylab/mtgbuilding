@@ -130,6 +130,7 @@ class Base:
     def do_tutor(s, g, c):
         m = s.TUT.search(g.text(c))
         if not m or 'into your hand' not in m.group(0) or 'land card' in m.group(0).lower(): return False
+        if re.search(r'an opponent chooses|any opponent may', g.text(c), re.I): return True   # the opponent picks the worse branch for us: scored as its draw only (Distant Memories, Library of Lat-Nam)
         pick = s.tutor_pick(g, m.group(1).lower(), m.group(2).lower())
         if pick: g.lib.remove(pick); g.hand.append(pick); g.stats['tutored'] += 1
         return True
