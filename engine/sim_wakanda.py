@@ -261,6 +261,7 @@ class Wakanda(Base):
         vendor = g.on('Weapons Vendor')
         for e in sorted(todo, key=rank):
             c = s.equip_cost(g, e, car)
+            if 'power 3 or greater' in (card(e.name)['text'] or '') and s.power(g, car) < 3: continue      # O-Naginata
             if movers and c > 0 and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf): movers.pop().tapped = True; s.attach(g, e, car); g.stats['equips'] += 1; continue
             if vendor and c > 1 and s.can(g, '{1}'): vendor = False; s.spend(g, '{1}'); s.attach(g, e, car); g.stats['equips'] += 1; continue
             if eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and c > 3: continue        # the Germ keeps swinging on its own

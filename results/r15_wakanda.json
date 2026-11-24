@@ -1,0 +1,1386 @@
+{
+ "accepted": [
+  [
+   "Shadowspear",
+   "Worldly Tutor",
+   [
+    2.91,
+    1.33,
+    4.49
+   ]
+  ],
+  [
+   "Bast, Panther Goddess",
+   "Reverent Mantra",
+   [
+    2.8,
+    2.08,
+    3.51
+   ]
+  ],
+  [
+   "Tezzeret, Cruel Captain",
+   "Safewright Quest",
+   [
+    2.78,
+    1.97,
+    3.58
+   ]
+  ],
+  [
+   "Summoner's Pact",
+   "Blossoming Calm",
+   [
+    3.47,
+    2.67,
+    4.27
+   ]
+  ],
+  [
+   "Shuri's Fabricator",
+   "Flare of Fortitude",
+   [
+    2.25,
+    1.52,
+    2.98
+   ]
+  ],
+  [
+   "Ardenn, Intrepid Archaeologist",
+   "Nissa, Vastwood Seer // Nissa, Sage Animist",
+   [
+    1.54,
+    0.82,
+    2.27
+   ]
+  ],
+  [
+   "Akroma's Will",
+   "O-Naginata",
+   [
+    0.82,
+    0.07,
+    1.57
+   ]
+  ]
+ ],
+ "deck": [
+  "T'Challa, the Black Panther",
+  "Adaptive Omnitool",
+  "Aetherflux Reservoir",
+  "O-Naginata",
+  "Ancient Den",
+  "Ancient Tomb",
+  "Arcane Signet",
+  "Reverent Mantra",
+  "Loran's Escape",
+  "Beast Within",
+  "Birds of Paradise",
+  "Blackblade Reforged",
+  "Boseiju, Who Endures",
+  "Brightglass Gearhulk",
+  "Brushland",
+  "Chimil, the Inner Sun",
+  "Chord of Calling",
+  "Fellwar Stone",
+  "Colossus Hammer",
+  "Command Tower",
+  "Conqueror's Flail",
+  "Dispatch",
+  "Eiganjo, Seat of the Empire",
+  "Eladamri's Call",
+  "Flawless Maneuver",
+  "Force of Vigor",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Generous Gift",
+  "Genji Glove",
+  "Giver of Runes",
+  "Grafted Exoskeleton",
+  "Hammer of Nazahn",
+  "Harmonize",
+  "Heroic Intervention",
+  "Horizon Canopy",
+  "Nissa, Vastwood Seer // Nissa, Sage Animist",
+  "Inventors' Fair",
+  "Stonehewer Giant",
+  "Tyvar's Stand",
+  "Selesnya Signet",
+  "Lush Portico",
+  "Machinist's Arsenal",
+  "Mox Amber",
+  "Mox Opal",
+  "Nature's Lore",
+  "Nature's Rhythm",
+  "Open the Armory",
+  "Orim's Chant",
+  "Path to Exile",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Puresteel Paladin",
+  "Rogue's Passage",
+  "Savannah",
+  "Worldly Tutor",
+  "Flare of Fortitude",
+  "Silence",
+  "Sol Ring",
+  "Sram, Senior Edificer",
+  "Steelshaper's Gift",
+  "Stoneforge Mystic",
+  "Sigarda's Aid",
+  "Blossoming Calm",
+  "Sunpetal Grove",
+  "Swiftfoot Boots",
+  "Swords to Plowshares",
+  "Sylvan Library",
+  "Sylvan Tutor",
+  "Talisman of Unity",
+  "Tamiyo's Safekeeping",
+  "Temple Garden",
+  "Safewright Quest",
+  "The Great Mound",
+  "The One Ring",
+  "Thran Dynamo",
+  "Tree of Tales",
+  "Urza's Saga",
+  "Utopia Sprawl",
+  "Vanquish the Horde",
+  "Veil of Summer",
+  "Vibranium Strike Gauntlets",
+  "Windswept Heath"
+ ],
+ "cmd": "T'Challa, the Black Panther",
+ "slots": [
+  [
+   0.8,
+   "Shadowspear"
+  ],
+  [
+   0.29,
+   "Bast, Panther Goddess"
+  ],
+  [
+   0.28,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   0.28,
+   "Summoner's Pact"
+  ],
+  [
+   0.12,
+   "Shuri's Fabricator"
+  ],
+  [
+   -0.01,
+   "Ardenn, Intrepid Archaeologist"
+  ],
+  [
+   -0.15,
+   "Akroma's Will"
+  ],
+  [
+   -0.17,
+   "Giver of Runes"
+  ],
+  [
+   -0.21,
+   "Sigarda's Aid"
+  ],
+  [
+   -0.24,
+   "Arcane Signet"
+  ],
+  [
+   -0.26,
+   "Nature's Lore"
+  ],
+  [
+   -0.46,
+   "Birds of Paradise"
+  ],
+  [
+   -0.48,
+   "Tyvar's Stand"
+  ],
+  [
+   -0.59,
+   "Stonehewer Giant"
+  ],
+  [
+   -0.65,
+   "Swiftfoot Boots"
+  ],
+  [
+   -0.65,
+   "Mox Amber"
+  ],
+  [
+   -0.66,
+   "Heroic Intervention"
+  ],
+  [
+   -0.68,
+   "Selesnya Signet"
+  ],
+  [
+   -0.7,
+   "Tamiyo's Safekeeping"
+  ],
+  [
+   -0.71,
+   "Utopia Sprawl"
+  ],
+  [
+   -0.81,
+   "Blackblade Reforged"
+  ],
+  [
+   -0.9,
+   "Sram, Senior Edificer"
+  ],
+  [
+   -0.91,
+   "Brightglass Gearhulk"
+  ],
+  [
+   -0.94,
+   "Harmonize"
+  ],
+  [
+   -1.14,
+   "Talisman of Unity"
+  ],
+  [
+   -1.14,
+   "Grafted Exoskeleton"
+  ],
+  [
+   -1.21,
+   "Fellwar Stone"
+  ],
+  [
+   -1.24,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   -1.27,
+   "Sylvan Library"
+  ],
+  [
+   -1.32,
+   "Hammer of Nazahn"
+  ],
+  [
+   -1.33,
+   "Veil of Summer"
+  ],
+  [
+   -1.42,
+   "The One Ring"
+  ],
+  [
+   -1.42,
+   "Nature's Rhythm"
+  ],
+  [
+   -1.45,
+   "Aetherflux Reservoir"
+  ],
+  [
+   -1.57,
+   "Loran's Escape"
+  ],
+  [
+   -1.59,
+   "Machinist's Arsenal"
+  ],
+  [
+   -1.77,
+   "Thran Dynamo"
+  ],
+  [
+   -1.77,
+   "Puresteel Paladin"
+  ],
+  [
+   -1.78,
+   "Steelshaper's Gift"
+  ],
+  [
+   -1.88,
+   "Sylvan Tutor"
+  ],
+  [
+   -1.93,
+   "Mox Opal"
+  ],
+  [
+   -1.94,
+   "Flawless Maneuver"
+  ],
+  [
+   -2.27,
+   "Adaptive Omnitool"
+  ],
+  [
+   -2.28,
+   "Sol Ring"
+  ],
+  [
+   -2.29,
+   "Chord of Calling"
+  ],
+  [
+   -2.43,
+   "Eladamri's Call"
+  ],
+  [
+   -2.74,
+   "Open the Armory"
+  ],
+  [
+   -3.32,
+   "Vibranium Strike Gauntlets"
+  ],
+  [
+   -3.61,
+   "Colossus Hammer"
+  ],
+  [
+   -19.88,
+   "Stoneforge Mystic"
+  ],
+  [
+   -26.93,
+   "Genji Glove"
+  ]
+ ],
+ "screen": [
+  [
+   1.37,
+   "Worldly Tutor"
+  ],
+  [
+   1.06,
+   "Reverent Mantra"
+  ],
+  [
+   1.06,
+   "Flare of Fortitude"
+  ],
+  [
+   0.95,
+   "Blossoming Calm"
+  ],
+  [
+   0.9,
+   "Loxodon Warhammer"
+  ],
+  [
+   0.86,
+   "Trash the Town"
+  ],
+  [
+   0.86,
+   "Safewright Quest"
+  ],
+  [
+   0.79,
+   "O-Naginata"
+  ],
+  [
+   0.75,
+   "Skyblinder Staff"
+  ],
+  [
+   0.7,
+   "Star Compass"
+  ],
+  [
+   0.7,
+   "Solar Transformer"
+  ],
+  [
+   0.68,
+   "Nissa, Vastwood Seer // Nissa, Sage Animist"
+  ],
+  [
+   0.67,
+   "Hunter's Axe"
+  ],
+  [
+   0.65,
+   "Cloud, Midgar Mercenary"
+  ],
+  [
+   0.64,
+   "Pilgrim of the Ages"
+  ],
+  [
+   0.61,
+   "Pattern Matcher"
+  ],
+  [
+   0.61,
+   "Myr Kinsmith"
+  ],
+  [
+   0.59,
+   "Hot Soup"
+  ],
+  [
+   0.57,
+   "Heliod's Pilgrim"
+  ],
+  [
+   0.56,
+   "Hero's Heirloom"
+  ],
+  [
+   0.48,
+   "Courier of Comestibles"
+  ],
+  [
+   0.47,
+   "Hedgewitch's Mask"
+  ],
+  [
+   0.46,
+   "Gate Smasher"
+  ],
+  [
+   0.46,
+   "Forebear's Blade"
+  ],
+  [
+   0.45,
+   "Ambitious Farmhand // Seasoned Cathar"
+  ],
+  [
+   0.44,
+   "Search for Glory"
+  ],
+  [
+   0.44,
+   "Migration Path"
+  ],
+  [
+   0.44,
+   "Invisible Force Field"
+  ],
+  [
+   0.44,
+   "Emerge Unscathed"
+  ],
+  [
+   0.44,
+   "Center Soul"
+  ],
+  [
+   0.44,
+   "Call the Gatewatch"
+  ],
+  [
+   0.38,
+   "Oberth-Class Starship"
+  ],
+  [
+   0.38,
+   "Edge of Autumn"
+  ],
+  [
+   0.33,
+   "Kayla's Command"
+  ],
+  [
+   0.29,
+   "Shrine Steward"
+  ],
+  [
+   0.27,
+   "Saddle of the Cavalier"
+  ],
+  [
+   0.27,
+   "Ring of the Lucii"
+  ],
+  [
+   0.27,
+   "Clay-Fired Bricks // Cosmium Kiln"
+  ],
+  [
+   0.27,
+   "Caravan Vigil"
+  ],
+  [
+   0.26,
+   "T-45 Power Armor"
+  ],
+  [
+   0.26,
+   "Land Grant"
+  ],
+  [
+   0.25,
+   "Kodama's Reach"
+  ],
+  [
+   0.25,
+   "From Father to Son"
+  ],
+  [
+   0.25,
+   "Federation Resupply"
+  ],
+  [
+   0.25,
+   "Cultivate"
+  ],
+  [
+   0.22,
+   "Test of Conviction"
+  ],
+  [
+   0.15,
+   "Sword of Vengeance"
+  ],
+  [
+   0.14,
+   "Team Pennant"
+  ],
+  [
+   0.12,
+   "Roiling Regrowth"
+  ],
+  [
+   0.12,
+   "Entish Restoration"
+  ],
+  [
+   0.12,
+   "Cycle of Renewal"
+  ],
+  [
+   0.1,
+   "Rope"
+  ],
+  [
+   0.06,
+   "Stonespeaker Crystal"
+  ],
+  [
+   0.06,
+   "Sisay's Ring"
+  ],
+  [
+   0.06,
+   "Ichor Elixir"
+  ],
+  [
+   0.06,
+   "Hedron Archive"
+  ],
+  [
+   0.06,
+   "Brass Infiniscope"
+  ],
+  [
+   0.04,
+   "Ur-Golem's Eye"
+  ],
+  [
+   0.03,
+   "Whispersilk Cloak"
+  ],
+  [
+   0.01,
+   "They Went This Way"
+  ],
+  [
+   0.01,
+   "Beneath the Sands"
+  ],
+  [
+   -0.02,
+   "Forest"
+  ],
+  [
+   -0.05,
+   "Brawler's Plate"
+  ],
+  [
+   -0.06,
+   "Rocket-Powered Goblin Glider"
+  ],
+  [
+   -0.07,
+   "Orcrist, Goblin-cleaver"
+  ],
+  [
+   -0.12,
+   "Wolfrider's Saddle"
+  ],
+  [
+   -0.13,
+   "Prophecy"
+  ],
+  [
+   -0.13,
+   "Jolted Awake"
+  ],
+  [
+   -0.13,
+   "Honor"
+  ],
+  [
+   -0.13,
+   "Guiding Voice"
+  ],
+  [
+   -0.15,
+   "Silver Shroud Costume"
+  ],
+  [
+   -0.18,
+   "Worn Powerstone"
+  ],
+  [
+   -0.18,
+   "Three Visits"
+  ],
+  [
+   -0.18,
+   "Dance of the Tumbleweeds"
+  ],
+  [
+   -0.24,
+   "Flare of Cultivation"
+  ],
+  [
+   -0.25,
+   "Scout's Warning"
+  ],
+  [
+   -0.25,
+   "Panther Pounce"
+  ],
+  [
+   -0.25,
+   "Niveous Wisps"
+  ],
+  [
+   -0.25,
+   "Lightshield Parry"
+  ],
+  [
+   -0.25,
+   "Iron Will"
+  ],
+  [
+   -0.25,
+   "Heal"
+  ],
+  [
+   -0.25,
+   "Festival of the Guildpact"
+  ],
+  [
+   -0.25,
+   "Celestial Reunion"
+  ],
+  [
+   -0.27,
+   "Skyshroud Claim"
+  ],
+  [
+   -0.3,
+   "Scepter of Celebration"
+  ],
+  [
+   -0.37,
+   "Staff of Compleation"
+  ],
+  [
+   -0.44,
+   "Psychic Paper"
+  ],
+  [
+   -0.44,
+   "Prowler's Helm"
+  ],
+  [
+   -0.44,
+   "Horned Helm"
+  ],
+  [
+   -0.44,
+   "Break the Spell"
+  ],
+  [
+   -0.48,
+   "Dragon Throne of Tarkir"
+  ],
+  [
+   -0.48,
+   "Brotherhood Regalia"
+  ],
+  [
+   -0.51,
+   "Spinning Wheel"
+  ],
+  [
+   -0.51,
+   "Laser Screwdriver"
+  ],
+  [
+   -0.52,
+   "Dancing Sword"
+  ],
+  [
+   -0.53,
+   "Midnight Angel Armor"
+  ],
+  [
+   -0.54,
+   "Skateboard"
+  ],
+  [
+   -0.54,
+   "Lavaspur Boots"
+  ],
+  [
+   -0.58,
+   "Withstand Death"
+  ],
+  [
+   -0.58,
+   "Surge of Salvation"
+  ],
+  [
+   -0.58,
+   "Stave Off"
+  ],
+  [
+   -0.58,
+   "Smuggler's Surprise"
+  ],
+  [
+   -0.58,
+   "Sheltering Light"
+  ],
+  [
+   -0.58,
+   "Rust"
+  ],
+  [
+   -0.58,
+   "Restoration Magic"
+  ],
+  [
+   -0.58,
+   "Reroute Systems"
+  ],
+  [
+   -0.58,
+   "Mana Tithe"
+  ],
+  [
+   -0.58,
+   "Legolas's Quick Reflexes"
+  ],
+  [
+   -0.58,
+   "Final Showdown"
+  ],
+  [
+   -0.58,
+   "Fight as One"
+  ],
+  [
+   -0.58,
+   "Built to Last"
+  ],
+  [
+   -0.58,
+   "Brave the Elements"
+  ],
+  [
+   -0.58,
+   "Blacksmith's Skill"
+  ],
+  [
+   -0.58,
+   "Ajani's Presence"
+  ],
+  [
+   -0.61,
+   "Reach the Horizon"
+  ],
+  [
+   -0.61,
+   "Peregrination"
+  ],
+  [
+   -0.61,
+   "Path of the Animist"
+  ],
+  [
+   -0.61,
+   "New Generation's Technique"
+  ],
+  [
+   -0.61,
+   "Map the Frontier"
+  ],
+  [
+   -0.61,
+   "Explosive Vegetation"
+  ],
+  [
+   -0.61,
+   "Circuitous Route"
+  ],
+  [
+   -0.62,
+   "Ceremonial Groundbreaker"
+  ],
+  [
+   -0.62,
+   "Behemoth Sledge"
+  ],
+  [
+   -0.7,
+   "Slayer's Plate"
+  ],
+  [
+   -0.74,
+   "Vastwood Surge"
+  ],
+  [
+   -0.76,
+   "Wickersmith's Tools"
+  ],
+  [
+   -0.76,
+   "Weather Maker"
+  ],
+  [
+   -0.76,
+   "Vexing Puzzlebox"
+  ],
+  [
+   -0.76,
+   "Vessel of Endless Rest"
+  ],
+  [
+   -0.76,
+   "Tigereye Cameo"
+  ],
+  [
+   -0.76,
+   "Ticket Turbotubes"
+  ],
+  [
+   -0.76,
+   "The Celestus"
+  ],
+  [
+   -0.76,
+   "Team Transmitter"
+  ],
+  [
+   -0.76,
+   "Strength Bobblehead"
+  ],
+  [
+   -0.76,
+   "Starting Column"
+  ],
+  [
+   -0.76,
+   "Sonic Screwdriver"
+  ],
+  [
+   -0.76,
+   "Solar Array"
+  ],
+  [
+   -0.76,
+   "Skyclave Relic"
+  ],
+  [
+   -0.76,
+   "Selesnya Locket"
+  ],
+  [
+   -0.76,
+   "Selesnya Keyrune"
+  ],
+  [
+   -0.76,
+   "Selesnya Cluestone"
+  ],
+  [
+   -0.76,
+   "Replicating Ring"
+  ],
+  [
+   -0.76,
+   "Relic of Legends"
+  ],
+  [
+   -0.76,
+   "Progenitor's Icon"
+  ],
+  [
+   -0.76,
+   "Potioner's Trove"
+  ],
+  [
+   -0.76,
+   "Phyrexian Lens"
+  ],
+  [
+   -0.76,
+   "Phyrexian Atlas"
+  ],
+  [
+   -0.76,
+   "Phial of Galadriel"
+  ],
+  [
+   -0.76,
+   "Perception Bobblehead"
+  ],
+  [
+   -0.76,
+   "Patriar's Seal"
+  ],
+  [
+   -0.76,
+   "Patchwork Banner"
+  ],
+  [
+   -0.76,
+   "Network Terminal"
+  ],
+  [
+   -0.76,
+   "Murmuring Volume"
+  ],
+  [
+   -0.76,
+   "Model of Unity"
+  ],
+  [
+   -0.76,
+   "Manalith"
+  ],
+  [
+   -0.76,
+   "Mana Geode"
+  ],
+  [
+   -0.76,
+   "Luck Bobblehead"
+  ],
+  [
+   -0.76,
+   "Letter of Acceptance"
+  ],
+  [
+   -0.76,
+   "Lantern of Revealing"
+  ],
+  [
+   -0.76,
+   "Intelligence Bobblehead"
+  ],
+  [
+   -0.76,
+   "Inherited Envelope"
+  ],
+  [
+   -0.76,
+   "Hot Dog Cart"
+  ],
+  [
+   -0.76,
+   "Honored Heirloom"
+  ],
+  [
+   -0.76,
+   "Glistening Sphere"
+  ],
+  [
+   -0.76,
+   "Fountain of Ichor"
+  ],
+  [
+   -0.76,
+   "Firdoch Core"
+  ],
+  [
+   -0.76,
+   "Eye of Ojer Taq // Apex Observatory"
+  ],
+  [
+   -0.76,
+   "Exploding Barrel"
+  ],
+  [
+   -0.76,
+   "Endurance Bobblehead"
+  ],
+  [
+   -0.76,
+   "Elementalist's Palette"
+  ],
+  [
+   -0.76,
+   "Dromoka Monument"
+  ],
+  [
+   -0.76,
+   "Dragonstorm Globe"
+  ],
+  [
+   -0.76,
+   "Dragon's Hoard"
+  ],
+  [
+   -0.76,
+   "Dependable Quinjet"
+  ],
+  [
+   -0.76,
+   "Decanter of Endless Water"
+  ],
+  [
+   -0.76,
+   "Darksteel Ingot"
+  ],
+  [
+   -0.76,
+   "Cultivator's Caravan"
+  ],
+  [
+   -0.76,
+   "Commander's Sphere"
+  ],
+  [
+   -0.76,
+   "Coalition Relic"
+  ],
+  [
+   -0.76,
+   "Class-F Shuttlecraft"
+  ],
+  [
+   -0.76,
+   "Chromatic Lantern"
+  ],
+  [
+   -0.76,
+   "Charisma Bobblehead"
+  ],
+  [
+   -0.76,
+   "Bounty Board"
+  ],
+  [
+   -0.76,
+   "Bonder's Ornament"
+  ],
+  [
+   -0.76,
+   "Blitzball"
+  ],
+  [
+   -0.76,
+   "Bender's Waterskin"
+  ],
+  [
+   -0.76,
+   "Bandit's Haul"
+  ],
+  [
+   -0.76,
+   "Altar of the Pantheon"
+  ],
+  [
+   -0.76,
+   "All-Fates Scroll"
+  ],
+  [
+   -0.76,
+   "Agility Bobblehead"
+  ],
+  [
+   -0.76,
+   "Aetheric Amplifier"
+  ],
+  [
+   -0.81,
+   "Seedship Impact"
+  ],
+  [
+   -0.88,
+   "Shield-Wall Sentinel"
+  ],
+  [
+   -0.9,
+   "Sunbird Standard // Sunbird Effigy"
+  ],
+  [
+   -0.94,
+   "Ring of Kalonia"
+  ],
+  [
+   -1.02,
+   "Caduceus, Staff of Hermes"
+  ],
+  [
+   -1.05,
+   "Iconic Shield"
+  ],
+  [
+   -1.06,
+   "Unstable Obelisk"
+  ],
+  [
+   -1.09,
+   "Tooth of Ramos"
+  ],
+  [
+   -1.09,
+   "Thunder Totem"
+  ],
+  [
+   -1.09,
+   "Starnheim Memento"
+  ],
+  [
+   -1.12,
+   "Lightning Greaves"
+  ],
+  [
+   -1.19,
+   "Manaforce Mace"
+  ],
+  [
+   -1.23,
+   "Weatherseed Totem"
+  ],
+  [
+   -1.23,
+   "Horn of Ramos"
+  ],
+  [
+   -1.28,
+   "Tome of the Guildpact"
+  ],
+  [
+   -1.29,
+   "Meteorite"
+  ],
+  [
+   -1.29,
+   "Gilded Lotus"
+  ],
+  [
+   -1.29,
+   "Emergency Eject"
+  ],
+  [
+   -1.35,
+   "Wand of the Worldsoul"
+  ],
+  [
+   -1.35,
+   "Hourglass of the Lost"
+  ],
+  [
+   -1.35,
+   "Gatewatch Beacon"
+  ],
+  [
+   -1.37,
+   "Kuldotha Forgemaster"
+  ],
+  [
+   -1.38,
+   "Demonmail Hauberk"
+  ],
+  [
+   -1.39,
+   "Swordsman's Steel"
+  ],
+  [
+   -1.46,
+   "Self-Assembler"
+  ],
+  [
+   -1.59,
+   "Sword of Kaldra"
+  ],
+  [
+   -1.64,
+   "Prismatic Geoscope"
+  ],
+  [
+   -1.64,
+   "Haunted Plate Mail"
+  ],
+  [
+   -1.68,
+   "Starforged Sword"
+  ],
+  [
+   -1.71,
+   "Brass Knuckles"
+  ],
+  [
+   -1.74,
+   "Slimefoot's Survey"
+  ],
+  [
+   -1.74,
+   "Nissa's Expedition"
+  ],
+  [
+   -1.74,
+   "Hour of Promise"
+  ],
+  [
+   -1.78,
+   "Eriette's Tempting Apple"
+  ],
+  [
+   -1.8,
+   "Lux Cannon"
+  ],
+  [
+   -1.8,
+   "Hammer of Ruin"
+  ],
+  [
+   -1.81,
+   "Skinwing"
+  ],
+  [
+   -1.88,
+   "Vulshok Gauntlets"
+  ],
+  [
+   -1.88,
+   "Dissection Tools"
+  ],
+  [
+   -1.89,
+   "Canoptek Tomb Sentinel"
+  ],
+  [
+   -1.97,
+   "Strandwalker"
+  ],
+  [
+   -1.97,
+   "Heartseeker"
+  ],
+  [
+   -2.01,
+   "Magitek Scythe"
+  ],
+  [
+   -2.04,
+   "Murderer's Axe"
+  ],
+  [
+   -2.04,
+   "Lion Heart"
+  ],
+  [
+   -2.04,
+   "Invasion of Ravnica // Guildpact Paragon"
+  ],
+  [
+   -2.04,
+   "Deathrender"
+  ],
+  [
+   -2.04,
+   "Avarice Amulet"
+  ],
+  [
+   -2.06,
+   "The Sword of Kahless"
+  ],
+  [
+   -2.06,
+   "Shield of Kaldra"
+  ],
+  [
+   -2.06,
+   "Nazg\u00fbl Battle-Mace"
+  ],
+  [
+   -2.12,
+   "Mirran Bardiche"
+  ],
+  [
+   -2.12,
+   "Grappling Hook"
+  ],
+  [
+   -2.17,
+   "Dancer's Chakrams"
+  ],
+  [
+   -2.19,
+   "Wooden Cane"
+  ],
+  [
+   -2.19,
+   "Mj\u00f6lnir, Storm Hammer"
+  ],
+  [
+   -2.19,
+   "Conductive Machete"
+  ],
+  [
+   -2.26,
+   "Scytheclaw"
+  ],
+  [
+   -2.42,
+   "Summoner's Grimoire"
+  ],
+  [
+   -2.48,
+   "Worldslayer"
+  ],
+  [
+   -2.49,
+   "Pariah's Shield"
+  ]
+ ]
+}

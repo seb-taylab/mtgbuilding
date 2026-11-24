@@ -4,6 +4,8 @@ from core import card, pips, Perm, ctl, SILENCE
 
 WORD = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 
+LANDWORD = re.compile(r'\b(land|forest|plains|island|mountain|swamp|basic)\b')
+STOP = {'or', 'and', 'a', 'an', 'with', 'mana', 'value', 'the', 'white', 'blue', 'black', 'red', 'green', 'colorless', 'multicolored', 'nonland', 'noncreature', 'nonlegendary', 'legendary', 'basic', 'permanent', 'card', 'cards', 'different', 'named', 'one', 'two', 'up', 'to', 'of', 'other', 'any', 'number', 'historic', 'snow', 'instant', 'sorcery', 'creature', 'artifact', 'enchantment', 'land', 'planeswalker'}
 class Base:
     CMD_EARLY = True          # cast commander as soon as possible
     HOLD = set()              # cards never cast proactively (held as protection / combo spares)
@@ -23,7 +25,8 @@ class Base:
         return bool(re.search(r'search your library for [^.]*land card[^.]*onto the battlefield', t, re.I)) or \
                (g.producer(c) is not None and card(c)['mv'] <= 4) or c in ('Lotus Petal',)
     def draw_n(s, g, c):
-        t = g.text(c)
+        t = re.sub(r'"[^"]*"', '', g.text(c))                     # a draw granted to a creature (Trash the Town) is not a draw now
+        t = re.sub(r'(whenever|when|if)[^.]*deals combat damage[^.]*\.', '', t, flags=re.I)
         m = re.search(r'\bdraw (a|an|one|two|three|four|five|seven|\d+) cards?', t, re.I)
         if not m or 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']: return 0
         if re.search(r'each player', t, re.I): return 0        # symmetric wheels / votes are not free cards
@@ -79,7 +82,12 @@ class Base:
     def tutor_pick(s, g, kind, cond):
         def fits(x):
             u = card(x); t = u['type']
-            if 'Land' in t and 'land' not in kind: return False
+            if 'Land' in t and 'land' not in kind and not LANDWORD.search(kind): return False
+            if LANDWORD.search(kind) and 'Land' not in t: return False                      # "a Forest or Plains card" finds lands only
+            words = [w for w in re.findall(r'[a-z]+', kind) if w not in STOP]
+            if words and not any(w in t.lower() for w in words): return False               # subtypes: Equipment, Aura, Elf, Forest, ...
+            for w, col in (('white', 'W'), ('blue', 'U'), ('black', 'B'), ('red', 'R'), ('green', 'G')):
+                if w in kind and col not in u['ci']: return False
             for k in ('creature', 'artifact', 'equipment', 'enchantment', 'instant', 'sorcery'):
                 if k in kind and k.title() not in t and not ('instant or sorcery' in kind and ('Instant' in t or 'Sorcery' in t)): return False
             m = re.search(r'(power|toughness|mana value) (\d+) or less', cond)

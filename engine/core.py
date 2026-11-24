@@ -85,6 +85,15 @@ WUBRG = 'WUBRG'
 def card(n):
     return U[IDX[n.lower()]]
 
+DRAWBACK = re.compile(r"sacrifice (it|this creature|this artifact|this permanent|this enchantment) unless|^echo|\necho|cumulative upkeep|suspend \d|vanishing|fading|you lose the game|skip your (next )?(turn|untap|draw)|as an additional cost to cast this spell, (sacrifice|discard|exile)|doesn't untap during your untap step|at the beginning of your upkeep, sacrifice|can't attack|enters with \w+ -1/-1|at the beginning of (the|your|each) end step, (sacrifice|return) (it|this)|return a land you control to its owner's hand|defending player reveals", re.I)
+def offerable(n):
+    """Can a card search fairly offer this card? Not if it cannot be cast (no mana cost: suspend-only cards, meld backs), is an X creature
+    that dies at X=0, or carries a drawback the generic model cannot see."""
+    u = card(n); t = u['text'] or ''
+    if 'Land' in u['type']: return 'Basic' in u['type']
+    if not u['cost'] or '{S}' in u['cost'] or ' // ' in n: return False      # snow costs and two-faced / split cards need their own rules
+    if '{X}' in u['cost'] and 'Creature' in u['type'] and str(u['p']) in ('0', '*') : return False
+    return not DRAWBACK.search(t)
 def pips(cost):
     c = collections.Counter()
     for sym in re.findall(r'\{([^}]+)\}', cost or ''):
@@ -93,8 +102,8 @@ def pips(cost):
         elif sym == 'C': c['C'] += 1
         elif sym == 'X': pass
         elif '/' in sym:
-            a, b = sym.split('/')
-            c[a if a in WUBRG else 'G#'] += 1 if a in WUBRG else 1
+            a = sym.split('/')[0]                       # hybrid and Phyrexian-hybrid symbols: pay the first colour
+            c[a if a in WUBRG else 'G#'] += 1
     return c
 
 class Perm:
@@ -154,14 +163,17 @@ class Game:
     def producer(s, c):
         """(colours, amount) if a nonland permanent taps for mana."""
         t = re.sub(r'\([^)]*\)', '', s.text(c))          # reminder text (a token's mana ability) is not this card's ability
+        t = re.sub(r'"[^"]*"', '', t)                    # nor is an ability it grants to something else (Paradise Mantle)
         if 'Land' in card(c)['type']: return None
         cols, amt = set(), 0
         for m in re.finditer(r'((?:\{[0-9WUBRGCX]+\}, )*)\{T\}(?:, [^:]*)?: Add ([^.]*)', t):      # every mana ability; a Signet's {1} comes off what it makes
             if re.match(r' *Spend this mana only', t[m.end() + 1:]) or t[:m.start()].rstrip().endswith('Max speed —'): continue
-            if re.search(r'\{T\}, (Remove [^:]*counter|Sacrifice this creature)[^:]*: Add', m.group(0), re.I): continue   # stored mana (Jeweled Amulet) and sacrifice-me dorks (Goldhound) are not steady mana   # restricted or locked mana is not general mana
+            if re.search(r'\{T\}, (Remove [^:]*counter|Sacrifice this creature)[^:]*: Add', m.group(0), re.I): continue
+            if re.match(r'[^.]*\. *Activate only if', t[m.end():]) and c != 'Mox Opal': continue      # conditional mana (Mox Jasper) is not steady mana   # stored mana (Jeweled Amulet) and sacrifice-me dorks (Goldhound) are not steady mana   # restricted or locked mana is not general mana
             add = m.group(2); paid = sum(int(x) if x.isdigit() else 1 for x in re.findall(r'\{([0-9WUBRGC]+)\}', m.group(1)))
             if 'any color' in add or 'any one color' in add: cs = set(s.ci)
             else: cs = set(re.findall(r'\{([WUBRGC])\}', add)) or {'C'}
+            if 'for each' in add and 'counter' in add: continue      # empty at cost zero (Everflowing Chalice)
             a = max(1, len(re.findall(r'\{[WUBRGC]\}', add)))
             if re.search(r'Add \{[WUBRGC]\} or \{', add) or ' or ' in add: a = 1
             a -= paid
@@ -304,18 +316,35 @@ class Game:
             t = s.text(c)
             if 'Instant' not in card(c)['type']: continue
             swap = bool(s.SWAP.search(t)) and 'target spell' in t
-            if not (s.PROTECT.search(t) or swap): continue
+            tp = re.sub(r'you gain (hexproof|protection)[^.]*\.', '', t, flags=re.I)      # a player-only shield (Blossoming Calm) saves no permanent
+            if not (s.PROTECT.search(tp) or swap): continue
             if HOSER.search(t): continue                    # a blue-only counter is not general protection
             if swap and kind == 'wipe': continue            # redirect spells do nothing to a wrath
             if kind == 'wipe' and re.search(r'counter target [^.]*that targets', t, re.I) and not re.search(r'indestructible|phase out', t, re.I): continue   # Dawn Charm-style counters miss a wrath
-            free = 'without paying its mana cost' in t and not s.cmd_zone or 'rather than pay' in t
+            free = 'without paying its mana cost' in t and not s.cmd_zone
+            alt = None
+            if not free and 'rather than pay' in t:                                     # pitch costs must actually be paid
+                m = re.search(r'exile an? (white|blue|black|red|green) card from your hand', t, re.I)
+                if m:
+                    col = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}[m.group(1).lower()]
+                    x = next((h for h in s.hand if h != c and not s.is_land(h) and col in card(h)['ci'] and h not in getattr(s.mod, 'KEY', [])), None)
+                    if x: alt = ('exile', x)
+                m = re.search(r'sacrifice an? (nontoken )?(white |blue |black |red |green )?creature', t, re.I)
+                if m:
+                    col = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}.get((m.group(2) or '').strip(), None)
+                    x = next((p for p in s.bf if s.is_cre_perm(p) and p.name != s.cmd and (not m.group(1) or not p.token) and (not col or (not p.token and col in card(p.name)['ci']))), None)
+                    if x: alt = ('sac', x)
+                if re.search(r'pay \d+ life', t, re.I) and not alt: alt = ('life', None)
+                free = alt is not None
             if not (free or s.pool_left >= card(c)['mv']): continue
             single = bool(s.SINGLE.search(t)) and not re.search(r'counter target', t, re.I)
             res = 'one' if (single and kind == 'wipe') else 'all'
-            if best is None or (res == 'all' and best[1] == 'one'): best = (c, res, free)
+            if best is None or (res == 'all' and best[1] == 'one'): best = (c, res, free, alt)
         if not best: return False
-        c, res, free = best
+        c, res, free, alt = best
         s.hand.remove(c); s.gy.append(c)
+        if alt and alt[0] == 'exile' and alt[1] in s.hand: s.hand.remove(alt[1])
+        if alt and alt[0] == 'sac' and alt[1] in s.bf: s.leave(alt[1])
         if not free: s.pool_left -= int(card(c)['mv'])
         s.stats['protected'] += 1
         return res

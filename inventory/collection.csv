@@ -31,7 +31,7 @@ Archivist of Oghma,0,1,0,
 Archmage Emeritus,0,0,1,batch 2 final
 Archon of Emeria,0,1,0,
 Arcum Dagsson,0,1,0,
-"Ardenn, Intrepid Archaeologist",0,0,1,"not printed (Seb, 9 Nov) — batch 2 only"
+"Ardenn, Intrepid Archaeologist",0,0,0,"not printed (Seb, 9 Nov) — batch 2 only"
 Arena of Glory,0,1,0,
 Argothian Elder,0,1,0,
 Arid Archway,0,1,0,
@@ -305,7 +305,7 @@ Fire // Ice,0,0,1,batch 2 final
 Fire Covenant,1,0,0,precon: Blight Curse
 Fireshrieker,0,0,0,
 Flare of Duplication,0,1,0,
-Flare of Fortitude,0,0,1,batch 2 final
+Flare of Fortitude,0,0,2,batch 2 final
 Flawless Maneuver,0,1,1,
 Fleecemane Lion,1,0,0,precon: Wakanda Forever
 Fleet Captain Christopher Pike,0,0,0,
@@ -582,6 +582,7 @@ Ninja of the Deep Hours,0,0,0,
 "Niv-Mizzet, Visionary",0,0,1,batch 2 final
 Null Rod,0,1,0,
 "Nykthos, Shrine to Nyx",0,1,0,
+O-Naginata,0,0,1,batch 2 final
 Ocelot Pride,0,1,0,
 Octopus Form,0,1,0,
 Oft-Nabbed Goat,1,0,0,precon: Blight Curse
@@ -681,6 +682,7 @@ Retreat to Coralhelm,0,0,0,batch 2 final v2
 Retrofitter Foundry,0,0,0,
 Return the Favor,0,1,0,
 Revel in Riches,0,0,0,batch 2 final
+Reverent Mantra,0,0,1,batch 2 final
 Rhystic Study,1,1,0,own (Iron Man)
 Rhythm of the Wild,0,0,0,
 Rings of Brighthearth,0,1,0,
