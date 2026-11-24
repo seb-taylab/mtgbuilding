@@ -85,7 +85,7 @@ WUBRG = 'WUBRG'
 def card(n):
     return U[IDX[n.lower()]]
 
-DRAWBACK = re.compile(r"sacrifice (it|this creature|this artifact|this permanent|this enchantment) unless|^echo|\necho|cumulative upkeep|suspend \d|vanishing|fading|you lose the game|skip your (next )?(turn|untap|draw)|as an additional cost to cast this spell, (sacrifice|discard|exile)|doesn't untap during your untap step|at the beginning of your upkeep, sacrifice|can't attack|enters with \w+ -1/-1|at the beginning of (the|your|each) end step, (sacrifice|return) (it|this)|return a land you control to its owner's hand|defending player reveals", re.I)
+DRAWBACK = re.compile(r"sacrifice (it|this creature|this artifact|this permanent|this enchantment) unless|^echo|\necho|cumulative upkeep|suspend \d|vanishing|fading|you lose the game|skip your (next )?(turn|untap|draw)|as an additional cost to cast this spell, (sacrifice|discard|exile)|doesn't untap during your untap step|at the beginning of your upkeep, sacrifice|can't attack|enters with \w+ -1/-1|at the beginning of (the|your|each) end step, (sacrifice|return) (it|this)|return a land you control to its owner's hand|defending player reveals|as an additional cost to cast this spell, tap \w+ untapped", re.I)
 def offerable(n):
     """Can a card search fairly offer this card? Not if it cannot be cast (no mana cost: suspend-only cards, meld backs), is an X creature
     that dies at X=0, or carries a drawback the generic model cannot see."""

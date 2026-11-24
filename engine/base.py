@@ -25,12 +25,28 @@ class Base:
         return bool(re.search(r'search your library for [^.]*land card[^.]*onto the battlefield', t, re.I)) or \
                (g.producer(c) is not None and card(c)['mv'] <= 4) or c in ('Lotus Petal',)
     def draw_n(s, g, c):
-        t = re.sub(r'"[^"]*"', '', g.text(c))                     # a draw granted to a creature (Trash the Town) is not a draw now
+        """Net cards gained by casting this instant or sorcery: what you draw minus what you discard or put back.
+        A draw for an opponent (Wheel and Deal), a draw granted to a creature, a delayed or opponent-chosen draw counts less or not at all."""
+        if 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']: return 0
+        t = re.sub(r'"[^"]*"', '', g.text(c))
         t = re.sub(r'(whenever|when|if)[^.]*deals combat damage[^.]*\.', '', t, flags=re.I)
-        m = re.search(r'\bdraw (a|an|one|two|three|four|five|seven|\d+) cards?', t, re.I)
-        if not m or 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']: return 0
         if re.search(r'each player', t, re.I): return 0        # symmetric wheels / votes are not free cards
-        w = m.group(1).lower(); return WORD.get(w, int(w) if w.isdigit() else 1)
+        num = lambda w: WORD.get(w.lower(), int(w) if w.isdigit() else 1)
+        net = 0.0; drew = False
+        for sent in re.split(r'(?<=[.])\s+|\n', t):
+            if re.search(r'opponent|target player|that player', sent, re.I) and not re.search(r'^\s*(then )?draw', sent, re.I) and not re.search(r'if (they|no player)[^,]*, (you )?draw', sent, re.I): continue
+            for m in re.finditer(r'\bdraw (a|an|one|two|three|four|five|six|seven|\d+) cards?', sent, re.I):
+                k = num(m.group(1))
+                if re.search(r'at the beginning of the next|next turn', sent, re.I): k *= 0.6        # delayed (Library of Lat-Nam)
+                if re.search(r'if (they|no player)', sent, re.I): k *= 0.6                         # the opponent chooses (Distant Memories)
+                net += k; drew = True
+            for m in re.finditer(r'discard (a|an|one|two|three|four|five|\d+) cards?', sent, re.I):
+                if re.search(r'unless', sent, re.I): net -= num(m.group(1)) * 0.5
+                else: net -= num(m.group(1)) + (0.5 if 'at random' in sent else 0)
+            for m in re.finditer(r'put (a|one|two|three|\d+) cards? from your hand (on top|on the bottom)', sent, re.I): net -= num(m.group(1))
+            if re.search(r'discard the rest|discard your hand', sent, re.I): net = min(net, 1)
+        if not drew: return 0
+        return max(0, int(round(net)))
     def priority(s, g, c):
         u = card(c); t = u['type']
         if c in s.HOLD: return None

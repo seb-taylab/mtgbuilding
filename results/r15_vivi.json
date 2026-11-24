@@ -1,0 +1,1498 @@
+{
+ "accepted": [
+  [
+   "Lightning Bolt",
+   "Wheel and Deal",
+   [
+    7.67,
+    6.46,
+    8.89
+   ]
+  ],
+  [
+   "Gut Shot",
+   "Breakthrough",
+   [
+    5.17,
+    4.12,
+    6.23
+   ]
+  ],
+  [
+   "Strike It Rich",
+   "Control of the Court",
+   [
+    4.5,
+    3.59,
+    5.41
+   ]
+  ],
+  [
+   "Paradise Mantle",
+   "Goblin Lore",
+   [
+    4.54,
+    3.59,
+    5.5
+   ]
+  ],
+  [
+   "Frantic Search",
+   "Distant Memories",
+   [
+    4.57,
+    3.61,
+    5.52
+   ]
+  ],
+  [
+   "Key to the City",
+   "Shared Discovery",
+   [
+    3.23,
+    2.45,
+    4.0
+   ]
+  ],
+  [
+   "Enter the Enigma",
+   "Library of Lat-Nam",
+   [
+    1.24,
+    0.5,
+    1.99
+   ]
+  ]
+ ],
+ "deck": [
+  "Vivi Ornitier",
+  "Sol Ring",
+  "Arcane Signet",
+  "Talisman of Creativity",
+  "Izzet Signet",
+  "Fellwar Stone",
+  "Lotus Petal",
+  "Mana Vault",
+  "Mox Amber",
+  "Rite of Flame",
+  "Seething Song",
+  "Pyretic Ritual",
+  "Desperate Ritual",
+  "Niv-Mizzet, Visionary",
+  "Curiosity",
+  "Ophidian Eye",
+  "Tandem Lookout",
+  "Harmonic Prodigy",
+  "Library of Lat-Nam",
+  "Solve the Equation",
+  "Archmage Emeritus",
+  "Cathartic Reunion",
+  "Force of Negation",
+  "Fire // Ice",
+  "Goblin Lore",
+  "Whispersilk Cloak",
+  "Merchant Scroll",
+  "Shared Discovery",
+  "Mishra's Bauble",
+  "Urza's Bauble",
+  "Brainstorm",
+  "Ponder",
+  "Preordain",
+  "Opt",
+  "Consider",
+  "Gitaxian Probe",
+  "Distant Memories",
+  "Fabricate",
+  "Windfall",
+  "Wheel of Fortune",
+  "Expressive Iteration",
+  "Serum Visions",
+  "Sleight of Hand",
+  "Big Score",
+  "Control of the Court",
+  "Mystic Remora",
+  "Past in Flames",
+  "Dizzy Spell",
+  "Jeska's Will",
+  "Treasure Cruise",
+  "Aetherflux Reservoir",
+  "Imperial Recruiter",
+  "Gamble",
+  "Borne Upon a Wind",
+  "Vandalblast",
+  "An Offer You Can't Refuse",
+  "Flusterstorm",
+  "Deflecting Swat",
+  "Pact of Negation",
+  "Twisted Image",
+  "Mana Drain",
+  "Wheel and Deal",
+  "Snap",
+  "Chain of Vapor",
+  "Mana Geyser",
+  "Thought Vessel",
+  "Swiftfoot Boots",
+  "Command Tower",
+  "Steam Vents",
+  "Volcanic Island",
+  "Sulfur Falls",
+  "Spirebluff Canal",
+  "Shivan Reef",
+  "Stormcarved Coast",
+  "Thundering Falls",
+  "Training Center",
+  "Riverpyre Verge",
+  "Fiery Islet",
+  "Cascade Bluffs",
+  "Mana Confluence",
+  "City of Brass",
+  "Scalding Tarn",
+  "Polluted Delta",
+  "Flooded Strand",
+  "Bloodstained Mire",
+  "Misty Rainforest",
+  "Arid Mesa",
+  "Wooded Foothills",
+  "Rogue's Passage",
+  "Mystic Sanctuary",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Island",
+  "Breakthrough",
+  "Mountain",
+  "Mountain",
+  "Mountain",
+  "Mountain"
+ ],
+ "cmd": "Vivi Ornitier",
+ "slots": [
+  [
+   0.78,
+   "Lightning Bolt"
+  ],
+  [
+   0.67,
+   "Gut Shot"
+  ],
+  [
+   0.31,
+   "Strike It Rich"
+  ],
+  [
+   0.26,
+   "Paradise Mantle"
+  ],
+  [
+   0.23,
+   "Frantic Search"
+  ],
+  [
+   0.15,
+   "Key to the City"
+  ],
+  [
+   0.05,
+   "Enter the Enigma"
+  ],
+  [
+   -0.23,
+   "Cathartic Reunion"
+  ],
+  [
+   -0.24,
+   "Swiftfoot Boots"
+  ],
+  [
+   -0.24,
+   "Izzet Signet"
+  ],
+  [
+   -0.29,
+   "Mana Geyser"
+  ],
+  [
+   -0.3,
+   "Harmonic Prodigy"
+  ],
+  [
+   -0.42,
+   "Consider"
+  ],
+  [
+   -0.48,
+   "Lotus Petal"
+  ],
+  [
+   -0.55,
+   "Arcane Signet"
+  ],
+  [
+   -0.67,
+   "Mana Vault"
+  ],
+  [
+   -0.72,
+   "Mox Amber"
+  ],
+  [
+   -0.79,
+   "Talisman of Creativity"
+  ],
+  [
+   -0.83,
+   "Fellwar Stone"
+  ],
+  [
+   -0.88,
+   "Rite of Flame"
+  ],
+  [
+   -0.95,
+   "Pyretic Ritual"
+  ],
+  [
+   -0.99,
+   "Whispersilk Cloak"
+  ],
+  [
+   -1.03,
+   "Seething Song"
+  ],
+  [
+   -1.03,
+   "Past in Flames"
+  ],
+  [
+   -1.03,
+   "Borne Upon a Wind"
+  ],
+  [
+   -1.04,
+   "Twisted Image"
+  ],
+  [
+   -1.1,
+   "Solve the Equation"
+  ],
+  [
+   -1.11,
+   "Big Score"
+  ],
+  [
+   -1.15,
+   "Desperate Ritual"
+  ],
+  [
+   -1.16,
+   "Sleight of Hand"
+  ],
+  [
+   -1.16,
+   "Merchant Scroll"
+  ],
+  [
+   -1.23,
+   "Urza's Bauble"
+  ],
+  [
+   -1.24,
+   "Deflecting Swat"
+  ],
+  [
+   -1.26,
+   "Brainstorm"
+  ],
+  [
+   -1.41,
+   "Opt"
+  ],
+  [
+   -1.57,
+   "Gitaxian Probe"
+  ],
+  [
+   -1.63,
+   "Ponder"
+  ],
+  [
+   -1.71,
+   "Treasure Cruise"
+  ],
+  [
+   -1.72,
+   "Imperial Recruiter"
+  ],
+  [
+   -1.73,
+   "Thought Vessel"
+  ],
+  [
+   -1.77,
+   "Preordain"
+  ],
+  [
+   -1.82,
+   "Fire // Ice"
+  ],
+  [
+   -1.82,
+   "Fabricate"
+  ],
+  [
+   -1.95,
+   "Serum Visions"
+  ],
+  [
+   -2.02,
+   "Sol Ring"
+  ],
+  [
+   -2.13,
+   "Mishra's Bauble"
+  ],
+  [
+   -2.57,
+   "Expressive Iteration"
+  ],
+  [
+   -2.73,
+   "Aetherflux Reservoir"
+  ],
+  [
+   -3.05,
+   "Mystic Remora"
+  ],
+  [
+   -3.21,
+   "Archmage Emeritus"
+  ],
+  [
+   -3.3,
+   "Niv-Mizzet, Visionary"
+  ],
+  [
+   -4.04,
+   "Dizzy Spell"
+  ],
+  [
+   -4.16,
+   "Jeska's Will"
+  ],
+  [
+   -4.34,
+   "Wheel of Fortune"
+  ],
+  [
+   -5.02,
+   "Gamble"
+  ],
+  [
+   -5.32,
+   "Windfall"
+  ],
+  [
+   -5.5,
+   "Tandem Lookout"
+  ],
+  [
+   -7.49,
+   "Ophidian Eye"
+  ],
+  [
+   -19.86,
+   "Curiosity"
+  ]
+ ],
+ "screen": [
+  [
+   7.88,
+   "Wheel and Deal"
+  ],
+  [
+   6.06,
+   "Goblin Lore"
+  ],
+  [
+   6.06,
+   "Control of the Court"
+  ],
+  [
+   6.06,
+   "Breakthrough"
+  ],
+  [
+   5.93,
+   "Distant Memories"
+  ],
+  [
+   5.7,
+   "Library of Lat-Nam"
+  ],
+  [
+   5.29,
+   "Shared Discovery"
+  ],
+  [
+   5.04,
+   "Practical Research"
+  ],
+  [
+   5.03,
+   "Thoughtflare"
+  ],
+  [
+   4.73,
+   "Covenant of Minds"
+  ],
+  [
+   4.25,
+   "Pattern Matcher"
+  ],
+  [
+   4.22,
+   "Shrine Steward"
+  ],
+  [
+   4.03,
+   "Brainsurge"
+  ],
+  [
+   3.93,
+   "Ideas Unbound"
+  ],
+  [
+   3.92,
+   "Nibelheim Aflame"
+  ],
+  [
+   3.89,
+   "Careful Study"
+  ],
+  [
+   3.66,
+   "Tidings"
+  ],
+  [
+   3.66,
+   "Pyretic Charge"
+  ],
+  [
+   3.59,
+   "Embermage Goblin"
+  ],
+  [
+   3.49,
+   "Curse-Marred Demon"
+  ],
+  [
+   3.48,
+   "Thirst for Meaning"
+  ],
+  [
+   3.48,
+   "Thirst for Knowledge"
+  ],
+  [
+   3.48,
+   "Thirst for Identity"
+  ],
+  [
+   3.48,
+   "Thirst for Discovery"
+  ],
+  [
+   3.47,
+   "Silver Surfer, Galactus's Herald"
+  ],
+  [
+   3.46,
+   "Risk Factor"
+  ],
+  [
+   3.45,
+   "Timeline Inquiry"
+  ],
+  [
+   3.43,
+   "Splatter Technique"
+  ],
+  [
+   3.35,
+   "Winternight Stories"
+  ],
+  [
+   3.35,
+   "Vision of Love"
+  ],
+  [
+   3.34,
+   "Words of Wisdom"
+  ],
+  [
+   3.34,
+   "Traumatic Critique"
+  ],
+  [
+   3.34,
+   "Avarax"
+  ],
+  [
+   3.33,
+   "Test of Identity"
+  ],
+  [
+   3.33,
+   "See Beyond"
+  ],
+  [
+   3.33,
+   "Screaming Seahawk"
+  ],
+  [
+   3.33,
+   "Romantic Rendezvous"
+  ],
+  [
+   3.33,
+   "Rain of Revelation"
+  ],
+  [
+   3.32,
+   "Predict"
+  ],
+  [
+   3.29,
+   "Sarkhan's Triumph"
+  ],
+  [
+   3.25,
+   "Inspired Idea"
+  ],
+  [
+   3.25,
+   "Ingenious Mastery"
+  ],
+  [
+   3.22,
+   "Highway Robbery"
+  ],
+  [
+   3.21,
+   "Perilous Research"
+  ],
+  [
+   3.21,
+   "Lat-Nam's Legacy"
+  ],
+  [
+   3.14,
+   "Chart a Course"
+  ],
+  [
+   3.06,
+   "Water Whip"
+  ],
+  [
+   3.02,
+   "Desperate Ravings"
+  ],
+  [
+   3.02,
+   "Dangerous Wager"
+  ],
+  [
+   2.94,
+   "Abandon Attachments"
+  ],
+  [
+   2.84,
+   "Rules of Acquisition"
+  ],
+  [
+   2.83,
+   "Mystic Meditation"
+  ],
+  [
+   2.82,
+   "Sift"
+  ],
+  [
+   2.81,
+   "Plan the Heist"
+  ],
+  [
+   2.81,
+   "Dream Cache"
+  ],
+  [
+   2.8,
+   "Rhystic Scrying"
+  ],
+  [
+   2.79,
+   "Concentrate"
+  ],
+  [
+   2.7,
+   "Waterbending Lesson"
+  ],
+  [
+   2.5,
+   "Ancestral Reminiscence"
+  ],
+  [
+   2.5,
+   "Amass the Components"
+  ],
+  [
+   2.4,
+   "Sphinx's Approach"
+  ],
+  [
+   2.4,
+   "Sift Through Sands"
+  ],
+  [
+   2.39,
+   "Pulse of the Grid"
+  ],
+  [
+   2.28,
+   "Spirit Water Revival"
+  ],
+  [
+   2.27,
+   "Secrets of the Golden City"
+  ],
+  [
+   2.18,
+   "Squee's Revenge"
+  ],
+  [
+   2.13,
+   "Hurl into History"
+  ],
+  [
+   2.13,
+   "Forceful Denial"
+  ],
+  [
+   2.1,
+   "Frostpyre Arcanist"
+  ],
+  [
+   2.09,
+   "Reinterpret"
+  ],
+  [
+   2.09,
+   "Mishra's Command"
+  ],
+  [
+   2.07,
+   "Stern Lesson"
+  ],
+  [
+   2.07,
+   "Hampering Snare"
+  ],
+  [
+   2.05,
+   "Uncomfortable Chill"
+  ],
+  [
+   1.95,
+   "Teachings of the Archaics"
+  ],
+  [
+   1.95,
+   "Spellshift"
+  ],
+  [
+   1.95,
+   "Coastal Discovery"
+  ],
+  [
+   1.94,
+   "Winged Words"
+  ],
+  [
+   1.94,
+   "Catalog"
+  ],
+  [
+   1.93,
+   "Quick Study"
+  ],
+  [
+   1.93,
+   "Chemister's Insight"
+  ],
+  [
+   1.88,
+   "Ill-Timed Explosion"
+  ],
+  [
+   1.86,
+   "Meeting of Minds"
+  ],
+  [
+   1.86,
+   "Hieroglyphic Illumination"
+  ],
+  [
+   1.86,
+   "Glimmerburst"
+  ],
+  [
+   1.86,
+   "Glimmer of Genius"
+  ],
+  [
+   1.83,
+   "Contact Other Plane"
+  ],
+  [
+   1.81,
+   "Seize the Secrets"
+  ],
+  [
+   1.81,
+   "Of One Mind"
+  ],
+  [
+   1.81,
+   "Jace's Triumph"
+  ],
+  [
+   1.8,
+   "Whispers of the Muse"
+  ],
+  [
+   1.8,
+   "Visions of Beyond"
+  ],
+  [
+   1.8,
+   "Unending Whisper"
+  ],
+  [
+   1.8,
+   "Unagi's Spray"
+  ],
+  [
+   1.8,
+   "Tune the Narrative"
+  ],
+  [
+   1.8,
+   "Pearl of Wisdom"
+  ],
+  [
+   1.8,
+   "Ghastly Discovery"
+  ],
+  [
+   1.79,
+   "Warlord's Fury"
+  ],
+  [
+   1.77,
+   "Boomerang Basics"
+  ],
+  [
+   1.76,
+   "Make It So"
+  ],
+  [
+   1.76,
+   "Inscription of Insight"
+  ],
+  [
+   1.75,
+   "Pirate's Prize"
+  ],
+  [
+   1.74,
+   "Touch of Brilliance"
+  ],
+  [
+   1.74,
+   "Tezzeret's Gambit"
+  ],
+  [
+   1.74,
+   "Tamiyo's Epiphany"
+  ],
+  [
+   1.72,
+   "Weave Fate"
+  ],
+  [
+   1.71,
+   "Repeal"
+  ],
+  [
+   1.71,
+   "Constricting Tendrils"
+  ],
+  [
+   1.71,
+   "Cloak of Feathers"
+  ],
+  [
+   1.71,
+   "Clairvoyance"
+  ],
+  [
+   1.71,
+   "Chilling Trap"
+  ],
+  [
+   1.71,
+   "Cerulean Wisps"
+  ],
+  [
+   1.7,
+   "Timely Interference"
+  ],
+  [
+   1.7,
+   "Thought Scour"
+  ],
+  [
+   1.7,
+   "Thermal Flux"
+  ],
+  [
+   1.7,
+   "Telim'Tor's Edict"
+  ],
+  [
+   1.7,
+   "Take the Fall"
+  ],
+  [
+   1.7,
+   "Stream of Unconsciousness"
+  ],
+  [
+   1.7,
+   "Splash Portal"
+  ],
+  [
+   1.7,
+   "Sorcerous Sight"
+  ],
+  [
+   1.7,
+   "Slip Through Space"
+  ],
+  [
+   1.7,
+   "Shadow Rift"
+  ],
+  [
+   1.7,
+   "Reach Through Mists"
+  ],
+  [
+   1.7,
+   "Ray of Erasure"
+  ],
+  [
+   1.7,
+   "Quicken"
+  ],
+  [
+   1.7,
+   "Pym Particles"
+  ],
+  [
+   1.7,
+   "Portent"
+  ],
+  [
+   1.7,
+   "Peek"
+  ],
+  [
+   1.7,
+   "Open Communications"
+  ],
+  [
+   1.7,
+   "Obsessive Search"
+  ],
+  [
+   1.7,
+   "Multiple Choice"
+  ],
+  [
+   1.7,
+   "Mental Note"
+  ],
+  [
+   1.7,
+   "Leap"
+  ],
+  [
+   1.7,
+   "Fleeting Distraction"
+  ],
+  [
+   1.69,
+   "Spark Spray"
+  ],
+  [
+   1.69,
+   "Rile"
+  ],
+  [
+   1.69,
+   "Renegade Tactics"
+  ],
+  [
+   1.69,
+   "Panic"
+  ],
+  [
+   1.69,
+   "Overmaster"
+  ],
+  [
+   1.69,
+   "Needle Drop"
+  ],
+  [
+   1.69,
+   "Might of the Meek"
+  ],
+  [
+   1.69,
+   "Impolite Entrance"
+  ],
+  [
+   1.69,
+   "Expedite"
+  ],
+  [
+   1.69,
+   "Crimson Wisps"
+  ],
+  [
+   1.69,
+   "Crash Through"
+  ],
+  [
+   1.69,
+   "Chandra's Defeat"
+  ],
+  [
+   1.68,
+   "Shenanigans"
+  ],
+  [
+   1.68,
+   "Price of Freedom"
+  ],
+  [
+   1.66,
+   "Field Research"
+  ],
+  [
+   1.64,
+   "Behold the Multiverse"
+  ],
+  [
+   1.64,
+   "Arwen's Gift"
+  ],
+  [
+   1.62,
+   "Micromancer"
+  ],
+  [
+   1.56,
+   "Artificer's Epiphany"
+  ],
+  [
+   1.55,
+   "Glacial Dragonhunt"
+  ],
+  [
+   1.55,
+   "Brand"
+  ],
+  [
+   1.55,
+   "Birthday Escape"
+  ],
+  [
+   1.55,
+   "Aura Finesse"
+  ],
+  [
+   1.55,
+   "Aquitect's Will"
+  ],
+  [
+   1.53,
+   "Balduvian Rage"
+  ],
+  [
+   1.53,
+   "Artifist Acumen"
+  ],
+  [
+   1.53,
+   "Ancestral Anger"
+  ],
+  [
+   1.53,
+   "Academic Dispute"
+  ],
+  [
+   1.52,
+   "Foresee"
+  ],
+  [
+   1.52,
+   "Donatello's Technique"
+  ],
+  [
+   1.52,
+   "Divination"
+  ],
+  [
+   1.52,
+   "Distorted Curiosity"
+  ],
+  [
+   1.52,
+   "Counsel of the Soratami"
+  ],
+  [
+   1.43,
+   "Starstorm"
+  ],
+  [
+   1.32,
+   "Mox Opal"
+  ],
+  [
+   1.31,
+   "Nahiri's Lithoforming"
+  ],
+  [
+   1.29,
+   "Whoosh!"
+  ],
+  [
+   1.29,
+   "Igneous Inspiration"
+  ],
+  [
+   1.28,
+   "Test of Priorities"
+  ],
+  [
+   1.28,
+   "Siren's Ruse"
+  ],
+  [
+   1.28,
+   "Recalibrate"
+  ],
+  [
+   1.28,
+   "Raze to the Ground"
+  ],
+  [
+   1.27,
+   "Zhalfirin Shapecraft"
+  ],
+  [
+   1.27,
+   "Wibbly-wobbly, Timey-wimey"
+  ],
+  [
+   1.27,
+   "Updraft"
+  ],
+  [
+   1.27,
+   "Unstable Experiment"
+  ],
+  [
+   1.27,
+   "Twinned Vision"
+  ],
+  [
+   1.27,
+   "Train of Thought"
+  ],
+  [
+   1.27,
+   "Think Twice"
+  ],
+  [
+   1.27,
+   "Take Inventory"
+  ],
+  [
+   1.27,
+   "Sway of Illusion"
+  ],
+  [
+   1.27,
+   "Surge of Brilliance"
+  ],
+  [
+   1.27,
+   "Suffocation"
+  ],
+  [
+   1.27,
+   "Startling Development"
+  ],
+  [
+   1.27,
+   "Startle"
+  ],
+  [
+   1.27,
+   "Start the TARDIS"
+  ],
+  [
+   1.27,
+   "Stall Out"
+  ],
+  [
+   1.27,
+   "Shocking Grasp"
+  ],
+  [
+   1.27,
+   "Shimmering Mirage"
+  ],
+  [
+   1.26,
+   "Scour All Possibilities"
+  ],
+  [
+   1.26,
+   "Research the Deep"
+  ],
+  [
+   1.26,
+   "Refocus"
+  ],
+  [
+   1.26,
+   "Radical Idea"
+  ],
+  [
+   1.26,
+   "Quickchange"
+  ],
+  [
+   1.17,
+   "Symbol of Unsummoning"
+  ],
+  [
+   1.16,
+   "Vengeful Possession"
+  ],
+  [
+   1.16,
+   "Roadside Blowout"
+  ],
+  [
+   1.15,
+   "Blink of an Eye"
+  ],
+  [
+   1.14,
+   "Aleatory"
+  ],
+  [
+   1.14,
+   "Accelerate"
+  ],
+  [
+   1.12,
+   "Backslide"
+  ],
+  [
+   1.12,
+   "Arcane Subtraction"
+  ],
+  [
+   1.12,
+   "Accumulated Knowledge"
+  ],
+  [
+   1.07,
+   "Violent Impact"
+  ],
+  [
+   1.06,
+   "Springleaf Drum"
+  ],
+  [
+   1.04,
+   "Repulse"
+  ],
+  [
+   0.93,
+   "Introduction to Prophecy"
+  ],
+  [
+   0.92,
+   "Rescind"
+  ],
+  [
+   0.92,
+   "Orcish Cannonade"
+  ],
+  [
+   0.91,
+   "Sweltering Suns"
+  ],
+  [
+   0.9,
+   "Wildfire Howl"
+  ],
+  [
+   0.84,
+   "Limits of Solidarity"
+  ],
+  [
+   0.84,
+   "Johann's Stopgap"
+  ],
+  [
+   0.83,
+   "Blur"
+  ],
+  [
+   0.81,
+   "Trickster's Stratagem"
+  ],
+  [
+   0.81,
+   "Touch of Invisibility"
+  ],
+  [
+   0.81,
+   "Solar Blast"
+  ],
+  [
+   0.8,
+   "Drag Under"
+  ],
+  [
+   0.8,
+   "Boiling Blood"
+  ],
+  [
+   0.8,
+   "Blindblast"
+  ],
+  [
+   0.75,
+   "Escape Detection"
+  ],
+  [
+   0.74,
+   "Fantastic Bounce"
+  ],
+  [
+   0.69,
+   "Pursue Glory"
+  ],
+  [
+   0.69,
+   "Protege's Awakening"
+  ],
+  [
+   0.69,
+   "Fractured Sanity"
+  ],
+  [
+   0.67,
+   "Airborne Aid"
+  ],
+  [
+   0.66,
+   "Broadside Barrage"
+  ],
+  [
+   0.63,
+   "Turn into a Pumpkin"
+  ],
+  [
+   0.62,
+   "Change of Fortune"
+  ],
+  [
+   0.6,
+   "Lay Waste"
+  ],
+  [
+   0.6,
+   "Last Thoughts"
+  ],
+  [
+   0.6,
+   "Gust of Wind"
+  ],
+  [
+   0.6,
+   "Giant's Ire"
+  ],
+  [
+   0.58,
+   "Trip Up"
+  ],
+  [
+   0.57,
+   "Electrolyze"
+  ],
+  [
+   0.57,
+   "Arrester's Admonition"
+  ],
+  [
+   0.56,
+   "Volcanic Submersion"
+  ],
+  [
+   0.56,
+   "Urza's Command"
+  ],
+  [
+   0.54,
+   "Incinerating Blast"
+  ],
+  [
+   0.54,
+   "Ambitious Assault"
+  ],
+  [
+   0.53,
+   "Bewilder"
+  ],
+  [
+   0.53,
+   "Befuddle"
+  ],
+  [
+   0.53,
+   "Argent Mutation"
+  ],
+  [
+   0.52,
+   "Out of the Way"
+  ],
+  [
+   0.51,
+   "Distant Melody"
+  ],
+  [
+   0.48,
+   "Choking Tethers"
+  ],
+  [
+   0.47,
+   "Plagiarize"
+  ],
+  [
+   0.47,
+   "Paradoxical Outcome"
+  ],
+  [
+   0.46,
+   "Roilmage's Trick"
+  ],
+  [
+   0.43,
+   "Eject"
+  ],
+  [
+   0.42,
+   "Leave in the Dust"
+  ],
+  [
+   0.42,
+   "Illusionist's Stratagem"
+  ],
+  [
+   0.42,
+   "Baleful Stare"
+  ],
+  [
+   0.41,
+   "Reckless Handling"
+  ],
+  [
+   0.36,
+   "Nexus Mentality"
+  ],
+  [
+   0.36,
+   "Learn from the Past"
+  ],
+  [
+   0.35,
+   "Imaginary Threats"
+  ],
+  [
+   0.19,
+   "Trade the Helm"
+  ],
+  [
+   0.19,
+   "Master the Way"
+  ],
+  [
+   0.19,
+   "Implode"
+  ],
+  [
+   0.18,
+   "Ribbons of the Reikai"
+  ],
+  [
+   -0.1,
+   "Spellseeker"
+  ],
+  [
+   -0.2,
+   "White Lotus Tile"
+  ],
+  [
+   -0.2,
+   "Sceptre of Eternal Glory"
+  ],
+  [
+   -0.2,
+   "Khalni Gem"
+  ],
+  [
+   -0.21,
+   "Machine God's Effigy"
+  ],
+  [
+   -0.21,
+   "Five Hundred Year Diary"
+  ],
+  [
+   -0.21,
+   "Ether"
+  ]
+ ]
+}
