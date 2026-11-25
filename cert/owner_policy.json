@@ -1,2 +1,8 @@
-{"accept_model_limits": false,
- "note": "Owner decision pending: whether competitive runs may proceed while the abstract opponent model cannot act on the clauses listed by cert.py (MODEL_LIMIT). Default: blocked."}
+{
+ "accept_model_limits": false,
+ "accept_model_limits_for": [
+  "wakanda_v9"
+ ],
+ "decided": "2026-11-25 20:29 SGT - owner: 'Lets deploy the model to optimize the wakanda deck first' (accepts the 7 listed opponent-model limits for Wakanda runs; results labelled)",
+ "t6_boundary": "provisional: the deck's own sixth turn (owner to confirm)"
+}

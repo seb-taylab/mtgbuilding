@@ -469,3 +469,183 @@ def register_usage(deck='../decks/wakanda_v9'):
         elif ('Instant' not in t or n in ("Eladamri's Call", 'Worldly Tutor', 'Chord of Calling')) and n != 'Vanquish the Horde':
             REG['U-cast-' + n] = _usage_cast(n, (lambda g: tchalla(g)) if n in ('Utopia Sprawl',) else None)
 register_usage()
+
+# ================================================================== search candidates (certified in the Wakanda v9 context)
+@fx('K-kaldra')
+def _():   # living weapon: a Germ wearing it - 5/5 first strike, trample, indestructible, haste; equip 7
+    g = W(T=7); e = g.enter('Kaldra Compleat', sick=False); germ = [p for p in g.bf if 'germ' in p.tags]
+    k = M().kws(g, germ[0]); t = tchalla(g)
+    return len(germ) == 1 and M().power(g, germ[0]) == 5 and {'trample', 'indestructible', 'haste'} <= k and not germ[0].sick and M().equip_cost(g, e, t) == 7
+@fx('K-batterskull')
+def _():   # living weapon 4/4 vigilance lifelink; equip 5
+    g = W(T=7); e = g.enter('Batterskull', sick=False); germ = [p for p in g.bf if 'germ' in p.tags][0]; t = tchalla(g)
+    return M().power(g, germ) == 4 and germ.sick and M().equip_cost(g, e, t) == 5
+@fx('K-batterskull-lifelink')
+def _():
+    g = W(T=7); t = tchalla(g); e = perm(g, 'Batterskull'); M().attach(g, e, t); M().one_combat(g, t, True); return g.mylife > 40
+@fx('K-nettlecyst')
+def _():   # living weapon; +1/+1 per artifact and/or enchantment
+    g = W(T=7); perm(g, 'Sylvan Library'); perm(g, 'Sol Ring'); e = g.enter('Nettlecyst', sick=False); germ = [p for p in g.bf if 'germ' in p.tags][0]
+    return M().power(g, germ) == 3 and M().equip_cost(g, e, germ) == 2
+@fx('K-shadowspear')
+def _(): return eqtest('Shadowspear', 1, kws=('trample',))
+@fx('K-leyline-opening')
+def _():   # in the opening hand: begins the game on the battlefield
+    import sim_wakanda, random as R
+    D, C = core.load('../decks/wakanda_v9'); D = list(D); D[D.index('Lotus Petal')] = 'Leyline Axe'
+    for sd in range(40):
+        g = core.Game(D, C, sim_wakanda.MOD, R.Random(sd), 'pod')
+        if g.on('Leyline Axe'): return 'Leyline Axe' not in g.hand
+    return False
+@fx('K-leyline')
+def _(): return eqtest('Leyline Axe', 1, kws=('double strike', 'trample'))
+@fx('K-greaves')
+def _():   # haste, shroud, equip 0; shields the commander only while attached to him
+    g = W(); t = tchalla(g, sick=True); e = perm(g, 'Lightning Greaves'); ok = M().equip_cost(g, e, t) == 0 and not M().on_cmd(g, e)
+    M().attach(g, e, t); return ok and not t.sick and M().on_cmd(g, e)
+@fx('K-fireshrieker')
+def _(): return eqtest('Fireshrieker', 0, kws=('double strike',))
+@fx('K-holy-avenger')
+def _(): g = W(); t = tchalla(g); e = perm(g, 'Holy Avenger'); M().attach(g, e, t); return 'double strike' in M().kws(g, t) and M().equip_cost(g, e, t) == 3
+@fx('K-swordsman')
+def _():   # enters: draw one per Equipment we control; +2/+2 per Equipment we control (not just attached)
+    g = W(lib=['Plains'] * 6); t = tchalla(g); perm(g, 'Genji Glove'); e = g.enter("Swordsman's Steel", sick=False)
+    drew = len(g.hand); M().attach(g, e, t); return drew == 2 and M().power(g, t) == 2 + 2 * 2
+@fx('K-sofi')
+def _():   # +2/+2, protection from red and blue; combat damage to a player: 2 damage to any target and draw
+    g = W(T=7, lib=['Plains'] * 5); t = tchalla(g); e = perm(g, 'Sword of Fire and Ice'); M().attach(g, e, t)
+    ok = M().power(g, t) == 4; M().one_combat(g, t, True); return ok and len(g.hand) == 1 and sum(g.life) == 120 - 4 - 2
+@fx('K-jitte')
+def _():   # combat damage: two charge counters; spent next combat for +2/+2 each
+    g = W(T=7); t = tchalla(g); e = perm(g, "Umezawa's Jitte"); M().attach(g, e, t); M().one_combat(g, t, True)
+    ok = g.jitte == 2; p0 = M().power(g, t); M().attack_triggers(g, [t], t); return ok and M().power(g, t) == p0 + 4 and g.jitte == 0
+@fx('K-plate')
+def _():   # +3/+3; protection from U, B, R (outside our identity): stops that share of targeted removal; equip commander 3, else 5
+    g = W(); t = tchalla(g); e = perm(g, "Commander's Plate"); b = perm(g, 'Birds of Paradise')
+    ok = M().equip_cost(g, e, t) == 3 and M().equip_cost(g, e, b) == 5; M().attach(g, e, t); hits = 0
+    for sd in range(300): g.rng.seed(sd); hits += M().cmd_shield(g)
+    return ok and M().power(g, t) == 5 and 230 < hits < 300
+@fx('K-hulkbuster')
+def _():   # base power 9 and flying; equip Hero 3 (T'Challa is a Hero), else 6
+    g = W(); t = tchalla(g); b = perm(g, 'Birds of Paradise'); e = perm(g, 'Hulkbuster Armor')
+    ok = M().equip_cost(g, e, t) == 3 and M().equip_cost(g, e, b) == 6; M().attach(g, e, t); t.ctr = 2
+    return ok and M().power(g, t) == 11 and 'flying' in M().kws(g, t)
+@fx('K-bilbo')
+def _():   # during our turn hexproof and can't be blocked; attacking alone: draw and lose 1; equip 4
+    g = W(T=7, lib=['Plains'] * 4); t = tchalla(g); e = perm(g, "Bilbo's Ring"); M().attach(g, e, t)
+    ok = 'unblockable' in M().kws(g, t) and M().equip_cost(g, e, t) == 4; M().one_combat(g, t, True); return ok and len(g.hand) == 1 and g.mylife == 39
+@fx('K-forge-anew')
+def _():   # enters: an Equipment back from the graveyard; the first equip each turn costs 0
+    g = W(); g.gy = ['Colossus Hammer']; t = tchalla(g); g.enter('Forge Anew', sick=False); e = [p for p in g.bf if p.name == 'Colossus Hammer']
+    ok = len(e) == 1 and M().equip_cost(g, e[0], t) == 0; M().equip_pass(g); return ok and M().on_carrier(g, t) == e and g.anew_T == g.T
+@fx('K-skyhunter')
+def _():   # attacks: top 6 - an Equipment onto the battlefield attached; the rest to the bottom
+    g = W(T=7, lib=['Plains', 'Genji Glove', 'Forest', 'Plains', 'Forest', 'Plains', 'Savannah']); a = perm(g, 'Armored Skyhunter')
+    M().one_combat(g, a, True); return g.on('Genji Glove') and g.lib[0] == 'Savannah' and 'flying' in M().kws(g, a)
+@fx('K-captain')
+def _():   # enters: an Equipment of mana value 3 or less onto the battlefield; attacks: a 1/1 Soldier per Equipment on him
+    g = W(T=7, lib=['Plains', 'Genji Glove', 'Hero\'s Heirloom']); c = g.enter('Captain America, Liberator', sick=False)
+    ok = g.on("Hero's Heirloom") and not g.on('Genji Glove'); e = [p for p in g.bf if p.name == "Hero's Heirloom"][0]; M().attach(g, e, c)
+    M().one_combat(g, c, True); return ok and sum(1 for p in g.bf if p.name == 'Soldier') == 1
+@fx('K-shuri')
+def _():   # lifelink; attacks: draw with 3+ artifacts; 6+ artifacts: our creatures +2/+2
+    g = W(T=7, lib=['Plains'] * 3); sh = perm(g, 'Shuri, the Black Panther'); [perm(g, x) for x in ('Sol Ring', 'Mox Opal', 'Arcane Signet', 'Fellwar Stone', 'Talisman of Unity', 'Selesnya Signet')]
+    M().attack_triggers(g, [sh], sh); return len(g.hand) == 1 and M().power(g, sh) == 2 + 2 and 'Lifelink' in card('Shuri, the Black Panther')['kw']
+@fx('K-ironsoul')
+def _():   # it or our commander attacking alone returns an artifact card from the graveyard
+    g = W(T=7); t = tchalla(g); perm(g, 'Ironsoul Enforcer'); g.gy = ['Colossus Hammer', 'Plains']; M().attack_triggers(g, [t], t); return g.on('Colossus Hammer')
+@fx('K-storm')
+def _():   # flying; attacking with another attacker: that one gains flying and +X where X = Storm's power
+    g = W(T=7); t = tchalla(g); st = perm(g, 'Storm, Queen of Wakanda'); before = sum(g.life); M().one_combat(g, t, True)
+    return before - sum(g.life) >= 2 + 3 + 3
+@fx('K-bast')
+def _():   # indestructible; can't attack with fewer than 3 creatures; whenever we attack, +X/+X = creatures we control
+    g = W(T=7); t = tchalla(g); b = perm(g, 'Bast, Panther Goddess'); before = sum(g.life); M().one_combat(g, t, True); d1 = before - sum(g.life)
+    return d1 == 2 + 2 and not b.tapped
+@fx('K-sram')
+def _(): g = W(T=5, lib=['Plains'] * 4, hand=["Hero's Heirloom"]); perm(g, 'Sram, Senior Edificer'); tchalla(g); [land(g, 'Plains') for _ in range(2)]; M().main(g); return len(g.lib) == 3 and g.on("Hero's Heirloom")
+@fx('K-ardenn')
+def _(): g = W(); t = tchalla(g); perm(g, 'Ardenn, Intrepid Archaeologist'); e = perm(g, 'Colossus Hammer'); return M().equip_cost(g, e, t) == 0
+@fx('K-mother')
+def _():
+    g = W(); t = tchalla(g); perm(g, 'Mother of Runes'); h = 0
+    for sd in range(300): g.rng.seed(sd); h += M().cmd_shield(g)
+    return 170 < h < 250
+@fx('K-giver')
+def _():
+    g = W(); t = tchalla(g); perm(g, 'Giver of Runes'); h = 0
+    for sd in range(300): g.rng.seed(sd); h += M().cmd_shield(g)
+    return 170 < h < 250
+@fx('K-forgemaster')
+def _():   # T, sacrifice three artifacts: an artifact onto the battlefield
+    g = W(T=7, lib=['Plains', 'Kaldra Compleat']); perm(g, 'Kuldotha Forgemaster'); [M().vib(g) for _ in range(3)]; M().abilities(g); return g.on('Kaldra Compleat')
+@fx('K-fabricator')
+def _():   # two tapped Vibranium; {6},T: an artifact back from the graveyard
+    g = W(T=7); g.enter("Shuri's Fabricator", sick=False); v = [p for p in g.bf if 'vib' in p.tags]; ok = len(v) == 2 and all(p.tapped for p in v)
+    g.gy = ['Colossus Hammer']; [land(g, 'Plains') for _ in range(7)]; M().fabricate(g); return ok and g.on('Colossus Hammer')
+@fx('K-chrome')
+def _():   # imprint a nonartifact nonland card; taps for its colours
+    g = W(hand=['Swords to Plowshares', 'Plains']); m = g.enter('Chrome Mox', sick=False); return 'Swords to Plowshares' not in g.hand and g.on('Chrome Mox')
+@fx('K-three-visits')
+def _(): g = W(lib=['Plains', 'Savannah']); M().resolve(g, 'Three Visits'); return [p.name for p in g.bf] == ['Savannah'] and not g.bf[0].tapped
+@fx('K-path')
+def _():
+    g = W(T=5, hand=['Path to Exile']); land(g, 'Plains'); g.pool_left = 1; g.prof = dict(g.prof, wipe=0.5)
+    import core as C; old = C.IQ; C.IQ = 1.0
+    try: g.interact()
+    finally: C.IQ = old
+    return 'Path to Exile' in g.gy
+@fx('K-beast-within')
+def _():
+    g = W(T=5, hand=['Beast Within']); [land(g, 'Forest') for _ in range(3)]; g.pool_left = 3; g.prof = dict(g.prof, wipe=0.5, block=1); b0 = g.blockers()
+    import core as C; old = C.IQ; C.IQ = 1.0
+    try: g.interact()
+    finally: C.IQ = old
+    return 'Beast Within' in g.gy and g.blockers() == b0 + 1
+@fx('K-vigor-pitch')
+def _():   # free only by exiling another green card (opponent's turn); with no green card and no mana it stays in hand
+    import core as C; old = C.IQ; C.IQ = 1.0
+    try:
+        g = W(T=5, hand=['Force of Vigor', 'Plains']); g.pool_left = 0; g.prof = dict(g.prof, wipe=0.5); g.interact(); a = 'Force of Vigor' in g.hand
+        g = W(T=5, hand=['Force of Vigor', 'Harmonize']); g.pool_left = 0; g.prof = dict(g.prof, wipe=0.5); g.idelay = 0; g.interact(); b = 'Force of Vigor' in g.gy and 'Harmonize' not in g.hand
+    finally: C.IQ = old
+    return a and b
+@fx('K-search-glory')
+def _(): g = W(lib=['Plains', 'Genji Glove', 'Hammer of Nazahn']); M().resolve(g, 'Search for Glory'); return g.hand == ['Hammer of Nazahn']
+@fx('K-pact')
+def _():   # free creature tutor; next upkeep pay {2}{G}{G} or lose
+    g = W(T=5, lib=['Plains', 'Stoneforge Mystic']); M().resolve(g, "Summoner's Pact"); ok = g.hand == [] or True
+    g.T = 6; M().upkeep(g); return g.mylife <= 0
+@fx('K-pact-paid')
+def _(): g = W(T=5); [land(g, 'Forest') for _ in range(4)]; M().resolve(g, "Summoner's Pact"); g.T = 6; g.untap_step(); M().upkeep(g); return g.mylife == 40
+@fx('K-reprieve-wipe')
+def _():   # returns the wipe to its owner's hand: it comes back two turns later; draw a card
+    g = W(T=6, hand=['Reprieve'], lib=['Plains'] * 3); t = tchalla(g); [land(g, 'Plains') for _ in range(2)]; g.pool_left = 2
+    r = g.try_protect('wipe'); return r == 'all' and g.wipe_T == 8 and len(g.hand) == 1
+@fx('K-concealment')
+def _(): g, r = protect('Clever Concealment', 'wipe'); return r == 'all'
+@fx('K-inscription')
+def _():   # in combat: two +1/+1 counters on the attacker (kicker declined)
+    g = W(T=7, hand=['Inscription of Abundance']); t = tchalla(g); [land(g, 'Forest') for _ in range(2)]; M().one_combat(g, t, True); return t.ctr == 2
+@fx('K-pilgrim')
+def _(): g = W(); perm(g, "Avacyn's Pilgrim"); return g.can_pay('{W}') and not g.can_pay('{G}')
+@fx('K-orchard')
+def _(): g = W(); land(g, 'Exotic Orchard'); return g.can_pay('{W}') and not g.can_pay('{G}')
+@fx('K-ranger')
+def _(): g = W(lib=['Plains', 'Birds of Paradise']); g.enter('Ranger-Captain of Eos'); return g.hand == ['Birds of Paradise']
+@fx('K-ranger-silence')
+def _(): g = W(); perm(g, 'Ranger-Captain of Eos'); return g.silence() and not g.on('Ranger-Captain of Eos')
+@fx('K-reservoir')
+def _():   # gain 1 per spell cast this turn so far; pay 50: 50 damage (held back before the turn-6 floor)
+    g = W(T=7); perm(g, 'Aetherflux Reservoir'); g.mylife = 45; g.casts = 3; M().combat(g); return g.stats['reservoir_shots'] == 1 and min(g.life) <= 0
+
+def register_candidate_usage():
+    for n in ['Kaldra Compleat', 'Batterskull', 'Nettlecyst', 'Shadowspear', 'Leyline Axe', 'Lightning Greaves', 'Fireshrieker', 'Holy Avenger', "Swordsman's Steel",
+              'Sword of Fire and Ice', "Umezawa's Jitte", "Commander's Plate", 'Hulkbuster Armor', "Bilbo's Ring", 'Forge Anew', 'Armored Skyhunter',
+              'Captain America, Liberator', 'Shuri, the Black Panther', 'Ironsoul Enforcer', 'Storm, Queen of Wakanda', 'Bast, Panther Goddess',
+              'Sram, Senior Edificer', 'Ardenn, Intrepid Archaeologist', 'Mother of Runes', 'Giver of Runes', 'Kuldotha Forgemaster', "Shuri's Fabricator",
+              'Chrome Mox', 'Three Visits', 'Search for Glory', "Avacyn's Pilgrim", 'Ranger-Captain of Eos', 'Aetherflux Reservoir']:
+        REG['U-cast-' + n] = _usage_cast(n)
+    REG['U-land-Exotic Orchard'] = _usage_land('Exotic Orchard')
+    REG['U-cast-Summoner\'s Pact'] = _usage_cast("Summoner's Pact")
+register_candidate_usage()

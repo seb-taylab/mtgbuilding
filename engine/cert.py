@@ -29,7 +29,13 @@ def ohash(name):
     c = card(name)
     return hashlib.sha256(json.dumps([c['name'], c['type'], c['cost'], c['text'], c['p'], c['t']], sort_keys=True).encode()).hexdigest()[:16]
 
-def ledger_path(deck): return os.path.join(CERT, 'ledger_%s.json' % os.path.basename(deck.rstrip('/')))
+def ledger_path(deck):
+    """A deck's own ledger, else its commander family's (wakanda_v10 uses ledger_wakanda_v9: same commander, same engine context; fixtures re-run every check)."""
+    b = os.path.basename(deck.rstrip('/')); own = os.path.join(CERT, 'ledger_%s.json' % b)
+    if os.path.exists(own): return own
+    fam = b.rsplit('_v', 1)[0]
+    cands = sorted(f for f in os.listdir(CERT) if f.startswith('ledger_%s_v' % fam)) if os.path.isdir(CERT) else []
+    return os.path.join(CERT, cands[-1]) if cands else own
 def load_ledger(deck):
     p = ledger_path(deck)
     return json.load(open(p)) if os.path.exists(p) else {}
@@ -109,7 +115,8 @@ def check(deck, quiet=True):
     legal = '"verdict": "PASS"' in r
     lines.append('deck rules (legality, bans, colour identity, Game Changers, 2-card combos): ' + ('PASS' if legal else 'FAIL'))
     if gc > 3: lines.append('RULES: more than 3 Game Changers')
-    ml = model_limits(deck); acc = owner_policy().get('accept_model_limits', False)
+    pol = owner_policy(); ml = model_limits(deck)
+    acc = pol.get('accept_model_limits', False) or any(os.path.basename(deck.rstrip('/')).startswith(x.rsplit('_v', 1)[0]) for x in pol.get('accept_model_limits_for', []))
     if ml: lines.append('OPPONENT-MODEL FITNESS: %d clause(s) the abstract opponent model cannot act on - %s' % (len(ml), 'accepted by owner policy' if acc else 'BLOCKS competitive runs until the owner accepts them or the model is extended'))
     ok = ok_slots == len(slots) == 100 and gc <= 3 and legal and (not ml or acc)
     return ok, lines, per

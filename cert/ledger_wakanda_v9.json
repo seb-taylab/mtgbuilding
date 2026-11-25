@@ -2923,5 +2923,1593 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kaldra Compleat": {
+  "oracle_hash": "b9b4a817b5bf373f",
+  "clauses": [
+   {
+    "text": "Living weapon",
+    "status": "HANDLED",
+    "where": "eqinfo germ: living weapon Germ wears it",
+    "fixtures": [
+     "K-kaldra"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "indestructible equipment (EQP table, no artifact removal modelled)",
+    "fixtures": [
+     "K-kaldra"
+    ],
+    "note": "artifact removal not modelled"
+   },
+   {
+    "text": "Equipped creature gets +5/+5 and has first strike, trample, indestructible, haste, and \"Whenever this creature deals combat damage to a creature, exile that creature.\"",
+    "status": "MODEL_LIMIT",
+    "where": "+5/+5, trample, indestructible, haste",
+    "fixtures": [
+     "K-kaldra"
+    ],
+    "note": "HANDLED: +5/+5, trample, indestructible, haste | MODEL_LIMIT: first strike and \"exile a creature it damages\": opponents never block, attack or fight in the abstract model",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "+5/+5, trample, indestructible, haste",
+      "fixtures": [
+       "K-kaldra"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "first strike and \"exile a creature it damages\": opponents never block, attack or fight in the abstract model",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   },
+   {
+    "text": "Equip {7}",
+    "status": "HANDLED",
+    "where": "equip 7",
+    "fixtures": [
+     "K-kaldra"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "commander-independent body"
+   ],
+   "pilot": "cast (or Stoneforge it in); the Germ attacks",
+   "fixtures": [
+    "U-cast-Kaldra Compleat"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Batterskull": {
+  "oracle_hash": "e729fa2131192915",
+  "clauses": [
+   {
+    "text": "Living weapon",
+    "status": "HANDLED",
+    "where": "living weapon Germ",
+    "fixtures": [
+     "K-batterskull"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +4/+4 and has vigilance and lifelink.",
+    "status": "MODEL_LIMIT",
+    "where": "+4/+4 lifelink",
+    "fixtures": [
+     "K-batterskull",
+     "K-batterskull-lifelink"
+    ],
+    "note": "HANDLED: +4/+4 lifelink | MODEL_LIMIT: vigilance: opponents never block, attack or fight in the abstract model",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "+4/+4 lifelink",
+      "fixtures": [
+       "K-batterskull",
+       "K-batterskull-lifelink"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "vigilance: opponents never block, attack or fight in the abstract model",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   },
+   {
+    "text": "{3}: Return this Equipment to its owner's hand.",
+    "status": "HANDLED",
+    "where": "pilot declines the {3} bounce (no reuse plan in this list)",
+    "fixtures": [
+     "K-batterskull"
+    ],
+    "note": "reopen if a living-weapon reuse line is added"
+   },
+   {
+    "text": "Equip {5}",
+    "status": "HANDLED",
+    "where": "equip 5",
+    "fixtures": [
+     "K-batterskull"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "commander-independent body",
+    "life"
+   ],
+   "pilot": "cast; the Germ attacks",
+   "fixtures": [
+    "U-cast-Batterskull"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Nettlecyst": {
+  "oracle_hash": "4d131a27e11ce1fa",
+  "clauses": [
+   {
+    "text": "Living weapon",
+    "status": "HANDLED",
+    "where": "living weapon Germ",
+    "fixtures": [
+     "K-nettlecyst"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +1/+1 for each artifact and/or enchantment you control.",
+    "status": "HANDLED",
+    "where": "+1/+1 per artifact and/or enchantment",
+    "fixtures": [
+     "K-nettlecyst"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "K-nettlecyst"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "commander-independent body"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Nettlecyst"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shadowspear": {
+  "oracle_hash": "465a9c41503d0ada",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1 and has trample and lifelink.",
+    "status": "HANDLED",
+    "where": "+1/+1 trample lifelink",
+    "fixtures": [
+     "K-shadowspear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.",
+    "status": "MODEL_LIMIT",
+    "note": "{1}: opponents' permanents lose hexproof/indestructible - opponent permanents are abstract",
+    "where": "",
+    "fixtures": []
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "K-shadowspear"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "trample"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Shadowspear"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Leyline Axe": {
+  "oracle_hash": "65cb8cb4675dbead",
+  "clauses": [
+   {
+    "text": "If this card is in your opening hand, you may begin the game with it on the battlefield.",
+    "status": "HANDLED",
+    "where": "setup: from the opening hand onto the battlefield",
+    "fixtures": [
+     "K-leyline-opening"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +1/+1 and has double strike and trample.",
+    "status": "HANDLED",
+    "where": "+1/+1 double strike trample",
+    "fixtures": [
+     "K-leyline"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "equip 3",
+    "fixtures": [
+     "K-leyline"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "double strike"
+   ],
+   "pilot": "free from the opening hand, else cast",
+   "fixtures": [
+    "U-cast-Leyline Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lightning Greaves": {
+  "oracle_hash": "3706fa26babb0893",
+  "clauses": [
+   {
+    "text": "Equipped creature has haste and shroud.",
+    "status": "HANDLED",
+    "where": "haste; shroud shields the commander only while attached (core on_cmd)",
+    "fixtures": [
+     "K-greaves"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {0}",
+    "status": "HANDLED",
+    "where": "equip 0",
+    "fixtures": [
+     "K-greaves"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "protection",
+    "haste"
+   ],
+   "pilot": "cast; equipped to T'Challa",
+   "fixtures": [
+    "U-cast-Lightning Greaves"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Fireshrieker": {
+  "oracle_hash": "e67f5adcbe92d246",
+  "clauses": [
+   {
+    "text": "Equipped creature has double strike.",
+    "status": "HANDLED",
+    "where": "double strike",
+    "fixtures": [
+     "K-fireshrieker"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "K-fireshrieker"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "double strike"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Fireshrieker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Holy Avenger": {
+  "oracle_hash": "c4ec356b57feea6d",
+  "clauses": [
+   {
+    "text": "Equipped creature has double strike.",
+    "status": "HANDLED",
+    "where": "double strike",
+    "fixtures": [
+     "K-holy-avenger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature deals combat damage, you may put an Aura card from your hand onto the battlefield attached to it.",
+    "status": "INAPPLICABLE",
+    "note": "put an Aura from hand onto the creature: the only Aura in the pool is Utopia Sprawl (enchant Forest), which cannot legally attach to a creature - reopen if a creature Aura is added"
+   },
+   {
+    "text": "Equip {2}{W}",
+    "status": "HANDLED",
+    "where": "equip {2}{W} = 3",
+    "fixtures": [
+     "K-holy-avenger"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "double strike"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Holy Avenger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swordsman's Steel": {
+  "oracle_hash": "537989634f4425a3",
+  "clauses": [
+   {
+    "text": "When this Equipment enters, draw a card for each Equipment you control.",
+    "status": "HANDLED",
+    "where": "enters: draw one per Equipment we control",
+    "fixtures": [
+     "K-swordsman"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +2/+2 for each Equipment you control.",
+    "status": "HANDLED",
+    "where": "+2/+2 per Equipment we control",
+    "fixtures": [
+     "K-swordsman"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "equip 3",
+    "fixtures": [
+     "K-swordsman"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "card draw"
+   ],
+   "pilot": "cast late (more Equipment = more cards)",
+   "fixtures": [
+    "U-cast-Swordsman's Steel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sword of Fire and Ice": {
+  "oracle_hash": "59f1f972b3225026",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2 and has protection from red and from blue.",
+    "status": "HANDLED",
+    "where": "+2/+2; protection from red and blue gives no shield in the model (targeted removal colour is checked only for Plate/Veil)",
+    "fixtures": [
+     "K-sofi"
+    ],
+    "note": "protection from R/U against targeted removal not credited - conservative"
+   },
+   {
+    "text": "Whenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.",
+    "status": "HANDLED",
+    "where": "combat damage to a player: 2 damage (held back before turn 6) and draw",
+    "fixtures": [
+     "K-sofi"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "K-sofi"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "card draw",
+    "reach"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Sword of Fire and Ice"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Umezawa's Jitte": {
+  "oracle_hash": "12a1071a549732a2",
+  "clauses": [
+   {
+    "text": "Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.",
+    "status": "HANDLED",
+    "where": "combat damage to a player: two counters",
+    "fixtures": [
+     "K-jitte"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Remove a charge counter from Umezawa's Jitte: Choose one —",
+    "status": "HANDLED",
+    "where": "remove counters",
+    "fixtures": [
+     "K-jitte"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Equipped creature gets +2/+2 until end of turn.",
+    "status": "HANDLED",
+    "where": "mode +2/+2: all counters spent at the next attack",
+    "fixtures": [
+     "K-jitte"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Target creature gets -1/-1 until end of turn.",
+    "status": "MODEL_LIMIT",
+    "note": "-1/-1 mode: opponent creatures are abstract",
+    "where": "",
+    "fixtures": []
+   },
+   {
+    "text": "• You gain 2 life.",
+    "status": "HANDLED",
+    "where": "2-life mode declined (pump always better here)",
+    "fixtures": [
+     "K-jitte"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "K-jitte"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "damage"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Umezawa's Jitte"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Commander's Plate": {
+  "oracle_hash": "4ff5c6afa8475944",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
+    "status": "HANDLED",
+    "where": "+3/+3; protection from U, B, R: stops that share (NONGW_SHARE ~0.89) of targeted removal on T'Challa",
+    "fixtures": [
+     "K-plate"
+    ],
+    "note": "pod colours assumed from pods/seb_pod.yaml"
+   },
+   {
+    "text": "Equip commander {3}",
+    "status": "HANDLED",
+    "where": "equip commander 3",
+    "fixtures": [
+     "K-plate"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {5}",
+    "status": "HANDLED",
+    "where": "equip 5",
+    "fixtures": [
+     "K-plate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "protection"
+   ],
+   "pilot": "cast; equipped to T'Challa",
+   "fixtures": [
+    "U-cast-Commander's Plate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hulkbuster Armor": {
+  "oracle_hash": "1f11808a298abce6",
+  "clauses": [
+   {
+    "text": "Equipped creature has base power and toughness 9/9 and has flying.",
+    "status": "HANDLED",
+    "where": "base power 9 and flying",
+    "fixtures": [
+     "K-hulkbuster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip Hero {3}",
+    "status": "HANDLED",
+    "where": "equip Hero 3 (T'Challa, Captain America, Shuri, Storm are Heroes)",
+    "fixtures": [
+     "K-hulkbuster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {6}",
+    "status": "HANDLED",
+    "where": "equip 6",
+    "fixtures": [
+     "K-hulkbuster"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "evasion",
+    "big damage"
+   ],
+   "pilot": "cast; equipped to T'Challa",
+   "fixtures": [
+    "U-cast-Hulkbuster Armor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bilbo's Ring": {
+  "oracle_hash": "f01fcc23c397a0ad",
+  "clauses": [
+   {
+    "text": "During your turn, equipped creature has hexproof and can't be blocked.",
+    "status": "HANDLED",
+    "where": "hexproof only on our turn (no opponent-turn shield) and can't be blocked",
+    "fixtures": [
+     "K-bilbo"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature attacks alone, you draw a card and you lose 1 life.",
+    "status": "HANDLED",
+    "where": "attacks alone: draw, lose 1",
+    "fixtures": [
+     "K-bilbo"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip Halfling {1}",
+    "status": "HANDLED",
+    "where": "equip Halfling 1 (no Halflings)",
+    "fixtures": [
+     "K-bilbo"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {4}",
+    "status": "HANDLED",
+    "where": "equip 4",
+    "fixtures": [
+     "K-bilbo"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "evasion",
+    "card draw"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Bilbo's Ring"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Forge Anew": {
+  "oracle_hash": "f5d87f0d0a712b48",
+  "clauses": [
+   {
+    "text": "When this enchantment enters, return target Equipment card from your graveyard to the battlefield.",
+    "status": "HANDLED",
+    "where": "enters: an Equipment back from the graveyard",
+    "fixtures": [
+     "K-forge-anew"
+    ],
+    "note": ""
+   },
+   {
+    "text": "During your turn, you may activate equip abilities any time you could cast an instant.",
+    "status": "HANDLED",
+    "where": "instant-speed equip declined (no instant-speed use in the model)",
+    "fixtures": [
+     "K-forge-anew"
+    ],
+    "note": ""
+   },
+   {
+    "text": "You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.",
+    "status": "HANDLED",
+    "where": "first equip each turn costs 0",
+    "fixtures": [
+     "K-forge-anew"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "equip engine",
+    "recursion"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Forge Anew"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Armored Skyhunter": {
+  "oracle_hash": "9f22776f55885d5b",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "flying (kws)",
+    "fixtures": [
+     "K-skyhunter"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature attacks, look at the top six cards of your library. You may put an Aura or Equipment card from among them onto the battlefield. If an Equipment is put onto the battlefield this way, you may attach it to a creature you control. Put the rest of those cards on the bottom of your library in a random order.",
+    "status": "HANDLED",
+    "where": "attacks: top 6, an Equipment onto the battlefield attached, rest to the bottom",
+    "fixtures": [
+     "K-skyhunter"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "carrier",
+    "equipment cheat"
+   ],
+   "pilot": "cast; attacks",
+   "fixtures": [
+    "U-cast-Armored Skyhunter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Captain America, Liberator": {
+  "oracle_hash": "33f892ac8a7c9513",
+  "clauses": [
+   {
+    "text": "When Captain America enters, you may search your library for an Equipment card with mana value 3 or less, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "enters: an Equipment of mana value 3 or less onto the battlefield",
+    "fixtures": [
+     "K-captain"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever Captain America attacks, for each Equipment attached to him, create a 1/1 white Soldier creature token.",
+    "status": "HANDLED",
+    "where": "attacks: a 1/1 Soldier per Equipment attached",
+    "fixtures": [
+     "K-captain"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "carrier"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Captain America, Liberator"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shuri, the Black Panther": {
+  "oracle_hash": "9d318bf57055b6ef",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "lifelink (card keyword; lifelink gains handled in hit via link)",
+    "fixtures": [
+     "K-shuri"
+    ],
+    "note": "lifelink life gain only when she connects"
+   },
+   {
+    "text": "Whenever Shuri attacks, draw a card if you control three or more artifacts. Then if you control six or more artifacts, creatures you control get +2/+2 until end of turn.",
+    "status": "HANDLED",
+    "where": "attacks: draw with 3+ artifacts; 6+: our creatures +2/+2",
+    "fixtures": [
+     "K-shuri"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "carrier",
+    "card draw"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Shuri, the Black Panther"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ironsoul Enforcer": {
+  "oracle_hash": "d16333df194cea7f",
+  "clauses": [
+   {
+    "text": "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.",
+    "status": "HANDLED",
+    "where": "it or the commander attacking alone: an artifact back from the graveyard",
+    "fixtures": [
+     "K-ironsoul"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "recursion"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Ironsoul Enforcer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Storm, Queen of Wakanda": {
+  "oracle_hash": "92af65d51f3c2c0e",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "flying",
+    "fixtures": [
+     "K-storm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever Storm attacks, until end of turn, another target attacking creature gains flying and gets +X/+0, where X is Storm's power.",
+    "status": "HANDLED",
+    "where": "attacks with another attacker: it gains flying and +X/+0",
+    "fixtures": [
+     "K-storm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever a creature with flying attacks you, Storm deals damage equal to her power to that creature.",
+    "status": "MODEL_LIMIT",
+    "note": "damages flying creatures that attack us: opponents never block, attack or fight in the abstract model",
+    "where": "",
+    "fixtures": []
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump",
+    "carrier"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Storm, Queen of Wakanda"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bast, Panther Goddess": {
+  "oracle_hash": "9ba21de4a2d4912e",
+  "clauses": [
+   {
+    "text": "Reach, trample, indestructible",
+    "status": "MODEL_LIMIT",
+    "note": "reach: opponents never block, attack or fight in the abstract model",
+    "where": "",
+    "fixtures": [
+     "K-bast"
+    ]
+   },
+   {
+    "text": "Bast can't attack or block unless you control three or more creatures.",
+    "status": "HANDLED",
+    "where": "can't attack with fewer than three creatures",
+    "fixtures": [
+     "K-bast"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever you attack, target attacking creature gets +X/+X until end of turn, where X is the number of creatures you control.",
+    "status": "HANDLED",
+    "where": "whenever we attack: +X/+X to the lead",
+    "fixtures": [
+     "K-bast"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Bast, Panther Goddess"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sram, Senior Edificer": {
+  "oracle_hash": "d69a62a9a5fbc260",
+  "clauses": [
+   {
+    "text": "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.",
+    "status": "HANDLED",
+    "where": "cast an Aura, Equipment or Vehicle: draw",
+    "fixtures": [
+     "K-sram"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Sram, Senior Edificer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ardenn, Intrepid Archaeologist": {
+  "oracle_hash": "22f3cc3d81ccdd2f",
+  "clauses": [
+   {
+    "text": "At the beginning of combat on your turn, you may attach any number of Auras and Equipment you control to target permanent or player.",
+    "status": "HANDLED",
+    "where": "free attaching each combat (equip cost 0)",
+    "fixtures": [
+     "K-ardenn"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Partner",
+    "status": "INAPPLICABLE",
+    "note": "Partner: only matters in deck construction; Ardenn is in the 99, not a second commander"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "equip engine"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Ardenn, Intrepid Archaeologist"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mother of Runes": {
+  "oracle_hash": "c0f23320f3da1f1f",
+  "clauses": [
+   {
+    "text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+    "status": "HANDLED",
+    "where": "commander shield 70% when untapped and not summoning sick (protection from the removal colour)",
+    "fixtures": [
+     "K-mother"
+    ],
+    "note": "opponent-model share"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Mother of Runes"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Giver of Runes": {
+  "oracle_hash": "88cd9c584af0f0aa",
+  "clauses": [
+   {
+    "text": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+    "status": "HANDLED",
+    "where": "commander shield 70% (another creature: T'Challa)",
+    "fixtures": [
+     "K-giver"
+    ],
+    "note": "opponent-model share"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Giver of Runes"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kuldotha Forgemaster": {
+  "oracle_hash": "410f8bf8d9fbffb6",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice three artifacts: Search your library for an artifact card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "T, sacrifice three artifacts: an artifact onto the battlefield",
+    "fixtures": [
+     "K-forgemaster"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Kuldotha Forgemaster"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shuri's Fabricator": {
+  "oracle_hash": "5fdc2bef58555cf1",
+  "clauses": [
+   {
+    "text": "When this artifact enters, create two tapped Vibranium tokens.",
+    "status": "HANDLED",
+    "where": "two tapped Vibranium",
+    "fixtures": [
+     "K-fabricator"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{6}, {T}: Return target artifact card from your graveyard to the battlefield with a finality counter on it. Activate only as a sorcery.",
+    "status": "HANDLED",
+    "where": "{6},T: an artifact back from the graveyard",
+    "fixtures": [
+     "K-fabricator"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "recursion"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Shuri's Fabricator"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Chrome Mox": {
+  "oracle_hash": "259d1cbf8d99c1c6",
+  "clauses": [
+   {
+    "text": "Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.",
+    "status": "HANDLED",
+    "where": "imprint a nonartifact nonland card",
+    "fixtures": [
+     "K-chrome"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any of the exiled card's colors.",
+    "status": "HANDLED",
+    "where": "taps for the imprinted colours",
+    "fixtures": [
+     "K-chrome"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast with a spare nonartifact card",
+   "fixtures": [
+    "U-cast-Chrome Mox"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Three Visits": {
+  "oracle_hash": "8390605280a0a27a",
+  "clauses": [
+   {
+    "text": "Search your library for a Forest card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "a Forest card onto the battlefield untapped",
+    "fixtures": [
+     "K-three-visits"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Three Visits"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Path to Exile": {
+  "oracle_hash": "847556f477dc7c90",
+  "clauses": [
+   {
+    "text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "status": "MODEL_LIMIT",
+    "where": "exile an opponent threat (core.interact)",
+    "fixtures": [
+     "K-path"
+    ],
+    "note": "HANDLED: exile an opponent threat (core.interact) | MODEL_LIMIT: its controller fetches a basic land: opponent mana is not modelled",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "exile an opponent threat (core.interact)",
+      "fixtures": [
+       "K-path"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "its controller fetches a basic land: opponent mana is not modelled",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "interaction"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "K-path"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Beast Within": {
+  "oracle_hash": "bf5bf612c99d8d3c",
+  "clauses": [
+   {
+    "text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+    "status": "HANDLED",
+    "where": "destroy a threat; its controller gets a 3/3 (one more blocker)",
+    "fixtures": [
+     "K-beast-within"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "interaction"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "K-beast-within"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Force of Vigor": {
+  "oracle_hash": "b3c6e1a3a99a6556",
+  "clauses": [
+   {
+    "text": "If it's not your turn, you may exile a green card from your hand rather than pay this spell's mana cost.",
+    "status": "HANDLED",
+    "where": "pitch a green card only on an opponent's turn (core.interact runs there)",
+    "fixtures": [
+     "K-vigor-pitch"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Destroy up to two target artifacts and/or enchantments.",
+    "status": "HANDLED",
+    "where": "destroy up to two artifacts/enchantments = one abstract answer",
+    "fixtures": [
+     "K-vigor-pitch"
+    ],
+    "note": "opponent permanents abstract"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "interaction"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "K-vigor-pitch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Search for Glory": {
+  "oracle_hash": "57f4fd99e413c5cb",
+  "clauses": [
+   {
+    "text": "Search your library for a snow permanent card, a legendary card, or a Saga card, reveal it, put it into your hand, then shuffle. You gain 1 life for each {S} spent to cast this spell.",
+    "status": "INAPPLICABLE",
+    "where": "a snow, legendary or Saga card to hand (base.do_tutor alternatives)",
+    "fixtures": [
+     "K-search-glory"
+    ],
+    "note": "HANDLED: a snow, legendary or Saga card to hand (base.do_tutor alternatives) | INAPPLICABLE: life for each {S} spent: no snow mana sources in the pool",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "a snow, legendary or Saga card to hand (base.do_tutor alternatives)",
+      "fixtures": [
+       "K-search-glory"
+      ],
+      "note": ""
+     },
+     {
+      "status": "INAPPLICABLE",
+      "note": "life for each {S} spent: no snow mana sources in the pool"
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Search for Glory"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Summoner's Pact": {
+  "oracle_hash": "6898632cf1de5454",
+  "clauses": [
+   {
+    "text": "Search your library for a green creature card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "a green creature to hand, free",
+    "fixtures": [
+     "K-pact",
+     "K-pact-paid"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your next upkeep, pay {2}{G}{G}. If you don't, you lose the game.",
+    "status": "HANDLED",
+    "where": "next upkeep pay {2}{G}{G} or lose the game",
+    "fixtures": [
+     "K-pact",
+     "K-pact-paid"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast only with 5+ lands",
+   "fixtures": [
+    "U-cast-Summoner's Pact"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Reprieve": {
+  "oracle_hash": "8f8153c1ab7f6d57",
+  "clauses": [
+   {
+    "text": "Return target spell to its owner's hand.",
+    "status": "HANDLED",
+    "where": "the wipe / removal goes back to hand: recast two turns later",
+    "fixtures": [
+     "K-reprieve-wipe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Draw a card.",
+    "status": "HANDLED",
+    "where": "draw a card",
+    "fixtures": [
+     "K-reprieve-wipe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "K-reprieve-wipe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Clever Concealment": {
+  "oracle_hash": "26d19bab6bae0171",
+  "clauses": [
+   {
+    "text": "Convoke",
+    "status": "HANDLED",
+    "where": "convoke declined; paid with mana",
+    "fixtures": [
+     "K-concealment"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Any number of target nonland permanents you control phase out.",
+    "status": "HANDLED",
+    "where": "any number of our nonland permanents phase out: survive a wipe",
+    "fixtures": [
+     "K-concealment"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "K-concealment"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Inscription of Abundance": {
+  "oracle_hash": "c8535214fd1478bb",
+  "clauses": [
+   {
+    "text": "Kicker {2}{G}",
+    "status": "HANDLED",
+    "where": "kicker declined",
+    "fixtures": [
+     "K-inscription"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Choose one. If this spell was kicked, choose any number instead.",
+    "status": "HANDLED",
+    "where": "choose one",
+    "fixtures": [
+     "K-inscription"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Put two +1/+1 counters on target creature.",
+    "status": "HANDLED",
+    "where": "two +1/+1 counters in combat",
+    "fixtures": [
+     "K-inscription"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Target player gains X life, where X is the greatest power among creatures they control.",
+    "status": "HANDLED",
+    "where": "life mode declined",
+    "fixtures": [
+     "K-inscription"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Target creature you control fights target creature you don't control.",
+    "status": "MODEL_LIMIT",
+    "note": "fight mode: opponent creatures are abstract",
+    "where": "",
+    "fixtures": []
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump"
+   ],
+   "pilot": "held for combat",
+   "fixtures": [
+    "K-inscription"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Avacyn's Pilgrim": {
+  "oracle_hash": "ed286b2103c9bab3",
+  "clauses": [
+   {
+    "text": "{T}: Add {W}.",
+    "status": "HANDLED",
+    "where": "{T}: Add {W}",
+    "fixtures": [
+     "K-pilgrim"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Avacyn's Pilgrim"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Exotic Orchard": {
+  "oracle_hash": "f725b046005962b6",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+    "status": "HANDLED",
+    "where": "colours an opponent land could make (pod: W)",
+    "fixtures": [
+     "K-orchard"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Exotic Orchard"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ranger-Captain of Eos": {
+  "oracle_hash": "2481e725db8ac8c1",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "enters: a creature of mana value 1 or less to hand",
+    "fixtures": [
+     "K-ranger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice this creature: Your opponents can't cast noncreature spells this turn.",
+    "status": "HANDLED",
+    "where": "sacrifice: opponents can't cast noncreature spells this turn (kill-turn silence)",
+    "fixtures": [
+     "K-ranger-silence"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "silence"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Ranger-Captain of Eos"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aetherflux Reservoir": {
+  "oracle_hash": "e07a42ad1d2fccc9",
+  "clauses": [
+   {
+    "text": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
+    "status": "HANDLED",
+    "where": "gain life per spell cast this turn",
+    "fixtures": [
+     "K-reservoir"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Pay 50 life: This artifact deals 50 damage to any target.",
+    "status": "HANDLED",
+    "where": "pay 50: 50 damage (held back before turn 6)",
+    "fixtures": [
+     "K-reservoir"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Aetherflux Reservoir"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

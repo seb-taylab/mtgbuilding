@@ -180,6 +180,7 @@ class Game:
     def land_colours(s, c):
         u = card(c); prod = set(u.get('prod') or [])
         if re.search(r"any color in your commander's color identity", s.text(c)): return set(s.ci) or {'C'}     # Command Tower
+        if re.search(r'any color that a land an opponent controls could produce', s.text(c)): return set(s.ci) & OPP_COLOURS or {'C'}   # Exotic Orchard
         if 'any' in prod or not prod and re.search(r'search your library for a', s.text(c), re.I): return set(s.ci) | {'C'}
         return {x for x in prod if x in WUBRG or x == 'C'} or {'C'}
     def producer(s, c):
@@ -395,7 +396,7 @@ class Game:
             n -= d
 
     # ---------------- protection held up ----------------
-    PROTECT = re.compile(r'Counter target|counter target spell|gain(s)? indestructible|protection from|phase out|hexproof|change the target', re.I)
+    PROTECT = re.compile(r'Counter target|counter target spell|gain(s)? indestructible|protection from|phase out|hexproof|change the target|Return target spell to its owner', re.I)
     SINGLE = re.compile(r'(?<!any number of )target (creature|permanent|artifact)[^.]*you control', re.I)
     SWAP = re.compile(r'choose new targets|change the target', re.I)
     def n_artifacts(s): return sum(1 for q in s.bf if 'artifact' in q.tags or (not q.token and 'Artifact' in card(q.name)['type']))
@@ -417,7 +418,7 @@ class Game:
             if not (s.PROTECT.search(tp) or swap): continue
             if HOSER.search(t): continue                    # a blue-only counter is not general protection
             if swap and kind == 'wipe': continue            # redirect spells do nothing to a wrath
-            if kind == 'wipe' and not re.search(r'indestructible|phases? out|counter target', tp, re.I): continue   # hexproof / protection from a colour do not stop 'destroy all creatures'
+            if kind == 'wipe' and not re.search(r'indestructible|phases? out|counter target|Return target spell', tp, re.I): continue   # hexproof / protection from a colour do not stop 'destroy all creatures'
             if kind == 'wipe' and re.search(r'counter target [^.]*that targets', t, re.I) and not re.search(r'indestructible|phase out', t, re.I): continue   # Dawn Charm-style counters miss a wrath
             free = 'without paying its mana cost' in t and not s.cmd_zone
             alt = None
@@ -456,6 +457,10 @@ class Game:
         m = re.search(r'Scry (\d+)', t)
         if m: s.scry(int(m.group(1)))
         if re.search(r'(^|\n)Rebound', t) and c in s.gy: s.gy.remove(c); s.rebound_q.append(c)      # exiled; cast again free next upkeep
+        if re.search(r'Return target spell to its owner', t):
+            s.draw(1); s.stats['reprieve'] += 1
+            if kind == 'wipe': s.wipe_T = s.T + 2
+            elif kind == 'target': s.cmd_out_T = s.T + 2 if s.cmd_out_T == s.T + 1 else s.cmd_out_T
         if alt and alt[0] == 'exile' and alt[1] in s.hand: s.hand.remove(alt[1])
         if alt and alt[0] == 'sac' and alt[1] in s.bf: s.leave(alt[1])
         if not free: s.pool_left -= int(card(c)['mv'])
@@ -531,7 +536,7 @@ class Game:
         for p in s.bf:                                  # Archivist of Oghma: three opponents search (fetches, tutors, ramp) about one round in two
             if not p.token and ARCHIVIST.search(s.text(p.name)) and s.rng.random() < 0.5: s.draw(1); s.stats['archivist'] += 1
         if s.T + 1 in (s.cmd_out_T, s.cmd_out_T2) and not s.cmd_zone:
-            if any(p.name in ('Swiftfoot Boots', 'Lightning Greaves', 'Whispersilk Cloak') for p in s.bf) and s.rng.random() < .6:   # hexproof/shroud stops targeted removal, not edicts or bounce-all
+            if any(p.name in ('Swiftfoot Boots', 'Lightning Greaves', 'Whispersilk Cloak') and getattr(s.mod, 'on_cmd', lambda g, q: True)(s, p) for p in s.bf) and s.rng.random() < .6:   # hexproof/shroud stops targeted removal, not edicts or bounce-all
                 s.stats['shielded'] += 1
             elif getattr(s.mod, 'cmd_shield', None) and s.mod.cmd_shield(s):      # deck-specific shields (Mother of Runes, indestructible equipment)
                 s.stats['shielded'] += 1
@@ -583,14 +588,23 @@ class Game:
             if re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I): continue
             if re.search(r'Metalcraft — If you control three or more artifacts, exile', t) and s.n_artifacts() < 3: continue     # Dispatch without metalcraft only taps
             free = 'rather than pay' in t
+            pitch = None
+            if free:
+                m = re.search(r'exile an? (white|blue|black|red|green) card from your hand', t, re.I)
+                if m:
+                    col = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}[m.group(1).lower()]
+                    pitch = next((h for h in s.hand if h != c and not s.is_land(h) and col in card(h)['ci'] and h not in getattr(s.mod, 'KEY', [])), None)
+                    free = pitch is not None
+                elif not re.search(r'without paying', t): free = False
             if not (free or s.pool_left >= u['mv']): continue
             if not s.pact_ok(c): continue
             ctr = bool(re.search(r'counter target', t, re.I))
             if ctr and sum(1 for x in s.hand if 'Instant' in card(x)['type'] and s.PROTECT.search(s.text(x))) < 2: continue   # keep the last counter as protection
-            opts.append((ctr, u['mv'], c, free))
+            opts.append((ctr, u['mv'], c, free, pitch))
         if not opts: return
-        ctr, mv, c, free = min(opts)
+        ctr, mv, c, free, pitch = min(opts)
         s.hand.remove(c); s.gy.append(c)
+        if free and pitch and pitch in s.hand: s.hand.remove(pitch)
         if not free: s.pool_left -= int(mv)
         s.charge_pact(c)
         if soft_miss(s.text(c), s.rng): s.stats['soft_miss'] += 1; return
@@ -693,6 +707,7 @@ def gift(n):
     """The drawback phrase in card n's text the sim does not charge, or None."""
     m = GIFT.search(re.sub(r'\([^)]*\)', '', card(n)['text'] or '')); return m.group(0) if m else None
 
+NONGW_SHARE = float(os.environ.get('NONGWSHARE', str((1 + 1 + 2 / 3) / 3)))   # share of the pod's targeted removal that is blue, black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)
 UB_SHARE = float(os.environ.get('UBSHARE', str(2 / 3)))   # share of opponents' removal that is blue or black (Sephiroth B, Y'shtola WUB, Krenko R)
 WORD_N = {'two': 2, 'three': 3, 'four': 4, 'five': 5}
 OPP_COLOURS = set(os.environ.get('OPPCOL', 'RBWU'))   # colours the pod's lands make (Krenko R, Sephiroth B, Y'shtola W/U/B; assumed lists)

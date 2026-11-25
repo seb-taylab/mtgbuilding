@@ -156,6 +156,57 @@ C('Dispatch', [H('tap target creature: no lasting effect in the abstract model -
 C('Vanquish the Horde', [H('cost: {1} less per creature on the battlefield (ours + modelled blockers)', ['A-vanquish-cast']), H('destroy all creatures, ours too; indestructible survive', ['A-vanquish', 'A-vanquish-cast'])],
   ['reset'], 'cast only when T\'Challa is not out and the table has 2+ blockers', ['A-vanquish-cast'])
 
+# ================================================================== search candidates (Wakanda v9 context)
+NOCOMBAT = 'opponents never block, attack or fight in the abstract model'
+C('Kaldra Compleat', [H('eqinfo germ: living weapon Germ wears it', ['K-kaldra']), H('indestructible equipment (EQP table, no artifact removal modelled)', ['K-kaldra'], 'artifact removal not modelled'),
+   [H('+5/+5, trample, indestructible, haste', ['K-kaldra']), ML('first strike and "exile a creature it damages": ' + NOCOMBAT)], H('equip 7', ['K-kaldra'])],
+  EQ_ROLE + ['commander-independent body'], 'cast (or Stoneforge it in); the Germ attacks', ['U-cast-Kaldra Compleat'])
+C('Batterskull', [H('living weapon Germ', ['K-batterskull']), [H('+4/+4 lifelink', ['K-batterskull', 'K-batterskull-lifelink']), ML('vigilance: ' + NOCOMBAT)],
+   H('pilot declines the {3} bounce (no reuse plan in this list)', ['K-batterskull'], 'reopen if a living-weapon reuse line is added'), H('equip 5', ['K-batterskull'])], EQ_ROLE + ['commander-independent body', 'life'], 'cast; the Germ attacks', ['U-cast-Batterskull'])
+C('Nettlecyst', [H('living weapon Germ', ['K-nettlecyst']), H('+1/+1 per artifact and/or enchantment', ['K-nettlecyst']), H('equip 2', ['K-nettlecyst'])], EQ_ROLE + ['commander-independent body'], 'cast', ['U-cast-Nettlecyst'])
+C('Shadowspear', [H('+1/+1 trample lifelink', ['K-shadowspear']), ML("{1}: opponents' permanents lose hexproof/indestructible - opponent permanents are abstract"), H('equip 2', ['K-shadowspear'])], EQ_ROLE + ['trample'], 'cast', ['U-cast-Shadowspear'])
+C('Leyline Axe', [H('setup: from the opening hand onto the battlefield', ['K-leyline-opening']), H('+1/+1 double strike trample', ['K-leyline']), H('equip 3', ['K-leyline'])], EQ_ROLE + ['double strike'], 'free from the opening hand, else cast', ['U-cast-Leyline Axe'])
+C('Lightning Greaves', [H('haste; shroud shields the commander only while attached (core on_cmd)', ['K-greaves']), H('equip 0', ['K-greaves'])], EQ_ROLE + ['protection', 'haste'], 'cast; equipped to T\'Challa', ['U-cast-Lightning Greaves'])
+C('Fireshrieker', [H('double strike', ['K-fireshrieker']), H('equip 2', ['K-fireshrieker'])], EQ_ROLE + ['double strike'], 'cast', ['U-cast-Fireshrieker'])
+C('Holy Avenger', [H('double strike', ['K-holy-avenger']), IN('put an Aura from hand onto the creature: the only Aura in the pool is Utopia Sprawl (enchant Forest), which cannot legally attach to a creature - reopen if a creature Aura is added'), H('equip {2}{W} = 3', ['K-holy-avenger'])],
+  EQ_ROLE + ['double strike'], 'cast', ['U-cast-Holy Avenger'])
+C("Swordsman's Steel", [H('enters: draw one per Equipment we control', ['K-swordsman']), H('+2/+2 per Equipment we control', ['K-swordsman']), H('equip 3', ['K-swordsman'])], EQ_ROLE + ['card draw'], 'cast late (more Equipment = more cards)', ["U-cast-Swordsman's Steel"])
+C('Sword of Fire and Ice', [H('+2/+2; protection from red and blue gives no shield in the model (targeted removal colour is checked only for Plate/Veil)', ['K-sofi'], 'protection from R/U against targeted removal not credited - conservative'),
+   H('combat damage to a player: 2 damage (held back before turn 6) and draw', ['K-sofi']), H('equip 2', ['K-sofi'])], EQ_ROLE + ['card draw', 'reach'], 'cast', ['U-cast-Sword of Fire and Ice'])
+C("Umezawa's Jitte", [H('combat damage to a player: two counters', ['K-jitte']), H('remove counters', ['K-jitte']), H('mode +2/+2: all counters spent at the next attack', ['K-jitte']),
+   ML('-1/-1 mode: opponent creatures are abstract'), H('2-life mode declined (pump always better here)', ['K-jitte']), H('equip 2', ['K-jitte'])], EQ_ROLE + ['damage'], 'cast', ["U-cast-Umezawa's Jitte"])
+C("Commander's Plate", [H('+3/+3; protection from U, B, R: stops that share (NONGW_SHARE ~0.89) of targeted removal on T\'Challa', ['K-plate'], 'pod colours assumed from pods/seb_pod.yaml'), H('equip commander 3', ['K-plate']), H('equip 5', ['K-plate'])],
+  EQ_ROLE + ['protection'], 'cast; equipped to T\'Challa', ["U-cast-Commander's Plate"])
+C('Hulkbuster Armor', [H('base power 9 and flying', ['K-hulkbuster']), H('equip Hero 3 (T\'Challa, Captain America, Shuri, Storm are Heroes)', ['K-hulkbuster']), H('equip 6', ['K-hulkbuster'])], EQ_ROLE + ['evasion', 'big damage'], 'cast; equipped to T\'Challa', ['U-cast-Hulkbuster Armor'])
+C("Bilbo's Ring", [H("hexproof only on our turn (no opponent-turn shield) and can't be blocked", ['K-bilbo']), H('attacks alone: draw, lose 1', ['K-bilbo']), H('equip Halfling 1 (no Halflings)', ['K-bilbo']), H('equip 4', ['K-bilbo'])], EQ_ROLE + ['evasion', 'card draw'], 'cast', ["U-cast-Bilbo's Ring"])
+C('Forge Anew', [H('enters: an Equipment back from the graveyard', ['K-forge-anew']), H('instant-speed equip declined (no instant-speed use in the model)', ['K-forge-anew']), H('first equip each turn costs 0', ['K-forge-anew'])], ['equip engine', 'recursion'], 'cast', ['U-cast-Forge Anew'])
+C('Armored Skyhunter', [H('flying (kws)', ['K-skyhunter']), H('attacks: top 6, an Equipment onto the battlefield attached, rest to the bottom', ['K-skyhunter'])], ['carrier', 'equipment cheat'], 'cast; attacks', ['U-cast-Armored Skyhunter'])
+C('Captain America, Liberator', [H('enters: an Equipment of mana value 3 or less onto the battlefield', ['K-captain']), H('attacks: a 1/1 Soldier per Equipment attached', ['K-captain'])], ['tutor', 'carrier'], 'cast', ['U-cast-Captain America, Liberator'])
+C('Shuri, the Black Panther', [H('lifelink (card keyword; lifelink gains handled in hit via link)', ['K-shuri'], 'lifelink life gain only when she connects'), H('attacks: draw with 3+ artifacts; 6+: our creatures +2/+2', ['K-shuri'])], ['carrier', 'card draw'], 'cast', ['U-cast-Shuri, the Black Panther'])
+C('Ironsoul Enforcer', [H('it or the commander attacking alone: an artifact back from the graveyard', ['K-ironsoul'])], ['recursion'], 'cast', ['U-cast-Ironsoul Enforcer'])
+C('Storm, Queen of Wakanda', [H('flying', ['K-storm']), H('attacks with another attacker: it gains flying and +X/+0', ['K-storm']), ML('damages flying creatures that attack us: ' + NOCOMBAT)], ['pump', 'carrier'], 'cast', ['U-cast-Storm, Queen of Wakanda'])
+C('Bast, Panther Goddess', [ML('reach: ' + NOCOMBAT, '', ['K-bast']), H("can't attack with fewer than three creatures", ['K-bast']), H('whenever we attack: +X/+X to the lead', ['K-bast'])], ['pump'], 'cast', ['U-cast-Bast, Panther Goddess'])
+C('Sram, Senior Edificer', [H('cast an Aura, Equipment or Vehicle: draw', ['K-sram'])], ['card draw'], 'cast early', ['U-cast-Sram, Senior Edificer'])
+C('Ardenn, Intrepid Archaeologist', [H('free attaching each combat (equip cost 0)', ['K-ardenn']), IN('Partner: only matters in deck construction; Ardenn is in the 99, not a second commander')], ['equip engine'], 'cast', ['U-cast-Ardenn, Intrepid Archaeologist'])
+C('Mother of Runes', [H('commander shield 70% when untapped and not summoning sick (protection from the removal colour)', ['K-mother'], 'opponent-model share')], ['protection'], 'cast', ['U-cast-Mother of Runes'])
+C('Giver of Runes', [H('commander shield 70% (another creature: T\'Challa)', ['K-giver'], 'opponent-model share')], ['protection'], 'cast', ['U-cast-Giver of Runes'])
+C('Kuldotha Forgemaster', [H('T, sacrifice three artifacts: an artifact onto the battlefield', ['K-forgemaster'])], ['tutor'], 'cast', ['U-cast-Kuldotha Forgemaster'])
+C("Shuri's Fabricator", [H('two tapped Vibranium', ['K-fabricator']), H('{6},T: an artifact back from the graveyard', ['K-fabricator'])], ['mana', 'recursion'], 'cast', ["U-cast-Shuri's Fabricator"])
+C('Chrome Mox', [H('imprint a nonartifact nonland card', ['K-chrome']), H('taps for the imprinted colours', ['K-chrome'])], ROCK, 'cast with a spare nonartifact card', ['U-cast-Chrome Mox'])
+C('Three Visits', [H('a Forest card onto the battlefield untapped', ['K-three-visits'])], ['ramp'], 'cast early', ['U-cast-Three Visits'])
+C('Path to Exile', [[H('exile an opponent threat (core.interact)', ['K-path']), ML('its controller fetches a basic land: opponent mana is not modelled')]], ['interaction'], 'held', ['K-path'])
+C('Beast Within', [H('destroy a threat; its controller gets a 3/3 (one more blocker)', ['K-beast-within'])], ['interaction'], 'held', ['K-beast-within'])
+C('Force of Vigor', [H('pitch a green card only on an opponent\'s turn (core.interact runs there)', ['K-vigor-pitch']), H('destroy up to two artifacts/enchantments = one abstract answer', ['K-vigor-pitch'], 'opponent permanents abstract')], ['interaction'], 'held', ['K-vigor-pitch'])
+C('Search for Glory', [[H('a snow, legendary or Saga card to hand (base.do_tutor alternatives)', ['K-search-glory']), IN('life for each {S} spent: no snow mana sources in the pool')]], ['tutor'], 'cast', ['U-cast-Search for Glory'])
+C("Summoner's Pact", [H('a green creature to hand, free', ['K-pact', 'K-pact-paid']), H('next upkeep pay {2}{G}{G} or lose the game', ['K-pact', 'K-pact-paid'])], ['tutor'], 'cast only with 5+ lands', ["U-cast-Summoner's Pact"])
+C('Reprieve', [H('the wipe / removal goes back to hand: recast two turns later', ['K-reprieve-wipe']), H('draw a card', ['K-reprieve-wipe'])], PROT, 'held', ['K-reprieve-wipe'])
+C('Clever Concealment', [H('convoke declined; paid with mana', ['K-concealment']), H('any number of our nonland permanents phase out: survive a wipe', ['K-concealment'])], PROT, 'held', ['K-concealment'])
+C('Inscription of Abundance', [H('kicker declined', ['K-inscription']), H('choose one', ['K-inscription']), H('two +1/+1 counters in combat', ['K-inscription']), H('life mode declined', ['K-inscription']), ML('fight mode: opponent creatures are abstract')], ['pump'], 'held for combat', ['K-inscription'])
+C("Avacyn's Pilgrim", [H('{T}: Add {W}', ['K-pilgrim'])], ROCK, 'cast early', ["U-cast-Avacyn's Pilgrim"])
+C('Exotic Orchard', [H('colours an opponent land could make (pod: W)', ['K-orchard'])], LAND_ROLE, PILOT_LAND, ['U-land-Exotic Orchard'])
+C('Ranger-Captain of Eos', [H('enters: a creature of mana value 1 or less to hand', ['K-ranger']), H('sacrifice: opponents can\'t cast noncreature spells this turn (kill-turn silence)', ['K-ranger-silence'])], ['tutor', 'silence'], 'cast', ['U-cast-Ranger-Captain of Eos'])
+C('Aetherflux Reservoir', [H('gain life per spell cast this turn', ['K-reservoir']), H('pay 50: 50 damage (held back before turn 6)', ['K-reservoir'])], ['finisher'], 'cast', ['U-cast-Aetherflux Reservoir'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)

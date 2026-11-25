@@ -25,18 +25,21 @@ def eqinfo(n):
     if n in _EQ: return _EQ[n]
     t = card(n)['text'] or ''; L = t.lower()
     m = re.search(r'equipped creature gets \+(\d+)/[+-](\d+)', L); pw = EQP.get(n, int(m.group(1)) if m else 0)
-    sc = None; m = re.search(r'equipped creature gets \+(\d+)/\+\d+ for each ([a-z ]+?)(?: you control| attached|\.)', L)
+    sc = None; m = re.search(r'equipped creature gets \+(\d+)/\+\d+ for each ([a-z /]+?)( you control| attached|\.)', L)
     if m:
-        k = m.group(2); sc = (int(m.group(1)), 'artifact' if 'artifact' in k else 'land' if 'land' in k else 'equipment' if 'equipment' in k else 'creature' if 'creature' in k else 'color' if 'color' in k else None)
+        k = m.group(2); sc = (int(m.group(1)), 'artench' if 'enchantment' in k and 'artifact' in k else 'artifact' if 'artifact' in k else 'land' if 'land' in k else
+                              ('equipment' if 'attached' in m.group(3) else 'equipment_all') if 'equipment' in k else 'creature' if 'creature' in k else 'color' if 'color' in k else None)
         if sc[1] and n not in EQP: pw = 0
         if n == "Conqueror's Flail": sc = None
     body = ' '.join(x for x in re.split(r'\.|\n', L.split('equip {')[0]) if 'equipped creature' in x)       # only what the Equipment gives its wearer
     kw = {k for k in ('double strike', 'trample', 'flying', 'infect', 'indestructible', 'hexproof', 'shroud', 'haste') if re.search(r'(has|have|and|,) [^.]*' + k, body)}
     if re.search(r"equipped creature[^.]*can't be blocked", L): kw.add('unblockable')
     if 'loses flying' in L: kw.discard('flying')
-    ec = [int(x) for x in re.findall(r'equip \{(\d+)\}', L)]
+    ec = [int(x) + len(re.findall(r'\{[wubrg]\}', y)) for x, y in re.findall(r'(?<!equip commander )(?<!equip hero )(?<!equip legendary creature )(?<!equip halfling )equip \{(\d+)\}((?:\{[wubrg]\})*)', L)]
     auto = bool(re.search(r'when (this equipment|' + re.escape(n.lower()) + r') enters[^.]*attach it to target (legendary )?creature you control', L))
-    _EQ[n] = dict(p=pw, sc=sc, kw=kw, cost=(min(ec) if ec else 2), leg=(3 if n == 'Blackblade Reforged' else None), auto=auto, germ='living weapon' in L)
+    sub = {}                                                                 # restricted equip costs: Equip legendary creature {3}, Equip commander {3}, Equip Hero {3}, Equip Halfling {1}
+    for kind, x in re.findall(r'equip (legendary creature|commander|hero|halfling) \{(\d+)\}', L): sub[kind] = int(x)
+    _EQ[n] = dict(p=pw, sc=sc, kw=kw, cost=(min(ec) if ec else 2), leg=sub.get('legendary creature'), sub=sub, auto=auto, germ='living weapon' in L)
     return _EQ[n]
 def is_eq(c): return 'Equipment' in card(c)['type']
 def is_art(c): return 'Artifact' in card(c)['type']
@@ -56,6 +59,7 @@ class Wakanda(Base):
         g.stats['vibranium'] += n
     def n_art(s, g): return sum(1 for p in g.bf if 'artifact' in p.tags or (not p.token and is_art(p.name)))
     def trig_n(s, g, car): return 2 if car is not None and car.name == 'Cloud, Midgar Mercenary' and s.on_carrier(g, car) else 1
+    def on_cmd(s, g, e): a = g.att.get(id(e)); return a is not None and a in g.bf and a.name == g.cmd
     def attached(s, g, e): return g.att.get(id(e)) in g.bf
     def equips(s, g): return [p for p in g.bf if not p.token and is_eq(p.name)]
     def on_carrier(s, g, car): return [e for e in s.equips(g) if g.att.get(id(e)) is car and car in g.bf]
@@ -78,11 +82,13 @@ class Wakanda(Base):
         if any(e.name == 'Colossus Hammer' for e in s.on_carrier(g, p)): k.discard('flying')
         return k | (p.tags & {'flying', 'unblockable', 'double strike'})
     def power(s, g, p):
-        v = p.p + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0)
+        base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) else p.p
+        v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0) + (2 if getattr(g, 'shuri_pump', -1) == g.T else 0)
         for e in s.on_carrier(g, p):
             i = eqinfo(e.name); v += i['p']
             if i['sc'] and i['sc'][1]:
-                n = {'artifact': s.n_art(g), 'land': g.n_lands(), 'equipment': len(s.on_carrier(g, p)), 'creature': g.count(g.is_cre_perm), 'color': 2}[i['sc'][1]]
+                n = {'artifact': s.n_art(g), 'artench': s.n_art(g) + sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'] and 'Artifact' not in card(q.name)['type']),
+                     'land': g.n_lands(), 'equipment': len(s.on_carrier(g, p)), 'equipment_all': len(s.equips(g)), 'creature': g.count(g.is_cre_perm), 'color': 2}[i['sc'][1]]
                 v += i['sc'][0] * n
         return max(0, v)
     def attach(s, g, e, car):
@@ -95,9 +101,14 @@ class Wakanda(Base):
     def equip_cost(s, g, e, car):
         if s.free_equip(g): return 0
         i = eqinfo(e.name); off = 1 if g.on('Auriok Steelshaper') else 0
-        if i['leg'] and not car.token and 'Legendary' in card(car.name)['type']: return max(0, i['leg'] - off)
-        if e.name == 'Blackblade Reforged': return 7 - off
-        return max(0, i['cost'] - off)
+        best = i['cost']
+        sub = i.get('sub', {})
+        if 'legendary creature' in sub and s.legendary(car): best = min(best, sub['legendary creature'])
+        if 'commander' in sub and car.name == g.cmd: best = min(best, sub['commander'])
+        if 'hero' in sub and not car.token and 'Hero' in card(car.name)['type']: best = min(best, sub['hero'])
+        if 'halfling' in sub and not car.token and 'Halfling' in card(car.name)['type']: best = min(best, sub['halfling'])
+        if g.on('Forge Anew') and getattr(g, 'anew_T', -1) != g.T: best = 0                   # the first equip each turn is free
+        return max(0, best - off)
     # ---------------- mana: Vibranium pays for artifacts and abilities only ----------------
     def _lock(s, g): v = [p for p in g.bf if 'vib' in p.tags and not p.tapped]; [setattr(p, 'tapped', True) for p in v]; return v
     def can(s, g, cost, extra=0, art=True):
@@ -141,11 +152,11 @@ class Wakanda(Base):
                     if a and u['mv'] >= 4:
                         t = next((p for p in g.bf if p.name == CMDR), None)
                         if t: t.ctr += 2; g.stats['tchalla_counters'] += 2
-                    if is_eq(c) and g.on('Sram, Senior Edificer'): g.draw(1)
+                    if (is_eq(c) or 'Aura' in u['type'] or 'Vehicle' in u['type']) and g.on('Sram, Senior Edificer'): g.draw(1)
                     s.resolve(g, c); cast = True; break
             if not cast: break
             s.land_drops(g)
-        s.abilities(g); s.tez_untap(g); s.equip_pass(g); s.beam(g); s.saga_construct(g); s.spare(g); s.canopy(g)
+        s.abilities(g); s.tez_untap(g); s.equip_pass(g); s.beam(g); s.saga_construct(g); s.spare(g); s.fabricate(g); s.canopy(g)
     def eq_pick(s, g, limit=99, pool=None):
         pool = g.lib if pool is None else pool; car = s.carrier(g); have = {e.name for e in s.equips(g)} | set(g.hand)
         if GENJI_FIRST and 'Genji Glove' in pool and limit >= 5 and 'Genji Glove' not in have: return 'Genji Glove'   # the only extra-combat card: every tutor gets it first
@@ -243,6 +254,14 @@ class Wakanda(Base):
             if e: g.lib.remove(e); g.hand.append(e); g.tez_loy -= 3; g.tez_used = g.T; g.stats['tez_minus3'] += 1
         if n == "Urza's Saga": g.saga[id(p)] = g.T
         if n == 'Weapons Vendor': g.draw(1)
+        if n == 'Captain America, Liberator':                                   # an Equipment of mana value 3 or less onto the battlefield
+            e = s.eq_pick(g, limit=3)
+            if e: g.lib.remove(e); pe = g.enter(e, sick=False); g.stats['tutored'] += 1
+        if n == "Swordsman's Steel": g.draw(len(s.equips(g)))                    # one card per Equipment we control (itself included)
+        if n == 'Forge Anew':
+            eq = [c for c in g.gy if is_eq(c)]
+            if eq:
+                best = max(eq, key=lambda c: card(c)['mv']); g.gy.remove(best); g.enter(best, sick=False); g.stats['forge_anew'] += 1
         if n == 'Kor Outfitter':
             car = s.carrier(g); loose = [e for e in s.equips(g) if car and g.att.get(id(e)) is not car]
             if loose: s.attach(g, max(loose, key=lambda e: s.equip_cost(g, e, car)), car)
@@ -299,7 +318,9 @@ class Wakanda(Base):
             if movers and c > 0 and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf): movers.pop().tapped = True; s.attach(g, e, car); g.stats['equips'] += 1; continue
             if vendor and c > 1 and s.can(g, '{1}'): vendor = False; s.spend(g, '{1}'); s.attach(g, e, car); g.stats['equips'] += 1; continue
             if eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and c > 3: continue        # the Germ keeps swinging on its own
-            if s.can(g, s.gen(c)): s.spend(g, s.gen(c)); s.attach(g, e, car); g.stats['equips'] += 1
+            if s.can(g, s.gen(c)):
+                if g.on('Forge Anew') and getattr(g, 'anew_T', -1) != g.T: g.anew_T = g.T
+                s.spend(g, s.gen(c)); s.attach(g, e, car); g.stats['equips'] += 1
     def beam(s, g):
         if 'Federation Resupply' not in g.gy or not s.can(g, '{3}{W}', art=False): return
         back = next((p for p in g.bf if not p.token and p.name in ('Stoneforge Mystic', 'Cloud, Midgar Mercenary', 'Birds of Paradise') and p.name != g.cmd), None)
@@ -316,6 +337,11 @@ class Wakanda(Base):
         for p in [p for p in g.bf if p.name == "Urza's Saga" and not p.tapped and g.T - g.saga.get(id(p), g.T) >= 1]:   # chapter II onward
             if s.can(g, '{2}'):
                 s.spend(g, '{2}'); p.tapped = True; g.enter('Construct', token=True, p=0, t=0, tags=('creature', 'artifact', 'construct')); g.stats['construct'] += 1
+    def fabricate(s, g):
+        f = next((p for p in g.bf if p.name == "Shuri's Fabricator" and not p.tapped), None)
+        art = [c for c in g.gy if is_art(c) and not g.is_land(c)]
+        if f and art and g.avail() >= 7 and s.can(g, '{6}'):
+            best = max(art, key=lambda c: (is_eq(c), card(c)['mv'])); s.spend(g, '{6}'); f.tapped = True; g.gy.remove(best); g.enter(best); g.stats['fabricate'] += 1
     def canopy(s, g):
         h = next((p for p in g.bf if p.name == 'Horizon Canopy' and not p.tapped), None)
         if h and g.n_lands() >= 7 and s.can(g, '{1}', art=False):
@@ -333,7 +359,9 @@ class Wakanda(Base):
             if g.mylife - (g.ring + 1) > 8: g.ring += 1; g.draw(g.ring); g.stats['ring_draw'] += g.ring     # tap: a burden counter, then draw one per counter (stop before it kills us)
         if g.on("Inventors' Fair") and s.n_art(g) >= 3: g.gain_life(1)
         g.lib_pending = g.on('Sylvan Library')
-        if getattr(g, 'pact', 0) == g.T: g.pact = 0; s.spend(g, '{2}{G}{G}', art=False)      # Summoner's Pact comes due
+        if getattr(g, 'pact', 0) == g.T:                                            # Summoner's Pact comes due: pay or lose
+            g.pact = 0
+            if not s.spend(g, '{2}{G}{G}', art=False): g.mylife = 0; g.stats['pact_lost'] += 1
         if g.T >= 4: g.chip += 3 if g.prof['block'] else 0                       # (diagnostic only) the table chips at us from turn 4 - our death is the measured clock
         g.att = {k: v for k, v in g.att.items() if v in g.bf}
     def draw_step_extra(s, g):
@@ -370,6 +398,7 @@ class Wakanda(Base):
     def cmd_shield(s, g):
         car = next((p for p in g.bf if p.name == g.cmd), None)
         if not car: return False
+        if any(e.name == "Commander's Plate" for e in s.on_carrier(g, car)) and g.rng.random() < core.NONGW_SHARE: g.stats['plate_saved'] += 1; return True
         if any(p.name in ('Mother of Runes', 'Giver of Runes') and not p.sick for p in g.bf) and g.rng.random() < .7: return True
         return 'indestructible' in s.kws(g, car) and g.rng.random() < .5          # destroy effects miss; exile, bounce and edicts do not
     def engine_target(s, g):
@@ -410,6 +439,36 @@ class Wakanda(Base):
         g.lost_turn[k] += dmg
         if link: g.gain_life(dmg)
         return True
+    def attack_triggers(s, g, atk, lead):
+        for p in list(atk):
+            if p.token: continue
+            n = p.name
+            if n == 'Armored Skyhunter':                                     # top 6: an Equipment onto the battlefield, attached; rest to the bottom
+                top = g.lib[:6]; g.lib = g.lib[6:]; e = s.eq_pick(g, pool=[c for c in top if is_eq(c)])
+                if e:
+                    top.remove(e); pe = g.enter(e, sick=False); s.attach(g, pe, s.carrier(g) or p); g.stats['skyhunter'] += 1
+                g.rng.shuffle(top); g.lib.extend(top)
+            if n == 'Shuri, the Black Panther':
+                if s.n_art(g) >= 3: g.draw(1); g.stats['shuri_draw'] += 1
+                if s.n_art(g) >= 6: g.shuri_pump = g.T
+            if n == 'Captain America, Liberator':
+                for _ in range(len(s.on_carrier(g, p))): g.make((1, 1, ('Soldier',)))
+        if len(atk) == 1:                                                     # attacks alone
+            a = atk[0]
+            if any(e.name == "Bilbo's Ring" for e in s.on_carrier(g, a)): g.draw(1); g.lose_life(1, 'bilbo')
+            if g.on('Ironsoul Enforcer') and (a.name == 'Ironsoul Enforcer' or a.name == g.cmd):
+                art = [c for c in g.gy if is_art(c) and not g.is_land(c)]
+                if art:
+                    best = max(art, key=lambda c: (is_eq(c), card(c)['mv'])); g.gy.remove(best); g.enter(best); g.stats['ironsoul'] += 1
+        j = next((e for e in s.on_carrier(g, lead) if e.name == "Umezawa's Jitte"), None)
+        if j and getattr(g, 'jitte', 0): lead.tmp += 2 * g.jitte; g.stats['jitte_pump'] += g.jitte; g.jitte = 0      # spend every counter: +2/+2 each
+    def damage_triggers(s, g, p):
+        """Combat damage to a player by p: Sword of Fire and Ice, Umezawa's Jitte (Cloud doubles them)."""
+        n = s.trig_n(g, p)
+        for e in s.on_carrier(g, p):
+            if e.name == 'Sword of Fire and Ice':
+                for _ in range(n): g.damage(2); g.draw(1); g.stats['sofi'] += 1
+            if e.name == "Umezawa's Jitte": g.jitte = getattr(g, 'jitte', 0) + 2 * n
     def one_combat(s, g, car, first):
         atk = [p for p in s.attackers(g) if p is car or s.power(g, p) >= 2 and p.name not in DORKS]
         if g.on('Bast, Panther Goddess') and g.count(g.is_cre_perm) < 3: atk = [p for p in atk if p.name != 'Bast, Panther Goddess']
@@ -418,6 +477,7 @@ class Wakanda(Base):
             if not any(e.name == 'Batterskull' for e in s.on_carrier(g, p)): p.tapped = True
         lead = car if car in atk else max(atk, key=lambda p: s.power(g, p))
         if lead.name == CMDR: s.vib(g, 1)
+        s.attack_triggers(g, atk, lead)
         bonus = 0
         if g.on('Bast, Panther Goddess'): bonus += g.count(g.is_cre_perm)
         storm = next((p for p in atk if p.name == 'Storm, Queen of Wakanda' and p is not lead), None)
@@ -446,7 +506,9 @@ class Wakanda(Base):
             dmg = pw * (2 if ds else 1)
             if 'trample' in k and not (k & {'flying', 'unblockable'}) and g.blockers() and g.rng.random() < 0.5: dmg = max(0, dmg - 3 * (2 if ds else 1) + (3 if ds else 0))   # a chump soaks ~3
             link = any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, lead)) or 'lifelink' in lead.tags
-            if s.hit(g, dmg, cmd, inf, link, who=lead) and any(e.name == 'Vibranium Strike Gauntlets' for e in s.on_carrier(g, lead)): g.draw(s.trig_n(g, lead))
+            if s.hit(g, dmg, cmd, inf, link, who=lead):
+                if any(e.name == 'Vibranium Strike Gauntlets' for e in s.on_carrier(g, lead)): g.draw(s.trig_n(g, lead))
+                s.damage_triggers(g, lead)
         others = [p for p in atk if p is not lead]
         kblock = max(0, g.blockers() - (1 if blocked else 0))
         ground = sorted([p for p in others if not (s.kws(g, p) & {'flying', 'unblockable', 'trample'})], key=lambda p: s.power(g, p), reverse=True)
