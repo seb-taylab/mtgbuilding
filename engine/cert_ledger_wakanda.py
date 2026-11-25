@@ -223,6 +223,16 @@ C('Three Dreams', [H('up to three Auras with different names to hand', ['A2-thre
 C('Danitha Capashen, Paragon', [ML('first strike, vigilance: ' + NOCOMBAT + '; lifelink handled when she connects', '', ['A2-danitha']), H('Aura and Equipment spells cost 1 less', ['A2-danitha'])], ['cost reduction', 'body'], 'cast early', ['U-cast-Danitha Capashen, Paragon'])
 C('Kor Spiritdancer', [H('+2/+2 per Aura attached', ['A2-spiritdancer']), H('casting an Aura: may draw', ['A2-spiritdancer'])], ['card draw', 'backup carrier'], 'cast early', ['U-cast-Kor Spiritdancer'])
 
+C('Sarinth Steelseeker', [H('an artifact enters (Vibranium tokens too): top card - a land to hand, else bin it if uncastable soon', ['B-steelseeker', 'B-steelseeker-nonland'])], ['card advantage (lands)'], 'cast early', ['U-cast-Sarinth Steelseeker'])
+C('Yotian Dissident', [H('an artifact enters: +1/+1 counter on the carrier', ['B-dissident'])], ['damage (Vibranium count)'], 'cast early', ['U-cast-Yotian Dissident'])
+C("Sensei's Divining Top", [H('{1} each turn with spare mana: best of the top three on top', ['B-top']), H('pilot declines the {T} draw (it puts Top back on the library; the reorder is the use here)', ['B-top'], 'reopen if a free-recast synergy is added')], ['card selection'], 'cast early; used each turn with spare mana', ["U-cast-Sensei's Divining Top"])
+C('The Ten Rings', [H('maximum hand size ten', ['B-ten-rings']), H('end step: draw up to ten', ['B-ten-rings'])], ['card draw'], 'cast when 8 mana', ['U-cast-The Ten Rings'])
+C('Cosmic Cube', [ML('ward 2: no opponent removal aimed at our artifacts is modelled', '', ['B-cube']), H('whenever we attack: cast a spell from the top six (mana value <= biggest attacker power) free; rest to the bottom', ['B-cube', 'B-cube-power-limit'])], ['card advantage', 'free spells'], 'cast', ['U-cast-Cosmic Cube'])
+C('Portal to Phyrexia', [H('enters: each opponent sacrifices three creatures (abstract: three fewer blockers + table answer)', ['B-portal'], 'opponent creatures abstract'),
+   [H('upkeep: a creature card from our graveyard back', ['B-portal']), ML("opponents' graveyards are abstract - only our graveyard is used")]], ['control', 'recursion'], 'cast at 9 mana', ['U-cast-Portal to Phyrexia'])
+C('Open the Vaults', [[H('all artifact and enchantment cards from our graveyard back (Auras only with a creature)', ['B-vaults', 'B-vaults-pilot']), ML("opponents' graveyards return their artifacts and enchantments too - opponent permanents are abstract, so that gift is not charged")]], ['recursion'], 'cast with 3+ artifacts/enchantments in our graveyard', ['B-vaults-pilot'])
+C("Akroma's Memorial", [[H('flying, trample, haste for our creatures', ['B-memorial']), ML('first strike, vigilance: ' + NOCOMBAT), H('protection from black and red: saves the B/R share (BR_SHARE ~0.78) of targeted removal on T\'Challa', ['B-memorial'], 'pod colours assumed')]], ['evasion', 'haste', 'protection'], 'cast at 7 mana', ["U-cast-Akroma's Memorial"])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)

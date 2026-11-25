@@ -719,3 +719,48 @@ def _():   # +2/+2 per Aura attached; casting an Aura draws
 def _(): g = W(T=6); M().resolve(g, 'Rancor'); return 'Rancor' in g.hand
 for _n in ['All That Glitters', 'Rancor', 'Ethereal Armor', 'Idyllic Tutor', 'Three Dreams', 'Danitha Capashen, Paragon', 'Kor Spiritdancer']:
     REG['U-cast-' + _n] = _usage_cast(_n, (lambda g: tchalla(g)) if _n in ('All That Glitters', 'Rancor', 'Ethereal Armor') else None)
+
+# ================================================================== Seb's suggestions (26 Nov)
+@fx('B-steelseeker')
+def _():   # an artifact enters (a Vibranium token counts): top card a land -> hand
+    g = W(T=6, lib=['Plains', 'Genji Glove']); perm(g, 'Sarinth Steelseeker'); M().vib(g); return g.hand == ['Plains'] and g.lib == ['Genji Glove']
+@fx('B-steelseeker-nonland')
+def _(): g = W(T=6, lib=['Sol Ring', 'Plains']); perm(g, 'Sarinth Steelseeker'); M().vib(g); return g.hand == [] and g.lib[0] == 'Sol Ring'
+@fx('B-dissident')
+def _():   # an artifact enters: +1/+1 counter on a creature (the carrier)
+    g = W(T=6); t = tchalla(g); c0 = t.ctr; perm(g, 'Yotian Dissident'); M().vib(g); g.enter('Sol Ring', sick=False); return t.ctr == c0 + 2
+@fx('B-top')
+def _():   # {1}: the best of the top three on top (a land when short of lands)
+    g = W(T=3, lib=['Genji Glove', 'Colossus Hammer', 'Plains', 'Forest']); perm(g, "Sensei's Divining Top"); land(g, 'Plains'); land(g, 'Forest')
+    M().top(g); return g.lib[0] == 'Plains' and set(g.lib[:3]) == {'Genji Glove', 'Colossus Hammer', 'Plains'}
+@fx('B-ten-rings')
+def _():   # end step: draw up to ten; maximum hand size ten
+    g = W(T=7, lib=['Plains'] * 20, hand=['Forest'] * 3); perm(g, 'The Ten Rings'); M().end_step(g); n = len(g.hand); g.hand += ['Forest'] * 2; g.cleanup()
+    return n == 10 and len(g.hand) == 10
+@fx('B-cube')
+def _():   # whenever we attack: a spell from the top six with mana value <= biggest attacker's power, free; rest to the bottom
+    g = W(T=7, lib=['Plains', 'Genji Glove', 'Colossus Hammer', 'Forest', 'Plains', 'Forest', 'Savannah']); t = tchalla(g); t.ctr = 3; perm(g, 'Cosmic Cube')
+    M().attack_triggers(g, [t], t); return g.on('Genji Glove') and g.lib[0] == 'Savannah'
+@fx('B-cube-power-limit')
+def _(): g = W(T=7, lib=['Genji Glove', 'Plains', 'Plains', 'Plains', 'Plains', 'Plains']); t = tchalla(g); perm(g, 'Cosmic Cube'); M().attack_triggers(g, [t], t); return not g.on('Genji Glove')
+@fx('B-portal')
+def _():   # enters: each opponent sacrifices three creatures (blockers gone); upkeep: a creature from our graveyard back
+    g = W(T=9, mode='arch'); b0 = g.blockers(); g.enter('Portal to Phyrexia', sick=False); g.gy = ['Stoneforge Mystic']; M().upkeep(g)
+    return g.blockers() == max(0, b0 - 3) and g.on('Stoneforge Mystic')
+@fx('B-vaults')
+def _():   # artifacts and enchantments from our graveyard back; Auras only with a creature to enchant
+    g = W(T=7); g.gy = ['Colossus Hammer', 'Sylvan Library', 'Rancor', 'Plains']; M().resolve(g, 'Open the Vaults')
+    return g.on('Colossus Hammer') and g.on('Sylvan Library') and 'Rancor' in g.gy and 'Plains' in g.gy
+@fx('B-vaults-pilot')
+def _(): g = W(T=7, hand=['Open the Vaults']); g.gy = ['Colossus Hammer', 'Genji Glove', 'Sylvan Library']; tchalla(g); [land(g, 'Plains') for _ in range(6)]; M().main(g); return g.on('Genji Glove')
+@fx('B-memorial')
+def _():   # our creatures: flying, trample, haste (first strike/vigilance: no blocks modelled); protection from black and red saves that share of removal
+    g = W(T=7); t = tchalla(g, sick=True); perm(g, "Akroma's Memorial"); k = M().kws(g, t); h = 0
+    for sd in range(300): g.rng.seed(sd); h += M().cmd_shield(g)
+    return {'flying', 'trample', 'haste'} <= k and 190 < h < 280
+for _n in ['Sarinth Steelseeker', 'Yotian Dissident', "Sensei's Divining Top", 'The Ten Rings', 'Cosmic Cube', 'Portal to Phyrexia', "Akroma's Memorial"]:
+    REG['U-cast-' + _n] = _usage_cast(_n)
+REG['U-cast-Open the Vaults'] = REG['B-vaults-pilot']
+def _big(g): tchalla(g); [land(g, 'Plains') for _ in range(2)]
+REG['U-cast-The Ten Rings'] = _usage_cast('The Ten Rings', _big)
+REG['U-cast-Portal to Phyrexia'] = _usage_cast('Portal to Phyrexia', _big)

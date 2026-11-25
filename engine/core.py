@@ -517,7 +517,7 @@ class Game:
         The pilot pitches spare lands once 5 are in play, otherwise the most expensive spells; a deck module can choose instead (discard_pick)."""
         if HANDMAX == 0: return
         if any(not p.token and re.search(r'no maximum hand size', s.text(p.name), re.I) for p in s.bf): return
-        mx = max(0, 7 - 3 * sum(1 for c in s.gy if re.search(r'maximum hand size is reduced by three', s.text(c), re.I)))
+        mx = max(0, (10 if any(not p.token and re.search(r'Your maximum hand size is ten', s.text(p.name)) for p in s.bf) else 7) - 3 * sum(1 for c in s.gy if re.search(r'maximum hand size is reduced by three', s.text(c), re.I)))
         while len(s.hand) > mx:
             pick = getattr(s.mod, 'discard_pick', None)
             c = pick(s) if pick else None
@@ -708,6 +708,7 @@ def gift(n):
     m = GIFT.search(re.sub(r'\([^)]*\)', '', card(n)['text'] or '')); return m.group(0) if m else None
 
 NONGW_SHARE = float(os.environ.get('NONGWSHARE', str((1 + 1 + 2 / 3) / 3)))   # share of the pod's targeted removal that is blue, black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)
+BR_SHARE = float(os.environ.get('BRSHARE', str((1 + 1 + 1 / 3) / 3)))   # share of targeted removal that is black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)
 UB_SHARE = float(os.environ.get('UBSHARE', str(2 / 3)))   # share of opponents' removal that is blue or black (Sephiroth B, Y'shtola WUB, Krenko R)
 REPEAT = float(os.environ.get('REPEAT', '0'))   # diagnostic: chance per opponent round that the commander is answered again (on top of the pod profile)
 WORD_N = {'two': 2, 'three': 3, 'four': 4, 'five': 5}

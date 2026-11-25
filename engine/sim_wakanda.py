@@ -60,7 +60,17 @@ class Wakanda(Base):
     def vib(s, g, n=1):
         for _ in range(n):
             p = g.enter('Vibranium', token=True, sick=False, tags=('artifact', 'src', 'vib', 'indestructible')); p.tapped = True
+            s.artifact_entered(g)
         g.stats['vibranium'] += n
+    def artifact_entered(s, g):
+        for p in [p for p in g.bf if not p.token and p.name in ('Sarinth Steelseeker', 'Yotian Dissident')]:
+            if p.name == 'Sarinth Steelseeker' and g.lib:                       # top card: a land to hand, else maybe to the graveyard
+                top = g.lib[0]
+                if g.is_land(top): g.lib.pop(0); g.hand.append(top); g.stats['steelseeker_land'] += 1
+                elif card(top)['mv'] > g.n_lands() + 3: g.lib.pop(0); g.gy.append(top)
+            if p.name == 'Yotian Dissident':
+                t = s.carrier(g) or next((q for q in g.bf if g.is_cre_perm(q)), None)
+                if t: t.ctr += 1; g.stats['dissident_ctr'] += 1
     def n_art(s, g): return sum(1 for p in g.bf if 'artifact' in p.tags or (not p.token and is_art(p.name)))
     def trig_n(s, g, car): return 2 if car is not None and car.name == 'Cloud, Midgar Mercenary' and s.on_carrier(g, car) else 1
     def on_cmd(s, g, e): a = g.att.get(id(e)); return a is not None and a in g.bf and a.name == g.cmd
@@ -99,6 +109,7 @@ class Wakanda(Base):
                 if a in kw: k.add(b)
         if s.aura_on(g, p, 'Super State'): k |= {'flying', 'first strike', 'trample', 'haste'}
         if s.aura_on(g, p, 'Rancor'): k.add('trample')
+        if g.on("Akroma's Memorial"): k |= {'flying', 'first strike', 'trample', 'haste'}
         if any(e.name == 'Colossus Hammer' for e in s.on_carrier(g, p)): k.discard('flying')
         return k | (p.tags & {'flying', 'unblockable', 'double strike'})
     def power(s, g, p):
@@ -147,6 +158,7 @@ class Wakanda(Base):
         if c in s.HOLD: return None
         if c == 'Super State': return 85 if s.aura_target(g) else None
         if c in CRE_AURAS: return CRE_AURAS[c] if s.aura_target(g) else None
+        if c == 'Open the Vaults': return 70 if sum(1 for x in g.gy if any(t in card(x)['type'] for t in ('Artifact', 'Enchantment'))) >= 3 else None
         if c == 'Vanquish the Horde': return 60 if (not g.on(g.cmd) and g.blockers() >= 2 and g.T >= 6) else None
         u = card(c); t = u['type']
         if c in ('Inscription of Abundance',): return None           # used at combat
@@ -185,7 +197,10 @@ class Wakanda(Base):
                     s.resolve(g, c); cast = True; break
             if not cast: break
             s.land_drops(g)
-        s.abilities(g); s.tez_untap(g); s.equip_pass(g); s.beam(g); s.saga_construct(g); s.spare(g); s.fabricate(g); s.canopy(g)
+        if g.on("Akroma's Memorial"):
+            for q in g.bf:
+                if g.is_cre_perm(q): q.sick = False
+        s.abilities(g); s.tez_untap(g); s.top(g); s.equip_pass(g); s.beam(g); s.saga_construct(g); s.spare(g); s.fabricate(g); s.canopy(g)
     def eq_pick(s, g, limit=99, pool=None):
         pool = g.lib if pool is None else pool; car = s.carrier(g); have = {e.name for e in s.equips(g)} | set(g.hand)
         if GENJI_FIRST and 'Genji Glove' in pool and limit >= 5 and 'Genji Glove' not in have: return 'Genji Glove'   # the only extra-combat card: every tutor gets it first
@@ -257,6 +272,15 @@ class Wakanda(Base):
                 if g.on('Kor Spiritdancer'): g.draw(1)
             else: g.hand.append(c)
             return
+        if c == 'Open the Vaults':                                             # all artifact and enchantment cards from our graveyard back (Auras need a creature)
+            back = [x for x in g.gy if any(t in card(x)['type'] for t in ('Artifact', 'Enchantment'))]
+            for x in back:
+                if 'Aura' in card(x)['type']:
+                    t = s.aura_target(g)
+                    if not t: continue
+                    g.gy.remove(x); s.put_aura(g, x, t)
+                else: g.gy.remove(x); g.enter(x)
+            g.gy.append(c); g.stats['vaults'] += 1; return
         if c == 'Idyllic Tutor':
             p = next((x for x in ('Super State', 'All That Glitters', 'Sylvan Library', 'Rancor') if x in g.lib and x not in g.hand and not g.on(x)), None)
             if p: g.lib.remove(p); g.hand.append(p); g.stats['tutored'] += 1
@@ -321,6 +345,9 @@ class Wakanda(Base):
             car = s.carrier(g); loose = [e for e in s.equips(g) if car and g.att.get(id(e)) is not car]
             if loose: s.attach(g, max(loose, key=lambda e: s.equip_cost(g, e, car)), car)
         if is_art(n) and g.on('Tezzeret, Cruel Captain') and n != 'Tezzeret, Cruel Captain': g.tez_loy += 1
+        if is_art(n) and not g.is_land(n): s.artifact_entered(g)
+        if n == 'Portal to Phyrexia':                                           # each opponent sacrifices three creatures
+            g.extra_blockers = max(-3, g.extra_blockers - 3); g.control_shot(n); g.stats['portal'] += 1
         if 'Job select' in (card(n)['text'] or ''):                         # Machinist's Arsenal: a 1/1 Hero token, then attach to it
             hero = g.enter('Hero', token=True, p=1, t=1, tags=('creature',)); s.attach(g, p, hero); g.stats['job_select'] += 1
             car = s.carrier(g)
@@ -404,6 +431,11 @@ class Wakanda(Base):
         art = [c for c in g.gy if is_art(c) and not g.is_land(c)]
         if f and art and g.avail() >= 7 and s.can(g, '{6}'):
             best = max(art, key=lambda c: (is_eq(c), card(c)['mv'])); s.spend(g, '{6}'); f.tapped = True; g.gy.remove(best); g.enter(best); g.stats['fabricate'] += 1
+    def top(s, g):
+        if not g.on("Sensei's Divining Top") or len(g.lib) < 3 or not s.can(g, '{1}'): return
+        s.spend(g, '{1}'); three = g.lib[:3]; nl = g.n_lands() + sum(1 for h in g.hand if g.is_land(h))
+        val = lambda c: (5 if g.is_land(c) and nl < 5 else -3 if g.is_land(c) else 0) + (4 if c == 'Genji Glove' else 0) + (3 if c == 'Super State' else 0) + (2 if is_eq(c) else 0) - (2 if card(c)['mv'] > g.n_lands() + 2 else 0)
+        g.lib[:3] = sorted(three, key=val, reverse=True); g.stats['top_used'] += 1
     def canopy(s, g):
         h = next((p for p in g.bf if p.name == 'Horizon Canopy' and not p.tapped), None)
         if h and g.n_lands() >= 7 and s.can(g, '{1}', art=False):
@@ -420,6 +452,9 @@ class Wakanda(Base):
             g.lose_life(g.ring, 'ring')                                # upkeep: lose 1 life per burden counter
             if g.mylife - (g.ring + 1) > 8: g.ring += 1; g.draw(g.ring); g.stats['ring_draw'] += g.ring     # tap: a burden counter, then draw one per counter (stop before it kills us)
         if g.on("Inventors' Fair") and s.n_art(g) >= 3: g.gain_life(1)
+        if g.on('Portal to Phyrexia'):
+            cre = [c for c in g.gy if g.is_cre(c)]
+            if cre: c = max(cre, key=lambda c: card(c)['mv']); g.gy.remove(c); g.enter(c); g.stats['portal_reanimate'] += 1
         g.lib_pending = g.on('Sylvan Library')
         if getattr(g, 'pact', 0) == g.T:                                            # Summoner's Pact comes due: pay or lose
             g.pact = 0
@@ -441,6 +476,9 @@ class Wakanda(Base):
         if keep: g.lose_life(4, 'library'); g.stats['library_paid'] += 1
         g.stats['library_used'] += 1
     def end_step(s, g):
+        if g.on('The Ten Rings') and len(g.hand) < 10: n = min(10 - len(g.hand), max(0, len(g.lib) - 2)); g.draw(n); g.stats['ten_rings'] += n
+        s._end_step(g)
+    def _end_step(s, g):
         if g.on('Chimil, the Inner Sun'):
             ex = []
             while g.lib:
@@ -461,6 +499,7 @@ class Wakanda(Base):
         car = next((p for p in g.bf if p.name == g.cmd), None)
         if not car: return False
         if any(e.name == "Commander's Plate" for e in s.on_carrier(g, car)) and g.rng.random() < core.NONGW_SHARE: g.stats['plate_saved'] += 1; return True
+        if g.on("Akroma's Memorial") and g.rng.random() < core.BR_SHARE: g.stats['memorial_saved'] += 1; return True
         if any(p.name in ('Mother of Runes', 'Giver of Runes') and not p.sick for p in g.bf) and g.rng.random() < .7: return True
         return 'indestructible' in s.kws(g, car) and g.rng.random() < .5          # destroy effects miss; exile, bounce and edicts do not
     def engine_target(s, g):
@@ -538,6 +577,16 @@ class Wakanda(Base):
                 art = [c for c in g.gy if is_art(c) and not g.is_land(c)]
                 if art:
                     best = max(art, key=lambda c: (is_eq(c), card(c)['mv'])); g.gy.remove(best); g.enter(best); g.stats['ironsoul'] += 1
+        if g.on('Cosmic Cube') and g.lib:
+            pw = max(s.power(g, p) for p in atk); top = g.lib[:6]; g.lib = g.lib[6:]
+            ok = [c for c in top if not g.is_land(c) and card(c)['mv'] <= pw and c not in s.HOLD and 'Instant' not in card(c)['type']]
+            if ok:
+                c = max(ok, key=lambda c: (c == 'Super State', is_eq(c), card(c)['mv'])); top.remove(c); g.casts += 1; g.stats['cube_cast'] += 1
+                if is_art(c) and card(c)['mv'] >= 4:
+                    tc = next((p for p in g.bf if p.name == CMDR), None)
+                    if tc: tc.ctr += 2
+                s.resolve(g, c)
+            g.rng.shuffle(top); g.lib.extend(top)
         j = next((e for e in s.on_carrier(g, lead) if e.name == "Umezawa's Jitte"), None)
         if j and getattr(g, 'jitte', 0): lead.tmp += 2 * g.jitte; g.stats['jitte_pump'] += g.jitte; g.jitte = 0      # spend every counter: +2/+2 each
     def damage_triggers(s, g, p):
