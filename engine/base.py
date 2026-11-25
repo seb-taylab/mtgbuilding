@@ -113,7 +113,9 @@ class Base:
             if words and not any(w in t.lower() for w in words): return False               # subtypes: Equipment, Aura, Elf, Forest, ...
             for w, col in (('white', 'W'), ('blue', 'U'), ('black', 'B'), ('red', 'R'), ('green', 'G')):
                 if w in kind and col not in u['ci']: return False
-            for k in ('creature', 'artifact', 'equipment', 'enchantment', 'instant', 'sorcery'):
+            if re.search(r'(?<!non)legendary', kind) and 'Legendary' not in t: return False      # "a legendary card"
+            if 'snow' in kind and 'Snow' not in t: return False
+            for k in ('creature', 'artifact', 'equipment', 'enchantment', 'instant', 'sorcery', 'planeswalker'):   # planeswalker: Call the Gatewatch finds nothing in a deck with none
                 if k in kind and k.title() not in t and not ('instant or sorcery' in kind and ('Instant' in t or 'Sorcery' in t)): return False
             m = re.search(r'(power|toughness|mana value) (\d+) or less', cond)
             if m:
@@ -131,7 +133,15 @@ class Base:
         m = s.TUT.search(g.text(c))
         if not m or 'into your hand' not in m.group(0) or 'land card' in m.group(0).lower(): return False
         if re.search(r'an opponent chooses|any opponent may', g.text(c), re.I): return True   # the opponent picks the worse branch for us: scored as its draw only (Distant Memories, Library of Lat-Nam)
-        pick = s.tutor_pick(g, m.group(1).lower(), m.group(2).lower())
+        nm = re.match(r'\s*named ([^,.]+?)(?:,|\.| and | reveal| put)', m.group(2))
+        if not m.group(1).strip() and nm:                                                  # "a card named X": only X (Screaming Seahawk, Relentless Rats) - not a free tutor
+            pick = next((x for x in g.lib if card(x)['name'].lower() == nm.group(1).strip().lower()), None)
+        elif re.match(r'\s*with the same name as', m.group(2), re.I):                       # Pattern Matcher: needs a second copy - never in singleton
+            names = {p.name for p in g.bf}; pick = next((x for x in g.lib if x in names), None)
+        else:
+            spec = re.split(r', reveal|, put|\. ', m.group(2))[0]
+            alts = [m.group(1)] + re.findall(r',? (?:or )?an? ([^,]*?)card', spec)            # "a snow permanent card, a legendary card, or a Saga card": any of them
+            pick = next((p for p in (s.tutor_pick(g, k.lower(), m.group(2).lower()) for k in alts) if p), None) if len(alts) > 1 else s.tutor_pick(g, m.group(1).lower(), m.group(2).lower())
         if pick: g.lib.remove(pick); g.hand.append(pick); g.stats['tutored'] += 1
         return True
     def generic_etb(s, g, p):

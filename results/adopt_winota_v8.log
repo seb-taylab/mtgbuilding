@@ -1,0 +1,25 @@
+CUT: ['Ethersworn Canonist', 'Grand Abolisher', 'Pyroblast', 'Silence', 'Swords to Plowshares']
+ADD: ['Goblin Matron', 'Pilgrim of the Ages', 'Sunset Strikemaster', 'Crookshank Kobolds', 'Kobolds of Kher Keep']
+  Goblin Matron | {2}{R} | Creature — Goblin | When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle.
+  Pilgrim of the Ages | {2}{W} | Creature — Spirit | When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle. / {6}: Return this card from your graveyard to your hand.
+  Sunset Strikemaster | {1}{R} | Creature — Human Monk | {T}: Add {R}. / {2}{R}, {T}, Sacrifice this creature: It deals 6 damage to target creature with flying.
+  Crookshank Kobolds | {0} | Creature — Kobold | 
+  Kobolds of Kher Keep | {0} | Creature — Kobold | 
+ANSWERS (removal, counters, locks): 14 -> 12   (fewer: the 14-situation test has to carry it)
+LEGALITY / GC / COMBOS: PASS
+base                               gain   9.07 [  7.71, 10.44]  A T8/pw [68.1, 74.2]  B T8/pw [75.2, 78.2]
+answers worth less                 gain   9.29 [  7.91, 10.67]  A T8/pw [68.1, 72.3]  B T8/pw [75.2, 76.8]
+answers worth more                 gain   8.91 [  7.56, 10.25]  A T8/pw [68.1, 76.2]  B T8/pw [75.2, 79.9]
+locks worth less                   gain   9.25 [  7.88, 10.62]  A T8/pw [68.1, 73.3]  B T8/pw [75.2, 77.6]
+locks worth more                   gain   8.81 [  7.46, 10.16]  A T8/pw [68.1, 76.0]  B T8/pw [75.2, 79.5]
+few must-answer threats            gain   8.89 [  7.53, 10.26]  A T8/pw [68.5, 75.6]  B T8/pw [75.5, 79.4]
+many must-answer threats           gain   9.28 [  7.90, 10.65]  A T8/pw [68.0, 72.8]  B T8/pw [75.2, 76.9]
+no control value at all            gain   9.57 [  8.19, 10.95]  A T8/pw [68.1, 70.4]  B T8/pw [75.3, 75.2]
+pilot holds answer mana            gain   9.35 [  7.97, 10.72]  A T8/pw [67.4, 73.9]  B T8/pw [74.7, 78.0]
+fast pod (they kill 1 turn sooner) gain   9.31 [  7.92, 10.70]  A T8/pw [68.1, 64.8]  B T8/pw [75.2, 69.3]
+slow pod (1 turn later)            gain   8.81 [  7.49, 10.13]  A T8/pw [68.1, 82.0]  B T8/pw [75.2, 85.5]
+table always focuses us            gain  12.05 [ 10.50, 13.59]  A T8/pw [63.6, 71.2]  B T8/pw [72.9, 76.7]
+table ignores us                   gain   9.92 [  8.49, 11.36]  A T8/pw [71.5, 76.4]  B T8/pw [79.2, 80.9]
+threat-heavy pod, answers matter   gain   9.12 [  7.76, 10.47]  A T8/pw [68.0, 74.8]  B T8/pw [75.2, 78.6]
+ROBUST ../decks/winota_v7 -> ../decks/winota_v8
+VERDICT: ADOPT ../decks/winota_v7 -> ../decks/winota_v8

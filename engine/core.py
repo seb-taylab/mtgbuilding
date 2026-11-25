@@ -85,6 +85,14 @@ WUBRG = 'WUBRG'
 def card(n):
     return U[IDX[n.lower()]]
 
+SOFT = re.compile(r"unless its controller pays \{(\d+|X)\}", re.I)
+def soft_miss(t, rng):
+    """A tax counter fails when the opponent can pay: {1}-{2} taxes usually get paid in Commander, {3}+ / X less often."""
+    m = SOFT.search(t)
+    if not m: return False
+    v = m.group(1)
+    p = 0.6 if v == 'X' or int(v) >= 3 else (0.7 if v == '1' else 0.55)
+    return rng.random() < p
 DRAWBACK = re.compile(r"sacrifice (it|this creature|this artifact|this permanent|this enchantment) unless|^echo|\necho|cumulative upkeep|suspend \d|vanishing|fading|you lose the game|skip your (next )?(turn|untap|draw)|as an additional cost to cast this spell, (sacrifice|discard|exile)|doesn't untap during your untap step|at the beginning of your upkeep, sacrifice|can't attack|enters with \w+ -1/-1|at the beginning of (the|your|each) end step, (sacrifice|return) (it|this)|return a land you control to its owner's hand|defending player reveals|as an additional cost to cast this spell, tap \w+ untapped", re.I)
 def offerable(n):
     """Can a card search fairly offer this card? Not if it cannot be cast (no mana cost: suspend-only cards, meld backs), is an X creature
@@ -337,12 +345,16 @@ class Game:
                 if re.search(r'pay \d+ life', t, re.I) and not alt: alt = ('life', None)
                 free = alt is not None
             if not (free or s.pool_left >= card(c)['mv']): continue
+            if SOFT.search(t) and kind != 'stop' and best is not None: continue           # prefer a hard answer over a tax counter
             single = bool(s.SINGLE.search(t)) and not re.search(r'counter target', t, re.I)
             res = 'one' if (single and kind == 'wipe') else 'all'
             if best is None or (res == 'all' and best[1] == 'one'): best = (c, res, free, alt)
         if not best: return False
         c, res, free, alt = best
         s.hand.remove(c); s.gy.append(c)
+        if soft_miss(s.text(c), s.rng):                                                    # Mana Tithe / Spell Pierce: the opponent usually just pays
+            if not free: s.pool_left -= int(card(c)['mv'])
+            s.stats['soft_miss'] += 1; return False
         if alt and alt[0] == 'exile' and alt[1] in s.hand: s.hand.remove(alt[1])
         if alt and alt[0] == 'sac' and alt[1] in s.bf: s.leave(alt[1])
         if not free: s.pool_left -= int(card(c)['mv'])
@@ -445,6 +457,7 @@ class Game:
         ctr, mv, c, free = min(opts)
         s.hand.remove(c); s.gy.append(c)
         if not free: s.pool_left -= int(mv)
+        if soft_miss(s.text(c), s.rng): s.stats['soft_miss'] += 1; return
         s.idelay += IVAL; s.delay = min(CT, s.delay + IVAL); s.stats['answers'] += 1
     def control_shot(s, c):
         """One-off control when a card resolves or enters: removal on a body, sorcery removal, edicts, one-sided sweeps."""

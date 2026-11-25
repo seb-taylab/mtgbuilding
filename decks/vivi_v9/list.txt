@@ -1,0 +1,95 @@
+# Commander
+Vivi Ornitier
+# Deck
+1 Sol Ring
+1 Arcane Signet
+1 Talisman of Creativity
+1 Izzet Signet
+1 Fellwar Stone
+1 Lotus Petal
+1 Mana Vault
+1 Mox Amber
+1 Rite of Flame
+1 Seething Song
+1 Pyretic Ritual
+1 Desperate Ritual
+1 Niv-Mizzet, Visionary
+1 Curiosity
+1 Ophidian Eye
+1 Tandem Lookout
+1 Harmonic Prodigy
+1 Enter the Enigma
+1 Solve the Equation
+1 Archmage Emeritus
+1 Cathartic Reunion
+1 Force of Negation
+1 Fire // Ice
+1 Graven Lore
+1 Whispersilk Cloak
+1 Merchant Scroll
+1 Winternight Stories
+1 Mishra's Bauble
+1 Urza's Bauble
+1 Brainstorm
+1 Ponder
+1 Preordain
+1 Opt
+1 Consider
+1 Gitaxian Probe
+1 Frantic Search
+1 Fabricate
+1 Windfall
+1 Wheel of Fortune
+1 Expressive Iteration
+1 Serum Visions
+1 Sleight of Hand
+1 Big Score
+1 Tidings
+1 Mystic Remora
+1 Past in Flames
+1 Dizzy Spell
+1 Jeska's Will
+1 Treasure Cruise
+1 Aetherflux Reservoir
+1 Imperial Recruiter
+1 Gamble
+1 Borne Upon a Wind
+1 Vandalblast
+1 An Offer You Can't Refuse
+1 Plan the Heist
+1 Deflecting Swat
+1 Pact of Negation
+1 Twisted Image
+1 Mishra's Command
+1 Splatter Technique
+1 Snap
+1 Arcane Epiphany
+1 Mana Geyser
+1 Thought Vessel
+1 Swiftfoot Boots
+1 Command Tower
+1 Steam Vents
+1 Volcanic Island
+1 Sulfur Falls
+1 Spirebluff Canal
+1 Shivan Reef
+1 Stormcarved Coast
+1 Thundering Falls
+1 Training Center
+1 Riverpyre Verge
+1 Fiery Islet
+1 Cascade Bluffs
+1 Mana Confluence
+1 City of Brass
+1 Scalding Tarn
+1 Polluted Delta
+1 Flooded Strand
+1 Bloodstained Mire
+1 Misty Rainforest
+1 Arid Mesa
+1 Wooded Foothills
+1 Rogue's Passage
+1 Mystic Sanctuary
+5 Island
+1 Uncomfortable Chill
+4 Mountain

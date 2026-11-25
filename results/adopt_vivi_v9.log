@@ -1,0 +1,26 @@
+CUT: ['Key to the City', 'Flusterstorm', 'Mana Drain', 'Lightning Bolt', 'Chain of Vapor', 'Gut Shot']
+ADD: ['Winternight Stories', 'Plan the Heist', "Mishra's Command", 'Splatter Technique', 'Arcane Epiphany', 'Uncomfortable Chill']
+  Winternight Stories | {2}{U} | Sorcery | Draw three cards. Then discard two cards unless you discard a creature card. / Harmonize {4}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile 
+  Plan the Heist | {2}{U}{U} | Sorcery | Surveil 3 if you have no cards in hand. Then draw three cards. (To surveil 3, look at the top three cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.) / Plot {3}{U} (You may pay {3}{U} and 
+  Mishra's Command | {X}{R} | Sorcery | Choose two — / • Choose target player. They may discard up to X cards. Then they draw a card for each card discarded this way. / • This spell deals X damage to target creature. / • This spell deals X damage to target planeswalker. / • Target creature gets +X/+
+  Splatter Technique | {1}{U}{U}{R}{R} | Sorcery | Choose one — / • Draw four cards. / • Splatter Technique deals 4 damage to each creature and planeswalker.
+  Arcane Epiphany | {3}{U}{U} | Instant | This spell costs {1} less to cast if you control a Wizard. / Draw three cards.
+  Uncomfortable Chill | {2}{U} | Instant | Creatures your opponents control get -2/-0 until end of turn. / Draw a card.
+ANSWERS (removal, counters, locks): 9 -> 7   (fewer: the 14-situation test has to carry it)
+LEGALITY / GC / COMBOS: PASS
+base                               gain  13.70 [ 11.86, 15.54]  A T8/pw [62.7, 67.0]  B T8/pw [71.3, 77.1]
+answers worth less                 gain  13.10 [ 11.24, 14.95]  A T8/pw [62.7, 66.4]  B T8/pw [71.3, 75.2]
+answers worth more                 gain  14.30 [ 12.46, 16.13]  A T8/pw [62.7, 67.6]  B T8/pw [71.3, 78.9]
+locks worth less                   gain  13.70 [ 11.86, 15.54]  A T8/pw [62.7, 67.0]  B T8/pw [71.3, 77.1]
+locks worth more                   gain  13.70 [ 11.86, 15.54]  A T8/pw [62.7, 67.0]  B T8/pw [71.3, 77.1]
+few must-answer threats            gain  12.85 [ 11.00, 14.69]  A T8/pw [62.9, 68.2]  B T8/pw [70.9, 78.0]
+many must-answer threats           gain  13.53 [ 11.66, 15.39]  A T8/pw [63.1, 65.9]  B T8/pw [71.7, 75.6]
+no control value at all            gain  12.59 [ 10.74, 14.44]  A T8/pw [63.1, 66.0]  B T8/pw [72.1, 73.3]
+pilot holds answer mana            gain  14.18 [ 12.31, 16.05]  A T8/pw [61.3, 66.7]  B T8/pw [70.5, 76.6]
+fast pod (they kill 1 turn sooner) gain  13.74 [ 11.87, 15.61]  A T8/pw [62.7, 57.5]  B T8/pw [71.3, 67.6]
+slow pod (1 turn later)            gain  13.28 [ 11.48, 15.07]  A T8/pw [62.7, 75.4]  B T8/pw [71.3, 84.6]
+table always focuses us            gain  15.06 [ 13.21, 16.91]  A T8/pw [58.3, 64.5]  B T8/pw [68.2, 74.8]
+table ignores us                   gain  14.16 [ 12.39, 15.94]  A T8/pw [65.9, 69.6]  B T8/pw [75.4, 79.0]
+threat-heavy pod, answers matter   gain  14.17 [ 12.31, 16.03]  A T8/pw [63.1, 66.4]  B T8/pw [71.7, 77.5]
+ROBUST ../decks/vivi_v8 -> ../decks/vivi_v9
+VERDICT: ADOPT ../decks/vivi_v8 -> ../decks/vivi_v9

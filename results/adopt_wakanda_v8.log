@@ -1,0 +1,23 @@
+CUT: ['Bast, Panther Goddess', 'Force of Vigor', 'Path to Exile']
+ADD: ['Search for Glory', 'Caravan Vigil', "Hero's Heirloom"]
+  Search for Glory | {2}{W} | Snow Sorcery | Search your library for a snow permanent card, a legendary card, or a Saga card, reveal it, put it into your hand, then shuffle. You gain 1 life for each {S} spent to cast this spell. ({S} is mana from a snow source.)
+  Caravan Vigil | {G} | Sorcery | Search your library for a basic land card, reveal it, put it into your hand, then shuffle. / Morbid — You may put that card onto the battlefield instead of putting it into your hand if a creature died this turn.
+  Hero's Heirloom | {2} | Artifact — Equipment | Equipped creature gets +2/+1. / As long as equipped creature is legendary, it has trample and haste. / Equip {2}
+ANSWERS (removal, counters, locks): 7 -> 5   (fewer: the 14-situation test has to carry it)
+LEGALITY / GC / COMBOS: PASS
+base                               gain   2.99 [  2.00,  3.99]  A T8/pw [41.7, 57.7]  B T8/pw [44.3, 58.5]
+answers worth less                 gain   3.16 [  2.16,  4.15]  A T8/pw [41.7, 56.9]  B T8/pw [44.3, 58.0]
+answers worth more                 gain   2.77 [  1.78,  3.76]  A T8/pw [41.8, 58.6]  B T8/pw [44.3, 59.0]
+locks worth less                   gain   2.99 [  2.00,  3.99]  A T8/pw [41.7, 57.7]  B T8/pw [44.3, 58.5]
+locks worth more                   gain   2.99 [  2.00,  3.99]  A T8/pw [41.7, 57.7]  B T8/pw [44.3, 58.5]
+few must-answer threats            gain   3.20 [  2.24,  4.15]  A T8/pw [41.6, 59.7]  B T8/pw [44.3, 60.8]
+many must-answer threats           gain   2.75 [  1.78,  3.73]  A T8/pw [41.6, 55.3]  B T8/pw [44.1, 55.8]
+no control value at all            gain   3.04 [  2.04,  4.05]  A T8/pw [41.3, 56.4]  B T8/pw [43.7, 57.7]
+pilot holds answer mana            gain   2.68 [  1.69,  3.68]  A T8/pw [41.6, 57.7]  B T8/pw [44.0, 58.4]
+fast pod (they kill 1 turn sooner) gain   2.89 [  1.88,  3.89]  A T8/pw [41.7, 44.0]  B T8/pw [44.3, 44.6]
+slow pod (1 turn later)            gain   3.05 [  2.08,  4.03]  A T8/pw [41.7, 69.8]  B T8/pw [44.3, 70.7]
+table always focuses us            gain   3.26 [  2.26,  4.25]  A T8/pw [34.1, 53.8]  B T8/pw [36.7, 54.9]
+table ignores us                   gain   3.07 [  2.09,  4.06]  A T8/pw [48.8, 61.3]  B T8/pw [51.4, 62.1]
+threat-heavy pod, answers matter   gain   2.52 [  1.55,  3.49]  A T8/pw [41.7, 56.0]  B T8/pw [44.1, 56.3]
+ROBUST ../decks/wakanda_v7 -> ../decks/wakanda_v8
+VERDICT: ADOPT ../decks/wakanda_v7 -> ../decks/wakanda_v8
