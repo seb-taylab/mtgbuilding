@@ -17,6 +17,7 @@ CMDR = "T'Challa, the Black Panther"
 EQP = {'Colossus Hammer': 10, 'Kaldra Compleat': 5, 'Batterskull': 4, 'Vibranium Strike Gauntlets': 3, 'Hammer of Nazahn': 2, 'Grafted Exoskeleton': 2,
        "Conqueror's Flail": 2, 'Shadowspear': 1, 'Leyline Axe': 1, 'Genji Glove': 0, 'Blackblade Reforged': 0, 'Adaptive Omnitool': 0, 'Swiftfoot Boots': 0, 'Lightning Greaves': 0}
 DORKS = ('Birds of Paradise', 'Mother of Runes', 'Giver of Runes', 'Llanowar Elves', 'Elvish Mystic', "Avacyn's Pilgrim", 'Stoneforge Mystic')
+CRE_AURAS = {'All That Glitters': 84, 'Rancor': 83, 'Ethereal Armor': 82}
 CRE_TUT = ['Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer', 'Storm, Queen of Wakanda', 'Brightglass Gearhulk', 'Bast, Panther Goddess', 'Kuldotha Forgemaster']
 _EQ = {}
 GENJI_FIRST = os.environ.get('GENJI', '1') == '1'
@@ -64,6 +65,8 @@ class Wakanda(Base):
     def trig_n(s, g, car): return 2 if car is not None and car.name == 'Cloud, Midgar Mercenary' and s.on_carrier(g, car) else 1
     def on_cmd(s, g, e): a = g.att.get(id(e)); return a is not None and a in g.bf and a.name == g.cmd
     def aura_on(s, g, p, name): return any(a.name == name and g.aura.get(id(a)) is p for a in g.bf if not a.token)
+    def auras_on(s, g, p): return [a for a in g.bf if not a.token and g.aura.get(id(a)) is p]
+    def n_ench(s, g): return sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'])
     def put_aura(s, g, a_name, target):
         a = g.enter(a_name, sick=False); g.aura[id(a)] = target; g.stats['aura_' + a_name] += 1
         if g.on('Sram, Senior Edificer') and False: pass
@@ -95,11 +98,18 @@ class Wakanda(Base):
             for a, b in (('Flying', 'flying'), ('Trample', 'trample'), ('Double strike', 'double strike'), ('Indestructible', 'indestructible')):
                 if a in kw: k.add(b)
         if s.aura_on(g, p, 'Super State'): k |= {'flying', 'first strike', 'trample', 'haste'}
+        if s.aura_on(g, p, 'Rancor'): k.add('trample')
         if any(e.name == 'Colossus Hammer' for e in s.on_carrier(g, p)): k.discard('flying')
         return k | (p.tags & {'flying', 'unblockable', 'double strike'})
     def power(s, g, p):
         base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) or s.aura_on(g, p, 'Super State') else p.p
-        v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0) + (2 if getattr(g, 'shuri_pump', -1) == g.T else 0)
+        v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0)
+        for a in s.auras_on(g, p):
+            if a.name == 'All That Glitters': v += s.n_art(g) + sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'] and 'Artifact' not in card(q.name)['type'])
+            elif a.name == 'Rancor': v += 2
+            elif a.name == 'Ethereal Armor': v += s.n_ench(g)
+        if p.name == 'Kor Spiritdancer' and not p.token: v += 2 * len(s.auras_on(g, p))
+        if getattr(g, 'shuri_pump', -1) == g.T: v += 2
         for e in s.on_carrier(g, p):
             i = eqinfo(e.name); v += i['p']
             if i['sc'] and i['sc'][1]:
@@ -136,6 +146,7 @@ class Wakanda(Base):
     def priority(s, g, c):
         if c in s.HOLD: return None
         if c == 'Super State': return 85 if s.aura_target(g) else None
+        if c in CRE_AURAS: return CRE_AURAS[c] if s.aura_target(g) else None
         if c == 'Vanquish the Horde': return 60 if (not g.on(g.cmd) and g.blockers() >= 2 and g.T >= 6) else None
         u = card(c); t = u['type']
         if c in ('Inscription of Abundance',): return None           # used at combat
@@ -162,6 +173,7 @@ class Wakanda(Base):
             for pr, c in opts:
                 u = card(c); a = is_art(c); cost = u['cost']; extra = 0
                 if c == 'Vanquish the Horde': cost = '{%d}{W}{W}' % max(0, 6 - g.count(g.is_cre_perm) - g.blockers())
+                if g.on('Danitha Capashen, Paragon') and (is_eq(c) or 'Aura' in u['type']) and re.search(r'\{[1-9]', cost): extra = -1
                 if c == "Nature's Rhythm" or c == 'Chord of Calling': extra = 2
                 if rsv and g.avail() - u['mv'] - extra < rsv: continue
                 if s.can(g, cost, extra, art=a):
@@ -237,11 +249,21 @@ class Wakanda(Base):
         if c in ("Nature's Lore", 'Three Visits', 'Farseek', 'Rampant Growth', 'Skyshroud Claim'):      # each with its own land restriction
             ty = {"Nature's Lore": ('Forest',), 'Three Visits': ('Forest',), 'Skyshroud Claim': ('Forest',), 'Farseek': ('Plains', 'Island', 'Swamp', 'Mountain'), 'Rampant Growth': ('Basic',)}[c]
             g.put_lands(2 if c == 'Skyshroud Claim' else 1, tapped=c in ('Farseek', 'Rampant Growth'), types=ty); g.gy.append(c); return
-        if c == 'Super State':
+        if c == 'Super State' or c in CRE_AURAS:
             t = s.aura_target(g)
-            if t: s.put_aura(g, c, t); t.sick = False
+            if t:
+                s.put_aura(g, c, t)
+                if c == 'Super State': t.sick = False
+                if g.on('Kor Spiritdancer'): g.draw(1)
             else: g.hand.append(c)
             return
+        if c == 'Idyllic Tutor':
+            p = next((x for x in ('Super State', 'All That Glitters', 'Sylvan Library', 'Rancor') if x in g.lib and x not in g.hand and not g.on(x)), None)
+            if p: g.lib.remove(p); g.hand.append(p); g.stats['tutored'] += 1
+            g.gy.append(c); return
+        if c == 'Three Dreams':
+            for x in [x for x in ('Super State', 'All That Glitters', 'Rancor', 'Ethereal Armor') if x in g.lib and x not in g.hand][:3]: g.lib.remove(x); g.hand.append(x)
+            g.gy.append(c); return
         if c == 'Caravan Vigil':                                       # basic land to hand - onto the battlefield instead if a creature died this turn (morbid)
             b = [x for x in g.lib if 'Basic' in card(x)['type'] and g.is_land(x)]
             if b:
@@ -450,7 +472,10 @@ class Wakanda(Base):
         rest = sorted([p for p in g.bf if g.is_cre_perm(p) and p is not car], key=lambda p: s.power(g, p), reverse=True)
         return ([car] if car else []) + rest[:max(0, n - (1 if car else 0))]
     def drop_auras(s, g):
-        for a in [a for a in g.bf if not a.token and id(a) in g.aura and g.aura[id(a)] not in g.bf]: g.bf.remove(a); g.gy.append(a.name); g.aura.pop(id(a), None)
+        for a in [a for a in g.bf if not a.token and id(a) in g.aura and g.aura[id(a)] not in g.bf]:
+            g.bf.remove(a); g.aura.pop(id(a), None)
+            if a.name == 'Rancor': g.hand.append(a.name); g.stats['rancor_back'] += 1
+            else: g.gy.append(a.name)
     def after_wipe(s, g): g.att = {k: v for k, v in g.att.items() if v in g.bf}; s.drop_auras(g)
     # ---------------- combat ----------------
     def route(s, g, p, infect):

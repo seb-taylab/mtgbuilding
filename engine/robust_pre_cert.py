@@ -1,0 +1,22 @@
+"""Does deck B beat deck A whatever my assumptions are?  python3 robust.py <deckA> <deckB> <sim module> [games]
+Re-runs the paired comparison in each 'world' (one assumption halved or doubled at a time) and prints the gain with its 95% range.
+A swap set is ROBUST only if the gain is above zero in every world."""
+import sys, os, subprocess, json
+a, b, m = sys.argv[1:4]; N = sys.argv[4] if len(sys.argv) > 4 else '6000'
+if os.environ.get('_CHILD'):
+    import math, importlib, core
+    mod = importlib.import_module(m); A, cmd = core.load(a); B, _ = core.load(b); n = int(N)
+    def g(d):
+        K, _ = core.run(d, cmd, mod.MOD, n, 60606, os.environ.get('MODE', 'mix'), trace=True); return [100.0 * (x[0] <= 8) + 50.0 * x[1] for x in K.games], K
+    x, KA = g(A); y, KB = g(B); d = [q - p for p, q in zip(x, y)]; mu = sum(d) / n; se = math.sqrt(sum((v - mu) ** 2 for v in d) / (n - 1) / n)
+    print(json.dumps(dict(gain=round(mu, 2), lo=round(mu - 1.96 * se, 2), hi=round(mu + 1.96 * se, 2), A=(core.cum(KA, 8), KA.pw), B=(core.cum(KB, 8), KB.pw)))); sys.exit()
+W = [('base', {}), ('answers worth less', {'IVAL': '0.2'}), ('answers worth more', {'IVAL': '0.6'}), ('locks worth less', {'LOCK': '0.25'}), ('locks worth more', {'LOCK': '1.0'}),
+     ('few must-answer threats', {'MUSTP': '0.15'}), ('many must-answer threats', {'MUSTP': '0.6'}), ('no control value at all', {'IVAL': '0'}), ('pilot holds answer mana', {'HOLDMANA': '1'}),
+     ('fast pod (they kill 1 turn sooner)', {'DSHIFT': '-1'}), ('slow pod (1 turn later)', {'DSHIFT': '1'}),
+     ('table always focuses us', {'MODE': 'arch'}), ('table ignores us', {'MODE': 'pod'}),
+     ('threat-heavy pod, answers matter', {'MUSTP': '0.6', 'IVAL': '0.6'})]
+ok = True
+for name, env in W:
+    r = json.loads(subprocess.run([sys.executable, __file__, a, b, m, N], env=dict(os.environ, _CHILD='1', **env), capture_output=True, text=True).stdout.strip().split('\n')[-1])
+    ok &= r['lo'] > 0; print(f"{name:34s} gain {r['gain']:6.2f} [{r['lo']:6.2f},{r['hi']:6.2f}]  A T8/pw {r['A']}  B T8/pw {r['B']}", flush=True)
+print('ROBUST' if ok else 'NOT ROBUST in every world', a, '->', b)

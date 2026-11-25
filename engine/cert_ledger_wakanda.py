@@ -215,6 +215,14 @@ C('Super State', [H('enchant creature we control: onto the carrier (or the bigge
   ['finisher', 'commander-independent route'], 'cast on the carrier; tutored after Genji Glove by Open the Armory / Federation Resupply', ['U-cast-Super State', 'S-tutor-order'],
   [I('Holy Avenger (free from hand)', ['S-avenger']), I('Sram draw (Aura)', ['S-sram-aura']), I('Grafted Exoskeleton (spread poison)', ['H-hydra-exo-tablekill'])])
 
+C('All That Glitters', [H('enchant creature we control (the carrier)', ['A2-glitters', 'A2-no-target']), H('+1/+1 per artifact and/or enchantment we control', ['A2-glitters'])], ['damage (Vibranium count)'], 'cast on the carrier', ['U-cast-All That Glitters'])
+C('Rancor', [H('enchant creature', ['A2-rancor']), H('+2/+0 trample', ['A2-rancor']), H('back to hand when it goes to the graveyard from the battlefield', ['A2-rancor'])], ['damage', 'trample'], 'cast on the carrier; recast after it returns', ['U-cast-Rancor'])
+C('Ethereal Armor', [H('enchant creature', ['A2-ethereal']), [H('+1/+1 per enchantment we control', ['A2-ethereal']), ML('first strike: ' + NOCOMBAT)]], ['damage'], 'cast on the carrier', ['U-cast-Ethereal Armor'])
+C('Idyllic Tutor', [H('an enchantment to hand: Super State, then All That Glitters, Sylvan Library, Rancor', ['A2-idyllic'])], ['tutor'], 'cast', ['U-cast-Idyllic Tutor'])
+C('Three Dreams', [H('up to three Auras with different names to hand', ['A2-three-dreams'])], ['tutor'], 'cast', ['U-cast-Three Dreams'])
+C('Danitha Capashen, Paragon', [ML('first strike, vigilance: ' + NOCOMBAT + '; lifelink handled when she connects', '', ['A2-danitha']), H('Aura and Equipment spells cost 1 less', ['A2-danitha'])], ['cost reduction', 'body'], 'cast early', ['U-cast-Danitha Capashen, Paragon'])
+C('Kor Spiritdancer', [H('+2/+2 per Aura attached', ['A2-spiritdancer']), H('casting an Aura: may draw', ['A2-spiritdancer'])], ['card draw', 'backup carrier'], 'cast early', ['U-cast-Kor Spiritdancer'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)

@@ -692,3 +692,30 @@ def _():
 
 REG['U-cast-Hydra Omnivore'] = _usage_cast('Hydra Omnivore')
 REG['U-cast-Super State'] = _usage_cast('Super State', lambda g: tchalla(g))
+
+# ================================================================== round 2: creature Auras
+@fx('A2-glitters')
+def _():   # +1/+1 per artifact and/or enchantment we control
+    g = W(T=6); t = tchalla(g); perm(g, 'Sol Ring'); perm(g, 'Sylvan Library'); M().resolve(g, 'All That Glitters')
+    return M().power(g, t) == 2 + M().n_art(g) + 2 and M().aura_on(g, t, 'All That Glitters')
+@fx('A2-rancor')
+def _():   # +2/+0 trample; when it goes to the graveyard from the battlefield it returns to hand
+    g = W(T=6); t = tchalla(g); M().resolve(g, 'Rancor'); ok = M().power(g, t) == 4 and 'trample' in M().kws(g, t)
+    g.leave(t); M().upkeep(g); return ok and 'Rancor' in g.hand and not g.on('Rancor')
+@fx('A2-ethereal')
+def _(): g = W(T=6); t = tchalla(g); perm(g, 'Sylvan Library'); M().resolve(g, 'Ethereal Armor'); return M().power(g, t) == 2 + 2
+@fx('A2-idyllic')
+def _(): g = W(lib=['Plains', 'Sylvan Library', 'Super State']); M().resolve(g, 'Idyllic Tutor'); return g.hand == ['Super State']
+@fx('A2-three-dreams')
+def _(): g = W(lib=['Plains', 'Super State', 'Rancor', 'All That Glitters']); M().resolve(g, 'Three Dreams'); return set(g.hand) == {'Super State', 'Rancor', 'All That Glitters'}
+@fx('A2-danitha')
+def _():   # Aura and Equipment spells cost 1 less
+    g = W(T=6, hand=['Genji Glove']); tchalla(g); perm(g, 'Danitha Capashen, Paragon'); [land(g, 'Plains') for _ in range(4)]; M().main(g); return g.on('Genji Glove')
+@fx('A2-spiritdancer')
+def _():   # +2/+2 per Aura attached; casting an Aura draws
+    g = W(T=6, lib=['Plains'] * 3); k = perm(g, 'Kor Spiritdancer'); M().put_aura(g, 'Rancor', k)
+    ok = M().power(g, k) == 0 + 2 + 2; g.cmd_zone = True; g.tax = 99; M().resolve(g, 'All That Glitters'); return ok and len(g.hand) == 1
+@fx('A2-no-target')
+def _(): g = W(T=6); M().resolve(g, 'Rancor'); return 'Rancor' in g.hand
+for _n in ['All That Glitters', 'Rancor', 'Ethereal Armor', 'Idyllic Tutor', 'Three Dreams', 'Danitha Capashen, Paragon', 'Kor Spiritdancer']:
+    REG['U-cast-' + _n] = _usage_cast(_n, (lambda g: tchalla(g)) if _n in ('All That Glitters', 'Rancor', 'Ethereal Armor') else None)
