@@ -1,0 +1,267 @@
+"""Card-based opponent interaction for Seb's pod (Forge B3 lists: Krenko, Mob Boss / Sephiroth, Fabled SOLDIER / Y'shtola, Night's Blessed).
+Replaces the old scheduled removal (one commander answer, one wipe, one engine answer at random turns) for decks that set POD_READY.
+Each opponent shuffles a 99-card library holding their real interaction cards, draws 7 + 1 a turn, and spends at most one interaction
+card a round (engines like Goblin Trashmaster or Grave Pact keep working once out). Every effect is resolved against our protection
+with its own rules:
+  targeted destroy  - hexproof / shroud / protection from its colour / indestructible / phasing / a counterspell stop it
+  targeted exile, -X/-X - indestructible does NOT help
+  edicts            - only a counterspell (on the spell) helps; we sacrifice our least valuable creature
+  wipes             - destroy: indestructible survives; -X/-X (Toxic Deluge, Meathook): everything dies; phasing saves
+  artifact removal  - Vandalblast (one / overload: all ours), Cleansing Nova (all artifacts and enchantments), Abrade, Trashmaster,
+                      Vindicate / Void Rend / Stroke / Anguished Unmaking on Cosmic Cube, Super State or the best Equipment
+  counterspells     - Y'shtola counters our key spells unless they can't be countered (Chimil, Veil of Summer)
+Politics: when the table focuses us (mode arch) every answer comes at us; otherwise an answer is pointed at us with chance FOCUS_POD
+(and only once we are the biggest threat). Instants are held for our attack; sorceries and creatures come on their turns.
+POD=0 restores the old model."""
+import os, re, random
+from core import card
+FOCUS_POD = float(os.environ.get('FOCUSPOD', '0.4'))
+# name: (opponent, kind, params, mana value, speed, colours)
+K, S, Y = 0, 1, 2
+CARDS = {
+ # Krenko (R)
+ 'Abrade': (K, 'abrade', {}, 2, 'i', 'R'), 'Lightning Bolt': (K, 'kill', {'how': 'dmg', 'n': 3}, 1, 'i', 'R'),
+ 'Massive Raid': (K, 'kill', {'how': 'dmg', 'n': 5}, 3, 'i', 'R'), 'Gempalm Incinerator': (K, 'kill', {'how': 'dmg', 'n': 4}, 2, 'i', 'R'),
+ 'Goblin Trashmaster': (K, 'engine_art', {}, 4, 's', 'R'), 'Vandalblast': (K, 'vandal', {}, 1, 's', 'R'),
+ 'Blasphemous Act': (K, 'wipe', {'how': 'destroy'}, 5, 's', 'R'), 'Siege-Gang Commander': (K, 'engine_ping', {'n': 2}, 5, 's', 'R'),
+ 'Pashalik Mons': (K, 'engine_ping', {'n': 1}, 3, 's', 'R'), 'Thornbite Staff': (K, 'engine_ping', {'n': 1}, 2, 's', 'R'), 'Goblin Bombardment': (K, 'engine_ping', {'n': 1}, 2, 's', 'R'),
+ # Sephiroth (B)
+ 'Accursed Marauder': (S, 'edict', {'n': 1, 'kind': 'nontoken'}, 2, 's', 'B'), "Demon's Disciple": (S, 'edict', {'n': 1}, 3, 's', 'B'),
+ 'Fleshbag Marauder': (S, 'edict', {'n': 1}, 3, 's', 'B'), 'Merciless Executioner': (S, 'edict', {'n': 1}, 3, 's', 'B'),
+ 'Plaguecrafter': (S, 'edict', {'n': 1}, 3, 's', 'B'), 'Innocent Blood': (S, 'edict', {'n': 1}, 1, 's', 'B'),
+ "Sheoldred's Edict": (S, 'edict', {'n': 1, 'kind': 'nontoken'}, 2, 'i', 'B'), 'Flare of Malice': (S, 'edict', {'n': 1, 'kind': 'greatest'}, 1, 'i', 'B'),
+ 'Liliana, Dreadhorde General': (S, 'edict', {'n': 2}, 6, 's', 'B'),
+ 'Dictate of Erebos': (S, 'engine_edict', {}, 5, 's', 'B'), 'Grave Pact': (S, 'engine_edict', {}, 4, 's', 'B'),
+ 'Deadly Rollick': (S, 'kill', {'how': 'exile'}, 1, 'i', 'B'), 'Withering Torment': (S, 'kill', {'how': 'destroy'}, 3, 'i', 'B'),
+ 'Feed the Swarm': (S, 'kill', {'how': 'destroy', 'ench': 1}, 2, 's', 'B'),
+ 'The Meathook Massacre': (S, 'wipe', {'how': 'minus'}, 5, 's', 'B'), 'Toxic Deluge': (S, 'wipe', {'how': 'minus'}, 3, 's', 'B'),
+ # Y'shtola (W/U/B)
+ 'Anguished Unmaking': (Y, 'kill', {'how': 'exile', 'nonland': 1}, 3, 'i', 'WB'), 'Deadly Rollick#Y': (Y, 'kill', {'how': 'exile'}, 1, 'i', 'B'),
+ 'Dismember': (Y, 'kill', {'how': 'minus'}, 2, 'i', 'B'), 'Lethal Scheme': (Y, 'kill', {'how': 'destroy'}, 4, 'i', 'B'),
+ 'Snuff Out': (Y, 'kill', {'how': 'destroy'}, 1, 'i', 'B'), 'Stroke of Midnight': (Y, 'kill', {'how': 'destroy', 'nonland': 1}, 3, 'i', 'W'),
+ 'Swords to Plowshares': (Y, 'kill', {'how': 'exile'}, 1, 'i', 'W'), 'Void Rend': (Y, 'kill', {'how': 'destroy', 'nonland': 1, 'uncounterable': 1}, 3, 'i', 'WUB'),
+ 'Vindicate': (Y, 'kill', {'how': 'destroy', 'nonland': 1}, 3, 's', 'WB'), 'Cleansing Nova': (Y, 'nova', {}, 5, 's', 'W'),
+ 'Toxic Deluge#Y': (Y, 'wipe', {'how': 'minus'}, 3, 's', 'B'),
+ 'Counterspell': (Y, 'counter', {'any': 1}, 2, 'i', 'U'), 'Fierce Guardianship': (Y, 'counter', {}, 1, 'i', 'U'),
+ 'Rewind': (Y, 'counter', {'any': 1}, 4, 'i', 'U'), 'Unwind': (Y, 'counter', {}, 3, 'i', 'U'),
+}
+KEY_SPELLS = ('Super State', 'Genji Glove', 'Cosmic Cube', "Akroma's Memorial", 'The One Ring', 'Colossus Hammer', 'Hulkbuster Armor', 'Vibranium Strike Gauntlets')
+
+class Pod:
+    def __init__(s, g):
+        s.g = g; s.rng = random.Random(g.rng.random())
+        s.lib = [[], [], []]
+        for n, v in CARDS.items(): s.lib[v[0]].append(n)
+        for k in range(3):
+            s.lib[k] += [None] * (99 - len(s.lib[k])); s.rng.shuffle(s.lib[k])
+        s.hand = [[c for c in s.lib[k][:7] if c] for k in range(3)]
+        s.lib = [s.lib[k][7:] for k in range(3)]
+        s.engines = [[], [], []]
+        s.arch = (g.mode == 'arch')
+    # ---------------------------------------------------------------- helpers
+    def at_us(s):
+        """Is this answer pointed at us? The table goes after the biggest threat; when it focuses us, always."""
+        if s.arch: return True
+        return s.threat() and s.rng.random() < FOCUS_POD
+    def threat(s):
+        g = s.g; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
+        if car is None: return False
+        pw = g.mod.power(g, car) if hasattr(g.mod, 'power') else car.p
+        return pw >= 6 or (hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, car, 'Super State')) or len(g.mod.on_carrier(g, car)) >= 2
+    def draw(s, k):
+        if s.lib[k]:
+            c = s.lib[k].pop(0)
+            if c: s.hand[k].append(c)
+    def mana(s): return s.g.T + 1                                     # their lands this round (they ramp a little)
+    def spend(s, k, c): s.hand[k].remove(c); s.g.stats['pod_' + c.split('#')[0]] += 1
+    def kws(s, p): return s.g.mod.kws(s.g, p) if hasattr(s.g.mod, 'kws') else set()
+    def indestructible(s, p): return 'indestructible' in p.tags or 'indestructible' in s.kws(p)
+    def shielded(s, p, cols):
+        """Static: hexproof / shroud on the creature, or protection from one of the spell's colours."""
+        g = s.g; k = s.kws(p)
+        if p.name == g.cmd and any(e.name in ('Swiftfoot Boots', 'Lightning Greaves') for e in g.mod.on_carrier(g, p)): return True
+        if 'hexproof' in k or 'shroud' in k:
+            if not any(e.name == "Bilbo's Ring" for e in g.mod.on_carrier(g, p)) or g.T != getattr(g, 'our_turn_T', -1): return True
+        prot = set()
+        if p.name == g.cmd and any(e.name == "Commander's Plate" for e in g.mod.on_carrier(g, p)): prot |= {'U', 'B', 'R'}
+        if g.on("Akroma's Memorial"): prot |= {'B', 'R'}
+        if any(e.name == 'Sword of Fire and Ice' for e in g.mod.on_carrier(g, p)): prot |= {'R', 'U'}
+        if any(q.name in ('Mother of Runes', 'Giver of Runes') and not q.sick and not q.tapped and q is not p for q in g.bf) or \
+           any(q.name == 'Mother of Runes' and not q.sick and not q.tapped for q in g.bf if q is p):
+            for q in g.bf:
+                if q.name in ('Mother of Runes', 'Giver of Runes') and not q.sick and not q.tapped: q.tapped = True; g.stats['runes_saved'] += 1; return True
+        return bool(prot & set(cols))
+    def respond(s, how, cols, target_kind, uncounterable=False):
+        """Our held answer from hand: 'all' (stopped), 'one' (only the carrier saved from a wipe) or False. Uses core.try_protect's card rules
+        but with the right protection per effect: indestructible never stops exile, -X/-X or edicts; hexproof never stops wipes or edicts."""
+        g = s.g
+        if g.shield_T == g.T and how == 'destroy': return 'all'
+        best = None
+        for c in list(g.hand):
+            u = card(c); t = g.text(c)
+            if 'Instant' not in u['type']: continue
+            ctr = bool(re.search(r'[Cc]ounter target (spell|noncreature spell|instant|instant or sorcery|enchantment, instant, or sorcery)', t)) and not uncounterable
+            if ctr and re.search(r'counter target spell that targets', t, re.I): ctr = target_kind == 'target'
+            ret = bool(re.search(r'Return target spell to its owner', t))
+            phase = bool(re.search(r'phase out', t))
+            indes = bool(re.search(r'indestructible', t))
+            hexp = bool(re.search(r'hexproof(?! from)|shroud', t)) or (bool(re.search(r'protection from', t)) and target_kind == 'target')
+            veil = bool(re.search(r'hexproof from blue and from black', t)) and target_kind == 'target' and set(cols) & {'U', 'B'}
+            ok = ctr or ret or phase or (indes and how == 'destroy') or (target_kind == 'target' and (hexp or veil))
+            if not ok: continue
+            free = ('without paying its mana cost' in t and not g.cmd_zone)
+            alt = re.search(r'rather than pay', t)
+            if not (free or alt or g.pool_left >= u['mv'] or g.can_pay(u['cost'])): continue
+            single = bool(re.search(r'(^|\. )Target (artifact or creature|creature|permanent|artifact)\b|target (creature|permanent|artifact)[^.]*you control', t)) and not (ctr or ret)
+            mn = re.search(r'[Uu]p to (two|three|four|five) target permanents you control', t)
+            res = 'one' if single and target_kind == 'wipe' else 'all'
+            if best is None or (res == 'all' and best[1] == 'one'): best = (c, res, free, mn)
+        if not best: return False
+        c, res, free, mn = best
+        g.hand.remove(c); g.gy.append(c)
+        if not free and g.pool_left >= card(c)['mv']: g.pool_left -= int(card(c)['mv'])
+        if mn: g.protect_n = {'two': 2, 'three': 3, 'four': 4, 'five': 5}[mn.group(1)]
+        m = re.search(r'You gain (\d+) life', g.text(c))
+        if m: g.gain_life(int(m.group(1)))
+        if re.search(r'Return target spell to its owner', g.text(c)): g.draw(1)
+        if re.search(r'(^|\n)Rebound', g.text(c)) and c in g.gy: g.gy.remove(c); g.rebound_q.append(c)
+        g.stats['protected'] += 1; return res
+    def remove_perm(s, p, exile=False):
+        g = s.g
+        if p not in g.bf: return
+        g.leave(p, to='exile' if exile and p.name != g.cmd else 'gy')
+        if hasattr(g.mod, 'after_wipe'): g.mod.after_wipe(g)
+    # ---------------------------------------------------------------- effects
+    def kill_creature(s, k, c, prm, cols):
+        g = s.g; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
+        tgt = car or next((p for p in g.bf if p.name == g.cmd), None)
+        if tgt is None: return False
+        how = prm.get('how')
+        if how == 'dmg' and g.mod.power(g, tgt) >= 0 and (tgt.t + tgt.ctr + (7 if hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, tgt, 'Super State') else 0)) > prm['n']: return False  # too tough
+        if c == 'Snuff Out' and 'B' in card(tgt.name)['ci'] if not tgt.token else False: return False
+        if s.shielded(tgt, cols): g.stats['pod_shielded'] += 1; return True
+        r = s.respond('destroy' if how in ('destroy', 'dmg') else how, cols, 'target', prm.get('uncounterable'))
+        if r: return True
+        if how in ('destroy', 'dmg') and s.indestructible(tgt): g.stats['pod_indestructible'] += 1; return True
+        s.remove_perm(tgt, exile=(how == 'exile')); g.stats['pod_killed_carrier'] += 1
+        if tgt.name == g.cmd: g.stats['cmd_removed'] += 1
+        return True
+    def best_noncreature(s):
+        """What an artifact / nonland answer hits: Cosmic Cube, Super State, Akroma's Memorial, Genji Glove, then the best Equipment."""
+        g = s.g
+        for n in ('Super State', 'Cosmic Cube', "Akroma's Memorial", 'Genji Glove', 'The Ten Rings'):
+            p = next((q for q in g.bf if q.name == n and not q.token), None)
+            if p: return p
+        et = g.mod.engine_target(g) if hasattr(g.mod, 'engine_target') else None
+        return et
+    def kill_noncreature(s, k, c, cols, art_only=False, uncounterable=False):
+        g = s.g; p = s.best_noncreature()
+        if p is None or (art_only and 'Artifact' not in card(p.name)['type']): return False
+        if 'indestructible' in p.tags or re.search(r'(^|\n)Indestructible', g.text(p.name)): return False
+        r = s.respond('destroy', cols, 'art', uncounterable)
+        if r: return True
+        s.remove_perm(p); g.stats['pod_killed_' + ('aura' if 'Aura' in card(p.name)['type'] else 'artifact')] += 1; return True
+    def edict(s, n=1, kind='any'):
+        g = s.g
+        for _ in range(n):
+            cre = [p for p in g.bf if g.is_cre_perm(p) and (kind != 'nontoken' or not p.token)]
+            if not cre: return
+            if kind == 'greatest': v = max(cre, key=lambda p: card(p.name)['mv'] if not p.token else 0)
+            else:
+                car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
+                v = min(cre, key=lambda p: (p is car, p.name == g.cmd, g.mod.power(g, p) if hasattr(g.mod, 'power') else p.p, not p.token))
+            s.remove_perm(v); g.stats['pod_edict'] += 1
+            if v.name == g.cmd: g.stats['cmd_removed'] += 1
+    def wipe(s, how):
+        g = s.g
+        r = s.respond(how, 'B', 'wipe')
+        if r == 'all': g.stats['protected_wipe'] += 1; return
+        keep = []
+        if r == 'one':
+            wk = getattr(g.mod, 'wipe_keep', None); keep = wk(g, g.protect_n) if wk else []
+        for p in [p for p in g.bf if g.is_cre_perm(p) and p not in keep and not (how == 'destroy' and s.indestructible(p))]:
+            g.leave(p)
+            if p.name == g.cmd: g.stats['cmd_removed'] += 1
+        if hasattr(g.mod, 'after_wipe'): g.mod.after_wipe(g)
+        g.stats['wiped'] += 1
+    def art_wipe(s, ench=False):
+        g = s.g
+        r = s.respond('destroy', 'RW', 'wipe')
+        if r == 'all': return
+        for p in [p for p in g.bf if not p.token and not g.is_land(p.name) and ('Artifact' in card(p.name)['type'] or (ench and 'Enchantment' in card(p.name)['type']))
+                  and not re.search(r'(^|\n)Indestructible', g.text(p.name))]:
+            if g.is_cre_perm(p) and s.indestructible(p): continue
+            g.leave(p)
+        for p in [p for p in g.bf if p.token and 'artifact' in p.tags and 'indestructible' not in p.tags]: g.leave(p)   # Constructs, Germs die with their artifact-ness
+        if ench and hasattr(g.mod, 'drop_auras'): g.mod.drop_auras(g)
+        if hasattr(g.mod, 'after_wipe'): g.mod.after_wipe(g)
+        g.stats['pod_artwipe'] += 1
+    # ---------------------------------------------------------------- their turns
+    def their_turns(s):
+        """After our turn: each opponent draws, engines work, and at most one sorcery-speed answer each."""
+        g = s.g
+        for k in range(3):
+            s.draw(k)
+            for e in s.engines[k]:
+                if e == 'engine_art' and s.at_us(): s.kill_noncreature(k, 'Goblin Trashmaster', 'R', art_only=True)
+                if e == 'engine_ping':
+                    small = [p for p in g.bf if g.is_cre_perm(p) and p.t + p.ctr <= 1 and not s.indestructible(p)]
+                    if small and s.at_us(): g.leave(small[0]); g.stats['pod_pinged'] += 1
+                if e == 'engine_edict' and s.rng.random() < 0.5: s.edict(1)        # one of their creatures dies about every other round
+            if g.T < 2: continue
+            opts = [c for c in s.hand[k] if CARDS[c][4] == 's' and CARDS[c][3] <= s.mana()] + [c for c in s.hand[k] if CARDS[c][1] in ('edict',) and CARDS[c][3] <= s.mana()]
+            for c in dict.fromkeys(opts):
+                _, kind, prm, mv, sp, cols = CARDS[c]
+                if kind == 'edict': s.spend(k, c); s.edict(prm.get('n', 1), prm.get('kind', 'any')); break
+                if kind in ('engine_art', 'engine_ping', 'engine_edict'): s.spend(k, c); s.engines[k].append(kind); break
+                if kind == 'wipe':
+                    big = s.threat() and g.count(g.is_cre_perm) >= 1
+                    if big and (s.arch or s.rng.random() < 0.5): s.spend(k, c); s.wipe(prm['how']); break
+                if kind == 'nova':
+                    if s.threat() and (s.arch or s.rng.random() < 0.5):
+                        s.spend(k, c)
+                        nart = sum(1 for p in g.bf if not p.token and ('Artifact' in card(p.name)['type'] or 'Enchantment' in card(p.name)['type']) and not g.is_land(p.name))
+                        if nart >= 4 and g.count(g.is_cre_perm) <= 2: s.art_wipe(ench=True)
+                        else: s.wipe('destroy')
+                        break
+                if kind == 'vandal':
+                    nart = sum(1 for p in g.bf if not p.token and 'Artifact' in card(p.name)['type'] and not re.search(r'Indestructible', g.text(p.name)))
+                    if nart >= 4 and s.mana() >= 5 and (s.arch or s.rng.random() < 0.6): s.spend(k, c); s.art_wipe(); break
+                    if s.best_noncreature() and s.at_us(): s.spend(k, c); s.kill_noncreature(k, c, cols, art_only=True); break
+                if kind == 'kill' and s.at_us():
+                    if prm.get('nonland') and s.best_noncreature() is not None and not s.threat():
+                        s.spend(k, c); s.kill_noncreature(k, c, cols); break
+                    if s.threat(): s.spend(k, c); s.kill_creature(k, c, prm, cols); break
+    def combat_window(s, lead):
+        """Our attack: each opponent may answer the attacker with a held instant (their best threat-answer)."""
+        g = s.g
+        if not s.threat(): return
+        for k in range(3):
+            for c in list(s.hand[k]):
+                _, kind, prm, mv, sp, cols = CARDS[c]
+                if sp != 'i' or mv > s.mana() + (2 if c in ('Deadly Rollick', 'Deadly Rollick#Y', 'Fierce Guardianship', 'Snuff Out', 'Flare of Malice') else 0): continue
+                if kind not in ('kill', 'abrade', 'edict'): continue
+                if not s.at_us(): continue
+                s.spend(k, c)
+                if kind == 'edict': s.edict(1, prm.get('kind', 'any'))
+                elif kind == 'abrade':
+                    if lead.t + lead.ctr <= 3 and not s.indestructible(lead): s.kill_creature(k, c, {'how': 'dmg', 'n': 3}, cols)
+                    else: s.kill_noncreature(k, c, cols, art_only=True)
+                else: s.kill_creature(k, c, prm, cols)
+                g.stats['pod_combat_answer'] += 1
+                if lead not in g.bf: return
+                break
+    def counters(s, c):
+        """Y'shtola counters a key spell of ours (she keeps mana up about half the time). True if countered."""
+        g = s.g
+        if c not in KEY_SPELLS and not (c == g.cmd): return False
+        if g.on('Chimil, the Inner Sun') or getattr(g, 'veil_T', -1) == g.T: return False
+        for cc in list(s.hand[Y]):
+            _, kind, prm, mv, sp, cols = CARDS[cc]
+            if kind != 'counter': continue
+            if not prm.get('any') and 'Creature' in card(c)['type']: continue
+            if mv > s.mana() and cc != 'Fierce Guardianship': continue
+            if not (s.arch or s.threat() or s.rng.random() < FOCUS_POD): return False
+            if s.rng.random() < 0.5: return False                         # tapped out this time
+            s.spend(Y, cc); g.stats['pod_countered'] += 1; return True
+        return False

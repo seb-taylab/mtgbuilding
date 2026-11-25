@@ -26,6 +26,8 @@ def W(T=3, lib=None, hand=None, seed=1, mode='pod'):
     g = core.Game(D, C, sim_wakanda.MOD, random.Random(seed), mode)
     g.bf = []; g.gy = []; g.hand = list(hand or []); g.T = T; g.att = {}; g.mylife = 40; g.stats.clear()
     g.life = [40, 40, 40]; g.cdmg = [0, 0, 0]; g.poison = [0, 0, 0]; g.cmd_zone = True; g.tax = 0; g.drops_used = 0; g.casts = 0
+    g.pod = None                                       # card fixtures run on a controlled board: the pod's answers are tested in their own fixtures
+    if mode == 'pod': g.prof = dict(g.prof, block=0)     # no random chump blocks unless a fixture asks for them (mode='arch')
     if lib is not None: g.lib = list(lib)
     return g
 def M(): import sim_wakanda; return sim_wakanda.MOD
@@ -764,3 +766,56 @@ REG['U-cast-Open the Vaults'] = REG['B-vaults-pilot']
 def _big(g): tchalla(g); [land(g, 'Plains') for _ in range(2)]
 REG['U-cast-The Ten Rings'] = _usage_cast('The Ten Rings', _big)
 REG['U-cast-Portal to Phyrexia'] = _usage_cast('Portal to Phyrexia', _big)
+
+# ================================================================== pod interaction model (pod.py): each effect against our protection
+import pod as PODM
+def PG(T=6, arch=True, hands=None):
+    g = W(T=T, mode='arch' if arch else 'pod'); g.pod = PODM.Pod(g); g.pod.hand = [list(h) for h in (hands or [[], [], []])]; g.pod.lib = [[], [], []]; return g
+@fx('POD-edict-fodder')
+def _():   # an edict takes our least valuable creature, not T'Challa
+    g = PG(); t = tchalla(g); b = perm(g, 'Birds of Paradise'); g.pod.edict(1); return g.on(g.cmd) and not g.on('Birds of Paradise')
+@fx('POD-edict-hexproof-useless')
+def _():   # hexproof / protection / indestructible do not stop an edict
+    g = PG(); t = tchalla(g); e = perm(g, 'Swiftfoot Boots'); M().attach(g, e, t); h = perm(g, 'Hammer of Nazahn'); M().attach(g, h, t); g.pod.edict(1); return not g.on(g.cmd) and g.cmd_zone
+@fx('POD-exile-beats-indestructible')
+def _():
+    g = PG(); t = tchalla(g); h = perm(g, 'Hammer of Nazahn'); M().attach(g, h, t); t.ctr = 6
+    g.pod.kill_creature(0, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return not g.on(g.cmd)
+@fx('POD-destroy-vs-indestructible')
+def _():
+    g = PG(); t = tchalla(g); h = perm(g, 'Hammer of Nazahn'); M().attach(g, h, t); t.ctr = 6
+    g.pod.kill_creature(0, 'Withering Torment', {'how': 'destroy'}, 'B'); return g.on(g.cmd)
+@fx('POD-plate-stops-black')
+def _():
+    g = PG(); t = tchalla(g); e = perm(g, "Commander's Plate"); M().attach(g, e, t); g.pod.kill_creature(1, 'Deadly Rollick', {'how': 'exile'}, 'B')
+    a = g.on(g.cmd); g.pod.kill_creature(2, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return a and not g.on(g.cmd)
+@fx('POD-minus-wipe-kills-indestructible')
+def _():
+    g = PG(); t = tchalla(g); h = perm(g, 'Hammer of Nazahn'); M().attach(g, h, t); g.pod.wipe('minus'); return not g.on(g.cmd)
+@fx('POD-destroy-wipe-indestructible-lives')
+def _():
+    g = PG(); t = tchalla(g); h = perm(g, 'Hammer of Nazahn'); M().attach(g, h, t); b = perm(g, 'Birds of Paradise'); g.pod.wipe('destroy'); return g.on(g.cmd) and not g.on('Birds of Paradise')
+@fx('POD-heroic-vs-minus')
+def _():   # hexproof+indestructible (Heroic Intervention) does not save from -X/-X
+    g = PG(); t = tchalla(g); g.hand = ['Heroic Intervention']; [land(g, 'Forest') for _ in range(2)]; g.pool_left = 2; g.pod.wipe('minus'); return not g.on(g.cmd)
+@fx('POD-concealment-vs-minus')
+def _(): g = PG(); t = tchalla(g); g.hand = ['Clever Concealment']; [land(g, 'Plains') for _ in range(4)]; g.pool_left = 4; g.pod.wipe('minus'); return g.on(g.cmd)
+@fx('POD-artwipe')
+def _():   # artifact wipe: our Equipment and rocks die; Vibranium and The One Ring (indestructible) survive
+    g = PG(); t = tchalla(g); perm(g, 'Sol Ring'); perm(g, 'Genji Glove'); perm(g, 'The One Ring'); g.pod.art_wipe()
+    return not g.on('Sol Ring') and not g.on('Genji Glove') and g.on('The One Ring') and any('vib' in p.tags for p in g.bf)
+@fx('POD-nova-enchantments')
+def _(): g = PG(); t = tchalla(g); M().resolve(g, 'Super State'); perm(g, 'Sylvan Library'); g.pod.art_wipe(ench=True); return not g.on('Super State') and not g.on('Sylvan Library')
+@fx('POD-artifact-target-priority')
+def _(): g = PG(); t = tchalla(g); perm(g, 'Cosmic Cube'); perm(g, 'Sol Ring'); g.pod.kill_noncreature(2, 'Vindicate', 'WB'); return not g.on('Cosmic Cube') and g.on('Sol Ring')
+@fx('POD-counter')
+def _():   # Y'shtola counters a key spell (when she has a counter and mana up); Chimil makes our spells uncounterable
+    n = 0
+    for sd in range(200):
+        g = PG(hands=[[], [], ['Counterspell']]); g.pod.rng.seed(sd); n += g.pod.counters('Super State')
+    g = PG(hands=[[], [], ['Counterspell']]); perm(g, 'Chimil, the Inner Sun'); return 60 < n < 140 and not any(g.pod.counters('Super State') for _ in range(20))
+@fx('POD-politics')
+def _():   # when the table is not focusing us, a targeted answer is pointed at us only sometimes (and only once we are the threat)
+    g = PG(arch=False); t = tchalla(g); a = g.pod.threat(); t.ctr = 6; hits = 0
+    for sd in range(300): g.pod.rng.seed(sd); hits += bool(g.pod.at_us())
+    return (not a) and 80 < hits < 160

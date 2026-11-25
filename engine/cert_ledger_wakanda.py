@@ -128,7 +128,7 @@ C('Sylvan Library', [H('sim_wakanda.draw_step_extra: draw 2 more; of the 3 drawn
 C('The One Ring', [IN('indestructible: the model has no destroy effect aimed at our artifacts (opponents remove creatures and Equipment only) - reopen if artifact removal is modelled'),
    ML('protection from everything for us until our next turn: the opponent model has no damage or effects aimed at us as a player (our death is the measured clock)'),
    H('sim_wakanda.upkeep: lose 1 life per burden counter', ['D-ring']), H('sim_wakanda.upkeep: tap - burden +1, draw that many; stops before it would drop us to 8', ['D-ring', 'D-ring-stops'])], ['card draw'], 'cast; tapped every turn while life allows', ['U-cast-The One Ring'])
-C('Chimil, the Inner Sun', [ML("our spells can't be countered: the opponent model never counters our spells (only a typeless 'stop' on the kill turn)"),
+C('Chimil, the Inner Sun', [H("our spells can't be countered: pod.counters checks Chimil (Y'shtola's Counterspell, Fierce Guardianship, Rewind, Unwind)", ['POD-counter']),
    H('sim_wakanda.end_step: discover 5 - exile until nonland mv<=5, cast it free (instants to hand), rest to the bottom', ['X-chimil-discover', 'X-chimil-past-12', 'C-tchalla-discover-counts'])], ['card advantage'], 'cast when 6 mana', ['U-cast-Chimil, the Inner Sun'])
 C("Sigarda's Aid", [H('flash permission declined: Equipment are cast in the main phase (legal)', ['E-sigarda']), H('sim_wakanda.on_enter: attach on entering', ['E-sigarda'])], ['free attach'], 'cast early', ["U-cast-Sigarda's Aid"])
 # ------------------------------------------------------------------ protection, interaction

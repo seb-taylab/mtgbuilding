@@ -49,6 +49,7 @@ def is_eq(c): return 'Equipment' in card(c)['type']
 def is_art(c): return 'Artifact' in card(c)['type']
 
 class Wakanda(Base):
+    POD_READY = True
     HOLD = {"Akroma's Will", "Orim's Chant"}
     HALF_SILENCE = ("Orim's Chant",)
     KEY = ['Leyline Axe', 'Shadowspear', 'Vibranium Strike Gauntlets', 'Genji Glove', 'Blackblade Reforged', 'Hammer of Nazahn', 'Kaldra Compleat', 'Colossus Hammer']
@@ -178,7 +179,9 @@ class Wakanda(Base):
             if g.dead(): return
             if g.one_spell and g.casts >= 1: break
             if g.cmd_zone and g.T >= 2 and s.can(g, card(g.cmd)['cost'], g.tax, art=False):
-                s.spend(g, card(g.cmd)['cost'], g.tax, art=False); g.cmd_zone = False; g.casts += 1; g.enter(g.cmd); g.stats['cmd_cast'] += 1
+                s.spend(g, card(g.cmd)['cost'], g.tax, art=False); g.casts += 1
+                if g.pod and g.pod.counters(g.cmd): g.tax += 2; g.stats['cmd_countered'] += 1; s.land_drops(g); continue
+                g.cmd_zone = False; g.enter(g.cmd); g.stats['cmd_cast'] += 1
                 s.land_drops(g); continue
             opts = sorted([(s.priority(g, c), c) for c in g.hand if not g.is_land(c) and s.priority(g, c) is not None], reverse=True)
             rsv = g.reserve(); cast = False
@@ -194,6 +197,7 @@ class Wakanda(Base):
                         t = next((p for p in g.bf if p.name == CMDR), None)
                         if t: t.ctr += 2; g.stats['tchalla_counters'] += 2
                     if (is_eq(c) or 'Aura' in u['type'] or 'Vehicle' in u['type']) and g.on('Sram, Senior Edificer'): g.draw(1)
+                    if g.pod and g.pod.counters(c): g.gy.append(c); cast = True; break        # Y'shtola counters it
                     s.resolve(g, c); cast = True; break
             if not cast: break
             s.land_drops(g)
@@ -607,6 +611,13 @@ class Wakanda(Base):
         lead = car if car in atk else max(atk, key=lambda p: s.power(g, p))
         if lead.name == CMDR: s.vib(g, 1)
         s.attack_triggers(g, atk, lead)
+        if g.pod:                                                               # the table answers the attacker with held instants
+            if g.silence(): pass
+            else:
+                g.pod.combat_window(lead)
+                atk = [p for p in atk if p in g.bf]
+                if not atk: return 0
+                if lead not in g.bf: lead = max(atk, key=lambda p: s.power(g, p))
         bonus = 0
         if g.on('Bast, Panther Goddess'): bonus += g.count(g.is_cre_perm)
         storm = next((p for p in atk if p.name == 'Storm, Queen of Wakanda' and p is not lead), None)

@@ -149,6 +149,9 @@ class Game:
         s.must_T = rng.choice([4, 5, 6, 7]) if s.prof.get('must') and rng.random() < s.prof['must'] else 99
         s.mulligan()
         mod.setup(s)
+        s.pod = None
+        if POD and getattr(mod, 'POD_READY', False):                    # card-based opponent interaction from the pod's real lists
+            import pod; s.pod = pod.Pod(s)
 
     # ---------------- library ----------------
     def mulligan(s):
@@ -500,7 +503,7 @@ class Game:
             s.mod.combat(s)
             if s.dead():
                 sp = s.stop_p * (2 / 3 if any(HOPE.search(s.text(p.name)) and getattr(p, 'hit_T', 0) == s.T for p in s.bf if not p.token) else 1)
-                if s.rng.random() < sp and s.stop_used < s.prof.get('stops', 1) and not s.silence() and not s.try_protect('stop'):
+                if not s.pod and s.rng.random() < sp and s.stop_used < s.prof.get('stops', 1) and not s.silence() and not s.try_protect('stop'):
                     s.stop_used += 1; s.life = before; s.stats['lethal_stopped'] += 1
                 else: return s.T
             s.mod.main(s, second=True)
@@ -533,6 +536,10 @@ class Game:
             s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_cat'] += 1
             if len(s.bf) >= 10: s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_copy'] += 1
     def opponents_turns(s):
+        if s.pod:
+            for p in s.bf:
+                if not p.token and ARCHIVIST.search(s.text(p.name)) and s.rng.random() < 0.5: s.draw(1); s.stats['archivist'] += 1
+            s.pod.their_turns(); s.interact(); return
         for p in s.bf:                                  # Archivist of Oghma: three opponents search (fetches, tutors, ramp) about one round in two
             if not p.token and ARCHIVIST.search(s.text(p.name)) and s.rng.random() < 0.5: s.draw(1); s.stats['archivist'] += 1
         if (s.T + 1 in (s.cmd_out_T, s.cmd_out_T2) or (REPEAT and s.rng.random() < REPEAT)) and not s.cmd_zone:   # REPEAT: stress test - the table answers the commander each round with this chance
@@ -710,6 +717,7 @@ def gift(n):
 NONGW_SHARE = float(os.environ.get('NONGWSHARE', str((1 + 1 + 2 / 3) / 3)))   # share of the pod's targeted removal that is blue, black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)
 BR_SHARE = float(os.environ.get('BRSHARE', str((1 + 1 + 1 / 3) / 3)))   # share of targeted removal that is black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)
 UB_SHARE = float(os.environ.get('UBSHARE', str(2 / 3)))   # share of opponents' removal that is blue or black (Sephiroth B, Y'shtola WUB, Krenko R)
+POD = os.environ.get('POD', '1') == '1'   # 1: card-based pod interaction for decks with POD_READY (pod.py) | 0: old scheduled removal
 REPEAT = float(os.environ.get('REPEAT', '0'))   # diagnostic: chance per opponent round that the commander is answered again (on top of the pod profile)
 WORD_N = {'two': 2, 'three': 3, 'four': 4, 'five': 5}
 OPP_COLOURS = set(os.environ.get('OPPCOL', 'RBWU'))   # colours the pod's lands make (Krenko R, Sephiroth B, Y'shtola W/U/B; assumed lists)
