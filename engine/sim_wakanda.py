@@ -20,6 +20,8 @@ DORKS = ('Birds of Paradise', 'Mother of Runes', 'Giver of Runes', 'Llanowar Elv
 CRE_TUT = ['Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer', 'Storm, Queen of Wakanda', 'Brightglass Gearhulk', 'Bast, Panther Goddess', 'Kuldotha Forgemaster']
 _EQ = {}
 GENJI_FIRST = os.environ.get('GENJI', '1') == '1'
+HASTE_FIRST = os.environ.get('HASTE', '0') == '1'   # 1: a summoning-sick carrier gets a haste Equipment before anything else
+WAIT = os.environ.get('WAIT', 'old')     # old: wait for T'Challa until tax 4 / turn 9 | mana: wait only if he can be recast now, else equip a backup body
 def eqinfo(n):
     """power, per-thing scaling, keywords, equip cost, auto-attach - printed table first, parsed from the text otherwise."""
     if n in _EQ: return _EQ[n]
@@ -66,7 +68,9 @@ class Wakanda(Base):
     def carrier(s, g):
         c = next((p for p in g.bf if p.name == g.cmd), None)
         if c: return c
-        if g.tax < 4 and g.T < 9: return None                       # the commander is coming back: wait for him
+        if WAIT == 'old':
+            if g.tax < 4 and g.T < 9: return None                   # (old rule) the commander is coming back: wait for him
+        elif s.can(g, card(g.cmd)['cost'], g.tax, art=False) and g.cmd_zone: return None      # he can be recast right now: he will carry
         bodies = [p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS]
         return max(bodies, key=lambda p: (p.name == 'Storm, Queen of Wakanda', s.power(g, p))) if bodies else None
     def legendary(s, p): return not p.token and 'Legendary' in card(p.name)['type']
@@ -307,9 +311,11 @@ class Wakanda(Base):
         if not car: return
         todo = [e for e in s.equips(g) if g.att.get(id(e)) is not car and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and car.name != g.cmd and False)]
         have = s.kws(g, car)
+        need_haste = car.sick and not ('haste' in have)
+        def gives_haste(e): return 'haste' in eqinfo(e.name)['kw'] and not (e.name == "Hero's Heirloom" and not s.legendary(car))
         def rank(e):
             i = eqinfo(e.name); c = s.equip_cost(g, e, car)
-            return (e.name != 'Genji Glove', -(bool(i['kw'] & {'trample', 'flying', 'unblockable'}) and not have & {'trample', 'flying', 'unblockable'}), -('double strike' in i['kw'] and 'double strike' not in have), c - i['p'] - (5 if i['sc'] else 0))
+            return (not (HASTE_FIRST and need_haste and gives_haste(e)), e.name != 'Genji Glove', -(bool(i['kw'] & {'trample', 'flying', 'unblockable'}) and not have & {'trample', 'flying', 'unblockable'}), -('double strike' in i['kw'] and 'double strike' not in have), c - i['p'] - (5 if i['sc'] else 0))
         movers = [p for p in g.bf if p.name in ('Brass Squire', 'Auriok Windwalker') and not p.sick and not p.tapped]
         vendor = g.on('Weapons Vendor')
         for e in sorted(todo, key=rank):
