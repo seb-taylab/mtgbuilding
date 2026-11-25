@@ -53,7 +53,7 @@ class Wakanda(Base):
     # ---------------- state ----------------
     def setup(s, g):
         g.att = {}; g.poison = [0, 0, 0]; g.ring = 0; g.saga = {}; g.snap = None; g.stops_seen = 0; g.tez = False
-        g.chip = 0; g.tez_loy = 0; g.tez_used = -1; g.sprawl = {}; g.sprawl_host = {}
+        g.aura = {}; g.chip = 0; g.tez_loy = 0; g.tez_used = -1; g.sprawl = {}; g.sprawl_host = {}
         if 'Leyline Axe' in g.hand: g.hand.remove('Leyline Axe'); g.enter('Leyline Axe')
     def vib(s, g, n=1):
         for _ in range(n):
@@ -62,6 +62,12 @@ class Wakanda(Base):
     def n_art(s, g): return sum(1 for p in g.bf if 'artifact' in p.tags or (not p.token and is_art(p.name)))
     def trig_n(s, g, car): return 2 if car is not None and car.name == 'Cloud, Midgar Mercenary' and s.on_carrier(g, car) else 1
     def on_cmd(s, g, e): a = g.att.get(id(e)); return a is not None and a in g.bf and a.name == g.cmd
+    def aura_on(s, g, p, name): return any(a.name == name and g.aura.get(id(a)) is p for a in g.bf if not a.token)
+    def put_aura(s, g, a_name, target):
+        a = g.enter(a_name, sick=False); g.aura[id(a)] = target; g.stats['aura_' + a_name] += 1
+        if g.on('Sram, Senior Edificer') and False: pass
+        return a
+    def aura_target(s, g): return s.carrier(g) or max([p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS], key=lambda p: s.power(g, p), default=None)
     def attached(s, g, e): return g.att.get(id(e)) in g.bf
     def equips(s, g): return [p for p in g.bf if not p.token and is_eq(p.name)]
     def on_carrier(s, g, car): return [e for e in s.equips(g) if g.att.get(id(e)) is car and car in g.bf]
@@ -83,10 +89,11 @@ class Wakanda(Base):
             kw = card(p.name).get('kw') or []
             for a, b in (('Flying', 'flying'), ('Trample', 'trample'), ('Double strike', 'double strike'), ('Indestructible', 'indestructible')):
                 if a in kw: k.add(b)
+        if s.aura_on(g, p, 'Super State'): k |= {'flying', 'first strike', 'trample', 'haste'}
         if any(e.name == 'Colossus Hammer' for e in s.on_carrier(g, p)): k.discard('flying')
         return k | (p.tags & {'flying', 'unblockable', 'double strike'})
     def power(s, g, p):
-        base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) else p.p
+        base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) or s.aura_on(g, p, 'Super State') else p.p
         v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0) + (2 if getattr(g, 'shuri_pump', -1) == g.T else 0)
         for e in s.on_carrier(g, p):
             i = eqinfo(e.name); v += i['p']
@@ -123,6 +130,7 @@ class Wakanda(Base):
     # ---------------- casting ----------------
     def priority(s, g, c):
         if c in s.HOLD: return None
+        if c == 'Super State': return 85 if s.aura_target(g) else None
         if c == 'Vanquish the Horde': return 60 if (not g.on(g.cmd) and g.blockers() >= 2 and g.T >= 6) else None
         u = card(c); t = u['type']
         if c in ('Inscription of Abundance',): return None           # used at combat
@@ -177,6 +185,11 @@ class Wakanda(Base):
             return v
         c = [n for n in pool if is_eq(n) and card(n)['mv'] <= limit]
         return max(c, key=score) if c else None
+    def aura_or_eq(s, g):
+        have = {e.name for e in s.equips(g)} | set(g.hand)
+        genji_done = 'Genji Glove' in have or 'Genji Glove' not in g.lib
+        if 'Super State' in g.lib and genji_done and 'Super State' not in g.hand and not g.on('Super State'): return 'Super State'
+        return s.eq_pick(g)
     def small_pick(s, g, art_only=True):
         """Best artifact / creature of mana value 1 or less still in the library (Gearhulk, Tezzeret, Urza's Saga)."""
         wide = [] if art_only else ["Sigarda's Aid", 'Mother of Runes', 'Giver of Runes', 'Birds of Paradise', 'Utopia Sprawl']
@@ -185,6 +198,8 @@ class Wakanda(Base):
         return next((n for n in g.lib if card(n)['mv'] <= 1 and is_art(n) and not g.is_land(n)), None)
     def cre_pick(s, g, limit=99, green=False):
         ok = lambda n: not green or 'G' in card(n)['ci']
+        exo = g.on('Grafted Exoskeleton') or 'Grafted Exoskeleton' in g.hand
+        if exo and 'Hydra Omnivore' in g.lib and card('Hydra Omnivore')['mv'] <= limit and not g.on('Hydra Omnivore') and 'Hydra Omnivore' not in g.hand: return 'Hydra Omnivore'
         for n in CRE_TUT:
             if n in g.lib and card(n)['mv'] <= limit and not g.on(n) and n not in g.hand and ok(n): return n
         pool = [n for n in g.lib if g.is_cre(n) and card(n)['mv'] <= limit and ok(n)]
@@ -194,7 +209,11 @@ class Wakanda(Base):
             e = s.eq_pick(g)
             if e: g.lib.remove(e); g.lib.insert(0, e); g.stats['tutored'] += 1
             g.gy.append(c); return
-        if c in ("Steelshaper's Gift", 'Open the Armory'):
+        if c in ('Open the Armory', 'Federation Resupply'):
+            p = s.aura_or_eq(g)
+            if p: g.lib.remove(p); g.hand.append(p); g.stats['tutored'] += 1
+            g.gy.append(c); return
+        if c in ("Steelshaper's Gift",):
             p = s.eq_pick(g)
             if p: g.lib.remove(p); g.hand.append(p); g.stats['tutored'] += 1
             g.gy.append(c); return
@@ -213,6 +232,11 @@ class Wakanda(Base):
         if c in ("Nature's Lore", 'Three Visits', 'Farseek', 'Rampant Growth', 'Skyshroud Claim'):      # each with its own land restriction
             ty = {"Nature's Lore": ('Forest',), 'Three Visits': ('Forest',), 'Skyshroud Claim': ('Forest',), 'Farseek': ('Plains', 'Island', 'Swamp', 'Mountain'), 'Rampant Growth': ('Basic',)}[c]
             g.put_lands(2 if c == 'Skyshroud Claim' else 1, tapped=c in ('Farseek', 'Rampant Growth'), types=ty); g.gy.append(c); return
+        if c == 'Super State':
+            t = s.aura_target(g)
+            if t: s.put_aura(g, c, t); t.sick = False
+            else: g.hand.append(c)
+            return
         if c == 'Caravan Vigil':                                       # basic land to hand - onto the battlefield instead if a creature died this turn (morbid)
             b = [x for x in g.lib if 'Basic' in card(x)['type'] and g.is_land(x)]
             if b:
@@ -307,9 +331,14 @@ class Wakanda(Base):
             e = s.small_pick(g); g.leave(p)
             if e: g.lib.remove(e); g.enter(e); g.stats['saga'] += 1
     def equip_pass(s, g):
+        hy = next((p for p in g.bf if p.name == 'Hydra Omnivore'), None)
+        ex = next((e for e in s.equips(g) if e.name == 'Grafted Exoskeleton'), None)
+        if hy and ex and not s.attached(g, ex):                                     # the Hydra-infect line: Exoskeleton goes on Hydra (never moved off T'Challa - that would sacrifice him)
+            c = s.equip_cost(g, ex, hy)
+            if s.can(g, s.gen(c)): s.spend(g, s.gen(c)); s.attach(g, ex, hy); g.stats['equips'] += 1; g.stats['hydra_exo'] += 1
         car = s.carrier(g)
         if not car: return
-        todo = [e for e in s.equips(g) if g.att.get(id(e)) is not car and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and car.name != g.cmd and False)]
+        todo = [e for e in s.equips(g) if g.att.get(id(e)) is not car and not (e.name == 'Grafted Exoskeleton' and g.att.get(id(e)) in g.bf) and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and car.name != g.cmd and False)]
         have = s.kws(g, car)
         need_haste = car.sick and not ('haste' in have)
         def gives_haste(e): return 'haste' in eqinfo(e.name)['kw'] and not (e.name == "Hero's Heirloom" and not s.legendary(car))
@@ -330,7 +359,7 @@ class Wakanda(Base):
     def beam(s, g):
         if 'Federation Resupply' not in g.gy or not s.can(g, '{3}{W}', art=False): return
         back = next((p for p in g.bf if not p.token and p.name in ('Stoneforge Mystic', 'Cloud, Midgar Mercenary', 'Birds of Paradise') and p.name != g.cmd), None)
-        e = s.eq_pick(g)
+        e = s.aura_or_eq(g)
         if not back or not e: return
         s.spend(g, '{3}{W}', art=False); g.gy.remove('Federation Resupply'); g.leave(back, to='hand'); g.hand.append(back.name)
         g.lib.remove(e); g.hand.append(e); g.casts += 1; g.stats['beam'] += 1                     # exiled after
@@ -369,7 +398,7 @@ class Wakanda(Base):
             g.pact = 0
             if not s.spend(g, '{2}{G}{G}', art=False): g.mylife = 0; g.stats['pact_lost'] += 1
         if g.T >= 4: g.chip += 3 if g.prof['block'] else 0                       # (diagnostic only) the table chips at us from turn 4 - our death is the measured clock
-        g.att = {k: v for k, v in g.att.items() if v in g.bf}
+        g.att = {k: v for k, v in g.att.items() if v in g.bf}; s.drop_auras(g)
     def draw_step_extra(s, g):
         """Sylvan Library: draw two more; of the cards drawn this turn choose two - pay 4 life each to keep, or put them back on top."""
         if not getattr(g, 'lib_pending', False) or len(g.lib) < 2: return
@@ -415,7 +444,9 @@ class Wakanda(Base):
         car = s.carrier(g) or next((p for p in g.bf if p.name == g.cmd), None)
         rest = sorted([p for p in g.bf if g.is_cre_perm(p) and p is not car], key=lambda p: s.power(g, p), reverse=True)
         return ([car] if car else []) + rest[:max(0, n - (1 if car else 0))]
-    def after_wipe(s, g): g.att = {k: v for k, v in g.att.items() if v in g.bf}
+    def drop_auras(s, g):
+        for a in [a for a in g.bf if not a.token and id(a) in g.aura and g.aura[id(a)] not in g.bf]: g.bf.remove(a); g.gy.append(a.name); g.aura.pop(id(a), None)
+    def after_wipe(s, g): g.att = {k: v for k, v in g.att.items() if v in g.bf}; s.drop_auras(g)
     # ---------------- combat ----------------
     def route(s, g, p, infect):
         """Win attribution (A0.W): the creature whose hit eliminated the last opponent, and how."""
@@ -423,26 +454,37 @@ class Wakanda(Base):
             g.stats['routed'] = 1
             who = 'tchalla' if p.name == g.cmd else 'other:' + (p.name if not p.token else 'token')
             g.stats['route_' + ('poison_' if infect else '') + who] += 1
+    def spreads(s, g, p): return p is not None and (p.name == 'Hydra Omnivore' and not p.token or s.aura_on(g, p, 'Super State'))
     def hit(s, g, dmg, cmd=False, infect=False, link=False, who=None):
-        """One creature's combat damage goes to one opponent: the one it finishes fastest. Returns True if it connected with a living player."""
-        r = s._hit(g, dmg, cmd, infect, link)
+        """One creature's combat damage goes to one opponent: the one it finishes fastest. Returns True if it connected with a living player.
+        Hydra Omnivore / Super State: that much damage to each other opponent too (non-combat: no commander damage; poison if the source has infect)."""
+        r = s._hit(g, dmg, cmd, infect, link, spread=s.spreads(g, who))
         if who is not None: s.route(g, who, infect)
         return r
-    def _hit(s, g, dmg, cmd=False, infect=False, link=False):
+    def _hit(s, g, dmg, cmd=False, infect=False, link=False, spread=False):
         al = g.alive()
         if not al or dmg <= 0: return False
         def need(k): return min(g.life[k], (21 - g.cdmg[k]) if cmd else 99, (10 - g.poison[k]) if infect else 99)
+        def need_nc(k): return min(g.life[k], (10 - g.poison[k]) if infect else 99)
         k = min(al, key=need)
         if g.early():                                       # house rule: hold back, nobody eliminated before the floor
             ok = [x for x in al if need(x) > 1]
             if not ok: g.stats['held_dmg'] += dmg; g.ready_T = min(g.ready_T, g.T); return False
             k = min(ok, key=need); dmg = min(dmg, need(k) - 1)
-        if infect:
-            g.poison[k] += dmg
-            if g.poison[k] >= 10: g.life[k] = 0
-        else: g.life[k] -= dmg
-        if cmd: g.cdmg[k] += dmg
-        g.lost_turn[k] += dmg
+            if spread: dmg = min([dmg] + [need_nc(x) - 1 for x in al if x != k])      # the spread trigger is mandatory: hold back so it cannot eliminate either
+            if dmg <= 0: g.stats['held_dmg'] += 1; g.ready_T = min(g.ready_T, g.T); return False
+        def deal(x, cmbt):
+            if infect:
+                g.poison[x] += dmg
+                if g.poison[x] >= 10: g.life[x] = 0
+            else: g.life[x] -= dmg
+            if cmd and cmbt: g.cdmg[x] += dmg
+            g.lost_turn[x] += dmg
+        deal(k, True)
+        if spread:
+            for x in al:
+                if x != k: deal(x, False)
+            g.stats['spread_hits'] += 1
         if link: g.gain_life(dmg)
         return True
     def attack_triggers(s, g, atk, lead):
@@ -475,6 +517,8 @@ class Wakanda(Base):
             if e.name == 'Sword of Fire and Ice':
                 for _ in range(n): g.damage(2); g.draw(1); g.stats['sofi'] += 1
             if e.name == "Umezawa's Jitte": g.jitte = getattr(g, 'jitte', 0) + 2 * n
+            if e.name == 'Holy Avenger' and 'Super State' in g.hand and not s.aura_on(g, p, 'Super State'):
+                g.hand.remove('Super State'); s.put_aura(g, 'Super State', p); g.stats['avenger_aura'] += 1
     def one_combat(s, g, car, first):
         atk = [p for p in s.attackers(g) if p is car or s.power(g, p) >= 2 and p.name not in DORKS]
         if g.on('Bast, Panther Goddess') and g.count(g.is_cre_perm) < 3: atk = [p for p in atk if p.name != 'Bast, Panther Goddess']

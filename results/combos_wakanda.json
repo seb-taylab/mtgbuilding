@@ -1,0 +1,1623 @@
+[
+{
+"cards": [
+"Staff of Domination",
+"Arbor Adherent"
+],
+"missing": [
+"Staff of Domination",
+"Arbor Adherent"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite colored mana",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite card draw",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Arbor Adherent by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Arbor Adherent.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " You control another creature with toughness 5 or greater."
+},
+{
+"cards": [
+"Staff of Domination",
+"Bighorner Rancher"
+],
+"missing": [
+"Staff of Domination",
+"Bighorner Rancher"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite card draw",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Bighorner Rancher by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Bighorner Rancher.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Bighorner Rancher does not have summoning sickness. You control a creature with power 5 or greater."
+},
+{
+"cards": [
+"Staff of Domination",
+"Axebane Guardian"
+],
+"missing": [
+"Staff of Domination",
+"Axebane Guardian"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite colored mana",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite card draw",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Axebane Guardian by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Axebane Guardian.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Axebane Guardian does not have summoning sickness. You control at least five creatures with defender."
+},
+{
+"cards": [
+"Staff of Domination",
+"Accomplished Alchemist"
+],
+"missing": [
+"Staff of Domination",
+"Accomplished Alchemist"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate Accomplished Alchemist's second ability by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Accomplished Alchemist.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Accomplished Alchemist does not have summoning sickness. You have gained at least 5 life this turn."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Axebane Guardian"
+],
+"missing": [
+"Umbral Mantle",
+"Axebane Guardian"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Axebane Guardian by tapping it, adding at least three mana of any color.\nActivate Axebane Guardian by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Axebane Guardian. Axebane Guardian does not have summoning sickness. You control at least three creatures with defender."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Arbor Adherent"
+],
+"missing": [
+"Sword of the Paruns",
+"Arbor Adherent"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Arbor Adherent by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Arbor Adherent.\nRepeat.",
+"prereq": " You control another creature with toughness 4 or greater."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Axebane Guardian"
+],
+"missing": [
+"Sword of the Paruns",
+"Axebane Guardian"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite colored mana"
+],
+"bracket": "S",
+"desc": "Activate Axebane Guardian by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Axebane Guardian\nRepeat.",
+"prereq": " Axebane Guardian does not have summoning sickness. You control at least four creatures with defender.\nSword of the Paruns attached to Axebane Guardian"
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Bighorner Rancher"
+],
+"missing": [
+"Sword of the Paruns",
+"Bighorner Rancher"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Bighorner Rancher by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Bighorner Rancher\nRepeat.",
+"prereq": " Bighorner Rancher does not have summoning sickness. You control a creature with power 4 or greater.\nSword of the Paruns attached to Bighorner Rancher"
+},
+{
+"cards": [
+"Umbral Mantle",
+"Accomplished Alchemist"
+],
+"missing": [
+"Umbral Mantle",
+"Accomplished Alchemist"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Accomplished Alchemist by tapping it, adding at least three mana of any color.\nActivate Accomplished Alchemist by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Accomplished Alchemist. Accomplished Alchemist does not have summoning sickness. You have gained at least 3 life this turn."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Accomplished Alchemist"
+],
+"missing": [
+"Sword of the Paruns",
+"Accomplished Alchemist"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite colored mana"
+],
+"bracket": "S",
+"desc": "Activate Accomplished Alchemist by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Accomplished Alchemist\nRepeat.",
+"prereq": " Accomplished Alchemist does not have summoning sickness. You have gained at least 4 life this turn.\nSword of the Paruns attached to Accomplished Alchemist"
+},
+{
+"cards": [
+"Staff of Domination",
+"Circle of Dreams Druid"
+],
+"missing": [
+"Staff of Domination",
+"Circle of Dreams Druid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Circle of Dreams Druid by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Circle of Dreams Druid.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Circle of Dreams Druid does not have summoning sickness. You control at least five creatures."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Circle of Dreams Druid"
+],
+"missing": [
+"Umbral Mantle",
+"Circle of Dreams Druid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Circle of Dreams Druid by tapping it, adding at least three mana of any color.\nActivate Circle of Dreams Druid by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Circle of Dreams Druid. Circle of Dreams Druid does not have summoning sickness. You control at least three creatures."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Circle of Dreams Druid"
+],
+"missing": [
+"Sword of the Paruns",
+"Circle of Dreams Druid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Circle of Dreams Druid by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Circle of Dreams Druid\nRepeat.",
+"prereq": " Circle of Dreams Druid does not have summoning sickness. You control at least four creatures.\nSword of the Paruns attached to Circle of Dreams Druid"
+},
+{
+"cards": [
+"Caduceus, Staff of Hermes",
+"Pariah's Shield"
+],
+"missing": [
+"Caduceus, Staff of Hermes",
+"Pariah's Shield"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Prevent all damage that would be dealt to you",
+"Lock"
+],
+"bracket": "S",
+"desc": "Whenever damage would be dealt to you, Pariah's Shield causes that damage to be redirected to the creature it is attached to.\nSince Caduceus grants an ability to the creature preventing damage being dealt to it, no damage is dealt to you or to that creature.",
+"prereq": "Caduceus and Pariah's Shield are attached to the same creature. Your life total is 30 or higher."
+},
+{
+"cards": [
+"Staff of Domination",
+"Brigid, Clachan's Heart // Brigid, Doun's Mind"
+],
+"missing": [
+"Staff of Domination",
+"Brigid, Clachan's Heart // Brigid, Doun's Mind"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite green mana",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite white mana"
+],
+"bracket": "S",
+"desc": "Activate Brigid by tapping it, adding at least {G}{G}{G}{G}{G} or {W}{W}{W}{W}{W}\nActivate Staff of Domination's third ability by paying {3}, untapping Brigid.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " You control at least five other creatures"
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Brigid, Clachan's Heart // Brigid, Doun's Mind"
+],
+"missing": [
+"Sword of the Paruns",
+"Brigid, Clachan's Heart // Brigid, Doun's Mind"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite white mana"
+],
+"bracket": "S",
+"desc": "Activate Brigid by tapping it, adding at least {G}{G}{G}{G} or {W}{W}{W}{W}\nActivate Sword of the Paruns by paying {3}, untapping Brigid\nRepeat.",
+"prereq": " You control at least four other creatures"
+},
+{
+"cards": [
+"Devoted Druid",
+"Luxior, Giada's Gift"
+],
+"missing": [
+"Devoted Druid",
+"Luxior, Giada's Gift"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Devoted Druid's first ability by tapping it, adding {G}.\nActivate Devoted Druid's second ability by putting a -1/-1 counter on it, untapping it.\nBecause Luxior gives Devoted Druid +1/+1 for each counter on it, Devoted Druid's toughness remains unchanged.\nRepeat.",
+"prereq": " Luxior attached to Devoted Druid.\nDevoted Druid does not have summoning sickness."
+},
+{
+"cards": [
+"Staff of Domination",
+"Doc Samson, Super Psychiatrist"
+],
+"missing": [
+"Staff of Domination",
+"Doc Samson, Super Psychiatrist"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "R",
+"desc": "Activate Doc Samson by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Doc Samson.\nActivate Staff of Domination's first ability by paying {1}, untapping it. \nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Umbral Mantle",
+"Doc Samson, Super Psychiatrist"
+],
+"missing": [
+"Umbral Mantle",
+"Doc Samson, Super Psychiatrist"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinitely large creature until end of turn"
+],
+"bracket": "R",
+"desc": "Activate Doc Samson by tapping it, adding at least three mana of any color.\nActivate Doc Samson by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Doc Samson. "
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Doc Samson, Super Psychiatrist"
+],
+"missing": [
+"Sword of the Paruns",
+"Doc Samson, Super Psychiatrist"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "R",
+"desc": "Activate Doc Samson by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Doc Samson.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Staff of Domination",
+"Elvish Archdruid"
+],
+"missing": [
+"Staff of Domination",
+"Elvish Archdruid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Elvish Archdruid by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Elvish Archdruid.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Elvish Archdruid does not have summoning sickness. You control at least five Elves."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Elvish Archdruid"
+],
+"missing": [
+"Umbral Mantle",
+"Elvish Archdruid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Elvish Archdruid by tapping it, adding at least {G}{G}{G}.\nActivate Elvish Archdruid by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Elvish Archdruid. Elvish Archdruid does not have summoning sickness. You control at least three Elves."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Fanatic of Rhonas"
+],
+"missing": [
+"Umbral Mantle",
+"Fanatic of Rhonas"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Fanatic of Rhonas's second ability by tapping it, adding {G}{G}{G}{G}.\nActivate Fanatic of Rhonas using the ability from Umbral Mantle by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": " Umbral Mantle attached to Fanatic of Rhonas.\nFanatic of Rhonas does not have summoning sickness.\nYou control a creature with power 4 or greater."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Elvish Archdruid"
+],
+"missing": [
+"Sword of the Paruns",
+"Elvish Archdruid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Elvish Archdruid by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Elvish Archdruid\nRepeat.",
+"prereq": " Elvish Archdruid does not have summoning sickness. You control at least four Elves.\nSword of the Paruns attached to Elvish Archdruid"
+},
+{
+"cards": [
+"Staff of Domination",
+"Gyre Sage"
+],
+"missing": [
+"Staff of Domination",
+"Gyre Sage"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Gyre Sage by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Gyre Sage.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Gyre Sage does not have summoning sickness, and has at least five +1/+1 counters on it."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Gyre Sage"
+],
+"missing": [
+"Umbral Mantle",
+"Gyre Sage"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Gyre Sage by tapping it, adding at least three mana of any color.\nActivate Gyre Sage by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Gyre Sage. Gyre Sage does not have summoning sickness, and has at least three +1/+1 counters on it."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Gyre Sage"
+],
+"missing": [
+"Sword of the Paruns",
+"Gyre Sage"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Gyre Sage by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Gyre Sage\nRepeat.",
+"prereq": " Gyre Sage does not have summoning sickness, and has at least four +1/+1 counters on it.\nSword of the Paruns attached to Gyre Sage"
+},
+{
+"cards": [
+"Staff of Domination",
+"Harabaz Druid"
+],
+"missing": [
+"Staff of Domination",
+"Harabaz Druid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite colored mana",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite card draw",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Harabaz Druid by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Harabaz Druid.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Harabaz Druid does not have summoning sickness. You control at least five Allies."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Harabaz Druid"
+],
+"missing": [
+"Umbral Mantle",
+"Harabaz Druid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Harabaz Druid by tapping it, adding at least three mana of any color.\nActivate Harabaz Druid by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Harabaz Druid. Harabaz Druid does not have summoning sickness. You control at least three Allies."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Harabaz Druid"
+],
+"missing": [
+"Sword of the Paruns",
+"Harabaz Druid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite colored mana"
+],
+"bracket": "S",
+"desc": "Activate Harabaz Druid by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Harabaz Druid\nRepeat.",
+"prereq": " Harabaz Druid does not have summoning sickness. You control at least four Allies.\nSword of the Paruns attached to Harabaz Druid"
+},
+{
+"cards": [
+"Umbral Mantle",
+"Gumato"
+],
+"missing": [
+"Umbral Mantle",
+"Gumato"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinitely large creature until end of turn"
+],
+"bracket": "S",
+"desc": "Activate Gumato by tapping it, adding {G}{G}{G}\nActivate Gumato by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Staff of Domination",
+"Karametra's Acolyte"
+],
+"missing": [
+"Staff of Domination",
+"Karametra's Acolyte"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Karametra's Acolyte by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Karametra's Acolyte.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Karametra's Acolyte does not have summoning sickness. Your devotion to green is at least five."
+},
+{
+"cards": [
+"Staff of Domination",
+"Kami of Whispered Hopes"
+],
+"missing": [
+"Staff of Domination",
+"Kami of Whispered Hopes"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate Kami of Whispered Hopes by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Kami of Whispered Hopes.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Kami of Whispered Hopes does not have summoning sickness, and has power 5 or greater."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Incubation Druid"
+],
+"missing": [
+"Umbral Mantle",
+"Incubation Druid"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinitely large creature until end of turn"
+],
+"bracket": "S",
+"desc": "Activate Incubation Druid by tapping it, adding {3}.\nActivate Incubation Druid by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "You control a mana-producing land.\nIncubation Druid does not have summoning sickness.\nUmbral Mantle attached to Incubation Druid. "
+},
+{
+"cards": [
+"Umbral Mantle",
+"Karametra's Acolyte"
+],
+"missing": [
+"Umbral Mantle",
+"Karametra's Acolyte"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Karametra's Acolyte by tapping it, adding at least {G}{G}{G}.\nActivate Karametra's Acolyte by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Karametra's Acolyte. Karametra's Acolyte does not have summoning sickness. Your devotion to green is at least 3."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Kami of Whispered Hopes"
+],
+"missing": [
+"Umbral Mantle",
+"Kami of Whispered Hopes"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Kami of Whispered Hopes by tapping it, adding an amount of mana of any color equal to its power.\nActivate Kami of Whispered Hopes by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Kami of Whispered Hopes. Kami of Whispered Hopes does not have summoning sickness."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Karametra's Acolyte"
+],
+"missing": [
+"Sword of the Paruns",
+"Karametra's Acolyte"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Karametra's Acolyte by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Karametra's Acolyte\nRepeat.",
+"prereq": " Karametra's Acolyte does not have summoning sickness. Your devotion to green is at least four.\nSword of the Paruns attached to Karametra's Acolyte"
+},
+{
+"cards": [
+"Staff of Domination",
+"Heronblade Elite"
+],
+"missing": [
+"Staff of Domination",
+"Heronblade Elite"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite colored mana",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite card draw",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Heronblade Elite by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Heronblade Elite.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Heronblade Elite does not have summoning sickness, and has power 5 or greater."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Kami of Whispered Hopes"
+],
+"missing": [
+"Sword of the Paruns",
+"Kami of Whispered Hopes"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate Kami of Whispered Hopes by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Kami of Whispered Hopes\nRepeat.",
+"prereq": " Kami of Whispered Hopes does not have summoning sickness, and has power 4 or greater.\nSword of the Paruns attached to Kami of Whispered Hopes"
+},
+{
+"cards": [
+"Umbral Mantle",
+"Heronblade Elite"
+],
+"missing": [
+"Umbral Mantle",
+"Heronblade Elite"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Heronblade Elite by tapping it, adding at least three mana of any color.\nActivate Heronblade Elite by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Heronblade Elite. Heronblade Elite does not have summoning sickness, and has power 3 or greater."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Heronblade Elite"
+],
+"missing": [
+"Sword of the Paruns",
+"Heronblade Elite"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite colored mana"
+],
+"bracket": "S",
+"desc": "Activate Heronblade Elite by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Heronblade Elite\nRepeat.",
+"prereq": " Heronblade Elite does not have summoning sickness, and has power 4 or greater.\nSword of the Paruns attached to Heronblade Elite"
+},
+{
+"cards": [
+"Staff of Domination",
+"Marwyn, the Nurturer"
+],
+"missing": [
+"Staff of Domination",
+"Marwyn, the Nurturer"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Marwyn by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Marwyn.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Marwyn does not have summoning sickness, and has power 5 or greater."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Marwyn, the Nurturer"
+],
+"missing": [
+"Umbral Mantle",
+"Marwyn, the Nurturer"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Marwyn by tapping it, adding an amount of {G} equal to its power.\nActivate Marwyn by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Marwyn. Marwyn does not have summoning sickness."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Llanowar Tribe"
+],
+"missing": [
+"Umbral Mantle",
+"Llanowar Tribe"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinitely large creature until end of turn"
+],
+"bracket": "O",
+"desc": "Activate Llanowar Tribe by tapping it, adding {G}{G}{G}.\nActivate Llanowar Tribe by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Llanowar Tribe. Llanowar Tribe does not have summoning sickness."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Marwyn, the Nurturer"
+],
+"missing": [
+"Sword of the Paruns",
+"Marwyn, the Nurturer"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Marwyn by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Marwyn\nRepeat.",
+"prereq": " Marwyn does not have summoning sickness, and has power 4 or greater.\nSword of the Paruns attached to Marwyn"
+},
+{
+"cards": [
+"Staff of Domination",
+"Mona Lisa, Science Geek"
+],
+"missing": [
+"Staff of Domination",
+"Mona Lisa, Science Geek"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "R",
+"desc": "Activate Mona Lisa by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Mona Lisa.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Umbral Mantle",
+"Mona Lisa, Science Geek"
+],
+"missing": [
+"Umbral Mantle",
+"Mona Lisa, Science Geek"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinitely large creature until end of turn"
+],
+"bracket": "R",
+"desc": "Activate Mona Lisa by tapping it, adding an amount of colored mana equal to its power.\nActivate Mona Lisa by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Mona Lisa, Science Geek"
+],
+"missing": [
+"Sword of the Paruns",
+"Mona Lisa, Science Geek"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "R",
+"desc": "Activate Mona Lisa by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Mona Lisa.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Myr Welder",
+"Staff of Domination",
+"Sol Ring"
+],
+"missing": [
+"Myr Welder",
+"Staff of Domination"
+],
+"n": 3,
+"uses_cmd": false,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite colorless mana",
+"Tap all creatures opponents control"
+],
+"bracket": "E",
+"desc": "Activate Myr Welder using Sol Ring's ability by tapping it, adding {C}{C}\nActivate Myr Welder using Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Myr Welder",
+"Staff of Domination",
+"Thran Dynamo"
+],
+"missing": [
+"Myr Welder",
+"Staff of Domination"
+],
+"n": 3,
+"uses_cmd": false,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite colorless mana",
+"Tap all creatures opponents control"
+],
+"bracket": "E",
+"desc": "Activate Myr Welder using Thran Dynamo's ability by tapping it, adding {C}{C}{C}.\nActivate Myr Welder using Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Staff of Domination",
+"Overgrown Battlement"
+],
+"missing": [
+"Staff of Domination",
+"Overgrown Battlement"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Overgrown Battlement by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Overgrown Battlement.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Overgrown Battlement does not have summoning sickness. You control at least five creatures with defender."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Overgrown Battlement"
+],
+"missing": [
+"Umbral Mantle",
+"Overgrown Battlement"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Overgrown Battlement by tapping it, adding at least three mana of any color.\nActivate Overgrown Battlement by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Overgrown Battlement. Overgrown Battlement does not have summoning sickness. You control at least three creatures with defender."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Overgrown Battlement"
+],
+"missing": [
+"Sword of the Paruns",
+"Overgrown Battlement"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Overgrown Battlement by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Overgrown Battlement\nRepeat.",
+"prereq": " Overgrown Battlement does not have summoning sickness. You control at least four creatures with defender.\nSword of the Paruns attached to Overgrown Battlement"
+},
+{
+"cards": [
+"Staff of Domination",
+"Priest of Titania"
+],
+"missing": [
+"Staff of Domination",
+"Priest of Titania"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Priest of Titania by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Priest of Titania.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Priest of Titania does not have summoning sickness. There are at least five Elves on the battlefield."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Priest of Titania"
+],
+"missing": [
+"Umbral Mantle",
+"Priest of Titania"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Priest of Titania by tapping it, adding at least {G}{G}{G}.\nActivate Priest of Titania by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Priest of Titania. Priest of Titania does not have summoning sickness. There are at least three Elves on the battlefield."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Priest of Titania"
+],
+"missing": [
+"Sword of the Paruns",
+"Priest of Titania"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Priest of Titania by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Priest of Titania\nRepeat.",
+"prereq": " Priest of Titania does not have summoning sickness. There are at least four Elves on the battlefield.\nSword of the Paruns attached to Priest of Titania"
+},
+{
+"cards": [
+"Staff of Domination",
+"Rainveil Rejuvenator"
+],
+"missing": [
+"Staff of Domination",
+"Rainveil Rejuvenator"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite card draw",
+"Infinite green mana",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "R",
+"desc": "Activate Rainveil Rejuvenator by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Rainveil Rejuvenator.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Rainveil Rejuvenator"
+],
+"missing": [
+"Sword of the Paruns",
+"Rainveil Rejuvenator"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "R",
+"desc": "Activate Rainveil Rejuvenator by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Rainveil Rejuvenator.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Staff of Domination",
+"Sanctum Weaver"
+],
+"missing": [
+"Staff of Domination",
+"Sanctum Weaver"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate Sanctum Weaver by tapping it, adding at least five mana of any color.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Sanctum Weaver.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Sanctum Weaver does not have summoning sickness. You control at least five enchantments."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Sanctum Weaver"
+],
+"missing": [
+"Umbral Mantle",
+"Sanctum Weaver"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Sanctum Weaver by tapping it, adding at least three mana of any color.\nActivate Sanctum Weaver by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Sanctum Weaver. Sanctum Weaver does not have summoning sickness. You control at least three enchantments."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Sanctum Weaver"
+],
+"missing": [
+"Sword of the Paruns",
+"Sanctum Weaver"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate Sanctum Weaver by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Sanctum Weaver\nRepeat.",
+"prereq": " Sanctum Weaver does not have summoning sickness. You control at least four enchantments.\nSword of the Paruns attached to Sanctum Weaver"
+},
+{
+"cards": [
+"Staff of Domination",
+"Wirewood Channeler"
+],
+"missing": [
+"Staff of Domination",
+"Wirewood Channeler"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate Wirewood Channeler by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Wirewood Channeler.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Wirewood Channeler does not have summoning sickness. There are at least five Elves on the battlefield."
+},
+{
+"cards": [
+"Staff of Domination",
+"Viridian Joiner"
+],
+"missing": [
+"Staff of Domination",
+"Viridian Joiner"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite card draw",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Viridian Joiner by tapping it, adding at least {G}{G}{G}{G}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Viridian Joiner.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " Viridian Joiner does not have summoning sickness, and has power 5 or greater."
+},
+{
+"cards": [
+"Staff of Domination",
+"Topiary Lecturer"
+],
+"missing": [
+"Staff of Domination",
+"Topiary Lecturer"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Tap all creatures opponents control",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite green mana",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "R",
+"desc": "Activate Topiary Lecturer by tapping it, adding at least {G}{G}{G}{G}{G}\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Topiary Lecturer.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Teferi's Protection",
+"Spellbinder"
+],
+"missing": [
+"Teferi's Protection",
+"Spellbinder"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Permanents you control phase out during your opponents' turns",
+"You have protection from everything during your opponents' turns",
+"Your life total can't change during your opponents' turns",
+"Lock"
+],
+"bracket": "S",
+"desc": "Deal combat damage to an opponent using the creature that has Spellbinder attached.\nSpellbinder triggers, casting a copy of Teferi's Protection without paying its mana cost.\nResolve the copy of Teferi's Protection, phasing out all permanents you control and causing you to have protection from everything and preventing your life total from changing until your next turn.\nRepeat during each of your turns.",
+"prereq": " Spellbinder attached to a creature that can attack this turn and that cannot be blocked and killed by an opponent."
+},
+{
+"cards": [
+"Staff of Domination",
+"The Notary Hobbits"
+],
+"missing": [
+"Staff of Domination",
+"The Notary Hobbits"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite card draw",
+"Infinite colorless mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Tap all creatures opponents control"
+],
+"bracket": "S",
+"desc": "Activate The Notary Hobbits by tapping it, adding at least {C}{C}{C}{C}{C}\nActivate Staff of Domination's third ability by paying {3}, untapping The Notary Hobbits.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"prereq": " You control at least five Halflings."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"The Notary Hobbits"
+],
+"missing": [
+"Sword of the Paruns",
+"The Notary Hobbits"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colorless mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate The Notary Hobbits by tapping it, adding at least {C}{C}{C}{C}\nActivate Sword of the Paruns by paying {3}, untapping The Notary Hobbits.\nRepeat.",
+"prereq": " You control at least four Halflings."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Wirewood Channeler"
+],
+"missing": [
+"Sword of the Paruns",
+"Wirewood Channeler"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "S",
+"desc": "Activate Wirewood Channeler by tapping it, adding at least four mana of any color.\nActivate Sword of the Paruns by paying {3}, untapping Wirewood Channeler\nRepeat.",
+"prereq": " Wirewood Channeler does not have summoning sickness. There are at least four Elves on the battlefield.\nSword of the Paruns attached to Wirewood Channeler."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Viridian Joiner"
+],
+"missing": [
+"Sword of the Paruns",
+"Viridian Joiner"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite green mana"
+],
+"bracket": "S",
+"desc": "Activate Viridian Joiner by tapping it, adding at least {G}{G}{G}{G}.\nActivate Sword of the Paruns by paying {3}, untapping Viridian Joiner\nRepeat.",
+"prereq": " Viridian Joiner does not have summoning sickness, and has power 4 or greater.\nSword of the Paruns attached to Viridian Joiner"
+},
+{
+"cards": [
+"Umbral Mantle",
+"The Notary Hobbits"
+],
+"missing": [
+"Umbral Mantle",
+"The Notary Hobbits"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colorless mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinitely large creature until end of turn"
+],
+"bracket": "S",
+"desc": "Activate The Notary Hobbits by tapping it, adding at least {C}{C}{C}{C}\nActivate The Notary Hobbits by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": " You control at least four Halflings."
+},
+{
+"cards": [
+"Sword of the Paruns",
+"Topiary Lecturer"
+],
+"missing": [
+"Sword of the Paruns",
+"Topiary Lecturer"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control"
+],
+"bracket": "R",
+"desc": "Activate Topiary Lecturer by tapping it, adding at least {G}{G}{G}{G}\nActivate Sword of the Paruns by paying {3}, untapping Topiary Lecturer.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Umbral Mantle",
+"Viridian Joiner"
+],
+"missing": [
+"Umbral Mantle",
+"Viridian Joiner"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Viridian Joiner by tapping it, adding an amount of {G} equal to its power.\nActivate Viridian Joiner by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Viridian Joiner. Viridian Joiner does not have summoning sickness."
+},
+{
+"cards": [
+"Umbral Mantle",
+"Topiary Lecturer"
+],
+"missing": [
+"Umbral Mantle",
+"Topiary Lecturer"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite green mana",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinitely large creature until end of turn"
+],
+"bracket": "R",
+"desc": "Activate Topiary Lecturer by tapping it, adding an amount of {G} equal to its power.\nActivate Topiary Lecturer by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": " "
+},
+{
+"cards": [
+"Umbral Mantle",
+"Wirewood Channeler"
+],
+"missing": [
+"Umbral Mantle",
+"Wirewood Channeler"
+],
+"n": 2,
+"uses_cmd": false,
+"produces": [
+"Infinite colored mana",
+"Infinitely large creature until end of turn",
+"Infinite untap of creatures you control",
+"Infinite mana creatures you control can produce"
+],
+"bracket": "S",
+"desc": "Activate Wirewood Channeler by tapping it, adding at least three mana of any color.\nActivate Wirewood Channeler by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+"prereq": "Umbral Mantle attached to Wirewood Channeler. Wirewood Channeler does not have summoning sickness. There are at least three Elves on the battlefield."
+}
+]

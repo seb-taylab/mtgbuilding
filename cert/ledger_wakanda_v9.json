@@ -3280,8 +3280,12 @@
    },
    {
     "text": "Whenever equipped creature deals combat damage, you may put an Aura card from your hand onto the battlefield attached to it.",
-    "status": "INAPPLICABLE",
-    "note": "put an Aura from hand onto the creature: the only Aura in the pool is Utopia Sprawl (enchant Forest), which cannot legally attach to a creature - reopen if a creature Aura is added"
+    "status": "HANDLED",
+    "where": "combat damage to a player: Super State from hand onto that creature (Utopia Sprawl cannot enchant a creature)",
+    "fixtures": [
+     "S-avenger"
+    ],
+    "note": "damage to creatures is not modelled"
    },
    {
     "text": "Equip {2}{W}",
@@ -4510,6 +4514,130 @@
    ]
   },
   "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hydra Omnivore": {
+  "oracle_hash": "b83b188d872c8473",
+  "clauses": [
+   {
+    "text": "Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+    "status": "HANDLED",
+    "where": "sim_wakanda._hit spread: that much damage to each other opponent (non-combat: no commander damage; poison with infect); held back before turn 6",
+    "fixtures": [
+     "H-hydra-spread",
+     "H-hydra-exo-tablekill",
+     "H-hydra-early-hold"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher",
+    "commander-independent carrier"
+   ],
+   "pilot": "tutored first when Grafted Exoskeleton is in reach; a loose Exoskeleton goes on it",
+   "fixtures": [
+    "U-cast-Hydra Omnivore",
+    "H-hydra-exo-pilot",
+    "H-hydra-tutor"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Grafted Exoskeleton (one hit = 10 poison to all three)",
+    "status": "HANDLED",
+    "fixtures": [
+     "H-hydra-exo-tablekill",
+     "H-hydra-exo-pilot"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Super State": {
+  "oracle_hash": "5eda06e52a30028f",
+  "clauses": [
+   {
+    "text": "Enchant creature you control",
+    "status": "HANDLED",
+    "where": "enchant creature we control: onto the carrier (or the biggest body); falls off when it leaves",
+    "fixtures": [
+     "S-superstate",
+     "S-superstate-falls-off",
+     "S-superstate-no-target"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Enchanted creature has base power and toughness 9/9 and has flying, first strike, trample, and haste.",
+    "status": "MODEL_LIMIT",
+    "where": "base 9/9 flying, trample, haste",
+    "fixtures": [
+     "S-superstate"
+    ],
+    "note": "HANDLED: base 9/9 flying, trample, haste | MODEL_LIMIT: first strike: opponents never block, attack or fight in the abstract model",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "base 9/9 flying, trample, haste",
+      "fixtures": [
+       "S-superstate"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "first strike: opponents never block, attack or fight in the abstract model",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   },
+   {
+    "text": "Whenever enchanted creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+    "status": "HANDLED",
+    "where": "combat damage to an opponent spreads to each other opponent",
+    "fixtures": [
+     "S-superstate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher",
+    "commander-independent route"
+   ],
+   "pilot": "cast on the carrier; tutored after Genji Glove by Open the Armory / Federation Resupply",
+   "fixtures": [
+    "U-cast-Super State",
+    "S-tutor-order"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Holy Avenger (free from hand)",
+    "status": "HANDLED",
+    "fixtures": [
+     "S-avenger"
+    ]
+   },
+   {
+    "with": "Sram draw (Aura)",
+    "status": "HANDLED",
+    "fixtures": [
+     "S-sram-aura"
+    ]
+   },
+   {
+    "with": "Grafted Exoskeleton (spread poison)",
+    "status": "HANDLED",
+    "fixtures": [
+     "H-hydra-exo-tablekill"
+    ]
+   }
+  ],
   "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

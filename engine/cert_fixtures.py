@@ -649,3 +649,46 @@ def register_candidate_usage():
     REG['U-land-Exotic Orchard'] = _usage_land('Exotic Orchard')
     REG['U-cast-Summoner\'s Pact'] = _usage_cast("Summoner's Pact")
 register_candidate_usage()
+
+# ================================================================== combo packages (finite): Hydra Omnivore, Super State, Holy Avenger
+@fx('H-hydra-spread')
+def _():   # combat damage to an opponent: that much to each other opponent (not commander damage)
+    g = W(T=7); h = perm(g, 'Hydra Omnivore'); M().hit(g, 8, who=h); return sorted(g.life) == [32, 32, 32] and g.cdmg == [0, 0, 0]
+@fx('H-hydra-exo-tablekill')
+def _():   # with Grafted Exoskeleton: 10 infect to one opponent = 10 poison to all three
+    g = W(T=7); h = perm(g, 'Hydra Omnivore'); e = perm(g, 'Grafted Exoskeleton'); M().attach(g, e, h)
+    M().one_combat(g, h, True); return g.dead() and g.poison == [10, 10, 10]
+@fx('H-hydra-early-hold')
+def _():   # before turn 6 the mandatory spread is held back too: nobody eliminated
+    g = W(T=4); h = perm(g, 'Hydra Omnivore'); e = perm(g, 'Grafted Exoskeleton'); M().attach(g, e, h); g.poison = [0, 5, 5]
+    M().one_combat(g, h, True); return len(g.alive()) == 3 and max(g.poison) <= 9
+@fx('H-hydra-exo-pilot')
+def _():   # the pilot puts a loose Exoskeleton on Hydra, and never moves it off (that would sacrifice Hydra)
+    g = W(T=7); t = tchalla(g); h = perm(g, 'Hydra Omnivore'); e = perm(g, 'Grafted Exoskeleton'); [land(g, 'Plains') for _ in range(4)]
+    M().equip_pass(g); M().equip_pass(g); return M().on_carrier(g, h) == [e] and g.on('Hydra Omnivore') and g.on(g.cmd)
+@fx('H-hydra-tutor')
+def _(): g = W(lib=['Plains', 'Stoneforge Mystic', 'Hydra Omnivore']); perm(g, 'Grafted Exoskeleton'); M().resolve(g, "Eladamri's Call"); return g.hand == ['Hydra Omnivore']
+@fx('S-superstate')
+def _():   # enchant creature: base 9/9, flying, first strike, trample, haste; combat damage spreads to every other opponent
+    g = W(T=7); t = tchalla(g, sick=True); M().resolve(g, 'Super State'); k = M().kws(g, t)
+    ok = M().power(g, t) == 9 and {'flying', 'trample', 'first strike', 'haste'} <= k and not t.sick
+    M().one_combat(g, t, True); return ok and sorted(g.life) == [31, 31, 31] and max(g.cdmg) == 9
+@fx('S-superstate-falls-off')
+def _(): g = W(T=7); t = tchalla(g); M().resolve(g, 'Super State'); g.leave(t); M().upkeep(g); return not g.on('Super State') and 'Super State' in g.gy
+@fx('S-superstate-no-target')
+def _(): g = W(T=7); M().resolve(g, 'Super State'); return 'Super State' in g.hand
+@fx('S-avenger')
+def _():   # Holy Avenger: combat damage -> Super State from hand onto that creature, free
+    g = W(T=7, hand=['Super State']); t = tchalla(g); e = perm(g, 'Holy Avenger'); M().attach(g, e, t); M().one_combat(g, t, True)
+    return M().aura_on(g, t, 'Super State') and 'Super State' not in g.hand
+@fx('S-tutor-order')
+def _():   # Open the Armory: Genji Glove first, then Super State
+    g = W(lib=['Plains', 'Genji Glove', 'Super State']); M().resolve(g, 'Open the Armory'); a = g.hand == ['Genji Glove']
+    M().resolve(g, 'Open the Armory'); return a and 'Super State' in g.hand
+@fx('S-sram-aura')
+def _():
+    g = W(T=7, lib=['Plains'] * 4, hand=['Super State']); t = tchalla(g); perm(g, 'Sram, Senior Edificer'); [land(g, 'Plains') for _ in range(7)]; M().main(g)
+    return g.on('Super State') and len(g.lib) == 3
+
+REG['U-cast-Hydra Omnivore'] = _usage_cast('Hydra Omnivore')
+REG['U-cast-Super State'] = _usage_cast('Super State', lambda g: tchalla(g))

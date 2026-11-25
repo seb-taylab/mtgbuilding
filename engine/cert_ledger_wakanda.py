@@ -168,7 +168,7 @@ C('Shadowspear', [H('+1/+1 trample lifelink', ['K-shadowspear']), ML("{1}: oppon
 C('Leyline Axe', [H('setup: from the opening hand onto the battlefield', ['K-leyline-opening']), H('+1/+1 double strike trample', ['K-leyline']), H('equip 3', ['K-leyline'])], EQ_ROLE + ['double strike'], 'free from the opening hand, else cast', ['U-cast-Leyline Axe'])
 C('Lightning Greaves', [H('haste; shroud shields the commander only while attached (core on_cmd)', ['K-greaves']), H('equip 0', ['K-greaves'])], EQ_ROLE + ['protection', 'haste'], 'cast; equipped to T\'Challa', ['U-cast-Lightning Greaves'])
 C('Fireshrieker', [H('double strike', ['K-fireshrieker']), H('equip 2', ['K-fireshrieker'])], EQ_ROLE + ['double strike'], 'cast', ['U-cast-Fireshrieker'])
-C('Holy Avenger', [H('double strike', ['K-holy-avenger']), IN('put an Aura from hand onto the creature: the only Aura in the pool is Utopia Sprawl (enchant Forest), which cannot legally attach to a creature - reopen if a creature Aura is added'), H('equip {2}{W} = 3', ['K-holy-avenger'])],
+C('Holy Avenger', [H('double strike', ['K-holy-avenger']), H('combat damage to a player: Super State from hand onto that creature (Utopia Sprawl cannot enchant a creature)', ['S-avenger'], 'damage to creatures is not modelled'), H('equip {2}{W} = 3', ['K-holy-avenger'])],
   EQ_ROLE + ['double strike'], 'cast', ['U-cast-Holy Avenger'])
 C("Swordsman's Steel", [H('enters: draw one per Equipment we control', ['K-swordsman']), H('+2/+2 per Equipment we control', ['K-swordsman']), H('equip 3', ['K-swordsman'])], EQ_ROLE + ['card draw'], 'cast late (more Equipment = more cards)', ["U-cast-Swordsman's Steel"])
 C('Sword of Fire and Ice', [H('+2/+2; protection from red and blue gives no shield in the model (targeted removal colour is checked only for Plate/Veil)', ['K-sofi'], 'protection from R/U against targeted removal not credited - conservative'),
@@ -206,6 +206,14 @@ C("Avacyn's Pilgrim", [H('{T}: Add {W}', ['K-pilgrim'])], ROCK, 'cast early', ["
 C('Exotic Orchard', [H('colours an opponent land could make (pod: W)', ['K-orchard'])], LAND_ROLE, PILOT_LAND, ['U-land-Exotic Orchard'])
 C('Ranger-Captain of Eos', [H('enters: a creature of mana value 1 or less to hand', ['K-ranger']), H('sacrifice: opponents can\'t cast noncreature spells this turn (kill-turn silence)', ['K-ranger-silence'])], ['tutor', 'silence'], 'cast', ['U-cast-Ranger-Captain of Eos'])
 C('Aetherflux Reservoir', [H('gain life per spell cast this turn', ['K-reservoir']), H('pay 50: 50 damage (held back before turn 6)', ['K-reservoir'])], ['finisher'], 'cast', ['U-cast-Aetherflux Reservoir'])
+
+C('Hydra Omnivore', [H('sim_wakanda._hit spread: that much damage to each other opponent (non-combat: no commander damage; poison with infect); held back before turn 6', ['H-hydra-spread', 'H-hydra-exo-tablekill', 'H-hydra-early-hold'])],
+  ['finisher', 'commander-independent carrier'], 'tutored first when Grafted Exoskeleton is in reach; a loose Exoskeleton goes on it', ['U-cast-Hydra Omnivore', 'H-hydra-exo-pilot', 'H-hydra-tutor'],
+  [I('Grafted Exoskeleton (one hit = 10 poison to all three)', ['H-hydra-exo-tablekill', 'H-hydra-exo-pilot'])])
+C('Super State', [H('enchant creature we control: onto the carrier (or the biggest body); falls off when it leaves', ['S-superstate', 'S-superstate-falls-off', 'S-superstate-no-target']),
+   [H('base 9/9 flying, trample, haste', ['S-superstate']), ML('first strike: ' + NOCOMBAT)], H('combat damage to an opponent spreads to each other opponent', ['S-superstate'])],
+  ['finisher', 'commander-independent route'], 'cast on the carrier; tutored after Genji Glove by Open the Armory / Federation Resupply', ['U-cast-Super State', 'S-tutor-order'],
+  [I('Holy Avenger (free from hand)', ['S-avenger']), I('Sram draw (Aura)', ['S-sram-aura']), I('Grafted Exoskeleton (spread poison)', ['H-hydra-exo-tablekill'])])
 
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]

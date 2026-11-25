@@ -1,0 +1,86 @@
+{
+ "_cuts": [
+  "Lotus Petal",
+  "Fellwar Stone",
+  "Mox Amber",
+  "Akroma's Will",
+  "Thran Dynamo",
+  "Sigarda's Aid",
+  "Silence",
+  "Rocket-Powered Goblin Glider"
+ ],
+ "_top": 6,
+ "Hydra": [
+  "Hydra Omnivore"
+ ],
+ "Super State": [
+  "Super State"
+ ],
+ "Holy Avenger": [
+  "Holy Avenger"
+ ],
+ "Hydra + Super State": [
+  "Hydra Omnivore",
+  "Super State"
+ ],
+ "Super State + Avenger": [
+  "Super State",
+  "Holy Avenger"
+ ],
+ "Hydra + Avenger": [
+  "Hydra Omnivore",
+  "Holy Avenger"
+ ],
+ "Hydra + Super State + Avenger": [
+  "Hydra Omnivore",
+  "Super State",
+  "Holy Avenger"
+ ],
+ "Hydra + Pact": [
+  "Hydra Omnivore",
+  "Summoner's Pact"
+ ],
+ "Hydra + Greaves": [
+  "Hydra Omnivore",
+  "Lightning Greaves"
+ ],
+ "Super State + Greaves": [
+  "Super State",
+  "Lightning Greaves"
+ ],
+ "Hydra + Super State + Greaves": [
+  "Hydra Omnivore",
+  "Super State",
+  "Lightning Greaves"
+ ],
+ "Hydra + Super State + Avenger + Sram": [
+  "Hydra Omnivore",
+  "Super State",
+  "Holy Avenger",
+  "Sram, Senior Edificer"
+ ],
+ "Hydra + Plate": [
+  "Hydra Omnivore",
+  "Commander's Plate"
+ ],
+ "Super State + Sram": [
+  "Super State",
+  "Sram, Senior Edificer"
+ ],
+ "Captain + Skyhunter (backup carriers)": [
+  "Captain America, Liberator",
+  "Armored Skyhunter"
+ ],
+ "Plate + Greaves (protection)": [
+  "Commander's Plate",
+  "Lightning Greaves"
+ ],
+ "Leyline + Sword of Fire and Ice": [
+  "Leyline Axe",
+  "Sword of Fire and Ice"
+ ],
+ "Hydra + Captain": [
+  "Hydra Omnivore",
+  "Captain America, Liberator"
+ ]
+}
