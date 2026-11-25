@@ -1,0 +1,1376 @@
+{
+ "accepted": [
+  [
+   "Search for Glory",
+   "Federation Resupply",
+   [
+    1.78,
+    0.98,
+    2.58
+   ]
+  ],
+  [
+   "Sram, Senior Edificer",
+   "Cloud, Midgar Mercenary",
+   [
+    2.05,
+    1.13,
+    2.96
+   ]
+  ],
+  [
+   "Giver of Runes",
+   "Invisible Force Field",
+   [
+    1.98,
+    1.25,
+    2.7
+   ]
+  ],
+  [
+   "Aetherflux Reservoir",
+   "Lotus Petal",
+   [
+    2.21,
+    1.19,
+    3.23
+   ]
+  ],
+  [
+   "Beast Within",
+   "Rocket-Powered Goblin Glider",
+   [
+    0.94,
+    0.05,
+    1.84
+   ]
+  ]
+ ],
+ "deck": [
+  "T'Challa, the Black Panther",
+  "Adaptive Omnitool",
+  "Lotus Petal",
+  "Akroma's Will",
+  "Ancient Den",
+  "Ancient Tomb",
+  "Arcane Signet",
+  "Federation Resupply",
+  "Loran's Escape",
+  "Rocket-Powered Goblin Glider",
+  "Birds of Paradise",
+  "Blackblade Reforged",
+  "Boseiju, Who Endures",
+  "Brightglass Gearhulk",
+  "Brushland",
+  "Chimil, the Inner Sun",
+  "Chord of Calling",
+  "Fellwar Stone",
+  "Colossus Hammer",
+  "Command Tower",
+  "Conqueror's Flail",
+  "Dispatch",
+  "Eiganjo, Seat of the Empire",
+  "Eladamri's Call",
+  "Flawless Maneuver",
+  "Caravan Vigil",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Generous Gift",
+  "Genji Glove",
+  "Invisible Force Field",
+  "Grafted Exoskeleton",
+  "Hammer of Nazahn",
+  "Harmonize",
+  "Heroic Intervention",
+  "Horizon Canopy",
+  "Reverent Mantra",
+  "Inventors' Fair",
+  "Stonehewer Giant",
+  "Tyvar's Stand",
+  "Selesnya Signet",
+  "Lush Portico",
+  "Machinist's Arsenal",
+  "Mox Amber",
+  "Mox Opal",
+  "Nature's Lore",
+  "Nature's Rhythm",
+  "Open the Armory",
+  "Orim's Chant",
+  "Hero's Heirloom",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Puresteel Paladin",
+  "Rogue's Passage",
+  "Savannah",
+  "O-Naginata",
+  "Worldly Tutor",
+  "Silence",
+  "Sol Ring",
+  "Cloud, Midgar Mercenary",
+  "Steelshaper's Gift",
+  "Stoneforge Mystic",
+  "Sigarda's Aid",
+  "Flare of Fortitude",
+  "Sunpetal Grove",
+  "Swiftfoot Boots",
+  "Swords to Plowshares",
+  "Sylvan Library",
+  "Sylvan Tutor",
+  "Talisman of Unity",
+  "Tamiyo's Safekeeping",
+  "Temple Garden",
+  "Tezzeret, Cruel Captain",
+  "The Great Mound",
+  "The One Ring",
+  "Thran Dynamo",
+  "Tree of Tales",
+  "Urza's Saga",
+  "Utopia Sprawl",
+  "Vanquish the Horde",
+  "Veil of Summer",
+  "Vibranium Strike Gauntlets",
+  "Windswept Heath"
+ ],
+ "cmd": "T'Challa, the Black Panther",
+ "slots": [
+  [
+   0.58,
+   "Search for Glory"
+  ],
+  [
+   0.55,
+   "Sram, Senior Edificer"
+  ],
+  [
+   0.45,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   0.34,
+   "Giver of Runes"
+  ],
+  [
+   0.32,
+   "Aetherflux Reservoir"
+  ],
+  [
+   0.07,
+   "Grafted Exoskeleton"
+  ],
+  [
+   0.01,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   -0.14,
+   "Blackblade Reforged"
+  ],
+  [
+   -0.17,
+   "Dispatch"
+  ],
+  [
+   -0.19,
+   "Generous Gift"
+  ],
+  [
+   -0.19,
+   "Beast Within"
+  ],
+  [
+   -0.21,
+   "Vanquish the Horde"
+  ],
+  [
+   -0.26,
+   "Swords to Plowshares"
+  ],
+  [
+   -0.33,
+   "Nature's Lore"
+  ],
+  [
+   -0.44,
+   "Harmonize"
+  ],
+  [
+   -0.61,
+   "Arcane Signet"
+  ],
+  [
+   -0.62,
+   "Orim's Chant"
+  ],
+  [
+   -0.69,
+   "Open the Armory"
+  ],
+  [
+   -0.75,
+   "Brightglass Gearhulk"
+  ],
+  [
+   -0.76,
+   "Machinist's Arsenal"
+  ],
+  [
+   -0.76,
+   "Akroma's Will"
+  ],
+  [
+   -0.77,
+   "Sigarda's Aid"
+  ],
+  [
+   -0.89,
+   "Thran Dynamo"
+  ],
+  [
+   -0.97,
+   "O-Naginata"
+  ],
+  [
+   -1.03,
+   "Swiftfoot Boots"
+  ],
+  [
+   -1.04,
+   "Sylvan Library"
+  ],
+  [
+   -1.04,
+   "Caravan Vigil"
+  ],
+  [
+   -1.17,
+   "Conqueror's Flail"
+  ],
+  [
+   -1.22,
+   "Silence"
+  ],
+  [
+   -1.25,
+   "The One Ring"
+  ],
+  [
+   -1.33,
+   "Heroic Intervention"
+  ],
+  [
+   -1.43,
+   "Birds of Paradise"
+  ],
+  [
+   -1.59,
+   "Utopia Sprawl"
+  ],
+  [
+   -1.72,
+   "Talisman of Unity"
+  ],
+  [
+   -1.73,
+   "Tyvar's Stand"
+  ],
+  [
+   -1.92,
+   "Adaptive Omnitool"
+  ],
+  [
+   -1.95,
+   "Stonehewer Giant"
+  ],
+  [
+   -2.07,
+   "Selesnya Signet"
+  ],
+  [
+   -2.07,
+   "Mox Amber"
+  ],
+  [
+   -2.19,
+   "Veil of Summer"
+  ],
+  [
+   -2.23,
+   "Steelshaper's Gift"
+  ],
+  [
+   -2.29,
+   "Mox Opal"
+  ],
+  [
+   -2.29,
+   "Hammer of Nazahn"
+  ],
+  [
+   -2.32,
+   "Tamiyo's Safekeeping"
+  ],
+  [
+   -2.33,
+   "Hero's Heirloom"
+  ],
+  [
+   -2.35,
+   "Worldly Tutor"
+  ],
+  [
+   -2.39,
+   "Loran's Escape"
+  ],
+  [
+   -2.53,
+   "Flawless Maneuver"
+  ],
+  [
+   -2.55,
+   "Flare of Fortitude"
+  ],
+  [
+   -2.56,
+   "Fellwar Stone"
+  ],
+  [
+   -2.7,
+   "Reverent Mantra"
+  ],
+  [
+   -2.85,
+   "Colossus Hammer"
+  ],
+  [
+   -3.04,
+   "Nature's Rhythm"
+  ],
+  [
+   -3.3,
+   "Chord of Calling"
+  ],
+  [
+   -3.66,
+   "Sylvan Tutor"
+  ],
+  [
+   -3.95,
+   "Sol Ring"
+  ],
+  [
+   -4.05,
+   "Puresteel Paladin"
+  ],
+  [
+   -4.25,
+   "Eladamri's Call"
+  ],
+  [
+   -12.02,
+   "Vibranium Strike Gauntlets"
+  ],
+  [
+   -31.71,
+   "Stoneforge Mystic"
+  ],
+  [
+   -36.99,
+   "Genji Glove"
+  ]
+ ],
+ "screen": [
+  [
+   2.17,
+   "Federation Resupply"
+  ],
+  [
+   1.74,
+   "Cloud, Midgar Mercenary"
+  ],
+  [
+   1.39,
+   "The Wedding of River Song"
+  ],
+  [
+   1.24,
+   "T-45 Power Armor"
+  ],
+  [
+   1.24,
+   "Lotus Petal"
+  ],
+  [
+   1.22,
+   "Shield-Wall Sentinel"
+  ],
+  [
+   1.13,
+   "Springleaf Drum"
+  ],
+  [
+   1.13,
+   "Scout's Warning"
+  ],
+  [
+   1.13,
+   "Prophecy"
+  ],
+  [
+   1.13,
+   "Niveous Wisps"
+  ],
+  [
+   1.13,
+   "Honor"
+  ],
+  [
+   1.13,
+   "Heal"
+  ],
+  [
+   1.05,
+   "Rocket-Powered Goblin Glider"
+  ],
+  [
+   0.96,
+   "Invisible Force Field"
+  ],
+  [
+   0.96,
+   "Festival of the Guildpact"
+  ],
+  [
+   0.96,
+   "Evasive Maneuvers"
+  ],
+  [
+   0.96,
+   "Emerge Unscathed"
+  ],
+  [
+   0.96,
+   "Defiant Strike"
+  ],
+  [
+   0.96,
+   "Center Soul"
+  ],
+  [
+   0.96,
+   "Captain's Defense"
+  ],
+  [
+   0.96,
+   "Bandage"
+  ],
+  [
+   0.96,
+   "Aang's Defense"
+  ],
+  [
+   0.91,
+   "Caduceus, Staff of Hermes"
+  ],
+  [
+   0.81,
+   "Hunter's Axe"
+  ],
+  [
+   0.75,
+   "Dancing Sword"
+  ],
+  [
+   0.66,
+   "Haunted Cloak"
+  ],
+  [
+   0.66,
+   "Chariot of Victory"
+  ],
+  [
+   0.62,
+   "Viridescent Wisps"
+  ],
+  [
+   0.62,
+   "Oracle's Restoration"
+  ],
+  [
+   0.62,
+   "Irresistible Prey"
+  ],
+  [
+   0.62,
+   "Insist"
+  ],
+  [
+   0.58,
+   "Celestial Reunion"
+  ],
+  [
+   0.54,
+   "Dazzling Beauty"
+  ],
+  [
+   0.54,
+   "Cease-Fire"
+  ],
+  [
+   0.54,
+   "Airbending Lesson"
+  ],
+  [
+   0.5,
+   "Break the Spell"
+  ],
+  [
+   0.49,
+   "Skyshroud Claim"
+  ],
+  [
+   0.47,
+   "Horned Helm"
+  ],
+  [
+   0.45,
+   "Glimpse of Nature"
+  ],
+  [
+   0.45,
+   "Elven Farsight"
+  ],
+  [
+   0.45,
+   "Charge Through"
+  ],
+  [
+   0.44,
+   "Loxodon Warhammer"
+  ],
+  [
+   0.38,
+   "Withstand"
+  ],
+  [
+   0.38,
+   "Union of the Third Path"
+  ],
+  [
+   0.38,
+   "Topple the Statue"
+  ],
+  [
+   0.38,
+   "Tempt with Bunnies"
+  ],
+  [
+   0.38,
+   "Spiritualize"
+  ],
+  [
+   0.38,
+   "Shoulder to Shoulder"
+  ],
+  [
+   0.38,
+   "Ritual of Rejuvenation"
+  ],
+  [
+   0.38,
+   "Reviving Dose"
+  ],
+  [
+   0.38,
+   "Restrain"
+  ],
+  [
+   0.38,
+   "Repel the Darkness"
+  ],
+  [
+   0.38,
+   "Heroic Teamwork"
+  ],
+  [
+   0.38,
+   "Healing Hands"
+  ],
+  [
+   0.36,
+   "Introduction to Prophecy"
+  ],
+  [
+   0.29,
+   "Winnow"
+  ],
+  [
+   0.29,
+   "Team Pennant"
+  ],
+  [
+   0.29,
+   "Aura Blast"
+  ],
+  [
+   0.28,
+   "Eater of Virtue"
+  ],
+  [
+   0.27,
+   "Acrobatic Maneuver"
+  ],
+  [
+   0.23,
+   "Fleetfeather Sandals"
+  ],
+  [
+   0.23,
+   "Cloak of the Bat"
+  ],
+  [
+   0.21,
+   "Verdant Rebirth"
+  ],
+  [
+   0.21,
+   "Track Down"
+  ],
+  [
+   0.21,
+   "Thoughtweft Charge"
+  ],
+  [
+   0.21,
+   "Skyshroud Blessing"
+  ],
+  [
+   0.21,
+   "Roots of Wisdom"
+  ],
+  [
+   0.21,
+   "Reality Anchor"
+  ],
+  [
+   0.21,
+   "Provoke"
+  ],
+  [
+   0.21,
+   "Poison the Blade"
+  ],
+  [
+   0.21,
+   "Might of the Old Ways"
+  ],
+  [
+   0.21,
+   "Lammastide Weave"
+  ],
+  [
+   0.21,
+   "Gaea's Blessing"
+  ],
+  [
+   0.21,
+   "Feral Instinct"
+  ],
+  [
+   0.21,
+   "Explore"
+  ],
+  [
+   0.21,
+   "Benefactor's Draught"
+  ],
+  [
+   0.21,
+   "Aggressive Urge"
+  ],
+  [
+   0.21,
+   "Adventure Awaits"
+  ],
+  [
+   0.17,
+   "Sword of Kaldra"
+  ],
+  [
+   0.17,
+   "Demonmail Hauberk"
+  ],
+  [
+   0.11,
+   "Raven Wings"
+  ],
+  [
+   0.11,
+   "Plains"
+  ],
+  [
+   0.11,
+   "Medic's Kitesail"
+  ],
+  [
+   0.11,
+   "Kitesail"
+  ],
+  [
+   0.11,
+   "And\u00faril, Flame of the West"
+  ],
+  [
+   0.11,
+   "Aeronaut's Wings"
+  ],
+  [
+   0.1,
+   "Scrollshift"
+  ],
+  [
+   0.1,
+   "Iron Man Armor"
+  ],
+  [
+   0.08,
+   "Hedgewitch's Mask"
+  ],
+  [
+   0.05,
+   "Novel Nunchaku"
+  ],
+  [
+   0.04,
+   "Heartseeker"
+  ],
+  [
+   0.02,
+   "Foxfire"
+  ],
+  [
+   0.02,
+   "Flash Foliage"
+  ],
+  [
+   -0.02,
+   "Haunted Plate Mail"
+  ],
+  [
+   -0.03,
+   "Rope"
+  ],
+  [
+   -0.03,
+   "Magitek Scythe"
+  ],
+  [
+   -0.04,
+   "Skyblinder Staff"
+  ],
+  [
+   -0.04,
+   "Pawpatch Formation"
+  ],
+  [
+   -0.04,
+   "Maul of the Skyclaves"
+  ],
+  [
+   -0.04,
+   "Heritage Reclamation"
+  ],
+  [
+   -0.04,
+   "Glorious Decay"
+  ],
+  [
+   -0.05,
+   "Celestial Armor"
+  ],
+  [
+   -0.08,
+   "Sword of Vengeance"
+  ],
+  [
+   -0.09,
+   "Filigree Fracture"
+  ],
+  [
+   -0.11,
+   "Greataxe"
+  ],
+  [
+   -0.11,
+   "Doc Ock's Tentacles"
+  ],
+  [
+   -0.12,
+   "Power Fist"
+  ],
+  [
+   -0.13,
+   "Rite of Harmony"
+  ],
+  [
+   -0.14,
+   "Wildsize"
+  ],
+  [
+   -0.14,
+   "Vivify"
+  ],
+  [
+   -0.14,
+   "Touch of Vitae"
+  ],
+  [
+   -0.14,
+   "Thirsting Axe"
+  ],
+  [
+   -0.14,
+   "Scale the Heights"
+  ],
+  [
+   -0.14,
+   "Refresh"
+  ],
+  [
+   -0.14,
+   "Nissa's Defeat"
+  ],
+  [
+   -0.14,
+   "Lace with Moonglove"
+  ],
+  [
+   -0.14,
+   "Barbed Battlegear"
+  ],
+  [
+   -0.19,
+   "Vastwood Surge"
+  ],
+  [
+   -0.19,
+   "Reach the Horizon"
+  ],
+  [
+   -0.19,
+   "Peregrination"
+  ],
+  [
+   -0.19,
+   "Path of the Animist"
+  ],
+  [
+   -0.19,
+   "New Generation's Technique"
+  ],
+  [
+   -0.19,
+   "Migration Path"
+  ],
+  [
+   -0.19,
+   "Map the Frontier"
+  ],
+  [
+   -0.19,
+   "Explosive Vegetation"
+  ],
+  [
+   -0.19,
+   "Circuitous Route"
+  ],
+  [
+   -0.21,
+   "Ranger-Captain of Eos"
+  ],
+  [
+   -0.21,
+   "Conductive Machete"
+  ],
+  [
+   -0.22,
+   "Three Visits"
+  ],
+  [
+   -0.22,
+   "Psychic Paper"
+  ],
+  [
+   -0.22,
+   "Prowler's Helm"
+  ],
+  [
+   -0.23,
+   "Dance of the Tumbleweeds"
+  ],
+  [
+   -0.24,
+   "Rending Vines"
+  ],
+  [
+   -0.25,
+   "Hot Soup"
+  ],
+  [
+   -0.26,
+   "Ceremonial Groundbreaker"
+  ],
+  [
+   -0.26,
+   "Behemoth Sledge"
+  ],
+  [
+   -0.28,
+   "Wolfrider's Saddle"
+  ],
+  [
+   -0.28,
+   "Stitcher's Graft"
+  ],
+  [
+   -0.28,
+   "Ring of Kalonia"
+  ],
+  [
+   -0.28,
+   "Gilded Pinions"
+  ],
+  [
+   -0.28,
+   "Cement Shoes"
+  ],
+  [
+   -0.28,
+   "Bladed Pinions"
+  ],
+  [
+   -0.29,
+   "Gate Smasher"
+  ],
+  [
+   -0.29,
+   "Forebear's Blade"
+  ],
+  [
+   -0.3,
+   "Multiclass Baldric"
+  ],
+  [
+   -0.31,
+   "Skyclave Pick-Axe"
+  ],
+  [
+   -0.32,
+   "Mandibular Kite"
+  ],
+  [
+   -0.34,
+   "Skateboard"
+  ],
+  [
+   -0.34,
+   "Seedship Impact"
+  ],
+  [
+   -0.34,
+   "Lavaspur Boots"
+  ],
+  [
+   -0.35,
+   "Midnight Angel Armor"
+  ],
+  [
+   -0.36,
+   "Mechanical Glider"
+  ],
+  [
+   -0.36,
+   "Cliffhaven Kitesail"
+  ],
+  [
+   -0.36,
+   "Brawler's Plate"
+  ],
+  [
+   -0.37,
+   "Deathrender"
+  ],
+  [
+   -0.37,
+   "Avarice Amulet"
+  ],
+  [
+   -0.43,
+   "Iconic Shield"
+  ],
+  [
+   -0.44,
+   "Grafted Wargear"
+  ],
+  [
+   -0.44,
+   "Avacyn's Collar"
+  ],
+  [
+   -0.46,
+   "Strata Scythe"
+  ],
+  [
+   -0.48,
+   "Oathkeeper, Takeno's Daisho"
+  ],
+  [
+   -0.48,
+   "Buster Sword"
+  ],
+  [
+   -0.48,
+   "Bonesplitter"
+  ],
+  [
+   -0.48,
+   "Adventuring Gear"
+  ],
+  [
+   -0.53,
+   "Slayer's Plate"
+  ],
+  [
+   -0.53,
+   "Krovod Haunch"
+  ],
+  [
+   -0.55,
+   "Orcrist, Goblin-cleaver"
+  ],
+  [
+   -0.56,
+   "Squire's Lightblade"
+  ],
+  [
+   -0.56,
+   "Mj\u00f6lnir, Storm Hammer"
+  ],
+  [
+   -0.57,
+   "Sigil of Distinction"
+  ],
+  [
+   -0.61,
+   "Piston Sledge"
+  ],
+  [
+   -0.62,
+   "Heirloom Blade"
+  ],
+  [
+   -0.66,
+   "Silver Shroud Costume"
+  ],
+  [
+   -0.67,
+   "Utility Knife"
+  ],
+  [
+   -0.67,
+   "Mace of the Valiant"
+  ],
+  [
+   -0.68,
+   "Deconstruction Hammer"
+  ],
+  [
+   -0.69,
+   "Seraphic Greatsword"
+  ],
+  [
+   -0.71,
+   "Saddle of the Cavalier"
+  ],
+  [
+   -0.74,
+   "Scepter of Celebration"
+  ],
+  [
+   -0.76,
+   "Wrench"
+  ],
+  [
+   -0.77,
+   "Hookblade"
+  ],
+  [
+   -0.79,
+   "Cobbled Wings"
+  ],
+  [
+   -0.82,
+   "Shield of Kaldra"
+  ],
+  [
+   -0.83,
+   "Thinking Cap"
+  ],
+  [
+   -0.88,
+   "Vanquisher's Axe"
+  ],
+  [
+   -0.88,
+   "Trusty Machete"
+  ],
+  [
+   -0.88,
+   "Silver-Inlaid Dagger"
+  ],
+  [
+   -0.88,
+   "Darksteel Axe"
+  ],
+  [
+   -0.88,
+   "Bloodforged Battle-Axe"
+  ],
+  [
+   -0.9,
+   "S.H.I.E.L.D. Spy Kit"
+  ],
+  [
+   -0.9,
+   "Kor Halberd"
+  ],
+  [
+   -0.91,
+   "Hedron Matrix"
+  ],
+  [
+   -0.93,
+   "Hexgold Hoverwings"
+  ],
+  [
+   -0.94,
+   "Tanuki Transplanter"
+  ],
+  [
+   -0.98,
+   "Godsend"
+  ],
+  [
+   -1.01,
+   "Well-Worn Spatula"
+  ],
+  [
+   -1.01,
+   "Tricorder"
+  ],
+  [
+   -1.01,
+   "Sylvok Lifestaff"
+  ],
+  [
+   -1.01,
+   "Spare Dagger"
+  ],
+  [
+   -1.01,
+   "Skullclamp"
+  ],
+  [
+   -1.02,
+   "Dwarven Shortsword"
+  ],
+  [
+   -1.03,
+   "Wings of Hubris"
+  ],
+  [
+   -1.03,
+   "Vorrac Battlehorns"
+  ],
+  [
+   -1.04,
+   "Zephyr Boots"
+  ],
+  [
+   -1.04,
+   "Quintessential Katana"
+  ],
+  [
+   -1.04,
+   "Peregrine Mask"
+  ],
+  [
+   -1.04,
+   "Neurok Hoversail"
+  ],
+  [
+   -1.06,
+   "Helm of the Host"
+  ],
+  [
+   -1.09,
+   "Dragoon's Lance"
+  ],
+  [
+   -1.14,
+   "Plate Armor"
+  ],
+  [
+   -1.18,
+   "Wrecking Ball Arm"
+  ],
+  [
+   -1.22,
+   "Flayer Husk"
+  ],
+  [
+   -1.23,
+   "Sai of the Shinobi"
+  ],
+  [
+   -1.23,
+   "Runed Stalactite"
+  ],
+  [
+   -1.23,
+   "Prying Blade"
+  ],
+  [
+   -1.23,
+   "Inventor's Goggles"
+  ],
+  [
+   -1.23,
+   "Hunter's Blowgun"
+  ],
+  [
+   -1.23,
+   "Hedron Blade"
+  ],
+  [
+   -1.23,
+   "Ceremonial Knife"
+  ],
+  [
+   -1.23,
+   "Bladed Bracers"
+  ],
+  [
+   -1.24,
+   "The Aetherspark"
+  ],
+  [
+   -1.24,
+   "Panther Habit"
+  ],
+  [
+   -1.24,
+   "Opaline Bracers"
+  ],
+  [
+   -1.24,
+   "Mirrormind Crown"
+  ],
+  [
+   -1.24,
+   "Hulkbuster Armor"
+  ],
+  [
+   -1.24,
+   "General's Kabuto"
+  ],
+  [
+   -1.24,
+   "Bonehoard"
+  ],
+  [
+   -1.25,
+   "Tangleweave Armor"
+  ],
+  [
+   -1.25,
+   "Angelic Armaments"
+  ],
+  [
+   -1.28,
+   "Golem-Skin Gauntlets"
+  ],
+  [
+   -1.29,
+   "Warlord's Axe"
+  ],
+  [
+   -1.29,
+   "Slayer's Cleaver"
+  ],
+  [
+   -1.29,
+   "Moonsilver Spear"
+  ],
+  [
+   -1.35,
+   "Spiked Ripsaw"
+  ],
+  [
+   -1.35,
+   "Pre-War Formalwear"
+  ],
+  [
+   -1.36,
+   "Skinwing"
+  ],
+  [
+   -1.38,
+   "Blazing Torch"
+  ],
+  [
+   -1.46,
+   "Butcher's Cleaver"
+  ],
+  [
+   -1.47,
+   "Vulshok Battlegear"
+  ],
+  [
+   -1.47,
+   "Lotus Ring"
+  ],
+  [
+   -1.47,
+   "Greatsword"
+  ],
+  [
+   -1.49,
+   "Obsidian Battle-Axe"
+  ],
+  [
+   -1.67,
+   "Sigiled Sword of Valeron"
+  ],
+  [
+   -1.67,
+   "Chitinous Cloak"
+  ]
+ ]
+}

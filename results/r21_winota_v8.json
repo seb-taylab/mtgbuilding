@@ -1,0 +1,2574 @@
+{
+ "accepted": [
+  [
+   "Path to Exile",
+   "Test of Conviction",
+   [
+    1.33,
+    0.66,
+    2.0
+   ]
+  ],
+  [
+   "Touch the Spirit Realm",
+   "Surge of Salvation",
+   [
+    0.87,
+    0.37,
+    1.37
+   ]
+  ],
+  [
+   "Thalia, Heretic Cathar",
+   "Scout's Warning",
+   [
+    1.02,
+    0.21,
+    1.83
+   ]
+  ]
+ ],
+ "deck": [
+  "Winota, Joiner of Forces",
+  "Ancient Tomb",
+  "Angrath's Marauders",
+  "Archivist of Oghma",
+  "Archon of Emeria",
+  "Arena of Glory",
+  "Arid Mesa",
+  "Aven Mindcensor",
+  "Battlefield Forge",
+  "Blade Historian",
+  "Bloodstained Mire",
+  "Boromir, Warden of the Tower",
+  "Boros Signet",
+  "Captain Jean-Luc Picard",
+  "Cathar Commando",
+  "Cavern of Souls",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Clifftop Retreat",
+  "Combat Celebrant",
+  "Command Tower",
+  "Deflecting Swat",
+  "Eiganjo, Seat of the Empire",
+  "Goblin Matron",
+  "Flare of Fortitude",
+  "Flawless Maneuver",
+  "Flooded Strand",
+  "F\u00edli and K\u00edli, Joyous",
+  "Gemstone Caverns",
+  "Gingerbrute",
+  "Giver of Runes",
+  "Goblin Rabblemaster",
+  "Pilgrim of the Ages",
+  "Alseid of Life's Bounty",
+  "Hope of Ghirapur",
+  "Howlsquad Heavy",
+  "Springleaf Drum",
+  "Inspiring Vantage",
+  "Khan, Despot by Design",
+  "Kira Nerys, Firebrand",
+  "Legion Loyalist",
+  "Legion Warboss",
+  "Linvala, Keeper of Silence",
+  "Lotus Petal",
+  "Loyal Apprentice",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Memnite",
+  "Mother of Runes",
+  "Mountain",
+  "Mox Amber",
+  "Mox Opal",
+  "Myrel, Shield of Argive",
+  "Needleverge Pathway // Pillarverge Pathway",
+  "Ocelot Pride",
+  "Ornithopter",
+  "Ornithopter of Paradise",
+  "Test of Conviction",
+  "Phelia, Exuberant Shepherd",
+  "Phyrexian Walker",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plateau",
+  "Soulless Jailer",
+  "Sunset Strikemaster",
+  "Quicksilver, Brash Blur",
+  "Ragavan, Nimble Pilferer",
+  "Ranger-Captain of Eos",
+  "Raph & Leo, Sibling Rivals",
+  "Loran's Escape",
+  "Plateau",
+  "Rograkh, Son of Rohgahh",
+  "Sacred Foundry",
+  "Selfless Spirit",
+  "Tibalt's Trickery",
+  "Signal Pest",
+  "Crookshank Kobolds",
+  "Skrelv, Defector Mite",
+  "Sokenzan, Crucible of Defiance",
+  "Sol Ring",
+  "Solitude",
+  "Spectator Seating",
+  "Sunbaked Canyon",
+  "Sundown Pass",
+  "Kobolds of Kher Keep",
+  "Talisman of Conviction",
+  "Thalia, Guardian of Thraben",
+  "Scout's Warning",
+  "Surge of Salvation",
+  "Urza's Saga",
+  "Voice of Victory",
+  "White Orchid Phantom",
+  "Windswept Heath",
+  "Yuffie, Materia Hunter"
+ ],
+ "cmd": "Winota, Joiner of Forces",
+ "slots": [
+  [
+   0.58,
+   "Lotus Petal"
+  ],
+  [
+   0.03,
+   "Path to Exile"
+  ],
+  [
+   -0.02,
+   "Touch the Spirit Realm"
+  ],
+  [
+   -0.07,
+   "Mox Opal"
+  ],
+  [
+   -0.12,
+   "Ornithopter of Paradise"
+  ],
+  [
+   -0.18,
+   "Kira Nerys, Firebrand"
+  ],
+  [
+   -0.29,
+   "Myrel, Shield of Argive"
+  ],
+  [
+   -0.29,
+   "Archon of Emeria"
+  ],
+  [
+   -0.37,
+   "Thalia, Guardian of Thraben"
+  ],
+  [
+   -0.45,
+   "Mana Vault"
+  ],
+  [
+   -0.54,
+   "Yuffie, Materia Hunter"
+  ],
+  [
+   -0.61,
+   "Mother of Runes"
+  ],
+  [
+   -0.68,
+   "Ornithopter"
+  ],
+  [
+   -0.69,
+   "Goblin Matron"
+  ],
+  [
+   -0.72,
+   "Linvala, Keeper of Silence"
+  ],
+  [
+   -0.76,
+   "Mox Amber"
+  ],
+  [
+   -0.82,
+   "Solitude"
+  ],
+  [
+   -0.89,
+   "Phelia, Exuberant Shepherd"
+  ],
+  [
+   -0.91,
+   "Signal Pest"
+  ],
+  [
+   -0.96,
+   "Deflecting Swat"
+  ],
+  [
+   -1.0,
+   "Cathar Commando"
+  ],
+  [
+   -1.01,
+   "White Orchid Phantom"
+  ],
+  [
+   -1.05,
+   "Aven Mindcensor"
+  ],
+  [
+   -1.06,
+   "Loran's Escape"
+  ],
+  [
+   -1.07,
+   "Hope of Ghirapur"
+  ],
+  [
+   -1.1,
+   "Flare of Fortitude"
+  ],
+  [
+   -1.12,
+   "Khan, Despot by Design"
+  ],
+  [
+   -1.13,
+   "Boros Signet"
+  ],
+  [
+   -1.18,
+   "Thalia, Heretic Cathar"
+  ],
+  [
+   -1.41,
+   "F\u00edli and K\u00edli, Joyous"
+  ],
+  [
+   -1.45,
+   "Pilgrim of the Ages"
+  ],
+  [
+   -1.45,
+   "Kobolds of Kher Keep"
+  ],
+  [
+   -1.47,
+   "Tibalt's Trickery"
+  ],
+  [
+   -1.5,
+   "Gingerbrute"
+  ],
+  [
+   -1.56,
+   "Legion Warboss"
+  ],
+  [
+   -1.58,
+   "Memnite"
+  ],
+  [
+   -1.59,
+   "Captain Jean-Luc Picard"
+  ],
+  [
+   -1.6,
+   "Ragavan, Nimble Pilferer"
+  ],
+  [
+   -1.72,
+   "Soulless Jailer"
+  ],
+  [
+   -1.79,
+   "Phyrexian Walker"
+  ],
+  [
+   -1.81,
+   "Talisman of Conviction"
+  ],
+  [
+   -1.82,
+   "Skrelv, Defector Mite"
+  ],
+  [
+   -1.84,
+   "Crookshank Kobolds"
+  ],
+  [
+   -1.89,
+   "Rograkh, Son of Rohgahh"
+  ],
+  [
+   -2.0,
+   "Archivist of Oghma"
+  ],
+  [
+   -2.02,
+   "Alseid of Life's Bounty"
+  ],
+  [
+   -2.07,
+   "Sunset Strikemaster"
+  ],
+  [
+   -2.16,
+   "Giver of Runes"
+  ],
+  [
+   -2.19,
+   "Legion Loyalist"
+  ],
+  [
+   -2.25,
+   "Quicksilver, Brash Blur"
+  ],
+  [
+   -2.26,
+   "Springleaf Drum"
+  ],
+  [
+   -2.39,
+   "Goblin Rabblemaster"
+  ],
+  [
+   -2.41,
+   "Ranger-Captain of Eos"
+  ],
+  [
+   -2.46,
+   "Flawless Maneuver"
+  ],
+  [
+   -2.58,
+   "Chrome Mox"
+  ],
+  [
+   -2.6,
+   "Raph & Leo, Sibling Rivals"
+  ],
+  [
+   -2.77,
+   "Sol Ring"
+  ],
+  [
+   -2.81,
+   "Voice of Victory"
+  ],
+  [
+   -3.02,
+   "Boromir, Warden of the Tower"
+  ],
+  [
+   -3.08,
+   "Howlsquad Heavy"
+  ],
+  [
+   -3.3,
+   "Selfless Spirit"
+  ],
+  [
+   -3.55,
+   "Ocelot Pride"
+  ],
+  [
+   -3.57,
+   "Angrath's Marauders"
+  ],
+  [
+   -3.71,
+   "Blade Historian"
+  ],
+  [
+   -4.5,
+   "Loyal Apprentice"
+  ],
+  [
+   -11.16,
+   "Combat Celebrant"
+  ]
+ ],
+ "screen": [
+  [
+   1.69,
+   "Artifact Blast"
+  ],
+  [
+   1.65,
+   "Surge of Salvation"
+  ],
+  [
+   1.65,
+   "Stave Off"
+  ],
+  [
+   1.65,
+   "Sheltering Light"
+  ],
+  [
+   1.65,
+   "Restoration Magic"
+  ],
+  [
+   1.65,
+   "Reroute Systems"
+  ],
+  [
+   1.65,
+   "Final Showdown"
+  ],
+  [
+   1.65,
+   "Fight as One"
+  ],
+  [
+   1.65,
+   "Built to Last"
+  ],
+  [
+   1.65,
+   "Brave the Elements"
+  ],
+  [
+   1.65,
+   "Blacksmith's Skill"
+  ],
+  [
+   1.65,
+   "Ajani's Presence"
+  ],
+  [
+   1.62,
+   "Test of Conviction"
+  ],
+  [
+   1.58,
+   "Staff of Compleation"
+  ],
+  [
+   1.58,
+   "Scout's Warning"
+  ],
+  [
+   1.55,
+   "Telim'Tor's Edict"
+  ],
+  [
+   1.53,
+   "Spinning Wheel"
+  ],
+  [
+   1.53,
+   "Laser Screwdriver"
+  ],
+  [
+   1.49,
+   "Reverent Mantra"
+  ],
+  [
+   1.49,
+   "Banisher Priest"
+  ],
+  [
+   1.44,
+   "Cleaving Skyrider"
+  ],
+  [
+   1.38,
+   "Sungold Sentinel"
+  ],
+  [
+   1.34,
+   "Acolyte Hybrid"
+  ],
+  [
+   1.3,
+   "Inspired Insurgent"
+  ],
+  [
+   1.3,
+   "Celestial Enforcer"
+  ],
+  [
+   1.3,
+   "Bounty Agent"
+  ],
+  [
+   1.28,
+   "Monk Realist"
+  ],
+  [
+   1.27,
+   "Moment of Valor"
+  ],
+  [
+   1.27,
+   "Lapse of Certainty"
+  ],
+  [
+   1.25,
+   "Afterthought Sentry"
+  ],
+  [
+   1.24,
+   "Mishra's Command"
+  ],
+  [
+   1.22,
+   "Invisible Force Field"
+  ],
+  [
+   1.22,
+   "Emerge Unscathed"
+  ],
+  [
+   1.22,
+   "Center Soul"
+  ],
+  [
+   1.2,
+   "Energybending"
+  ],
+  [
+   1.19,
+   "Winnow"
+  ],
+  [
+   1.19,
+   "Aura Blast"
+  ],
+  [
+   1.17,
+   "To Arms!"
+  ],
+  [
+   1.17,
+   "That's Rough Buddy"
+  ],
+  [
+   1.17,
+   "Swift Maneuver"
+  ],
+  [
+   1.17,
+   "Surge of Thoughtweft"
+  ],
+  [
+   1.17,
+   "Revitalize"
+  ],
+  [
+   1.17,
+   "Reprieve"
+  ],
+  [
+   1.17,
+   "Crimson Kobolds"
+  ],
+  [
+   1.14,
+   "Mardu Woe-Reaper"
+  ],
+  [
+   1.12,
+   "Thran Dynamo"
+  ],
+  [
+   1.11,
+   "Legion Guildmage"
+  ],
+  [
+   1.1,
+   "Valorous Stance"
+  ],
+  [
+   1.1,
+   "Stone by Sunlight"
+  ],
+  [
+   1.1,
+   "Raft Security Officer"
+  ],
+  [
+   1.1,
+   "Master Decoy"
+  ],
+  [
+   1.1,
+   "Errant Doomsayers"
+  ],
+  [
+   1.1,
+   "Checkpoint Officer"
+  ],
+  [
+   1.1,
+   "Blinding Mage"
+  ],
+  [
+   1.1,
+   "Benalish Trapper"
+  ],
+  [
+   1.1,
+   "Aysen Bureaucrats"
+  ],
+  [
+   1.09,
+   "Warping Wail"
+  ],
+  [
+   1.09,
+   "Illumination"
+  ],
+  [
+   1.07,
+   "Unstable Obelisk"
+  ],
+  [
+   1.07,
+   "Myr Convert"
+  ],
+  [
+   1.07,
+   "Diamond Lion"
+  ],
+  [
+   1.06,
+   "H.E.R.B.I.E., Lovable Robot"
+  ],
+  [
+   1.05,
+   "Page, Loose Leaf"
+  ],
+  [
+   1.04,
+   "Lorehold Command"
+  ],
+  [
+   1.02,
+   "Plague Myr"
+  ],
+  [
+   1.02,
+   "Manakin"
+  ],
+  [
+   1.02,
+   "Hopeful Initiate"
+  ],
+  [
+   1.02,
+   "Faith's Shield"
+  ],
+  [
+   1.02,
+   "Enter the Avatar State"
+  ],
+  [
+   1.02,
+   "Eldritch Immunity"
+  ],
+  [
+   1.02,
+   "Divine Resilience"
+  ],
+  [
+   1.02,
+   "Crumb and Get It"
+  ],
+  [
+   1.02,
+   "Blessed Breath"
+  ],
+  [
+   1.01,
+   "Millikin"
+  ],
+  [
+   1.01,
+   "Hedron Crawler"
+  ],
+  [
+   1.0,
+   "Mountain"
+  ],
+  [
+   1.0,
+   "Exorcist"
+  ],
+  [
+   0.97,
+   "Wanderbrine Trapper"
+  ],
+  [
+   0.97,
+   "Starport Security"
+  ],
+  [
+   0.97,
+   "Sinew Dancer"
+  ],
+  [
+   0.97,
+   "Raze to the Ground"
+  ],
+  [
+   0.97,
+   "Mothrider Patrol"
+  ],
+  [
+   0.97,
+   "Law-Rune Enforcer"
+  ],
+  [
+   0.97,
+   "Goldmeadow Harrier"
+  ],
+  [
+   0.97,
+   "Gideon's Lawkeeper"
+  ],
+  [
+   0.97,
+   "Fan Bearer"
+  ],
+  [
+   0.97,
+   "Auriok Transfixer"
+  ],
+  [
+   0.97,
+   "Akroan Jailer"
+  ],
+  [
+   0.95,
+   "Star Compass"
+  ],
+  [
+   0.95,
+   "Solar Transformer"
+  ],
+  [
+   0.95,
+   "Fellwar Stone"
+  ],
+  [
+   0.95,
+   "Cryptex"
+  ],
+  [
+   0.95,
+   "Arcane Signet"
+  ],
+  [
+   0.93,
+   "Surgical Precision"
+  ],
+  [
+   0.93,
+   "Consulate Crackdown"
+  ],
+  [
+   0.93,
+   "Command Decision"
+  ],
+  [
+   0.93,
+   "Aura of Silence"
+  ],
+  [
+   0.92,
+   "Reckless Handling"
+  ],
+  [
+   0.92,
+   "Introduction to Prophecy"
+  ],
+  [
+   0.91,
+   "Unidentified Hovership"
+  ],
+  [
+   0.91,
+   "Perilous Snare"
+  ],
+  [
+   0.91,
+   "Malfunctioning Holodeck"
+  ],
+  [
+   0.91,
+   "Gorilla Shaman"
+  ],
+  [
+   0.91,
+   "Anzrag's Rampage"
+  ],
+  [
+   0.9,
+   "Rebuff the Wicked"
+  ],
+  [
+   0.9,
+   "Mysterious Limousine"
+  ],
+  [
+   0.89,
+   "Stasis Snare"
+  ],
+  [
+   0.89,
+   "Spicy Oatmeal Pizza"
+  ],
+  [
+   0.89,
+   "Seal from Existence"
+  ],
+  [
+   0.89,
+   "Reduce to Memory"
+  ],
+  [
+   0.89,
+   "Grasp of Fate"
+  ],
+  [
+   0.89,
+   "Citizen's Arrest"
+  ],
+  [
+   0.89,
+   "Act of Authority"
+  ],
+  [
+   0.88,
+   "Web Up"
+  ],
+  [
+   0.88,
+   "Wanderer's Strike"
+  ],
+  [
+   0.88,
+   "Volcanic Submersion"
+  ],
+  [
+   0.88,
+   "Victorious Destruction"
+  ],
+  [
+   0.88,
+   "Vengeful Possession"
+  ],
+  [
+   0.88,
+   "Vandalize"
+  ],
+  [
+   0.88,
+   "Unexpected Request"
+  ],
+  [
+   0.88,
+   "Turn to Slag"
+  ],
+  [
+   0.88,
+   "Tundra Fumarole"
+  ],
+  [
+   0.88,
+   "Trapped in the Screen"
+  ],
+  [
+   0.88,
+   "Traitorous Blood"
+  ],
+  [
+   0.88,
+   "Touch of the Void"
+  ],
+  [
+   0.88,
+   "Topple"
+  ],
+  [
+   0.88,
+   "Thunderblade Charge"
+  ],
+  [
+   0.88,
+   "Thopter Arrest"
+  ],
+  [
+   0.88,
+   "Territory Forge"
+  ],
+  [
+   0.88,
+   "Terashi's Grasp"
+  ],
+  [
+   0.88,
+   "Take for a Ride"
+  ],
+  [
+   0.88,
+   "Systems Override"
+  ],
+  [
+   0.88,
+   "Suspicious Detonation"
+  ],
+  [
+   0.88,
+   "Stormplain Detainment"
+  ],
+  [
+   0.88,
+   "Stomping Slabs"
+  ],
+  [
+   0.88,
+   "Static Snare"
+  ],
+  [
+   0.88,
+   "Start from Scratch"
+  ],
+  [
+   0.88,
+   "Spreading Insurrection"
+  ],
+  [
+   0.88,
+   "Solemn Offering"
+  ],
+  [
+   0.88,
+   "Skewer the Critics"
+  ],
+  [
+   0.88,
+   "Shackles of Treachery"
+  ],
+  [
+   0.88,
+   "Settle Beyond Reality"
+  ],
+  [
+   0.88,
+   "Secure the Scene"
+  ],
+  [
+   0.88,
+   "Season of the Burrow"
+  ],
+  [
+   0.88,
+   "Scour the Desert"
+  ],
+  [
+   0.88,
+   "Sarkhan's Dragonfire"
+  ],
+  [
+   0.88,
+   "Righteous Confluence"
+  ],
+  [
+   0.88,
+   "Repeating Barrage"
+  ],
+  [
+   0.88,
+   "Reduce to Ashes"
+  ],
+  [
+   0.88,
+   "Ready to Rumble"
+  ],
+  [
+   0.88,
+   "Rage of Purphoros"
+  ],
+  [
+   0.88,
+   "Prison Realm"
+  ],
+  [
+   0.88,
+   "Price of Loyalty"
+  ],
+  [
+   0.88,
+   "Press into Service"
+  ],
+  [
+   0.88,
+   "Precision Bolt"
+  ],
+  [
+   0.88,
+   "Pillage"
+  ],
+  [
+   0.88,
+   "Pigment Storm"
+  ],
+  [
+   0.88,
+   "Path of Peace"
+  ],
+  [
+   0.88,
+   "Pack's Betrayal"
+  ],
+  [
+   0.88,
+   "Oblivion Ring"
+  ],
+  [
+   0.88,
+   "Nahiri's Warcrafting"
+  ],
+  [
+   0.88,
+   "Mystical Tether"
+  ],
+  [
+   0.88,
+   "Momo's Heist"
+  ],
+  [
+   0.88,
+   "Molten Rebuke"
+  ],
+  [
+   0.88,
+   "Misguided Rage"
+  ],
+  [
+   0.88,
+   "Misfortune's Gain"
+  ],
+  [
+   0.88,
+   "Metallic Mastery"
+  ],
+  [
+   0.88,
+   "Memory Trap"
+  ],
+  [
+   0.88,
+   "Mark of Mutiny"
+  ],
+  [
+   0.88,
+   "Makeshift Binding"
+  ],
+  [
+   0.88,
+   "Lightning Surge"
+  ],
+  [
+   0.88,
+   "Liberating Combustion"
+  ],
+  [
+   0.88,
+   "Legion's Judgment"
+  ],
+  [
+   0.88,
+   "Lava Flow"
+  ],
+  [
+   0.88,
+   "Lacerate Flesh"
+  ],
+  [
+   0.88,
+   "Kari Zev's Expertise"
+  ],
+  [
+   0.88,
+   "Journey to Oblivion"
+  ],
+  [
+   0.88,
+   "Jaya's Firenado"
+  ],
+  [
+   0.88,
+   "Isolation Zone"
+  ],
+  [
+   0.88,
+   "Ironwright's Cleansing"
+  ],
+  [
+   0.88,
+   "Iona's Judgment"
+  ],
+  [
+   0.88,
+   "Introduction to Annihilation"
+  ],
+  [
+   0.88,
+   "Incinerating Blast"
+  ],
+  [
+   0.88,
+   "Igneous Inspiration"
+  ],
+  [
+   0.88,
+   "Hijack"
+  ],
+  [
+   0.88,
+   "Hawkeye's Shot"
+  ],
+  [
+   0.88,
+   "Hammer of Bogardan"
+  ],
+  [
+   0.88,
+   "Goatnap"
+  ],
+  [
+   0.88,
+   "Furnace Reins"
+  ],
+  [
+   0.88,
+   "Fissure Vent"
+  ],
+  [
+   0.88,
+   "Firecannon Blast"
+  ],
+  [
+   0.88,
+   "Fight with Fire"
+  ],
+  [
+   0.88,
+   "Fiery Intervention"
+  ],
+  [
+   0.88,
+   "Fiery Gambit"
+  ],
+  [
+   0.88,
+   "Exquisite Firecraft"
+  ],
+  [
+   0.88,
+   "Explosive Getaway"
+  ],
+  [
+   0.88,
+   "Excavation Technique"
+  ],
+  [
+   0.88,
+   "Excavation Explosion"
+  ],
+  [
+   0.88,
+   "Evil's Thrall"
+  ],
+  [
+   0.88,
+   "Evangelize"
+  ],
+  [
+   0.88,
+   "Epicenter"
+  ],
+  [
+   0.88,
+   "Electro's Bolt"
+  ],
+  [
+   0.88,
+   "Dismantling Wave"
+  ],
+  [
+   0.88,
+   "Dismantle"
+  ],
+  [
+   0.88,
+   "Direct Hit"
+  ],
+  [
+   0.88,
+   "Destructive Tampering"
+  ],
+  [
+   0.88,
+   "Dawn to Dusk"
+  ],
+  [
+   0.88,
+   "Collective Defiance"
+  ],
+  [
+   0.88,
+   "Cleansing Screech"
+  ],
+  [
+   0.88,
+   "Buy Your Silence"
+  ],
+  [
+   0.88,
+   "Bring to Trial"
+  ],
+  [
+   0.88,
+   "Bring Down"
+  ],
+  [
+   0.88,
+   "Boulder Salvo"
+  ],
+  [
+   0.88,
+   "Borrowed Time"
+  ],
+  [
+   0.88,
+   "Bolt of Keranos"
+  ],
+  [
+   0.88,
+   "Bloody Betrayal"
+  ],
+  [
+   0.88,
+   "Besmirch"
+  ],
+  [
+   0.88,
+   "Bathe in Dragonfire"
+  ],
+  [
+   0.88,
+   "Banishing Light"
+  ],
+  [
+   0.88,
+   "Banish to Another Universe"
+  ],
+  [
+   0.88,
+   "Banish from Edoras"
+  ],
+  [
+   0.88,
+   "Awaken the Inferno"
+  ],
+  [
+   0.88,
+   "Artistic Process"
+  ],
+  [
+   0.88,
+   "Arrow Storm"
+  ],
+  [
+   0.88,
+   "Archaic's Agony"
+  ],
+  [
+   0.88,
+   "Angelic Edict"
+  ],
+  [
+   0.88,
+   "Alchemist's Greeting"
+  ],
+  [
+   0.88,
+   "Agate Assault"
+  ],
+  [
+   0.88,
+   "Against All Odds"
+  ],
+  [
+   0.88,
+   "Act of Treason"
+  ],
+  [
+   0.88,
+   "Aang's Iceberg"
+  ],
+  [
+   0.87,
+   "Your Fate Ends Here"
+  ],
+  [
+   0.87,
+   "Where Ancients Tread"
+  ],
+  [
+   0.87,
+   "Warrior's Blades"
+  ],
+  [
+   0.87,
+   "Violent Impact"
+  ],
+  [
+   0.87,
+   "Violent Echoes"
+  ],
+  [
+   0.87,
+   "Vanish into Eternity"
+  ],
+  [
+   0.87,
+   "Unwilling Recruit"
+  ],
+  [
+   0.87,
+   "Unexplained Absence"
+  ],
+  [
+   0.87,
+   "Tweeze"
+  ],
+  [
+   0.87,
+   "Triumphant Surge"
+  ],
+  [
+   0.87,
+   "Transmogrify"
+  ],
+  [
+   0.87,
+   "Transforming Flourish"
+  ],
+  [
+   0.87,
+   "Traitorous Instinct"
+  ],
+  [
+   0.87,
+   "Traitorous Greed"
+  ],
+  [
+   0.87,
+   "Titan's Presence"
+  ],
+  [
+   0.87,
+   "Thorin's Last Stand"
+  ],
+  [
+   0.87,
+   "Suspend Aggression"
+  ],
+  [
+   0.87,
+   "Sungold Barrage"
+  ],
+  [
+   0.87,
+   "Sunder from Within"
+  ],
+  [
+   0.87,
+   "Structural Distortion"
+  ],
+  [
+   0.87,
+   "Stroke of Midnight"
+  ],
+  [
+   0.87,
+   "Steel Wrecking Ball"
+  ],
+  [
+   0.87,
+   "Static Net"
+  ],
+  [
+   0.87,
+   "Stand Up for Yourself"
+  ],
+  [
+   0.87,
+   "Special Move"
+  ],
+  [
+   0.87,
+   "Solar Blast"
+  ],
+  [
+   0.87,
+   "Smite the Monstrous"
+  ],
+  [
+   0.87,
+   "Smashing Success"
+  ],
+  [
+   0.87,
+   "Skywhaler's Shot"
+  ],
+  [
+   0.87,
+   "Skysovereign, Consul Flagship"
+  ],
+  [
+   0.87,
+   "Sibling Rivalry"
+  ],
+  [
+   0.87,
+   "Scrap"
+  ],
+  [
+   0.87,
+   "Scour"
+  ],
+  [
+   0.87,
+   "Sandbenders' Storm"
+  ],
+  [
+   0.87,
+   "Return to Dust"
+  ],
+  [
+   0.87,
+   "Repulsor Blast"
+  ],
+  [
+   0.87,
+   "Repel the Vile"
+  ],
+  [
+   0.87,
+   "Rekindled Flame"
+  ],
+  [
+   0.87,
+   "Ray of Distortion"
+  ],
+  [
+   0.87,
+   "Ray of Dissolution"
+  ],
+  [
+   0.87,
+   "Rally the Monastery"
+  ],
+  [
+   0.87,
+   "Radiant's Judgment"
+  ],
+  [
+   0.87,
+   "Radiant Strike"
+  ],
+  [
+   0.87,
+   "Pyrrhic Strike"
+  ],
+  [
+   0.87,
+   "Puncturing Blow"
+  ],
+  [
+   0.87,
+   "Prayer of Binding"
+  ],
+  [
+   0.87,
+   "Portent of Betrayal"
+  ],
+  [
+   0.87,
+   "Plasma Cascade"
+  ],
+  [
+   0.87,
+   "Pillar of Light"
+  ],
+  [
+   0.87,
+   "Orim's Thunder"
+  ],
+  [
+   0.87,
+   "Molten Blast"
+  ],
+  [
+   0.87,
+   "Mogg Salvage"
+  ],
+  [
+   0.87,
+   "Methods of the Mighty"
+  ],
+  [
+   0.87,
+   "Mascot Interception"
+  ],
+  [
+   0.87,
+   "Malevolent Whispers"
+  ],
+  [
+   0.87,
+   "Make Your Move"
+  ],
+  [
+   0.87,
+   "Magmatic Galleon"
+  ],
+  [
+   0.87,
+   "Lose Calm"
+  ],
+  [
+   0.87,
+   "Limits of Solidarity"
+  ],
+  [
+   0.87,
+   "Liminal Hold"
+  ],
+  [
+   0.87,
+   "Lightning Javelin"
+  ],
+  [
+   0.87,
+   "Ixalan's Binding"
+  ],
+  [
+   0.87,
+   "Iron Myr"
+  ],
+  [
+   0.87,
+   "Involuntary Employment"
+  ],
+  [
+   0.87,
+   "Invoke the Divine"
+  ],
+  [
+   0.87,
+   "Icefall"
+  ],
+  [
+   0.87,
+   "Hieromancer's Cage"
+  ],
+  [
+   0.87,
+   "Guiding Bolt"
+  ],
+  [
+   0.87,
+   "Goblin Barrage"
+  ],
+  [
+   0.87,
+   "Generous Gift"
+  ],
+  [
+   0.87,
+   "Frantic Purification"
+  ],
+  [
+   0.87,
+   "Forsake the Worldly"
+  ],
+  [
+   0.87,
+   "Foray of Orcs"
+  ],
+  [
+   0.87,
+   "Food Coma"
+  ],
+  [
+   0.87,
+   "Fire of Orthanc"
+  ],
+  [
+   0.87,
+   "Fiery Confluence"
+  ],
+  [
+   0.87,
+   "Fate Forgotten"
+  ],
+  [
+   0.87,
+   "Expose to Daylight"
+  ],
+  [
+   0.87,
+   "Excise the Imperfect"
+  ],
+  [
+   0.87,
+   "Eriette's Tempting Apple"
+  ],
+  [
+   0.87,
+   "Engulfing Eruption"
+  ],
+  [
+   0.87,
+   "Eldrazi Confluence"
+  ],
+  [
+   0.87,
+   "Demolish"
+  ],
+  [
+   0.87,
+   "Defend the Campus"
+  ],
+  [
+   0.87,
+   "Decommission"
+  ],
+  [
+   0.87,
+   "Debris Field Crusher"
+  ],
+  [
+   0.87,
+   "Cut Short"
+  ],
+  [
+   0.87,
+   "Crush Contraband"
+  ],
+  [
+   0.87,
+   "Crib Swap"
+  ],
+  [
+   0.87,
+   "Conclave Tribunal"
+  ],
+  [
+   0.87,
+   "Collar the Culprit"
+  ],
+  [
+   0.87,
+   "Chandra's Revolution"
+  ],
+  [
+   0.87,
+   "Celebrate the Mountain-king"
+  ],
+  [
+   0.87,
+   "Cast Out"
+  ],
+  [
+   0.87,
+   "Case of the Burning Masks"
+  ],
+  [
+   0.87,
+   "Burn Trail"
+  ],
+  [
+   0.87,
+   "Brightflame"
+  ],
+  [
+   0.87,
+   "Break Ties"
+  ],
+  [
+   0.87,
+   "Bot Bashing Time"
+  ],
+  [
+   0.87,
+   "Blade Banish"
+  ],
+  [
+   0.87,
+   "Bash to Bits"
+  ],
+  [
+   0.87,
+   "Banishment"
+  ],
+  [
+   0.87,
+   "Awaken the Sleeper"
+  ],
+  [
+   0.87,
+   "Avenging Arrow"
+  ],
+  [
+   0.87,
+   "Altar's Light"
+  ],
+  [
+   0.87,
+   "Aftershock"
+  ],
+  [
+   0.87,
+   "Afterlife"
+  ],
+  [
+   0.86,
+   "Zuko's Exile"
+  ],
+  [
+   0.86,
+   "Trial of Zeal"
+  ],
+  [
+   0.86,
+   "Spectacular Tactics"
+  ],
+  [
+   0.86,
+   "Seized from Slumber"
+  ],
+  [
+   0.86,
+   "Ride's End"
+  ],
+  [
+   0.86,
+   "Rain of Rust"
+  ],
+  [
+   0.86,
+   "Price of Freedom"
+  ],
+  [
+   0.86,
+   "Marvelous Melee"
+  ],
+  [
+   0.86,
+   "Luminous Rebuke"
+  ],
+  [
+   0.86,
+   "Koth, Fire of Resistance"
+  ],
+  [
+   0.86,
+   "Humble the Brute"
+  ],
+  [
+   0.86,
+   "Grounded for Life"
+  ],
+  [
+   0.86,
+   "Fissure"
+  ],
+  [
+   0.86,
+   "Fate of the Sun-Cryst"
+  ],
+  [
+   0.86,
+   "Fall to Earth"
+  ],
+  [
+   0.86,
+   "Deem Worthy"
+  ],
+  [
+   0.86,
+   "Cinder Cloud"
+  ],
+  [
+   0.86,
+   "Chandra, Spark Hunter"
+  ],
+  [
+   0.86,
+   "Blessed Light"
+  ],
+  [
+   0.86,
+   "Astral Confrontation"
+  ],
+  [
+   0.86,
+   "Ajani's Response"
+  ],
+  [
+   0.85,
+   "Redirect Lightning"
+  ],
+  [
+   0.83,
+   "Plains"
+  ],
+  [
+   0.81,
+   "Thought Vessel"
+  ],
+  [
+   0.81,
+   "The Irencrag"
+  ],
+  [
+   0.81,
+   "Prismatic Lens"
+  ],
+  [
+   0.81,
+   "Planar Atlas"
+  ],
+  [
+   0.81,
+   "Obsidian Obelisk"
+  ],
+  [
+   0.81,
+   "Mind Stone"
+  ],
+  [
+   0.81,
+   "Liquimetal Torque"
+  ],
+  [
+   0.81,
+   "Guardian Idol"
+  ],
+  [
+   0.81,
+   "Fractured Powerstone"
+  ],
+  [
+   0.81,
+   "Ebony Fly"
+  ],
+  [
+   0.81,
+   "Coldsteel Heart"
+  ],
+  [
+   0.79,
+   "Remove Enchantments"
+  ],
+  [
+   0.77,
+   "Gavony Trapper"
+  ],
+  [
+   0.77,
+   "Dromoka Dunecaster"
+  ],
+  [
+   0.76,
+   "Argent Dais"
+  ],
+  [
+   0.74,
+   "Wrench"
+  ],
+  [
+   0.74,
+   "Web-Shooters"
+  ],
+  [
+   0.74,
+   "Greatsword of Tyr"
+  ],
+  [
+   0.73,
+   "Goblin Tinkerer"
+  ],
+  [
+   0.73,
+   "Fire Diamond"
+  ],
+  [
+   0.72,
+   "Sanctum of Tranquil Light"
+  ],
+  [
+   0.72,
+   "Fear of Missing Out"
+  ],
+  [
+   0.7,
+   "You Find Some Prisoners"
+  ],
+  [
+   0.7,
+   "You Cannot Pass!"
+  ],
+  [
+   0.7,
+   "Wipe Clean"
+  ],
+  [
+   0.7,
+   "Winds of Abandon"
+  ],
+  [
+   0.7,
+   "Wild Magic Surge"
+  ],
+  [
+   0.7,
+   "Volcanic Spite"
+  ],
+  [
+   0.7,
+   "Vandalblast"
+  ],
+  [
+   0.7,
+   "Unwanted Remake"
+  ],
+  [
+   0.7,
+   "Untimely Malfunction"
+  ],
+  [
+   0.7,
+   "Time to Reflect"
+  ],
+  [
+   0.7,
+   "Thraben Charm"
+  ],
+  [
+   0.7,
+   "Take Out the Trash"
+  ],
+  [
+   0.7,
+   "Strangle"
+  ],
+  [
+   0.7,
+   "Soul Partition"
+  ],
+  [
+   0.7,
+   "Smelt"
+  ],
+  [
+   0.7,
+   "Smash to Smithereens"
+  ],
+  [
+   0.7,
+   "Slip On the Ring"
+  ],
+  [
+   0.7,
+   "Skycrash"
+  ],
+  [
+   0.7,
+   "Siege Smash"
+  ],
+  [
+   0.7,
+   "Shredded Sails"
+  ],
+  [
+   0.7,
+   "Shattering Spree"
+  ],
+  [
+   0.7,
+   "Shattering Pulse"
+  ],
+  [
+   0.7,
+   "Shattering Blow"
+  ],
+  [
+   0.7,
+   "Shatter"
+  ],
+  [
+   0.7,
+   "Serene Offering"
+  ],
+  [
+   0.7,
+   "Sanctify"
+  ],
+  [
+   0.7,
+   "Rip Apart"
+  ],
+  [
+   0.7,
+   "Revoke Existence"
+  ],
+  [
+   0.7,
+   "Repulsor Rays"
+  ],
+  [
+   0.7,
+   "Reprisal"
+  ],
+  [
+   0.7,
+   "Repel Calamity"
+  ],
+  [
+   0.7,
+   "Refute Destiny"
+  ],
+  [
+   0.7,
+   "Red Sun's Zenith"
+  ],
+  [
+   0.7,
+   "Reckless Air Strike"
+  ],
+  [
+   0.7,
+   "Reciprocate"
+  ],
+  [
+   0.7,
+   "Raze the Effigy"
+  ],
+  [
+   0.7,
+   "Quiet Purity"
+  ],
+  [
+   0.7,
+   "Purge"
+  ],
+  [
+   0.7,
+   "Prophesied End"
+  ],
+  [
+   0.7,
+   "Pinecone Strike"
+  ],
+  [
+   0.7,
+   "Perils of the Past"
+  ],
+  [
+   0.7,
+   "Overload"
+  ],
+  [
+   0.7,
+   "Otherworldly Journey"
+  ],
+  [
+   0.7,
+   "Murdock's Crusade"
+  ],
+  [
+   0.7,
+   "Molten Frame"
+  ],
+  [
+   0.7,
+   "March of Otherworldly Light"
+  ],
+  [
+   0.7,
+   "Manhole Missile"
+  ],
+  [
+   0.7,
+   "Long Road Home"
+  ],
+  [
+   0.7,
+   "Light of Hope"
+  ],
+  [
+   0.7,
+   "Light Up the Night"
+  ],
+  [
+   0.7,
+   "Liberate"
+  ],
+  [
+   0.7,
+   "Leave No Trace"
+  ],
+  [
+   0.7,
+   "Lava Burst"
+  ],
+  [
+   0.7,
+   "Last Breath"
+  ],
+  [
+   0.7,
+   "Kozilek's Command"
+  ],
+  [
+   0.7,
+   "Keep Out"
+  ],
+  [
+   0.7,
+   "Kaervek's Torch"
+  ],
+  [
+   0.7,
+   "Isolate"
+  ],
+  [
+   0.7,
+   "Hell to Pay"
+  ],
+  [
+   0.7,
+   "Hearth Charm"
+  ],
+  [
+   0.7,
+   "Harsh Annotation"
+  ],
+  [
+   0.7,
+   "Giantfall"
+  ],
+  [
+   0.7,
+   "Ghitu Fire"
+  ],
+  [
+   0.7,
+   "Getaway Glamer"
+  ],
+  [
+   0.7,
+   "Get Lost"
+  ],
+  [
+   0.7,
+   "Gallant Strike"
+  ],
+  [
+   0.7,
+   "Fury Charm"
+  ],
+  [
+   0.7,
+   "Flicker of Fate"
+  ],
+  [
+   0.7,
+   "Flame Slash"
+  ],
+  [
+   0.7,
+   "Fire Prophecy"
+  ],
+  [
+   0.7,
+   "Fear, Fire, Foes!"
+  ],
+  [
+   0.7,
+   "Fateful Absence"
+  ],
+  [
+   0.7,
+   "Explosive Derailment"
+  ],
+  [
+   0.7,
+   "Exorcise"
+  ],
+  [
+   0.7,
+   "Erode"
+  ],
+  [
+   0.7,
+   "Erase"
+  ],
+  [
+   0.7,
+   "Echoing Calm"
+  ],
+  [
+   0.7,
+   "Drill Too Deep"
+  ],
+  [
+   0.7,
+   "Dreadmaw's Ire"
+  ],
+  [
+   0.7,
+   "Divine Offering"
+  ],
+  [
+   0.7,
+   "Divine Gambit"
+  ],
+  [
+   0.7,
+   "Dispatch"
+  ],
+  [
+   0.7,
+   "Disintegrate"
+  ],
+  [
+   0.7,
+   "Disenchant"
+  ],
+  [
+   0.7,
+   "Devout Decree"
+  ],
+  [
+   0.7,
+   "Devil's Play"
+  ],
+  [
+   0.7,
+   "Detonate"
+  ],
+  [
+   0.7,
+   "Destroy Evil"
+  ],
+  [
+   0.7,
+   "Demystify"
+  ],
+  [
+   0.7,
+   "Demonfire"
+  ],
+  [
+   0.7,
+   "Deicide"
+  ],
+  [
+   0.7,
+   "Deface"
+  ],
+  [
+   0.7,
+   "Declaration in Stone"
+  ],
+  [
+   0.7,
+   "Cursebreak"
+  ],
+  [
+   0.7,
+   "Crater's Claws"
+  ],
+  [
+   0.7,
+   "Coordinated Maneuver"
+  ],
+  [
+   0.7,
+   "Contraband Livestock"
+  ],
+  [
+   0.7,
+   "Collision Course"
+  ],
+  [
+   0.7,
+   "Clear a Path"
+  ],
+  [
+   0.7,
+   "Clear"
+  ],
+  [
+   0.7,
+   "Cleansing Ray"
+  ],
+  [
+   0.7,
+   "Claim the Firstborn"
+  ],
+  [
+   0.7,
+   "Chain Lightning"
+  ],
+  [
+   0.7,
+   "Cast into the Fire"
+  ],
+  [
+   0.7,
+   "Burn from Within"
+  ],
+  [
+   0.7,
+   "Bovine Intervention"
+  ],
+  [
+   0.7,
+   "Blazing Hope"
+  ],
+  [
+   0.7,
+   "Blaze"
+  ],
+  [
+   0.7,
+   "Battle Menu"
+  ],
+  [
+   0.7,
+   "Banishing Slash"
+  ],
+  [
+   0.7,
+   "Banefire"
+  ],
+  [
+   0.7,
+   "Angelic Ascension"
+  ],
+  [
+   0.7,
+   "Allay"
+  ],
+  [
+   0.7,
+   "Abrade"
+  ],
+  [
+   0.7,
+   "70,000 Light-Years from Home"
+  ],
+  [
+   0.69,
+   "Wrangle"
+  ],
+  [
+   0.69,
+   "Volcanic Hammer"
+  ],
+  [
+   0.69,
+   "Tribal Flames"
+  ],
+  [
+   0.69,
+   "Transporter Malfunction"
+  ],
+  [
+   0.69,
+   "Titan's Revenge"
+  ],
+  [
+   0.69,
+   "Thundering Rebuke"
+  ],
+  [
+   0.69,
+   "Suplex"
+  ],
+  [
+   0.69,
+   "Smash to Dust"
+  ],
+  [
+   0.69,
+   "Slight Malfunction"
+  ],
+  [
+   0.69,
+   "Shenanigans"
+  ],
+  [
+   0.69,
+   "Scorching Shot"
+  ],
+  [
+   0.69,
+   "Scent of Cinder"
+  ],
+  [
+   0.69,
+   "Roil Eruption"
+  ],
+  [
+   0.69,
+   "Roast"
+  ],
+  [
+   0.69,
+   "Reiterating Bolt"
+  ],
+  [
+   0.69,
+   "Ragefire"
+  ],
+  [
+   0.69,
+   "Pyrophobia"
+  ],
+  [
+   0.69,
+   "Processor Assault"
+  ],
+  [
+   0.69,
+   "Obliterating Bolt"
+  ],
+  [
+   0.69,
+   "No Admittance"
+  ],
+  [
+   0.69,
+   "Molten Exhale"
+  ],
+  [
+   0.69,
+   "Mizzium Mortars"
+  ],
+  [
+   0.69,
+   "Marble Diamond"
+  ],
+  [
+   0.69,
+   "Lava Coil"
+  ],
+  [
+   0.69,
+   "Kaleidoscorch"
+  ],
+  [
+   0.69,
+   "Iroh's Demonstration"
+  ],
+  [
+   0.69,
+   "Incendiary Flow"
+  ],
+  [
+   0.69,
+   "Goblin Negotiation"
+  ],
+  [
+   0.69,
+   "Fire Ambush"
+  ],
+  [
+   0.69,
+   "Fanning the Flames"
+  ],
+  [
+   0.69,
+   "Fanged Flames"
+  ],
+  [
+   0.69,
+   "Explosive Shot"
+  ],
+  [
+   0.69,
+   "Explosive Entry"
+  ],
+  [
+   0.69,
+   "Echoing Ruin"
+  ],
+  [
+   0.69,
+   "Dawn Charm"
+  ],
+  [
+   0.69,
+   "Choco-Comet"
+  ],
+  [
+   0.65,
+   "Niblis of the Urn"
+  ],
+  [
+   0.65,
+   "Beacon Hawk"
+  ],
+  [
+   0.64,
+   "Squall Drifter"
+  ],
+  [
+   0.64,
+   "Kor Line-Slinger"
+  ],
+  [
+   0.64,
+   "Frostbridge Guard"
+  ],
+  [
+   0.64,
+   "Coeurl"
+  ],
+  [
+   0.62,
+   "Gold Myr"
+  ],
+  [
+   0.37,
+   "Quinjet Technician"
+  ],
+  [
+   -0.58,
+   "Wizard's Rockets"
+  ]
+ ]
+}
