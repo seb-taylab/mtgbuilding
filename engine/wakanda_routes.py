@@ -3,7 +3,7 @@ DIAGNOSTIC - not competitive evidence (the gate is blocked by opponent-model lim
 import sys, collections, random
 import core, sim_wakanda
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
-D, C = core.load('../decks/wakanda_v9')
+D, C = core.load(sys.argv[2] if len(sys.argv) > 2 else '../decks/wakanda_v9')
 def runs(label, deny=None):
     W = sim_wakanda.Wakanda; o = None
     if deny == 'never':                        # artificial: T'Challa can never be cast (labelled diagnostic intervention)

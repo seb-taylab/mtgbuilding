@@ -203,7 +203,7 @@ class Base:
         out = []
         for p in g.bf:
             if p.sick or p.tapped or not g.is_cre_perm(p): continue
-            if p.token and p.p + p.ctr + p.tmp <= 0: continue
+            if p.token and (s.power(g, p) if hasattr(s, 'power') else p.p + p.ctr + p.tmp) <= 0: continue   # a 0/0 Germ wearing its Equipment (or an Aura) attacks with its real power
             if not p.token and re.search(r"can't attack|Defender", g.text(p.name)) and 'animated' not in p.tags: continue
             out.append(p)
         return out

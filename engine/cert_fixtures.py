@@ -828,3 +828,16 @@ def _():   # in seat 4 everyone has had turn 6 by our turn 6: the kill is allowe
 @fx('POLICY-seat-turn7-first')
 def _():   # in seat 1 the first allowed kill is our turn 7
     g = W(T=7); g.seat = 1; g.life = [5, 5, 5]; g.damage(30); return g.dead()
+@fx('GERM-attacks')
+def _():   # a living-weapon Germ (0/0 token) carrying Kaldra Compleat is a 5/5 haste attacker - it must be allowed to attack
+    g = W(T=8); g.seat = 4; g.tax = 99; M().resolve(g, 'Kaldra Compleat'); gm = next(p for p in g.bf if p.name == 'Germ')
+    return gm in M().attackers(g) and M().power(g, gm) == 5
+@fx('ROUTE2-kaldra-superstate')
+def _():   # A0.W secondary route, T'Challa unavailable: Kaldra Germ + Super State = 14/14 flying first strike trample; Super State copies the hit to every other opponent
+    g = W(T=8); g.seat = 4; g.tax = 99; M().resolve(g, 'Kaldra Compleat'); M().resolve(g, 'Super State')
+    car = M().carrier(g); g.life = [14, 14, 14]; M().one_combat(g, car, True)
+    return car.name == 'Germ' and g.dead() and g.stats.get('route_other:token') == 1
+@fx('ROUTE2-kaldra-hold-early')
+def _():   # same board on turn 6 from seat 2: nobody may be eliminated yet - the hit is held back
+    g = W(T=6); g.seat = 2; g.tax = 99; M().resolve(g, 'Kaldra Compleat'); M().resolve(g, 'Super State')
+    car = M().carrier(g); g.life = [14, 14, 14]; M().one_combat(g, car, True); return len(g.alive()) == 3
