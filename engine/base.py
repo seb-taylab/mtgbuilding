@@ -5,6 +5,8 @@ from core import card, pips, Perm, ctl, SILENCE
 WORD = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 
 LANDWORD = re.compile(r'\b(land|forest|plains|island|mountain|swamp|basic)\b')
+EXTRA_LAND = re.compile(r'you may play an additional land this turn', re.I)
+HARM = re.compile(r'^Harmonize (\{[^}\n]*\}(?:\{[^}\n]*\})*)', re.M)
 STOP = {'or', 'and', 'a', 'an', 'with', 'mana', 'value', 'the', 'white', 'blue', 'black', 'red', 'green', 'colorless', 'multicolored', 'nonland', 'noncreature', 'nonlegendary', 'legendary', 'basic', 'permanent', 'card', 'cards', 'different', 'named', 'one', 'two', 'up', 'to', 'of', 'other', 'any', 'number', 'historic', 'snow', 'instant', 'sorcery', 'creature', 'artifact', 'enchantment', 'land', 'planeswalker'}
 class Base:
     CMD_EARLY = True          # cast commander as soon as possible
@@ -68,7 +70,7 @@ class Base:
         return 50 + u['mv']
     # -------- main phase --------
     def land_drops(s, g):
-        allowed = 1 + s.extra_drops(g)
+        allowed = 1 + s.extra_drops(g) + g.bonus_drops
         while g.drops_used < allowed:
             lands = [c for c in g.hand if g.is_land(c)]
             if not lands: break
@@ -93,9 +95,24 @@ class Base:
                 if g.can_pay(cost, extra):
                     g.pay(cost, extra); g.hand.remove(c); g.casts += 1
                     if getattr(g, 'vial_free', None) == c: g.vial_used = g.T; g.vial_free = None; g.stats['vial'] += 1
+                    if EXTRA_LAND.search(g.text(c)): g.bonus_drops += 1          # Urban Evolution, Explore
                     s.resolve(g, c); cast = True; break
-            if not cast: break
+            if not cast and not s.harmonize(g): break
             s.land_drops(g)
+    def harmonize(s, g):
+        """Cast a card with harmonize from the graveyard (Winternight Stories), tapping our biggest idle creature to cut the cost; it is exiled after."""
+        for c in list(g.gy):
+            m = HARM.search(g.text(c))
+            if not m or s.priority(g, c) is None: continue
+            idle = [p for p in g.bf if g.is_cre_perm(p) and not p.tapped and p.name != g.cmd]
+            big = max(idle, key=lambda p: p.p, default=None); pw = max(0, big.p) if big else 0
+            if g.can_pay(m.group(1), -pw):
+                g.pay(m.group(1), -pw); g.gy.remove(c); g.casts += 1; g.stats['harmonize'] += 1
+                if pw: big.tapped = True
+                s.resolve(g, c)
+                if c in g.gy: g.gy.remove(c)
+                return True
+        return False
     def cost(s, g, c):
         if g.on('Aether Vial') and 'Creature' in card(c)['type'] and not getattr(g, 'vial_used', -1) == g.T:
             n = min(3, g.T - getattr(g, 'vial_T', 99))
@@ -142,7 +159,8 @@ class Base:
             spec = re.split(r', reveal|, put|\. ', m.group(2))[0]
             alts = [m.group(1)] + re.findall(r',? (?:or )?an? ([^,]*?)card', spec)            # "a snow permanent card, a legendary card, or a Saga card": any of them
             pick = next((p for p in (s.tutor_pick(g, k.lower(), m.group(2).lower()) for k in alts) if p), None) if len(alts) > 1 else s.tutor_pick(g, m.group(1).lower(), m.group(2).lower())
-        if pick: g.lib.remove(pick); g.hand.append(pick); g.stats['tutored'] += 1
+        if pick: g.lib.remove(pick); g.hand.append(pick); g.stats['tutored'] += 1; g.stats['tut:' + c] += 1
+        else: g.stats['tutor_miss'] += 1; g.stats['miss:' + c] += 1
         return True
     def generic_etb(s, g, p):
         if p.name == 'Aether Vial': g.vial_T = g.T
@@ -193,4 +211,5 @@ class Base:
         ground = sorted([p for p in atk if not s.evasive(g, p)], key=power, reverse=True)
         blocked = set(ground[:k])
         hit = [p for p in atk if p not in blocked]
+        for p in hit: p.hit_T = g.T
         return hit, sum(power(p) for p in hit)

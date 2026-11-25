@@ -2,6 +2,8 @@
 1. Leave-one-out on every nonland card that is not removal, a counter, a wipe or a lock -> the weakest slots.
 2. Screen every candidate in the weakest slot. 3. Greedy: best candidate per weak slot, kept only if the paired 95% range is above zero.
 4. Re-test the whole new list against the old one on fresh shuffles.
+Guards (r21): a swap is kept only if the new card also beats an empty slot (Wastes) on fresh shuffles - otherwise the gain came from the cut, not the card
+(Call the Gatewatch with no planeswalker left). ROUNDS=n repeats steps 1 and 3 on the new list until a round accepts nothing (default 3).
 Progress is saved to <out json>.state after every stage and every slot: re-run the same command after a time-out and it carries on."""
 import sys, importlib, math, json, re
 import core
@@ -56,22 +58,37 @@ else:
         d = list(D); d[d.index(weak[0])] = c; sc.append((gain(A3, rows(d, 15, N // 3))[0], c))
     sc.sort(reverse=True); save(sc=sc)
 print('screen in slot', weak[0], ':', sc[:25], flush=True)
-top = [c for v, c in sc[:12] if v > 0]; cur = S.get('cur', list(D)); acc = S.get('acc', []); done = S.get('done', [])
+top = [c for v, c in sc[:int(os.environ.get('TOP', '16'))] if v > 0]; cur = S.get('cur', list(D)); acc = S.get('acc', []); done = S.get('done', [])
 for c in top:
     if core.gift(c): print('FLAG (drawback not in the sim):', c, '-', core.gift(c), flush=True)
-for s in weak:
-    if s in done: continue
-    B0 = rows(cur, 12); best = None
-    for c in top:
-        if c in cur and 'Basic' not in core.card(c)['type']: continue
-        d = list(cur); d[d.index(s)] = c; g = gain(B0, rows(d, 12))
-        if best is None or g[0] > best[0][0]: best = (g, c)
-    if best and best[0][1] > 0:
-        d = list(cur); d[d.index(s)] = best[1]; g2 = gain(rows(cur, 13), rows(d, 13))          # fresh shuffles
-        if g2[1] > 0: cur = d; acc.append((s, best[1], g2)); print('ACCEPT', s, '->', best[1], g2, flush=True)
-        else: print('failed fresh re-test', s, '->', best[1], g2, flush=True)
-    else: print('keep', s, best, flush=True)
-    done.append(s); save(cur=cur, acc=acc, done=done)
+def blank(d, s): x = list(d); x[x.index(s)] = 'Wastes'; return x
+rnd = S.get('rnd', 0); ROUNDS = int(os.environ.get('ROUNDS', '3'))
+while rnd < ROUNDS:
+    if rnd > 0 and 'weak%d' % rnd not in S:              # fresh leave-one-out on the improved list; cards already swapped in stay unless they test weakest too
+        A = rows(cur, 11 + rnd * 100, N // 2); sl = []
+        for c in dict.fromkeys(cur):
+            if c == C or 'Land' in core.card(c)['type'] or (os.environ.get('KEEPCTL', '1') == '1' and control(c)): continue
+            d = list(cur); d[d.index(c)] = 'Wastes'; sl.append((gain(A, rows(d, 11 + rnd * 100, N // 2))[0], c))
+        sl.sort(reverse=True); save(**{'weak%d' % rnd: [c for _, c in sl[:7]]}); done = []
+        print('round', rnd + 1, 'weakest slots:', sl[:8], flush=True)
+    wk = weak if rnd == 0 else S['weak%d' % rnd]; got = 0
+    for s in wk:
+        if s in done or s not in cur: continue
+        B0 = rows(cur, 12 + rnd * 100); best = None
+        for c in top:
+            if c in cur and 'Basic' not in core.card(c)['type']: continue
+            d = list(cur); d[d.index(s)] = c; g = gain(B0, rows(d, 12 + rnd * 100))
+            if best is None or g[0] > best[0][0]: best = (g, c)
+        if best and best[0][1] > 0:
+            d = list(cur); d[d.index(s)] = best[1]; R0 = rows(cur, 13 + rnd * 100); R1 = rows(d, 13 + rnd * 100); g2 = gain(R0, R1)          # fresh shuffles
+            gb = gain(rows(blank(cur, s), 13 + rnd * 100), R1) if 'Land' not in core.card(best[1])['type'] else (1, 1, 1)   # card vs empty slot
+            if g2[1] > 0 and gb[1] > 0: cur = d; acc.append((s, best[1], g2)); got += 1; print('ACCEPT', s, '->', best[1], g2, 'vs empty slot', gb, flush=True)
+            elif g2[1] > 0: print('ACTS AS A BLANK', s, '->', best[1], g2, 'vs empty slot', gb, '- the gain is the cut, not the card', flush=True)
+            else: print('failed fresh re-test', s, '->', best[1], g2, flush=True)
+        else: print('keep', s, best, flush=True)
+        done.append(s); save(cur=cur, acc=acc, done=done)
+    rnd += 1; save(rnd=rnd, done=[]); done = []
+    if not got: print('round', rnd, 'accepted nothing: converged', flush=True); break
 X, Y = rows(D, 14), rows(cur, 14)
 print('WHOLE LIST on fresh shuffles: score', gain(X, Y), 'pod win', gain(X, Y, 1), flush=True)
 json.dump(dict(accepted=acc, deck=cur, cmd=C, slots=slots, screen=sc), open(out, 'w'), indent=1)

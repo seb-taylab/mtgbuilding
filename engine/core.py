@@ -60,7 +60,9 @@ def ctl(n):
         if re.search(r'whenever [^.]*(attacks|deals combat damage)[^.]*(destroy|exile|tap|gain control of) (up to one )?(other )?target', L): tt += 0.5
         m = re.search(r'annihilator (\d)', L)
         if m: ann = int(m.group(1))
-        if re.search(r"opponents can't cast spells from anywhere other than", L): add(tg, 1.0, 'hand')            # shuts off commanders
+        if re.search(r"opponents can't cast spells from anywhere other than", L): add(tg, 1.0, 'hand')
+        elif re.search(r"if an opponent would search a library|your opponents can't search", L): add(tg, 0.3, 'act')                  # Aven Mindcensor: tutors and fetches
+        if re.search(r"players can't cast noncreature spells from graveyards or exile|permanent cards in graveyards can't enter", L): add(tg, 0.3, 'act')   # Soulless Jailer            # shuts off commanders
         if 'Aura' in ty and re.search(r'enchant (creature|permanent)', L) and re.search(r"loses all abilities|is a [a-z ]*land|can't attack or block[^.]*activated abilities can't", L): st += 1   # aura removal (Song of the Dryads, Imprisoned in the Moon)
     else:
         if 'Sorcery' in ty and re.search(r'(destroy|exile) (up to (one|two) )?target (creature|artifact|enchantment|permanent|nonland|planeswalker)|gain control of target|return target (creature|nonland permanent|permanent)[^.]*owner.s hand|target (opponent|player) sacrifices|deals? [3-9x] damage to (any target|target creature)', L) and 'you control' not in L[:60]: st += 1
@@ -85,6 +87,8 @@ WUBRG = 'WUBRG'
 def card(n):
     return U[IDX[n.lower()]]
 
+PACT = re.compile(r"at the beginning of your next upkeep, pay (\{[^.]*?\})\. if you don't, you lose the game", re.I)
+HOPE = re.compile(r"target player who was dealt combat damage by [^.]* this turn can't cast noncreature spells", re.I)
 SOFT = re.compile(r"unless its controller pays \{(\d+|X)\}", re.I)
 def soft_miss(t, rng):
     """A tax counter fails when the opponent can pay: {1}-{2} taxes usually get paid in Commander, {3}+ / X less often."""
@@ -115,10 +119,10 @@ def pips(cost):
     return c
 
 class Perm:
-    __slots__ = ('name', 'sick', 'tapped', 'p', 't', 'ctr', 'token', 'tags', 'tmp')
+    __slots__ = ('name', 'sick', 'tapped', 'p', 't', 'ctr', 'token', 'tags', 'tmp', 'hit_T')
     def __init__(s, name, sick=True, token=False, p=0, t=0, tags=()):
         s.name, s.sick, s.tapped, s.token = name, sick, False, token
-        s.p, s.t, s.ctr, s.tags, s.tmp = p, t, 0, set(tags), 0
+        s.p, s.t, s.ctr, s.tags, s.tmp, s.hit_T = p, t, 0, set(tags), 0, 0
 
 class Game:
     def __init__(s, deck, cmd, mod, rng, mode='gold', maxT=14):
@@ -129,7 +133,7 @@ class Game:
         s.hand, s.gy, s.bf, s.lands = [], [], [], []
         s.cmd_zone, s.tax = True, 0
         s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]
-        s.T = 0; s.drops_used = 0; s.pool_left = 0; s.stop_used = False
+        s.T = 0; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
         s.cmd_out_T = rng.choice([3, 4, 5, 6]) if rng.random() < s.prof['cmd'] else 99
         s.wipe_T = rng.choice(WIPE_T) if rng.random() < s.prof['wipe'] else 99
         s.eng_T = rng.choice([4, 5, 6, 7]) if rng.random() < s.prof['engine'] else 99
@@ -345,6 +349,7 @@ class Game:
                 if re.search(r'pay \d+ life', t, re.I) and not alt: alt = ('life', None)
                 free = alt is not None
             if not (free or s.pool_left >= card(c)['mv']): continue
+            if not s.pact_ok(c): continue
             if SOFT.search(t) and kind != 'stop' and best is not None: continue           # prefer a hard answer over a tax counter
             single = bool(s.SINGLE.search(t)) and not re.search(r'counter target', t, re.I)
             res = 'one' if (single and kind == 'wipe') else 'all'
@@ -358,6 +363,7 @@ class Game:
         if alt and alt[0] == 'exile' and alt[1] in s.hand: s.hand.remove(alt[1])
         if alt and alt[0] == 'sac' and alt[1] in s.bf: s.leave(alt[1])
         if not free: s.pool_left -= int(card(c)['mv'])
+        s.charge_pact(c)
         s.stats['protected'] += 1
         return res
 
@@ -365,8 +371,12 @@ class Game:
     def cast_cmd_cost(s): return s.tax
     def run(s):
         while s.T < s.maxT:
-            s.T += 1; s.lost_turn = [0, 0, 0]; s.drops_used = 0; s.casts = 0
+            s.T += 1; s.lost_turn = [0, 0, 0]; s.drops_used = 0; s.casts = 0; s.bonus_drops = 0
             for p in s.bf: p.tapped = False; p.sick = False; p.tmp = 0
+            for cost in s.pact_due:                         # Pact upkeep: pay it or lose the game
+                if s.can_pay(cost): s.pay(cost); s.stats['pact_paid'] += 1
+                else: s.stats['pact_lost'] += 1; return 99
+            s.pact_due = []
             s.mod.upkeep(s)
             if s.dead(): return s.T
             if s.T > 1: s.draw(1)
@@ -375,7 +385,8 @@ class Game:
             before = [l for l in s.life]
             s.mod.combat(s)
             if s.dead():
-                if s.rng.random() < s.stop_p and s.stop_used < s.prof.get('stops', 1) and not s.silence() and not s.try_protect('stop'):
+                sp = s.stop_p * (2 / 3 if any(HOPE.search(s.text(p.name)) and getattr(p, 'hit_T', 0) == s.T for p in s.bf if not p.token) else 1)
+                if s.rng.random() < sp and s.stop_used < s.prof.get('stops', 1) and not s.silence() and not s.try_protect('stop'):
                     s.stop_used += 1; s.life = before; s.stats['lethal_stopped'] += 1
                 else: return s.T
             s.mod.main(s, second=True)
@@ -450,6 +461,7 @@ class Game:
             if re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I): continue
             free = 'rather than pay' in t
             if not (free or s.pool_left >= u['mv']): continue
+            if not s.pact_ok(c): continue
             ctr = bool(re.search(r'counter target', t, re.I))
             if ctr and sum(1 for x in s.hand if 'Instant' in card(x)['type'] and s.PROTECT.search(s.text(x))) < 2: continue   # keep the last counter as protection
             opts.append((ctr, u['mv'], c, free))
@@ -457,6 +469,7 @@ class Game:
         ctr, mv, c, free = min(opts)
         s.hand.remove(c); s.gy.append(c)
         if not free: s.pool_left -= int(mv)
+        s.charge_pact(c)
         if soft_miss(s.text(c), s.rng): s.stats['soft_miss'] += 1; return
         s.idelay += IVAL; s.delay = min(CT, s.delay + IVAL); s.stats['answers'] += 1
     def control_shot(s, c):
@@ -475,6 +488,15 @@ class Game:
         if not HOLDMANA or s.T < 4 or s.T >= s.must_T or not s.prof.get('must'): return 0
         mv = [card(c)['mv'] for c in s.hand if 'Instant' in card(c)['type'] and s.REMOVAL.search(s.text(c)) and not HOSER.search(s.text(c)) and 'rather than pay' not in s.text(c)]
         return int(min(mv)) if mv and min(mv) <= 2 else 0
+    def charge_pact(s, c):
+        m = PACT.search(s.text(c))
+        if m: s.pact_due.append(m.group(1))
+    def pact_ok(s, c):
+        """The pilot only casts a Pact when next turn's lands can pay its upkeep."""
+        m = PACT.search(s.text(c))
+        if not m: return True
+        due = sum(int(x) if x.isdigit() else 1 for x in re.findall(r'\{(\w+)\}', m.group(1))) + sum(len(re.findall(r'\{(\w+)\}', d)) for d in s.pact_due)
+        return sum(1 for p in s.bf if 'land' in p.tags) >= due
     def silence(s):
         """Silence-type spell on the kill turn: the table cannot respond."""
         if any(not p.token and re.search(r"opponents can't cast spells during your turn", s.text(p.name), re.I) for p in s.bf): return True

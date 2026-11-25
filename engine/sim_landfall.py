@@ -25,7 +25,7 @@ class Landfall(Base):
                   'Oracle of Mul Daya': 1, 'Mina and Denn, Wildborn': 1, 'Tatyova, Benthic Druid': 0}.get(p.name, 0)
         return e
     def land_drops(s, g):
-        allowed = 1 + s.extra_drops(g)
+        allowed = 1 + s.extra_drops(g) + g.bonus_drops
         while g.drops_used < allowed:
             if any(p.name in ('Oracle of Mul Daya', 'Augur of Autumn') for p in g.bf) and g.lib and g.is_land(g.lib[0]):
                 g.hand.insert(0, g.lib.pop(0))
