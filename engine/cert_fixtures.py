@@ -819,3 +819,12 @@ def _():   # when the table is not focusing us, a targeted answer is pointed at 
     g = PG(arch=False); t = tchalla(g); a = g.pod.threat(); t.ctr = 6; hits = 0
     for sd in range(300): g.pod.rng.seed(sd); hits += bool(g.pod.at_us())
     return (not a) and 80 < hits < 160
+@fx('POLICY-seat-turn6-hold')
+def _():   # owner rule 26 Nov: nobody is eliminated until every player has had turn 6 - in seat 3 our turn 6 comes before seat 4's, so we hold back
+    g = W(T=6); g.seat = 3; g.life = [5, 5, 5]; g.damage(30); return len(g.alive()) == 3
+@fx('POLICY-seat-turn6-last')
+def _():   # in seat 4 everyone has had turn 6 by our turn 6: the kill is allowed
+    g = W(T=6); g.seat = 4; g.life = [5, 5, 5]; g.damage(30); return g.dead()
+@fx('POLICY-seat-turn7-first')
+def _():   # in seat 1 the first allowed kill is our turn 7
+    g = W(T=7); g.seat = 1; g.life = [5, 5, 5]; g.damage(30); return g.dead()

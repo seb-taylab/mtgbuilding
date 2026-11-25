@@ -134,6 +134,7 @@ class Perm:
 class Game:
     def __init__(s, deck, cmd, mod, rng, mode='gold', maxT=14):
         if mode == 'mix': mode = 'arch' if rng.random() < 0.5 else 'pod'   # half the games the table focuses us
+        s.seat = SEATFIX or (1 + int(rng.random() * 4)) if SEATRULE == 'all6' else 4   # our seat 1-4 (owner rule 26 Nov: nobody is eliminated until EVERY player has had turn 6)
         s.rng, s.mod, s.mode, s.prof, s.maxT = rng, mod, mode, PROF[mode], maxT
         s.cmd = cmd; s.ci = set(card(cmd)['ci'])
         s.lib = [c for c in deck if c != cmd]; rng.shuffle(s.lib)
@@ -376,7 +377,7 @@ class Game:
         if n > 0: s.mylife -= n; s.stats['life_' + why] += n
     def gain_life(s, n):
         if n > 0: s.mylife += n; s.stats['life_gain'] += n
-    def early(s): return POLICY and s.T < FLOOR          # house rule (interpretation A): nobody may be eliminated before turn FLOOR
+    def early(s): return POLICY and (s.T < FLOOR or (s.T == FLOOR and s.seat < 4))   # house rule (owner, 26 Nov): no elimination until every player has had turn FLOOR - on turn FLOOR only the last seat may kill
     def drain(s, n):
         """Each opponent loses n: a mandatory effect - never held back. Before the floor a lethal drain is a recorded policy violation."""
         for k in s.alive():
@@ -726,6 +727,8 @@ class KDist(dict): pw = None; games = None
 HANDMAX = int(os.environ.get('HANDMAX', '1'))    # 1 = discard to hand size at cleanup | 0 = old behaviour (no hand limit)
 FLOOR = int(os.environ.get('FLOOR', '6'))   # house rule: everybody plays a turn 6 - earlier kills are held back to turn 6
 POLICY = os.environ.get('POLICY', '1') == '1'   # 1 = elimination policy enforced in play (nobody eliminated before FLOOR, opponents too) | 0 = legacy: early kill re-timed to FLOOR, no waiting turns
+SEATRULE = os.environ.get('SEATRULE', 'all6')   # all6 = owner rule: kill on our turn FLOOR only from seat 4, else turn FLOOR+1 | old = any seat kills on turn FLOOR
+SEATFIX = int(os.environ.get('SEATFIX', '0'))   # diagnostic: force our seat (1-4)
 SEAT = os.environ.get('SEAT', 'avg')        # avg = random seat | first = we act before an opponent killing the same turn | last = after
 def _tab():
     """Kill turns of the three modelled opponents (Krenko, Sephiroth, Y'shtola), one row per simulated table."""
