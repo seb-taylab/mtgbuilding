@@ -69,3 +69,13 @@ The deck depends almost entirely on T'Challa. Without him, the backup carriers w
 
 1. **Owner:** accept the 7 model-limited clauses for comparisons, or have the opponent model extended first. The extension would add opponent damage to our life, counterspells against our spells, and blocks.
 2. **Design:** find a real commander-independent secondary route for Wakanda. One example is a second big carrier that tutors its own Equipment. Any candidate must be certified before it is scored.
+
+## Update 2026-11-26: v13, seat-aware turn-6 rule, second-route search (A0.W)
+- Owner rule confirmed: nobody may be eliminated until every player has had turn 6. Modelled by seat (random 1-4): seat 4 may kill on its own turn 6, seats 1-3 from turn 7. Fixtures POLICY-seat-*.
+- Engine fix: living-weapon Germs (0/0 tokens) were never allowed to attack even when equipped (base.attackers). Fixture GERM-attacks.
+- v13 routes (pod model, 1000 games): wins by T'Challa 98%, other carriers 2%. Diagnostic with T'Challa never available: pod win 10.2%, win by T8 2.8%.
+- Candidate secondary route: Kaldra Compleat Germ + Super State (14/14 flying, first strike, trample; Super State copies the hit to every opponent). Legal trace fixture ROUTE2-kaldra-superstate (kills all three on turn 8 with T'Challa unavailable) and ROUTE2-kaldra-hold-early.
+- Package screen vs v13 (800 paired games, cut Reprieve first): Kaldra -1.0, +Ardenn -0.3, +Memorial -0.6, +Captain -0.7, +Skyhunter -0.8, +Danitha -1.1, +Batterskull -2.0, Ardenn alone -0.8, Batterskull alone -1.3. None positive, none confirmed.
+- Pilot pivot (tutors fetch Kaldra once T'Challa has been answered): -1.25 [-2.33, -0.16]; no help.
+- v13 + Kaldra with T'Challa never available: pod win 12.8% (v13 10.2%). The backup is real but weak.
+- Status: WIN_ARCHITECTURE_INCOMPLETE. No certified second-route package beats v13 under the 14-situation gate. v13 (and v12) are nonconforming under A0.W; residual trade-off sent to the owner for review.

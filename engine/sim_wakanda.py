@@ -22,6 +22,7 @@ CRE_TUT = ['Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer', 'S
 _EQ = {}
 GENJI_FIRST = os.environ.get('GENJI', '1') == '1'
 HASTE_FIRST = os.environ.get('HASTE', '0') == '1'   # 1: a summoning-sick carrier gets a haste Equipment before anything else
+PIVOT = os.environ.get('PIVOT', '0') == '1'; PIVOT_TAX = int(os.environ.get('PIVOTTAX', '4'))   # pilot variant: after T'Challa has been answered (tax >= PIVOTTAX) equipment tutors fetch Kaldra Compleat
 SS_TARGET = os.environ.get('SSTARGET', 'carrier')   # carrier: Super State on T'Challa | other: on a second body
 WAIT = os.environ.get('WAIT', 'old')     # old: wait for T'Challa until tax 4 / turn 9 | mana: wait only if he can be recast now, else equip a backup body
 def eqinfo(n):
@@ -218,6 +219,7 @@ class Wakanda(Base):
             if not ds and 'double strike' in i['kw']: v += 2.5
             if n == 'Colossus Hammer' and cheap: v += 4
             if n == 'Kaldra Compleat' and g.on('Stoneforge Mystic'): v += 5
+            if PIVOT and n == 'Kaldra Compleat' and not g.on(g.cmd) and g.tax >= PIVOT_TAX: v += 5     # A0.W pivot: T'Challa answered (tax up) - fetch the threat that brings its own body
             return v
         c = [n for n in pool if is_eq(n) and card(n)['mv'] <= limit]
         return max(c, key=score) if c else None

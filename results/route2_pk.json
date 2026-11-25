@@ -1,0 +1,11 @@
+{"_cuts": ["Reprieve", "Talisman of Unity", "O-Naginata", "Rocket-Powered Goblin Glider", "Hammer of Nazahn"], "_top": 6,
+ "kaldra": ["Kaldra Compleat"],
+ "kaldra+batterskull": ["Kaldra Compleat", "Batterskull"],
+ "kaldra+ardenn": ["Kaldra Compleat", "Ardenn, Intrepid Archaeologist"],
+ "kaldra+captain": ["Kaldra Compleat", "Captain America, Liberator"],
+ "kaldra+danitha": ["Kaldra Compleat", "Danitha Capashen, Paragon"],
+ "kaldra+memorial": ["Kaldra Compleat", "Akroma's Memorial"],
+ "kaldra+skyhunter": ["Kaldra Compleat", "Armored Skyhunter"],
+ "ardenn": ["Ardenn, Intrepid Archaeologist"],
+ "batterskull": ["Batterskull"],
+ "kaldra+batterskull+ardenn": ["Kaldra Compleat", "Batterskull", "Ardenn, Intrepid Archaeologist"]}
