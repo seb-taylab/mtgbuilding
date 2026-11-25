@@ -79,3 +79,4 @@ The deck depends almost entirely on T'Challa. Without him, the backup carriers w
 - Pilot pivot (tutors fetch Kaldra once T'Challa has been answered): -1.25 [-2.33, -0.16]; no help.
 - v13 + Kaldra with T'Challa never available: pod win 12.8% (v13 10.2%). The backup is real but weak.
 - Status: WIN_ARCHITECTURE_INCOMPLETE. No certified second-route package beats v13 under the 14-situation gate. v13 (and v12) are nonconforming under A0.W; residual trade-off sent to the owner for review.
+- Owner suggestion (26 Nov): Storm, Queen of Wakanda as route B. Paired 2000 games vs v13: Storm for Reprieve -1.31 [-1.92, -0.69]; Storm + Kaldra for Reprieve + Talisman -2.71 [-3.99, -1.43]. With T'Challa never available Storm's list wins 10.2% (same as v13): she takes over wins other carriers already made, she does not add new ones. Not adopted; owner chose option A (keep v13) as the leading consideration.
