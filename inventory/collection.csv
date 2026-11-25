@@ -6,10 +6,11 @@ Academy Ruins,0,1,0,
 Adaptive Omnitool,0,0,1,
 "Aesi, Tyrant of Gyre Strait",0,0,1,batch 2 final v2
 Aether Vial,0,1,0,
-Aetherflux Reservoir,0,1,1,
+Aetherflux Reservoir,0,1,0,
 Agatha's Soul Cauldron,0,1,0,
 Akroma's Memorial,0,0,1,
 Akroma's Will,0,1,0,
+All That Glitters,0,0,1,batch 2 final
 Allosaurus Shepherd,0,1,0,
 Alseid of Life's Bounty,0,0,1,batch 2 final
 Altar of the Brood,0,1,0,
@@ -68,7 +69,7 @@ Beast Whisperer,0,0,0,
 Beast Within,2,0,0,precon: Elven Council; precon: Wakanda Forever
 Beastrider Vanguard,0,1,0,
 Big Score,0,0,1,batch 2 final
-Bilbo's Ring,0,0,0,
+Bilbo's Ring,0,0,1,
 Binding the Old Gods,1,0,0,precon: Blight Curse
 Birds of Paradise,2,0,0,own (Ashaya); precon: Wakanda Forever
 "Birgi, God of Storytelling // Harnfel, Horn of Bounty",0,0,0,batch 2 final
@@ -145,6 +146,7 @@ Clever Concealment,0,0,0,
 Clifftop Retreat,0,1,0,
 Cloak and Phaser,0,0,0,
 Clock of Omens,0,2,0,
+"Cloud, Midgar Mercenary",0,0,1,batch 2 final
 Cloudstone Curio,0,1,0,
 Clown Car,0,1,0,
 Coiling Oracle,0,0,1,
@@ -166,6 +168,7 @@ Contagion Engine,0,0,0,batch 2 final
 Copperline Gorge,0,1,0,
 Corridor Monitor,0,1,0,
 Coruscation Mage,0,0,0,batch 2 final
+Cosmic Cube,0,0,1,batch 2 final
 Counterspell,0,0,1,
 Coveted Jewel,1,0,0,precon: Wakanda Forever
 Crashing Drawbridge,0,1,0,
@@ -291,7 +294,7 @@ Farseek,0,0,0,batch 2 final
 Fatal Push,0,0,0,
 Fauna Shaman,0,1,0,
 Federation Probe,1,0,0,
-Federation Resupply,0,0,0,
+Federation Resupply,0,0,1,
 Fellwar Stone,0,1,1,
 "Ferrafor, Young Yew",1,0,0,precon: Blight Curse
 Festering Thicket,1,0,0,precon: Blight Curse
@@ -414,6 +417,7 @@ Hulkbuster Armor,0,0,0,
 Hurl into History,0,0,1,batch 2 final
 Hydroid Krasis,0,0,0,
 Idol of Oblivion,0,1,0,
+Idyllic Tutor,0,0,1,batch 2 final
 Ifnir Deadlands,1,0,0,precon: Blight Curse
 Ignoble Hierarch,1,0,0,precon: Blight Curse
 Imperial Recruiter,0,1,0,
@@ -430,6 +434,7 @@ Into the Flood Maw,0,2,0,
 Invasion Submersible,0,1,0,
 "Invasion of Ikoria // Zilortha, Apex of Ikoria",0,1,0,
 Inventors' Fair,0,3,0,
+Invisible Force Field,0,0,1,batch 2 final
 "Iron Man, Titan of Innovation",0,1,0,
 Ironsoul Enforcer,0,0,0,
 Island,11,0,0,precon: Elven Council
@@ -584,7 +589,7 @@ Needleverge Pathway // Pillarverge Pathway,0,1,0,
 Negate,0,0,1,batch 2 final
 Nest of Scarabs,0,0,0,batch 2 final
 Nesting Grounds,1,0,0,precon: Blight Curse
-Nettlecyst,0,1,0,
+Nettlecyst,0,1,1,
 Nevinyrral's Disk,0,1,0,
 Nexus of Becoming,0,1,0,
 Night's Whisper,1,0,0,precon: Blight Curse
@@ -671,6 +676,7 @@ Rakdos Carnarium,1,0,0,precon: Blight Curse
 Rampaging Baloths,0,0,0,batch 2 final v2
 Rampant Growth,1,0,0,precon: Elven Council
 Ramunap Excavator,0,0,1,batch 2 final v2
+Rancor,0,0,0,batch 2 final
 Ranger-Captain of Eos,0,2,0,
 "Raph & Leo, Sibling Rivals",0,1,0,
 Rapid Hybridization,0,1,0,
@@ -688,7 +694,7 @@ Rejuvenating Springs,1,1,0,precon: Elven Council
 Relic of Legends,0,1,0,
 Reliquary Tower,0,0,1,batch 2 final
 Remote Farm,0,1,0,
-Reprieve,0,0,0,
+Reprieve,0,0,1,
 Repurposing Bay,0,2,0,
 Reshape,0,1,0,
 Rest in Peace,0,1,0,
@@ -706,6 +712,7 @@ River of Tears,0,0,0,
 Riverpyre Verge,0,0,1,batch 2 final
 Riveteers Overlook,1,0,0,precon: Blight Curse
 Roaming Throne,0,1,0,
+Rocket-Powered Goblin Glider,0,0,1,batch 2 final
 Rockfall Vale,0,1,0,
 "Rograkh, Son of Rohgahh",0,0,1,batch 2 final
 Rogue's Passage,0,0,2,
@@ -733,13 +740,14 @@ Scheming Aspirant,0,0,0,batch 2 final
 Scour for Scrap,0,1,0,
 Scourge of Fleets,0,0,1,batch 2 final
 Scourglass,1,0,0,precon: Wakanda Forever
+Scout's Warning,0,0,1,batch 2 final
 Scrubland,1,0,0,own (Staples (any deck))
 Scryb Ranger,0,1,0,
 Sculpting Steel,0,2,0,
 Scute Swarm,0,1,0,
 Sea of Clouds,0,1,0,
 Seachrome Coast,0,1,0,
-Search for Glory,0,0,1,batch 2 final
+Search for Glory,0,0,0,batch 2 final
 Search for Tomorrow,0,0,1,batch 2 final
 Seat of the Synod,0,2,0,
 See Beyond,0,0,1,batch 2 final
@@ -836,6 +844,8 @@ Sungrass Prairie,1,0,0,precon: Wakanda Forever
 Sunken Hollow,0,0,0,
 Sunpetal Grove,2,0,0,own (Staples (any deck)); precon: Wakanda Forever
 Sunset Strikemaster,0,0,1,batch 2 final
+Super State,0,0,1,batch 2 final
+Surge of Salvation,0,0,1,batch 2 final
 Survival of the Fittest,0,1,0,
 Survivors' Encampment,0,1,0,
 Swamp,8,0,0,precon: Blight Curse
@@ -845,7 +855,7 @@ Sword of Feast and Famine,0,1,0,
 Sword of Fire and Ice,0,1,0,
 Sword of the Animist,1,0,0,precon: Wakanda Forever
 Swords to Plowshares,1,1,0,own (Wakanda)
-Swordsman's Steel,0,0,0,
+Swordsman's Steel,0,0,1,
 Sylvan Library,1,1,0,own (Wakanda)
 Sylvan Offering,1,0,0,precon: Elven Council
 Sylvan Safekeeper,0,1,0,
@@ -870,6 +880,7 @@ Temple Garden,0,2,0,
 Terminate,1,0,0,precon: Blight Curse
 Terramorphic Expanse,2,0,0,precon: Blight Curse; precon: Wakanda Forever
 Territory Culler,0,1,0,
+Test of Conviction,0,0,1,batch 2 final
 "Tetsuko Umezawa, Fugitive",0,0,0,
 Tezzeret the Seeker,0,1,0,
 "Tezzeret, Cruel Captain",0,3,0,
@@ -895,6 +906,7 @@ Thousand-Faced Shadow,0,0,0,
 Thousand-Year Elixir,0,1,0,
 Thragtusk,0,0,0,
 Thran Dynamo,1,0,1,precon: Wakanda Forever
+Three Dreams,0,0,1,batch 2 final
 Three Tree Mascot,0,1,0,
 Three Visits,0,0,1,
 Throat Slitter,0,0,0,

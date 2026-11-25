@@ -1,39 +1,39 @@
 deck,card,qty,source
 Wakanda,Adaptive Omnitool,1,batch 2 print
-Wakanda,Aetherflux Reservoir,1,have
 Wakanda,Akroma's Will,1,have
+Wakanda,All That Glitters,1,batch 2 print
 Wakanda,Ancient Den,1,have
 Wakanda,Ancient Tomb,1,have
 Wakanda,Arcane Signet,1,have
-Wakanda,Beast Within,1,have
+Wakanda,Bilbo's Ring,1,batch 2 print
 Wakanda,Birds of Paradise,1,have
-Wakanda,Blackblade Reforged,1,have
 Wakanda,"Boseiju, Who Endures",1,have
-Wakanda,Brightglass Gearhulk,1,have
 Wakanda,Brushland,1,have
 Wakanda,Caravan Vigil,1,batch 2 print
 Wakanda,"Chimil, the Inner Sun",1,have
 Wakanda,Chord of Calling,1,have
-Wakanda,Colossus Hammer,1,have
+Wakanda,"Cloud, Midgar Mercenary",1,batch 2 print
 Wakanda,Command Tower,1,have
 Wakanda,Conqueror's Flail,1,have
-Wakanda,Dispatch,1,have
+Wakanda,Cosmic Cube,1,batch 2 print
 Wakanda,"Eiganjo, Seat of the Empire",1,have
 Wakanda,Eladamri's Call,1,have
+Wakanda,Federation Resupply,1,batch 2 print
 Wakanda,Fellwar Stone,1,batch 2 print
 Wakanda,Flare of Fortitude,1,batch 2 print
 Wakanda,Flawless Maneuver,1,have
-Wakanda,Forest,10,have
-Wakanda,Generous Gift,1,have
+Wakanda,Forest,11,have
 Wakanda,Genji Glove,1,have
-Wakanda,Giver of Runes,1,have
 Wakanda,Grafted Exoskeleton,1,have
 Wakanda,Hammer of Nazahn,1,have
 Wakanda,Harmonize,1,have
 Wakanda,Hero's Heirloom,1,batch 2 print
 Wakanda,Heroic Intervention,1,have
 Wakanda,Horizon Canopy,1,have
+Wakanda,Idyllic Tutor,1,batch 2 print
 Wakanda,Inventors' Fair,1,have
+Wakanda,Invisible Force Field,1,batch 2 print
+Wakanda,Lightning Greaves,1,have
 Wakanda,Loran's Escape,1,batch 2 print
 Wakanda,Lush Portico,1,have
 Wakanda,Machinist's Arsenal,1,batch 2 print
@@ -41,26 +41,26 @@ Wakanda,Mox Amber,1,have
 Wakanda,Mox Opal,1,have
 Wakanda,Nature's Lore,1,have
 Wakanda,Nature's Rhythm,1,have
+Wakanda,Nettlecyst,1,batch 2 print
 Wakanda,O-Naginata,1,batch 2 print
 Wakanda,Open the Armory,1,have
-Wakanda,Orim's Chant,1,have
 Wakanda,Plains,11,have
 Wakanda,Puresteel Paladin,1,have
+Wakanda,Reprieve,1,batch 2 print
 Wakanda,Reverent Mantra,1,batch 2 print
+Wakanda,Rocket-Powered Goblin Glider,1,batch 2 print
 Wakanda,Rogue's Passage,1,batch 2 print
 Wakanda,Savannah,1,have
-Wakanda,Search for Glory,1,batch 2 print
 Wakanda,Selesnya Signet,1,batch 2 print
 Wakanda,Sigarda's Aid,1,have
-Wakanda,Silence,1,have
 Wakanda,Sol Ring,1,have
-Wakanda,"Sram, Senior Edificer",1,have
 Wakanda,Steelshaper's Gift,1,have
 Wakanda,Stoneforge Mystic,1,have
 Wakanda,Stonehewer Giant,1,batch 2 print
 Wakanda,Sunpetal Grove,1,have
-Wakanda,Swiftfoot Boots,1,have
-Wakanda,Swords to Plowshares,1,have
+Wakanda,Super State,1,batch 2 print
+Wakanda,Swiftfoot Boots,1,batch 2 print
+Wakanda,Swordsman's Steel,1,batch 2 print
 Wakanda,Sylvan Library,1,have
 Wakanda,Sylvan Tutor,1,have
 Wakanda,"T'Challa, the Black Panther",1,have
@@ -71,15 +71,14 @@ Wakanda,"Tezzeret, Cruel Captain",1,have
 Wakanda,The Great Mound,1,have
 Wakanda,The One Ring,1,have
 Wakanda,Thran Dynamo,1,have
+Wakanda,Three Dreams,1,batch 2 print
 Wakanda,Tree of Tales,1,have
 Wakanda,Tyvar's Stand,1,batch 2 print
 Wakanda,Urza's Saga,1,have
 Wakanda,Utopia Sprawl,1,have
-Wakanda,Vanquish the Horde,1,have
 Wakanda,Veil of Summer,1,have
 Wakanda,Vibranium Strike Gauntlets,1,have
 Wakanda,Windswept Heath,1,have
-Wakanda,Worldly Tutor,1,have
 Arcum,Academy Ruins,1,have
 Arcum,Akroma's Memorial,1,batch 2 print
 Arcum,An Offer You Can't Refuse,1,have
@@ -229,7 +228,6 @@ Winota,Needleverge Pathway // Pillarverge Pathway,1,have
 Winota,Ocelot Pride,1,have
 Winota,Ornithopter,1,have
 Winota,Ornithopter of Paradise,1,batch 2 print
-Winota,Path to Exile,1,have
 Winota,"Phelia, Exuberant Shepherd",1,have
 Winota,Phyrexian Walker,1,have
 Winota,Pilgrim of the Ages,1,batch 2 print
@@ -242,6 +240,7 @@ Winota,Ranger-Captain of Eos,1,have
 Winota,"Raph & Leo, Sibling Rivals",1,have
 Winota,"Rograkh, Son of Rohgahh",1,batch 2 print
 Winota,Sacred Foundry,1,have
+Winota,Scout's Warning,1,batch 2 print
 Winota,Selfless Spirit,1,have
 Winota,Signal Pest,1,have
 Winota,"Skrelv, Defector Mite",1,have
@@ -254,11 +253,11 @@ Winota,Springleaf Drum,1,have
 Winota,Sunbaked Canyon,1,have
 Winota,Sundown Pass,1,have
 Winota,Sunset Strikemaster,1,batch 2 print
+Winota,Surge of Salvation,1,batch 2 print
 Winota,Talisman of Conviction,1,have
+Winota,Test of Conviction,1,batch 2 print
 Winota,"Thalia, Guardian of Thraben",1,have
-Winota,"Thalia, Heretic Cathar",1,have
 Winota,Tibalt's Trickery,1,have
-Winota,Touch the Spirit Realm,1,have
 Winota,Urza's Saga,1,have
 Winota,Voice of Victory,1,have
 Winota,White Orchid Phantom,1,have
@@ -357,7 +356,7 @@ Landfall (Aesi),Vineglimmer Snarl,1,have
 Landfall (Aesi),Windswept Heath,1,have
 Landfall (Aesi),Wooded Foothills,1,have
 Landfall (Aesi),"Yavimaya, Cradle of Growth",1,have
-Vivi,Aetherflux Reservoir,1,batch 2 print
+Vivi,Aetherflux Reservoir,1,have
 Vivi,An Offer You Can't Refuse,1,have
 Vivi,Arcane Epiphany,1,batch 2 print
 Vivi,Arcane Signet,1,have
@@ -432,7 +431,7 @@ Vivi,Splatter Technique,1,batch 2 print
 Vivi,Steam Vents,1,have
 Vivi,Stormcarved Coast,1,have
 Vivi,Sulfur Falls,1,have
-Vivi,Swiftfoot Boots,1,batch 2 print
+Vivi,Swiftfoot Boots,1,have
 Vivi,Talisman of Creativity,1,have
 Vivi,Tandem Lookout,1,batch 2 print
 Vivi,Thought Vessel,1,have

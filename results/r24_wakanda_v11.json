@@ -1,0 +1,567 @@
+{
+ "accepted": [
+  [
+   "Swords to Plowshares",
+   "Idyllic Tutor",
+   [
+    2.75,
+    1.76,
+    3.73
+   ]
+  ],
+  [
+   "Orim's Chant",
+   "Rancor",
+   [
+    1.45,
+    0.62,
+    2.29
+   ]
+  ],
+  [
+   "Blackblade Reforged",
+   "Three Dreams",
+   [
+    1.61,
+    0.58,
+    2.65
+   ]
+  ],
+  [
+   "Swiftfoot Boots",
+   "All That Glitters",
+   [
+    1.26,
+    0.21,
+    2.31
+   ]
+  ]
+ ],
+ "deck": [
+  "T'Challa, the Black Panther",
+  "Adaptive Omnitool",
+  "Super State",
+  "Akroma's Will",
+  "Ancient Den",
+  "Ancient Tomb",
+  "Arcane Signet",
+  "Federation Resupply",
+  "Loran's Escape",
+  "Rocket-Powered Goblin Glider",
+  "Birds of Paradise",
+  "Three Dreams",
+  "Boseiju, Who Endures",
+  "Swordsman's Steel",
+  "Brushland",
+  "Chimil, the Inner Sun",
+  "Chord of Calling",
+  "Fellwar Stone",
+  "Colossus Hammer",
+  "Command Tower",
+  "Conqueror's Flail",
+  "Nettlecyst",
+  "Eiganjo, Seat of the Empire",
+  "Eladamri's Call",
+  "Flawless Maneuver",
+  "Caravan Vigil",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Bilbo's Ring",
+  "Genji Glove",
+  "Invisible Force Field",
+  "Grafted Exoskeleton",
+  "Hammer of Nazahn",
+  "Harmonize",
+  "Heroic Intervention",
+  "Horizon Canopy",
+  "Reverent Mantra",
+  "Inventors' Fair",
+  "Stonehewer Giant",
+  "Tyvar's Stand",
+  "Selesnya Signet",
+  "Lush Portico",
+  "Machinist's Arsenal",
+  "Mox Amber",
+  "Mox Opal",
+  "Nature's Lore",
+  "Nature's Rhythm",
+  "Open the Armory",
+  "Rancor",
+  "Hero's Heirloom",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Puresteel Paladin",
+  "Rogue's Passage",
+  "Savannah",
+  "O-Naginata",
+  "Worldly Tutor",
+  "Silence",
+  "Sol Ring",
+  "Cloud, Midgar Mercenary",
+  "Steelshaper's Gift",
+  "Stoneforge Mystic",
+  "Sigarda's Aid",
+  "Flare of Fortitude",
+  "Sunpetal Grove",
+  "All That Glitters",
+  "Idyllic Tutor",
+  "Sylvan Library",
+  "Sylvan Tutor",
+  "Talisman of Unity",
+  "Tamiyo's Safekeeping",
+  "Temple Garden",
+  "Tezzeret, Cruel Captain",
+  "The Great Mound",
+  "The One Ring",
+  "Thran Dynamo",
+  "Tree of Tales",
+  "Urza's Saga",
+  "Utopia Sprawl",
+  "Veil of Summer",
+  "Vibranium Strike Gauntlets",
+  "Windswept Heath"
+ ],
+ "cmd": "T'Challa, the Black Panther",
+ "slots": [
+  [
+   0.41,
+   "Swords to Plowshares"
+  ],
+  [
+   -0.12,
+   "Worldly Tutor"
+  ],
+  [
+   -0.12,
+   "Orim's Chant"
+  ],
+  [
+   -0.19,
+   "Blackblade Reforged"
+  ],
+  [
+   -0.37,
+   "Veil of Summer"
+  ],
+  [
+   -0.54,
+   "Machinist's Arsenal"
+  ],
+  [
+   -0.58,
+   "Heroic Intervention"
+  ],
+  [
+   -0.59,
+   "Sylvan Tutor"
+  ],
+  [
+   -0.6,
+   "Selesnya Signet"
+  ],
+  [
+   -0.63,
+   "Harmonize"
+  ],
+  [
+   -0.67,
+   "Caravan Vigil"
+  ],
+  [
+   -0.75,
+   "Flare of Fortitude"
+  ],
+  [
+   -0.89,
+   "Silence"
+  ],
+  [
+   -0.92,
+   "Akroma's Will"
+  ],
+  [
+   -1.04,
+   "Chord of Calling"
+  ],
+  [
+   -1.15,
+   "Nettlecyst"
+  ],
+  [
+   -1.18,
+   "Talisman of Unity"
+  ],
+  [
+   -1.21,
+   "Birds of Paradise"
+  ],
+  [
+   -1.23,
+   "Utopia Sprawl"
+  ],
+  [
+   -1.32,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   -1.35,
+   "Swiftfoot Boots"
+  ],
+  [
+   -1.37,
+   "Sigarda's Aid"
+  ],
+  [
+   -1.48,
+   "Stonehewer Giant"
+  ],
+  [
+   -1.48,
+   "Conqueror's Flail"
+  ],
+  [
+   -1.49,
+   "Colossus Hammer"
+  ],
+  [
+   -1.5,
+   "Reverent Mantra"
+  ],
+  [
+   -1.55,
+   "Nature's Rhythm"
+  ],
+  [
+   -1.6,
+   "The One Ring"
+  ],
+  [
+   -1.66,
+   "Nature's Lore"
+  ],
+  [
+   -1.76,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   -1.76,
+   "Sylvan Library"
+  ],
+  [
+   -1.82,
+   "Thran Dynamo"
+  ],
+  [
+   -1.93,
+   "Tyvar's Stand"
+  ],
+  [
+   -1.96,
+   "Tamiyo's Safekeeping"
+  ],
+  [
+   -2.05,
+   "Grafted Exoskeleton"
+  ],
+  [
+   -2.15,
+   "Mox Opal"
+  ],
+  [
+   -2.15,
+   "Fellwar Stone"
+  ],
+  [
+   -2.18,
+   "Bilbo's Ring"
+  ],
+  [
+   -2.22,
+   "Eladamri's Call"
+  ],
+  [
+   -2.28,
+   "Invisible Force Field"
+  ],
+  [
+   -2.32,
+   "Mox Amber"
+  ],
+  [
+   -2.48,
+   "Puresteel Paladin"
+  ],
+  [
+   -2.52,
+   "O-Naginata"
+  ],
+  [
+   -2.52,
+   "Adaptive Omnitool"
+  ],
+  [
+   -2.55,
+   "Arcane Signet"
+  ],
+  [
+   -2.56,
+   "Swordsman's Steel"
+  ],
+  [
+   -2.61,
+   "Hammer of Nazahn"
+  ],
+  [
+   -2.62,
+   "Loran's Escape"
+  ],
+  [
+   -2.93,
+   "Rocket-Powered Goblin Glider"
+  ],
+  [
+   -2.97,
+   "Open the Armory"
+  ],
+  [
+   -3.11,
+   "Steelshaper's Gift"
+  ],
+  [
+   -3.31,
+   "Flawless Maneuver"
+  ],
+  [
+   -3.4,
+   "Hero's Heirloom"
+  ],
+  [
+   -3.98,
+   "Federation Resupply"
+  ],
+  [
+   -4.46,
+   "Cloud, Midgar Mercenary"
+  ],
+  [
+   -5.94,
+   "Sol Ring"
+  ],
+  [
+   -6.49,
+   "Super State"
+  ],
+  [
+   -7.07,
+   "Vibranium Strike Gauntlets"
+  ],
+  [
+   -8.18,
+   "Stoneforge Mystic"
+  ],
+  [
+   -30.08,
+   "Genji Glove"
+  ]
+ ],
+ "screen": [
+  [
+   4.45,
+   "Idyllic Tutor"
+  ],
+  [
+   2.56,
+   "Rancor"
+  ],
+  [
+   2.45,
+   "Hulkbuster Armor"
+  ],
+  [
+   2.42,
+   "Three Dreams"
+  ],
+  [
+   2.4,
+   "Lightning Greaves"
+  ],
+  [
+   2.08,
+   "All That Glitters"
+  ],
+  [
+   1.75,
+   "Sram, Senior Edificer"
+  ],
+  [
+   1.64,
+   "Umezawa's Jitte"
+  ],
+  [
+   1.49,
+   "Leyline Axe"
+  ],
+  [
+   1.42,
+   "Sword of Fire and Ice"
+  ],
+  [
+   1.35,
+   "Forge Anew"
+  ],
+  [
+   1.33,
+   "Mother of Runes"
+  ],
+  [
+   1.33,
+   "Giver of Runes"
+  ],
+  [
+   1.32,
+   "Commander's Plate"
+  ],
+  [
+   1.14,
+   "Clever Concealment"
+  ],
+  [
+   1.01,
+   "Reprieve"
+  ],
+  [
+   0.85,
+   "Armored Skyhunter"
+  ],
+  [
+   0.75,
+   "Captain America, Liberator"
+  ],
+  [
+   0.7,
+   "Plains"
+  ],
+  [
+   0.69,
+   "Shuri, the Black Panther"
+  ],
+  [
+   0.66,
+   "Three Visits"
+  ],
+  [
+   0.42,
+   "Ardenn, Intrepid Archaeologist"
+  ],
+  [
+   0.4,
+   "Shuri's Fabricator"
+  ],
+  [
+   0.2,
+   "Forest"
+  ],
+  [
+   0.15,
+   "Batterskull"
+  ],
+  [
+   0.12,
+   "Aetherflux Reservoir"
+  ],
+  [
+   0.09,
+   "Search for Glory"
+  ],
+  [
+   0.07,
+   "Kaldra Compleat"
+  ],
+  [
+   0.07,
+   "Fireshrieker"
+  ],
+  [
+   0.03,
+   "Holy Avenger"
+  ],
+  [
+   -0.03,
+   "Ethereal Armor"
+  ],
+  [
+   -0.07,
+   "Inscription of Abundance"
+  ],
+  [
+   -0.08,
+   "Kor Spiritdancer"
+  ],
+  [
+   -0.08,
+   "Ironsoul Enforcer"
+  ],
+  [
+   -0.22,
+   "Danitha Capashen, Paragon"
+  ],
+  [
+   -0.23,
+   "Beast Within"
+  ],
+  [
+   -0.38,
+   "Path to Exile"
+  ],
+  [
+   -0.38,
+   "Avacyn's Pilgrim"
+  ],
+  [
+   -0.41,
+   "Kuldotha Forgemaster"
+  ],
+  [
+   -0.43,
+   "Force of Vigor"
+  ],
+  [
+   -0.56,
+   "Lotus Petal"
+  ],
+  [
+   -0.62,
+   "Ranger-Captain of Eos"
+  ],
+  [
+   -1.07,
+   "Storm, Queen of Wakanda"
+  ],
+  [
+   -1.38,
+   "Shadowspear"
+  ],
+  [
+   -2.43,
+   "Hydra Omnivore"
+  ]
+ ]
+}

@@ -3,7 +3,7 @@ T'Challa, the Black Panther
 # Deck
 1 Adaptive Omnitool
 1 Super State
-1 Akroma's Will
+1 Reprieve
 1 Ancient Den
 1 Ancient Tomb
 1 Arcane Signet

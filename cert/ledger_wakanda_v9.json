@@ -2349,10 +2349,12 @@
   "clauses": [
    {
     "text": "Spells you control can't be countered.",
-    "status": "MODEL_LIMIT",
-    "note": "our spells can't be countered: the opponent model never counters our spells (only a typeless 'stop' on the kill turn)",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "our spells can't be countered: pod.counters checks Chimil (Y'shtola's Counterspell, Fierce Guardianship, Rewind, Unwind)",
+    "fixtures": [
+     "POD-counter"
+    ],
+    "note": ""
    },
    {
     "text": "At the beginning of your end step, discover 5.",
@@ -4638,6 +4640,555 @@
     ]
    }
   ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "All That Glitters": {
+  "oracle_hash": "ce55e75e9384d51f",
+  "clauses": [
+   {
+    "text": "Enchant creature",
+    "status": "HANDLED",
+    "where": "enchant creature we control (the carrier)",
+    "fixtures": [
+     "A2-glitters",
+     "A2-no-target"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Enchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
+    "status": "HANDLED",
+    "where": "+1/+1 per artifact and/or enchantment we control",
+    "fixtures": [
+     "A2-glitters"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "damage (Vibranium count)"
+   ],
+   "pilot": "cast on the carrier",
+   "fixtures": [
+    "U-cast-All That Glitters"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rancor": {
+  "oracle_hash": "77918ba78cdc09df",
+  "clauses": [
+   {
+    "text": "Enchant creature",
+    "status": "HANDLED",
+    "where": "enchant creature",
+    "fixtures": [
+     "A2-rancor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Enchanted creature gets +2/+0 and has trample.",
+    "status": "HANDLED",
+    "where": "+2/+0 trample",
+    "fixtures": [
+     "A2-rancor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+    "status": "HANDLED",
+    "where": "back to hand when it goes to the graveyard from the battlefield",
+    "fixtures": [
+     "A2-rancor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "damage",
+    "trample"
+   ],
+   "pilot": "cast on the carrier; recast after it returns",
+   "fixtures": [
+    "U-cast-Rancor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ethereal Armor": {
+  "oracle_hash": "8a9db76d8f80bec5",
+  "clauses": [
+   {
+    "text": "Enchant creature",
+    "status": "HANDLED",
+    "where": "enchant creature",
+    "fixtures": [
+     "A2-ethereal"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Enchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+    "status": "MODEL_LIMIT",
+    "where": "+1/+1 per enchantment we control",
+    "fixtures": [
+     "A2-ethereal"
+    ],
+    "note": "HANDLED: +1/+1 per enchantment we control | MODEL_LIMIT: first strike: opponents never block, attack or fight in the abstract model",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "+1/+1 per enchantment we control",
+      "fixtures": [
+       "A2-ethereal"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "first strike: opponents never block, attack or fight in the abstract model",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "damage"
+   ],
+   "pilot": "cast on the carrier",
+   "fixtures": [
+    "U-cast-Ethereal Armor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Idyllic Tutor": {
+  "oracle_hash": "15bb18b68a56c86d",
+  "clauses": [
+   {
+    "text": "Search your library for an enchantment card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "an enchantment to hand: Super State, then All That Glitters, Sylvan Library, Rancor",
+    "fixtures": [
+     "A2-idyllic"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Idyllic Tutor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Three Dreams": {
+  "oracle_hash": "4e1c7495184351d4",
+  "clauses": [
+   {
+    "text": "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "up to three Auras with different names to hand",
+    "fixtures": [
+     "A2-three-dreams"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Three Dreams"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Danitha Capashen, Paragon": {
+  "oracle_hash": "8fb86c0f85c6ce70",
+  "clauses": [
+   {
+    "text": "First strike, vigilance, lifelink",
+    "status": "MODEL_LIMIT",
+    "note": "first strike, vigilance: opponents never block, attack or fight in the abstract model; lifelink handled when she connects",
+    "where": "",
+    "fixtures": [
+     "A2-danitha"
+    ]
+   },
+   {
+    "text": "Aura and Equipment spells you cast cost {1} less to cast.",
+    "status": "HANDLED",
+    "where": "Aura and Equipment spells cost 1 less",
+    "fixtures": [
+     "A2-danitha"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "cost reduction",
+    "body"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Danitha Capashen, Paragon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kor Spiritdancer": {
+  "oracle_hash": "13273980ce3bf93c",
+  "clauses": [
+   {
+    "text": "This creature gets +2/+2 for each Aura attached to it.",
+    "status": "HANDLED",
+    "where": "+2/+2 per Aura attached",
+    "fixtures": [
+     "A2-spiritdancer"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever you cast an Aura spell, you may draw a card.",
+    "status": "HANDLED",
+    "where": "casting an Aura: may draw",
+    "fixtures": [
+     "A2-spiritdancer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw",
+    "backup carrier"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Kor Spiritdancer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sarinth Steelseeker": {
+  "oracle_hash": "4fbebec488da4158",
+  "clauses": [
+   {
+    "text": "Whenever an artifact you control enters, look at the top card of your library. If it's a land card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.",
+    "status": "HANDLED",
+    "where": "an artifact enters (Vibranium tokens too): top card - a land to hand, else bin it if uncastable soon",
+    "fixtures": [
+     "B-steelseeker",
+     "B-steelseeker-nonland"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card advantage (lands)"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Sarinth Steelseeker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Yotian Dissident": {
+  "oracle_hash": "3e18596bac0ff0bf",
+  "clauses": [
+   {
+    "text": "Whenever an artifact you control enters, put a +1/+1 counter on target creature you control.",
+    "status": "HANDLED",
+    "where": "an artifact enters: +1/+1 counter on the carrier",
+    "fixtures": [
+     "B-dissident"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "damage (Vibranium count)"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Yotian Dissident"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sensei's Divining Top": {
+  "oracle_hash": "eb175747977761ea",
+  "clauses": [
+   {
+    "text": "{1}: Look at the top three cards of your library, then put them back in any order.",
+    "status": "HANDLED",
+    "where": "{1} each turn with spare mana: best of the top three on top",
+    "fixtures": [
+     "B-top"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Draw a card, then put this artifact on top of its owner's library.",
+    "status": "HANDLED",
+    "where": "pilot declines the {T} draw (it puts Top back on the library; the reorder is the use here)",
+    "fixtures": [
+     "B-top"
+    ],
+    "note": "reopen if a free-recast synergy is added"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card selection"
+   ],
+   "pilot": "cast early; used each turn with spare mana",
+   "fixtures": [
+    "U-cast-Sensei's Divining Top"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "The Ten Rings": {
+  "oracle_hash": "b1d02d75d1d84cd3",
+  "clauses": [
+   {
+    "text": "Your maximum hand size is ten.",
+    "status": "HANDLED",
+    "where": "maximum hand size ten",
+    "fixtures": [
+     "B-ten-rings"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your end step, if you have fewer than ten cards in hand, draw cards equal to the difference.",
+    "status": "HANDLED",
+    "where": "end step: draw up to ten",
+    "fixtures": [
+     "B-ten-rings"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "cast when 8 mana",
+   "fixtures": [
+    "U-cast-The Ten Rings"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cosmic Cube": {
+  "oracle_hash": "e38e5a34b12267cf",
+  "clauses": [
+   {
+    "text": "Ward {2}",
+    "status": "MODEL_LIMIT",
+    "note": "ward 2: no opponent removal aimed at our artifacts is modelled",
+    "where": "",
+    "fixtures": [
+     "B-cube"
+    ]
+   },
+   {
+    "text": "Whenever you attack, look at the top six cards of your library. You may cast a spell from among them with mana value less than or equal to the greatest power among attacking creatures you control without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+    "status": "HANDLED",
+    "where": "whenever we attack: cast a spell from the top six (mana value <= biggest attacker power) free; rest to the bottom",
+    "fixtures": [
+     "B-cube",
+     "B-cube-power-limit"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card advantage",
+    "free spells"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "U-cast-Cosmic Cube"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Portal to Phyrexia": {
+  "oracle_hash": "0bd54c5f9be28058",
+  "clauses": [
+   {
+    "text": "When this artifact enters, each opponent sacrifices three creatures of their choice.",
+    "status": "HANDLED",
+    "where": "enters: each opponent sacrifices three creatures (abstract: three fewer blockers + table answer)",
+    "fixtures": [
+     "B-portal"
+    ],
+    "note": "opponent creatures abstract"
+   },
+   {
+    "text": "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control. It's a Phyrexian in addition to its other types.",
+    "status": "MODEL_LIMIT",
+    "where": "upkeep: a creature card from our graveyard back",
+    "fixtures": [
+     "B-portal"
+    ],
+    "note": "HANDLED: upkeep: a creature card from our graveyard back | MODEL_LIMIT: opponents' graveyards are abstract - only our graveyard is used",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "upkeep: a creature card from our graveyard back",
+      "fixtures": [
+       "B-portal"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "opponents' graveyards are abstract - only our graveyard is used",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "control",
+    "recursion"
+   ],
+   "pilot": "cast at 9 mana",
+   "fixtures": [
+    "U-cast-Portal to Phyrexia"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Open the Vaults": {
+  "oracle_hash": "312181c230f00860",
+  "clauses": [
+   {
+    "text": "Return all artifact and enchantment cards from all graveyards to the battlefield under their owners' control.",
+    "status": "MODEL_LIMIT",
+    "where": "all artifact and enchantment cards from our graveyard back (Auras only with a creature)",
+    "fixtures": [
+     "B-vaults",
+     "B-vaults-pilot"
+    ],
+    "note": "HANDLED: all artifact and enchantment cards from our graveyard back (Auras only with a creature) | MODEL_LIMIT: opponents' graveyards return their artifacts and enchantments too - opponent permanents are abstract, so that gift is not charged",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "all artifact and enchantment cards from our graveyard back (Auras only with a creature)",
+      "fixtures": [
+       "B-vaults",
+       "B-vaults-pilot"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "opponents' graveyards return their artifacts and enchantments too - opponent permanents are abstract, so that gift is not charged",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "recursion"
+   ],
+   "pilot": "cast with 3+ artifacts/enchantments in our graveyard",
+   "fixtures": [
+    "B-vaults-pilot"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Akroma's Memorial": {
+  "oracle_hash": "46e84800c51f106a",
+  "clauses": [
+   {
+    "text": "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.",
+    "status": "MODEL_LIMIT",
+    "where": "flying, trample, haste for our creatures; protection from black and red: saves the B/R share (BR_SHARE ~0.78) of targeted removal on T'Challa",
+    "fixtures": [
+     "B-memorial"
+    ],
+    "note": "HANDLED: flying, trample, haste for our creatures | MODEL_LIMIT: first strike, vigilance: opponents never block, attack or fight in the abstract model | HANDLED: pod colours assumed",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "flying, trample, haste for our creatures",
+      "fixtures": [
+       "B-memorial"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "first strike, vigilance: opponents never block, attack or fight in the abstract model",
+      "where": "",
+      "fixtures": []
+     },
+     {
+      "status": "HANDLED",
+      "where": "protection from black and red: saves the B/R share (BR_SHARE ~0.78) of targeted removal on T'Challa",
+      "fixtures": [
+       "B-memorial"
+      ],
+      "note": "pod colours assumed"
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "evasion",
+    "haste",
+    "protection"
+   ],
+   "pilot": "cast at 7 mana",
+   "fixtures": [
+    "U-cast-Akroma's Memorial"
+   ]
+  },
+  "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

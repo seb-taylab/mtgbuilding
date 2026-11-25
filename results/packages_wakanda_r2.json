@@ -1,0 +1,82 @@
+{
+ "_cuts": [
+  "Fellwar Stone",
+  "Mox Amber",
+  "Akroma's Will",
+  "Thran Dynamo",
+  "Sigarda's Aid",
+  "Silence",
+  "Rocket-Powered Goblin Glider",
+  "Selesnya Signet"
+ ],
+ "_top": 6,
+ "Glitters": [
+  "All That Glitters"
+ ],
+ "Rancor": [
+  "Rancor"
+ ],
+ "Idyllic": [
+  "Idyllic Tutor"
+ ],
+ "Glitters + Rancor": [
+  "All That Glitters",
+  "Rancor"
+ ],
+ "Glitters + Idyllic": [
+  "All That Glitters",
+  "Idyllic Tutor"
+ ],
+ "Rancor + Idyllic": [
+  "Rancor",
+  "Idyllic Tutor"
+ ],
+ "Glitters + Rancor + Idyllic": [
+  "All That Glitters",
+  "Rancor",
+  "Idyllic Tutor"
+ ],
+ "Three Dreams": [
+  "Three Dreams"
+ ],
+ "Danitha": [
+  "Danitha Capashen, Paragon"
+ ],
+ "Spiritdancer": [
+  "Kor Spiritdancer"
+ ],
+ "Aura engine (Spiritdancer + Glitters + Rancor)": [
+  "Kor Spiritdancer",
+  "All That Glitters",
+  "Rancor"
+ ],
+ "Danitha + Glitters": [
+  "Danitha Capashen, Paragon",
+  "All That Glitters"
+ ],
+ "Greaves + Glitters": [
+  "Lightning Greaves",
+  "All That Glitters"
+ ],
+ "Plate + Glitters": [
+  "Commander's Plate",
+  "All That Glitters"
+ ],
+ "Greaves + Plate + Glitters": [
+  "Lightning Greaves",
+  "Commander's Plate",
+  "All That Glitters"
+ ],
+ "Mother + Giver (protect T'Challa)": [
+  "Mother of Runes",
+  "Giver of Runes"
+ ],
+ "Concealment + Greaves": [
+  "Clever Concealment",
+  "Lightning Greaves"
+ ],
+ "Holy Avenger + Glitters": [
+  "Holy Avenger",
+  "All That Glitters"
+ ]
+}

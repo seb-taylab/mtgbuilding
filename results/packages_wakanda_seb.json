@@ -1,0 +1,66 @@
+{
+ "_cuts": [
+  "Swords to Plowshares",
+  "Worldly Tutor",
+  "Orim's Chant",
+  "Blackblade Reforged",
+  "Veil of Summer",
+  "Machinist's Arsenal",
+  "Heroic Intervention",
+  "Swiftfoot Boots"
+ ],
+ "_top": 6,
+ "Top": [
+  "Sensei's Divining Top"
+ ],
+ "Steelseeker": [
+  "Sarinth Steelseeker"
+ ],
+ "Dissident": [
+  "Yotian Dissident"
+ ],
+ "Top + Steelseeker": [
+  "Sensei's Divining Top",
+  "Sarinth Steelseeker"
+ ],
+ "Steelseeker + Dissident": [
+  "Sarinth Steelseeker",
+  "Yotian Dissident"
+ ],
+ "Top + Steelseeker + Dissident": [
+  "Sensei's Divining Top",
+  "Sarinth Steelseeker",
+  "Yotian Dissident"
+ ],
+ "Ten Rings": [
+  "The Ten Rings"
+ ],
+ "Cosmic Cube": [
+  "Cosmic Cube"
+ ],
+ "Portal to Phyrexia": [
+  "Portal to Phyrexia"
+ ],
+ "Open the Vaults": [
+  "Open the Vaults"
+ ],
+ "Akroma's Memorial": [
+  "Akroma's Memorial"
+ ],
+ "Cube + Memorial": [
+  "Cosmic Cube",
+  "Akroma's Memorial"
+ ],
+ "Dissident + Cube": [
+  "Yotian Dissident",
+  "Cosmic Cube"
+ ],
+ "Top + Cube": [
+  "Sensei's Divining Top",
+  "Cosmic Cube"
+ ],
+ "Memorial + Dissident": [
+  "Akroma's Memorial",
+  "Yotian Dissident"
+ ]
+}
