@@ -3,6 +3,8 @@ Re-runs the paired comparison in each 'world' (one assumption halved or doubled 
 A swap set is ROBUST only if the gain is above zero in every world."""
 import sys, os, subprocess, json
 a, b, m = sys.argv[1:4]; N = sys.argv[4] if len(sys.argv) > 4 else '6000'
+if not os.environ.get('_CHILD'):
+    import cert; cert.require(a, 'robust baseline'); cert.require(b, 'robust challenger')     # v16 A0.0 fail closed
 if os.environ.get('_CHILD'):
     import math, importlib, core
     mod = importlib.import_module(m); A, cmd = core.load(a); B, _ = core.load(b); n = int(N)

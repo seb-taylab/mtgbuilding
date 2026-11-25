@@ -139,8 +139,8 @@ class Game:
         s.lib = [c for c in deck if c != cmd]; rng.shuffle(s.lib)
         s.hand, s.gy, s.bf, s.lands = [], [], [], []; s.seenT = {}
         s.cmd_zone, s.tax = True, 0
-        s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]
-        s.T = 0; s.ready_T = 99; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
+        s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]; s.mylife = 40   # our life: changed only by our own costs and gains (opponents' damage is the measured clock)
+        s.T = 0; s.ready_T = 99; s.died_T = -1; s.extra_blockers = 0; s.rebound_q = []; s.shield_T = -1; s.protect_n = 1; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
         s.cmd_out_T = rng.choice([3, 4, 5, 6]) if rng.random() < s.prof['cmd'] else 99
         s.wipe_T = rng.choice(WIPE_T) if rng.random() < s.prof['wipe'] else 99
         s.eng_T = rng.choice([4, 5, 6, 7]) if rng.random() < s.prof['engine'] else 99
@@ -179,6 +179,7 @@ class Game:
 
     def land_colours(s, c):
         u = card(c); prod = set(u.get('prod') or [])
+        if re.search(r"any color in your commander's color identity", s.text(c)): return set(s.ci) or {'C'}     # Command Tower
         if 'any' in prod or not prod and re.search(r'search your library for a', s.text(c), re.I): return set(s.ci) | {'C'}
         return {x for x in prod if x in WUBRG or x == 'C'} or {'C'}
     def producer(s, c):
@@ -192,7 +193,8 @@ class Game:
             if re.search(r'\{T\}, (Remove [^:]*counter|Sacrifice this creature)[^:]*: Add', m.group(0), re.I): continue
             if re.match(r'[^.]*\. *Activate only if', t[m.end():]) and c != 'Mox Opal': continue      # conditional mana (Mox Jasper) is not steady mana   # stored mana (Jeweled Amulet) and sacrifice-me dorks (Goldhound) are not steady mana   # restricted or locked mana is not general mana
             add = m.group(2); paid = sum(int(x) if x.isdigit() else 1 for x in re.findall(r'\{([0-9WUBRGC]+)\}', m.group(1)))
-            if 'any color' in add or 'any one color' in add: cs = set(s.ci)
+            if 'that a land an opponent controls could produce' in add: cs = set(s.ci) & OPP_COLOURS or {'C'}
+            elif 'any color' in add or 'any one color' in add: cs = set(s.ci)
             else: cs = set(re.findall(r'\{([WUBRGC])\}', add)) or {'C'}
             if 'for each' in add and 'counter' in add: continue      # empty at cost zero (Everflowing Chalice)
             a = max(1, len(re.findall(r'\{[WUBRGC]\}', add)))
@@ -216,29 +218,45 @@ class Game:
                 else: out.append([p, s.land_colours(p.name), 2 if p.name in ('Ancient Tomb', 'City of Traitors') else 1])
             elif 'treasure' in p.tags:
                 if not s.no_art: out.append([p, set(s.ci), 1])
-            elif 'src' in p.tags:                           # module-made mana sources (Vibranium tokens, land auras): colourless unless tagged 'any'
+            elif 'src' in p.tags:                           # module-made mana sources (Vibranium tokens, land auras): colourless unless tagged 'any' or a colour
+                if 'aura' in p.tags:                         # Utopia Sprawl: only while its Forest is still here, only the chosen colour
+                    if getattr(s, 'sprawl_host', {}).get(id(p)) not in s.bf: continue
+                    out.append([p, {x for x in p.tags if x in WUBRG}, 1]); continue
                 if not (s.no_art and 'artifact' in p.tags): out.append([p, set(s.ci) if 'any' in p.tags else {'C'}, 1])
             else:
                 if s.no_art and not p.token and 'Artifact' in card(p.name)['type']: continue      # our own Stony Silence shuts our rocks off
                 if p.name == 'Mox Opal' and sum(1 for q in s.bf if 'Artifact' in (card(q.name)['type'] if not q.token else '') or 'artifact' in q.tags) < 3: continue
-                if p.name == 'Mox Amber' and not any((not q.token) and 'Legendary' in card(q.name)['type'] and ('Creature' in card(q.name)['type'] or 'Planeswalker' in card(q.name)['type']) for q in s.bf): continue
+                if p.name == 'Mox Amber':
+                    cols = set().union(*[set(card(q.name)['ci']) for q in s.bf if not q.token and 'Legendary' in card(q.name)['type'] and ('Creature' in card(q.name)['type'] or 'Planeswalker' in card(q.name)['type'])] or [set()])
+                    if cols: out.append([p, cols, 1])
+                    continue
                 if 'spent' in p.tags: continue                 # Mana Vault and the Monoliths do not untap by themselves: one burst
                 if p.name == 'Springleaf Drum' and not any(q is not p and s.is_cre_perm(q) and not q.tapped for q in s.bf): continue   # needs a creature to tap
                 pr = s.producer(p.name) if not p.token else None
                 if pr and not (p.sick and s.is_cre(p.name)): out.append([p, pr[0], pr[1]])
         return out
     def avail(s): return sum(a for _, _, a in s.sources())
+    def pain(s, p, coloured):
+        """Life a mana source costs when tapped: Ancient Tomb 2 always; pain lands / Talismans 1 only for coloured mana; Horizon lands 1 always."""
+        if p.token: return 0
+        t = s.text(p.name); m = re.search(r'\{T\}, Pay (\d+) life: Add', t)
+        if m: return int(m.group(1))
+        m = re.search(r'deals (\d+) damage to you', t)
+        if not m: return 0
+        if re.search(r'(^|\n)\{T\}: Add \{C\}\.', t): return int(m.group(1)) if coloured else 0     # a separate painless {C} ability
+        return int(m.group(1))
     def pay(s, cost, extra_generic=0, dry=False):
         need = pips(cost); gen = need.pop('G#', 0) + extra_generic + need.pop('C', 0)
-        src = sorted(s.sources(), key=lambda x: (len(x[1]), 'treasure' in x[0].tags))
-        used = []
+        src = sorted(s.sources(), key=lambda x: (len(x[1]), s.pain(x[0], True) > 0, 'treasure' in x[0].tags))
+        used = []; coloured = set()
         for col, k in need.items():
             for _ in range(k):
                 hit = next((x for x in src if col in x[1] and x not in used), None)
                 if not hit: return False
                 used.append(hit)
+                if col != 'C': coloured.add(id(hit[0]))
         rest = [x for x in src if x not in used]
-        rest.sort(key=lambda x: ('treasure' in x[0].tags, -x[2]))
+        rest.sort(key=lambda x: ('treasure' in x[0].tags, s.pain(x[0], False) > 0, -x[2]))
         g = gen - sum(x[2] - 1 for x in used)   # multi-mana producers used for a pip pay extra generic
         for x in rest:
             if g <= 0: break
@@ -246,7 +264,7 @@ class Game:
         if g > 0: return False
         if not dry:
             for p, _, _ in used:
-                p.tapped = True
+                p.tapped = True; s.lose_life(s.pain(p, id(p) in coloured), 'mana')
                 if not p.token and NOUNTAP.search(s.text(p.name)) and not s.is_land(p.name): p.tags.add('spent')   # Mana Vault, Monoliths: stay tapped (the optional {4} / {1} untap is never worth it alone)
                 if 'treasure' in p.tags: s.sacrifice(p)
                 elif not p.token and re.search(r'\{T\}, Sacrifice (this artifact|' + re.escape(p.name) + r')[^:]*: Add', s.text(p.name)): s.sacrifice(p)   # Lotus Petal is one mana, once
@@ -272,6 +290,7 @@ class Game:
         return perm
     def leave(s, perm, to='gy'):
         if perm in s.bf: s.bf.remove(perm)
+        if to == 'gy' and s.is_cre_perm(perm): s.died_T = s.T          # morbid (Caravan Vigil)
         if perm.token: return
         if perm.name == s.cmd: s.cmd_zone = True; s.tax += 2; return
         if to == 'gy': s.gy.append(perm.name)
@@ -286,27 +305,62 @@ class Game:
                 s.enter(tags[0] if tags else 'Token', token=True, p=p, t=t, tags=('creature',) + tuple(tags))
 
     # ---------------- lands ----------------
+    def enters_tapped(s, c, forced=None):
+        """Whether land c enters tapped, paying a shock land's life when that is worth it (from turn 2 with 11+ life)."""
+        t = s.text(c)
+        m = re.search(r"As this land enters, you may pay (\d+) life\. If you don't, it enters tapped", t)
+        if m:
+            if s.T >= 2 and s.mylife > 10: s.lose_life(int(m.group(1)), 'shock'); return bool(forced)
+            return True
+        m = re.search(r'enters tapped unless you control an? (\w+) or an? (\w+)', t)
+        if m: return bool(forced) or not any('land' in p.tags and not p.token and (m.group(1) in card(p.name)['type'] or m.group(2) in card(p.name)['type']) for p in s.bf)
+        if re.search(r'(^|\n)This land enters tapped\.', t) or re.search(r'enters tapped\.', t) and not re.search(r'unless|if ', t): return True
+        return bool(forced)
+    def land_etb(s, perm):
+        t = s.text(perm.name)
+        if re.search(r'When this land enters, surveil 1', t): s.surveil(1)
+    def surveil(s, n):
+        for _ in range(n):
+            if not s.lib: return
+            top = s.lib[0]
+            if s.is_land(top) and s.n_lands() + sum(1 for h in s.hand if s.is_land(h)) >= 6: s.lib.pop(0); s.gy.append(top); s.stats['surveil_bin'] += 1
+            elif not s.is_land(top) and card(top)['mv'] > s.n_lands() + 3: s.lib.pop(0); s.gy.append(top); s.stats['surveil_bin'] += 1
     def play_land(s, c):
         s.hand.remove(c); t = s.text(c)
-        tapped = bool(re.search(r'enters tapped', t)) and not re.search(r'unless|you may pay', t)
+        tapped = s.enters_tapped(c)
         perm = s.enter(c, sick=False, tags=('land',)); perm.tapped = tapped
-        s.landfall(perm)
+        s.land_etb(perm); s.landfall(perm)
         if re.search(r'Sacrifice (this land|it|' + re.escape(c) + r'): Search your library for', t) or \
            re.search(r'\{T\}, Sacrifice [^:]*: Search your library for', t):
             s.fetch_crack(perm)
     def fetch_crack(s, perm):
-        s.sacrifice(perm)
-        tgt = next((c for c in s.lib if s.is_land(c) and 'Basic' in card(c)['type']), None) or \
-              next((c for c in s.lib if s.is_land(c) and not re.search('search your library', s.text(c), re.I)), None)
+        t = s.text(perm.name); s.sacrifice(perm)
+        m = re.search(r'Pay (\d+) life, Sacrifice', t)
+        if m: s.lose_life(int(m.group(1)), 'fetch')
+        m = re.search(r'Search your library for an? ([A-Z]\w+)(?: or ([A-Z]\w+))? card', t)       # Windswept Heath: a Forest or Plains card (any land with that type)
+        want = [x for x in (m.groups() if m else ()) if x and x != 'basic']
+        ok = (lambda c: any(w in card(c)['type'] for w in want)) if want and want[0] in ('Plains', 'Island', 'Swamp', 'Mountain', 'Forest') else \
+             (lambda c: 'Basic' in card(c)['type']) if re.search(r'basic land card', t) else (lambda c: True)
+        pool = [c for c in s.lib if s.is_land(c) and ok(c) and not re.search('search your library', s.text(c), re.I)]
+        have = set().union(*[s.land_colours(p.name) for p in s.bf if 'land' in p.tags and not p.token]) if s.bf else set()
+        tgt = max(pool, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c), len(s.land_colours(c))), default=None)
         if tgt:
-            s.lib.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); s.landfall(p)
-    def put_lands(s, n, tapped=True, from_hand=False):
+            s.lib.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = s.enters_tapped(tgt); s.land_etb(p); s.landfall(p)
+    def enters_tapped_peek(s, c):
+        t = s.text(c)
+        return bool(re.search(r'enters tapped', t)) and not re.search(r'unless|you may pay', t)
+    def put_lands(s, n, tapped=True, from_hand=False, types=None):
+        """Put n lands onto the battlefield (tapped if the spell says so; a land's own enters-tapped rule still applies).
+        types: the spell's restriction, e.g. ('Forest',) for Nature's Lore; default a basic land."""
         for _ in range(n):
             pool = s.hand if from_hand else s.lib
-            tgt = next((c for c in pool if s.is_land(c) and 'Basic' in card(c)['type']), None) or \
-                  next((c for c in pool if s.is_land(c)), None)
-            if not tgt: return
-            pool.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = tapped; s.landfall(p)
+            if types: cand = [c for c in pool if s.is_land(c) and any(x in card(c)['type'] for x in types)]
+            elif from_hand: cand = [c for c in pool if s.is_land(c)]
+            else: cand = [c for c in pool if s.is_land(c) and 'Basic' in card(c)['type']] or [c for c in pool if s.is_land(c)]   # uncertified callers: old behaviour
+            if not cand: return
+            have = set().union(*[s.land_colours(p.name) for p in s.bf if 'land' in p.tags and not p.token]) if s.bf else set()
+            tgt = max(cand, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c)))
+            pool.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = tapped or s.enters_tapped(tgt); s.land_etb(p); s.landfall(p)
     def landfall(s, perm):
         s.stats['landfall'] += 1; s.mod.on_land(s, perm)
     def n_lands(s): return s.count(lambda p: 'land' in p.tags)
@@ -314,6 +368,10 @@ class Game:
     # ---------------- damage / win ----------------
     def alive(s): return [k for k in range(3) if s.life[k] > 0 and s.cdmg[k] < 21]
     def dead(s): return not s.alive()
+    def lose_life(s, n, why='cost'):
+        if n > 0: s.mylife -= n; s.stats['life_' + why] += n
+    def gain_life(s, n):
+        if n > 0: s.mylife += n; s.stats['life_gain'] += n
     def early(s): return POLICY and s.T < FLOOR          # house rule (interpretation A): nobody may be eliminated before turn FLOOR
     def drain(s, n):
         """Each opponent loses n: a mandatory effect - never held back. Before the floor a lethal drain is a recorded policy violation."""
@@ -340,9 +398,16 @@ class Game:
     PROTECT = re.compile(r'Counter target|counter target spell|gain(s)? indestructible|protection from|phase out|hexproof|change the target', re.I)
     SINGLE = re.compile(r'(?<!any number of )target (creature|permanent|artifact)[^.]*you control', re.I)
     SWAP = re.compile(r'choose new targets|change the target', re.I)
+    def n_artifacts(s): return sum(1 for q in s.bf if 'artifact' in q.tags or (not q.token and 'Artifact' in card(q.name)['type']))
+    def scry(s, n):
+        for i in range(min(n, len(s.lib))):
+            top = s.lib[0]; nl = s.n_lands() + sum(1 for h in s.hand if s.is_land(h))
+            if (s.is_land(top) and nl >= 6) or (not s.is_land(top) and card(top)['mv'] > nl + 3): s.lib.append(s.lib.pop(0)); s.stats['scry_bottom'] += 1
+            else: break
     def try_protect(s, kind='any'):
         """kind: 'wipe' (mass removal), 'target' (one-target removal), 'stop' (lethal answered).
         Returns 'all' (fully stopped), 'one' (single-target protection used on a wipe: only the commander survives) or False."""
+        if s.shield_T == s.T and kind in ('stop', 'target'): s.stats['rebound_saved'] += 1; return 'all'    # Invisible Force Field's rebound copy this turn
         best = None
         for c in list(s.hand):
             t = s.text(c)
@@ -352,6 +417,7 @@ class Game:
             if not (s.PROTECT.search(tp) or swap): continue
             if HOSER.search(t): continue                    # a blue-only counter is not general protection
             if swap and kind == 'wipe': continue            # redirect spells do nothing to a wrath
+            if kind == 'wipe' and not re.search(r'indestructible|phases? out|counter target', tp, re.I): continue   # hexproof / protection from a colour do not stop 'destroy all creatures'
             if kind == 'wipe' and re.search(r'counter target [^.]*that targets', t, re.I) and not re.search(r'indestructible|phase out', t, re.I): continue   # Dawn Charm-style counters miss a wrath
             free = 'without paying its mana cost' in t and not s.cmd_zone
             alt = None
@@ -371,15 +437,25 @@ class Game:
             if not (free or s.pool_left >= card(c)['mv']): continue
             if not s.pact_ok(c): continue
             if SOFT.search(t) and kind != 'stop' and best is not None: continue           # prefer a hard answer over a tax counter
-            single = bool(s.SINGLE.search(t)) and not re.search(r'counter target', t, re.I)
+            single = (bool(s.SINGLE.search(t)) or bool(re.search(r'(^|\. )Target (artifact or creature|creature|permanent|artifact)\b', t))) and not re.search(r'counter target', t, re.I)
+            mn = re.search(r'[Uu]p to (two|three|four|five) target permanents you control', t)
             res = 'one' if (single and kind == 'wipe') else 'all'
-            if best is None or (res == 'all' and best[1] == 'one'): best = (c, res, free, alt)
+            if best is None or (res == 'all' and best[1] == 'one'): best = (c, res, free, alt); s.protect_n = WORD_N.get(mn.group(1), 1) if mn else 1
         if not best: return False
         c, res, free, alt = best
+        if re.search(r'hexproof from blue and from black', s.text(c)) and not re.search(r'indestructible|counter target', s.text(c), re.I):
+            if s.rng.random() >= UB_SHARE: return False                    # the removal came from a non-blue, non-black opponent: Veil does nothing (kept in hand)
+            s.draw(1)                                                       # an opponent cast a blue or black spell this turn: draw
         s.hand.remove(c); s.gy.append(c)
         if soft_miss(s.text(c), s.rng):                                                    # Mana Tithe / Spell Pierce: the opponent usually just pays
             if not free: s.pool_left -= int(card(c)['mv'])
             s.stats['soft_miss'] += 1; return False
+        t = s.text(c)
+        m = re.search(r'You gain (\d+) life', t)
+        if m: s.gain_life(int(m.group(1)))
+        m = re.search(r'Scry (\d+)', t)
+        if m: s.scry(int(m.group(1)))
+        if re.search(r'(^|\n)Rebound', t) and c in s.gy: s.gy.remove(c); s.rebound_q.append(c)      # exiled; cast again free next upkeep
         if alt and alt[0] == 'exile' and alt[1] in s.hand: s.hand.remove(alt[1])
         if alt and alt[0] == 'sac' and alt[1] in s.bf: s.leave(alt[1])
         if not free: s.pool_left -= int(card(c)['mv'])
@@ -404,10 +480,16 @@ class Game:
                 if s.can_pay(cost): s.pay(cost); s.stats['pact_paid'] += 1
                 else: s.stats['pact_lost'] += 1; return 99
             s.pact_due = []
+            for c in s.rebound_q:                          # rebound: cast from exile without paying (Invisible Force Field: indestructible this turn)
+                if re.search(r'gain indestructible until end of turn', s.text(c)): s.shield_T = s.T
+                s.gy.append(c); s.stats['rebound_cast'] += 1
+            s.rebound_q = []
             s.mod.upkeep(s)
             if s.dead(): return s.T
             if s.T > 1: s.draw(1)
+            if hasattr(s.mod, 'draw_step_extra'): s.mod.draw_step_extra(s)
             s.mod.main(s)
+            if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
             if s.dead(): return s.T
             before = [l for l in s.life]
             s.mod.combat(s)
@@ -419,6 +501,7 @@ class Game:
             s.mod.main(s, second=True)
             s.mod.end_step(s)
             s.generic_end_step()
+            if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
             if s.dead(): return s.T
             s.cleanup()
             s.pool_left = s.avail()
@@ -463,8 +546,11 @@ class Game:
                 if r != 'all':
                     hook = getattr(s.mod, 'before_wipe', None)
                     if hook: hook(s)
-                    keep = s.mod.engine_target(s) if r == 'one' else None
-                    for p in [p for p in s.bf if s.is_cre_perm(p) and 'indestructible' not in p.tags and p is not keep]: s.leave(p)
+                    keep = []
+                    if r == 'one':                                   # single- or few-target protection: the creatures that matter most survive
+                        wk = getattr(s.mod, 'wipe_keep', None)
+                        keep = wk(s, s.protect_n) if wk else [s.mod.engine_target(s)]
+                    for p in [p for p in s.bf if s.is_cre_perm(p) and 'indestructible' not in p.tags and p not in keep]: s.leave(p)
                     s.stats['wiped'] += 1
                     s.mod.after_wipe(s)
         if s.T + 1 == s.eng_T:
@@ -495,6 +581,7 @@ class Game:
             if 'Instant' not in u['type'] or not s.REMOVAL.search(t): continue
             if HOSER.search(t): continue   # colour-hosers (Red Elemental Blast) are not general answers
             if re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I): continue
+            if re.search(r'Metalcraft — If you control three or more artifacts, exile', t) and s.n_artifacts() < 3: continue     # Dispatch without metalcraft only taps
             free = 'rather than pay' in t
             if not (free or s.pool_left >= u['mv']): continue
             if not s.pact_ok(c): continue
@@ -507,7 +594,13 @@ class Game:
         if not free: s.pool_left -= int(mv)
         s.charge_pact(c)
         if soft_miss(s.text(c), s.rng): s.stats['soft_miss'] += 1; return
+        s.answer_gift(c)
         s.idelay += IVAL; s.delay = min(CT, s.delay + IVAL); s.stats['answers'] += 1
+    def answer_gift(s, c):
+        """What our answer hands its target's controller (abstract target: an opponent's threat of power 3)."""
+        t = s.text(c)
+        if re.search(r'controller gains life equal to its power', t) and s.alive(): s.life[s.rng.choice(s.alive())] += 3; s.stats['gift_life'] += 3
+        if re.search(r'controller creates a 3/3', t): s.extra_blockers += 1; s.stats['gift_body'] += 1
     def control_shot(s, c):
         """One-off control when a card resolves or enters: removal on a body, sorcery removal, edicts, one-sided sweeps."""
         if not IVAL or not s.prof['wipe'] or s.T < 3: return
@@ -535,7 +628,7 @@ class Game:
         return sum(1 for p in s.bf if 'land' in p.tags) >= due
     def silence(s):
         """Silence-type spell on the kill turn: the table cannot respond."""
-        if any(not p.token and re.search(r"opponents can't cast spells during your turn", s.text(p.name), re.I) for p in s.bf): return True
+        if any(not p.token and re.search(r"opponents can't cast spells during your turn", s.text(p.name), re.I) and getattr(s.mod, 'attached', lambda g, q: True)(s, p) for p in s.bf): return True
         rc = next((p for p in s.bf if not p.token and re.search(r"Sacrifice this creature: Your opponents can't cast noncreature spells this turn", s.text(p.name), re.I)), None)
         if rc: s.leave(rc); s.stats['silenced'] += 1; return True      # Ranger-Captain of Eos
         c = next((c for c in s.hand if SILENCE.search(s.text(c)) and s.can_pay(card(c)['cost'])), None)
@@ -551,7 +644,7 @@ class Game:
         s.stats['must_seen'] += 1; best = None
         for c in s.hand:
             u = card(c); t = s.text(c); ty = u['type']
-            inst = 'Instant' in ty and s.REMOVAL.search(t) and not HOSER.search(t) and not (re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I))
+            inst = 'Instant' in ty and s.REMOVAL.search(t) and not HOSER.search(t) and not (re.search(r'target (creature|permanent)[^.]*you control', t) and not re.search(r'(destroy|exile) target', t, re.I)) and not (re.search(r'Metalcraft — If you control three or more artifacts, exile', t) and s.n_artifacts() < 3)
             body = 'Instant' not in ty and ctl(c)[0] and ('Flash' in (u.get('kw') or []) or 'Evoke' in (u.get('kw') or []))
             if not (inst or body): continue
             free = 'rather than pay' in t or (body and 'Evoke' in (u.get('kw') or []) and '{' not in t.split('Evoke')[-1][:12])
@@ -560,6 +653,7 @@ class Game:
         if best:
             c, free, mv = best; s.hand.remove(c); s.gy.append(c)
             if not free: s.pool_left -= int(mv)
+            s.answer_gift(c)
             s.stats['must_answered'] += 1; return
         if any(not p.token and (ctl(p.name)[2] or ctl(p.name)[4]) for p in s.bf): s.stats['must_answered'] += 1; return
         late = any(ctl(c)[0] or ('Instant' in card(c)['type'] and s.REMOVAL.search(s.text(c)) and not HOSER.search(s.text(c))) for c in s.hand)
@@ -567,7 +661,7 @@ class Game:
     def is_cre_perm(s, p): return 'creature' in p.tags or (not p.token and s.is_cre(p.name)) or 'animated' in p.tags
     def blockers(s):
         if not s.prof['block']: return 0
-        return min(3, max(0, (s.T - 1) // 2))
+        return min(3, max(0, (s.T - 1) // 2)) + s.extra_blockers
 
 def _int(x):
     try: return int(x)
@@ -599,6 +693,9 @@ def gift(n):
     """The drawback phrase in card n's text the sim does not charge, or None."""
     m = GIFT.search(re.sub(r'\([^)]*\)', '', card(n)['text'] or '')); return m.group(0) if m else None
 
+UB_SHARE = float(os.environ.get('UBSHARE', str(2 / 3)))   # share of opponents' removal that is blue or black (Sephiroth B, Y'shtola WUB, Krenko R)
+WORD_N = {'two': 2, 'three': 3, 'four': 4, 'five': 5}
+OPP_COLOURS = set(os.environ.get('OPPCOL', 'RBWU'))   # colours the pod's lands make (Krenko R, Sephiroth B, Y'shtola W/U/B; assumed lists)
 NOUNTAP = re.compile(r"(this artifact|this permanent|~|it) doesn't untap during your untap step", re.I)
 class KDist(dict): pw = None; games = None
 HANDMAX = int(os.environ.get('HANDMAX', '1'))    # 1 = discard to hand size at cleanup | 0 = old behaviour (no hand limit)

@@ -1,0 +1,2 @@
+{"accept_model_limits": false,
+ "note": "Owner decision pending: whether competitive runs may proceed while the abstract opponent model cannot act on the clauses listed by cert.py (MODEL_LIMIT). Default: blocked."}

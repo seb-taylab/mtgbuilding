@@ -17,6 +17,11 @@ if IN and IN[0].startswith('edh:'):                     # most-played cards for 
         for cv in cl['cardviews']:
             if cv.get('num_decks', 0) / max(1, cv.get('potential_decks', 1)) >= float(os.environ.get('MININC', '0.12')): pool.append(cv['name'])
     IN = pool + IN[1:]
+import cert                                   # v16 A0.0: the incumbent must be 100/100 certified; only candidates certified in this deck's context are scored
+cert.require(deck, 'search incumbent')
+_unc = [n for n in dict.fromkeys(IN) if n.lower() in core.IDX and not cert.certified_in(deck, n)]
+if _unc: print('CERTIFICATION: %d uncertified candidates held in the research queue (not scored, not rejected)' % len(_unc), flush=True)
+IN = [n for n in IN if n not in set(_unc)]
 BAD = re.compile(r'monarch|initiative', re.I)
 IN = [n for n in dict.fromkeys(IN) if n.lower() in core.IDX and core.offerable(n) and not BAD.search(core.card(n)['text'] or '')]
 CTRL = re.compile(r'destroy (all|target|each|up to)|exile (all|target|each|up to)|counter target|return (all|target|each)[^.]*to (its|their) owner|can\'t cast|each opponent sacrifices', re.I)

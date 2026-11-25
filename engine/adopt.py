@@ -10,6 +10,8 @@ import core
 old, new, m = sys.argv[1:4]; N = sys.argv[4] if len(sys.argv) > 4 else '4000'
 HERE = os.path.dirname(os.path.abspath(__file__))
 A, _ = core.load(old); B, C = core.load(new)
+import cert                                   # v16 A0.0: both lists must be 100/100 certified before any competitive comparison (fail closed)
+cert.require(old, 'adoption baseline'); cert.require(new, 'adoption challenger')
 cuts = list((collections.Counter(A) - collections.Counter(B)).elements()); adds = list((collections.Counter(B) - collections.Counter(A)).elements())
 print('CUT:', cuts); print('ADD:', adds)
 for n in adds:

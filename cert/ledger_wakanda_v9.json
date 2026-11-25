@@ -1,0 +1,2927 @@
+{
+ "T'Challa, the Black Panther": {
+  "oracle_hash": "85491cbfea68341c",
+  "clauses": [
+   {
+    "text": "Whenever T'Challa enters or attacks, create a tapped Vibranium token.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter (vib); one_combat lead attack -> vib",
+    "fixtures": [
+     "R-vibranium",
+     "C-tchalla-attack-vib"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever you cast an artifact spell with mana value 4 or greater, put two +1/+1 counters on T'Challa.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.main: artifact spell cast with mv>=4 -> +2 counters; end_step Chimil free casts count",
+    "fixtures": [
+     "C-tchalla-counters",
+     "C-tchalla-discover-counts"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander",
+    "primary carrier",
+    "mana (Vibranium)"
+   ],
+   "pilot": "cast from turn 2 when affordable (mana for nonartifact spells only); carries every Equipment",
+   "fixtures": [
+    "C-tchalla-counters"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Vibranium mana restriction",
+    "status": "HANDLED",
+    "fixtures": [
+     "R-vibranium"
+    ]
+   },
+   {
+    "with": "Chimil free cast counts as cast",
+    "status": "HANDLED",
+    "fixtures": [
+     "C-tchalla-discover-counts"
+    ]
+   },
+   {
+    "with": "Mox Amber colours",
+    "status": "HANDLED",
+    "fixtures": [
+     "R-amber-tchalla"
+    ]
+   },
+   {
+    "with": "Hero's Heirloom legendary bonus",
+    "status": "HANDLED",
+    "fixtures": [
+     "E-heirloom-legendary"
+    ]
+   },
+   {
+    "with": "Blackblade legendary equip",
+    "status": "HANDLED",
+    "fixtures": [
+     "E-blackblade"
+    ]
+   },
+   {
+    "with": "turn-6 hold-back of lethal damage",
+    "status": "HANDLED",
+    "fixtures": [
+     "E-exoskeleton-infect-poison"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Plains": {
+  "oracle_hash": "0a1c56073a2c9203",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "L-basic-W"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "basic Plains: {T}: Add {W}",
+   "fixtures": [
+    "L-basic-W",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Forest": {
+  "oracle_hash": "f5bb13bf19071af4",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "L-basic-G"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Utopia Sprawl",
+    "status": "HANDLED",
+    "fixtures": [
+     "R-sprawl"
+    ]
+   },
+   {
+    "with": "Nature's Lore",
+    "status": "HANDLED",
+    "fixtures": [
+     "T-lore"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "basic Forest: {T}: Add {G}",
+   "fixtures": [
+    "L-basic-G",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Savannah": {
+  "oracle_hash": "e2d5dce9a5aefd66",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Savannah"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "fetch / Lore (Forest Plains types)",
+    "status": "HANDLED",
+    "fixtures": [
+     "L-fetch",
+     "T-lore"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Forest Plains type line gives {G}/{W}",
+   "fixtures": [
+    "L-savannah",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Command Tower": {
+  "oracle_hash": "66c16441c3cc0bda",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color in your commander's color identity.",
+    "status": "HANDLED",
+    "where": "core.land_colours: commander colour identity only",
+    "fixtures": [
+     "L-tower"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Command Tower"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ancient Den": {
+  "oracle_hash": "93f1ee4e1ee54b8d",
+  "clauses": [
+   {
+    "text": "{T}: Add {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: land W; sim_wakanda.n_art counts artifact lands",
+    "fixtures": [
+     "L-artland-den"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "artifact count"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Ancient Den"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "metalcraft (Puresteel, Opal, Dispatch)",
+    "status": "HANDLED",
+    "fixtures": [
+     "L-artland-den",
+     "R-opal-on"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tree of Tales": {
+  "oracle_hash": "53bbdbdeef4daa4b",
+  "clauses": [
+   {
+    "text": "{T}: Add {G}.",
+    "status": "HANDLED",
+    "where": "core.sources: land G; counts as artifact",
+    "fixtures": [
+     "L-artland-tree"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "artifact count"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Tree of Tales"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ancient Tomb": {
+  "oracle_hash": "bd9289b79c10a32b",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}. This land deals 2 damage to you.",
+    "status": "HANDLED",
+    "where": "core.sources (2 mana) + core.pain: 2 damage every use",
+    "fixtures": [
+     "L-tomb"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; its pain is paid from our life ledger",
+   "fixtures": [
+    "U-land-Ancient Tomb"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Brushland": {
+  "oracle_hash": "0bbdf8bff0dee46e",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources",
+    "fixtures": [
+     "L-pain-generic-free"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {W}. This land deals 1 damage to you.",
+    "status": "HANDLED",
+    "where": "core.pain: 1 damage only when it pays a coloured pip; payment prefers painless sources",
+    "fixtures": [
+     "L-pain-colour-1",
+     "L-pain-prefers-painless"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Brushland"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Horizon Canopy": {
+  "oracle_hash": "f4bf03e62779801e",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life: Add {G} or {W}.",
+    "status": "HANDLED",
+    "where": "core.pain: Pay 1 life every use",
+    "fixtures": [
+     "L-canopy-life"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}, Sacrifice this land: Draw a card.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.canopy: {1},T,sac: draw with 7+ lands",
+    "fixtures": [
+     "L-canopy-draw"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "late card draw"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; cracked for a card once 7 lands are out",
+   "fixtures": [
+    "U-land-Horizon Canopy",
+    "L-canopy-draw"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Temple Garden": {
+  "oracle_hash": "f3689e969d16f93c",
+  "clauses": [
+   {
+    "text": "As this land enters, you may pay 2 life. If you don't, it enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: pay 2 life from turn 2 with 11+ life, else tapped",
+    "fixtures": [
+     "L-shock-early-tapped",
+     "L-shock-paid",
+     "L-fetch-shock"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Temple Garden"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Windswept Heath",
+    "status": "HANDLED",
+    "fixtures": [
+     "L-fetch-shock"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Forest Plains type line gives {G}/{W}",
+   "fixtures": [
+    "L-fetch-shock",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Sunpetal Grove": {
+  "oracle_hash": "a412b5b9caf7b159",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Forest or a Plains.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: tapped unless we control a Forest or a Plains",
+    "fixtures": [
+     "L-check-tapped",
+     "L-check-untapped"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: G or W",
+    "fixtures": [
+     "L-check-untapped"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Sunpetal Grove"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lush Portico": {
+  "oracle_hash": "b83a78b13685ee81",
+  "clauses": [
+   {
+    "text": "This land enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped",
+    "fixtures": [
+     "L-portico"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this land enters, surveil 1.",
+    "status": "HANDLED",
+    "where": "core.land_etb -> surveil 1 (bin a land with 6+ lands, or an uncastable card)",
+    "fixtures": [
+     "L-portico"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "card selection"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Lush Portico"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Forest Plains types for fetch / Lore",
+    "status": "HANDLED",
+    "fixtures": [
+     "L-portico-types"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Windswept Heath": {
+  "oracle_hash": "f5ee0bb80ce6a242",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: 1 life, a Forest or Plains card (type match, nonbasics included), untapped, its own enters-tapped rule applies",
+    "fixtures": [
+     "L-fetch",
+     "L-fetch-no-wrong-type",
+     "L-fetch-shock"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "fixing"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; cracked at once for the colour we lack",
+   "fixtures": [
+    "U-land-Windswept Heath"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Boseiju, Who Endures": {
+  "oracle_hash": "8077584b58b9dc53",
+  "clauses": [
+   {
+    "text": "{T}: Add {G}.",
+    "status": "HANDLED",
+    "where": "core.sources: G",
+    "fixtures": [
+     "L-boseiju"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Channel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "HANDLED",
+    "where": "pilot declines channel: Boseiju is always played as a land (legal choice; the opponent board is abstract so its target would be invented)",
+    "fixtures": [
+     "L-boseiju"
+    ],
+    "note": "reopen if opponent artifacts/enchantments are modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Boseiju, Who Endures"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eiganjo, Seat of the Empire": {
+  "oracle_hash": "c18dc56be866acbb",
+  "clauses": [
+   {
+    "text": "{T}: Add {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: W",
+    "fixtures": [
+     "L-eiganjo"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "HANDLED",
+    "where": "pilot declines channel (no modelled attacking/blocking creature to target)",
+    "fixtures": [
+     "L-eiganjo"
+    ],
+    "note": "reopen if opponent combat is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Eiganjo, Seat of the Empire"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rogue's Passage": {
+  "oracle_hash": "5d66adea91548b06",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: C",
+    "fixtures": [
+     "L-passage"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{4}, {T}: Target creature can't be blocked this turn.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.one_combat: {4},T when blockers exist and the lead is not evasive",
+    "fixtures": [
+     "L-passage"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "evasion"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Rogue's Passage",
+    "L-passage"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "The Great Mound": {
+  "oracle_hash": "fb541a701cf6dbdc",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: C",
+    "fixtures": [
+     "L-mound"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{3}, {T}: Create a tapped Vibranium token.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.spare: {3},T -> tapped Vibranium with 4+ spare",
+    "fixtures": [
+     "L-mound"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{6}, {T}: Draw a card.",
+    "status": "HANDLED",
+    "where": "pilot declines {6},T draw (always worse than the {3} Vibranium line for this deck at the mana the pilot has spare)",
+    "fixtures": [
+     "L-mound"
+    ],
+    "note": "reopen if late-game card flow becomes the bottleneck"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "Vibranium maker"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-The Great Mound"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Inventors' Fair": {
+  "oracle_hash": "3d63ae94f519c7f7",
+  "clauses": [
+   {
+    "text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.upkeep: 3+ artifacts -> gain 1",
+    "fixtures": [
+     "L-fair-life",
+     "L-fair-no-life"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: C",
+    "fixtures": [
+     "L-fair-tutor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.spare: {4},T,sac with 3+ artifacts -> Genji Glove to hand from turn 5",
+    "fixtures": [
+     "L-fair-tutor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "Genji tutor"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Inventors' Fair",
+    "L-fair-tutor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Urza's Saga": {
+  "oracle_hash": "59639232e2c63a6b",
+  "clauses": [
+   {
+    "text": "I — This Saga gains \"{T}: Add {C}.\"",
+    "status": "HANDLED",
+    "where": "core.sources: C (chapter I on entering)",
+    "fixtures": [
+     "L-saga"
+    ],
+    "note": ""
+   },
+   {
+    "text": "II — This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+    "status": "HANDLED",
+    "where": "sim_wakanda.saga_construct: {2},T Construct, power = artifacts",
+    "fixtures": [
+     "L-saga"
+    ],
+    "note": ""
+   },
+   {
+    "text": "III — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.abilities: chapter III fetch (mana cost {0}/{1} artifact) then the Saga leaves",
+    "fixtures": [
+     "L-saga"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "artifact tutor",
+    "Construct bodies"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "U-land-Urza's Saga",
+    "L-saga"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sol Ring": {
+  "oracle_hash": "1d1ab505d0ad7444",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "core.producer: {C}{C}",
+    "fixtures": [
+     "R-sol"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "artifact count"
+   ],
+   "pilot": "cast as early as possible",
+   "fixtures": [
+    "U-cast-Sol Ring"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thran Dynamo": {
+  "oracle_hash": "48eaf126999780d7",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}{C}.",
+    "status": "HANDLED",
+    "where": "core.producer: {C}{C}{C}",
+    "fixtures": [
+     "R-dynamo"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "T'Challa counters (mv 4 artifact)"
+   ],
+   "pilot": "cast as early as possible",
+   "fixtures": [
+    "U-cast-Thran Dynamo"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "T'Challa +2 counters",
+    "status": "HANDLED",
+    "fixtures": [
+     "C-tchalla-counters"
+    ]
+   },
+   {
+    "with": "Tezzeret untap",
+    "status": "HANDLED",
+    "fixtures": [
+     "T-tezzeret"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Arcane Signet": {
+  "oracle_hash": "7a07ff931e816b6d",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color in your commander's color identity.",
+    "status": "HANDLED",
+    "where": "core.producer: commander identity G/W",
+    "fixtures": [
+     "R-arcane"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Arcane Signet"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Selesnya Signet": {
+  "oracle_hash": "f7961f45b04ec8b5",
+  "clauses": [
+   {
+    "text": "{1}, {T}: Add {G}{W}.",
+    "status": "HANDLED",
+    "where": "core.producer: {1},{T}: {G}{W} = one net mana, needs another source",
+    "fixtures": [
+     "R-selesnya"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Selesnya Signet"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Fellwar Stone": {
+  "oracle_hash": "db5c624cdc1488d1",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+    "status": "HANDLED",
+    "where": "core.producer: only colours an opponent's land could make (OPP_COLOURS from the pod file: R,B,W,U) -> W",
+    "fixtures": [
+     "R-fellwar"
+    ],
+    "note": "assumes the pod lists in pods/seb_pod.yaml"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Fellwar Stone"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Talisman of Unity": {
+  "oracle_hash": "4b1825393edb8b11",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.producer",
+    "fixtures": [
+     "R-talisman"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {W}. This artifact deals 1 damage to you.",
+    "status": "HANDLED",
+    "where": "core.pain: 1 damage only for coloured mana",
+    "fixtures": [
+     "R-talisman"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Talisman of Unity"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mox Opal": {
+  "oracle_hash": "d1c28e346ae5c84c",
+  "clauses": [
+   {
+    "text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.",
+    "status": "HANDLED",
+    "where": "core.sources: only with 3+ artifacts",
+    "fixtures": [
+     "R-opal-off",
+     "R-opal-on"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "artifact count"
+   ],
+   "pilot": "cast for free when it can be turned on, or for metalcraft",
+   "fixtures": [
+    "U-cast-Mox Opal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mox Amber": {
+  "oracle_hash": "b0ccaf69138653fe",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+    "status": "HANDLED",
+    "where": "core.sources: colours among our legendary creatures/planeswalkers only; none -> no mana",
+    "fixtures": [
+     "R-amber-off",
+     "R-amber-tchalla",
+     "R-amber-cloud",
+     "R-amber-tezzeret"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "artifact count"
+   ],
+   "pilot": "cast for free (artifact count even when off)",
+   "fixtures": [
+    "U-cast-Mox Amber"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lotus Petal": {
+  "oracle_hash": "aaf522dacc76dfb6",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.pay: sacrificed when its mana is spent; any colour",
+    "fixtures": [
+     "R-petal"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "artifact count"
+   ],
+   "pilot": "cast for free; spent when a cost needs it",
+   "fixtures": [
+    "U-cast-Lotus Petal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Birds of Paradise": {
+  "oracle_hash": "3ace50b1436c4c25",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "never attacks (DORKS); flying has no use for a mana dork in this model",
+    "fixtures": [
+     "R-birds"
+    ],
+    "note": "reopen if the pilot ever needs a flying chump blocker"
+   },
+   {
+    "text": "{T}: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.producer: any colour, summoning sick",
+    "fixtures": [
+     "R-birds",
+     "INH-sick"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "body for Beam me up"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Birds of Paradise"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Federation Resupply beam",
+    "status": "HANDLED",
+    "fixtures": [
+     "T-federation-beam"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Utopia Sprawl": {
+  "oracle_hash": "a2d13c0c760f1bba",
+  "clauses": [
+   {
+    "text": "Enchant Forest",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve: needs a Forest we control",
+    "fixtures": [
+     "R-sprawl-needs-forest"
+    ],
+    "note": ""
+   },
+   {
+    "text": "As this Aura enters, choose a color.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve: colour chosen = the one we have fewer sources of",
+    "fixtures": [
+     "R-sprawl"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever enchanted Forest is tapped for mana, its controller adds an additional one mana of the chosen color.",
+    "status": "HANDLED",
+    "where": "core.sources: extra mana of that colour while its Forest is on the battlefield",
+    "fixtures": [
+     "R-sprawl",
+     "R-sprawl-forest-gone"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast when a Forest is out",
+   "fixtures": [
+    "U-cast-Utopia Sprawl",
+    "R-sprawl-needs-forest"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Colossus Hammer": {
+  "oracle_hash": "b529a2fb17a84d02",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +10/+10 and loses flying.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.EQP +10; kws drops flying",
+    "fixtures": [
+     "E-colossus"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {8}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost 8; Puresteel metalcraft 0",
+    "fixtures": [
+     "E-colossus-equip8",
+     "E-puresteel-free"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "big damage"
+   ],
+   "pilot": "cast; equipped when equip is free or affordable",
+   "fixtures": [
+    "U-cast-Colossus Hammer"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Puresteel Paladin",
+    "status": "HANDLED",
+    "fixtures": [
+     "E-puresteel-free"
+    ]
+   },
+   {
+    "with": "Sigarda's Aid / Hammer of Nazahn free attach",
+    "status": "HANDLED",
+    "fixtures": [
+     "E-sigarda",
+     "E-nazahn"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Genji Glove": {
+  "oracle_hash": "3d3c50ad0ecaec99",
+  "clauses": [
+   {
+    "text": "Equipped creature has double strike.",
+    "status": "HANDLED",
+    "where": "eqinfo kw double strike",
+    "fixtures": [
+     "E-genji"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.one_combat: first combat untap + extra combat",
+    "fixtures": [
+     "E-genji",
+     "E-genji-second-combat-no-more"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "equip 3",
+    "fixtures": [
+     "E-genji"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "extra combat (key piece)"
+   ],
+   "pilot": "every Equipment tutor fetches it first; cast and equipped before other Equipment",
+   "fixtures": [
+    "U-cast-Genji Glove"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Cloud doubles it (two extra combats)",
+    "status": "HANDLED",
+    "fixtures": [
+     "E-cloud-double"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vibranium Strike Gauntlets": {
+  "oracle_hash": "5a871e81a098b4bd",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "HANDLED",
+    "where": "flash declined (cast in main phase)",
+    "fixtures": [
+     "E-gauntlets"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this Equipment enters, attach it to target creature you control.",
+    "status": "HANDLED",
+    "where": "eqinfo auto attach on entering",
+    "fixtures": [
+     "E-gauntlets"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +3/+0 and has trample and \"Whenever this creature deals combat damage to a player, draw a card.\"",
+    "status": "HANDLED",
+    "where": "+3/+0 trample; combat damage to a player draws",
+    "fixtures": [
+     "E-gauntlets"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "equip 3",
+    "fixtures": [
+     "E-gauntlets"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "card draw"
+   ],
+   "pilot": "cast in main phase",
+   "fixtures": [
+    "U-cast-Vibranium Strike Gauntlets"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Cloud doubles the draw",
+    "status": "HANDLED",
+    "fixtures": [
+     "E-cloud-double-gauntlets"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Adaptive Omnitool": {
+  "oracle_hash": "fd59c7f0a5bd6343",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1 for each artifact you control.",
+    "status": "HANDLED",
+    "where": "eqinfo +1/+1 per artifact",
+    "fixtures": [
+     "E-omnitool"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature attacks, look at the top six cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.one_combat: look at 6, artifact to hand, rest to the bottom at random",
+    "fixtures": [
+     "E-omnitool"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "equip 3",
+    "fixtures": [
+     "E-omnitool"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "card advantage"
+   ],
+   "pilot": "cast; equipped",
+   "fixtures": [
+    "U-cast-Adaptive Omnitool"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hammer of Nazahn": {
+  "oracle_hash": "c16b76a521a19d24",
+  "clauses": [
+   {
+    "text": "Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: it and later Equipment attach for free",
+    "fixtures": [
+     "E-nazahn"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +2/+0 and has indestructible.",
+    "status": "HANDLED",
+    "where": "+2/+0 indestructible",
+    "fixtures": [
+     "E-nazahn"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {4}",
+    "status": "HANDLED",
+    "where": "equip 4",
+    "fixtures": [
+     "E-nazahn"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "free attach",
+    "protection"
+   ],
+   "pilot": "cast; it attaches itself",
+   "fixtures": [
+    "U-cast-Hammer of Nazahn"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Blackblade Reforged": {
+  "oracle_hash": "b3459ead00a92e85",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1 for each land you control.",
+    "status": "HANDLED",
+    "where": "+1/+1 per land",
+    "fixtures": [
+     "E-blackblade"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip legendary creature {3}",
+    "status": "HANDLED",
+    "where": "equip legendary 3",
+    "fixtures": [
+     "E-blackblade"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {7}",
+    "status": "HANDLED",
+    "where": "equip 7 otherwise",
+    "fixtures": [
+     "E-blackblade"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment"
+   ],
+   "pilot": "cast; equipped to T'Challa for 3",
+   "fixtures": [
+    "U-cast-Blackblade Reforged"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "O-Naginata": {
+  "oracle_hash": "ed870ce7cd65fe5d",
+  "clauses": [
+   {
+    "text": "This Equipment can be attached only to a creature with power 3 or greater.",
+    "status": "HANDLED",
+    "where": "equip_pass skips a carrier with power < 3",
+    "fixtures": [
+     "E-naginata"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +3/+0 and has trample.",
+    "status": "HANDLED",
+    "where": "+3/+0 trample",
+    "fixtures": [
+     "E-naginata"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "E-naginata"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "trample"
+   ],
+   "pilot": "cast; equipped once power is 3+",
+   "fixtures": [
+    "U-cast-O-Naginata"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hero's Heirloom": {
+  "oracle_hash": "666d27592741a188",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+1.",
+    "status": "HANDLED",
+    "where": "+2/+1",
+    "fixtures": [
+     "E-heirloom-legendary",
+     "E-heirloom-nonlegendary"
+    ],
+    "note": ""
+   },
+   {
+    "text": "As long as equipped creature is legendary, it has trample and haste.",
+    "status": "HANDLED",
+    "where": "trample and haste only on a legendary creature",
+    "fixtures": [
+     "E-heirloom-legendary",
+     "E-heirloom-nonlegendary"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "E-heirloom-legendary"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "trample",
+    "haste"
+   ],
+   "pilot": "cast; equipped",
+   "fixtures": [
+    "U-cast-Hero's Heirloom"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Grafted Exoskeleton": {
+  "oracle_hash": "1ec4bf7345d0a5fd",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2 and has infect.",
+    "status": "HANDLED",
+    "where": "+2/+2 infect",
+    "fixtures": [
+     "E-exoskeleton",
+     "E-exoskeleton-infect-poison"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.attach: moving it sacrifices the creature it leaves",
+    "fixtures": [
+     "E-exoskeleton"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "E-exoskeleton"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "poison kill (secondary route)"
+   ],
+   "pilot": "cast; equipped to the carrier",
+   "fixtures": [
+    "U-cast-Grafted Exoskeleton"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swiftfoot Boots": {
+  "oracle_hash": "f16ef31df4b03b62",
+  "clauses": [
+   {
+    "text": "Equipped creature has hexproof and haste.",
+    "status": "HANDLED",
+    "where": "hexproof (commander shield, opponent-model share of targeted removal) and haste",
+    "fixtures": [
+     "E-boots"
+    ],
+    "note": "targeted share of removal is an opponent-model parameter"
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "equip 1",
+    "fixtures": [
+     "E-boots"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "protection",
+    "haste"
+   ],
+   "pilot": "cast; equipped",
+   "fixtures": [
+    "U-cast-Swiftfoot Boots"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Conqueror's Flail": {
+  "oracle_hash": "f6ac62c7e2bc87fc",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1 for each color among permanents you control.",
+    "status": "HANDLED",
+    "where": "fixed +2 (T'Challa: G and W; Vibranium is colourless)",
+    "fixtures": [
+     "E-flail"
+    ],
+    "note": ""
+   },
+   {
+    "text": "As long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.",
+    "status": "HANDLED",
+    "where": "core.silence via sim_wakanda.attached: only while attached",
+    "fixtures": [
+     "E-flail-silence-attached-only"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "E-flail"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "silence on our turn"
+   ],
+   "pilot": "cast; equipped",
+   "fixtures": [
+    "U-cast-Conqueror's Flail"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rocket-Powered Goblin Glider": {
+  "oracle_hash": "78652ccb56b6f8bb",
+  "clauses": [
+   {
+    "text": "When this Equipment enters, if it was cast from your graveyard, attach it to target creature you control.",
+    "status": "INAPPLICABLE",
+    "note": "only cast from the graveyard via mayhem; the deck has no discard outlet and cleanup discards leave no window - reopen if a discard outlet is added"
+   },
+   {
+    "text": "Equipped creature gets +2/+0 and has flying and haste.",
+    "status": "HANDLED",
+    "where": "+2/+0 flying haste",
+    "fixtures": [
+     "E-glider"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "E-glider"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Mayhem {2}",
+    "status": "INAPPLICABLE",
+    "note": "mayhem needs a discard this turn: no discard outlet in the list - reopen if one is added"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "evasion",
+    "haste"
+   ],
+   "pilot": "cast from hand; equipped",
+   "fixtures": [
+    "U-cast-Rocket-Powered Goblin Glider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Machinist's Arsenal": {
+  "oracle_hash": "5a01758952a5d304",
+  "clauses": [
+   {
+    "text": "Job select",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter Job select: 1/1 Hero token, attached",
+    "fixtures": [
+     "E-arsenal-job"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +2/+2 for each artifact you control and is an Artificer in addition to its other types.",
+    "status": "HANDLED",
+    "where": "+2/+2 per artifact",
+    "fixtures": [
+     "E-arsenal-job"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Machina — Equip {4}",
+    "status": "HANDLED",
+    "where": "Machina equip 4",
+    "fixtures": [
+     "E-arsenal-job"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "body",
+    "big damage"
+   ],
+   "pilot": "cast; moved to the carrier",
+   "fixtures": [
+    "U-cast-Machinist's Arsenal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Puresteel Paladin": {
+  "oracle_hash": "6e951d4be7d35ca4",
+  "clauses": [
+   {
+    "text": "Whenever an Equipment you control enters, you may draw a card.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: Equipment enters -> draw",
+    "fixtures": [
+     "E-puresteel-draw"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.",
+    "status": "HANDLED",
+    "where": "equip {0} with 3+ artifacts",
+    "fixtures": [
+     "E-puresteel-free"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "card draw"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Puresteel Paladin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Stoneforge Mystic": {
+  "oracle_hash": "822378601602aa61",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: exactly one Equipment (the shared rule is skipped)",
+    "fixtures": [
+     "E-sfm-etb"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}{W}, {T}: You may put an Equipment card from your hand onto the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.abilities: {1}{W},T: an Equipment of mv 3+ from hand onto the battlefield",
+    "fixtures": [
+     "E-sfm-put"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "cheat"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Stoneforge Mystic"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Federation Resupply beam re-buys it",
+    "status": "HANDLED",
+    "fixtures": [
+     "T-federation-beam"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cloud, Midgar Mercenary": {
+  "oracle_hash": "7e7c4f24a2a7bac7",
+  "clauses": [
+   {
+    "text": "When Cloud enters, search your library for an Equipment card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "core shared ETB tutor: one Equipment",
+    "fixtures": [
+     "E-cloud-etb"
+    ],
+    "note": ""
+   },
+   {
+    "text": "As long as Cloud is equipped, if a triggered ability of Cloud or an Equipment attached to it triggers, that ability triggers an additional time.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.trig_n: equipped Cloud doubles Equipment/own triggers (Genji, Gauntlets, Omnitool)",
+    "fixtures": [
+     "E-cloud-double",
+     "E-cloud-double-gauntlets",
+     "E-cloud-unequipped-single"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "backup carrier"
+   ],
+   "pilot": "cast early; carries Equipment when T'Challa is gone",
+   "fixtures": [
+    "U-cast-Cloud, Midgar Mercenary"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Brightglass Gearhulk": {
+  "oracle_hash": "fa4b1e1e20f6b73b",
+  "clauses": [
+   {
+    "text": "First strike, trample",
+    "status": "MODEL_LIMIT",
+    "note": "first strike and trample matter only against modelled blockers; the abstract table has no combat damage or blocks against our creatures",
+    "where": "eqinfo/kws",
+    "fixtures": [
+     "T-gearhulk"
+    ]
+   },
+   {
+    "text": "When this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: up to two cards of mana value 1 or less",
+    "fixtures": [
+     "T-gearhulk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "body"
+   ],
+   "pilot": "cast when 4 colour-correct mana is up",
+   "fixtures": [
+    "U-cast-Brightglass Gearhulk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Stonehewer Giant": {
+  "oracle_hash": "4c8d82bf08ca67e4",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "MODEL_LIMIT",
+    "note": "vigilance only matters when opponents attack us; the opponent model has no combat against us",
+    "where": "",
+    "fixtures": [
+     "E-stonehewer"
+    ]
+   },
+   {
+    "text": "{1}{W}, {T}: Search your library for an Equipment card, put it onto the battlefield, attach it to a creature you control, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.abilities: {1}{W},T: Equipment onto the battlefield attached",
+    "fixtures": [
+     "E-stonehewer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast; activated every turn",
+   "fixtures": [
+    "U-cast-Stonehewer Giant"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Steelshaper's Gift": {
+  "oracle_hash": "4760227b6404e8c9",
+  "clauses": [
+   {
+    "text": "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve -> eq_pick (Genji first)",
+    "fixtures": [
+     "T-steelshaper"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Steelshaper's Gift"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Open the Armory": {
+  "oracle_hash": "c4c1b7d33f3769e0",
+  "clauses": [
+   {
+    "text": "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve -> eq_pick (Auras: none in the list)",
+    "fixtures": [
+     "T-armory"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Open the Armory"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Federation Resupply": {
+  "oracle_hash": "1d43c53f2763a809",
+  "clauses": [
+   {
+    "text": "Search your library for an Aura, Equipment, or Spacecraft card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.do_tutor: Aura, Equipment or Spacecraft -> eq_pick",
+    "fixtures": [
+     "T-federation"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Beam me up {3}{W}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.beam: {3}{W} from the graveyard, return a creature (an ETB tutor creature first), exiled after",
+    "fixtures": [
+     "T-federation-beam"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast early; beamed back later",
+   "fixtures": [
+    "U-cast-Federation Resupply",
+    "T-federation-beam"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eladamri's Call": {
+  "oracle_hash": "6e7e4541c525a652",
+  "clauses": [
+   {
+    "text": "Search your library for a creature card, reveal that card, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve -> cre_pick to hand",
+    "fixtures": [
+     "T-eladamri"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast in the main phase (an instant cast at sorcery speed is legal)",
+   "fixtures": [
+    "U-cast-Eladamri's Call"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Worldly Tutor": {
+  "oracle_hash": "578faf4c3587be31",
+  "clauses": [
+   {
+    "text": "Search your library for a creature card, reveal it, then shuffle and put the card on top.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve -> creature to the top",
+    "fixtures": [
+     "T-worldly"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast in main phase",
+   "fixtures": [
+    "U-cast-Worldly Tutor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sylvan Tutor": {
+  "oracle_hash": "dd5d5885764e7b8b",
+  "clauses": [
+   {
+    "text": "Search your library for a creature card, reveal it, then shuffle and put that card on top.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve -> creature to the top",
+    "fixtures": [
+     "T-sylvan"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Sylvan Tutor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Chord of Calling": {
+  "oracle_hash": "31c81fe461a55ea4",
+  "clauses": [
+   {
+    "text": "Convoke",
+    "status": "HANDLED",
+    "where": "convoke declined (legal); pilot pays X=2 with mana",
+    "fixtures": [
+     "T-chord"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve: a creature of mana value 2 or less onto the battlefield",
+    "fixtures": [
+     "T-chord"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast in main phase with X=2",
+   "fixtures": [
+    "U-cast-Chord of Calling"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Nature's Rhythm": {
+  "oracle_hash": "559fedabf49f1d01",
+  "clauses": [
+   {
+    "text": "Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve: X=2 creature onto the battlefield",
+    "fixtures": [
+     "T-rhythm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Harmonize {X}{G}{G}{G}{G}",
+    "status": "HANDLED",
+    "where": "base.harmonize from the graveyard",
+    "fixtures": [
+     "T-rhythm-harmonize"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast with X=2; harmonized later",
+   "fixtures": [
+    "U-cast-Nature's Rhythm",
+    "T-rhythm-harmonize"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Nature's Lore": {
+  "oracle_hash": "75e869f78c1e7220",
+  "clauses": [
+   {
+    "text": "Search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.put_lands types=Forest, untapped",
+    "fixtures": [
+     "T-lore"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Nature's Lore"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Caravan Vigil": {
+  "oracle_hash": "e87db235ebfbe755",
+  "clauses": [
+   {
+    "text": "Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve: a basic land to hand",
+    "fixtures": [
+     "T-caravan-hand"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Morbid — You may put that card onto the battlefield instead of putting it into your hand if a creature died this turn.",
+    "status": "HANDLED",
+    "where": "morbid: onto the battlefield if a creature died this turn (core.died_T)",
+    "fixtures": [
+     "T-caravan-morbid"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "land"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Caravan Vigil"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Harmonize": {
+  "oracle_hash": "8ff6bd28566b338f",
+  "clauses": [
+   {
+    "text": "Draw three cards.",
+    "status": "HANDLED",
+    "where": "base.resolve draw 3",
+    "fixtures": [
+     "D-harmonize"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "cast when mana allows",
+   "fixtures": [
+    "U-cast-Harmonize"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tezzeret, Cruel Captain": {
+  "oracle_hash": "4503b92aa6b135ab",
+  "clauses": [
+   {
+    "text": "Whenever an artifact you control enters, put a loyalty counter on Tezzeret.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: +1 loyalty per artifact entering",
+    "fixtures": [
+     "T-tezzeret"
+    ],
+    "note": ""
+   },
+   {
+    "text": "0: Untap target artifact or creature. If it's an artifact creature, put a +1/+1 counter on it.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.tez_untap: 0 untaps our best tapped mana rock",
+    "fixtures": [
+     "T-tezzeret"
+    ],
+    "note": ""
+   },
+   {
+    "text": "−3: Search your library for an artifact card with mana value 1 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: -3 right away (artifact of mana value 1 or less)",
+    "fixtures": [
+     "T-tezzeret"
+    ],
+    "note": ""
+   },
+   {
+    "text": "−7: You get an emblem with \"At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature.\"",
+    "status": "HANDLED",
+    "where": "sim_wakanda.tez_emblem at 7 loyalty",
+    "fixtures": [
+     "T-tez-emblem"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "mana"
+   ],
+   "pilot": "cast; -3 at once, then 0 each turn",
+   "fixtures": [
+    "U-cast-Tezzeret, Cruel Captain"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sylvan Library": {
+  "oracle_hash": "d5ca92c76cea0dde",
+  "clauses": [
+   {
+    "text": "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.draw_step_extra: draw 2 more; of the 3 drawn the 2 weakest are paid for (4 life) or put back - pays for one above 20 life",
+    "fixtures": [
+     "D-library-pay",
+     "D-library-low-life"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card selection",
+    "card draw"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Sylvan Library"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "The One Ring": {
+  "oracle_hash": "78319d891b5ac647",
+  "clauses": [
+   {
+    "text": "Indestructible",
+    "status": "INAPPLICABLE",
+    "note": "indestructible: the model has no destroy effect aimed at our artifacts (opponents remove creatures and Equipment only) - reopen if artifact removal is modelled"
+   },
+   {
+    "text": "When The One Ring enters, if you cast it, you gain protection from everything until your next turn.",
+    "status": "MODEL_LIMIT",
+    "note": "protection from everything for us until our next turn: the opponent model has no damage or effects aimed at us as a player (our death is the measured clock)",
+    "where": "",
+    "fixtures": []
+   },
+   {
+    "text": "At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.upkeep: lose 1 life per burden counter",
+    "fixtures": [
+     "D-ring"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.upkeep: tap - burden +1, draw that many; stops before it would drop us to 8",
+    "fixtures": [
+     "D-ring",
+     "D-ring-stops"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "cast; tapped every turn while life allows",
+   "fixtures": [
+    "U-cast-The One Ring"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Chimil, the Inner Sun": {
+  "oracle_hash": "5660c6b0dadd1266",
+  "clauses": [
+   {
+    "text": "Spells you control can't be countered.",
+    "status": "MODEL_LIMIT",
+    "note": "our spells can't be countered: the opponent model never counters our spells (only a typeless 'stop' on the kill turn)",
+    "where": "",
+    "fixtures": []
+   },
+   {
+    "text": "At the beginning of your end step, discover 5.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.end_step: discover 5 - exile until nonland mv<=5, cast it free (instants to hand), rest to the bottom",
+    "fixtures": [
+     "X-chimil-discover",
+     "X-chimil-past-12",
+     "C-tchalla-discover-counts"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card advantage"
+   ],
+   "pilot": "cast when 6 mana",
+   "fixtures": [
+    "U-cast-Chimil, the Inner Sun"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sigarda's Aid": {
+  "oracle_hash": "df3e8cdfc41571f5",
+  "clauses": [
+   {
+    "text": "You may cast Aura and Equipment spells as though they had flash.",
+    "status": "HANDLED",
+    "where": "flash permission declined: Equipment are cast in the main phase (legal)",
+    "fixtures": [
+     "E-sigarda"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever an Equipment you control enters, you may attach it to target creature you control.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: attach on entering",
+    "fixtures": [
+     "E-sigarda"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "free attach"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "U-cast-Sigarda's Aid"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Heroic Intervention": {
+  "oracle_hash": "d831c58ff41dd086",
+  "clauses": [
+   {
+    "text": "Permanents you control gain hexproof and indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "core.try_protect: hexproof + indestructible -> saves all from a destroy wipe and from targeted removal",
+    "fixtures": [
+     "P-heroic-wipe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held; used against a wipe or removal on T'Challa",
+   "fixtures": [
+    "P-heroic-wipe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flawless Maneuver": {
+  "oracle_hash": "e790d818a4bef2d7",
+  "clauses": [
+   {
+    "text": "If you control a commander, you may cast this spell without paying its mana cost.",
+    "status": "HANDLED",
+    "where": "core.try_protect: free while we control a commander",
+    "fixtures": [
+     "P-flawless-free"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Creatures you control gain indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "indestructible for our creatures",
+    "fixtures": [
+     "P-flawless-free"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-flawless-free"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Reverent Mantra": {
+  "oracle_hash": "ff69ef52a201b33f",
+  "clauses": [
+   {
+    "text": "You may exile a white card from your hand rather than pay this spell's mana cost.",
+    "status": "HANDLED",
+    "where": "core.try_protect: pitch a white card",
+    "fixtures": [
+     "P-mantra-target"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Choose a color. All creatures gain protection from the chosen color until end of turn.",
+    "status": "HANDLED",
+    "where": "protection from a colour: saves from targeted removal of that colour, NOT from destroy-all wipes",
+    "fixtures": [
+     "P-mantra-not-wipe",
+     "P-mantra-target"
+    ],
+    "note": "colour of the removal assumed known when cast (opponent model)"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-mantra-target"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tyvar's Stand": {
+  "oracle_hash": "55a99a929930c0bd",
+  "clauses": [
+   {
+    "text": "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "core.try_protect single target (X=0): hexproof + indestructible on one creature",
+    "fixtures": [
+     "P-tyvar"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-tyvar"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Loran's Escape": {
+  "oracle_hash": "1be6a4e3f607a39e",
+  "clauses": [
+   {
+    "text": "Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.",
+    "status": "HANDLED",
+    "where": "core.try_protect single target -> keeps the carrier through a wipe; scry 1",
+    "fixtures": [
+     "P-loran-one",
+     "P-wipe-keeps-carrier"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-loran-one"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tamiyo's Safekeeping": {
+  "oracle_hash": "546047947b0bdf40",
+  "clauses": [
+   {
+    "text": "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life.",
+    "status": "HANDLED",
+    "where": "core.try_protect single target + gain 2 life",
+    "fixtures": [
+     "P-tamiyo-life"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-tamiyo-life"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Invisible Force Field": {
+  "oracle_hash": "8ed0d48d14374054",
+  "clauses": [
+   {
+    "text": "Up to four target permanents you control gain indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "core.try_protect: up to four creatures survive a wipe (wipe_keep n=4)",
+    "fixtures": [
+     "P-forcefield-rebound",
+     "P-wipe-keeps-carrier"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Rebound",
+    "status": "HANDLED",
+    "where": "rebound: exiled, cast free next upkeep -> indestructible this turn (core.shield_T)",
+    "fixtures": [
+     "P-forcefield-rebound"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-forcefield-rebound"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flare of Fortitude": {
+  "oracle_hash": "7abff7bd1c1ca675",
+  "clauses": [
+   {
+    "text": "You may sacrifice a nontoken white creature rather than pay this spell's mana cost.",
+    "status": "HANDLED",
+    "where": "core.try_protect: alternative cost - sacrifice a nontoken white creature",
+    "fixtures": [
+     "P-flare-alt"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Until end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.",
+    "status": "MODEL_LIMIT",
+    "note": "'your life total can't change': no opponent effect in the model touches our life (opponent damage is the measured clock); hexproof+indestructible part executed",
+    "where": "core.try_protect",
+    "fixtures": [
+     "P-flare-alt"
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-flare-alt"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Akroma's Will": {
+  "oracle_hash": "3fde254ec2556e3d",
+  "clauses": [
+   {
+    "text": "Choose one. If you control a commander as you cast this spell, you may choose both instead.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.one_combat: cast on a lethal swing; both modes with a commander out",
+    "fixtures": [
+     "P-akroma-lethal"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Creatures you control gain flying, vigilance, and double strike until end of turn.",
+    "status": "HANDLED",
+    "where": "mode 1: flying, vigilance, double strike for the swing",
+    "fixtures": [
+     "P-akroma-lethal"
+    ],
+    "note": "vigilance has no effect in the model"
+   },
+   {
+    "text": "• Creatures you control gain lifelink, indestructible, and protection from each color until end of turn.",
+    "status": "MODEL_LIMIT",
+    "note": "mode 2: lifelink executed; indestructible and protection from each colour only matter against opponents answering during our combat, which the model treats as a typeless stop",
+    "where": "sim_wakanda.one_combat",
+    "fixtures": [
+     "P-akroma-lethal"
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher",
+    "protection"
+   ],
+   "pilot": "held for the lethal turn",
+   "fixtures": [
+    "P-akroma-lethal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Veil of Summer": {
+  "oracle_hash": "417be0630874411f",
+  "clauses": [
+   {
+    "text": "Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn.",
+    "status": "MODEL_LIMIT",
+    "where": "core.try_protect: draws when it was a blue/black answer; hexproof from blue and black: saves from the U/B share of targeted removal only (UB_SHARE 2/3 from the pod), never a wipe",
+    "fixtures": [
+     "P-veil-not-wipe",
+     "P-veil-partial"
+    ],
+    "note": "HANDLED: core.try_protect: draws when it was a blue/black answer | MODEL_LIMIT: can't be countered: the opponent model never counters our spells | HANDLED: pod colours from pods/seb_pod.yaml",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "core.try_protect: draws when it was a blue/black answer",
+      "fixtures": [
+       "P-veil-partial"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "can't be countered: the opponent model never counters our spells",
+      "where": "",
+      "fixtures": []
+     },
+     {
+      "status": "HANDLED",
+      "where": "hexproof from blue and black: saves from the U/B share of targeted removal only (UB_SHARE 2/3 from the pod), never a wipe",
+      "fixtures": [
+       "P-veil-partial",
+       "P-veil-not-wipe"
+      ],
+      "note": "pod colours from pods/seb_pod.yaml"
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held",
+   "fixtures": [
+    "P-veil-partial"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Silence": {
+  "oracle_hash": "7c1a6752026fc4d9",
+  "clauses": [
+   {
+    "text": "Your opponents can't cast spells this turn.",
+    "status": "HANDLED",
+    "where": "core.silence: cast on the kill turn so the table cannot answer",
+    "fixtures": [
+     "P-silence"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher protection"
+   ],
+   "pilot": "held for the kill turn",
+   "fixtures": [
+    "P-silence"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Orim's Chant": {
+  "oracle_hash": "44133e4c57b0f0f7",
+  "clauses": [
+   {
+    "text": "Kicker {W}",
+    "status": "HANDLED",
+    "where": "kicker declined (kicked, it would stop our own attack)",
+    "fixtures": [
+     "P-orim-half"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Target player can't cast spells this turn. If this spell was kicked, creatures can't attack this turn.",
+    "status": "HANDLED",
+    "where": "core.silence HALF_SILENCE: one player silenced - right about half the time",
+    "fixtures": [
+     "P-orim-half"
+    ],
+    "note": "the 1-in-2 chance that the silenced player holds the answer is an opponent-model assumption"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher protection"
+   ],
+   "pilot": "held for the kill turn",
+   "fixtures": [
+    "P-orim-half"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swords to Plowshares": {
+  "oracle_hash": "073f07d0065775be",
+  "clauses": [
+   {
+    "text": "Exile target creature. Its controller gains life equal to its power.",
+    "status": "HANDLED",
+    "where": "core.interact / must_answer: exile an opponent threat; its controller gains life (power 3 assumed)",
+    "fixtures": [
+     "A-swords"
+    ],
+    "note": "opponent threats are abstract: power 3 assumed"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "interaction"
+   ],
+   "pilot": "held; spent on an opponent threat",
+   "fixtures": [
+    "A-swords"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Generous Gift": {
+  "oracle_hash": "7e5dd9b25f265fec",
+  "clauses": [
+   {
+    "text": "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token.",
+    "status": "HANDLED",
+    "where": "core.interact: destroy a threat; the opponent gets a 3/3 (one more blocker)",
+    "fixtures": [
+     "A-gift"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "interaction"
+   ],
+   "pilot": "held; spent on an opponent threat",
+   "fixtures": [
+    "A-gift"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Dispatch": {
+  "oracle_hash": "9fd60902230f8910",
+  "clauses": [
+   {
+    "text": "Tap target creature.",
+    "status": "HANDLED",
+    "where": "tap target creature: no lasting effect in the abstract model - used only with metalcraft",
+    "fixtures": [
+     "A-dispatch-needs-metalcraft"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Metalcraft — If you control three or more artifacts, exile that creature.",
+    "status": "HANDLED",
+    "where": "metalcraft exile: an answer only with 3+ artifacts",
+    "fixtures": [
+     "A-dispatch-needs-metalcraft"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "interaction"
+   ],
+   "pilot": "held; spent with metalcraft",
+   "fixtures": [
+    "A-dispatch-needs-metalcraft"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vanquish the Horde": {
+  "oracle_hash": "80b3dbfe1fea64f4",
+  "clauses": [
+   {
+    "text": "This spell costs {1} less to cast for each creature on the battlefield.",
+    "status": "HANDLED",
+    "where": "cost: {1} less per creature on the battlefield (ours + modelled blockers)",
+    "fixtures": [
+     "A-vanquish-cast"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Destroy all creatures.",
+    "status": "HANDLED",
+    "where": "destroy all creatures, ours too; indestructible survive",
+    "fixtures": [
+     "A-vanquish",
+     "A-vanquish-cast"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "reset"
+   ],
+   "pilot": "cast only when T'Challa is not out and the table has 2+ blockers",
+   "fixtures": [
+    "A-vanquish-cast"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ }
+}
