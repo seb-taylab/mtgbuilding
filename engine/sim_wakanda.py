@@ -21,6 +21,7 @@ CRE_TUT = ['Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer', 'S
 _EQ = {}
 GENJI_FIRST = os.environ.get('GENJI', '1') == '1'
 HASTE_FIRST = os.environ.get('HASTE', '0') == '1'   # 1: a summoning-sick carrier gets a haste Equipment before anything else
+SS_TARGET = os.environ.get('SSTARGET', 'carrier')   # carrier: Super State on T'Challa | other: on a second body
 WAIT = os.environ.get('WAIT', 'old')     # old: wait for T'Challa until tax 4 / turn 9 | mana: wait only if he can be recast now, else equip a backup body
 def eqinfo(n):
     """power, per-thing scaling, keywords, equip cost, auto-attach - printed table first, parsed from the text otherwise."""
@@ -67,7 +68,11 @@ class Wakanda(Base):
         a = g.enter(a_name, sick=False); g.aura[id(a)] = target; g.stats['aura_' + a_name] += 1
         if g.on('Sram, Senior Edificer') and False: pass
         return a
-    def aura_target(s, g): return s.carrier(g) or max([p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS], key=lambda p: s.power(g, p), default=None)
+    def aura_target(s, g):
+        if SS_TARGET == 'other':                                   # a second threat: Super State on the best non-commander body when there is one
+            o = max([p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS and p.name != g.cmd], key=lambda p: s.power(g, p), default=None)
+            if o: return o
+        return s.carrier(g) or max([p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS], key=lambda p: s.power(g, p), default=None)
     def attached(s, g, e): return g.att.get(id(e)) in g.bf
     def equips(s, g): return [p for p in g.bf if not p.token and is_eq(p.name)]
     def on_carrier(s, g, car): return [e for e in s.equips(g) if g.att.get(id(e)) is car and car in g.bf]
