@@ -413,6 +413,7 @@ class Game:
         """kind: 'wipe' (mass removal), 'target' (one-target removal), 'stop' (lethal answered).
         Returns 'all' (fully stopped), 'one' (single-target protection used on a wipe: only the commander survives) or False."""
         if s.shield_T == s.T and kind in ('stop', 'target'): s.stats['rebound_saved'] += 1; return 'all'    # Invisible Force Field's rebound copy this turn
+        if getattr(s, 'pod', None) and s.pod.v2 and s.pod.teferi() and kind in ('target', 'wipe'): s.stats['teferi_blocked'] += 1; return False   # Teferi, Time Raveler: sorcery speed only
         best = None
         for c in list(s.hand):
             t = s.text(c)
@@ -497,6 +498,7 @@ class Game:
             if s.dead(): return s.T
             if s.T > 1: s.draw(1)
             if hasattr(s.mod, 'draw_step_extra'): s.mod.draw_step_extra(s)
+            if s.pod and s.pod.v2: s.pod.our_main()
             s.mod.main(s)
             if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
             if s.dead(): return s.T
@@ -515,6 +517,9 @@ class Game:
             s.cleanup()
             s.pool_left = s.avail()
             s.opponents_turns()
+            if s.pod and s.pod.v2:
+                if s.mylife <= 0: s.stats['killed_by_pod'] += 1; s.stats['died_T_%d' % s.T] += 1; return 99
+                if s.dead(): s.stats['table_fell'] += 1; return s.T
         return 99
     def cleanup(s):
         """Cleanup step: discard down to the maximum hand size (7, minus 3 for each Inspired Idea-style card we cast; none with Reliquary Tower effects).
@@ -574,6 +579,7 @@ class Game:
     REMOVAL = re.compile(r'(destroy|exile) (up to (one|two|three) )?target (creature|artifact|artifacts|enchantment|permanent|nonland|planeswalker)|exile that creature|return target (creature|nonland permanent|permanent)[^.]*to its owner.s hand|counter target (spell|creature spell|noncreature spell|artifact)|deals? ([3-9]|x) damage to (any target|target creature)', re.I)
     def interact(s):
         """Spend leftover mana on an opponent's threat: each answer slows the fastest opponent by IVAL turns (capped)."""
+        if getattr(s, 'pod', None) and s.pod.v2: return     # v2: answers hit real pieces on their boards (pod.window)
         if not IVAL or s.prof['wipe'] == 0 or s.T < 3: return
         for p in s.bf:                                   # control engines already on the battlefield work every turn
             if p.token: continue
@@ -588,6 +594,18 @@ class Game:
             if f and s.rng.random() < IQ:
                 s.hand.remove(f); s.gy.append(f); s.pool_left -= int(card(f)['mv']); s.delay = min(CT, s.delay + IVAL); s.stats['flicker_answers'] += 1
         if s.idelay >= ICAP or s.delay >= CT or s.rng.random() > IQ: return
+        opts = s.answer_options()
+        if not opts: return
+        ctr, mv, c, free, pitch = min(opts)
+        s.hand.remove(c); s.gy.append(c)
+        if free and pitch and pitch in s.hand: s.hand.remove(pitch)
+        if not free: s.pool_left -= int(mv)
+        s.charge_pact(c)
+        if soft_miss(s.text(c), s.rng): s.stats['soft_miss'] += 1; return
+        s.answer_gift(c)
+        s.idelay += IVAL; s.delay = min(CT, s.delay + IVAL); s.stats['answers'] += 1
+    def answer_options(s):
+        """Instant removal we can cast right now: (is counter, mana value, card, free, pitch card)."""
         opts = []
         for c in s.hand:
             u = card(c); t = s.text(c)
@@ -609,15 +627,7 @@ class Game:
             ctr = bool(re.search(r'counter target', t, re.I))
             if ctr and sum(1 for x in s.hand if 'Instant' in card(x)['type'] and s.PROTECT.search(s.text(x))) < 2: continue   # keep the last counter as protection
             opts.append((ctr, u['mv'], c, free, pitch))
-        if not opts: return
-        ctr, mv, c, free, pitch = min(opts)
-        s.hand.remove(c); s.gy.append(c)
-        if free and pitch and pitch in s.hand: s.hand.remove(pitch)
-        if not free: s.pool_left -= int(mv)
-        s.charge_pact(c)
-        if soft_miss(s.text(c), s.rng): s.stats['soft_miss'] += 1; return
-        s.answer_gift(c)
-        s.idelay += IVAL; s.delay = min(CT, s.delay + IVAL); s.stats['answers'] += 1
+        return opts
     def answer_gift(s, c):
         """What our answer hands its target's controller (abstract target: an opponent's threat of power 3)."""
         t = s.text(c)
@@ -625,6 +635,15 @@ class Game:
         if re.search(r'controller creates a 3/3', t): s.extra_blockers += 1; s.stats['gift_body'] += 1
     def control_shot(s, c):
         """One-off control when a card resolves or enters: removal on a body, sorcery removal, edicts, one-sided sweeps."""
+        if getattr(s, 'pod', None) and s.pod.v2:              # v2: the card acts on the opponents' boards
+            t = s.text(c)
+            if re.search(r'(destroy|exile) all (creatures|nonland permanents)|all creatures get -', t, re.I): s.pod.our_wipe(c); return
+            m = re.search(r'each opponent sacrifices (a|an|one|two|three|\d+) (creature|creatures|nonland permanent)', t, re.I)
+            if m: s.pod.our_edict({'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3}.get(m.group(1).lower(), _int(m.group(1)))); return
+            perm = 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']
+            if perm and not re.search(r'when[^.]*enters[^.]*(destroy|exile|return)[^.]*target', t, re.I): return     # only an ETB removal clause acts on entering
+            if s.REMOVAL.search(t) and 'Instant' not in card(c)['type'] and not re.search(r'counter target', t, re.I): s.pod.answer(c); return
+            return
         if not IVAL or not s.prof['wipe'] or s.T < 3: return
         st, sg = ctl(c)[:2]
         if st: s.delay = min(CT, s.delay + IVAL * st); s.stats['body_answers'] += 1
@@ -701,7 +720,7 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
                 if c in g.hand and g.seenT.get(c, end) > end - 2: continue      # drawn on the last two turns: no real chance to play it yet
                 ST[('held:' if c in g.hand else 'out:') + c] += 1
         dt = round(g.delay, 1); gd = tuple(round(x, 1) for x in g.gd)
-        w = _pwin(max(t, FLOOR), dt, gd) if t < 99 else 0.0
+        w = (1.0 if t < 99 else 0.0) if (g.pod and g.pod.v2) else (_pwin(max(t, FLOOR), dt, gd) if t < 99 else 0.0)   # v2: we won if we eliminated the table before they eliminated us
         pw += w; G.append((t, w, g.stats.get('mull', 0), g.stats.get('open_lands', 0), dt, gd))
     R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1); R.games = G
     return R, {k: v / N for k, v in ST.items()}

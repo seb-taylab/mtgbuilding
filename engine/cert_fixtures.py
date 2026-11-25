@@ -841,3 +841,46 @@ def _():   # A0.W secondary route, T'Challa unavailable: Kaldra Germ + Super Sta
 def _():   # same board on turn 6 from seat 2: nobody may be eliminated yet - the hit is held back
     g = W(T=6); g.seat = 2; g.tax = 99; M().resolve(g, 'Kaldra Compleat'); M().resolve(g, 'Super State')
     car = M().carrier(g); g.life = [14, 14, 14]; M().one_combat(g, car, True); return len(g.alive()) == 3
+# ------------------------------------------------------------------ pod model v2: opponents' threat boards (owner, 26 Nov: removal and wipes are control)
+def PV(T=7, seat=4):
+    g = PG(T=T); g.seat = seat
+    for o in g.pod.opp: o.hand = []; o.lib = []; o.bf.clear(); o.tok = 0; o.sick_tok = 0; o.cmd_on = False; o.tax = 0; o.lands = 0; o.spent = 0
+    return g
+@fx('V2-krenko-doubles')
+def _():   # Krenko, Mob Boss: {T}: create X 1/1 Goblins, X = Goblins you control (3 tokens + Krenko = 4 new)
+    g = PV(); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 3; k.engines(); return k.tok == 7
+@fx('V2-swords-krenko')
+def _():   # our instant Swords exiles Krenko before he activates: commander off the table, recast costs 2 more
+    g = PV(); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 3; g.hand = ['Swords to Plowshares']; g.pool_left = 1
+    g.pod.window(k); k.engines(); return not k.cmd_on and k.tax == 2 and k.tok == 3 and 'Swords to Plowshares' in g.gy
+@fx('V2-vanquish-wipes-goblins')
+def _():   # Vanquish the Horde: destroy all creatures - the Goblin army too (Purphoros, indestructible, stays)
+    g = PV(); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 9; k.bf['Purphoros, God of the Forge'] = 1; k.bf['Goblin King'] = 1
+    M().resolve(g, 'Vanquish the Horde'); return k.tok == 0 and not k.cmd_on and k.bf['Goblin King'] == 0 and k.bf['Purphoros, God of the Forge'] == 1
+@fx('V2-vigor-two-enchantments')
+def _():   # Force of Vigor: destroy up to two target artifacts and/or enchantments - Coat of Arms and Impact Tremors
+    g = PV(); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 8; k.bf['Coat of Arms'] = 1; k.bf['Impact Tremors'] = 1
+    g.pod.answer('Force of Vigor'); return k.bf['Coat of Arms'] == 0 and k.bf['Impact Tremors'] == 0 and k.cmd_on
+@fx('V2-swords-cannot-hit-purphoros')
+def _():   # Purphoros is not a creature (devotion < 5) and is indestructible: Swords has no legal target there; Generous Gift destroys... nothing (indestructible) - only exile works
+    g = PV(); k = g.pod.opp[0]; k.bf['Purphoros, God of the Forge'] = 1
+    a = g.pod.answer('Swords to Plowshares'); b = g.pod.answer('Generous Gift'); return not a and not b and k.bf['Purphoros, God of the Forge'] == 1
+@fx('V2-seph-loop-needs-altar')
+def _():   # Gravecrawler + Phyrexian Altar + another Zombie + a drainer = the table drained out; destroy the Altar and the loop is gone
+    g = PV(); s = g.pod.opp[1]; s.bf.update({'Gravecrawler': 1, 'Phyrexian Altar': 1, 'Gray Merchant of Asphodel': 1, 'Zulaport Cutthroat': 1})
+    a = s.loop(); g.pod.answer('Force of Vigor'); return a and not s.loop() and s.bf['Phyrexian Altar'] == 0
+@fx('V2-death-drains')
+def _():   # Zulaport Cutthroat: each opponent loses 1 per creature of theirs dying - a wipe of 4 of their creatures costs us 4
+    g = PV(); s = g.pod.opp[1]; s.bf['Zulaport Cutthroat'] = 1; s.tok = 3; life = g.mylife; s.wipe_creatures(); return g.mylife == life - 4
+@fx('V2-teferi-sorcery-speed')
+def _():   # Teferi, Time Raveler: we may cast spells only at sorcery speed - no instant answer on their turn, no instant protection
+    g = PV(); y = g.pod.opp[2]; y.bf['Teferi, Time Raveler'] = 1; k = g.pod.opp[0]; k.cmd_on = True; k.tok = 5
+    g.hand = ['Swords to Plowshares', 'Flare of Fortitude']; g.pool_left = 5; g.pod.window(k)
+    return k.cmd_on and 'Swords to Plowshares' in g.hand and g.try_protect('target') is False
+@fx('V2-floor-holds-damage')
+def _():   # nobody is eliminated before every player has had turn 6: from seat 2 on turn 6, a lethal swing leaves us at 1
+    g = PV(T=6, seat=2); k = g.pod.opp[0]; g.mylife = 5; k.hit_us(30); a = g.mylife == 1
+    g2 = PV(T=7, seat=1); g2.mylife = 5; g2.pod.opp[0].hit_us(30); return a and g2.mylife <= 0
+@fx('V2-threshold')
+def _():   # a lone 1/1 token is not worth a Swords: the pilot keeps it
+    g = PV(); k = g.pod.opp[0]; k.tok = 1; g.hand = ['Swords to Plowshares']; g.pool_left = 1; g.pod.window(k); return 'Swords to Plowshares' in g.hand

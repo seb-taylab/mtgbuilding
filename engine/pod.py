@@ -15,6 +15,8 @@ Politics: when the table focuses us (mode arch) every answer comes at us; otherw
 POD=0 restores the old model."""
 import os, re, random
 from core import card
+def threats_is_cre(c):
+    import threats; return threats.is_cre(c)
 FOCUS_POD = float(os.environ.get('FOCUSPOD', '0.4'))
 # name: (opponent, kind, params, mana value, speed, colours)
 K, S, Y = 0, 1, 2
@@ -58,6 +60,10 @@ class Pod:
         s.lib = [s.lib[k][7:] for k in range(3)]
         s.engines = [[], [], []]
         s.arch = (g.mode == 'arch')
+        import threats; s.v2 = threats.POD2; s.opp = None
+        if s.v2:
+            inter = [set(n.split('#')[0] for n, v in CARDS.items() if v[0] == k) for k in range(3)]
+            s.opp = [E(s, k, inter[k]) for k, E in enumerate(threats.ENGINES)]
     # ---------------------------------------------------------------- helpers
     def at_us(s):
         """Is this answer pointed at us? The table goes after the biggest threat; when it focuses us, always."""
@@ -73,7 +79,10 @@ class Pod:
             c = s.lib[k].pop(0)
             if c: s.hand[k].append(c)
     def mana(s): return s.g.T + 1                                     # their lands this round (they ramp a little)
-    def spend(s, k, c): s.hand[k].remove(c); s.g.stats['pod_' + c.split('#')[0]] += 1
+    def spend(s, k, c):
+        s.hand[k].remove(c); s.g.stats['pod_' + c.split('#')[0]] += 1
+        if s.opp: s.opp[k].spent += CARDS[c][3]                     # the answer's mana is not there for their threats
+        if s.opp and k == Y: s.opp[Y].trigger(c.split('#')[0])        # Y'shtola: their answers of mana value 3+ ping us too
     def kws(s, p): return s.g.mod.kws(s.g, p) if hasattr(s.g.mod, 'kws') else set()
     def indestructible(s, p): return 'indestructible' in p.tags or 'indestructible' in s.kws(p)
     def shielded(s, p, cols):
@@ -179,11 +188,16 @@ class Pod:
         keep = []
         if r == 'one':
             wk = getattr(g.mod, 'wipe_keep', None); keep = wk(g, g.protect_n) if wk else []
-        for p in [p for p in g.bf if g.is_cre_perm(p) and p not in keep and not (how == 'destroy' and s.indestructible(p))]:
+        dead = [p for p in g.bf if g.is_cre_perm(p) and p not in keep and not (how == 'destroy' and s.indestructible(p))]
+        for p in dead:
             g.leave(p)
             if p.name == g.cmd: g.stats['cmd_removed'] += 1
         if hasattr(g.mod, 'after_wipe'): g.mod.after_wipe(g)
         g.stats['wiped'] += 1
+        if s.opp:                                                      # a wipe is symmetric: the opponents' creatures die too (Sephiroth drains for every death)
+            for o in s.opp:
+                if not o.dead: o.wipe_creatures(survive=('Purphoros, God of the Forge',) if how == 'destroy' else ())
+            s.opp[S].died(len(dead), own=False)
     def art_wipe(s, ench=False):
         g = s.g
         r = s.respond('destroy', 'RW', 'wipe')
@@ -201,6 +215,10 @@ class Pod:
         """After our turn: each opponent draws, engines work, and at most one sorcery-speed answer each."""
         g = s.g
         for k in range(3):
+            if s.opp:
+                if g.life[k] <= 0: s.opp[k].dead = True; continue
+                s.opp[k].step()
+                if g.mylife <= 0: return
             s.draw(k)
             for e in s.engines[k]:
                 if e == 'engine_art' and s.at_us(): s.kill_noncreature(k, 'Goblin Trashmaster', 'R', art_only=True)
@@ -217,6 +235,7 @@ class Pod:
                 if kind == 'wipe':
                     big = s.threat() and g.count(g.is_cre_perm) >= 1
                     if big and (s.arch or s.rng.random() < 0.5): s.spend(k, c); s.wipe(prm['how']); break
+                    if s.opp and s.board_big(k) and s.rng.random() < 0.7: s.spend(k, c); s.wipe(prm['how']); g.stats['pod_wipe_for_table'] += 1; break
                 if kind == 'nova':
                     if s.threat() and (s.arch or s.rng.random() < 0.5):
                         s.spend(k, c)
@@ -232,6 +251,97 @@ class Pod:
                     if prm.get('nonland') and s.best_noncreature() is not None and not s.threat():
                         s.spend(k, c); s.kill_noncreature(k, c, cols); break
                     if s.threat(): s.spend(k, c); s.kill_creature(k, c, prm, cols); break
+                if kind == 'kill' and s.opp and s.cross(k, c, prm): break
+        if s.opp:                                                      # held instants: the opponents also answer each other's engines
+            for k in range(3):
+                if g.life[k] <= 0: continue
+                for c in [c for c in s.hand[k] if CARDS[c][4] == 'i' and CARDS[c][1] == 'kill' and CARDS[c][3] <= s.mana()]:
+                    if s.rng.random() < 0.5 and s.cross(k, c, CARDS[c][2]): break
+    # ---------------------------------------------------------------- v2: our answers against their boards
+    THR = float(os.environ.get('ANSTHR', '4'))
+    def teferi(s): return bool(s.opp) and s.opp[Y].on('Teferi, Time Raveler') and s.g.life[Y] > 0
+    def best_threat(s, kinds):
+        """The most dangerous public piece our answer can hit: (score, opp, piece) or None."""
+        best = None
+        for o in s.opp:
+            if o.dead or s.g.life[o.k] <= 0: continue
+            for sc, n, ks in o.threats():
+                if not (set(ks) & kinds): continue
+                if n == 'Purphoros, God of the Forge' and not s._exile: continue        # indestructible: only exile / bounce / sacrifice
+                if best is None or sc > best[0]: best = (sc, o, n)
+        return best
+    _exile = False
+    def answer(s, c, free=False, pitch=None, speed='i'):
+        """Cast our removal c at the best target it can hit (pays nothing here - the caller paid). True if a target was hit."""
+        import threats
+        g = s.g; t = g.text(c); kinds = threats.kinds_of(t)
+        s._exile = bool(re.search(r'\bexile|return [^.]*owner.s hand|put [^.]*library|sacrifices', t, re.I))
+        b = s.best_threat(kinds)
+        if not b: return False
+        sc, o, n = b; o.remove(n, exile=s._exile); g.stats['ans_hit'] += 1; g.stats['ans_hit_' + 'KSY'[o.k]] += 1
+        if re.search(r'up to two target', t, re.I):                     # Force of Vigor: a second target
+            b = s.best_threat(kinds)
+            if b: b[1].remove(b[2], exile=s._exile); g.stats['ans_hit'] += 1
+        return True
+    def window(s, o):
+        """Our instant-speed answers during an opponent's turn (after they cast, before their engines run)."""
+        g = s.g
+        if s.teferi() or g.T < 2: return
+        import threats
+        for _ in range(2):
+            opts = g.answer_options()
+            if not opts: return
+            ranked = []
+            for ctr, mv, c, free, pitch in opts:
+                b = s.best_threat(threats.kinds_of(g.text(c)))
+                if b and (b[0] >= s.THR or (b[0] >= s.THR * 0.6 and len(opts) >= 2)): ranked.append((-b[0], mv, c, free, pitch))
+            if not ranked: return
+            _, mv, c, free, pitch = min(ranked)
+            g.hand.remove(c); g.gy.append(c)
+            if free and pitch and pitch in g.hand: g.hand.remove(pitch)
+            if not free: g.pool_left -= int(mv)
+            g.charge_pact(c); g.answer_gift(c)
+            s.answer(c); g.stats['answers'] += 1
+    def our_main(s):
+        """Our main phase: sorcery-speed removal at a big enough threat."""
+        g = s.g
+        import threats
+        for c in [c for c in g.hand if 'Sorcery' in card(c)['type'] and g.REMOVAL.search(g.text(c)) and not re.search(r'you control', g.text(c)[:60])]:
+            b = s.best_threat(threats.kinds_of(g.text(c)))
+            if b and b[0] >= s.THR and g.can_pay(card(c)['cost']):
+                g.pay(card(c)['cost']); g.hand.remove(c); g.gy.append(c); s.answer(c); g.stats['answers'] += 1
+    def our_wipe(s, c):
+        """Our creature wipe also hits every opponent's board."""
+        for o in s.opp:
+            if not o.dead: o.wipe_creatures(survive=('Purphoros, God of the Forge',) if 'destroy' in s.g.text(c).lower() else ())
+        s.g.stats['our_wipe_hits'] += 1
+    def board_big(s, k):
+        """Another opponent's board is out of hand (a Goblin army, a drain engine): worth a symmetric wipe."""
+        for o in s.opp:
+            if o.k == k or o.dead: continue
+            if o.creatures() >= 8 or (o.k == K and o.cmd_on and o.creatures() >= 5): return True
+        return False
+    def cross(s, k, c, prm):
+        """Opponent k points a removal spell at another opponent's most dangerous piece (it still triggers Y'shtola if hers)."""
+        kinds = {'creature'} if not prm.get('nonland') else {'creature', 'artifact', 'enchantment', 'planeswalker'}
+        best = None
+        for o in s.opp:
+            if o.k == k or o.dead or s.g.life[o.k] <= 0: continue
+            for sc, n, ks in o.threats():
+                if set(ks) & kinds and not (n == 'Purphoros, God of the Forge' and prm.get('how') != 'exile') and (best is None or sc > best[0]): best = (sc, o, n)
+        if not best or best[0] < s.THR: return False
+        s.spend(k, c); best[1].remove(best[2]); s.g.stats['pod_cross_' + 'KSY'[k] + 'KSY'[best[1].k]] += 1
+        return True
+    def our_edict(s, n):
+        """Each opponent sacrifices n creatures: they give up tokens first, then the least valuable piece, the commander last."""
+        for o in s.opp:
+            if o.dead: continue
+            for _ in range(n):
+                if o.tok > 0: o.remove('token'); continue
+                cre = [(o.KEY.get(c, 0), c) for c, q in o.bf.items() if q > 0 and threats_is_cre(c)]
+                if cre: o.remove(min(cre)[1]); continue
+                if o.cmd_on: o.remove(o.CMD)
+        s.g.stats['our_edict'] += 1
     def combat_window(s, lead):
         """Our attack: each opponent may answer the attacker with a held instant (their best threat-answer)."""
         g = s.g

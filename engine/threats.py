@@ -1,0 +1,356 @@
+"""Opponent threat boards (pod model v2) - owner request 26 Nov: our removal, wipes and artifact/enchantment removal must count as control.
+
+Each opponent (Krenko, Mob Boss / Sephiroth, Fabled SOLDIER / Y'shtola, Night's Blessed) plays the NON-interaction part of its real Forge B3 list
+(/root/.forge/decks/commander/B3_*.dck) on a public board of named permanents. Their damage to us (and to each other) comes from that board, so
+answering a piece changes what happens next:
+  Krenko    - Krenko doubles the Goblins each activation (haste: Greaves, Boots, Warchief, Chieftain, Rising of the Day, Howlsquad, Elixir;
+              Thousand-Year Elixir untaps him once); Impact Tremors 1 / Purphoros 2 / General Kreat 1 to each opponent per creature entering;
+              anthems (Goblin King, Chieftain, Bandit Lord, Coat of Arms, Shared Animosity, Quest) for the attack; Goblin Bombardment /
+              Pashalik Mons / Boggart Shenanigans turn deaths into damage; Kiki-Jiki copies the best token maker every turn.
+  Sephiroth - every creature death drains (Sephiroth / emblem / Blood Artist: one target; Zulaport, Bastion, Marionette, Syr Konrad: each
+              opponent; Drivnod doubles); sac outlets turn fodder (Bitterblossom, Jadar, Ophiomancer, Dreadhorde, Endrek, recursion) into
+              drain; 3-card loops end the game: Gravecrawler + Phyrexian Altar + another Zombie (+ any drainer), Reassembling Skeleton +
+              Ashnod's Altar + Pitiless Plunderer (+ any drainer); Gray Merchant burst; Bolas's Citadel.
+  Y'shtola  - every noncreature spell of mana value 3+ (their answers too) = 2 damage to each opponent; Bolas's Citadel adds spells;
+              Exsanguinate finisher; Teferi, Time Raveler: we can only act at sorcery speed (no instant protection or answers).
+Our answers (threats.answer_*) hit the most dangerous public piece their text can target. Commander removed: recast later with +2 tax.
+Pod win becomes 'we eliminate the table before we are eliminated' (no fixed death clock). POD2=0 restores the old clock.
+Limits (stated, not hidden): Propaganda / Ghostly Prison attack tax not modelled; opponents' own targeting between each other is a split rule;
+their blocks against us stay the abstract blocker count.
+"""
+import os, re, random, collections
+from core import card, FLOOR, POLICY
+
+POD2 = os.environ.get('POD2', '1') == '1'
+XDMG = os.environ.get('XDMG', '1') == '1'          # 1: opponents' damage also hits the other opponents (they fight each other too)
+SHIFT = float(os.environ.get('DSHIFT', '0'))       # world: the pod develops one turn faster (-1) / slower (+1)
+ANSW = float(os.environ.get('IVAL', '0.4')) / 0.4  # world: answers worth less / more - chance a removed piece is NOT replaced right away (1 = never replaced)
+MUSTP = float(os.environ.get('MUSTP', '0.35')) / 0.35   # world: more / fewer must-answer threats - how hard the opponents dig for their engines
+ATK_ARCH, ATK_THREAT, ATK_BASE = (float(x) for x in os.environ.get('ATKUS', '0.6,0.5,0.25').split(','))   # chance an attack is pointed at us
+DECKS = '/root/.forge/decks/commander/'
+LISTS = ['B3_krenko_mob_boss', 'B3_sephiroth_fabled_soldier', 'B3_yshtola_nights_blessed']
+ROCK = {'Sol Ring': 2, 'Arcane Signet': 1, 'Ruby Medallion': 1, 'Jet Medallion': 1, 'Fellwar Stone': 1, 'Talisman of Dominance': 1, 'Talisman of Hierarchy': 1,
+        'Talisman of Progress': 1, 'Thought Vessel': 1, 'Bontu\'s Monument': 1, 'Relic of Legends': 1, 'Patriar\'s Seal': 1, 'Skirk Prospector': 0,
+        'Crypt Ghast': 2, 'Archaeomancer\'s Map': 0, 'Decanter of Endless Water': 1, 'Bender\'s Waterskin': 1, 'Black Market Connections': 1}
+_LIST = {}
+def deck_list(i):
+    if i not in _LIST:
+        out = []
+        for line in open(DECKS + LISTS[i] + '.dck'):
+            m = re.match(r'(\d+) (.+)', line.strip())
+            if m: out += [m.group(2)] * int(m.group(1))
+        _LIST[i] = out
+    return _LIST[i]
+def is_land(n): return n != '_answer' and 'Land' in card(n)['type']
+def is_cre(n): return 'Creature' in card(n)['type'] and n != 'Purphoros, God of the Forge'
+
+class Opp:
+    """One opponent's threat board. bf: Counter of named non-token permanents; tok: creature tokens."""
+    CMD = None; KEY = {}; FODDER = ()
+    def __init__(s, pod, k, interaction):
+        s.pod, s.g, s.k = pod, pod.g, k; s.rng = random.Random(pod.rng.random())
+        lst = [c if c not in interaction else '_answer' for c in deck_list(k) if c != s.CMD]     # answer slots are drawn from pod.py's own library: here they are blanks
+        s.lib = list(lst); s.rng.shuffle(s.lib)
+        s.hand = s.lib[:7]; s.lib = s.lib[7:]
+        s.lands = 0; s.bf = collections.Counter(); s.tok = 0; s.sick_tok = 0; s.cmd_on = False; s.cmd_sick = False; s.tax = 0
+        s.dead = False; s.life_gain = 0; s.replace_q = []; s.spent = 0
+        if SHIFT < 0: s.lands += 1                      # fast pod: an extra land up front
+        s.skip_drop = SHIFT > 0                         # slow pod: one missed land drop
+    # ------------------------------------------------------------ helpers
+    def on(s, n): return s.bf[n] > 0
+    def mana(s): return s.lands + sum(ROCK.get(n, 0) * q for n, q in s.bf.items()) + getattr(s, 'treasure', 0)
+    def creatures(s): return sum(q for n, q in s.bf.items() if is_cre(n)) + s.tok + (1 if s.cmd_on else 0)
+    def draw(s, n=1):
+        for _ in range(n):
+            if s.lib: s.hand.append(s.lib.pop(0))
+    def land_drop(s):
+        if s.skip_drop and s.g.T == 3: s.skip_drop = False; return
+        l = next((c for c in s.hand if is_land(c)), None)
+        if l: s.hand.remove(l); s.lands += 1
+    def cmd_cost(s): return int(card(s.CMD)['mv']) + s.tax
+    def cast_order(s, c):
+        """Cheaper ramp first, then the key pieces, then the rest by mana value (biggest that fits)."""
+        if c in ROCK and ROCK[c]: return (0, card(c)['mv'])
+        return (1, -s.KEY.get(c, 0), -card(c)['mv'])
+    def develop(s):
+        """Main phase: land, commander, then spells that fit (one pass, biggest key first). Returns the cast cards."""
+        s.land_drop(); m = s.mana() - s.spent - s.hold(); cast = []; s.spent = 0
+        if s.replace_q and s.rng.random() < 0.5:                     # a removed piece comes back (tutor / recursion / redundancy)
+            n = s.replace_q.pop(0)
+            if n in s.lib: s.lib.remove(n); s.hand.append(n)
+        if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd():
+            m -= s.cmd_cost(); s.cmd_on = True; s.cmd_sick = True; cast.append(s.CMD); s.enters(s.CMD)
+        for c in sorted([c for c in s.hand if c != '_answer' and not is_land(c)], key=s.cast_order):
+            mv = int(card(c)['mv'])
+            if mv > m or c not in s.hand: continue
+            s.hand.remove(c); m -= mv; cast.append(c); s.resolve(c)
+        return cast
+    def want_cmd(s): return True
+    def hold(s):
+        """Mana kept open for instant answers still in pod.py's hand for this opponent."""
+        h = [v[3] for c in s.pod.hand[s.k] for v in [s.pod_cards()[c]] if v[4] == 'i']
+        return min(h) if h else 0
+    def pod_cards(s):
+        import pod; return pod.CARDS
+    def resolve(s, c):
+        ty = card(c)['type']
+        if 'Instant' in ty or 'Sorcery' in ty: s.spell(c); return
+        s.bf[c] += 1
+        if is_cre(c): s.enters(c)
+    def spell(s, c): pass
+    def enters(s, c, n=1): pass
+    # ------------------------------------------------------------ damage
+    def hit_us(s, n, each=False):
+        """n damage / life loss to us. Before every player has had turn FLOOR nobody may be eliminated: hold at 1."""
+        g = s.g
+        if n <= 0: return
+        if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)): n = min(n, max(0, g.mylife - 1))
+        g.mylife -= n; g.stats['opp_dmg_' + 'KSY'[s.k]] += n
+    def hit_others(s, n):
+        """The same damage to the other two opponents (each-opponent effects, or an attack pointed elsewhere)."""
+        if not XDMG or n <= 0: return
+        g = s.g
+        for j in range(3):
+            if j == s.k or g.life[j] <= 0: continue
+            if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)): g.life[j] = max(1, g.life[j] - n)
+            else: g.life[j] -= n
+    def each(s, n):
+        """'Each opponent' damage / life loss: us and the two others."""
+        s.hit_us(n, True); s.hit_others(n)
+    def target(s, n):
+        """Damage to one target opponent: us when the table points at us, else one of the others."""
+        if s.pod.at_us(): s.hit_us(n)
+        else: s.hit_others_one(n)
+    def hit_others_one(s, n):
+        if not XDMG: return
+        g = s.g; al = [j for j in range(3) if j != s.k and g.life[j] > 0]
+        if not al: return
+        j = max(al, key=lambda j: g.life[j])
+        g.life[j] = max(1, g.life[j] - n) if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)) else g.life[j] - n
+    def atk_us(s):
+        """Is this turn's attack pointed at us? Focus mode 0.6 (they still swing at whoever they can kill); otherwise 0.5 once we are the biggest threat, else about our share (1 in 4)."""
+        p = ATK_ARCH if s.pod.arch else (ATK_THREAT if s.pod.threat() else ATK_BASE)
+        return s.rng.random() < p
+    def gain(s, n):
+        if n > 0: s.g.life[s.k] += n
+    # ------------------------------------------------------------ our answers land here
+    def remove(s, n, exile=False):
+        """One of our answers removes piece n (or the commander)."""
+        g = s.g
+        if n == s.CMD:
+            if not s.cmd_on: return False
+            s.cmd_on = False; s.tax += 2; g.stats['ans_cmd_' + 'KSY'[s.k]] += 1; s.died(1, own=True); return True
+        if n == 'token':
+            if s.tok <= 0: return False
+            s.tok -= 1; s.died(1, own=True); return True
+        if not s.on(n): return False
+        s.bf[n] -= 1; g.stats['ans_' + n] += 1
+        if is_cre(n): s.died(1, own=True)
+        if s.rng.random() > min(1.0, ANSW): s.hand.append(n)             # 'answers worth less': a copy / tutor puts it straight back
+        elif s.rng.random() < 0.25 * MUSTP: s.replace_q.append(n)        # it may come back later
+        return True
+    def wipe_creatures(s, survive=()):
+        g = s.g; n = s.tok + (1 if s.cmd_on else 0) + sum(q for c, q in s.bf.items() if is_cre(c) and c not in survive)
+        s.died(n, own=True)                                          # dies-triggers see everything that died at the same time (Zulaport, Sephiroth, Blood Artist included)
+        s.tok = 0; s.sick_tok = 0
+        if s.cmd_on: s.cmd_on = False; s.tax += 2
+        for c in [c for c in s.bf if is_cre(c) and c not in survive]: s.bf[c] = 0
+        g.stats['opp_wiped_' + 'KSY'[s.k]] += 1
+    def died(s, n, own=True): pass
+    def threats(s):
+        """[(score, piece name or CMD or 'token', kinds that can hit it)] - kinds: creature, artifact, enchantment, planeswalker."""
+        out = []
+        if s.cmd_on: out.append((s.cmd_score(), s.CMD, ('creature',)))
+        for n, q in s.bf.items():
+            if q <= 0 or n not in s.KEY: continue
+            ty = card(n)['type']; kinds = tuple(k for k in ('creature', 'artifact', 'enchantment', 'planeswalker') if k.capitalize() in ty)
+            if n == 'Purphoros, God of the Forge': kinds = ('enchantment',)
+            out.append((s.KEY[n] * s.live(n), n, kinds))
+        return out
+    def live(s, n): return 1.0
+    def cmd_score(s): return 6.0
+    def step(s):
+        """Their whole turn. Called once per round after our turn."""
+        if s.dead: return
+        s.draw(1); s.sick_tok = 0; s.cmd_sick = False
+        cast = s.develop()
+        s.pod.window(s)                                  # our instant-speed answers before their engines run (summoning-sick threats die first)
+        s.engines()
+    def engines(s): pass
+
+# ===================================================================== Krenko
+HASTE_K = ('Lightning Greaves', 'Swiftfoot Boots', 'Goblin Warchief', 'Goblin Chieftain', 'Rising of the Day', 'Howlsquad Heavy', 'Thousand-Year Elixir')
+TOKENS_K = {'Siege-Gang Commander': 3, 'Mogg War Marshal': 1, 'Goblin Instigator': 1, 'Dragon Fodder': 2, 'Hordeling Outburst': 3, "Krenko's Command": 2,
+            'Muxus, Goblin Grandee': 2, 'Goblin War Strike': 0}
+class Krenko(Opp):
+    CMD = 'Krenko, Mob Boss'
+    KEY = {'Purphoros, God of the Forge': 7, 'Impact Tremors': 5, 'Coat of Arms': 6, 'Thousand-Year Elixir': 4, 'Kiki-Jiki, Mirror Breaker': 5,
+           'Krenko, Tin Street Kingpin': 5, 'Goblin Bombardment': 4, 'Shared Animosity': 3, 'General Kreat, the Boltbringer': 4, 'Pashalik Mons': 2,
+           'Lightning Greaves': 3, 'Swiftfoot Boots': 3, 'Goblin Warchief': 2, 'Goblin Chieftain': 3, 'Goblin King': 3, 'Hobgoblin Bandit Lord': 3,
+           'Legion Warboss': 2, 'Howlsquad Heavy': 3, 'Siege-Gang Commander': 2, 'Boggart Shenanigans': 2, 'Quest for the Goblin Lord': 2,
+           'Rising of the Day': 3, 'Skullclamp': 2, 'Battle Hymn': 1, 'Muxus, Goblin Grandee': 2}
+    def goblins(s): return s.tok + (1 if s.cmd_on else 0) + sum(q for n, q in s.bf.items() if 'Goblin' in card(n)['type'] and is_cre(n))
+    def haste(s): return any(s.on(n) for n in HASTE_K)
+    def live(s, n):
+        if n in ('Coat of Arms', 'Shared Animosity', 'Goblin Bombardment'): return min(3.0, 0.5 + s.goblins() / 6)
+        if n in ('Impact Tremors', 'Purphoros, God of the Forge', 'General Kreat, the Boltbringer'): return 1.5 if s.cmd_on else 1.0
+        return 1.0
+    def cmd_score(s): return 8.0 + min(6.0, s.goblins() / 3)
+    def enters(s, c, n=1):
+        per = (1 if s.on('Impact Tremors') else 0) * s.bf['Impact Tremors'] + 2 * s.bf['Purphoros, God of the Forge'] + s.bf['General Kreat, the Boltbringer']
+        if per: s.each(per * n); s.g.stats['k_etb_dmg'] += per * n
+        if c in TOKENS_K and c != 'token': s.tok += TOKENS_K[c]; s.sick_tok += TOKENS_K[c]; s.enters('token', TOKENS_K[c])
+        if c == 'token' and s.on('Quest for the Goblin Lord'): s.quest = getattr(s, 'quest', 0) + n
+    def spell(s, c):
+        if c in TOKENS_K: s.tok += TOKENS_K[c]; s.sick_tok += TOKENS_K[c]; s.enters('token', TOKENS_K[c])
+    def make(s, n):
+        n = int(n)
+        if n <= 0: return
+        s.tok += n; s.sick_tok += n; s.enters('token', n)
+    def died(s, n, own=True):
+        if not own or n <= 0: return
+        d = s.bf['Pashalik Mons'] + s.bf['Boggart Shenanigans']
+        if d: s.target(d * n)
+    def engines(s):
+        g = s.g; m = max(0, s.mana() - 2)
+        # combat-step token makers
+        s.make(s.bf['Legion Warboss'] + s.bf['Howlsquad Heavy'])
+        if s.on('Kiki-Jiki, Mirror Breaker') and s.on('Siege-Gang Commander'): s.make(4)            # a hasty Siege-Gang copy: itself + 3 tokens
+        elif s.on('Kiki-Jiki, Mirror Breaker'): s.make(1)
+        # Krenko activations
+        if s.cmd_on and (not s.cmd_sick or s.haste()):
+            acts = 1 + (1 if s.on('Thousand-Year Elixir') and m >= 1 else 0)
+            for _ in range(acts): s.make(s.goblins()); s.g.stats['krenko_acts'] += 1
+        # attack: last turn's Goblins (+ haste)
+        atk = s.goblins() - (0 if s.haste() else s.sick_tok) - (1 if s.cmd_on else 0)
+        if s.on('Krenko, Tin Street Kingpin'):
+            s.kp = getattr(s, 'kp', 1) + 1; s.make(s.kp); atk += s.kp if s.haste() else 0
+        if s.on('General Kreat, the Boltbringer') and atk > 0: s.make(1); atk += 1
+        if atk > 0 and g.T >= 3:
+            pw = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (2 if getattr(s, 'quest', 0) >= 5 else 0)
+            if s.on('Coat of Arms'): pw += max(0, s.goblins() - 1)
+            if s.on('Shared Animosity'): pw += max(0, atk - 1)
+            if s.atk_us():
+                blk = sum(1 for p in g.bf if g.is_cre_perm(p) and not p.tapped)
+                through = max(0, atk - blk)
+                for p in sorted([p for p in g.bf if g.is_cre_perm(p) and not p.tapped], key=lambda p: g.mod.power(g, p) if hasattr(g.mod, 'power') else p.p)[:min(blk, atk)]:
+                    if pw >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd: g.leave(p); g.stats['goblin_blocked_dead'] += 1
+                s.hit_us(through * pw); g.stats['k_combat_us'] += through * pw
+            else:
+                s.hit_others_one(max(0, atk - 3) * pw)                  # the other players chump with ~3 bodies
+        # Goblin Bombardment: sacrifice the team if that finishes us
+        if s.on('Goblin Bombardment') and s.goblins() >= g.mylife and s.pod.at_us(): s.hit_us(s.goblins()); s.tok = 0; g.stats['k_bomb'] += 1
+        if s.on('Hobgoblin Bandit Lord') and s.pod.at_us(): s.hit_us(min(8, s.sick_tok))
+
+# ===================================================================== Sephiroth
+DRAIN_EACH = ('Zulaport Cutthroat', 'Bastion of Remembrance', 'Marionette Apprentice', 'Syr Konrad, the Grim')
+OUTLET_S = ('Viscera Seer', 'Carrion Feeder', "Ashnod's Altar", 'Phyrexian Altar', 'Yawgmoth, Thran Physician', 'Warren Soultrader', 'Ayara, First of Locthwain')
+FOD_S = {'Bitterblossom': 1, 'Bitterbloom Bearer': 1, 'Dreadhorde Invasion': 1, 'Ophiomancer': 1, 'Jadar, Ghoulcaller of Nephalia': 1}
+RECUR_S = ('Bloodghast', 'Gravecrawler', 'Reassembling Skeleton', 'Nether Traitor', 'Nine-Lives Familiar', 'Forsaken Miner')
+ZOMBIE_S = ('Gravecrawler', 'Gray Merchant of Asphodel', 'Jadar, Ghoulcaller of Nephalia', 'Dreadhorde Invasion')   # Jadar / Dreadhorde make Zombie tokens
+class Sephiroth(Opp):
+    CMD = 'Sephiroth, Fabled SOLDIER'
+    KEY = {'Phyrexian Altar': 6, "Ashnod's Altar": 4, 'Zulaport Cutthroat': 4, 'Bastion of Remembrance': 4, 'Syr Konrad, the Grim': 5, 'Blood Artist': 3,
+           'Drivnod, Carnage Dominus': 5, 'Yawgmoth, Thran Physician': 5, 'Gravecrawler': 3, 'Pitiless Plunderer': 4, 'Reassembling Skeleton': 2,
+           'Marionette Apprentice': 3, 'Bitterblossom': 3, "Bolas's Citadel": 5, 'Viscera Seer': 2, 'Carrion Feeder': 2, 'Ophiomancer': 2,
+           'Jadar, Ghoulcaller of Nephalia': 2, 'Endrek Sahr, Master Breeder': 3, 'Ayara, First of Locthwain': 3, 'Gray Merchant of Asphodel': 1,
+           'Dreadhorde Invasion': 2, 'Skullclamp': 3, 'Warren Soultrader': 2, 'Braids, Arisen Nightmare': 3, 'Black Market Connections': 2}
+    def __init__(s, *a):
+        super().__init__(*a); s.emblem = False
+    @property
+    def fod(s): return s.tok
+    @fod.setter
+    def fod(s, v): s.tok = v
+    def drains_each(s): return sum(s.bf[n] for n in DRAIN_EACH)
+    def mult(s): return 2 if s.on('Drivnod, Carnage Dominus') else 1
+    def outlet(s): return any(s.on(n) for n in OUTLET_S)
+    def cmd_score(s): return 6.0 + 2 * s.outlet()
+    def live(s, n):
+        if n in ('Phyrexian Altar', 'Gravecrawler') and s.on('Gravecrawler') + s.on('Phyrexian Altar') >= 1: return 2.0 if s.on('Gravecrawler') and s.on('Phyrexian Altar') else 1.3
+        if n in ("Ashnod's Altar", 'Reassembling Skeleton', 'Pitiless Plunderer') and sum(s.on(x) for x in ("Ashnod's Altar", 'Reassembling Skeleton', 'Pitiless Plunderer')) >= 2: return 2.0
+        if n in DRAIN_EACH or n == 'Blood Artist': return 1.0 + 0.3 * s.outlet()
+        return 1.0
+    def enters(s, c, n=1):
+        if s.on('Ayara, First of Locthwain') and is_cre(c) and 'B' in (card(c)['ci'] or ''): s.each(n); s.gain(2 * n)
+        if c == 'Gray Merchant of Asphodel':
+            dev = sum(q * len(re.findall(r'\{B', card(x)['cost'] or '')) for x, q in s.bf.items()) + (1 if s.cmd_on else 0)
+            s.each(dev); s.gain(2 * dev)
+        if c == 'Bastion of Remembrance': s.fod += 1
+        if c == 'Marionette Apprentice': s.fod += 1
+        if s.on('Endrek Sahr, Master Breeder') and is_cre(c): s.fod += int(card(c)['mv'])
+    def died(s, n, own=True):
+        """n creatures died (own = theirs). Every death drains."""
+        if n <= 0: return
+        each = (s.drains_each() if own else s.bf['Syr Konrad, the Grim']) * s.mult()
+        tgt = ((1 if s.cmd_on else 0) + (1 if s.emblem else 0) + s.bf['Blood Artist']) * (s.mult() if own else 1)
+        for _ in range(int(n)):
+            if each: s.each(each); s.gain(2 * each)
+            if tgt: s.target(tgt); s.gain(tgt)
+        if s.cmd_on and n >= 4 and not s.emblem: s.emblem = True; s.g.stats['seph_emblem'] += 1
+    def loop(s):
+        """3-card loops (allowed in the pod: not 2-card) with any drainer: the table is drained out."""
+        drain = s.drains_each() or s.cmd_on or s.on('Blood Artist')
+        a = s.on('Gravecrawler') and s.on('Phyrexian Altar') and (s.fod and any(s.on(z) for z in ZOMBIE_S[1:]) or s.on('Gray Merchant of Asphodel'))
+        b = s.on('Reassembling Skeleton') and s.on("Ashnod's Altar") and s.on('Pitiless Plunderer')
+        return drain and (a or b)
+    def engines(s):
+        g = s.g
+        s.fod += sum(s.bf[n] * v for n, v in FOD_S.items())
+        if s.on('Bitterblossom'): s.gain(-1)
+        if s.loop() and g.T >= 3:
+            g.stats['seph_loop'] += 1; s.each(200); return
+        if s.outlet():
+            recur = sum(s.bf[n] for n in RECUR_S)
+            deaths = s.fod + min(recur, 2)
+            if deaths:
+                s.fod = 0; s.died(deaths)
+                if s.on('Pitiless Plunderer'): s.treasure = min(3, getattr(s, 'treasure', 0) + deaths)
+                if s.on('Yawgmoth, Thran Physician'):                     # -1/-1 counters on our X/1s
+                    for _ in range(min(deaths, 3)):
+                        x1 = [p for p in g.bf if g.is_cre_perm(p) and p.t + p.ctr <= 1 and 'indestructible' not in p.tags and (not hasattr(g.mod, 'power') or p.name != g.cmd)]
+                        if x1: g.leave(x1[0]); g.stats['yawg_killed'] += 1; s.died(1, own=False)
+        if s.on("Bolas's Citadel"): s.draw(1)
+        atk = s.creatures() - s.tok
+        if atk >= 2 and s.atk_us(): s.hit_us(atk)                    # small attacks with the fliers / zombies
+    def spell(s, c):
+        if c == 'Exsanguinate': x = max(0, s.mana() - 2); s.each(x); s.gain(3 * x)
+
+# ===================================================================== Y'shtola
+class Yshtola(Opp):
+    CMD = "Y'shtola, Night's Blessed"
+    KEY = {"Bolas's Citadel": 6, 'Teferi, Time Raveler': 6, 'Propaganda': 2, 'Ghostly Prison': 2, 'Bloodchief Ascension': 3, 'Archmage Emeritus': 2,
+           'Vito, Thorn of the Dusk Rose': 3, 'Curiosity': 1, 'Ophidian Eye': 1, 'Black Market Connections': 2, 'Authority of the Consuls': 2,
+           'Emet-Selch of the Third Seat': 3, 'Alisaie Leveilleur': 2, 'Alphinaud Leveilleur': 2, 'Delney, Streetwise Lookout': 2, 'Kambal, Consul of Allocation': 2}
+    def cmd_score(s): return 7.0
+    def big(s, c): return 'Creature' not in card(c)['type'] and card(c)['mv'] >= 3 and not is_land(c)
+    def trigger(s, c):
+        if s.cmd_on and s.big(c): s.each(2); s.gain(2); s.g.stats['yshtola_trig'] += 1
+    def resolve(s, c):
+        s.trigger(c); super().resolve(c)
+    def spell(s, c):
+        if c == 'Exsanguinate': x = max(0, s.mana() - 2); s.each(x); s.gain(3 * x)
+    def develop(s):
+        cast = super().develop()
+        if s.on("Bolas's Citadel") and s.lib and s.g.life[s.k] > 15:
+            c = s.lib[0]
+            if c != '_answer' and not is_land(c): s.lib.pop(0); s.resolve(c); s.gain(-int(card(c)['mv']))
+        return cast
+    def engines(s):
+        if s.on('Bloodchief Ascension') and s.g.T >= 6: s.each(2); s.gain(2)
+
+ENGINES = [Krenko, Sephiroth, Yshtola]
+
+# ===================================================================== our side
+TYPE_RX = {'creature': r'creature', 'artifact': r'artifact', 'enchantment': r'enchantment', 'planeswalker': r'planeswalker'}
+def kinds_of(text):
+    """Which permanent kinds a removal text can target (the words after 'target', up to the end of that sentence)."""
+    t = re.sub(r'\([^)]*\)', '', text.lower())
+    if re.search(r'target (nonland |nonbasic )?permanent', t): return {'creature', 'artifact', 'enchantment', 'planeswalker'}
+    out = set()
+    for m in re.finditer(r'(destroy|exile|return|put|tap) (up to (one|two|three) )?(other )?target ([^.]*)', t):
+        seg = m.group(5)
+        for k, rx in TYPE_RX.items():
+            if re.search(rx, seg): out.add(k)
+    if re.search(r'deals? ([3-9]|x) damage to (any target|target creature)', t): out.add('creature')
+    if not out and re.search(r'exile that creature', t): out.add('creature')
+    return out
