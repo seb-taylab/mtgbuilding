@@ -110,6 +110,18 @@ class Vivi(Base):
                 elif p.name == 'Archmage Emeritus': s.draw_cap(g, 1 + vey + prod)
                 elif p.name == 'Young Pyromancer':
                     for _ in range(1 + vey + prod): g.make((1, 1, ('Elemental',)))
+    HOLD_LIFE = 10                  # before turn 6 the pilot leaves every opponent 10+ life so spells (and their pings) keep flowing
+    def ping_cost(s, g, c):
+        t = card(c)['type']
+        if 'Creature' in t: return 0
+        ins = 'Instant' in t or 'Sorcery' in t
+        vey = 1 if ins and g.on('Veyran, Voice of Duality') else 0
+        prod = sum(1 for p in g.bf if p.name == 'Harmonic Prodigy'); n = 0
+        if s.vivi(g): n += 1 + prod + vey
+        if g.on('Coruscation Mage'): n += 1 + prod + vey
+        if g.on('Firebrand Archer'): n += 1 + vey
+        if ins: n += sum(2 * (1 + vey) if p.name == 'Guttersnipe' else (1 + vey) if p.name == 'Electrostatic Field' else 0 for p in g.bf)
+        return n
     def ping(s, g, n):
         alive = len(g.alive()); g.drain(n)
         if g.on('Niv-Mizzet, Visionary') and alive: s.draw_cap(g, n * alive); g.stats['niv_draw'] += n * alive
@@ -154,6 +166,7 @@ class Vivi(Base):
             for x in sorted([x for x in g.gy if ('Instant' in card(x)['type'] or 'Sorcery' in card(x)['type']) and x != c
                              and not g.PROTECT.search(g.text(x)) and x not in ('Grapeshot',) and x not in TRANSMUTE], key=lambda x: card(x)['mv']):
                 if not g.can_pay(card(x)['cost']): continue
+                if g.early() and s.ping_cost(g, x) >= min((g.life[k] for k in g.alive()), default=99): break   # house rule: stop flashing back
                 g.pay(card(x)['cost']); g.gy.remove(x); s.resolve(g, x)
                 if x in g.gy: g.gy.remove(x)          # flashback exiles it
                 g.stats['pif_recast'] += 1

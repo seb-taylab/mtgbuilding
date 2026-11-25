@@ -303,6 +303,10 @@ class Wakanda(Base):
         if not al or dmg <= 0: return False
         def need(k): return min(g.life[k], (21 - g.cdmg[k]) if cmd else 99, (10 - g.poison[k]) if infect else 99)
         k = min(al, key=need)
+        if g.early():                                       # house rule: hold back, nobody eliminated before the floor
+            ok = [x for x in al if need(x) > 1]
+            if not ok: g.stats['held_dmg'] += dmg; g.ready_T = min(g.ready_T, g.T); return False
+            k = min(ok, key=need); dmg = min(dmg, need(k) - 1)
         if infect:
             g.poison[k] += dmg
             if g.poison[k] >= 10: g.life[k] = 0
@@ -361,7 +365,7 @@ class Wakanda(Base):
         if s.one_combat(g, car, True) and not g.dead(): s.one_combat(g, car, False)
         if g.on('Aetherflux Reservoir'):
             g.mylife += max(1, g.casts) * (g.casts + 1) // 2                       # 1 + 2 + ... for the spells cast this turn
-            while g.mylife >= 51 and g.alive():                                   # pay 50 life: 50 damage to the healthiest opponent left
+            while g.mylife >= 51 and g.alive() and not (g.early() and max(g.life[k] for k in g.alive()) <= 50):                                   # pay 50 life: 50 damage to the healthiest opponent left
                 k = max(g.alive(), key=lambda k: g.life[k]); g.mylife -= 50; g.life[k] -= 50; g.lost_turn[k] += 50; g.stats['reservoir_shots'] += 1
 
 MOD = Wakanda()

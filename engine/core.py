@@ -140,7 +140,7 @@ class Game:
         s.hand, s.gy, s.bf, s.lands = [], [], [], []; s.seenT = {}
         s.cmd_zone, s.tax = True, 0
         s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]
-        s.T = 0; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
+        s.T = 0; s.ready_T = 99; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
         s.cmd_out_T = rng.choice([3, 4, 5, 6]) if rng.random() < s.prof['cmd'] else 99
         s.wipe_T = rng.choice(WIPE_T) if rng.random() < s.prof['wipe'] else 99
         s.eng_T = rng.choice([4, 5, 6, 7]) if rng.random() < s.prof['engine'] else 99
@@ -247,7 +247,7 @@ class Game:
         if not dry:
             for p, _, _ in used:
                 p.tapped = True
-                if p.name in ('Mana Vault', 'Grim Monolith', 'Basalt Monolith'): p.tags.add('spent')
+                if not p.token and NOUNTAP.search(s.text(p.name)) and not s.is_land(p.name): p.tags.add('spent')   # Mana Vault, Monoliths: stay tapped (the optional {4} / {1} untap is never worth it alone)
                 if 'treasure' in p.tags: s.sacrifice(p)
                 elif not p.token and re.search(r'\{T\}, Sacrifice (this artifact|' + re.escape(p.name) + r')[^:]*: Add', s.text(p.name)): s.sacrifice(p)   # Lotus Petal is one mana, once
         return True
@@ -314,13 +314,24 @@ class Game:
     # ---------------- damage / win ----------------
     def alive(s): return [k for k in range(3) if s.life[k] > 0 and s.cdmg[k] < 21]
     def dead(s): return not s.alive()
+    def early(s): return POLICY and s.T < FLOOR          # house rule (interpretation A): nobody may be eliminated before turn FLOOR
     def drain(s, n):
-        for k in s.alive(): s.life[k] -= n; s.lost_turn[k] += n
+        """Each opponent loses n: a mandatory effect - never held back. Before the floor a lethal drain is a recorded policy violation."""
+        for k in s.alive():
+            s.life[k] -= n; s.lost_turn[k] += n
+            if s.early() and s.life[k] <= 0: s.stats['early_elim'] += 1
     def damage(s, n, cmd=False):
-        """Assign n damage to the opponent closest to death (commander damage counts toward 21)."""
+        """Assign n damage to the opponent closest to death (commander damage counts toward 21).
+        Before the floor the pilot legally holds back (fewer attackers / other targets): nobody is taken below 1 life or past 20 commander damage."""
         while n > 0 and s.alive():
             k = min(s.alive(), key=lambda k: min(s.life[k], 21 - s.cdmg[k] if cmd else 99))
             room = min(s.life[k], (21 - s.cdmg[k]) if cmd else s.life[k])
+            if s.early():
+                room -= getattr(s.mod, 'HOLD_LIFE', 1)           # leave each opponent this much life (a ping deck leaves room to keep casting)
+                if room <= 0:
+                    H = getattr(s.mod, 'HOLD_LIFE', 1); rest = [x for x in s.alive() if min(s.life[x], (21 - s.cdmg[x]) if cmd else s.life[x]) > H]
+                    if not rest: s.stats['held_dmg'] += n; s.ready_T = min(s.ready_T, s.T); return
+                    k = min(rest, key=lambda x: min(s.life[x], 21 - s.cdmg[x] if cmd else 99)); room = min(s.life[k], (21 - s.cdmg[k]) if cmd else s.life[k]) - H
             d = min(n, room); s.life[k] -= d; s.lost_turn[k] += d
             if cmd: s.cdmg[k] += d
             n -= d
@@ -379,9 +390,16 @@ class Game:
     # ---------------- turn ----------------
     def cast_cmd_cost(s): return s.tax
     def run(s):
+        t = s._run()
+        if t < 99 and s.stats.get('early_elim'): s.stats['policy_fail'] += 1; return 99   # an early elimination is a house-rule failure, never a win
+        if t < 99 and s.ready_T > t: s.ready_T = t
+        return t
+    def untap_step(s):
+        for p in s.bf: p.tapped = False; p.sick = False; p.tmp = 0     # 'spent' sources (Mana Vault) produce nothing even when untapped here
+    def _run(s):
         while s.T < s.maxT:
             s.T += 1; s.lost_turn = [0, 0, 0]; s.drops_used = 0; s.casts = 0; s.bonus_drops = 0
-            for p in s.bf: p.tapped = False; p.sick = False; p.tmp = 0
+            s.untap_step()
             for cost in s.pact_due:                         # Pact upkeep: pay it or lose the game
                 if s.can_pay(cost): s.pay(cost); s.stats['pact_paid'] += 1
                 else: s.stats['pact_lost'] += 1; return 99
@@ -581,9 +599,11 @@ def gift(n):
     """The drawback phrase in card n's text the sim does not charge, or None."""
     m = GIFT.search(re.sub(r'\([^)]*\)', '', card(n)['text'] or '')); return m.group(0) if m else None
 
+NOUNTAP = re.compile(r"(this artifact|this permanent|~|it) doesn't untap during your untap step", re.I)
 class KDist(dict): pw = None; games = None
 HANDMAX = int(os.environ.get('HANDMAX', '1'))    # 1 = discard to hand size at cleanup | 0 = old behaviour (no hand limit)
 FLOOR = int(os.environ.get('FLOOR', '6'))   # house rule: everybody plays a turn 6 - earlier kills are held back to turn 6
+POLICY = os.environ.get('POLICY', '1') == '1'   # 1 = elimination policy enforced in play (nobody eliminated before FLOOR, opponents too) | 0 = legacy: early kill re-timed to FLOOR, no waiting turns
 SEAT = os.environ.get('SEAT', 'avg')        # avg = random seat | first = we act before an opponent killing the same turn | last = after
 def _tab():
     """Kill turns of the three modelled opponents (Krenko, Sephiroth, Y'shtola), one row per simulated table."""
@@ -614,6 +634,7 @@ def _pwin(t, dt=0.0, gd=(0.0, 0.0, 0.0), seat=None):
         # measured clock: the first turn we no longer get, from 46 logged Forge games of Seb's decks vs the real Krenko / Sephiroth / Y'shtola lists.
         # We win only if our kill turn comes before it. Table-wide control delays it by its average effect; spot answers by half (three decks share the job).
         x = _death() + DSHIFT + sum(gd) / 3 + (dt * 0.5 if dt >= 0 else dt * 0.5)
+        if POLICY: x = np.maximum(x, FLOOR + 1)          # the opponents follow the house rule too: we always get turn FLOOR
         lo = np.floor(x); f = x - lo; W = lambda turn: np.where(turn > t, 1.0, 0.0)
         _PW[k] = float(((1 - f) * W(lo) + f * W(lo + 1)).mean()); return _PW[k]
     X = np.sort(_tab() + np.array(gd), axis=1); x = np.minimum(X[:, 0] + dt, X[:, 1]) if dt >= 0 else X[:, 0] + dt

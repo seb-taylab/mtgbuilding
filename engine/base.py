@@ -87,6 +87,9 @@ class Base:
                 s.land_drops(g); continue
             opts = [(s.priority(g, c), c) for c in g.hand if not g.is_land(c)]
             opts = sorted([o for o in opts if o[0] is not None], reverse=True)
+            if g.early():                                                        # house rule: skip a cast whose mandatory 'each opponent' damage would eliminate someone before the floor
+                low = min((g.life[k] for k in g.alive()), default=99)
+                opts = [o for o in opts if s.ping_cost(g, o[1]) < low]
             cast = False
             rsv = g.reserve()
             for pr, c in opts:
@@ -99,11 +102,15 @@ class Base:
                     s.resolve(g, c); cast = True; break
             if not cast and not s.harmonize(g): break
             s.land_drops(g)
+    def ping_cost(s, g, c):
+        """Mandatory damage to each opponent that casting c would cause (deck modules override)."""
+        return 0
     def harmonize(s, g):
         """Cast a card with harmonize from the graveyard (Winternight Stories), tapping our biggest idle creature to cut the cost; it is exiled after."""
         for c in list(g.gy):
             m = HARM.search(g.text(c))
             if not m or s.priority(g, c) is None: continue
+            if g.early() and s.ping_cost(g, c) >= min((g.life[k] for k in g.alive()), default=99): continue   # house rule
             idle = [p for p in g.bf if g.is_cre_perm(p) and not p.tapped and p.name != g.cmd]
             big = max(idle, key=lambda p: p.p, default=None); pw = max(0, big.p) if big else 0
             if g.can_pay(m.group(1), -pw):

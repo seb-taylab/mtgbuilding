@@ -34,6 +34,8 @@ class Winota(Base):
     def cost(s, g, c):
         if c == 'Ragavan, Nimble Pilferer': return '{1}{R}', 0   # dash
         return super().cost(g, c)
+    HOLD_LIFE = 2                   # before turn 6 leave 2+ life: Khan (put in by Winota) pings each opponent for 1
+    def ping_cost(s, g, c): return 1 if c == 'Khan, Despot by Design' else 0
     def on_enter(s, g, p):
         if p.name in ('Ragavan, Nimble Pilferer', 'Gingerbrute', 'Legion Loyalist', 'Fíli and Kíli, Joyous', 'Rograkh, Son of Rohgahh' and None): p.sick = False
         if p.name == 'Khan, Despot by Design': g.drain(1)
