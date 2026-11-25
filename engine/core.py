@@ -26,6 +26,7 @@ _CTL = {}
 PODW = dict(tax=(.3, .6, 1.0), one=(.5, .7, 1.0), tapped=(1.0, .6, .3), atk=(1.0, .5, .2), act=(1.0, .4, .2), art=(.2, .3, .4),
             edict=(.3, .6, .8), sweep=(1.0, .8, .4), hand=(1.0, 1.0, 1.0))
 MUSTP, MUST, MUSTLATE = float(os.environ.get('MUSTP', '0.35')), float(os.environ.get('MUST', '2.0')), 0.7   # chance a game has a threat that must be answered; turns the table speeds up if we can't / can only answer a turn late
+AUDIT = os.environ.get('AUDIT') == '1'
 HOLDMANA = int(os.environ.get('HOLDMANA', '0'))   # pilot policy: from turn 4, keep mana open for the cheapest instant answer in hand (0 = tap out)
 HOSER = re.compile(r'target (white|blue|black|red|green|multicolored|colorless) (spell|permanent|creature)|if it.s (white|blue|black|red|green)', re.I)
 SILENCE = re.compile(r"opponents can't cast spells this turn", re.I)
@@ -70,6 +71,10 @@ def ctl(n):
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import decklist as DL
 U, IDX = DL.universe()
+BLANK = 'Empty Slot'                                   # a true empty slot for leave-one-out tests: a dead card that can never be cast (Wastes is a land, and lands are worth something - most of all in landfall)
+if BLANK.lower() not in IDX:
+    U[BLANK] = ({'name': BLANK, 'layout': 'normal', 'type': 'Sorcery', 'ci': [], 'mv': 99.0, 'cost': '{99}', 'text': '', 'p': None, 't': None, 'prod': [], 'rar': 'common', 'gc': False, 'kw': [], 'released': '2000-01-01'})
+    IDX[BLANK.lower()] = BLANK
 
 PROF = {'gold': dict(cmd=0, wipe=0, stop=0, engine=0, block=False),
         'disrupt': dict(cmd=.5, wipe=.6, stop=.3, engine=.0, block=True),
@@ -89,6 +94,8 @@ def card(n):
 
 PACT = re.compile(r"at the beginning of your next upkeep, pay (\{[^.]*?\})\. if you don't, you lose the game", re.I)
 HOPE = re.compile(r"target player who was dealt combat damage by [^.]* this turn can't cast noncreature spells", re.I)
+OCELOT = re.compile(r"at the beginning of your end step, if you gained life this turn, create a 1/1", re.I)
+ARCHIVIST = re.compile(r"whenever an opponent searches their library, you [^.]*draw a card", re.I)
 SOFT = re.compile(r"unless its controller pays \{(\d+|X)\}", re.I)
 def soft_miss(t, rng):
     """A tax counter fails when the opponent can pay: {1}-{2} taxes usually get paid in Commander, {3}+ / X less often."""
@@ -130,7 +137,7 @@ class Game:
         s.rng, s.mod, s.mode, s.prof, s.maxT = rng, mod, mode, PROF[mode], maxT
         s.cmd = cmd; s.ci = set(card(cmd)['ci'])
         s.lib = [c for c in deck if c != cmd]; rng.shuffle(s.lib)
-        s.hand, s.gy, s.bf, s.lands = [], [], [], []
+        s.hand, s.gy, s.bf, s.lands = [], [], [], []; s.seenT = {}
         s.cmd_zone, s.tax = True, 0
         s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]
         s.T = 0; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
@@ -151,6 +158,7 @@ class Game:
             keep = s.mod.keep(s, hand) if hasattr(s.mod, 'keep') and KEEP_MODE == 'smart' else 2 <= nl <= 5
             if keep or size == 6:
                 s.hand = hand; s.lib = s.lib[7:]; s.stats['open_lands'] = nl
+                s.seenT = {x: 0 for x in hand}
                 if size == 6:   # put the worst card on the bottom
                     worst = max(s.hand, key=lambda c: (s.is_land(c) and nl > 3, card(c)['mv']))
                     s.hand.remove(worst); s.lib.append(worst)
@@ -159,7 +167,8 @@ class Game:
     def draw(s, n=1):
         for _ in range(n):
             if not s.lib: s.decked = True; return
-            s.hand.append(s.lib.pop(0)); s.stats['drawn'] += 1
+            x = s.lib.pop(0); s.hand.append(x); s.stats['drawn'] += 1
+            if AUDIT: s.seenT.setdefault(x, s.T)
 
     # ---------------- card facts ----------------
     def is_land(s, c): return 'Land' in card(c)['type'] and not card(c)['type'].startswith('Land Creature') or c == 'Dryad Arbor'
@@ -391,6 +400,7 @@ class Game:
                 else: return s.T
             s.mod.main(s, second=True)
             s.mod.end_step(s)
+            s.generic_end_step()
             if s.dead(): return s.T
             s.cleanup()
             s.pool_left = s.avail()
@@ -409,8 +419,16 @@ class Game:
                 lands = [c for c in s.hand if 'Land' in card(c)['type']]
                 inplay = sum(1 for p in s.bf if 'land' in p.tags and not p.token)
                 c = lands[0] if lands and inplay >= 5 and len(lands) > 1 else max(s.hand, key=lambda c: (0 if 'Land' in card(c)['type'] else 1, card(c)['mv']))
-            s.hand.remove(c); s.gy.append(c); s.stats['eot_discard'] += 1
+            s.hand.remove(c); s.gy.append(c); s.stats['eot_discard'] += 1; s.stats['disc:' + c] += 1
+    def generic_end_step(s):
+        """Ocelot Pride: a 1/1 Cat if we gained life this turn (a lifelink creature connected); with ten permanents, copies of this turn's tokens too."""
+        for p in [p for p in s.bf if not p.token and OCELOT.search(s.text(p.name))]:
+            if not any(getattr(q, 'hit_T', 0) == s.T and 'Lifelink' in (card(q.name).get('kw') or []) for q in s.bf if not q.token): continue
+            s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_cat'] += 1
+            if len(s.bf) >= 10: s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_copy'] += 1
     def opponents_turns(s):
+        for p in s.bf:                                  # Archivist of Oghma: three opponents search (fetches, tutors, ramp) about one round in two
+            if not p.token and ARCHIVIST.search(s.text(p.name)) and s.rng.random() < 0.5: s.draw(1); s.stats['archivist'] += 1
         if s.T + 1 in (s.cmd_out_T, s.cmd_out_T2) and not s.cmd_zone:
             if any(p.name in ('Swiftfoot Boots', 'Lightning Greaves', 'Whispersilk Cloak') for p in s.bf) and s.rng.random() < .6:   # hexproof/shroud stops targeted removal, not edicts or bounce-all
                 s.stats['shielded'] += 1
@@ -542,6 +560,12 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
     for _ in range(N):
         g = Game(deck, cmd, mod, random.Random(rng.random()), mode, maxT)
         t = g.run(); K[t] += 1; ST.update(g.stats)
+        if AUDIT:                                           # where each card ended: library (never seen), hand (seen, never played), elsewhere (played or discarded)
+            end = min(t, maxT)
+            for c in set(deck):
+                if c == cmd or c in g.lib: continue
+                if c in g.hand and g.seenT.get(c, end) > end - 2: continue      # drawn on the last two turns: no real chance to play it yet
+                ST[('held:' if c in g.hand else 'out:') + c] += 1
         dt = round(g.delay, 1); gd = tuple(round(x, 1) for x in g.gd)
         w = _pwin(max(t, FLOOR), dt, gd) if t < 99 else 0.0
         pw += w; G.append((t, w, g.stats.get('mull', 0), g.stats.get('open_lands', 0), dt, gd))

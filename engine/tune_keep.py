@@ -2,7 +2,7 @@
 1. Leave-one-out on every nonland card that is not removal, a counter, a wipe or a lock -> the weakest slots.
 2. Screen every candidate in the weakest slot. 3. Greedy: best candidate per weak slot, kept only if the paired 95% range is above zero.
 4. Re-test the whole new list against the old one on fresh shuffles.
-Guards (r21): a swap is kept only if the new card also beats an empty slot (Wastes) on fresh shuffles - otherwise the gain came from the cut, not the card
+Guards (r21): a swap is kept only if the new card also beats an empty slot (core.BLANK, a dead card - not Wastes, which is a land) on fresh shuffles - otherwise the gain came from the cut, not the card
 (Call the Gatewatch with no planeswalker left). ROUNDS=n repeats steps 1 and 3 on the new list until a round accepts nothing (default 3).
 Progress is saved to <out json>.state after every stage and every slot: re-run the same command after a time-out and it carries on."""
 import sys, importlib, math, json, re
@@ -39,7 +39,7 @@ else:
   A = rows(D, 11, N // 2); slots = []
   for c in dict.fromkeys(D):
     if c == C or 'Land' in core.card(c)['type'] or (os.environ.get('KEEPCTL', '1') == '1' and control(c)): continue
-    d = list(D); d[d.index(c)] = 'Wastes'; slots.append((gain(A, rows(d, 11, N // 2))[0], c))
+    d = list(D); d[d.index(c)] = core.BLANK; slots.append((gain(A, rows(d, 11, N // 2))[0], c))
   slots.sort(reverse=True); save(slots=slots)
 print('weakest slots (gain from blanking the card):', slots[:10], flush=True)
 weak = [c for _, c in slots[:7]]
@@ -61,14 +61,14 @@ print('screen in slot', weak[0], ':', sc[:25], flush=True)
 top = [c for v, c in sc[:int(os.environ.get('TOP', '16'))] if v > 0]; cur = S.get('cur', list(D)); acc = S.get('acc', []); done = S.get('done', [])
 for c in top:
     if core.gift(c): print('FLAG (drawback not in the sim):', c, '-', core.gift(c), flush=True)
-def blank(d, s): x = list(d); x[x.index(s)] = 'Wastes'; return x
+def blank(d, s): x = list(d); x[x.index(s)] = core.BLANK; return x
 rnd = S.get('rnd', 0); ROUNDS = int(os.environ.get('ROUNDS', '3'))
 while rnd < ROUNDS:
     if rnd > 0 and 'weak%d' % rnd not in S:              # fresh leave-one-out on the improved list; cards already swapped in stay unless they test weakest too
         A = rows(cur, 11 + rnd * 100, N // 2); sl = []
         for c in dict.fromkeys(cur):
             if c == C or 'Land' in core.card(c)['type'] or (os.environ.get('KEEPCTL', '1') == '1' and control(c)): continue
-            d = list(cur); d[d.index(c)] = 'Wastes'; sl.append((gain(A, rows(d, 11 + rnd * 100, N // 2))[0], c))
+            d = list(cur); d[d.index(c)] = core.BLANK; sl.append((gain(A, rows(d, 11 + rnd * 100, N // 2))[0], c))
         sl.sort(reverse=True); save(**{'weak%d' % rnd: [c for _, c in sl[:7]]}); done = []
         print('round', rnd + 1, 'weakest slots:', sl[:8], flush=True)
     wk = weak if rnd == 0 else S['weak%d' % rnd]; got = 0
