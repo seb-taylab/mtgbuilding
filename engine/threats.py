@@ -27,6 +27,9 @@ SHIFT = float(os.environ.get('DSHIFT', '0'))       # world: the pod develops one
 ANSW = float(os.environ.get('IVAL', '0.4')) / 0.4  # world: answers worth less / more - chance a removed piece is NOT replaced right away (1 = never replaced)
 MUSTP = float(os.environ.get('MUSTP', '0.35')) / 0.35   # world: more / fewer must-answer threats - how hard the opponents dig for their engines
 ATK_ARCH, ATK_THREAT, ATK_BASE = (float(x) for x in os.environ.get('ATKUS', '0.6,0.5,0.25').split(','))   # chance an attack is pointed at us
+POL = os.environ.get('POL', 'seb')                 # seb = owner's account of real games (26 Nov): Krenko is handicapped early, Sephiroth is left to build and never answers Krenko | open = everyone answers everyone
+KHANDI = float(os.environ.get('KHANDI', '0.7'))    # POL=seb: chance the table answers Krenko the first time he lands on turn 6 or earlier
+SEPH_FREE_T = int(os.environ.get('SEPHFREE', '9')) # POL=seb: nobody touches Sephiroth's pieces before this turn unless his loop is live
 DECKS = '/root/.forge/decks/commander/'
 LISTS = ['B3_krenko_mob_boss', 'B3_sephiroth_fabled_soldier', 'B3_yshtola_nights_blessed']
 ROCK = {'Sol Ring': 2, 'Arcane Signet': 1, 'Ruby Medallion': 1, 'Jet Medallion': 1, 'Fellwar Stone': 1, 'Talisman of Dominance': 1, 'Talisman of Hierarchy': 1,
@@ -80,6 +83,8 @@ class Opp:
             if n in s.lib: s.lib.remove(n); s.hand.append(n)
         if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd():
             m -= s.cmd_cost(); s.cmd_on = True; s.cmd_sick = True; cast.append(s.CMD); s.enters(s.CMD)
+            if POL == 'seb' and s.k == 0 and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
+                s.handicapped = True; s.cmd_on = False; s.tax += 2; s.g.stats['krenko_handicap'] += 1     # the table answers Krenko on sight
         for c in sorted([c for c in s.hand if c != '_answer' and not is_land(c)], key=s.cast_order):
             mv = int(card(c)['mv'])
             if mv > m or c not in s.hand: continue
@@ -300,10 +305,11 @@ class Sephiroth(Opp):
         if s.loop() and g.T >= 3:
             g.stats['seph_loop'] += 1; s.each(200); return
         if s.outlet():
-            recur = sum(s.bf[n] for n in RECUR_S)
-            deaths = s.fod + min(recur, 2)
+            recur = sum(s.bf[n] for n in RECUR_S)                       # recursive bodies come back every turn
+            deaths = s.fod + recur + (1 if s.cmd_on and s.creatures() >= 2 else 0)
             if deaths:
                 s.fod = 0; s.died(deaths)
+                s.draw(min(4, 2 * deaths * s.bf['Skullclamp']) + s.bf['Morbid Opportunist'] + (1 if s.cmd_on else 0))
                 if s.on('Pitiless Plunderer'): s.treasure = min(3, getattr(s, 'treasure', 0) + deaths)
                 if s.on('Yawgmoth, Thran Physician'):                     # -1/-1 counters on our X/1s
                     for _ in range(min(deaths, 3)):

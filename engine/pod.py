@@ -235,7 +235,7 @@ class Pod:
                 if kind == 'wipe':
                     big = s.threat() and g.count(g.is_cre_perm) >= 1
                     if big and (s.arch or s.rng.random() < 0.5): s.spend(k, c); s.wipe(prm['how']); break
-                    if s.opp and s.board_big(k) and s.rng.random() < 0.7: s.spend(k, c); s.wipe(prm['how']); g.stats['pod_wipe_for_table'] += 1; break
+                    if s.opp and s.board_big(k) and not (k == S and __import__('threats').POL == 'seb') and s.rng.random() < 0.7: s.spend(k, c); s.wipe(prm['how']); g.stats['pod_wipe_for_table'] += 1; break
                 if kind == 'nova':
                     if s.threat() and (s.arch or s.rng.random() < 0.5):
                         s.spend(k, c)
@@ -321,12 +321,20 @@ class Pod:
             if o.k == k or o.dead: continue
             if o.creatures() >= 8 or (o.k == K and o.cmd_on and o.creatures() >= 5): return True
         return False
+    def polite(s, k, o):
+        """POL=seb (owner's account of real games): Sephiroth never answers Krenko; nobody touches Sephiroth's pieces early unless his loop is live."""
+        import threats
+        if threats.POL != 'seb': return False
+        if k == S and o.k == K: return True
+        if o.k == S and s.g.T < threats.SEPH_FREE_T and not o.loop(): return True
+        return False
     def cross(s, k, c, prm):
         """Opponent k points a removal spell at another opponent's most dangerous piece (it still triggers Y'shtola if hers)."""
         kinds = {'creature'} if not prm.get('nonland') else {'creature', 'artifact', 'enchantment', 'planeswalker'}
         best = None
         for o in s.opp:
             if o.k == k or o.dead or s.g.life[o.k] <= 0: continue
+            if s.polite(k, o): continue
             for sc, n, ks in o.threats():
                 if set(ks) & kinds and not (n == 'Purphoros, God of the Forge' and prm.get('how') != 'exile') and (best is None or sc > best[0]): best = (sc, o, n)
         if not best or best[0] < s.THR: return False

@@ -543,7 +543,7 @@ class Wakanda(Base):
         if who is not None: s.route(g, who, infect)
         return r
     def _hit(s, g, dmg, cmd=False, infect=False, link=False, spread=False):
-        al = g.alive()
+        allal = g.alive(); al = [x for x in allal if x not in getattr(g, 'no_hit', ())]     # Propaganda unpaid: Y'shtola cannot be attacked (Super State still copies the hit to her)
         if not al or dmg <= 0: return False
         def need(k): return min(g.life[k], (21 - g.cdmg[k]) if cmd else 99, (10 - g.poison[k]) if infect else 99)
         def need_nc(k): return min(g.life[k], (10 - g.poison[k]) if infect else 99)
@@ -552,7 +552,7 @@ class Wakanda(Base):
             ok = [x for x in al if need(x) > 1]
             if not ok: g.stats['held_dmg'] += dmg; g.ready_T = min(g.ready_T, g.T); return False
             k = min(ok, key=need); dmg = min(dmg, need(k) - 1)
-            if spread: dmg = min([dmg] + [need_nc(x) - 1 for x in al if x != k])      # the spread trigger is mandatory: hold back so it cannot eliminate either
+            if spread: dmg = min([dmg] + [need_nc(x) - 1 for x in allal if x != k])      # the spread trigger is mandatory: hold back so it cannot eliminate either
             if dmg <= 0: g.stats['held_dmg'] += 1; g.ready_T = min(g.ready_T, g.T); return False
         def deal(x, cmbt):
             if infect:
@@ -563,7 +563,7 @@ class Wakanda(Base):
             g.lost_turn[x] += dmg
         deal(k, True)
         if spread:
-            for x in al:
+            for x in allal:
                 if x != k: deal(x, False)
             g.stats['spread_hits'] += 1
         if link: g.gain_life(dmg)
@@ -617,6 +617,13 @@ class Wakanda(Base):
         for p in atk:
             if not any(e.name == 'Batterskull' for e in s.on_carrier(g, p)): p.tapped = True
         lead = car if car in atk else max(atk, key=lambda p: s.power(g, p))
+        g.no_hit = set()
+        if g.pod and g.pod.v2 and g.life[2] > 0:                       # Propaganda / Ghostly Prison: {2} per creature attacking Y'shtola
+            n = g.pod.opp[2].bf['Propaganda'] + g.pod.opp[2].bf['Ghostly Prison']
+            if n:
+                tax = '{%d}' % (2 * n * len(atk))
+                if s.can(g, tax): s.spend(g, tax); g.stats['propaganda_paid'] += 1
+                else: g.no_hit = {2}; g.stats['propaganda_blocked'] += 1
         if lead.name == CMDR: s.vib(g, 1)
         s.attack_triggers(g, atk, lead)
         if g.pod:                                                               # the table answers the attacker with held instants

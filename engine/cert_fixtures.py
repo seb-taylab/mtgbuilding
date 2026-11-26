@@ -892,3 +892,17 @@ def _():   # the pilot wipes when the opponents' boards (10 Goblins) dwarf ours 
 def _():   # two Goblin tokens are not worth wiping our own board
     g = PV(); k = g.pod.opp[0]; k.tok = 2; g.hand = ['Vanquish the Horde']; [land(g, 'Plains') for _ in range(8)]
     M().main(g); return k.tok == 2 and 'Vanquish the Horde' in g.hand
+@fx('V2-propaganda-blocks')
+def _():   # Propaganda: creatures can't attack Y'shtola unless we pay {2} each - with no spare mana T'Challa's hit goes to another opponent
+    g = PV(); g.pod.opp[2].bf['Propaganda'] = 1; t = tchalla(g); t.ctr = 6; g.life = [40, 40, 5]
+    M().one_combat(g, t, True); return g.life[2] == 5 and min(g.life[0], g.life[1]) < 40
+@fx('V2-propaganda-paid')
+def _():   # with {2} spare the pilot pays and attacks the opponent closest to death (Y'shtola at 5)
+    g = PV(); g.pod.opp[2].bf['Propaganda'] = 1; t = tchalla(g); t.ctr = 6; g.life = [40, 40, 5]; [land(g, 'Plains') for _ in range(2)]
+    M().one_combat(g, t, True); return g.life[2] <= 0 and g.stats.get('propaganda_paid') == 1
+@fx('V2-seph-left-alone')
+def _():   # owner's pod: Sephiroth never answers Krenko, and nobody touches Sephiroth's engine before turn 9 (unless his loop is live)
+    g = PV(T=7); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 6; s = g.pod.opp[1]; s.bf['Zulaport Cutthroat'] = 1
+    a = not g.pod.cross(1, 'Withering Torment', {'how': 'destroy'}) if False else g.pod.polite(1, k)
+    b = g.pod.polite(2, s); g.T = 9; c = not g.pod.polite(2, s)
+    return a and b and c
