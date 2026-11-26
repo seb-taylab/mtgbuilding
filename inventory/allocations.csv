@@ -176,13 +176,13 @@ Winota,Archivist of Oghma,1,have
 Winota,Archon of Emeria,1,have
 Winota,Arena of Glory,1,have
 Winota,Arid Mesa,1,have
-Winota,Aven Mindcensor,1,have
 Winota,Battlefield Forge,1,batch 2 print
 Winota,Blade Historian,1,have
 Winota,Bloodstained Mire,1,have
 Winota,"Boromir, Warden of the Tower",1,have
 Winota,Boros Signet,1,batch 2 print
 Winota,Captain Jean-Luc Picard,1,batch 2 print
+Winota,Captain of the Watch,1,batch 2 print
 Winota,Cathar Commando,1,have
 Winota,Cavern of Souls,1,have
 Winota,Chrome Mox,1,have
@@ -192,17 +192,19 @@ Winota,Clifftop Retreat,1,have
 Winota,Combat Celebrant,1,have
 Winota,Command Tower,1,have
 Winota,Crookshank Kobolds,1,batch 2 print
-Winota,Deflecting Swat,1,have
+Winota,Eidolon of Rhetoric,1,have
 Winota,"Eiganjo, Seat of the Empire",1,have
-Winota,Flare of Fortitude,1,batch 2 print
-Winota,Flawless Maneuver,1,batch 2 print
+Winota,Esper Sentinel,1,have
 Winota,Flooded Strand,1,have
 Winota,"Fíli and Kíli, Joyous",1,have
+Winota,Geist-Honored Monk,1,batch 2 print
 Winota,Gemstone Caverns,1,have
 Winota,Gingerbrute,1,have
 Winota,Giver of Runes,1,have
 Winota,Goblin Matron,1,batch 2 print
 Winota,Goblin Rabblemaster,1,batch 2 print
+Winota,Goldnight Commander,1,batch 2 print
+Winota,"Greymond, Avacyn's Stalwart",1,have
 Winota,Hope of Ghirapur,1,batch 2 print
 Winota,Howlsquad Heavy,1,have
 Winota,Inspiring Vantage,1,have
@@ -211,12 +213,10 @@ Winota,"Kira Nerys, Firebrand",1,batch 2 print
 Winota,Kobolds of Kher Keep,1,batch 2 print
 Winota,Legion Loyalist,1,batch 2 print
 Winota,Legion Warboss,1,batch 2 print
+Winota,"Lena, Selfless Champion",1,batch 2 print
 Winota,"Linvala, Keeper of Silence",1,batch 2 print
-Winota,Loran's Escape,1,batch 2 print
-Winota,Lotus Petal,1,have
 Winota,Loyal Apprentice,1,have
 Winota,Mana Confluence,1,have
-Winota,Mana Vault,1,have
 Winota,Marsh Flats,1,have
 Winota,Memnite,1,batch 2 print
 Winota,Mother of Runes,1,have
@@ -229,11 +229,13 @@ Winota,Ocelot Pride,1,have
 Winota,Ornithopter,1,have
 Winota,Ornithopter of Paradise,1,batch 2 print
 Winota,"Phelia, Exuberant Shepherd",1,have
+Winota,Phoenix Chick,1,batch 2 print
 Winota,Phyrexian Walker,1,have
 Winota,Pilgrim of the Ages,1,batch 2 print
 Winota,Plains,1,have
-Winota,Plains,5,buy basic
+Winota,Plains,6,buy basic
 Winota,Plateau,1,have
+Winota,Professional Face-Breaker,1,have
 Winota,"Quicksilver, Brash Blur",1,have
 Winota,"Ragavan, Nimble Pilferer",1,have
 Winota,Ranger-Captain of Eos,1,have
@@ -253,11 +255,9 @@ Winota,Springleaf Drum,1,have
 Winota,Sunbaked Canyon,1,have
 Winota,Sundown Pass,1,have
 Winota,Sunset Strikemaster,1,batch 2 print
-Winota,Surge of Salvation,1,batch 2 print
 Winota,Talisman of Conviction,1,have
 Winota,Test of Conviction,1,batch 2 print
 Winota,"Thalia, Guardian of Thraben",1,have
-Winota,Tibalt's Trickery,1,have
 Winota,Urza's Saga,1,have
 Winota,Voice of Victory,1,have
 Winota,White Orchid Phantom,1,have

@@ -1,0 +1,3908 @@
+{
+ "Winota, Joiner of Forces": {
+  "oracle_hash": "807f9017ea568dca",
+  "clauses": [
+   {
+    "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: each declared non-Human attacker (tokens included) -> winota_trigger: top six, best Human (HIT_RANK) onto the battlefield tapped, attacking, indestructible; rest to the bottom in random order; put-in Humans never \"attack\"",
+    "fixtures": [
+     "WN-C-trigger",
+     "WN-C-no-human",
+     "WN-C-humans-dont-trigger",
+     "WN-C-celebrant-declared-only"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander",
+    "engine"
+   ],
+   "pilot": "cast as soon as affordable; every non-Human attacks each combat",
+   "fixtures": [
+    "WN-C-trigger"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Combat Celebrant / Raph & Leo / Voice / Myrel only when declared",
+    "status": "HANDLED",
+    "fixtures": [
+     "WN-C-celebrant-declared-only",
+     "WN-C-voice-mobilize"
+    ]
+   },
+   {
+    "with": "Kira +1/+1 on entering",
+    "status": "HANDLED",
+    "fixtures": [
+     "WN-C-kira"
+    ]
+   },
+   {
+    "with": "Khan ping on entering",
+    "status": "HANDLED",
+    "fixtures": [
+     "WN-C-khan-v2"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Plains": {
+  "oracle_hash": "0a1c56073a2c9203",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Plains"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "basic Plains: {T}: Add {W}",
+   "fixtures": [
+    "WN-L-gemstone-no-luck",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Mountain": {
+  "oracle_hash": "1b02c9a52587eb1b",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Mountain"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "Arena of Glory / Clifftop condition",
+    "status": "HANDLED",
+    "fixtures": [
+     "WN-L-arena",
+     "WN-L-clifftop"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "basic Mountain: {T}: Add {R}",
+   "fixtures": [
+    "WN-L-sokenzan",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Plateau": {
+  "oracle_hash": "1c80a365cf57b382",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Plateau"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "fetch target (Mountain Plains types)",
+    "status": "HANDLED",
+    "fixtures": [
+     "WN-L-fetch"
+    ]
+   },
+   {
+    "with": "Arena of Glory Mountain",
+    "status": "HANDLED",
+    "fixtures": [
+     "WN-L-arena"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Mountain Plains: {R} or {W}",
+   "fixtures": [
+    "WN-L-plateau",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Ancient Tomb": {
+  "oracle_hash": "bd9289b79c10a32b",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}. This land deals 2 damage to you.",
+    "status": "HANDLED",
+    "where": "core.sources {C}{C}; core.pain 2 every use",
+    "fixtures": [
+     "WN-L-tomb"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Ancient Tomb"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Arena of Glory": {
+  "oracle_hash": "c0ed0caed4320bc4",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Mountain.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: unless we control a Mountain",
+    "fixtures": [
+     "WN-L-arena"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R}.",
+    "status": "HANDLED",
+    "where": "core.sources: {R}",
+    "fixtures": [
+     "WN-L-arena"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn.",
+    "status": "INAPPLICABLE",
+    "note": "exert for {R}{R} with haste: the pilot does not exert (legal choice; slightly conservative). Reopen if a key hasty creature is ever short of mana"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Arena of Glory"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Arid Mesa": {
+  "oracle_hash": "ad6fe6725f9777d1",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.play_land -> fetch_crack: pay 1 life, a land card of either named type (nonbasics with the type included), untapped unless its own rule says otherwise",
+    "fixtures": [
+     "WN-L-fetch",
+     "WN-L-fetch-type"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "fixing"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; cracked at once",
+   "fixtures": [
+    "WU-land-Arid Mesa"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bloodstained Mire": {
+  "oracle_hash": "7755d46d99f30a4c",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.play_land -> fetch_crack: pay 1 life, a land card of either named type (nonbasics with the type included), untapped unless its own rule says otherwise",
+    "fixtures": [
+     "WN-L-fetch",
+     "WN-L-fetch-type"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "fixing"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; cracked at once",
+   "fixtures": [
+    "WU-land-Bloodstained Mire"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flooded Strand": {
+  "oracle_hash": "93e35fbd43e99f6f",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.play_land -> fetch_crack: pay 1 life, a land card of either named type (nonbasics with the type included), untapped unless its own rule says otherwise",
+    "fixtures": [
+     "WN-L-fetch",
+     "WN-L-fetch-type"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "fixing"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; cracked at once",
+   "fixtures": [
+    "WU-land-Flooded Strand"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Marsh Flats": {
+  "oracle_hash": "472ddb989040ee26",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.play_land -> fetch_crack: pay 1 life, a land card of either named type (nonbasics with the type included), untapped unless its own rule says otherwise",
+    "fixtures": [
+     "WN-L-fetch",
+     "WN-L-fetch-type"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "fixing"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; cracked at once",
+   "fixtures": [
+    "WU-land-Marsh Flats"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Windswept Heath": {
+  "oracle_hash": "f5ee0bb80ce6a242",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.play_land -> fetch_crack: pay 1 life, a land card of either named type (nonbasics with the type included), untapped unless its own rule says otherwise",
+    "fixtures": [
+     "WN-L-fetch",
+     "WN-L-fetch-type"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "fixing"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last; cracked at once",
+   "fixtures": [
+    "WU-land-Windswept Heath"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Battlefield Forge": {
+  "oracle_hash": "354a6e483bc9f379",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources {C}",
+    "fixtures": [
+     "WN-L-pain-forge"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R} or {W}. This land deals 1 damage to you.",
+    "status": "HANDLED",
+    "where": "core.pain: 1 only for coloured mana; painless sources preferred",
+    "fixtures": [
+     "WN-L-pain-forge"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Battlefield Forge"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cavern of Souls": {
+  "oracle_hash": "b968f93d729e698e",
+  "clauses": [
+   {
+    "text": "As this land enters, choose a creature type.",
+    "status": "HANDLED",
+    "where": "Human chosen (sim_winota.CAVERN_TYPE)",
+    "fixtures": [
+     "WN-L-cavern-human"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: {C}",
+    "fixtures": [
+     "WN-L-cavern-human"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
+    "status": "HANDLED",
+    "where": "core.land_colours: any colour only while paying for a Human creature spell (base.main sets paying_for); base.countered: a Human creature spell can't be countered while Cavern of Souls is on the battlefield",
+    "fixtures": [
+     "WN-L-cavern-human",
+     "WN-X-cavern-uncounterable",
+     "WN-X-countered"
+    ],
+    "note": "HANDLED: core.land_colours: any colour only while paying for a Human creature spell (base.main sets paying_for) | HANDLED: base.countered: a Human creature spell can't be countered while Cavern of Souls is on the battlefield",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "core.land_colours: any colour only while paying for a Human creature spell (base.main sets paying_for)",
+      "fixtures": [
+       "WN-L-cavern-human"
+      ],
+      "note": ""
+     },
+     {
+      "status": "HANDLED",
+      "where": "base.countered: a Human creature spell can't be countered while Cavern of Souls is on the battlefield",
+      "fixtures": [
+       "WN-X-cavern-uncounterable",
+       "WN-X-countered"
+      ],
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Cavern of Souls"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Chrome Mox": {
+  "oracle_hash": "259d1cbf8d99c1c6",
+  "clauses": [
+   {
+    "text": "Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.",
+    "status": "HANDLED",
+    "where": "core: imprint the least useful nonartifact nonland card on entering (shared engine)",
+    "fixtures": [
+     "K-chrome"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any of the exiled card's colors.",
+    "status": "HANDLED",
+    "where": "core.sources: that card's colours",
+    "fixtures": [
+     "K-chrome"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast for free with a spare coloured card",
+   "fixtures": [
+    "WU-cast-Chrome Mox"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "City of Brass": {
+  "oracle_hash": "4bd77fa0a807847a",
+  "clauses": [
+   {
+    "text": "Whenever this land becomes tapped, it deals 1 damage to you.",
+    "status": "HANDLED",
+    "where": "core.pain: 1 damage whenever tapped",
+    "fixtures": [
+     "WN-L-city-brass"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.sources: any colour",
+    "fixtures": [
+     "WN-L-city-brass"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-City of Brass"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "City of Traitors": {
+  "oracle_hash": "442ff947cfc9988f",
+  "clauses": [
+   {
+    "text": "When you play another land, sacrifice this land.",
+    "status": "HANDLED",
+    "where": "core.play_land: sacrificed when we play another land",
+    "fixtures": [
+     "WN-L-traitors"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "core.sources {C}{C}",
+    "fixtures": [
+     "WN-L-traitors"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-City of Traitors"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Clifftop Retreat": {
+  "oracle_hash": "6d0dc592f3179856",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Mountain or a Plains.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: unless a Mountain or a Plains",
+    "fixtures": [
+     "WN-L-clifftop"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: R or W",
+    "fixtures": [
+     "WN-L-clifftop"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Clifftop Retreat"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Command Tower": {
+  "oracle_hash": "66c16441c3cc0bda",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color in your commander's color identity.",
+    "status": "HANDLED",
+    "where": "core.land_colours: commander identity R/W only",
+    "fixtures": [
+     "WN-L-tower"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Command Tower"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eiganjo, Seat of the Empire": {
+  "oracle_hash": "c18dc56be866acbb",
+  "clauses": [
+   {
+    "text": "{T}: Add {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: {W}",
+    "fixtures": [
+     "WN-L-eiganjo"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "INAPPLICABLE",
+    "note": "channel (4 damage to an attacking or blocking creature): the pilot keeps Eiganjo as a land (legal choice). Reopen if their blockers become the bottleneck"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Eiganjo, Seat of the Empire"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Gemstone Caverns": {
+  "oracle_hash": "e4a0428b5ff2c573",
+  "clauses": [
+   {
+    "text": "If this card is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.",
+    "status": "HANDLED",
+    "where": "core.Game.__init__: in the opening hand and not the starting player (seat 2-4): starts on the battlefield with a luck counter, a card from hand exiled",
+    "fixtures": [
+     "WN-L-gemstone-luck"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.land_colours: {C}; any colour only with the luck counter",
+    "fixtures": [
+     "WN-L-gemstone-luck",
+     "WN-L-gemstone-no-luck"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Gemstone Caverns"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Inspiring Vantage": {
+  "oracle_hash": "47bc8ef949f63745",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control two or fewer other lands.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: tapped once we control three or more other lands",
+    "fixtures": [
+     "WN-L-vantage"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: R or W",
+    "fixtures": [
+     "WN-L-vantage"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Inspiring Vantage"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mana Confluence": {
+  "oracle_hash": "e780ccbf2ed55557",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.pain: pay 1 life every use; any colour",
+    "fixtures": [
+     "WN-L-confluence"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Mana Confluence"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Needleverge Pathway // Pillarverge Pathway": {
+  "oracle_hash": "111c75264aa49687",
+  "clauses": [
+   {
+    "text": "{T}: Add {R}.",
+    "status": "HANDLED",
+    "where": "core.sources: {R} (red face)",
+    "fixtures": [
+     "WN-L-pathway"
+    ],
+    "note": ""
+   },
+   {
+    "text": "//",
+    "status": "INAPPLICABLE",
+    "note": "the // separator is not a rule"
+   },
+   {
+    "text": "{T}: Add {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: {W} (white face) - the engine offers R or W from one land; one mana either way (the face is fixed only when played - a small generosity)",
+    "fixtures": [
+     "WN-L-pathway"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Needleverge Pathway // Pillarverge Pathway"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sacred Foundry": {
+  "oracle_hash": "e71f648d272e61ee",
+  "clauses": [
+   {
+    "text": "As this land enters, you may pay 2 life. If you don't, it enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: pay 2 life from turn 2 with 11+ life, else tapped; Mountain Plains types",
+    "fixtures": [
+     "WN-L-foundry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Sacred Foundry"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Mountain Plains: {R} or {W}",
+   "fixtures": [
+    "WN-L-foundry",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Sokenzan, Crucible of Defiance": {
+  "oracle_hash": "c96085516733c3d8",
+  "clauses": [
+   {
+    "text": "{T}: Add {R}.",
+    "status": "HANDLED",
+    "where": "core.sources: {R}",
+    "fixtures": [
+     "WN-L-sokenzan"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Channel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.channel: {3}{R} less 1 per legendary creature, two hasty 1/1 Spirits (non-Humans: Winota triggers); used with Winota out and 4+ lands",
+    "fixtures": [
+     "WN-L-sokenzan"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "Winota triggers"
+   ],
+   "pilot": "held for channel once Winota is out and 4 lands are in play, else played as a land",
+   "fixtures": [
+    "WU-land-Sokenzan, Crucible of Defiance"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Spectator Seating": {
+  "oracle_hash": "a227667500f71827",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you have two or more opponents.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped (always three opponents)",
+    "fixtures": [
+     "WN-L-seating"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: R or W",
+    "fixtures": [
+     "WN-L-seating"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Spectator Seating"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sunbaked Canyon": {
+  "oracle_hash": "ccc6274b5a1d0180",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life: Add {R} or {W}.",
+    "status": "HANDLED",
+    "where": "core.pain: pay 1 life every use",
+    "fixtures": [
+     "WN-L-canyon"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}, Sacrifice this land: Draw a card.",
+    "status": "INAPPLICABLE",
+    "note": "{1},T,sacrifice: draw - the pilot keeps the land (legal choice). Reopen if late card flow matters"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Sunbaked Canyon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sundown Pass": {
+  "oracle_hash": "2d8389e168b358fc",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control two or more other lands.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: tapped unless two or more other lands",
+    "fixtures": [
+     "WN-L-sundown-tapped"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: R or W",
+    "fixtures": [
+     "WN-L-sundown-tapped"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Sundown Pass"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Urza's Saga": {
+  "oracle_hash": "59639232e2c63a6b",
+  "clauses": [
+   {
+    "text": "I — This Saga gains \"{T}: Add {C}.\"",
+    "status": "HANDLED",
+    "where": "core.sources {C} (chapter I)",
+    "fixtures": [
+     "WN-L-saga"
+    ],
+    "note": ""
+   },
+   {
+    "text": "II — This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+    "status": "HANDLED",
+    "where": "sim_winota.saga: chapter II from its second turn - {2},T: a Construct (+1/+1 per artifact, itself included)",
+    "fixtures": [
+     "WN-L-saga"
+    ],
+    "note": ""
+   },
+   {
+    "text": "III — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_winota.saga: chapter III - an artifact with mana cost {0}/{1} onto the battlefield (Sol Ring / Vault early, else Signal Pest...), the Saga sacrificed",
+    "fixtures": [
+     "WN-L-saga"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "Construct attackers",
+    "artifact tutor"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WU-land-Urza's Saga"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sol Ring": {
+  "oracle_hash": "1d1ab505d0ad7444",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "core.producer {C}{C}",
+    "fixtures": [
+     "WN-R-sol"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast at once",
+   "fixtures": [
+    "WU-cast-Sol Ring"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mana Vault": {
+  "oracle_hash": "247b6e7fe8bfe951",
+  "clauses": [
+   {
+    "text": "This artifact doesn't untap during your untap step.",
+    "status": "HANDLED",
+    "where": "core.NOUNTAP: once used it stays tapped (spent)",
+    "fixtures": [
+     "WN-R-vault"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.",
+    "status": "INAPPLICABLE",
+    "note": "pay {4} to untap: never worth it for this deck (legal choice)"
+   },
+   {
+    "text": "At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.",
+    "status": "HANDLED",
+    "where": "core._run: draw step - 1 damage while it is tapped",
+    "fixtures": [
+     "WN-R-vault-ping"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}{C}{C}.",
+    "status": "HANDLED",
+    "where": "core.producer {C}{C}{C}",
+    "fixtures": [
+     "WN-R-vault"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast for a burst turn",
+   "fixtures": [
+    "WU-cast-Mana Vault"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Boros Signet": {
+  "oracle_hash": "7ba22a5754969925",
+  "clauses": [
+   {
+    "text": "{1}, {T}: Add {R}{W}.",
+    "status": "HANDLED",
+    "where": "core.producer: {1},T -> {R}{W} (net +1)",
+    "fixtures": [
+     "WN-R-signet"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Boros Signet"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Talisman of Conviction": {
+  "oracle_hash": "a535d58d5df7e378",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.producer {C}",
+    "fixtures": [
+     "WN-R-talisman"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R} or {W}. This artifact deals 1 damage to you.",
+    "status": "HANDLED",
+    "where": "core.pain: 1 for {R}/{W}",
+    "fixtures": [
+     "WN-R-talisman"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Talisman of Conviction"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lotus Petal": {
+  "oracle_hash": "aaf522dacc76dfb6",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.pay: any colour, sacrificed when spent",
+    "fixtures": [
+     "WN-R-petal"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Lotus Petal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mox Opal": {
+  "oracle_hash": "d1c28e346ae5c84c",
+  "clauses": [
+   {
+    "text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.",
+    "status": "HANDLED",
+    "where": "core.sources: only with three or more artifacts",
+    "fixtures": [
+     "WN-R-opal"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Mox Opal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mox Amber": {
+  "oracle_hash": "b0ccaf69138653fe",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+    "status": "HANDLED",
+    "where": "core.sources: colours among our legendary creatures (Winota R/W); none without one",
+    "fixtures": [
+     "WN-R-amber"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Mox Amber"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Springleaf Drum": {
+  "oracle_hash": "eaa6ff19a5ec1e5e",
+  "clauses": [
+   {
+    "text": "{T}, Tap an untapped creature you control: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.sources: needs an untapped creature to tap; any colour",
+    "fixtures": [
+     "WN-R-drum"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Springleaf Drum"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ornithopter of Paradise": {
+  "oracle_hash": "eae25fb7f7a9ec26",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "base.kws flying (abstract blockers / real fliers)",
+    "fixtures": [
+     "WN-C-zero-power-attacks"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.producer: any colour, summoning sick",
+    "fixtures": [
+     "WN-R-ornithopter-paradise"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "non-Human attacker"
+   ],
+   "pilot": "cast early; attacks when Winota is out",
+   "fixtures": [
+    "WU-cast-Ornithopter of Paradise"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Angrath's Marauders": {
+  "oracle_hash": "b3bb3c34bdd5c92f",
+  "clauses": [
+   {
+    "text": "If a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: combat damage x2 (mult)",
+    "fixtures": [
+     "WN-C-blade-angrath"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher (Winota hit)"
+   ],
+   "pilot": "top of HIT_RANK; cast with 7 mana",
+   "fixtures": [
+    "WU-cast-Angrath's Marauders"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Blade Historian": {
+  "oracle_hash": "1ac66ed60ea68dd5",
+  "clauses": [
+   {
+    "text": "Attacking creatures you control have double strike.",
+    "status": "HANDLED",
+    "where": "sim_winota: attacking creatures deal double (double strike)",
+    "fixtures": [
+     "WN-C-blade-angrath"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "finisher (Winota hit)"
+   ],
+   "pilot": "HIT_RANK 2",
+   "fixtures": [
+    "WU-cast-Blade Historian"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Combat Celebrant": {
+  "oracle_hash": "9c5a3042bfb8bf82",
+  "clauses": [
+   {
+    "text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: only when declared, once a turn - untap all others and one more combat",
+    "fixtures": [
+     "WN-C-celebrant-declared-only"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "extra combat"
+   ],
+   "pilot": "attacks when it can exert",
+   "fixtures": [
+    "WU-cast-Combat Celebrant"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Raph & Leo, Sibling Rivals": {
+  "oracle_hash": "620bbbcbc3b9a14d",
+  "clauses": [
+   {
+    "text": "Whenever Raph & Leo attack, if it's the first combat phase of the turn, untap one or two target attacking creatures. After this phase, there is an additional combat phase.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: declared in the first combat - untap one or two attackers (Winota first), one more combat",
+    "fixtures": [
+     "WN-C-raph-two"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "extra combat"
+   ],
+   "pilot": "attacks each turn",
+   "fixtures": [
+    "WU-cast-Raph & Leo, Sibling Rivals"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Captain Jean-Luc Picard": {
+  "oracle_hash": "227fdc0e62b5d179",
+  "clauses": [
+   {
+    "text": "Other creatures you control get +1/+1.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: other creatures +1/+1",
+    "fixtures": [
+     "WN-C-picard"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever you cast a creature or Spacecraft spell, create a 1/1 red Officer creature token.",
+    "status": "HANDLED",
+    "where": "sim_winota.resolve: casting a creature spell -> 1/1 Officer",
+    "fixtures": [
+     "WN-C-picard"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Tap seven untapped Officers you control: Search your library for a Spacecraft card, put it onto the battlefield with seven charge counters on it, then shuffle.",
+    "status": "INAPPLICABLE",
+    "note": "tap seven Officers for a Spacecraft: the deck has no Spacecraft card"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "anthem",
+    "token maker"
+   ],
+   "pilot": "cast; usually found by Winota",
+   "fixtures": [
+    "WU-cast-Captain Jean-Luc Picard"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Khan, Despot by Design": {
+  "oracle_hash": "1b87feb652549ab1",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "kws trample (real blocks: trample through chumps)",
+    "fixtures": [
+     "V2-trample-through-chump"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When Khan enters, he deals 1 damage to each opponent and each creature your opponents control.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: 1 damage to each opponent; their 1/1 tokens die (v2 boards); Winota skips him before the floor if the ping would eliminate",
+    "fixtures": [
+     "WN-C-khan-v2",
+     "WN-C-khan-skip-early"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "token sweeper",
+    "damage"
+   ],
+   "pilot": "HIT_RANK; held back before the floor (HOLD_LIFE 2 / ping_cost)",
+   "fixtures": [
+    "WU-cast-Khan, Despot by Design"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Myrel, Shield of Argive": {
+  "oracle_hash": "a2c134ffe4a7f250",
+  "clauses": [
+   {
+    "text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+    "status": "HANDLED",
+    "where": "pod.our_lock: during our turn they cast no spells (counters and combat answers off); creature/artifact abilities on our turn are not used by the pod model",
+    "fixtures": [
+     "WN-H-myrel-lock"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever Myrel attacks, create X 1/1 colorless Soldier artifact creature tokens, where X is the number of Soldiers you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: declared -> X 1/1 Soldier artifact tokens, X = Soldiers we control",
+    "fixtures": [
+     "WN-C-myrel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock",
+    "token engine"
+   ],
+   "pilot": "cast; attacks every turn",
+   "fixtures": [
+    "WU-cast-Myrel, Shield of Argive"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thalia, Guardian of Thraben": {
+  "oracle_hash": "920730bd41d01a8e",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "kws first strike (real blocks)",
+    "fixtures": [
+     "WN-C-humans-dont-trigger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Noncreature spells cost {1} more to cast.",
+    "status": "HANDLED",
+    "where": "pod.tax / threats.develop: their noncreature spells cost {1} more (ours too: base cost)",
+    "fixtures": [
+     "WN-H-thalia-tax"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tax"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Thalia, Guardian of Thraben"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Boromir, Warden of the Tower": {
+  "oracle_hash": "a4ee51fc97467297",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "vigilance: no tap on attack in the model (it never needs to block)",
+    "fixtures": [
+     "WN-C-humans-dont-trigger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever an opponent casts a spell, if no mana was spent to cast it, counter that spell.",
+    "status": "HANDLED",
+    "where": "pod.counters: a free spell (Fierce Guardianship...) is countered",
+    "fixtures": [
+     "WN-H-boromir-free"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice Boromir: Creatures you control gain indestructible until end of turn. The Ring tempts you.",
+    "status": "HANDLED",
+    "where": "pod.respond: sacrificed - creatures gain indestructible (destroy wipes / removal); pod.respond: the Ring tempts us - Winota becomes Ring-bearer (legendary already; can't be blocked by greater power: their blockers are 1/1 tokens, so it rarely matters)",
+    "fixtures": [
+     "WN-P-boromir-sac",
+     "WN-X-ring"
+    ],
+    "note": "HANDLED: pod.respond: sacrificed - creatures gain indestructible (destroy wipes / removal) | HANDLED: pod.respond: the Ring tempts us - Winota becomes Ring-bearer (legendary already; can't be blocked by greater power: their blockers are 1/1 tokens, so it rarely matters)",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "pod.respond: sacrificed - creatures gain indestructible (destroy wipes / removal)",
+      "fixtures": [
+       "WN-P-boromir-sac"
+      ],
+      "note": ""
+     },
+     {
+      "status": "HANDLED",
+      "where": "pod.respond: the Ring tempts us - Winota becomes Ring-bearer (legendary already; can't be blocked by greater power: their blockers are 1/1 tokens, so it rarely matters)",
+      "fixtures": [
+       "WN-X-ring"
+      ],
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "anti-free-spell"
+   ],
+   "pilot": "cast; sacrificed against a destroy wipe",
+   "fixtures": [
+    "WU-cast-Boromir, Warden of the Tower"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ranger-Captain of Eos": {
+  "oracle_hash": "2481e725db8ac8c1",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.generic_etb -> do_tutor: creature with mana value 1 or less to hand",
+    "fixtures": [
+     "WN-C-ranger-tutor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice this creature: Your opponents can't cast noncreature spells this turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: sacrificed on the turn-6+ swing when we are the threat -> pod.our_lock (no noncreature spells)",
+    "fixtures": [
+     "WN-C-ranger-sac"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "lethal-turn protection"
+   ],
+   "pilot": "cast; sacrificed for the big swing",
+   "fixtures": [
+    "WU-cast-Ranger-Captain of Eos"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Voice of Victory": {
+  "oracle_hash": "e98c8fecc139052f",
+  "clauses": [
+   {
+    "text": "Mobilize 2",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: declared -> two 1/1 Warriors tapped and attacking, sacrificed at end of combat",
+    "fixtures": [
+     "WN-C-voice-mobilize"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Your opponents can't cast spells during your turn.",
+    "status": "HANDLED",
+    "where": "pod.our_lock: they cast no spells during our turn",
+    "fixtures": [
+     "WN-H-myrel-lock"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock",
+    "attackers"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Voice of Victory"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Loyal Apprentice": {
+  "oracle_hash": "5922b3e7e61d6134",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "core.enter: haste",
+    "fixtures": [
+     "WN-C-haste"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Lieutenant — At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: a hasty 1/1 flying Thopter each combat while Winota is on the battlefield",
+    "fixtures": [
+     "WN-C-loyal-apprentice"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "token maker"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Loyal Apprentice"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Yuffie, Materia Hunter": {
+  "oracle_hash": "e57108255288127a",
+  "clauses": [
+   {
+    "text": "Ninjutsu {1}{R}",
+    "status": "INAPPLICABLE",
+    "note": "ninjutsu: the pilot casts Yuffie normally (legal choice)"
+   },
+   {
+    "text": "When Yuffie enters, gain control of target noncreature artifact for as long as you control Yuffie. Then you may attach an Equipment you control to Yuffie.",
+    "status": "INAPPLICABLE",
+    "where": "sim_winota.on_enter: gain control of their best noncreature artifact (Coat of Arms, an Altar, a rock) - v2 boards",
+    "fixtures": [
+     "WN-C-yuffie-steal"
+    ],
+    "note": "HANDLED: sim_winota.on_enter: gain control of their best noncreature artifact (Coat of Arms, an Altar, a rock) - v2 boards | INAPPLICABLE: attach an Equipment: the deck has no Equipment",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "sim_winota.on_enter: gain control of their best noncreature artifact (Coat of Arms, an Altar, a rock) - v2 boards",
+      "fixtures": [
+       "WN-C-yuffie-steal"
+      ],
+      "note": ""
+     },
+     {
+      "status": "INAPPLICABLE",
+      "note": "attach an Equipment: the deck has no Equipment"
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "theft"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Yuffie, Materia Hunter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sunset Strikemaster": {
+  "oracle_hash": "65a3007f814aebd8",
+  "clauses": [
+   {
+    "text": "{T}: Add {R}.",
+    "status": "HANDLED",
+    "where": "core.producer {R}",
+    "fixtures": [
+     "WU-cast-Sunset Strikemaster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{2}{R}, {T}, Sacrifice this creature: It deals 6 damage to target creature with flying.",
+    "status": "INAPPLICABLE",
+    "note": "6 damage to a flier: the pilot keeps it as a mana dork (legal choice). Reopen if Faerie blockers stop Winota"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "Human"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Sunset Strikemaster"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cathar Commando": {
+  "oracle_hash": "d95d6104465d7826",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: cast in our main phase (legal)"
+   },
+   {
+    "text": "{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+    "status": "HANDLED",
+    "where": "pod.window: {1}, sacrifice - destroy their best artifact/enchantment at instant speed (Impact Tremors, Coat of Arms, Altars, Propaganda)",
+    "fixtures": [
+     "WN-H-cathar"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "cast; held as an answer on the battlefield",
+   "fixtures": [
+    "WU-cast-Cathar Commando"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Goblin Rabblemaster": {
+  "oracle_hash": "ce516df23d18375a",
+  "clauses": [
+   {
+    "text": "Other Goblin creatures you control attack each combat if able.",
+    "status": "HANDLED",
+    "where": "base.attackers: every able creature attacks each combat - other Goblins included",
+    "fixtures": [
+     "WN-C-rabblemaster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: hasty 1/1 Goblin each combat",
+    "fixtures": [
+     "WN-C-rabblemaster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Goblin.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: +1/+0 per other attacking Goblin",
+    "fixtures": [
+     "WN-C-rabblemaster"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "token maker",
+    "Winota triggers"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Goblin Rabblemaster"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Legion Warboss": {
+  "oracle_hash": "e3a09fdcc124c1d0",
+  "clauses": [
+   {
+    "text": "Mentor",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: mentor - +1/+1 counter on an attacker with lesser power",
+    "fixtures": [
+     "WN-X-mentor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: a hasty Goblin each combat that attacks",
+    "fixtures": [
+     "WN-C-rabblemaster"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "token maker"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Legion Warboss"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Howlsquad Heavy": {
+  "oracle_hash": "533470557d183dda",
+  "clauses": [
+   {
+    "text": "Start your engines!",
+    "status": "HANDLED",
+    "where": "sim_winota.end_step: speed +1 once a turn when an opponent lost life during our turn (max 4)",
+    "fixtures": [
+     "WN-X-speed"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Other Goblins you control have haste.",
+    "status": "HANDLED",
+    "where": "core.enter: Goblins with haste is printed on it - tokens enter unsick in sim_winota",
+    "fixtures": [
+     "WN-C-rabblemaster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token attacks this combat if able.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: a Goblin token each combat that attacks",
+    "fixtures": [
+     "WN-C-rabblemaster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Max speed — {T}: Add {R} for each Goblin you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.max_speed: at speed 4, {T}: {R} per Goblin (this turn only) when there is something to cast",
+    "fixtures": [
+     "WN-X-speed"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "token maker"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Howlsquad Heavy"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Legion Loyalist": {
+  "oracle_hash": "d25b2f868ac43490",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "core.enter: haste",
+    "fixtures": [
+     "WN-C-haste"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: battalion - first strike, trample, creature tokens can't block",
+    "fixtures": [
+     "WN-C-loyalist-battalion"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "evasion"
+   ],
+   "pilot": "cast early; attacks with two others",
+   "fixtures": [
+    "WU-cast-Legion Loyalist"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Goblin Matron": {
+  "oracle_hash": "e5710f08a90938a5",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.generic_etb -> do_tutor: a Goblin card to hand",
+    "fixtures": [
+     "WN-C-matron"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor",
+    "non-Human"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Goblin Matron"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Signal Pest": {
+  "oracle_hash": "cd5850ebe581cbd2",
+  "clauses": [
+   {
+    "text": "Battle cry",
+    "status": "HANDLED",
+    "where": "sim_winota.power: battle cry only when it attacks",
+    "fixtures": [
+     "WN-C-pest-battlecry"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This creature can't be blocked except by creatures with flying or reach.",
+    "status": "HANDLED",
+    "where": "sim_winota.kws: blockable only by fliers / reach",
+    "fixtures": [
+     "WN-C-pest-battlecry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump",
+    "non-Human"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Signal Pest"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Gingerbrute": {
+  "oracle_hash": "fe99a656254ff795",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "core.enter: haste",
+    "fixtures": [
+     "WN-C-haste"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}: This creature can't be blocked this turn except by creatures with haste.",
+    "status": "HANDLED",
+    "where": "sim_winota.kws: treated as unblockable ({1}: only haste creatures block it)",
+    "fixtures": [
+     "WN-C-zero-power-attacks"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{2}, {T}, Sacrifice this creature: You gain 3 life.",
+    "status": "INAPPLICABLE",
+    "note": "{2},T,sacrifice: gain 3 life - not used"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Gingerbrute"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hope of Ghirapur": {
+  "oracle_hash": "7569368cbb70db89",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws flying",
+    "fixtures": [
+     "WN-H-hope"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: after it connects on turn 5+, sacrificed - that player casts no noncreature spells until our next turn",
+    "fixtures": [
+     "WN-H-hope"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock",
+    "non-Human"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Hope of Ghirapur"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ornithopter": {
+  "oracle_hash": "702e75e747760229",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws flying",
+    "fixtures": [
+     "WN-C-zero-power-attacks"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker (0 power)"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Ornithopter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Memnite": {
+  "oracle_hash": "1c393b61c42f1366",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "non-Human attacker"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Memnite"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "vanilla 1/1 artifact creature",
+   "fixtures": [
+    "WN-C-trigger",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Phyrexian Walker": {
+  "oracle_hash": "2e62305a6b7ef684",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "non-Human attacker (0 power)"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Phyrexian Walker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "vanilla 0/3",
+   "fixtures": [
+    "WN-C-zero-power-attacks",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Crookshank Kobolds": {
+  "oracle_hash": "9ed08075a0ca2849",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "non-Human attacker (0 power)"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Crookshank Kobolds"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "vanilla 0/1",
+   "fixtures": [
+    "WN-C-zero-power-attacks",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Kobolds of Kher Keep": {
+  "oracle_hash": "c933ea61fdaf2684",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "non-Human attacker (0 power)"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Kobolds of Kher Keep"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "vanilla 0/1",
+   "fixtures": [
+    "WN-C-zero-power-attacks",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Rograkh, Son of Rohgahh": {
+  "oracle_hash": "40f2f7b3e25f43e1",
+  "clauses": [
+   {
+    "text": "First strike, menace, trample",
+    "status": "HANDLED",
+    "where": "sim_winota.kws: first strike, menace (two blockers), trample",
+    "fixtures": [
+     "WN-C-zero-power-attacks"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Partner",
+    "status": "INAPPLICABLE",
+    "note": "partner: commander-only rule; Rograkh is in the 99"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker (0 power)"
+   ],
+   "pilot": "cast for free",
+   "fixtures": [
+    "WU-cast-Rograkh, Son of Rohgahh"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Quicksilver, Brash Blur": {
+  "oracle_hash": "cd19d1e82d17aeaa",
+  "clauses": [
+   {
+    "text": "If Quicksilver, Brash Blur is in your opening hand, you may begin the game with him on the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_winota.setup: begins on the battlefield from the opening hand",
+    "fixtures": [
+     "WN-C-haste"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "core.enter: haste",
+    "fixtures": [
+     "WN-C-haste"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Power-up — {4}{R}: Put a +1/+1 counter and a double strike counter on Quicksilver.",
+    "status": "HANDLED",
+    "where": "sim_winota.main: power-up {4}{R} once with nothing better to cast -> +1/+1 and double strike",
+    "fixtures": [
+     "WN-C-quicksilver-power"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker"
+   ],
+   "pilot": "starts on the battlefield when in the opening hand",
+   "fixtures": [
+    "WU-cast-Quicksilver, Brash Blur"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ragavan, Nimble Pilferer": {
+  "oracle_hash": "e23d1ce25b3a85e9",
+  "clauses": [
+   {
+    "text": "Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: combat damage to a player -> a Treasure; sim_winota.ragavan_exile: their top card exiled (denied); cast after combat if its colours are ours and affordable (a creature joins us, removal hits their best threat)",
+    "fixtures": [
+     "WN-C-ragavan",
+     "WN-X-ragavan-cast"
+    ],
+    "note": "HANDLED: sim_winota.v2_damage: combat damage to a player -> a Treasure | HANDLED: sim_winota.ragavan_exile: their top card exiled (denied); cast after combat if its colours are ours and affordable (a creature joins us, removal hits their best threat)",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "sim_winota.v2_damage: combat damage to a player -> a Treasure",
+      "fixtures": [
+       "WN-C-ragavan"
+      ],
+      "note": ""
+     },
+     {
+      "status": "HANDLED",
+      "where": "sim_winota.ragavan_exile: their top card exiled (denied); cast after combat if its colours are ours and affordable (a creature joins us, removal hits their best threat)",
+      "fixtures": [
+       "WN-X-ragavan-cast"
+      ],
+      "note": ""
+     }
+    ]
+   },
+   {
+    "text": "Dash {1}{R}",
+    "status": "INAPPLICABLE",
+    "note": "dash: Ragavan is cast for {R} and stays (legal choice)"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker",
+    "mana"
+   ],
+   "pilot": "cast turn one",
+   "fixtures": [
+    "WU-cast-Ragavan, Nimble Pilferer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Fíli and Kíli, Joyous": {
+  "oracle_hash": "6783542c8aa028a1",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "core.enter: haste",
+    "fixtures": [
+     "WN-C-haste"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
+    "status": "INAPPLICABLE",
+    "note": "{T}: {R}{R} only for Dwarf / Equipment / Saga spells - the deck casts none (Urza's Saga is played as a land)"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Fíli and Kíli, Joyous"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Phelia, Exuberant Shepherd": {
+  "oracle_hash": "314ac7bf6a164cc1",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: cast in our main phase"
+   },
+   {
+    "text": "Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step; sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
+    "fixtures": [
+     "WN-C-phelia",
+     "WN-X-phelia-own"
+    ],
+    "note": "HANDLED: sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step | HANDLED: sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step",
+      "fixtures": [
+       "WN-C-phelia"
+      ],
+      "note": ""
+     },
+     {
+      "status": "HANDLED",
+      "where": "sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
+      "fixtures": [
+       "WN-X-phelia-own"
+      ],
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "blocker removal"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Phelia, Exuberant Shepherd"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Archon of Emeria": {
+  "oracle_hash": "8d4fedc4658b9827",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws flying",
+    "fixtures": [
+     "WN-H-archon-one-spell"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Each player can't cast more than one spell each turn.",
+    "status": "HANDLED",
+    "where": "pod.can_cast / threats.develop: each opponent one spell a turn; core.one_spell binds us",
+    "fixtures": [
+     "WN-H-archon-one-spell",
+     "WN-H-archon-us"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Nonbasic lands your opponents control enter tapped.",
+    "status": "HANDLED",
+    "where": "threats.land_drop: a nonbasic land they play enters tapped - one less mana that turn",
+    "fixtures": [
+     "WN-X-archon-land"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Archon of Emeria"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aven Mindcensor": {
+  "oracle_hash": "4998d2f769f88a00",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: cast in our main phase"
+   },
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws flying",
+    "fixtures": [
+     "WN-H-mindcensor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If an opponent would search a library, that player searches the top four cards of that library instead.",
+    "status": "HANDLED",
+    "where": "threats.develop: their removed pieces come back from searches less often (top four only)",
+    "fixtures": [
+     "WN-H-mindcensor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "hate"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Aven Mindcensor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Linvala, Keeper of Silence": {
+  "oracle_hash": "ae458f815e5fd2da",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws flying",
+    "fixtures": [
+     "WN-H-linvala-krenko"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Activated abilities of creatures your opponents control can't be activated.",
+    "status": "HANDLED",
+    "where": "threats: their creatures' activated abilities can't be activated (Krenko, Kiki-Jiki, creature sac outlets)",
+    "fixtures": [
+     "WN-H-linvala-krenko",
+     "WN-H-linvala-outlets"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "hate"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Linvala, Keeper of Silence"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Soulless Jailer": {
+  "oracle_hash": "935d440cef56ffe8",
+  "clauses": [
+   {
+    "text": "Permanent cards in graveyards can't enter the battlefield.",
+    "status": "HANDLED",
+    "where": "threats.Sephiroth: no recursion from the graveyard (loops and recursive fodder off)",
+    "fixtures": [
+     "WN-H-jailer-loop"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Players can't cast noncreature spells from graveyards or exile.",
+    "status": "HANDLED",
+    "where": "threats.Krenko: no Faithless Looting flashback; pod: no Emet-Selch recast from Y'shtola's graveyard",
+    "fixtures": [
+     "WN-X-jailer-flashback",
+     "WN-X-emet"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "hate"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Soulless Jailer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Archivist of Oghma": {
+  "oracle_hash": "f6aaae6d9cb33b87",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: cast in our main phase"
+   },
+   {
+    "text": "Whenever an opponent searches their library, you gain 1 life and draw a card.",
+    "status": "HANDLED",
+    "where": "core.opponents_turns: opponents search about one round in two -> draw (abstract rate)",
+    "fixtures": [
+     "WU-cast-Archivist of Oghma"
+    ],
+    "note": "rate assumed, not counted from their boards"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Archivist of Oghma"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Selfless Spirit": {
+  "oracle_hash": "5a9bb84ef9dad24a",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws flying",
+    "fixtures": [
+     "WN-P-selfless"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice this creature: Creatures you control gain indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "pod.respond: sacrificed - creatures gain indestructible against a destroy wipe / removal",
+    "fixtures": [
+     "WN-P-selfless"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "cast; sacrificed against a wipe",
+   "fixtures": [
+    "WU-cast-Selfless Spirit"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mother of Runes": {
+  "oracle_hash": "c0f23320f3da1f1f",
+  "clauses": [
+   {
+    "text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.cmd_shield: protects Winota from a targeted answer ~70%",
+    "fixtures": [
+     "WN-P-shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Mother of Runes"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Giver of Runes": {
+  "oracle_hash": "88cd9c584af0f0aa",
+  "clauses": [
+   {
+    "text": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.cmd_shield: protects Winota ~70%",
+    "fixtures": [
+     "WN-P-shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Giver of Runes"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skrelv, Defector Mite": {
+  "oracle_hash": "94b1f264da0399b5",
+  "clauses": [
+   {
+    "text": "Toxic 1",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: toxic 1 - a poison counter when it connects",
+    "fixtures": [
+     "WN-X-toxic"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Skrelv can't block.",
+    "status": "HANDLED",
+    "where": "threats.Krenko: our blockers exclude a creature that can't block",
+    "fixtures": [
+     "WN-C-skrelv-no-block"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.cmd_shield: hexproof from a colour for Winota ~70%",
+    "fixtures": [
+     "WN-P-shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Skrelv, Defector Mite"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Alseid of Life's Bounty": {
+  "oracle_hash": "4803f424a6ef810d",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "lifelink: sim_winota.v2_damage gains life when a lifelink creature connects",
+    "fixtures": [
+     "WN-C-ocelot-lifelink"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.cmd_shield: sacrificed for protection once ~70%",
+    "fixtures": [
+     "WN-P-shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WU-cast-Alseid of Life's Bounty"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ocelot Pride": {
+  "oracle_hash": "56567292e73f9e6d",
+  "clauses": [
+   {
+    "text": "First strike, lifelink",
+    "status": "HANDLED",
+    "where": "kws first strike; lifelink gains life on connecting",
+    "fixtures": [
+     "WN-C-ocelot-lifelink"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Ascend",
+    "status": "HANDLED",
+    "where": "core.generic_end_step: ascend - the city's blessing is kept once we control ten permanents",
+    "fixtures": [
+     "WN-X-ocelot-blessing"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's blessing, for each token you control that entered this turn, create a token that's a copy of it.",
+    "status": "HANDLED",
+    "where": "core.generic_end_step: life gained this turn -> a 1/1 Cat; with the city's blessing a copy of each token that entered this turn",
+    "fixtures": [
+     "WN-C-ocelot-lifelink",
+     "WN-X-ocelot-blessing"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "token maker"
+   ],
+   "pilot": "cast turn one",
+   "fixtures": [
+    "WU-cast-Ocelot Pride"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kira Nerys, Firebrand": {
+  "oracle_hash": "7bc7956ae148ce37",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "kws trample",
+    "fixtures": [
+     "WN-C-kira"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If a creature you control would enter while you control an attacking creature, instead it enters tapped and attacking.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: creatures entering while we attack enter tapped and attacking (Myrel's Soldiers; Winota's Humans already do)",
+    "fixtures": [
+     "WN-X-kira-soldiers"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever another creature you control enters, it gets +1/+1 until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter / on_token: another creature entering gets +1/+1",
+    "fixtures": [
+     "WN-C-kira"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Kira Nerys, Firebrand"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "White Orchid Phantom": {
+  "oracle_hash": "491943781e91d8bf",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "kws flying, first strike",
+    "fixtures": [
+     "WU-cast-White Orchid Phantom"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, destroy up to one target nonbasic land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: their nonbasic destroyed, a basic searched that enters tapped - one less mana on their next turn",
+    "fixtures": [
+     "WN-X-orchid"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "attacker"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-White Orchid Phantom"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Pilgrim of the Ages": {
+  "oracle_hash": "02d28ca306958748",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.do_tutor: a basic Plains card to hand (basic only)",
+    "fixtures": [
+     "WN-C-pilgrim"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{6}: Return this card from your graveyard to your hand.",
+    "status": "INAPPLICABLE",
+    "note": "{6}: return from graveyard - not used"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "land"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WU-cast-Pilgrim of the Ages"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Solitude": {
+  "oracle_hash": "4e46cda9c7f40e54",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: evoked at instant speed instead"
+   },
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "lifelink: when it connects",
+    "fixtures": [
+     "WN-C-ocelot-lifelink"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, exile up to one other target creature. That creature's controller gains life equal to its power.",
+    "status": "HANDLED",
+    "where": "core.control_shot -> pod.answer / pod.window evoke: exile their best creature (they gain life = power, not tracked)",
+    "fixtures": [
+     "WN-H-solitude-evoke"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Evoke—Exile a white card from your hand.",
+    "status": "HANDLED",
+    "where": "pod.window: evoke by exiling a white non-key card from hand",
+    "fixtures": [
+     "WN-H-solitude-evoke"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "evoked at their best creature threat",
+   "fixtures": [
+    "WN-H-solitude-evoke"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Deflecting Swat": {
+  "oracle_hash": "17fd663aeb1c0658",
+  "clauses": [
+   {
+    "text": "If you control a commander, you may cast this spell without paying its mana cost.",
+    "status": "HANDLED",
+    "where": "core.try_protect / pod.respond: free while we control our commander",
+    "fixtures": [
+     "P-flawless-free"
+    ],
+    "note": ""
+   },
+   {
+    "text": "You may choose new targets for target spell or ability.",
+    "status": "HANDLED",
+    "where": "core.SWAP: redirect a targeted answer (never a wipe)",
+    "fixtures": [
+     "P-flawless-free"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held for a targeted answer at Winota",
+   "fixtures": [
+    "P-flawless-free"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flare of Fortitude": {
+  "oracle_hash": "7abff7bd1c1ca675",
+  "clauses": [
+   {
+    "text": "You may sacrifice a nontoken white creature rather than pay this spell's mana cost.",
+    "status": "HANDLED",
+    "where": "pod.respond: alternative cost - sacrifice a nontoken white creature (not the one saved)",
+    "fixtures": [
+     "WN-P-flare-sac"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Until end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.",
+    "status": "HANDLED",
+    "where": "pod.respond: hexproof + indestructible -> stops destroy wipes and targeted removal",
+    "fixtures": [
+     "WN-P-flare-sac"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held for a wipe",
+   "fixtures": [
+    "WN-P-flare-sac"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flawless Maneuver": {
+  "oracle_hash": "e790d818a4bef2d7",
+  "clauses": [
+   {
+    "text": "If you control a commander, you may cast this spell without paying its mana cost.",
+    "status": "HANDLED",
+    "where": "free while we control our commander",
+    "fixtures": [
+     "WN-P-flawless"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Creatures you control gain indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "indestructible: stops destroy, not -X/-X",
+    "fixtures": [
+     "WN-P-flawless",
+     "WN-P-flawless-minus"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held for a wipe",
+   "fixtures": [
+    "WN-P-flawless"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Loran's Escape": {
+  "oracle_hash": "1be6a4e3f607a39e",
+  "clauses": [
+   {
+    "text": "Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.",
+    "status": "HANDLED",
+    "where": "pod.respond: one target hexproof + indestructible - on a wipe only that one survives (wipe_keep: Winota); scry 1",
+    "fixtures": [
+     "P-loran-one",
+     "WN-P-loran"
+    ],
+    "note": "HANDLED: pod.respond: one target hexproof + indestructible - on a wipe only that one survives (wipe_keep: Winota) | HANDLED: scry 1",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "pod.respond: one target hexproof + indestructible - on a wipe only that one survives (wipe_keep: Winota)",
+      "fixtures": [
+       "WN-P-loran"
+      ],
+      "note": ""
+     },
+     {
+      "status": "HANDLED",
+      "where": "scry 1",
+      "fixtures": [
+       "P-loran-one"
+      ],
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held for removal on Winota",
+   "fixtures": [
+    "WN-P-loran"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tibalt's Trickery": {
+  "oracle_hash": "3314da0b41de60fa",
+  "clauses": [
+   {
+    "text": "Counter target spell. Choose 1, 2, or 3 at random. Its controller mills that many cards, then exiles cards from the top of their library until they exile a nonland card with a different name than that spell. They may cast that card without paying its mana cost. Then they put the exiled cards on the bottom of their library in a random order.",
+    "status": "HANDLED",
+    "where": "pod.respond: counter target spell (a wipe or removal); pod.respond: they mill 1-3, then cast the next nonland card of their library free",
+    "fixtures": [
+     "WN-P-trickery",
+     "WN-X-trickery-freecast"
+    ],
+    "note": "HANDLED: pod.respond: counter target spell (a wipe or removal) | HANDLED: pod.respond: they mill 1-3, then cast the next nonland card of their library free",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "pod.respond: counter target spell (a wipe or removal)",
+      "fixtures": [
+       "WN-P-trickery"
+      ],
+      "note": ""
+     },
+     {
+      "status": "HANDLED",
+      "where": "pod.respond: they mill 1-3, then cast the next nonland card of their library free",
+      "fixtures": [
+       "WN-X-trickery-freecast"
+      ],
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held for a wipe",
+   "fixtures": [
+    "WN-P-trickery"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Surge of Salvation": {
+  "oracle_hash": "c5733428e332c507",
+  "clauses": [
+   {
+    "text": "You and permanents you control gain hexproof until end of turn. Prevent all damage that black and/or red sources would deal to creatures you control this turn.",
+    "status": "HANDLED",
+    "where": "pod.respond: hexproof for us and our permanents (targeted answers); pod.wipe: damage from red/black sources prevented - Blasphemous Act kills only their creatures",
+    "fixtures": [
+     "WN-H-surge-blasphemous",
+     "WN-P-shield"
+    ],
+    "note": "HANDLED: pod.respond: hexproof for us and our permanents (targeted answers) | HANDLED: pod.wipe: damage from red/black sources prevented - Blasphemous Act kills only their creatures",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "pod.respond: hexproof for us and our permanents (targeted answers)",
+      "fixtures": [
+       "WN-P-shield"
+      ],
+      "note": ""
+     },
+     {
+      "status": "HANDLED",
+      "where": "pod.wipe: damage from red/black sources prevented - Blasphemous Act kills only their creatures",
+      "fixtures": [
+       "WN-H-surge-blasphemous"
+      ],
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "held for a red/black wipe",
+   "fixtures": [
+    "WN-H-surge-blasphemous"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Scout's Warning": {
+  "oracle_hash": "1ea66c50305cc867",
+  "clauses": [
+   {
+    "text": "The next creature card you play this turn can be played as though it had flash.",
+    "status": "INAPPLICABLE",
+    "note": "the next creature card as though it had flash: our creatures are cast in our own main phase"
+   },
+   {
+    "text": "Draw a card.",
+    "status": "HANDLED",
+    "where": "base.resolve: draw a card",
+    "fixtures": [
+     "WN-S-scout"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "cantrip"
+   ],
+   "pilot": "cast as a cantrip",
+   "fixtures": [
+    "WN-S-scout"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Test of Conviction": {
+  "oracle_hash": "5b0dbae779039858",
+  "clauses": [
+   {
+    "text": "Choose one —",
+    "status": "INAPPLICABLE",
+    "note": "choose one: the pilot picks"
+   },
+   {
+    "text": "• Battle Stations — Put a +1/+1 counter on each creature you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.resolve: four or more creatures -> a +1/+1 counter on each",
+    "fixtures": [
+     "WN-S-test-counters"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Begin Negotiations — Target opponent draws a card. You draw two cards.",
+    "status": "HANDLED",
+    "where": "sim_winota.resolve: otherwise draw two (an opponent draws one)",
+    "fixtures": [
+     "WN-S-test-draw"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump",
+    "card draw"
+   ],
+   "pilot": "cast with four creatures, else for cards",
+   "fixtures": [
+    "WU-cast-Test of Conviction"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swords to Plowshares": {
+  "oracle_hash": "073f07d0065775be",
+  "clauses": [
+   {
+    "text": "Exile target creature. Its controller gains life equal to its power.",
+    "status": "HANDLED",
+    "where": "pod.window / pod.answer: exile their best creature threat at instant speed; its controller gains life equal to its power",
+    "fixtures": [
+     "WK-swords"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "held as an instant answer",
+   "fixtures": [
+    "WK-swords"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Path to Exile": {
+  "oracle_hash": "847556f477dc7c90",
+  "clauses": [
+   {
+    "text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "pod.answer: exile their best creature threat; they search a basic land tapped (+1 land, not usable that turn)",
+    "fixtures": [
+     "WK-path"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "held as an instant answer",
+   "fixtures": [
+    "WK-path"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyclave Apparition": {
+  "oracle_hash": "1b0bad21f94da377",
+  "clauses": [
+   {
+    "text": "When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less.",
+    "status": "HANDLED",
+    "where": "core.control_shot -> pod.answer: their best nonland, nontoken permanent with mana value 4 or less (exile: Purphoros too)",
+    "fixtures": [
+     "WK-skyclave",
+     "WK-skyclave-mv"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card.",
+    "status": "HANDLED",
+    "where": "pod.wipe: when it dies the owner of the exiled card gets an Illusion token",
+    "fixtures": [
+     "WK-skyclave-leaves"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "cast when a target is worth it",
+   "fixtures": [
+    "WK-skyclave"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Grand Abolisher": {
+  "oracle_hash": "2290d8f153184de9",
+  "clauses": [
+   {
+    "text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+    "status": "HANDLED",
+    "where": "pod.our_lock: during our turn they cast no spells (counters and combat answers off)",
+    "fixtures": [
+     "WK-abolisher"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-abolisher"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Deafening Silence": {
+  "oracle_hash": "9e529507441afb54",
+  "clauses": [
+   {
+    "text": "Each player can't cast more than one noncreature spell each turn.",
+    "status": "HANDLED",
+    "where": "pod.can_cast / threats.develop: one noncreature spell each turn for them; base.main: us too",
+    "fixtures": [
+     "WK-deafening",
+     "WK-deafening-us"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-deafening-us"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Drannith Magistrate": {
+  "oracle_hash": "2a66260b1170eea9",
+  "clauses": [
+   {
+    "text": "Your opponents can't cast spells from anywhere other than their hands.",
+    "status": "HANDLED",
+    "where": "threats.develop: they cannot cast their commander from the command zone; pod: no Emet-Selch graveyard recast",
+    "fixtures": [
+     "WK-drannith"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-drannith"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eidolon of Rhetoric": {
+  "oracle_hash": "77aa8f9e9c0aaa86",
+  "clauses": [
+   {
+    "text": "Each player can't cast more than one spell each turn.",
+    "status": "HANDLED",
+    "where": "pod.archon: each player one spell a turn (core.one_spell binds us)",
+    "fixtures": [
+     "WK-eidolon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-eidolon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ethersworn Canonist": {
+  "oracle_hash": "1357103a95aabf8d",
+  "clauses": [
+   {
+    "text": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.",
+    "status": "HANDLED",
+    "where": "pod.noncre_cap / threats.develop: one nonartifact spell a turn for them; base.main: us too (our artifact creatures still flow)",
+    "fixtures": [
+     "WK-canonist"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-canonist"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Esper Sentinel": {
+  "oracle_hash": "04d863277ed5829a",
+  "clauses": [
+   {
+    "text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+    "status": "HANDLED",
+    "where": "pod.sentinel: their first noncreature spell each turn - we draw unless they pay {1} (about half the time)",
+    "fixtures": [
+     "WK-sentinel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "cast turn one",
+   "fixtures": [
+    "WK-sentinel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thalia, Heretic Cathar": {
+  "oracle_hash": "98ac4cb4e7a5a5e6",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "first strike",
+    "fixtures": [
+     "WK-thalia-hc"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Creatures and nonbasic lands your opponents control enter tapped.",
+    "status": "HANDLED",
+    "where": "threats: their creatures enter tapped (no hasty attacks, no blocks on our turn); their nonbasic lands enter tapped",
+    "fixtures": [
+     "WK-thalia-hc"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-thalia-hc"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Silence": {
+  "oracle_hash": "7c1a6752026fc4d9",
+  "clauses": [
+   {
+    "text": "Your opponents can't cast spells this turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: cast on the turn-6+ swing when we are the threat -> pod.our_lock this turn",
+    "fixtures": [
+     "WK-silence"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lethal-turn protection"
+   ],
+   "pilot": "held for the swing that matters",
+   "fixtures": [
+    "WK-silence"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Professional Face-Breaker": {
+  "oracle_hash": "eabea96544206c01",
+  "clauses": [
+   {
+    "text": "Menace",
+    "status": "HANDLED",
+    "where": "menace (two blockers needed)",
+    "fixtures": [
+     "WK-facebreaker"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: combat damage to a player -> a Treasure",
+    "fixtures": [
+     "WK-facebreaker"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.facebreaker: second main - sacrifice a Treasure, play our top card if possible",
+    "fixtures": [
+     "WK-facebreaker"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "card advantage"
+   ],
+   "pilot": "cast; found by Winota",
+   "fixtures": [
+    "WK-facebreaker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lena, Selfless Champion": {
+  "oracle_hash": "4f97f698dba21487",
+  "clauses": [
+   {
+    "text": "When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: a 1/1 Soldier for each nontoken creature",
+    "fixtures": [
+     "WK-lena"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "pod.respond: sacrificed against a destroy wipe - creatures with power less than 3 survive (Winota does not)",
+    "fixtures": [
+     "WK-lena"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tokens",
+    "protection"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-lena"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Goldnight Commander": {
+  "oracle_hash": "a3fed4af62215ef1",
+  "clauses": [
+   {
+    "text": "Whenever another creature you control enters, creatures you control get +1/+1 until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.goldnight: another creature enters -> our creatures +1/+1 until end of turn (tokens and Winota hits too)",
+    "fixtures": [
+     "WK-goldnight"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump"
+   ],
+   "pilot": "top of HIT_RANK after the doublers",
+   "fixtures": [
+    "WK-goldnight"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Imperial Recruiter": {
+  "oracle_hash": "171bb0b3533bcf3a",
+  "clauses": [
+   {
+    "text": "When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.do_tutor: a creature with power 2 or less to hand",
+    "fixtures": [
+     "WK-imperial"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WK-imperial"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Recruiter of the Guard": {
+  "oracle_hash": "be1addfc6191dc1a",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.do_tutor: a creature with toughness 2 or less to hand",
+    "fixtures": [
+     "WK-recruiter-guard"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WK-recruiter-guard"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Greymond, Avacyn's Stalwart": {
+  "oracle_hash": "9cac69c6bd2535c4",
+  "clauses": [
+   {
+    "text": "As Greymond, Avacyn's Stalwart enters, choose two abilities from among first strike, vigilance, and lifelink.",
+    "status": "INAPPLICABLE",
+    "note": "the two abilities are chosen as it enters: first strike and lifelink"
+   },
+   {
+    "text": "Humans you control have each of the chosen abilities.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: Humans have lifelink (first strike only matters in blocks the model abstracts)",
+    "fixtures": [
+     "WK-greymond"
+    ],
+    "note": ""
+   },
+   {
+    "text": "As long as you control four or more Humans, Humans you control get +2/+2.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: four or more Humans -> Humans +2/+2",
+    "fixtures": [
+     "WK-greymond"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "anthem"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-greymond"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Geist-Honored Monk": {
+  "oracle_hash": "6501c8e835e45e40",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "vigilance: it never needs to block",
+    "fixtures": [
+     "WK-monk"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Geist-Honored Monk's power and toughness are each equal to the number of creatures you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: power = creatures we control",
+    "fixtures": [
+     "WK-monk"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, create two 1/1 white Spirit creature tokens with flying.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: two 1/1 flying Spirits (non-Human attackers)",
+    "fixtures": [
+     "WK-monk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tokens"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-monk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Phoenix Chick": {
+  "oracle_hash": "207393a7146feef1",
+  "clauses": [
+   {
+    "text": "Flying, haste",
+    "status": "HANDLED",
+    "where": "flying, haste",
+    "fixtures": [
+     "WK-phoenix"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This creature can't block.",
+    "status": "HANDLED",
+    "where": "threats: can't block - excluded from our blockers",
+    "fixtures": [
+     "WK-phoenix-no-block"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: attacking with three or more, pay {R}{R}: back tapped and attacking with a +1/+1 counter",
+    "fixtures": [
+     "WK-phoenix"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "recursive attacker"
+   ],
+   "pilot": "cast early; returns when we go wide",
+   "fixtures": [
+    "WK-phoenix"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Spirit of the Labyrinth": {
+  "oracle_hash": "c342d040c8fd8135",
+  "clauses": [
+   {
+    "text": "Each player can't draw more than one card each turn.",
+    "status": "HANDLED",
+    "where": "core.draw / threats.draw: each player draws at most one card a turn",
+    "fixtures": [
+     "WK-labyrinth",
+     "WK-labyrinth-them"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-labyrinth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Captain of the Watch": {
+  "oracle_hash": "6818ef929d53f197",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "vigilance",
+    "fixtures": [
+     "WK-captain"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Other Soldier creatures you control get +1/+1 and have vigilance.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: other Soldiers +1/+1",
+    "fixtures": [
+     "WK-captain"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, create three 1/1 white Soldier creature tokens.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: three 1/1 Soldiers",
+    "fixtures": [
+     "WK-captain"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tokens",
+    "anthem"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-captain"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ }
+}

@@ -116,6 +116,7 @@ Canyon Slough,1,0,0,precon: Blight Curse
 Captain America's Motorcycle,0,1,0,
 "Captain America, Liberator",0,0,0,
 Captain Jean-Luc Picard,0,0,1,
+Captain of the Watch,0,0,1,batch 2 final
 Caravan Vigil,0,0,2,batch 2 final
 Carnifex Demon,1,0,0,precon: Blight Curse
 Carpet of Flowers,0,1,0,
@@ -311,8 +312,8 @@ Fire // Ice,0,0,1,batch 2 final
 Fire Covenant,1,0,0,precon: Blight Curse
 Fireshrieker,0,0,0,
 Flare of Duplication,0,1,0,
-Flare of Fortitude,0,0,2,batch 2 final
-Flawless Maneuver,0,1,1,
+Flare of Fortitude,0,0,1,batch 2 final
+Flawless Maneuver,0,1,0,
 Fleecemane Lion,1,0,0,precon: Wakanda Forever
 Fleet Captain Christopher Pike,0,0,0,
 Flooded Grove,1,0,0,precon: Elven Council
@@ -338,6 +339,7 @@ Galvanic Blast,0,2,0,
 Gamble,0,1,0,
 "Gandalf, Westward Voyager",1,0,0,precon: Elven Council
 Garruk's Uprising,0,0,0,
+Geist-Honored Monk,0,0,1,batch 2 final
 Gemstone Caverns,0,5,0,
 Generous Gift,1,0,0,precon: Wakanda Forever
 Genesis Wave,1,0,0,precon: Elven Council
@@ -359,6 +361,7 @@ Goblin Welder,0,1,0,
 God-Pharaoh's Statue,0,1,0,
 Godless Shrine,0,1,0,
 "Gogo, Mysterious Mime",0,1,0,
+Goldnight Commander,0,0,1,batch 2 final
 Goldspan Dragon,0,0,0,batch 2 final
 Golgari Rot Farm,1,0,0,precon: Blight Curse
 Grafdigger's Cage,0,3,0,
@@ -476,6 +479,7 @@ Legion Loyalist,0,0,1,
 Legion Warboss,0,0,1,
 Legolas Greenleaf,1,0,0,precon: Elven Council
 Legolas's Quick Reflexes,0,1,0,
+"Lena, Selfless Champion",0,0,1,batch 2 final
 Ley Weaver,0,1,0,
 Leyline Axe,0,0,0,batch 2 final
 Liberated Dwarf,0,1,0,
@@ -492,7 +496,7 @@ Lion's Eye Diamond,1,2,0,own (Wakanda)
 Liquimetal Torque,0,1,0,
 Llanowar Elves,1,0,0,own (Wakanda)
 Lonely Sandbar,1,0,0,precon: Elven Council
-Loran's Escape,0,0,2,batch 2 final
+Loran's Escape,0,0,1,batch 2 final
 Lothlórien Blade,1,0,0,precon: Elven Council
 Lotus Cobra,0,1,0,
 Lotus Petal,1,4,0,own (Magda)
@@ -633,6 +637,7 @@ Persist,1,0,0,precon: Blight Curse
 Persistent Constrictor,0,0,0,batch 2 final
 Peter Parker's Camera,0,2,0,
 "Phelia, Exuberant Shepherd",0,1,0,
+Phoenix Chick,0,0,1,batch 2 final
 Phyrexian Metamorph,0,2,0,
 Phyrexian Revoker,0,1,0,
 Phyrexian Tower,0,0,0,batch 2 final
@@ -845,7 +850,7 @@ Sunken Hollow,0,0,0,
 Sunpetal Grove,2,0,0,own (Staples (any deck)); precon: Wakanda Forever
 Sunset Strikemaster,0,0,1,batch 2 final
 Super State,0,0,1,batch 2 final
-Surge of Salvation,0,0,1,batch 2 final
+Surge of Salvation,0,0,0,batch 2 final
 Survival of the Fittest,0,1,0,
 Survivors' Encampment,0,1,0,
 Swamp,8,0,0,precon: Blight Curse
