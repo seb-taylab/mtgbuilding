@@ -126,8 +126,8 @@ C('Tezzeret, Cruel Captain', [H('sim_wakanda.on_enter: +1 loyalty per artifact e
 # ------------------------------------------------------------------ card flow
 C('Sylvan Library', [H('sim_wakanda.draw_step_extra: draw 2 more; of the 3 drawn the 2 weakest are paid for (4 life) or put back - pays for one above 20 life', ['D-library-pay', 'D-library-low-life'])], ['card selection', 'card draw'], 'cast early', ['U-cast-Sylvan Library'])
 C('The One Ring', [IN('indestructible: the model has no destroy effect aimed at our artifacts (opponents remove creatures and Equipment only) - reopen if artifact removal is modelled'),
-   ML('protection from everything for us until our next turn: the opponent model has no damage or effects aimed at us as a player (our death is the measured clock)'),
-   H('sim_wakanda.upkeep: lose 1 life per burden counter', ['D-ring']), H('sim_wakanda.upkeep: tap - burden +1, draw that many; stops before it would drop us to 8', ['D-ring', 'D-ring-stops'])], ['card draw'], 'cast; tapped every turn while life allows', ['U-cast-The One Ring'])
+   H('threats.hit_us: protection from everything until our next turn - attacks and targeted damage at us prevented; each-opponent life loss still applies', ['D-ring-protect', 'D-ring-loss-not-prevented']),
+   H('sim_wakanda.upkeep: lose 1 life per burden counter', ['D-ring']), H('sim_wakanda.on_enter (the turn it enters) and upkeep: tap - burden +1, draw that many; stops before it would drop us to 8', ['D-ring', 'D-ring-stops'])], ['card draw'], 'cast; tapped every turn while life allows', ['U-cast-The One Ring'])
 C('Chimil, the Inner Sun', [H("our spells can't be countered: pod.counters checks Chimil (Y'shtola's Counterspell, Fierce Guardianship, Rewind, Unwind)", ['POD-counter']),
    H('sim_wakanda.end_step: discover 5 - exile until nonland mv<=5, cast it free (instants to hand), rest to the bottom', ['X-chimil-discover', 'X-chimil-past-12', 'C-tchalla-discover-counts'])], ['card advantage'], 'cast when 6 mana', ['U-cast-Chimil, the Inner Sun'])
 C("Sigarda's Aid", [H('flash permission declined: Equipment are cast in the main phase (legal)', ['E-sigarda']), H('sim_wakanda.on_enter: attach on entering', ['E-sigarda'])], ['free attach'], 'cast early', ["U-cast-Sigarda's Aid"])
@@ -141,7 +141,7 @@ C("Loran's Escape", [H('core.try_protect single target -> keeps the carrier thro
 C("Tamiyo's Safekeeping", [H('core.try_protect single target + gain 2 life', ['P-tamiyo-life'])], PROT, 'held', ['P-tamiyo-life'])
 C('Invisible Force Field', [H('core.try_protect: up to four creatures survive a wipe (wipe_keep n=4)', ['P-forcefield-rebound', 'P-wipe-keeps-carrier']), H('rebound: exiled, cast free next upkeep -> indestructible this turn (core.shield_T)', ['P-forcefield-rebound'])], PROT, 'held', ['P-forcefield-rebound'])
 C('Flare of Fortitude', [H('core.try_protect: alternative cost - sacrifice a nontoken white creature', ['P-flare-alt']),
-   ML("'your life total can't change': no opponent effect in the model touches our life (opponent damage is the measured clock); hexproof+indestructible part executed", 'core.try_protect', ['P-flare-alt'])], PROT, 'held', ['P-flare-alt'])
+   ML("'your life total can't change' is not applied (conservative: opponents do damage us in the pod model, so Flare is slightly undervalued); hexproof+indestructible part executed", 'core.try_protect', ['P-flare-alt'])], PROT, 'held', ['P-flare-alt'])
 C("Akroma's Will", [H('sim_wakanda.one_combat: cast on a lethal swing; both modes with a commander out', ['P-akroma-lethal']),
    H('mode 1: flying, vigilance, double strike for the swing', ['P-akroma-lethal'], 'vigilance has no effect in the model'),
    ML('mode 2: lifelink executed; indestructible and protection from each colour only matter against opponents answering during our combat, which the model treats as a typeless stop', 'sim_wakanda.one_combat', ['P-akroma-lethal'])],
@@ -157,7 +157,7 @@ C('Vanquish the Horde', [H('cost: {1} less per creature on the battlefield (ours
   ['reset'], 'cast only when T\'Challa is not out and the table has 2+ blockers', ['A-vanquish-cast'])
 
 # ================================================================== search candidates (Wakanda v9 context)
-NOCOMBAT = 'opponents never block, attack or fight in the abstract model'
+NOCOMBAT = 'opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)'
 C('Kaldra Compleat', [H('eqinfo germ: living weapon Germ wears it', ['K-kaldra']), H('indestructible equipment (EQP table, no artifact removal modelled)', ['K-kaldra'], 'artifact removal not modelled'),
    [H('+5/+5, trample, indestructible, haste', ['K-kaldra']), ML('first strike and "exile a creature it damages": ' + NOCOMBAT)], H('equip 7', ['K-kaldra'])],
   EQ_ROLE + ['commander-independent body'], 'cast (or Stoneforge it in); the Germ attacks', ['U-cast-Kaldra Compleat'])

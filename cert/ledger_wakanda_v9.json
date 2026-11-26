@@ -2307,10 +2307,13 @@
    },
    {
     "text": "When The One Ring enters, if you cast it, you gain protection from everything until your next turn.",
-    "status": "MODEL_LIMIT",
-    "note": "protection from everything for us until our next turn: the opponent model has no damage or effects aimed at us as a player (our death is the measured clock)",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "threats.hit_us: protection from everything until our next turn - attacks and targeted damage at us prevented; each-opponent life loss still applies",
+    "fixtures": [
+     "D-ring-protect",
+     "D-ring-loss-not-prevented"
+    ],
+    "note": ""
    },
    {
     "text": "At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.",
@@ -2324,7 +2327,7 @@
    {
     "text": "{T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.",
     "status": "HANDLED",
-    "where": "sim_wakanda.upkeep: tap - burden +1, draw that many; stops before it would drop us to 8",
+    "where": "sim_wakanda.on_enter (the turn it enters) and upkeep: tap - burden +1, draw that many; stops before it would drop us to 8",
     "fixtures": [
      "D-ring",
      "D-ring-stops"
@@ -2634,7 +2637,7 @@
    {
     "text": "Until end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.",
     "status": "MODEL_LIMIT",
-    "note": "'your life total can't change': no opponent effect in the model touches our life (opponent damage is the measured clock); hexproof+indestructible part executed",
+    "note": "'your life total can't change' is not applied (conservative: opponents do damage us in the pod model, so Flare is slightly undervalued); hexproof+indestructible part executed",
     "where": "core.try_protect",
     "fixtures": [
      "P-flare-alt"
@@ -2954,7 +2957,7 @@
     "fixtures": [
      "K-kaldra"
     ],
-    "note": "HANDLED: +5/+5, trample, indestructible, haste | MODEL_LIMIT: first strike and \"exile a creature it damages\": opponents never block, attack or fight in the abstract model",
+    "note": "HANDLED: +5/+5, trample, indestructible, haste | MODEL_LIMIT: first strike and \"exile a creature it damages\": opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
     "parts": [
      {
       "status": "HANDLED",
@@ -2966,7 +2969,7 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "first strike and \"exile a creature it damages\": opponents never block, attack or fight in the abstract model",
+      "note": "first strike and \"exile a creature it damages\": opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
       "where": "",
       "fixtures": []
      }
@@ -3015,7 +3018,7 @@
      "K-batterskull",
      "K-batterskull-lifelink"
     ],
-    "note": "HANDLED: +4/+4 lifelink | MODEL_LIMIT: vigilance: opponents never block, attack or fight in the abstract model",
+    "note": "HANDLED: +4/+4 lifelink | MODEL_LIMIT: vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
     "parts": [
      {
       "status": "HANDLED",
@@ -3028,7 +3031,7 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "vigilance: opponents never block, attack or fight in the abstract model",
+      "note": "vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
       "where": "",
       "fixtures": []
      }
@@ -3811,7 +3814,7 @@
    {
     "text": "Whenever a creature with flying attacks you, Storm deals damage equal to her power to that creature.",
     "status": "MODEL_LIMIT",
-    "note": "damages flying creatures that attack us: opponents never block, attack or fight in the abstract model",
+    "note": "damages flying creatures that attack us: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
     "where": "",
     "fixtures": []
    }
@@ -3835,7 +3838,7 @@
    {
     "text": "Reach, trample, indestructible",
     "status": "MODEL_LIMIT",
-    "note": "reach: opponents never block, attack or fight in the abstract model",
+    "note": "reach: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
     "where": "",
     "fixtures": [
      "K-bast"
@@ -4578,7 +4581,7 @@
     "fixtures": [
      "S-superstate"
     ],
-    "note": "HANDLED: base 9/9 flying, trample, haste | MODEL_LIMIT: first strike: opponents never block, attack or fight in the abstract model",
+    "note": "HANDLED: base 9/9 flying, trample, haste | MODEL_LIMIT: first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
     "parts": [
      {
       "status": "HANDLED",
@@ -4590,7 +4593,7 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "first strike: opponents never block, attack or fight in the abstract model",
+      "note": "first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
       "where": "",
       "fixtures": []
      }
@@ -4740,7 +4743,7 @@
     "fixtures": [
      "A2-ethereal"
     ],
-    "note": "HANDLED: +1/+1 per enchantment we control | MODEL_LIMIT: first strike: opponents never block, attack or fight in the abstract model",
+    "note": "HANDLED: +1/+1 per enchantment we control | MODEL_LIMIT: first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
     "parts": [
      {
       "status": "HANDLED",
@@ -4752,7 +4755,7 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "first strike: opponents never block, attack or fight in the abstract model",
+      "note": "first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
       "where": "",
       "fixtures": []
      }
@@ -4827,7 +4830,7 @@
    {
     "text": "First strike, vigilance, lifelink",
     "status": "MODEL_LIMIT",
-    "note": "first strike, vigilance: opponents never block, attack or fight in the abstract model; lifelink handled when she connects",
+    "note": "first strike, vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued); lifelink handled when she connects",
     "where": "",
     "fixtures": [
      "A2-danitha"
@@ -5150,7 +5153,7 @@
     "fixtures": [
      "B-memorial"
     ],
-    "note": "HANDLED: flying, trample, haste for our creatures | MODEL_LIMIT: first strike, vigilance: opponents never block, attack or fight in the abstract model | HANDLED: pod colours assumed",
+    "note": "HANDLED: flying, trample, haste for our creatures | MODEL_LIMIT: first strike, vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued) | HANDLED: pod colours assumed",
     "parts": [
      {
       "status": "HANDLED",
@@ -5162,7 +5165,7 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "first strike, vigilance: opponents never block, attack or fight in the abstract model",
+      "note": "first strike, vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
       "where": "",
       "fixtures": []
      },

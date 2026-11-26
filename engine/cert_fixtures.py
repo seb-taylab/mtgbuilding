@@ -345,10 +345,17 @@ def _():   # at 20 life or less: both go back, no life paid
     g = W(lib=['Plains', 'Genji Glove', 'Colossus Hammer', 'Forest']); g.mylife = 18; perm(g, 'Sylvan Library')
     M().upkeep(g); g.draw(1); M().draw_step_extra(g); return g.mylife == 18 and len(g.hand) == 1 and len(g.lib) == 3
 @fx('D-ring')
-def _():   # each turn: lose 1 per burden, then tap: +1 burden, draw that many (no cap)
+def _():   # tapped the turn it enters (+1 burden, draw 1); then each upkeep: lose 1 per burden, tap: +1 burden, draw that many (no cap)
     g = W(lib=['Plains'] * 20); perm(g, 'The One Ring')
     for _ in range(4): M().upkeep(g)
-    return len(g.hand) == 1 + 2 + 3 + 4 and g.mylife == 40 - (0 + 1 + 2 + 3)
+    return len(g.hand) == 1 + 2 + 3 + 4 + 5 and g.mylife == 40 - (1 + 2 + 3 + 4)
+@fx('D-ring-protect')
+def _():   # 'you gain protection from everything until your next turn': an attack or targeted damage at us this round is prevented
+    g = PV(T=7, seat=4); g.ring = 0; perm(g, 'The One Ring'); g.mylife = 40; g.pod.opp[0].hit_us(12); a = g.mylife == 40
+    g.T += 1; g.pod.opp[0].hit_us(5); return a and g.mylife == 35          # gone at our next turn
+@fx('D-ring-loss-not-prevented')
+def _():   # each-opponent life loss (Sephiroth's drain) is not damage: protection does not stop it
+    g = PV(T=7, seat=4); g.ring = 0; perm(g, 'The One Ring'); g.mylife = 40; g.pod.opp[1].each(3); return g.mylife == 37
 @fx('D-ring-stops')
 def _(): g = W(lib=['Plains'] * 20); g.mylife = 10; g.ring = 2; perm(g, 'The One Ring'); M().upkeep(g); return g.mylife == 8 and len(g.hand) == 0
 

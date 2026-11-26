@@ -34,11 +34,19 @@ def gain(d, n, seed=SEED):
     b, x = rows(D, n, seed), rows(d, n, seed); return list(fastrun.ci([y - z for y, z in zip(x, b)]))
 # 1. weakest slots (blank test) - every card is cuttable
 if 'cuts' not in st:
-    sl = [(fastrun.gain(mod, D, put([core.BLANK], [c]), C, 11, 750, early=False)[0], c)
+    sl = [(fastrun.gain(mod, D, put([core.BLANK], [c]), C, 11, int(os.environ.get('CUTG', '750')), early=False)[0], c)
           for c in dict.fromkeys(D) if c != C and 'Land' not in core.card(c)['type']]
     st['cuts'] = [c for _, c in sorted(sl, reverse=True)[:NCUT]]; save()
 cuts = st['cuts']; slots = cuts[:NSLOT]
 print('weakest slots:', slots, flush=True)
+# 1b. pre-screen (big pools): every candidate in the single weakest slot, very short run; the top PREKEEP go on
+PRE, PREKEEP = int(os.environ.get('PRE', '250')), int(os.environ.get('PREKEEP', '24'))
+if len(CANDS) > PREKEEP:
+    S0 = st.setdefault('pre', {})
+    for c in CANDS:
+        if c not in S0: S0[c] = gain(put([c], [slots[0]]), PRE); save(); print('PRE    %-34s %s' % (c, S0[c]), flush=True)
+    CANDS = sorted(CANDS, key=lambda c: -S0[c][0])[:PREKEEP]
+    print('pre-screen keeps:', CANDS, flush=True)
 # 2. screen: every candidate in every slot, short run
 S1 = st.setdefault('screen', {})
 for c in CANDS:

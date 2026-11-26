@@ -121,6 +121,8 @@ class Opp:
         """n damage / life loss to us. Before every player has had turn FLOOR nobody may be eliminated: hold at 1."""
         g = s.g
         if n <= 0: return
+        if not each and getattr(g, 'ring_safe', None) == g.T:          # The One Ring: protection from everything until our next turn - damage to us is prevented (each-opponent life loss is not damage)
+            g.stats['ring_prevented'] += n; return
         if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)): n = min(n, max(0, g.mylife - 1))
         g.mylife -= n; g.stats['opp_dmg_' + 'KSY'[s.k]] += n
     def hit_others(s, n):

@@ -62,7 +62,7 @@ class Wakanda(Base):
     KEY = ['Leyline Axe', 'Shadowspear', 'Vibranium Strike Gauntlets', 'Genji Glove', 'Blackblade Reforged', 'Hammer of Nazahn', 'Kaldra Compleat', 'Colossus Hammer']
     # ---------------- state ----------------
     def setup(s, g):
-        g.att = {}; g.poison = [0, 0, 0]; g.ring = 0; g.saga = {}; g.snap = None; g.stops_seen = 0; g.tez = False
+        g.att = {}; g.poison = [0, 0, 0]; g.ring = 0; g.ring_safe = None; g.saga = {}; g.snap = None; g.stops_seen = 0; g.tez = False
         g.aura = {}; g.chip = 0; g.tez_loy = 0; g.tez_used = -1; g.sprawl = {}; g.sprawl_host = {}
         if 'Leyline Axe' in g.hand: g.hand.remove('Leyline Axe'); g.enter('Leyline Axe')
     def throne(s, g, who):
@@ -417,6 +417,9 @@ class Wakanda(Base):
         n = p.name
         if n == CMDR: s.vib(g, s.throne(g, CMDR))
         if n == "Shuri's Fabricator": s.vib(g, 2)
+        if n == 'The One Ring':                                         # ETB (if cast): protection from everything until our next turn; it enters untapped, so tap it now: +1 burden, draw 1
+            g.ring_safe = g.T
+            if g.mylife - (g.ring + 1) > 8: g.ring += 1; g.draw(g.ring); g.stats['ring_draw'] += g.ring
         if n == 'Myr Battlesphere':                                     # four 1/1 Myr artifact creature tokens (Anointed Procession: eight)
             for _ in range(4 * (2 if g.on('Anointed Procession') else 1)): g.enter('Myr', token=True, p=1, t=1, tags=('creature', 'artifact', 'myr')); s.artifact_entered(g)
         if n in ("Kozilek's Predator", 'Eyeless Watcher'):              # two 0/1 Spawn / 1/1 Scion tokens (sacrifice: {C}); kept as blockers and combo fodder
