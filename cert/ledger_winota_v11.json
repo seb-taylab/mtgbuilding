@@ -4219,5 +4219,236 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bomat Courier": {
+  "oracle_hash": "109ab3838cce65c0",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "core.enter: Haste keyword - attacks the turn it arrives (a Winota trigger)",
+    "fixtures": [
+     "WS-bomat"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature attacks, exile the top card of your library face down.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: attacks - our top card exiled face down",
+    "fixtures": [
+     "WS-bomat"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{R}, Discard your hand, Sacrifice this creature: Put all cards exiled with this creature into their owners' hands.",
+    "status": "HANDLED",
+    "where": "sim_winota.bomat: second main, two+ exiled and a hand of one card or less - {R}, discard, sacrifice: the exiled cards to hand",
+    "fixtures": [
+     "WS-bomat"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker (haste)",
+    "card advantage"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WS-bomat"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Great Train Heist": {
+  "oracle_hash": "b6756c1105278879",
+  "clauses": [
+   {
+    "text": "Spree",
+    "status": "HANDLED",
+    "where": "spree: modes chosen as it is cast (below)",
+    "fixtures": [
+     "WS-heist"
+    ],
+    "note": ""
+   },
+   {
+    "text": "+ {2}{R} — Untap all creatures you control. If it's your combat phase, there is an additional combat phase after this phase.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: held; after a combat - {3}{R}{R} total: untap all our creatures, one more combat",
+    "fixtures": [
+     "WS-heist"
+    ],
+    "note": ""
+   },
+   {
+    "text": "+ {2} — Creatures you control get +1/+0 and gain first strike until end of turn.",
+    "status": "HANDLED",
+    "where": "+{2} if spare mana: our creatures +1/+0 and first strike until end of turn",
+    "fixtures": [
+     "WS-heist"
+    ],
+    "note": ""
+   },
+   {
+    "text": "+ {R} — Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token.",
+    "status": "INAPPLICABLE",
+    "note": "Treasure mode: the pilot never adds it (mana is spent on the combat modes) - a legal choice; reopen if mana is spare"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "extra combat"
+   ],
+   "pilot": "held for after the first combat",
+   "fixtures": [
+    "WS-heist"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Krenko, Tin Street Kingpin": {
+  "oracle_hash": "a2bfd27853e07962",
+  "clauses": [
+   {
+    "text": "Whenever Krenko attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to Krenko's power.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: attacks - +1/+1 counter, then Goblins equal to its power (not attacking; next turn's non-Human attackers)",
+    "fixtures": [
+     "WS-tsk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker",
+    "tokens"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WS-tsk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Stadium Headliner": {
+  "oracle_hash": "82be89dc87168e83",
+  "clauses": [
+   {
+    "text": "Mobilize 1",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: mobilize 1 - a tapped attacking Warrior, gone after combat",
+    "fixtures": [
+     "WS-headliner"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}{R}, Sacrifice this creature: It deals damage equal to the number of creatures you control to target creature.",
+    "status": "HANDLED",
+    "where": "sim_winota.headliner: {1}{R}, sacrifice - their best creature dies when our creature count reaches its toughness",
+    "fixtures": [
+     "WS-headliner"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker",
+    "removal"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WS-headliner"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Goblin Champion": {
+  "oracle_hash": "2bd0ea2eb5828660",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "core.enter: Haste keyword (a Winota trigger the turn it arrives)",
+    "fixtures": [
+     "WS-champion"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Exalted",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: exalted - a lone attacker +1/+1",
+    "fixtures": [
+     "WS-champion"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "non-Human attacker (haste)"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WS-champion"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Scourge of the Throne": {
+  "oracle_hash": "836e7ee013e746b9",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws: flying",
+    "fixtures": [
+     "WS-scourge"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Dethrone",
+    "status": "HANDLED",
+    "where": "v2_damage: sent at the player with the most life; +1/+1 counter each attack",
+    "fixtures": [
+     "WS-scourge"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature attacks for the first time each turn, if it's attacking the player with the most life or tied for most life, untap all attacking creatures. After this phase, there is an additional combat phase.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: first attack this turn (at the most-life player) - untap attackers, one more combat",
+    "fixtures": [
+     "WS-scourge"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "extra combat",
+    "non-Human evasive attacker"
+   ],
+   "pilot": "cast at 6 mana",
+   "fixtures": [
+    "WS-scourge"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

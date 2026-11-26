@@ -597,3 +597,34 @@ def _():   # Aurelia (vigilance) attacks without tapping; Odric shares vigilance
     g = WN(T=8, lib=['Plains'] * 20); a = cre(g, 'Aurelia, the Warleader'); WM().one_combat(g, False); v = not a.tapped
     h = WN(T=8, lib=['Plains'] * 20); cre(h, 'Odric, Lunarch Marshal'); cre(h, 'Aurelia, the Warleader'); m = cre(h, 'Memnite', sick=True); WM().odric(h)
     return v and not m.sick and 'vigilance' in {t[3:] for t in m.tags if t.startswith('od_')}
+
+# ------------------------------------------------------------------ synergy-map leads (owner 26 Nov 22:18)
+@fx('WS-bomat')
+def _():   # haste; each attack exiles our top card; {R}, discard hand, sacrifice: the exiled cards to hand (once 2+ and a small hand)
+    g = WN(T=8, lib=['Blade Historian', 'Memnite'] + ['Plains'] * 10); b = cre(g, 'Bomat Courier', sick=True); land(g, 'Mountain')
+    h = 'Haste' in (card('Bomat Courier').get('kw') or []); b.sick = False
+    WM().one_combat(g, True); b.tapped = False; WM().one_combat(g, False); g.hand = ['Plains']; WM().bomat(g)
+    return h and set(g.hand) == {'Blade Historian', 'Memnite'} and 'Plains' in g.gy and not g.on('Bomat Courier')
+@fx('WS-heist')
+def _():   # held; after a combat: {3}{R}{R} untap all and one more combat, + {2} for +1/+0 and first strike
+    g = WN(T=8, hand=['Great Train Heist'], lib=['Plains'] * 20); m = cre(g, 'Memnite'); [land(g, 'Mountain') for _ in range(7)]
+    a = WM().priority(g, 'Great Train Heist') is None; r = WM().one_combat(g, False)
+    return a and r and not m.tapped and m.tmp >= 1 and 'first strike' in WM().kws(g, m) and 'Great Train Heist' in g.gy
+@fx('WS-tsk')
+def _():   # attacks: +1/+1 counter, then Goblins equal to its power (2) - not attacking
+    g = WN(T=8, lib=['Plains'] * 20); k = cre(g, 'Krenko, Tin Street Kingpin'); WM().one_combat(g, True)
+    gob = [p for p in g.bf if p.token and 'goblin' in p.tags]; return k.ctr == 1 and len(gob) == 2 and all(not p.tapped for p in gob)
+@fx('WS-headliner')
+def _():   # mobilize 1 (a tapped attacking Warrior, gone at end of combat); {1}{R}, sacrifice: their best creature dies once we have 3+ creatures
+    g = WP(T=8); g.lib = ['Plains'] * 20; h = cre(g, 'Stadium Headliner'); WM().one_combat(g, True); a = g.stats['headliner_kill'] == 0
+    h2 = WP(T=8); x = cre(h2, 'Stadium Headliner'); cre(h2, 'Memnite'); cre(h2, 'Ornithopter'); land(h2, 'Mountain'); land(h2, 'Mountain')
+    o = h2.pod.opp[0]; o.cmd_on = True; WM().headliner(h2)
+    return a and h2.stats['headliner_kill'] == 1 and not o.cmd_on and not h2.on('Stadium Headliner')
+@fx('WS-champion')
+def _():   # haste; exalted: a creature attacking alone gets +1/+1
+    g = WN(T=8, lib=['Plains'] * 20); c = cre(g, 'Goblin Champion'); c.tapped = True; m = cre(g, 'Memnite'); WM().one_combat(g, False)
+    return m.tmp == 1 and 'Haste' in (card('Goblin Champion').get('kw') or [])
+@fx('WS-scourge')
+def _():   # flying; attacks the player with the most life: +1/+1 counter; the first time this turn: untap attackers, one more combat
+    g = WP(T=8); g.lib = ['Plains'] * 20; g.life = [20, 40, 30]; s = cre(g, 'Scourge of the Throne'); r1 = WM().one_combat(g, True)
+    return r1 and s.ctr == 1 and g.life[1] < 40 and g.life[0] == 20 and 'flying' in WM().kws(g, s) and not s.tapped

@@ -206,6 +206,19 @@ C('Perpetual Timepiece', [IN('{T}: mill two - the pilot never mills (it could bi
    H('sim_winota.timepiece: {2}, exile it - the Human creature cards in the graveyard shuffle into the library (three or more)', ['WR-timepiece'])], ['library refill'], 'cast early; used once', ['WR-timepiece'])
 C('Smothering Tithe', [H('sim_winota.opp_turn (pod hook): each opponent draws each turn - pays {2} about half the time when its mana allows, else we create a Treasure', ['WR-tithe'])], ['ramp (Treasures)'], 'cast early', ['WR-tithe'])
 
+# ------------------------------------------------------------------ synergy-map leads (owner 26 Nov 22:18)
+C('Bomat Courier', [H('core.enter: Haste keyword - attacks the turn it arrives (a Winota trigger)', ['WS-bomat']), H('sim_winota.one_combat: attacks - our top card exiled face down', ['WS-bomat']),
+   H('sim_winota.bomat: second main, two+ exiled and a hand of one card or less - {R}, discard, sacrifice: the exiled cards to hand', ['WS-bomat'])], ['non-Human attacker (haste)', 'card advantage'], 'cast early', ['WS-bomat'])
+C('Great Train Heist', [H('spree: modes chosen as it is cast (below)', ['WS-heist']), H('sim_winota.one_combat: held; after a combat - {3}{R}{R} total: untap all our creatures, one more combat', ['WS-heist']),
+   H('+{2} if spare mana: our creatures +1/+0 and first strike until end of turn', ['WS-heist']), IN('Treasure mode: the pilot never adds it (mana is spent on the combat modes) - a legal choice; reopen if mana is spare')],
+  ['extra combat'], 'held for after the first combat', ['WS-heist'])
+C('Krenko, Tin Street Kingpin', [H('sim_winota.one_combat: attacks - +1/+1 counter, then Goblins equal to its power (not attacking; next turn\'s non-Human attackers)', ['WS-tsk'])], ['non-Human attacker', 'tokens'], 'cast early', ['WS-tsk'])
+C('Stadium Headliner', [H('sim_winota.one_combat: mobilize 1 - a tapped attacking Warrior, gone after combat', ['WS-headliner']),
+   H('sim_winota.headliner: {1}{R}, sacrifice - their best creature dies when our creature count reaches its toughness', ['WS-headliner'])], ['non-Human attacker', 'removal'], 'cast early', ['WS-headliner'])
+C('Goblin Champion', [H('core.enter: Haste keyword (a Winota trigger the turn it arrives)', ['WS-champion']), H('sim_winota.one_combat: exalted - a lone attacker +1/+1', ['WS-champion'])], ['non-Human attacker (haste)'], 'cast early', ['WS-champion'])
+C('Scourge of the Throne', [H('kws: flying', ['WS-scourge']), H('v2_damage: sent at the player with the most life; +1/+1 counter each attack', ['WS-scourge']),
+   H('sim_winota.one_combat: first attack this turn (at the most-life player) - untap attackers, one more combat', ['WS-scourge'])], ['extra combat', 'non-Human evasive attacker'], 'cast at 6 mana', ['WS-scourge'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)

@@ -30,7 +30,7 @@ class Winota(Base):
         if 'Quicksilver, Brash Blur' in g.hand: g.hand.remove('Quicksilver, Brash Blur'); g.enter('Quicksilver, Brash Blur', sick=False)
     def priority(s, g, c):
         if c == g.cmd: return None
-        if c == 'Reinforcements': return None                               # held: cast before combat (reinforce)
+        if c in ('Reinforcements', 'Great Train Heist'): return None        # held: Reinforcements before combat, the Heist after a combat's damage
         u = card(c)
         if 'Creature' in u['type']:
             if not human(c): return 85 - u['mv']          # non-Humans first: they are Winota's triggers
@@ -165,6 +165,20 @@ class Winota(Base):
         if g.on('Karlach, Fury of Avernus') and first:                            # whenever we attack, first combat: attackers untap, first strike, one more combat
             for p in dec: p.tags.add('fs_t')
         trig = [p for p in dec if p.token or not human(p.name)]
+        for p in dec:
+            if p.name == 'Bomat Courier' and g.lib: g.bomat = getattr(g, 'bomat', []) + [g.lib.pop(0)]; g.stats['bomat_exile'] += 1     # exile the top card face down
+            if p.name == 'Krenko, Tin Street Kingpin':                       # +1/+1 counter, then Goblins equal to its power (not attacking)
+                p.ctr += 1
+                kp = s.power(g, dec)(p)
+                for _ in range(max(0, kp)): g.enter('Goblin', token=True, p=1, t=1, tags=('creature', 'goblin'))
+                g.stats['tsk_goblins'] += kp
+            if p.name == 'Stadium Headliner':                                # mobilize 1: a tapped and attacking Warrior (sacrificed at end of turn)
+                w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.sick = False; w.tapped = True; atk.append(w)
+            if p.name == 'Scourge of the Throne' and getattr(g, 'scourge_T', -1) != g.T:   # sent at the player with the most life: dethrone counter; first attack this turn: untap attackers, one more combat
+                g.scourge_T = g.T; p.ctr += 1; g.scourge_extra = True; g.stats['scourge'] += 1
+            elif p.name == 'Scourge of the Throne': p.ctr += 1
+        if len(dec) == 1:                                                   # exalted: attacks alone
+            dec[0].tmp += sum(1 for q in g.bf if q.name == 'Goblin Champion'); g.stats['exalted'] += sum(1 for q in g.bf if q.name == 'Goblin Champion')
         if 'Voice of Victory' in names:                                     # mobilize 2: tapped and attacking (no Winota trigger)
             for _ in range(2): w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.sick = False; w.tapped = True; atk.append(w)
         if 'Myrel, Shield of Argive' in names:                              # X 1/1 Soldier artifact tokens, X = Soldiers we control (not attacking)
@@ -210,6 +224,20 @@ class Winota(Base):
         if getattr(g, 'razer_hit', None) == (g.T, g.kz_n):                 # Port Razer dealt combat damage to a player: untap each creature, one more combat
             for p in g.bf: p.tapped = False if g.is_cre_perm(p) else p.tapped
             g.stats['razer'] += 1; return True
+        if getattr(g, 'scourge_extra', False):
+            g.scourge_extra = False
+            for p in atk:
+                if p in g.bf: p.tapped = False
+            return True
+        if 'Great Train Heist' in g.hand and getattr(g, 'heist_T', -1) != g.T and g.can_pay('{3}{R}{R}') and not g.dead():   # spree: untap all creatures + one more combat (+ {2}: +1/+0 and first strike if spare)
+            g.pay('{3}{R}{R}'); g.hand.remove('Great Train Heist'); g.gy.append('Great Train Heist'); g.heist_T = g.T; g.stats['heist'] += 1
+            for p in g.bf: p.tapped = False if g.is_cre_perm(p) else p.tapped
+            if g.can_pay('{2}'):
+                g.pay('{2}')
+                for p in g.bf:
+                    if g.is_cre_perm(p): p.tmp += 1; p.tags.add('fs_t')
+                g.stats['heist_pump'] += 1
+            return True
         if not first: return False
         if 'Combat Celebrant' in names and not getattr(g, 'exerted_T', -1) == g.T:        # exert as it attacks: untap all others, one more combat
             g.exerted_T = g.T
@@ -261,6 +289,7 @@ class Winota(Base):
             dmg = pw(p) * (2 if ds or p.tags & {'ds', 'ds_t', 'od_ds'} else 1)
             if dmg <= 0: continue
             live = [k for k in al if g.life[k] - plan[k] > 0] or al
+            if p.name == 'Scourge of the Throne' and not p.token: live = [max(live, key=lambda x: g.life[x] - plan[x])]   # dethrone: at the player with the most life
             if p.name == 'Port Razer' and not p.token:
                 rz = g.razer[1] if getattr(g, 'razer', (None,))[0] == g.T else set(); live = [x for x in live if x not in rz]
                 if not live: continue
@@ -347,7 +376,7 @@ class Winota(Base):
                 else: g.lib.pop(0); g.stats['facebreaker_miss'] += 1
             return
     def main(s, g, second=False):
-        if second: s.facebreaker(g)
+        if second: s.facebreaker(g); s.bomat(g); s.headliner(g)
         if not second: s.reinforce(g); s.timepiece(g)
         if not second: s.max_speed(g)
         if not second: s.channel(g)                                     # before the land drop would use Sokenzan as a land
@@ -356,6 +385,20 @@ class Winota(Base):
         q = next((p for p in g.bf if p.name == 'Quicksilver, Brash Blur' and 'ds' not in p.tags), None)
         if q and not second and g.can_pay('{4}{R}') and not [c for c in g.hand if not g.is_land(c) and g.can_pay(card(c)['cost'] or '{0}')]:
             g.pay('{4}{R}'); q.ctr += 1; q.tags.add('ds'); g.stats['quicksilver_power'] += 1      # power-up: +1/+1 counter and a double strike counter
+    def bomat(s, g):
+        """Bomat Courier: {R}, discard our hand, sacrifice it - the exiled cards to hand. Used once two+ are exiled and our hand holds at most one card."""
+        b = next((p for p in g.bf if p.name == 'Bomat Courier'), None); ex = getattr(g, 'bomat', [])
+        if not b or len(ex) < 2 or len(g.hand) > 1 or not g.can_pay('{R}'): return
+        g.pay('{R}'); g.gy += g.hand; g.hand = list(ex); g.bomat = []; g.leave(b); g.stats['bomat_cash'] += len(ex)
+    def headliner(s, g):
+        """Stadium Headliner: {1}{R}, sacrifice - damage equal to our creatures to target creature: their best creature once we have 3+ creatures (tokens and the commander included)."""
+        h = next((p for p in g.bf if p.name == 'Stadium Headliner'), None)
+        if not h or not (g.pod and g.pod.v2) or not g.can_pay('{1}{R}') or g.count(g.is_cre_perm) < 3: return
+        b = g.pod.best_threat({'creature'})
+        if not b or b[0] < 4: return
+        n = b[1].CMD if b[2] == b[1].CMD else b[2]; tough = 1 if n == 'token' else (int(card(n)['t']) if str(card(n)['t']).isdigit() else 1)
+        if g.count(g.is_cre_perm) < tough: return          # damage = creatures we control: must reach its toughness
+        g.pay('{1}{R}'); g.leave(h); b[1].remove(b[2]); g.stats['headliner_kill'] += 1
     def reinforce(s, g):
         """Reinforcements ({W}, instant): up to three creature cards from our graveyard on top - cast before combat while Winota is out and Humans are there (best Human ends on top)."""
         if 'Reinforcements' not in g.hand or g.cmd_zone or not g.on(g.cmd) or not g.can_pay('{W}'): return
