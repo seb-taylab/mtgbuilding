@@ -1,0 +1,414 @@
+{
+ "accepted": [],
+ "deck": [
+  "T'Challa, the Black Panther",
+  "Adaptive Omnitool",
+  "Super State",
+  "Akroma's Will",
+  "Ancient Den",
+  "Ancient Tomb",
+  "Arcane Signet",
+  "Federation Resupply",
+  "Loran's Escape",
+  "Rocket-Powered Goblin Glider",
+  "Birds of Paradise",
+  "Three Dreams",
+  "Boseiju, Who Endures",
+  "Swordsman's Steel",
+  "Brushland",
+  "Chimil, the Inner Sun",
+  "Chord of Calling",
+  "Fellwar Stone",
+  "Lightning Greaves",
+  "Command Tower",
+  "Conqueror's Flail",
+  "Nettlecyst",
+  "Eiganjo, Seat of the Empire",
+  "Eladamri's Call",
+  "Flawless Maneuver",
+  "Caravan Vigil",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Forest",
+  "Bilbo's Ring",
+  "Genji Glove",
+  "Invisible Force Field",
+  "Grafted Exoskeleton",
+  "Hammer of Nazahn",
+  "Harmonize",
+  "Heroic Intervention",
+  "Horizon Canopy",
+  "Reverent Mantra",
+  "Inventors' Fair",
+  "Stonehewer Giant",
+  "Tyvar's Stand",
+  "Selesnya Signet",
+  "Lush Portico",
+  "Machinist's Arsenal",
+  "Mox Amber",
+  "Mox Opal",
+  "Nature's Lore",
+  "Nature's Rhythm",
+  "Open the Armory",
+  "Reprieve",
+  "Hero's Heirloom",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Plains",
+  "Puresteel Paladin",
+  "Rogue's Passage",
+  "Savannah",
+  "O-Naginata",
+  "Cosmic Cube",
+  "Swiftfoot Boots",
+  "Sol Ring",
+  "Cloud, Midgar Mercenary",
+  "Steelshaper's Gift",
+  "Stoneforge Mystic",
+  "Sigarda's Aid",
+  "Flare of Fortitude",
+  "Sunpetal Grove",
+  "All That Glitters",
+  "Idyllic Tutor",
+  "Sylvan Library",
+  "Sylvan Tutor",
+  "Talisman of Unity",
+  "Tamiyo's Safekeeping",
+  "Temple Garden",
+  "Tezzeret, Cruel Captain",
+  "The Great Mound",
+  "The One Ring",
+  "Thran Dynamo",
+  "Tree of Tales",
+  "Urza's Saga",
+  "Utopia Sprawl",
+  "Kutzil, Malamet Exemplar",
+  "Vibranium Strike Gauntlets",
+  "Windswept Heath"
+ ],
+ "cmd": "T'Challa, the Black Panther",
+ "slots": [
+  [
+   1.67,
+   "Vibranium Strike Gauntlets"
+  ],
+  [
+   1.2,
+   "Sylvan Library"
+  ],
+  [
+   0.6,
+   "O-Naginata"
+  ],
+  [
+   0.2,
+   "Sigarda's Aid"
+  ],
+  [
+   0.13,
+   "The One Ring"
+  ],
+  [
+   0.1,
+   "Utopia Sprawl"
+  ],
+  [
+   -0.07,
+   "Nature's Lore"
+  ],
+  [
+   -0.17,
+   "Nettlecyst"
+  ],
+  [
+   -0.17,
+   "Flare of Fortitude"
+  ],
+  [
+   -0.2,
+   "Akroma's Will"
+  ],
+  [
+   -0.23,
+   "Bilbo's Ring"
+  ],
+  [
+   -0.33,
+   "Reverent Mantra"
+  ],
+  [
+   -0.33,
+   "Harmonize"
+  ],
+  [
+   -0.37,
+   "Mox Opal"
+  ],
+  [
+   -0.4,
+   "Caravan Vigil"
+  ],
+  [
+   -0.43,
+   "Sylvan Tutor"
+  ],
+  [
+   -0.43,
+   "Grafted Exoskeleton"
+  ],
+  [
+   -0.47,
+   "Tamiyo's Safekeeping"
+  ],
+  [
+   -0.47,
+   "Heroic Intervention"
+  ],
+  [
+   -0.5,
+   "Loran's Escape"
+  ],
+  [
+   -0.5,
+   "All That Glitters"
+  ],
+  [
+   -0.53,
+   "Tezzeret, Cruel Captain"
+  ],
+  [
+   -0.63,
+   "Chord of Calling"
+  ],
+  [
+   -0.67,
+   "Birds of Paradise"
+  ],
+  [
+   -0.7,
+   "Rocket-Powered Goblin Glider"
+  ],
+  [
+   -0.73,
+   "Hammer of Nazahn"
+  ],
+  [
+   -0.8,
+   "Invisible Force Field"
+  ],
+  [
+   -0.8,
+   "Fellwar Stone"
+  ],
+  [
+   -0.88,
+   "Flawless Maneuver"
+  ],
+  [
+   -0.96,
+   "Reprieve"
+  ],
+  [
+   -1.03,
+   "Conqueror's Flail"
+  ],
+  [
+   -1.1,
+   "Thran Dynamo"
+  ],
+  [
+   -1.1,
+   "Kutzil, Malamet Exemplar"
+  ],
+  [
+   -1.17,
+   "Swiftfoot Boots"
+  ],
+  [
+   -1.24,
+   "Stonehewer Giant"
+  ],
+  [
+   -1.33,
+   "Nature's Rhythm"
+  ],
+  [
+   -1.36,
+   "Swordsman's Steel"
+  ],
+  [
+   -1.4,
+   "Mox Amber"
+  ],
+  [
+   -1.4,
+   "Eladamri's Call"
+  ],
+  [
+   -1.4,
+   "Cloud, Midgar Mercenary"
+  ],
+  [
+   -1.48,
+   "Talisman of Unity"
+  ],
+  [
+   -1.7,
+   "Chimil, the Inner Sun"
+  ],
+  [
+   -1.73,
+   "Machinist's Arsenal"
+  ],
+  [
+   -1.75,
+   "Adaptive Omnitool"
+  ],
+  [
+   -1.8,
+   "Three Dreams"
+  ],
+  [
+   -1.8,
+   "Idyllic Tutor"
+  ],
+  [
+   -1.85,
+   "Arcane Signet"
+  ],
+  [
+   -1.87,
+   "Hero's Heirloom"
+  ],
+  [
+   -2.3,
+   "Selesnya Signet"
+  ],
+  [
+   -2.4,
+   "Tyvar's Stand"
+  ],
+  [
+   -2.4,
+   "Puresteel Paladin"
+  ],
+  [
+   -2.5,
+   "Open the Armory"
+  ],
+  [
+   -2.53,
+   "Sol Ring"
+  ],
+  [
+   -2.6,
+   "Cosmic Cube"
+  ],
+  [
+   -2.8,
+   "Federation Resupply"
+  ],
+  [
+   -3.0,
+   "Lightning Greaves"
+  ],
+  [
+   -4.0,
+   "Steelshaper's Gift"
+  ],
+  [
+   -5.6,
+   "Stoneforge Mystic"
+  ],
+  [
+   -6.2,
+   "Super State"
+  ],
+  [
+   -17.2,
+   "Genji Glove"
+  ]
+ ],
+ "screen": [
+  [
+   1.35,
+   "Sword of Feast and Famine"
+  ],
+  [
+   1.15,
+   "Sword of Light and Shadow"
+  ],
+  [
+   0.75,
+   "W'Kabi, Shield of the Nation"
+  ],
+  [
+   0.65,
+   "Bastion Protector"
+  ],
+  [
+   0.45,
+   "Sword of War and Peace"
+  ],
+  [
+   0.4,
+   "Shalai, Voice of Plenty"
+  ],
+  [
+   0.3,
+   "Selfless Spirit"
+  ],
+  [
+   0.2,
+   "Mithril Coat"
+  ],
+  [
+   -0.1,
+   "Eldrazi Displacer"
+  ],
+  [
+   -0.25,
+   "Steelshaper Apprentice"
+  ],
+  [
+   -0.25,
+   "Sigarda, Heron's Grace"
+  ],
+  [
+   -0.25,
+   "Champion's Helm"
+  ],
+  [
+   -0.35,
+   "Roaming Throne"
+  ],
+  [
+   -0.35,
+   "Darksteel Plate"
+  ],
+  [
+   -0.55,
+   "Maul of the Skyclaves"
+  ],
+  [
+   -1.0,
+   "The Ozolith"
+  ]
+ ]
+}

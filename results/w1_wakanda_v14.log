@@ -1,0 +1,11 @@
+weakest slots (gain from blanking the card): [(1.67, 'Vibranium Strike Gauntlets'), (1.2, 'Sylvan Library'), (0.6, 'O-Naginata'), (0.2, "Sigarda's Aid"), (0.13, 'The One Ring'), (0.1, 'Utopia Sprawl'), (-0.07, "Nature's Lore"), (-0.17, 'Nettlecyst'), (-0.17, 'Flare of Fortitude'), (-0.2, "Akroma's Will")]
+screen in slot Vibranium Strike Gauntlets : [(1.35, 'Sword of Feast and Famine'), (1.15, 'Sword of Light and Shadow'), (0.75, "W'Kabi, Shield of the Nation"), (0.65, 'Bastion Protector'), (0.45, 'Sword of War and Peace'), (0.4, 'Shalai, Voice of Plenty'), (0.3, 'Selfless Spirit'), (0.2, 'Mithril Coat'), (-0.1, 'Eldrazi Displacer'), (-0.25, 'Steelshaper Apprentice'), (-0.25, "Sigarda, Heron's Grace"), (-0.25, "Champion's Helm"), (-0.35, 'Roaming Throne'), (-0.35, 'Darksteel Plate'), (-0.55, 'Maul of the Skyclaves'), (-1.0, 'The Ozolith')]
+keep Vibranium Strike Gauntlets ((0.17, -0.84, 1.18), 'Sword of Light and Shadow')
+failed fresh re-test Sylvan Library -> Sword of Light and Shadow (0.07, -0.72, 0.85)
+keep O-Naginata ((-0.05, -0.95, 0.85), "W'Kabi, Shield of the Nation")
+keep Sigarda's Aid ((0.18, -0.58, 0.95), 'Sword of Light and Shadow')
+keep The One Ring ((0.35, -0.37, 1.07), 'Sword of Light and Shadow')
+keep Utopia Sprawl ((0.25, -0.57, 1.07), 'Sword of Light and Shadow')
+keep Nature's Lore ((0.12, -0.58, 0.82), "W'Kabi, Shield of the Nation")
+round 1 accepted nothing: converged
+WHOLE LIST on fresh shuffles: score (0.0, 0.0, 0.0) pod win (0.0, 0.0, 0.0)
