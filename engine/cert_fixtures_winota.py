@@ -524,3 +524,76 @@ def _():   # Captain of the Watch: three Soldiers; other Soldiers +1/+1 (Myrel's
 def _():   # before the floor, with an opponent at 1 life, Winota does not put Khan in (his ping would eliminate): she takes the next Human, or none
     g = WN(T=4, seat=2, lib=['Khan, Despot by Design', 'Thalia, Guardian of Thraben', 'Plains']); winota(g); g.life = [1, 40, 40]
     h = WM().winota_trigger(g, []); return h and h.name == 'Thalia, Guardian of Thraben' and g.life[0] == 1
+
+# ------------------------------------------------------------------ round 2 (owner 26 Nov 20:18): extra combats, Human value, refilling the library
+def wpg(T=8): return WP(T=T)
+def cre(g, n, sick=False): return g.enter(n, sick=sick)
+@fx('WR-ind-until-eot')
+def _():   # Winota: the Humans she puts in gain indestructible until end of turn - not afterwards (a wipe on their turn kills them)
+    g = WN(T=8, lib=['Blade Historian'] + ['Plains'] * 10); winota(g); atk = []; p = WM().winota_trigger(g, atk); a = 'indestructible' in p.tags
+    WM().end_step(g); return a and 'indestructible' not in p.tags
+@fx('WR-aurelia')
+def _():   # Aurelia attacks for the first time this turn: untap all our creatures, one more combat (only once a turn)
+    g = WN(T=8, lib=['Plains'] * 20); a = cre(g, 'Aurelia, the Warleader'); m = cre(g, 'Memnite'); r1 = WM().one_combat(g, True)
+    un = not a.tapped and not m.tapped; r2 = WM().one_combat(g, False); return r1 and un and not r2 and 'flying' in WM().kws(g, a)
+@fx('WR-karlach')
+def _():   # we attack in the first combat: attackers untap and gain first strike, one more combat; not again in the second combat
+    g = WN(T=8, lib=['Plains'] * 20); cre(g, 'Karlach, Fury of Avernus'); m = cre(g, 'Memnite'); r1 = WM().one_combat(g, True)
+    fs = 'first strike' in WM().kws(g, m); un = not m.tapped; r2 = WM().one_combat(g, False); return r1 and fs and un and not r2
+@fx('WR-razer')
+def _():   # combat damage to a player: untap each creature, one more combat; it can't attack a player it already attacked this turn
+    g = wpg(T=8); g.lib = ['Plains'] * 20; r = cre(g, 'Port Razer'); r1 = WM().one_combat(g, True); hit = sum(40 - l for l in g.life)
+    seen = set(g.razer[1]); r2 = WM().one_combat(g, False); return r1 and hit >= 4 and len(g.razer[1]) == 2 and seen < g.razer[1]
+@fx('WR-combats-chain')
+def _():   # extra combats chain: Aurelia's combat, then Port Razer's
+    g = wpg(T=8); g.lib = ['Plains'] * 20; cre(g, 'Aurelia, the Warleader'); cre(g, 'Port Razer'); WM().combat(g); return g.stats['aurelia'] == 1 and g.stats['razer'] >= 1
+@fx('WR-kreat-goblin')
+def _():   # one or more Goblins attack: a 1/1 Goblin tapped and attacking (not declared: no Winota trigger)
+    g = WN(T=8, lib=['Plains'] * 20); cre(g, 'General Kreat, the Boltbringer'); cre(g, 'Goblin Rabblemaster'); WM().one_combat(g, True); return g.stats['kreat_goblin'] == 1
+@fx('WR-kreat-ping')
+def _():   # another creature enters: 1 damage to each opponent; Winota skips a Human whose ping would eliminate before the floor
+    g = WN(T=8); cre(g, 'General Kreat, the Boltbringer'); cre(g, 'Memnite'); a = g.life == [39, 39, 39]
+    h = WN(T=4, lib=['Blade Historian'] + ['Plains'] * 10); winota(h); cre(h, 'General Kreat, the Boltbringer'); h.life = [1, 30, 30]; p = WM().winota_trigger(h, [])
+    return a and p is None and h.life[0] >= 1
+@fx('WR-odric')
+def _():   # beginning of combat: every creature gains each keyword one of ours has (flying from a Thopter, lifelink from Greymond's Humans...)
+    g = WN(T=8, lib=['Plains'] * 20); cre(g, 'Odric, Lunarch Marshal'); o = cre(g, 'Ornithopter'); m = cre(g, 'Memnite'); WM().odric(g)
+    a = 'flying' in WM().kws(g, m); WM().end_step(g); return a and 'flying' not in WM().kws(g, m)
+@fx('WR-odric-indestructible')
+def _():   # a Winota Human's indestructible is shared to all (until end of turn)
+    g = WN(T=8); cre(g, 'Odric, Lunarch Marshal'); h = cre(g, 'Blade Historian'); h.tags |= {'indestructible', 'ind_t'}; m = cre(g, 'Memnite'); WM().odric(g)
+    a = 'indestructible' in m.tags; WM().end_step(g); return a and 'indestructible' not in m.tags
+@fx('WR-theoden')
+def _():   # Théoden or another Human enters: target creature (our biggest) gains double strike until end of turn
+    g = WN(T=8); b = cre(g, 'Goblin Rabblemaster'); cre(g, 'Théoden, King of Rohan'); a = 'ds_t' in b.tags or any('ds_t' in p.tags for p in g.bf)
+    WM().end_step(g); return a and not any('ds_t' in p.tags for p in g.bf)
+@fx('WR-theoden-damage')
+def _():   # double strike doubles that attacker's damage in the pod combat
+    g = wpg(T=8); m = cre(g, 'Memnite'); m.tags.add('ds_t'); pw = WM().power(g, [m]); WM().v2_damage(g, [m], pw, 1, False, False, [m]); return sum(40 - l for l in g.life) == 2
+@fx('WR-reinforce')
+def _():   # Reinforcements: up to three creature cards from our graveyard on top (best Human on top), cast before combat with Winota out; held otherwise
+    g = WN(T=6, hand=['Reinforcements'], lib=['Plains'] * 5); winota(g); land(g, 'Plains'); g.gy = ['Memnite', 'Blade Historian', "Angrath's Marauders", 'Plains']
+    a = WM().priority(g, 'Reinforcements') is None; WM().reinforce(g)
+    return a and g.lib[:2] == ["Angrath's Marauders", 'Blade Historian'] and 'Memnite' in g.gy and 'Reinforcements' in g.gy
+@fx('WR-elixir')
+def _():   # Elixir ({2}, T): gain 5; it and the graveyard shuffle into the library - once four Humans are in the graveyard
+    g = WN(T=6, lib=['Plains'] * 30); cre(g, 'Elixir of Immortality'); land(g, 'Plains'); land(g, 'Plains'); g.gy = ['Blade Historian', 'Combat Celebrant', 'Khan, Despot by Design', 'Lena, Selfless Champion', 'Memnite']
+    WM().elixir(g); return g.mylife == 45 and not g.gy and 'Elixir of Immortality' in g.lib and 'Blade Historian' in g.lib and not g.on('Elixir of Immortality')
+@fx('WR-elixir-waits')
+def _():   # fewer than four Humans and a full library: kept for later
+    g = WN(T=6, lib=['Plains'] * 30); cre(g, 'Elixir of Immortality'); land(g, 'Plains'); land(g, 'Plains'); g.gy = ['Blade Historian']; WM().elixir(g); return g.on('Elixir of Immortality')
+@fx('WR-timepiece')
+def _():   # {2}, exile it: the Human creature cards in our graveyard shuffle into the library (non-Humans stay); the mill ability is not used
+    g = WN(T=6, lib=['Plains'] * 10); cre(g, 'Perpetual Timepiece'); land(g, 'Plains'); land(g, 'Plains'); g.gy = ['Blade Historian', 'Combat Celebrant', 'Khan, Despot by Design', 'Memnite']
+    WM().timepiece(g); return g.gy == ['Memnite'] and g.lib.count('Blade Historian') == 1 and not g.on('Perpetual Timepiece') and len(g.lib) == 13
+@fx('WR-tithe')
+def _():   # an opponent draws: pays {2} (if its mana allows, about half the time) or we create a Treasure
+    tr = 0
+    for sd in range(10):
+        g = wpg(T=6); g.pod.rng = random.Random(sd); cre(g, 'Smothering Tithe'); WM().opp_turn(g, 0); tr += sum(1 for p in g.bf if 'treasure' in p.tags)
+    return 1 <= tr <= 10
+@fx('WR-vigilance')
+def _():   # Aurelia (vigilance) attacks without tapping; Odric shares vigilance and haste - a summoning-sick creature attacks
+    g = WN(T=8, lib=['Plains'] * 20); a = cre(g, 'Aurelia, the Warleader'); WM().one_combat(g, False); v = not a.tapped
+    h = WN(T=8, lib=['Plains'] * 20); cre(h, 'Odric, Lunarch Marshal'); cre(h, 'Aurelia, the Warleader'); m = cre(h, 'Memnite', sick=True); WM().odric(h)
+    return v and not m.sick and 'vigilance' in {t[3:] for t in m.tags if t.startswith('od_')}

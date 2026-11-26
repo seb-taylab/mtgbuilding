@@ -188,6 +188,24 @@ C('Phoenix Chick', [H('flying, haste', ['WK-phoenix']), H("threats: can't block 
 C('Spirit of the Labyrinth', [H('core.draw / threats.draw: each player draws at most one card a turn', ['WK-labyrinth', 'WK-labyrinth-them'])], ['lock'], 'cast early', ['WK-labyrinth'])
 C('Captain of the Watch', [H('vigilance', ['WK-captain']), H('sim_winota.power: other Soldiers +1/+1', ['WK-captain']), H('sim_winota.on_enter: three 1/1 Soldiers', ['WK-captain'])], ['tokens', 'anthem'], 'found by Winota', ['WK-captain'])
 
+# ------------------------------------------------------------------ round 2 candidates (owner 26 Nov 20:18)
+C('Aurelia, the Warleader', [H('flying (kws); vigilance - attacks without tapping (one_combat); haste (card keyword: never sick)', ['WR-aurelia', 'WR-vigilance']),
+   H('sim_winota.one_combat: first attack this turn - untap all our creatures, one more combat (combat chains extra combats)', ['WR-aurelia', 'WR-combats-chain'])], ['extra combat', 'non-Human attacker'], 'cast at 6 mana', ['WR-aurelia'])
+C('Karlach, Fury of Avernus', [H('sim_winota.one_combat: we attack in the first combat - attackers untap, first strike until end of turn (fs_t, kws), one more combat', ['WR-karlach']),
+   IN('Choose a Background: a commander-zone rule - Karlach is not our commander')], ['extra combat', 'non-Human'], 'cast at 5 mana', ['WR-karlach'])
+C('Port Razer', [H('sim_winota.v2_damage/one_combat: combat damage to a player - untap each creature, one more combat', ['WR-razer', 'WR-combats-chain']),
+   H('v2_damage: never sent at a player it attacked this turn; stays home once it has attacked all of them (base.attackers no longer reads this as "can\'t attack")', ['WR-razer'])], ['extra combat', 'non-Human'], 'cast at 5 mana', ['WR-razer'])
+C('General Kreat, the Boltbringer', [H('sim_winota.one_combat: one or more Goblins attack - a 1/1 Goblin tapped and attacking (no Winota trigger)', ['WR-kreat-goblin']),
+   H('sim_winota.kreat: another creature or creature token enters - 1 damage to each opponent (mandatory; Winota skips a Human whose ping would eliminate before the floor)', ['WR-kreat-ping'])], ['damage', 'Goblin'], 'cast early', ['WR-kreat-ping'])
+C('Odric, Lunarch Marshal', [[H('sim_winota.odric: beginning of each combat - flying, first strike, double strike, indestructible, lifelink, menace, trample, haste, vigilance shared to all our creatures until end of turn', ['WR-odric', 'WR-odric-indestructible', 'WR-vigilance']),
+   IN('deathtouch, hexproof, reach, skulk: no creature in the Winota list has them - reopen if one is added')]], ['keyword sharing (evasion, indestructible)'], 'cast early', ['WR-odric'])
+C('Théoden, King of Rohan', [H('sim_winota.on_enter: Théoden or another Human enters - our biggest creature gains double strike until end of turn (v2_damage doubles it)', ['WR-theoden', 'WR-theoden-damage'])], ['damage (double strike)'], 'cast early; each Winota Human grants double strike', ['WR-theoden'])
+C('Reinforcements', [H('sim_winota.reinforce: before combat with Winota out - up to three Human creature cards from the graveyard on top (best on top); held otherwise', ['WR-reinforce'])], ['library refill (Humans for Winota)'], 'held; cast before combat', ['WR-reinforce'])
+C('Elixir of Immortality', [H('sim_winota.elixir: end step, four+ Humans in the graveyard (or library < 16) - gain 5; it and the graveyard shuffle into the library', ['WR-elixir', 'WR-elixir-waits'])], ['library refill', 'life'], 'cast early; used once', ['WR-elixir'])
+C('Perpetual Timepiece', [IN('{T}: mill two - the pilot never mills (it could bin Humans Winota wants); a legal choice'),
+   H('sim_winota.timepiece: {2}, exile it - the Human creature cards in the graveyard shuffle into the library (three or more)', ['WR-timepiece'])], ['library refill'], 'cast early; used once', ['WR-timepiece'])
+C('Smothering Tithe', [H('sim_winota.opp_turn (pod hook): each opponent draws each turn - pays {2} about half the time when its mana allows, else we create a Treasure', ['WR-tithe'])], ['ramp (Treasures)'], 'cast early', ['WR-tithe'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)

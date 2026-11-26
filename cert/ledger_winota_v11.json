@@ -3904,5 +3904,320 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aurelia, the Warleader": {
+  "oracle_hash": "be7c55c841e3f732",
+  "clauses": [
+   {
+    "text": "Flying, vigilance, haste",
+    "status": "HANDLED",
+    "where": "flying (kws); vigilance - attacks without tapping (one_combat); haste (card keyword: never sick)",
+    "fixtures": [
+     "WR-aurelia",
+     "WR-vigilance"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: first attack this turn - untap all our creatures, one more combat (combat chains extra combats)",
+    "fixtures": [
+     "WR-aurelia",
+     "WR-combats-chain"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "extra combat",
+    "non-Human attacker"
+   ],
+   "pilot": "cast at 6 mana",
+   "fixtures": [
+    "WR-aurelia"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Karlach, Fury of Avernus": {
+  "oracle_hash": "3c4ade46e6c00d9b",
+  "clauses": [
+   {
+    "text": "Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: we attack in the first combat - attackers untap, first strike until end of turn (fs_t, kws), one more combat",
+    "fixtures": [
+     "WR-karlach"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Choose a Background",
+    "status": "INAPPLICABLE",
+    "note": "Choose a Background: a commander-zone rule - Karlach is not our commander"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "extra combat",
+    "non-Human"
+   ],
+   "pilot": "cast at 5 mana",
+   "fixtures": [
+    "WR-karlach"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Port Razer": {
+  "oracle_hash": "e444dc907e9c7545",
+  "clauses": [
+   {
+    "text": "Whenever this creature deals combat damage to a player, untap each creature you control. After this phase, there is an additional combat phase.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage/one_combat: combat damage to a player - untap each creature, one more combat",
+    "fixtures": [
+     "WR-razer",
+     "WR-combats-chain"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This creature can't attack a player it has already attacked this turn.",
+    "status": "HANDLED",
+    "where": "v2_damage: never sent at a player it attacked this turn; stays home once it has attacked all of them (base.attackers no longer reads this as \"can't attack\")",
+    "fixtures": [
+     "WR-razer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "extra combat",
+    "non-Human"
+   ],
+   "pilot": "cast at 5 mana",
+   "fixtures": [
+    "WR-razer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "General Kreat, the Boltbringer": {
+  "oracle_hash": "267feafbb8387ff2",
+  "clauses": [
+   {
+    "text": "Whenever one or more Goblins you control attack, create a 1/1 red Goblin creature token that's tapped and attacking.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: one or more Goblins attack - a 1/1 Goblin tapped and attacking (no Winota trigger)",
+    "fixtures": [
+     "WR-kreat-goblin"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever another creature you control enters, General Kreat deals 1 damage to each opponent.",
+    "status": "HANDLED",
+    "where": "sim_winota.kreat: another creature or creature token enters - 1 damage to each opponent (mandatory; Winota skips a Human whose ping would eliminate before the floor)",
+    "fixtures": [
+     "WR-kreat-ping"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "damage",
+    "Goblin"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WR-kreat-ping"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Odric, Lunarch Marshal": {
+  "oracle_hash": "f6be84d8f6a361bb",
+  "clauses": [
+   {
+    "text": "At the beginning of each combat, creatures you control gain first strike until end of turn if a creature you control has first strike. The same is true for flying, deathtouch, double strike, haste, hexproof, indestructible, lifelink, menace, reach, skulk, trample, and vigilance.",
+    "status": "INAPPLICABLE",
+    "where": "sim_winota.odric: beginning of each combat - flying, first strike, double strike, indestructible, lifelink, menace, trample, haste, vigilance shared to all our creatures until end of turn",
+    "fixtures": [
+     "WR-odric",
+     "WR-odric-indestructible",
+     "WR-vigilance"
+    ],
+    "note": "HANDLED: sim_winota.odric: beginning of each combat - flying, first strike, double strike, indestructible, lifelink, menace, trample, haste, vigilance shared to all our creatures until end of turn | INAPPLICABLE: deathtouch, hexproof, reach, skulk: no creature in the Winota list has them - reopen if one is added",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "sim_winota.odric: beginning of each combat - flying, first strike, double strike, indestructible, lifelink, menace, trample, haste, vigilance shared to all our creatures until end of turn",
+      "fixtures": [
+       "WR-odric",
+       "WR-odric-indestructible",
+       "WR-vigilance"
+      ],
+      "note": ""
+     },
+     {
+      "status": "INAPPLICABLE",
+      "note": "deathtouch, hexproof, reach, skulk: no creature in the Winota list has them - reopen if one is added"
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "keyword sharing (evasion, indestructible)"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WR-odric"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Théoden, King of Rohan": {
+  "oracle_hash": "b856ac3e0bf9fb48",
+  "clauses": [
+   {
+    "text": "Whenever Théoden or another Human you control enters, target creature gains double strike until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: Théoden or another Human enters - our biggest creature gains double strike until end of turn (v2_damage doubles it)",
+    "fixtures": [
+     "WR-theoden",
+     "WR-theoden-damage"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "damage (double strike)"
+   ],
+   "pilot": "cast early; each Winota Human grants double strike",
+   "fixtures": [
+    "WR-theoden"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Reinforcements": {
+  "oracle_hash": "ec0fc8a88a536c22",
+  "clauses": [
+   {
+    "text": "Put up to three target creature cards from your graveyard on top of your library.",
+    "status": "HANDLED",
+    "where": "sim_winota.reinforce: before combat with Winota out - up to three Human creature cards from the graveyard on top (best on top); held otherwise",
+    "fixtures": [
+     "WR-reinforce"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "library refill (Humans for Winota)"
+   ],
+   "pilot": "held; cast before combat",
+   "fixtures": [
+    "WR-reinforce"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Elixir of Immortality": {
+  "oracle_hash": "580ce78e62e8e924",
+  "clauses": [
+   {
+    "text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+    "status": "HANDLED",
+    "where": "sim_winota.elixir: end step, four+ Humans in the graveyard (or library < 16) - gain 5; it and the graveyard shuffle into the library",
+    "fixtures": [
+     "WR-elixir",
+     "WR-elixir-waits"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "library refill",
+    "life"
+   ],
+   "pilot": "cast early; used once",
+   "fixtures": [
+    "WR-elixir"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Perpetual Timepiece": {
+  "oracle_hash": "ade22846cda9dded",
+  "clauses": [
+   {
+    "text": "{T}: Mill two cards.",
+    "status": "INAPPLICABLE",
+    "note": "{T}: mill two - the pilot never mills (it could bin Humans Winota wants); a legal choice"
+   },
+   {
+    "text": "{2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library.",
+    "status": "HANDLED",
+    "where": "sim_winota.timepiece: {2}, exile it - the Human creature cards in the graveyard shuffle into the library (three or more)",
+    "fixtures": [
+     "WR-timepiece"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "library refill"
+   ],
+   "pilot": "cast early; used once",
+   "fixtures": [
+    "WR-timepiece"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Smothering Tithe": {
+  "oracle_hash": "df93b28e7ea1b3f5",
+  "clauses": [
+   {
+    "text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token.",
+    "status": "HANDLED",
+    "where": "sim_winota.opp_turn (pod hook): each opponent draws each turn - pays {2} about half the time when its mana allows, else we create a Treasure",
+    "fixtures": [
+     "WR-tithe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp (Treasures)"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WR-tithe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

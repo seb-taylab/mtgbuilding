@@ -220,7 +220,7 @@ class Base:
         for p in g.bf:
             if p.sick or p.tapped or not g.is_cre_perm(p): continue
             if p.token and (s.power(g, p) if getattr(s, 'PERM_POWER', False) else s.token_power(g, p)) <= 0: continue   # a 0/0 Germ wearing its Equipment (or an Aura) / a Construct counting artifacts attacks with its real power
-            if not p.token and re.search(r"can't attack|Defender", g.text(p.name)) and 'animated' not in p.tags: continue
+            if not p.token and re.search(r"can't attack(?! a player it has already attacked)|Defender", g.text(p.name)) and 'animated' not in p.tags: continue
             out.append(p)
         return out
     def token_power(s, g, p):
