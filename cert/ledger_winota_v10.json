@@ -1429,9 +1429,10 @@
    {
     "text": "When Khan enters, he deals 1 damage to each opponent and each creature your opponents control.",
     "status": "HANDLED",
-    "where": "sim_winota.on_enter: 1 damage to each opponent; their 1/1 tokens die (v2 boards)",
+    "where": "sim_winota.on_enter: 1 damage to each opponent; their 1/1 tokens die (v2 boards); Winota skips him before the floor if the ping would eliminate",
     "fixtures": [
-     "WN-C-khan-v2"
+     "WN-C-khan-v2",
+     "WN-C-khan-skip-early"
     ],
     "note": ""
    }

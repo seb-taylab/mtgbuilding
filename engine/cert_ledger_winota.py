@@ -93,7 +93,7 @@ C('Combat Celebrant', [H('sim_winota.one_combat: only when declared, once a turn
 C('Raph & Leo, Sibling Rivals', [H('sim_winota.one_combat: declared in the first combat - untap one or two attackers (Winota first), one more combat', ['WN-C-raph-two'])], ['extra combat'], 'attacks each turn', UC('Raph & Leo, Sibling Rivals'))
 C('Captain Jean-Luc Picard', [H('sim_winota.power: other creatures +1/+1', ['WN-C-picard']), H('sim_winota.resolve: casting a creature spell -> 1/1 Officer', ['WN-C-picard']),
    IN('tap seven Officers for a Spacecraft: the deck has no Spacecraft card')], ['anthem', 'token maker'], 'cast; usually found by Winota', UC('Captain Jean-Luc Picard'))
-C('Khan, Despot by Design', [H('kws trample (real blocks: trample through chumps)', ['V2-trample-through-chump']), H('sim_winota.on_enter: 1 damage to each opponent; their 1/1 tokens die (v2 boards)', ['WN-C-khan-v2'])],
+C('Khan, Despot by Design', [H('kws trample (real blocks: trample through chumps)', ['V2-trample-through-chump']), H('sim_winota.on_enter: 1 damage to each opponent; their 1/1 tokens die (v2 boards); Winota skips him before the floor if the ping would eliminate', ['WN-C-khan-v2', 'WN-C-khan-skip-early'])],
   ['token sweeper', 'damage'], 'HIT_RANK; held back before the floor (HOLD_LIFE 2 / ping_cost)', UC('Khan, Despot by Design'))
 C('Myrel, Shield of Argive', [H('pod.our_lock: during our turn they cast no spells (counters and combat answers off); creature/artifact abilities on our turn are not used by the pod model', ['WN-H-myrel-lock']),
    H('sim_winota.one_combat: declared -> X 1/1 Soldier artifact tokens, X = Soldiers we control', ['WN-C-myrel'])], ['lock', 'token engine'], 'cast; attacks every turn', UC('Myrel, Shield of Argive'))

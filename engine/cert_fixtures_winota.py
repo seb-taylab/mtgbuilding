@@ -520,3 +520,7 @@ def _():   # ...and them: Sephiroth's extra draws stop after the first
 @fx('WK-captain')
 def _():   # Captain of the Watch: three Soldiers; other Soldiers +1/+1 (Myrel's Soldiers too)
     g = WN(); cre(g, 'Captain of the Watch'); sol = [p for p in g.bf if p.name == 'Soldier']; pw = WM().power(g, sol); return len(sol) == 3 and pw(sol[0]) == 2
+@fx('WN-C-khan-skip-early')
+def _():   # before the floor, with an opponent at 1 life, Winota does not put Khan in (his ping would eliminate): she takes the next Human, or none
+    g = WN(T=4, seat=2, lib=['Khan, Despot by Design', 'Thalia, Guardian of Thraben', 'Plains']); winota(g); g.life = [1, 40, 40]
+    h = WM().winota_trigger(g, []); return h and h.name == 'Thalia, Guardian of Thraben' and g.life[0] == 1

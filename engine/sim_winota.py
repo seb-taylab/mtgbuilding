@@ -93,6 +93,9 @@ class Winota(Base):
     def winota_trigger(s, g, atk):
         top = g.lib[:6]; g.lib = g.lib[6:]
         hum = [c for c in top if 'Creature' in card(c)['type'] and human(c)]
+        if g.early():                                                        # 'may put': skip a Human whose mandatory ping would eliminate someone before the floor (Khan)
+            low = min((g.life[k] for k in g.alive()), default=99)
+            hum = [c for c in hum if s.ping_cost(g, c) < low]
         if not hum: g.lib += top; return None
         best = min(hum, key=lambda c: HIT_RANK.index(c) if c in HIT_RANK else 99)
         top.remove(best); g.rng.shuffle(top); g.lib += top
