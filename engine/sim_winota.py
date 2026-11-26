@@ -193,7 +193,9 @@ class Winota(Base):
             plan[k] += thru * mult
             if thru > 0: p.hit_T = g.T                                        # connected (Ocelot Pride's lifelink check, Ragavan)
             if p.name == g.cmd: cmdd[k] += thru * mult
-            if p.name == 'Skrelv, Defector Mite' and thru > 0: g.poison[k] += 1; g.stats['toxic'] += 1      # toxic 1
+            if p.name == 'Skrelv, Defector Mite' and thru > 0:              # toxic 1: a poison counter; ten poison counters eliminate (not before the floor)
+                g.poison[k] += 1; g.stats['toxic'] += 1
+                if g.poison[k] >= 10 and not g.early(): g.life[k] = 0
             if p.name == 'Ragavan, Nimble Pilferer' and thru > 0:              # combat damage to a player: a Treasure, and exile their top card - we may cast it this turn
                 g.enter('Treasure', token=True, tags=('treasure', 'artifact')); g.stats['ragavan_treasure'] += 1
                 s.ragavan_exile(g, g.pod.opp[k])

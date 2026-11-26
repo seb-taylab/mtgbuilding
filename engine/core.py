@@ -148,6 +148,7 @@ class Game:
         s.stop_p = s.prof['stop']; s.stats = collections.Counter(); s.delay = 0.0; s.gd = [0.0, 0.0, 0.0]; s.idelay = 0.0; s.no_art = False; s.one_spell = False; s.casts = 0
         s.cmd_out_T2 = s.cmd_out_T + rng.choice([2, 3]) if s.prof.get('again') and s.cmd_out_T < 99 and rng.random() < s.prof['again'] else 99
         s.must_T = rng.choice([4, 5, 6, 7]) if s.prof.get('must') and rng.random() < s.prof['must'] else 99
+        s.poison = [0, 0, 0]                                      # poison counters per opponent (infect / toxic); deck modules may reset it
         s.mulligan()
         s.luck = False
         if 'Gemstone Caverns' in s.hand and s.seat != 1:             # not the starting player: begin with it on the battlefield (luck counter), exile a card from hand
