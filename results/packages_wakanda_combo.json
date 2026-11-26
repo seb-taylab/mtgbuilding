@@ -1,0 +1,78 @@
+{
+ "_cuts": [
+  "Veil of Summer",
+  "Machinist's Arsenal",
+  "Heroic Intervention",
+  "Selesnya Signet",
+  "Harmonize",
+  "Caravan Vigil",
+  "Flare of Fortitude",
+  "Loran's Escape",
+  "Reverent Mantra",
+  "Tyvar's Stand",
+  "Invisible Force Field",
+  "Rocket-Powered Goblin Glider"
+ ],
+ "_top": 6,
+ "T'Challa line (Throne)": [
+  "Eldrazi Displacer",
+  "Emiel the Blessed",
+  "Krark-Clan Ironworks",
+  "Roaming Throne",
+  "Walking Ballista"
+ ],
+ "T'Challa line (Procession)": [
+  "Eldrazi Displacer",
+  "Krark-Clan Ironworks",
+  "Anointed Procession",
+  "Walking Ballista"
+ ],
+ "T'Challa line (both doublers)": [
+  "Eldrazi Displacer",
+  "Emiel the Blessed",
+  "Krark-Clan Ironworks",
+  "Roaming Throne",
+  "Anointed Procession",
+  "Walking Ballista"
+ ],
+ "Battlesphere line": [
+  "Myr Battlesphere",
+  "Eldrazi Displacer",
+  "Emiel the Blessed",
+  "Ashnod's Altar",
+  "Walking Ballista"
+ ],
+ "Battlesphere + T'Challa (shared Ironworks)": [
+  "Myr Battlesphere",
+  "Eldrazi Displacer",
+  "Emiel the Blessed",
+  "Krark-Clan Ironworks",
+  "Roaming Throne",
+  "Walking Ballista"
+ ],
+ "Spawn line": [
+  "Kozilek's Predator",
+  "Eldrazi Displacer",
+  "Ashnod's Altar",
+  "Walking Ballista"
+ ],
+ "All three lines": [
+  "Eldrazi Displacer",
+  "Emiel the Blessed",
+  "Krark-Clan Ironworks",
+  "Ashnod's Altar",
+  "Roaming Throne",
+  "Anointed Procession",
+  "Myr Battlesphere",
+  "Walking Ballista"
+ ],
+ "Roaming Throne alone (fair)": [
+  "Roaming Throne"
+ ],
+ "Anointed Procession alone (fair)": [
+  "Anointed Procession"
+ ],
+ "Myr Battlesphere alone (fair)": [
+  "Myr Battlesphere"
+ ]
+}
