@@ -286,6 +286,7 @@ class Pod:
         for k in range(3):
             if s.opp:
                 if g.life[k] <= 0: s.opp[k].dead = True; continue
+                if hasattr(g.mod, 'opp_turn'): g.mod.opp_turn(g, k)       # their untap step / upkeep: Unwinding Clock, our instant-speed blinks
                 s.opp[k].step()
                 if g.mylife <= 0: return
             s.draw(k)

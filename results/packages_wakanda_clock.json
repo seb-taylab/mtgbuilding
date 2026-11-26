@@ -1,0 +1,50 @@
+{
+ "_cuts": [
+  "Machinist's Arsenal",
+  "Heroic Intervention",
+  "Selesnya Signet",
+  "Harmonize",
+  "Caravan Vigil",
+  "Flare of Fortitude",
+  "Loran's Escape",
+  "Reverent Mantra"
+ ],
+ "_top": 6,
+ "Unwinding Clock": [
+  "Unwinding Clock"
+ ],
+ "Eldrazi Displacer": [
+  "Eldrazi Displacer"
+ ],
+ "Emiel the Blessed": [
+  "Emiel the Blessed"
+ ],
+ "Akroma's Vengeance": [
+  "Akroma's Vengeance"
+ ],
+ "Clock + Displacer": [
+  "Unwinding Clock",
+  "Eldrazi Displacer"
+ ],
+ "Clock + Emiel": [
+  "Unwinding Clock",
+  "Emiel the Blessed"
+ ],
+ "Clock + Displacer + Emiel": [
+  "Unwinding Clock",
+  "Eldrazi Displacer",
+  "Emiel the Blessed"
+ ],
+ "Clock + Emiel + Battlesphere": [
+  "Unwinding Clock",
+  "Emiel the Blessed",
+  "Myr Battlesphere"
+ ],
+ "Your table (Displacer, Statuary, Battlesphere, Clock, Vengeance)": [
+  "Eldrazi Displacer",
+  "Inspiring Statuary",
+  "Myr Battlesphere",
+  "Unwinding Clock",
+  "Akroma's Vengeance"
+ ]
+}

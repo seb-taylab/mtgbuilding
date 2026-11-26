@@ -238,9 +238,9 @@ COMBO_I = [I('turn-6 rule: waits, then kills', ['CB-waits-before-floor', 'CB-sea
            I('our lock (Grand Abolisher) stops the response', ['CB-lock-stops-response']), I('table targets the pieces once the line is near', ['CB-target-noncreature-piece', 'CB-target-creature-piece', 'CB-no-target-when-far']),
            I('edict spares combo creatures', ['CB-edict-spares-piece']), I('no 2-card line exists in the model', ['CB-no-two-card-line'])]
 C('Eldrazi Displacer', [IN('Devoid: colourless - only colour identity (checked by check_all) and protection-from-colour matter; no opponent card keys off it'),
-   H("combo.LINES: the 3-mana blink of every line (T'Challa / Battlesphere / Predator); the pilot never blinks outside a line (it would drop T'Challa's counters and Equipment)", ['CB-kci-live-kills', 'CB-battlesphere-line', 'CB-spawn-lines', 'CB-start-mana'])],
+   H("combo.LINES: the 3-mana blink of every line; outside a line sim_wakanda.blinks at instant speed on their turns (Vibranium pays): a repeatable ETB (Stoneforge, Cloud, Battlesphere) or a Goblin token of Krenko's (exiled for good) - never T'Challa / the carrier", ['CB-kci-live-kills', 'CB-battlesphere-line', 'CB-spawn-lines', 'CB-start-mana', 'CP-blink-stoneforge', 'CP-displacer-token', 'CP-blink-never-carrier', 'CP-blink-tchalla-never'])],
   ['combo blinker'], 'cast when it advances a line (88); tutored first when a line is one short', ['CB-priority-piece', 'CB-tutor-missing-creature'], COMBO_I)
-C('Emiel the Blessed', [H("combo.LINES: {3} blink - same lines as Eldrazi Displacer", ['CB-kci-emiel-blinker', 'CB-battlesphere-line']),
+C('Emiel the Blessed', [H("combo.LINES: {3} blink - same lines as Eldrazi Displacer; outside a line sim_wakanda.blinks (our creatures only: Stoneforge / Cloud re-tutor, Battlesphere's Myr)", ['CB-kci-emiel-blinker', 'CB-battlesphere-line', 'CP-blink-stoneforge', 'CP-emiel-no-token', 'CP-blink-tchalla-never']),
    [H("sim_wakanda.on_enter: pays {G/W} for a +1/+1 counter on T'Challa / the carrier (pilot: not on other creatures)", ['CP-emiel-counter', 'CP-emiel-no-mana']), IN('Unicorn bonus: no other Unicorn in any list')]],
   ['combo blinker', 'counters'], 'cast when it advances a line', ['CB-kci-emiel-blinker'], COMBO_I)
 C('Krark-Clan Ironworks', [H('combo.LINES: sacrifices the Vibranium / Myr for {C}{C} each inside a line; pilot never sacrifices Vibranium outside one (it is permanent mana)', ['CB-kci-live-kills', 'CB-kci-needs-doubler'])],
@@ -273,6 +273,12 @@ C('Amulet of Vigor', [H('Vibranium (sim_wakanda.vib) and lands entering tapped (
 C('Darksteel Colossus', [H('kws: trample', ['CP-colossus-shuffle']), H('kws: indestructible - destroy wipes and destroy removal miss (pod.indestructible)', ['CP-colossus-shuffle', 'POD-destroy-wipe-indestructible-lives']),
    H('core.leave: to the graveyard from anywhere -> shuffled into the library instead', ['CP-colossus-shuffle'])],
   ['threat (commander-independent)', 'big artifact: T\'Challa +2 counters'], 'cast at 11 mana (Vibranium pays: artifact)', ['CP-colossus-shuffle'])
+
+C('Unwinding Clock', [H("sim_wakanda.opp_turn (pod.their_turns hook): each opponent's untap step untaps all our artifacts - Vibranium for instant-speed blinks, rocks add to the mana for held answers", ['CP-clock-untap', 'CP-clock-none', 'CP-blink-stoneforge'])],
+  ['mana on opponents\' turns'], 'cast when spare mana', ['CP-clock-untap'])
+C("Akroma's Vengeance", [H('sim_wakanda.resolve: destroys every artifact, creature and enchantment - ours (Vibranium / indestructible survive, T\'Challa to the command zone) and the opponents\' (creatures, tokens, artifact and enchantment pieces)', ['CP-vengeance-wipes-all']),
+   H('sim_wakanda.cycle: cycling {3} - draw a card - at our end step when it is not the reset we want', ['CP-vengeance-pilot'])],
+  ['reset (one-sided only when our board is small)', 'card draw (cycling)'], 'cast when we have <= 2 breakable pieces and the table >= 8 creatures / pieces; else cycled', ['CP-vengeance-pilot'])
 
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]

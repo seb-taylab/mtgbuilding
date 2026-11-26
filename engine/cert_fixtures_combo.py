@@ -201,3 +201,42 @@ def _():   # would go to a graveyard: shuffled into the library instead; exile w
     g = W(); g.lib = ['Wastes'] * 5; c = perm(g, 'Darksteel Colossus'); k = M().kws(g, c); g.leave(c)
     a = 'Darksteel Colossus' in g.lib and 'Darksteel Colossus' not in g.gy
     c2 = perm(g, 'Darksteel Colossus'); g.leave(c2, to='exile'); return a and {'trample', 'indestructible'} <= k and g.lib.count('Darksteel Colossus') == 1
+
+# ------------------------------------------------------------------ Unwinding Clock, fair blinks, Akroma's Vengeance (owner 26 Nov 18:15)
+def vibs(g, n, tapped=True):
+    for _ in range(n): p = g.enter('Vibranium', token=True, sick=False, tags=('artifact', 'src', 'vib', 'indestructible')); p.tapped = tapped
+@fx('CP-clock-untap')
+def _():   # each other player's untap step: all our artifacts untap (Vibranium and rocks), lands stay tapped
+    g = PG(T=6); perm(g, 'Unwinding Clock'); vibs(g, 3); r = perm(g, 'Sol Ring'); r.tapped = True; l = land(g, 'Forest', tapped=True); g.pool_left = 0
+    M().opp_turn(g, 1); return all(not p.tapped for p in g.bf if 'vib' in p.tags) and not r.tapped and l.tapped and g.pool_left == 2
+@fx('CP-clock-none')
+def _():   # no Clock: nothing untaps on their turns
+    g = PG(T=6); vibs(g, 3); M().opp_turn(g, 1); return all(p.tapped for p in g.bf if 'vib' in p.tags)
+@fx('CP-blink-stoneforge')
+def _():   # instant-speed blink (Vibranium pays the ability) of Stoneforge Mystic: its ETB finds another Equipment
+    g = PG(T=6); perm(g, 'Emiel the Blessed'); perm(g, 'Stoneforge Mystic'); vibs(g, 3, tapped=False); g.lib = ['Swiftfoot Boots', 'Wastes']; n = len(g.hand)
+    M().blinks(g); return 'Swiftfoot Boots' in g.hand and g.stats['blink_Stoneforge Mystic'] == 1
+@fx('CP-blink-never-carrier')
+def _():   # the pilot never blinks the carrier (it would drop its Equipment and counters)
+    g = PG(T=6); perm(g, 'Eldrazi Displacer'); t = tchalla(g); e = perm(g, 'Swiftfoot Boots'); M().attach(g, e, t); t.ctr = 4; vibs(g, 6, tapped=False)
+    M().blinks(g); return t in g.bf and t.ctr == 4 and g.stats["blink_T'Challa, the Black Panther"] == 0
+@fx('CP-blink-tchalla-never')
+def _():   # T'Challa is always the carrier while he is out, so he is never blinked outside a combo line (counters and Equipment would be lost)
+    g = PG(T=6); perm(g, 'Emiel the Blessed'); t = tchalla(g); vibs(g, 3, tapped=False); M().blinks(g); return t in g.bf and g.stats["blink_T'Challa, the Black Panther"] == 0
+@fx('CP-displacer-token')
+def _():   # Displacer can target any creature: a Goblin token of Krenko's blinked is exiled for good (a token stops existing off the battlefield)
+    g = PG(T=6); perm(g, 'Eldrazi Displacer'); vibs(g, 3, tapped=False); o = g.pod.opp[0]; o.tok = 5; M().blinks(g); return o.tok == 4 and g.stats['blink_token'] == 1
+@fx('CP-emiel-no-token')
+def _():   # Emiel blinks only creatures we control: no Goblin token
+    g = PG(T=6); perm(g, 'Emiel the Blessed'); vibs(g, 3, tapped=False); o = g.pod.opp[0]; o.tok = 5; M().blinks(g); return o.tok == 5
+@fx('CP-vengeance-wipes-all')
+def _():   # destroy all artifacts, creatures and enchantments: ours (Vibranium survives - indestructible; T'Challa to the command zone) and theirs
+    g = PG(T=7); t = tchalla(g); perm(g, 'Swiftfoot Boots'); perm(g, 'Sylvan Library'); o = g.pod.opp[0]; o.tok = 6
+    M().resolve(g, "Akroma's Vengeance")
+    return not g.on(g.cmd) and g.cmd_zone and not g.on('Swiftfoot Boots') and not g.on('Sylvan Library') and any('vib' in p.tags for p in g.bf) and o.tok == 0
+@fx('CP-vengeance-pilot')
+def _():   # cast only when we have little to lose and the table a lot; otherwise cycled ({3}: draw) at the end of our turn
+    g = PG(T=7); o = g.pod.opp[0]; o.tok = 9; a = M().vengeance_ok(g)
+    h = PG(T=7); tchalla(h); perm(h, 'Swiftfoot Boots'); perm(h, 'Genji Glove'); h.pod.opp[0].tok = 9; b = M().vengeance_ok(h)
+    c = W(T=6, hand=["Akroma's Vengeance"]); lands(c, 3, 'Forest'); c.lib = ['Wastes'] * 3; M().cycle(c)
+    return a and not b and "Akroma's Vengeance" in c.gy and len(c.hand) == 1

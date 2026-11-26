@@ -171,6 +171,7 @@ class Wakanda(Base):
         if combo.advances(g, c): return 88                             # a combo piece that brings a line to one card short or live
         if c == 'Super State': return 85 if s.aura_target(g) else None
         if c in CRE_AURAS: return CRE_AURAS[c] if s.aura_target(g) else None
+        if c == "Akroma's Vengeance": return 62 if s.vengeance_ok(g) else None
         if c == 'Open the Vaults': return 70 if sum(1 for x in g.gy if any(t in card(x)['type'] for t in ('Artifact', 'Enchantment'))) >= 3 else None
         if c == 'Vanquish the Horde':
             if g.pod and g.pod.v2:                                    # v2: wipe when the opponents' creature boards outgrow ours (a Goblin army, a drain engine's fodder)
@@ -222,6 +223,52 @@ class Wakanda(Base):
             for q in g.bf:
                 if g.is_cre_perm(q): q.sick = False
         s.abilities(g); s.tez_untap(g); s.top(g); s.equip_pass(g); s.beam(g); s.saga_construct(g); s.spare(g); s.fabricate(g); s.canopy(g)
+    # ---------------- opponents' turns: Unwinding Clock and instant-speed blinks (Eldrazi Displacer {2}{C}, Emiel {3}) ----------------
+    BLINK_ETB = ('Stoneforge Mystic', 'Cloud, Midgar Mercenary', 'Myr Battlesphere', "Kozilek's Predator", 'Brightglass Gearhulk')
+    def opp_turn(s, g, k):
+        if g.on('Unwinding Clock'):                                      # untap all our artifacts during each other player's untap step
+            rocks = 0
+            for p in g.bf:
+                if p.tapped and ('artifact' in p.tags or (not p.token and is_art(p.name))) and 'land' not in p.tags:
+                    p.tapped = False
+                    if 'vib' not in p.tags and not p.token and g.producer(p.name): rocks += g.producer(p.name)[1]
+            g.pool_left += rocks; g.stats['clock_untap'] += 1
+        if g.on('Unwinding Clock') or k == 0: s.blinks(g)
+    def blink_target(s, g, blinker):
+        """Best use of one blink: an ETB worth repeating (a tutor with something left to find, Battlesphere's Myr) - never T'Challa, who is always the carrier while out -,
+        else (Displacer only - it can target any creature) a Goblin token of Krenko's: a token blinked is gone for good."""
+        car = s.carrier(g)
+        for p in g.bf:
+            if p.token or p is blinker or p is car or p.name not in s.BLINK_ETB or s.on_carrier(g, p) or s.auras_on(g, p): continue
+            if p.name in ('Stoneforge Mystic', 'Cloud, Midgar Mercenary') and not any(is_eq(c) for c in g.lib): continue
+            return ('ours', p)
+        if blinker.name == 'Eldrazi Displacer' and g.pod and g.pod.opp:
+            o = g.pod.opp[0]
+            if not o.dead and o.tok >= 3: return ('token', o)
+        return None
+    def blinks(s, g):
+        for _ in range(6):
+            done = False
+            for b in [p for p in g.bf if p.name in ('Eldrazi Displacer', 'Emiel the Blessed') and not p.token]:
+                if not s.can(g, '{3}'): return
+                tg = s.blink_target(g, b)
+                if tg is None: continue
+                s.spend(g, '{3}'); g.pool_left = max(0, g.pool_left - 3); done = True
+                if tg[0] == 'token': tg[1].remove('token', exile=True); g.stats['blink_token'] += 1; continue
+                p = tg[1]; g.bf.remove(p); s.after_wipe(g)
+                q = g.enter(p.name, sick=False); q.tapped = (b.name == 'Eldrazi Displacer'); g.stats['blink_' + p.name] += 1
+            if not done: return
+    def vengeance_ok(s, g):
+        """Destroy all artifacts, creatures and enchantments - ours too (only Vibranium and indestructible pieces survive): only when we have little to lose
+        and the table has a lot (Krenko's army, Sephiroth's engines)."""
+        if not (g.pod and g.pod.v2) or g.T < 5: return False
+        mine = sum(1 for p in g.bf if not p.token and not g.is_land(p.name) and (is_art(p.name) or g.is_cre(p.name) or 'Enchantment' in card(p.name)['type']) and not re.search(r'(^|\n)Indestructible', g.text(p.name)))
+        theirs = sum(o.creatures() + len([1 for _, n, ks in o.threats() if n != o.CMD and set(ks) & {'artifact', 'enchantment'}]) for o in g.pod.opp if not o.dead)
+        return mine <= 2 and theirs >= 8
+    def cycle(s, g):
+        """Cycling {3}: Akroma's Vengeance is drawn away when it is not the reset we want and the mana is spare (end of our turn)."""
+        if "Akroma's Vengeance" in g.hand and not s.vengeance_ok(g) and g.T >= 3 and s.can(g, '{3}', art=False):
+            s.spend(g, '{3}', art=False); g.hand.remove("Akroma's Vengeance"); g.gy.append("Akroma's Vengeance"); g.draw(1); g.stats['vengeance_cycled'] += 1
     def eq_pick(s, g, limit=99, pool=None):
         pool = g.lib if pool is None else pool; car = s.carrier(g); have = {e.name for e in s.equips(g)} | set(g.hand)
         if GENJI_FIRST and 'Genji Glove' in pool and limit >= 5 and 'Genji Glove' not in have: return 'Genji Glove'   # the only extra-combat card: every tutor gets it first
@@ -261,6 +308,20 @@ class Wakanda(Base):
         pool = [n for n in g.lib if g.is_cre(n) and card(n)['mv'] <= limit and ok(n)]
         return max(pool, key=lambda n: card(n)['mv']) if pool else None
     def resolve(s, g, c):
+        if c == "Akroma's Vengeance":                                  # destroy all artifacts, creatures and enchantments - every board, ours too
+            for p in [p for p in g.bf if 'land' not in p.tags and (('artifact' in p.tags or 'creature' in p.tags) if p.token else (is_art(p.name) or g.is_cre(p.name) or 'Enchantment' in card(p.name)['type']))]:
+                if 'indestructible' in p.tags or 'indestructible' in s.kws(g, p): continue
+                g.leave(p)
+                if p.name == g.cmd: g.stats['cmd_removed_own_wipe'] += 1
+            s.after_wipe(g)
+            if g.pod and g.pod.opp:
+                for o in g.pod.opp:
+                    if o.dead: continue
+                    o.wipe_creatures()
+                    for _, n, ks in list(o.threats()):
+                        if n != o.CMD and set(ks) & {'artifact', 'enchantment'}:
+                            while o.on(n): o.remove(n)
+            g.gy.append(c); g.stats['vengeance_cast'] += 1; return
         if c == 'Enlightened Tutor':                                   # artifact to the top of the library
             e = combo.missing(g, g.lib, lambda n: any(t in card(n)['type'] for t in ('Artifact', 'Enchantment'))) or s.eq_pick(g)
             if e: g.lib.remove(e); g.lib.insert(0, e); g.stats['tutored'] += 1
@@ -506,6 +567,7 @@ class Wakanda(Base):
         if keep: g.lose_life(4, 'library'); g.stats['library_paid'] += 1
         g.stats['library_used'] += 1
     def end_step(s, g):
+        s.cycle(g)
         if g.on('The Ten Rings') and len(g.hand) < 10: n = min(10 - len(g.hand), max(0, len(g.lib) - 2)); g.draw(n); g.stats['ten_rings'] += n
         s._end_step(g)
     def _end_step(s, g):

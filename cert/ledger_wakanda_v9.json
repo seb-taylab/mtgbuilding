@@ -5202,12 +5202,16 @@
    {
     "text": "{2}{C}: Exile another target creature, then return it to the battlefield tapped under its owner's control.",
     "status": "HANDLED",
-    "where": "combo.LINES: the 3-mana blink of every line (T'Challa / Battlesphere / Predator); the pilot never blinks outside a line (it would drop T'Challa's counters and Equipment)",
+    "where": "combo.LINES: the 3-mana blink of every line; outside a line sim_wakanda.blinks at instant speed on their turns (Vibranium pays): a repeatable ETB (Stoneforge, Cloud, Battlesphere) or a Goblin token of Krenko's (exiled for good) - never T'Challa / the carrier",
     "fixtures": [
      "CB-kci-live-kills",
      "CB-battlesphere-line",
      "CB-spawn-lines",
-     "CB-start-mana"
+     "CB-start-mana",
+     "CP-blink-stoneforge",
+     "CP-displacer-token",
+     "CP-blink-never-carrier",
+     "CP-blink-tchalla-never"
     ],
     "note": ""
    }
@@ -5278,10 +5282,13 @@
    {
     "text": "{3}: Exile another target creature you control, then return it to the battlefield under its owner's control.",
     "status": "HANDLED",
-    "where": "combo.LINES: {3} blink - same lines as Eldrazi Displacer",
+    "where": "combo.LINES: {3} blink - same lines as Eldrazi Displacer; outside a line sim_wakanda.blinks (our creatures only: Stoneforge / Cloud re-tutor, Battlesphere's Myr)",
     "fixtures": [
      "CB-kci-emiel-blinker",
-     "CB-battlesphere-line"
+     "CB-battlesphere-line",
+     "CP-blink-stoneforge",
+     "CP-emiel-no-token",
+     "CP-blink-tchalla-never"
     ],
     "note": ""
    },
@@ -6104,6 +6111,68 @@
    "pilot": "cast at 11 mana (Vibranium pays: artifact)",
    "fixtures": [
     "CP-colossus-shuffle"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Unwinding Clock": {
+  "oracle_hash": "674749ad2f714645",
+  "clauses": [
+   {
+    "text": "Untap all artifacts you control during each other player's untap step.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.opp_turn (pod.their_turns hook): each opponent's untap step untaps all our artifacts - Vibranium for instant-speed blinks, rocks add to the mana for held answers",
+    "fixtures": [
+     "CP-clock-untap",
+     "CP-clock-none",
+     "CP-blink-stoneforge"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana on opponents' turns"
+   ],
+   "pilot": "cast when spare mana",
+   "fixtures": [
+    "CP-clock-untap"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Akroma's Vengeance": {
+  "oracle_hash": "3d5657eab6129db1",
+  "clauses": [
+   {
+    "text": "Destroy all artifacts, creatures, and enchantments.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve: destroys every artifact, creature and enchantment - ours (Vibranium / indestructible survive, T'Challa to the command zone) and the opponents' (creatures, tokens, artifact and enchantment pieces)",
+    "fixtures": [
+     "CP-vengeance-wipes-all"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Cycling {3}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.cycle: cycling {3} - draw a card - at our end step when it is not the reset we want",
+    "fixtures": [
+     "CP-vengeance-pilot"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "reset (one-sided only when our board is small)",
+    "card draw (cycling)"
+   ],
+   "pilot": "cast when we have <= 2 breakable pieces and the table >= 8 creatures / pieces; else cycled",
+   "fixtures": [
+    "CP-vengeance-pilot"
    ]
   },
   "interactions": [],
