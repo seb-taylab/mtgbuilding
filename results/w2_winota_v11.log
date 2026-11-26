@@ -1,0 +1,19 @@
+weakest slots (gain from blanking the card): [(0.4, 'Ornithopter of Paradise'), (0.2, 'Selfless Spirit'), (-0.23, 'Yuffie, Materia Hunter'), (-0.23, 'Thalia, Guardian of Thraben'), (-0.23, 'Solitude'), (-0.23, 'Mox Opal'), (-0.33, 'Soulless Jailer'), (-0.33, 'Archon of Emeria'), (-0.37, 'Pilgrim of the Ages'), (-0.37, 'Cathar Commando')]
+screen in slot Ornithopter of Paradise : [(0.8, 'Karlach, Fury of Avernus'), (-0.1, 'Aurelia, the Warleader'), (-0.45, 'Drannith Magistrate'), (-0.75, 'Théoden, King of Rohan'), (-0.85, 'Odric, Lunarch Marshal'), (-1.05, 'Smothering Tithe'), (-1.35, 'Perpetual Timepiece'), (-1.35, 'Elixir of Immortality'), (-1.6, 'Reinforcements'), (-9.2, 'General Kreat, the Boltbringer')]
+keep Ornithopter of Paradise ((0.17, -0.54, 0.87), 'Karlach, Fury of Avernus')
+keep Selfless Spirit ((0.45, -0.07, 0.97), 'Karlach, Fury of Avernus')
+failed fresh re-test Yuffie, Materia Hunter -> Karlach, Fury of Avernus (0.43, -0.16, 1.02)
+failed fresh re-test Thalia, Guardian of Thraben -> Karlach, Fury of Avernus (0.47, -0.13, 1.06)
+ACCEPT Solitude -> Karlach, Fury of Avernus (0.78, 0.37, 1.2) vs empty slot (1.03, 0.59, 1.47)
+keep Mox Opal None
+keep Soulless Jailer None
+round 2 weakest slots: [(0.7, 'Mox Opal'), (0.07, 'White Orchid Phantom'), (0.0, 'Cathar Commando'), (-0.03, 'Archon of Emeria'), (-0.17, 'Boromir, Warden of the Tower'), (-0.2, 'Signal Pest'), (-0.2, 'Ranger-Captain of Eos'), (-0.23, 'Mother of Runes')]
+keep Mox Opal None
+keep White Orchid Phantom None
+keep Cathar Commando None
+keep Archon of Emeria None
+keep Boromir, Warden of the Tower None
+keep Signal Pest None
+keep Ranger-Captain of Eos None
+round 2 accepted nothing: converged
+WHOLE LIST on fresh shuffles: score (0.23, -0.17, 0.64) pod win (-0.07, -0.33, 0.19)

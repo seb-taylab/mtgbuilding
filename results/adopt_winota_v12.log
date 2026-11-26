@@ -1,0 +1,21 @@
+CUT: ['Solitude']
+ADD: ['Karlach, Fury of Avernus']
+  Karlach, Fury of Avernus | {4}{R} | Legendary Creature — Tiefling Barbarian | Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase. / Choose a Background (You can have a Background as a second comman
+ANSWERS (removal, counters, locks): 10 -> 9   (fewer: the 14-situation test has to carry it)
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   0.85 [  0.52,  1.18]  A T8/pw [81.7, 90.3]  B T8/pw [82.4, 90.5]
+Krenko answered early less often       gain   0.71 [  0.37,  1.05]  A T8/pw [80.7, 89.3]  B T8/pw [81.4, 89.4]
+Krenko never answered early            gain   0.71 [  0.35,  1.07]  A T8/pw [79.9, 88.2]  B T8/pw [80.5, 88.3]
+Sephiroth answered from turn 6         gain   0.82 [  0.49,  1.14]  A T8/pw [81.8, 90.4]  B T8/pw [82.5, 90.6]
+open politics (all answer all)         gain   0.68 [  0.33,  1.04]  A T8/pw [78.1, 88.9]  B T8/pw [78.8, 88.9]
+attacks come at us more                gain   0.86 [  0.52,  1.20]  A T8/pw [79.6, 87.8]  B T8/pw [80.4, 87.9]
+attacks come at us less                gain   0.75 [  0.45,  1.05]  A T8/pw [83.3, 92.6]  B T8/pw [84.0, 92.8]
+opponents never hit each other         gain   0.82 [  0.50,  1.14]  A T8/pw [80.7, 89.5]  B T8/pw [81.4, 89.8]
+removed pieces come back fast          gain   0.87 [  0.54,  1.19]  A T8/pw [81.7, 90.3]  B T8/pw [82.5, 90.5]
+fast pod (they develop a turn sooner)  gain   0.91 [  0.52,  1.30]  A T8/pw [75.1, 82.1]  B T8/pw [75.9, 82.4]
+slow pod (a turn later)                gain   0.72 [  0.46,  0.99]  A T8/pw [82.8, 92.5]  B T8/pw [83.5, 92.7]
+table always focuses us                gain   1.18 [  0.80,  1.55]  A T8/pw [75.2, 83.8]  B T8/pw [76.1, 84.3]
+table ignores us                       gain   0.31 [  0.07,  0.54]  A T8/pw [88.3, 96.5]  B T8/pw [88.6, 96.6]
+our answers fire freely                gain   0.95 [  0.63,  1.27]  A T8/pw [82.0, 90.7]  B T8/pw [82.8, 91.0]
+ROBUST ../decks/winota_v11 -> ../decks/winota_v12
+VERDICT: ADOPT ../decks/winota_v11 -> ../decks/winota_v12

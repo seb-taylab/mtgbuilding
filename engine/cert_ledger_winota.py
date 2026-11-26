@@ -5,7 +5,7 @@ pod model; the model has nothing for it to act on). Adjudicator: Claude, same au
 import json, os, sys
 import core, cert
 from core import card
-DECK = '../decks/winota_v11'
+DECK = '../decks/winota_v12'
 INH = ['INH-landdrop', 'INH-sick', 'INH-pool-empties']
 def H(where, fx, note=''): return {'status': 'HANDLED', 'where': where, 'fixtures': list(fx), 'note': note}
 def IN(note): return {'status': 'INAPPLICABLE', 'note': note}
