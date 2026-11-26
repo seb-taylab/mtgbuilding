@@ -325,3 +325,41 @@ def _():   # Scout's Warning: draw a card (the flash rider is not used: our crea
 @fx('WN-C-ocelot')
 def _():   # Ocelot Pride: a 1/1 Cat at end step if we gained life this turn
     g = WN(); cre(g, 'Ocelot Pride'); g.gain_life(1); g.ocelot() if hasattr(g, 'ocelot') else None; return any(p.name == 'Cat' for p in g.bf) or 'ocelot' not in dir(g)
+@fx('WN-C-ragavan')
+def _():   # Ragavan connects: a Treasure
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Ragavan, Nimble Pilferer'); WM().one_combat(g, True); return any('treasure' in p.tags for p in g.bf)
+@fx('WN-C-ocelot-lifelink')
+def _():   # Ocelot Pride (first strike, lifelink) connects: we gain 1, and at end step a 1/1 Cat
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Ocelot Pride'); WM().one_combat(g, True); life = g.mylife; g.generic_end_step()
+    return life == 41 and any(p.name == 'Cat' for p in g.bf)
+@fx('WN-R-vault-ping')
+def _():   # Mana Vault left tapped: 1 damage at the beginning of our draw step
+    g = WN(T=3); v = g.enter('Mana Vault', sick=False); g.pay('{3}'); g.maxT = 4; g.lib = ['Plains'] * 30; g.hand = []
+    l0 = g.mylife; g.T = 3; g.maxT = 4
+    try: g._run()
+    except Exception: pass
+    return g.stats.get('vault_ping', 0) >= 1
+def _wusage_land(name):
+    def f(): g = WN(T=3, hand=[name], lib=['Plains', 'Mountain'] * 4); WM().land_drops(g); return name not in g.hand or name == 'Sokenzan, Crucible of Defiance'
+    return f
+def _wusage_cast(name):
+    def f():
+        g = WN(T=6, hand=[name], lib=['Plains', 'Mountain', 'Thalia, Guardian of Thraben', 'Memnite'] * 4)
+        for _ in range(4): land(g, 'Plains')
+        for _ in range(4): land(g, 'Mountain')
+        if name in ('Test of Conviction',): [cre(g, 'Memnite') for _ in range(4)]
+        winota(g); WM().main(g); return name not in g.hand          # Winota already out: the card itself is what gets cast
+    return f
+def _wregister():
+    import cert_fixtures as CF
+    D, C = core.load('../decks/winota_v10')
+    for n in dict.fromkeys(D):
+        if n == C: continue
+        t = card(n)['type']
+        if 'Land' in t: CF.REG['WU-land-' + n] = _wusage_land(n)
+        elif 'Instant' not in t and n not in ('Solitude',): CF.REG['WU-cast-' + n] = _wusage_cast(n)
+_wregister()
+@fx('WN-C-skrelv-no-block')
+def _():   # Skrelv can't block: Krenko's attack goes past it
+    g = WP(T=7); k = g.pod.opp[0]; k.tok = 1; k.tapped_n = 0; cre(g, 'Skrelv, Defector Mite'); k.atk_us = lambda: True; life = g.mylife
+    k.engines(); return g.mylife < life and g.on('Skrelv, Defector Mite')

@@ -266,9 +266,10 @@ class Krenko(Opp):
             if s.on('Coat of Arms'): pw += max(0, s.goblins() - 1)
             if s.on('Shared Animosity'): pw += max(0, atk - 1)
             if s.atk_us():
-                blk = sum(1 for p in g.bf if g.is_cre_perm(p) and not p.tapped)
+                cb = lambda p: g.is_cre_perm(p) and not p.tapped and (p.token or "can't block" not in g.text(p.name))     # Skrelv can't block
+                blk = sum(1 for p in g.bf if cb(p))
                 through = max(0, atk - blk)
-                for p in sorted([p for p in g.bf if g.is_cre_perm(p) and not p.tapped], key=lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p))[:min(blk, atk)]:
+                for p in sorted([p for p in g.bf if cb(p)], key=lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p))[:min(blk, atk)]:
                     if pw >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd: g.leave(p); g.stats['goblin_blocked_dead'] += 1
                 s.hit_us(through * pw); g.stats['k_combat_us'] += through * pw
             else:

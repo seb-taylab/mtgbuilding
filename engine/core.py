@@ -510,6 +510,8 @@ class Game:
                 if re.search(r'gain indestructible until end of turn', s.text(c)): s.shield_T = s.T
                 s.gy.append(c); s.stats['rebound_cast'] += 1
             s.rebound_q = []
+            for p in s.bf:                                     # Mana Vault: at the beginning of our draw step, if it is tapped (it stays tapped once used), 1 damage to us
+                if 'spent' in p.tags and not p.token and re.search(r'draw step, if this artifact is tapped, it deals 1 damage to you', s.text(p.name)): s.lose_life(1, 'vault'); s.stats['vault_ping'] += 1
             s.mod.upkeep(s)
             if s.dead(): return s.T
             if s.T > 1: s.draw(1)

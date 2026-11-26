@@ -4,5 +4,5 @@
   "wakanda_v9"
  ],
  "decided": "2026-11-25 20:29 SGT - owner: 'Lets deploy the model to optimize the wakanda deck first' (accepts the 7 listed opponent-model limits for Wakanda runs; results labelled)",
- "t6_boundary": "provisional: the deck's own sixth turn (owner to confirm)"
+ "t6_boundary": "owner (26 Nov): nobody may be eliminated until every player has had their turn 6 - the last seat may kill on its own turn 6, earlier seats wait (modelled by seat, core.early)"
 }

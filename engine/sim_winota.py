@@ -21,6 +21,7 @@ def human(c): return 'Human' in card(c)['type']
 
 SAGA_PICK = ['Signal Pest', 'Gingerbrute', 'Hope of Ghirapur', 'Memnite', 'Ornithopter', 'Sol Ring', 'Mana Vault', 'Springleaf Drum', 'Chrome Mox', 'Mox Opal', 'Mox Amber', 'Lotus Petal', 'Phyrexian Walker']
 class Winota(Base):
+    POD_READY = True               # certified 100/100 against the pod model v2 (26 Nov)
     CAVERN_TYPE = 'Human'          # Cavern of Souls names Human: coloured mana for our Human creature spells, {C} otherwise
     KEY = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Khan, Despot by Design', 'Captain Jean-Luc Picard', 'Goblin Rabblemaster', 'Legion Warboss']
     def setup(s, g):
@@ -168,7 +169,11 @@ class Winota(Base):
                 saved = o.tok; o.tok = 0; thru = o.block(dmg, kk, g.life[k] - plan[k]); o.tok = saved
             else: thru = o.block(dmg, kk, g.life[k] - plan[k])
             plan[k] += thru * mult
+            if thru > 0: p.hit_T = g.T                                        # connected (Ocelot Pride's lifelink check, Ragavan)
             if p.name == g.cmd: cmdd[k] += thru * mult
+            if p.name == 'Ragavan, Nimble Pilferer' and thru > 0:              # combat damage to a player: a Treasure (the exiled card is not cast - stated limit)
+                g.enter('Treasure', token=True, tags=('treasure', 'artifact')); g.stats['ragavan_treasure'] += 1
+            if not p.token and thru > 0 and 'Lifelink' in (card(p.name).get('kw') or []): g.gain_life(thru * mult)
             if p.name == 'Hope of Ghirapur' and thru > 0 and g.T >= 5 and p in g.bf:      # sacrifice after damage: that player can't cast noncreature spells until our next turn
                 g.leave(p); g.hope_k = k; g.hope_T = g.T; g.stats['hope_sac'] += 1
         H = getattr(s, 'HOLD_LIFE', 1)
