@@ -97,9 +97,13 @@ class Base:
             rsv = g.reserve()
             for pr, c in opts:
                 cost, extra = s.cost(g, c); g.paying_for = c
+                if g.on('Deafening Silence') and 'Creature' not in card(c)['type'] and getattr(g, 'nc_T', -1) == g.T: continue        # one noncreature spell a turn (us too)
+                if g.on('Ethersworn Canonist') and 'Artifact' not in card(c)['type'] and getattr(g, 'na_T', -1) == g.T: continue      # one nonartifact spell a turn (us too)
                 if rsv and g.avail() - card(c)['mv'] - extra < rsv and not (g.dead()): continue    # keep the answer mana open
                 if g.can_pay(cost, extra):
                     g.pay(cost, extra); g.hand.remove(c); g.casts += 1
+                    if 'Creature' not in card(c)['type']: g.nc_T = g.T
+                    if 'Artifact' not in card(c)['type']: g.na_T = g.T
                     if s.countered(g, c): g.gy.append(c); cast = True; break
                     if getattr(g, 'vial_free', None) == c: g.vial_used = g.T; g.vial_free = None; g.stats['vial'] += 1
                     if EXTRA_LAND.search(g.text(c)): g.bonus_drops += 1          # Urban Evolution, Explore

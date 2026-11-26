@@ -177,6 +177,8 @@ class Game:
             s.rng.shuffle(s.lib); s.stats['mull'] += 1
     def draw(s, n=1):
         for _ in range(n):
+            if getattr(s, 'drawn_T', (-1, 0))[0] == s.T and s.drawn_T[1] >= 1 and s.on('Spirit of the Labyrinth'): s.stats['labyrinth_self'] += 1; return   # one card a turn (us too)
+            s.drawn_T = (s.T, (s.drawn_T[1] + 1) if getattr(s, 'drawn_T', (-1, 0))[0] == s.T else 1)
             if not s.lib: s.decked = True; return
             x = s.lib.pop(0); s.hand.append(x); s.stats['drawn'] += 1
             if AUDIT: s.seenT.setdefault(x, s.T)

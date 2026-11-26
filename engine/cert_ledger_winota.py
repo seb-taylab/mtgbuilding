@@ -161,6 +161,33 @@ C('Surge of Salvation', [[H('pod.respond: hexproof for us and our permanents (ta
 C("Scout's Warning", [IN('the next creature card as though it had flash: our creatures are cast in our own main phase'), H('base.resolve: draw a card', ['WN-S-scout'])], ['cantrip'], 'cast as a cantrip', ['WN-S-scout'])
 C('Test of Conviction', [IN('choose one: the pilot picks'), H('sim_winota.resolve: four or more creatures -> a +1/+1 counter on each', ['WN-S-test-counters']), H('sim_winota.resolve: otherwise draw two (an opponent draws one)', ['WN-S-test-draw'])], ['pump', 'card draw'], 'cast with four creatures, else for cards', UC('Test of Conviction'))
 
+# ------------------------------------------------------------------ search candidates (not in the list; certified so searches may score them)
+C('Swords to Plowshares', [H('pod.window / pod.answer: exile their best creature threat at instant speed; its controller gains life equal to its power', ['WK-swords'])], ['answer'], 'held as an instant answer', ['WK-swords'])
+C('Path to Exile', [H('pod.answer: exile their best creature threat; they search a basic land tapped (+1 land, not usable that turn)', ['WK-path'])], ['answer'], 'held as an instant answer', ['WK-path'])
+C('Skyclave Apparition', [H('core.control_shot -> pod.answer: their best nonland, nontoken permanent with mana value 4 or less (exile: Purphoros too)', ['WK-skyclave', 'WK-skyclave-mv']),
+   H('pod.wipe: when it dies the owner of the exiled card gets an Illusion token', ['WK-skyclave-leaves'])], ['answer'], 'cast when a target is worth it', ['WK-skyclave'])
+C('Grand Abolisher', [H('pod.our_lock: during our turn they cast no spells (counters and combat answers off)', ['WK-abolisher'])], ['lock'], 'cast early', ['WK-abolisher'])
+C('Deafening Silence', [H('pod.can_cast / threats.develop: one noncreature spell each turn for them; base.main: us too', ['WK-deafening', 'WK-deafening-us'])], ['lock'], 'cast early', ['WK-deafening-us'])
+C('Drannith Magistrate', [H('threats.develop: they cannot cast their commander from the command zone; pod: no Emet-Selch graveyard recast', ['WK-drannith'])], ['lock'], 'cast early', ['WK-drannith'])
+C('Eidolon of Rhetoric', [H('pod.archon: each player one spell a turn (core.one_spell binds us)', ['WK-eidolon'])], ['lock'], 'cast early', ['WK-eidolon'])
+C('Ethersworn Canonist', [H('pod.noncre_cap / threats.develop: one nonartifact spell a turn for them; base.main: us too (our artifact creatures still flow)', ['WK-canonist'])], ['lock'], 'cast early', ['WK-canonist'])
+C('Esper Sentinel', [H('pod.sentinel: their first noncreature spell each turn - we draw unless they pay {1} (about half the time)', ['WK-sentinel'])], ['card draw'], 'cast turn one', ['WK-sentinel'])
+C('Thalia, Heretic Cathar', [H('first strike', ['WK-thalia-hc']), H('threats: their creatures enter tapped (no hasty attacks, no blocks on our turn); their nonbasic lands enter tapped', ['WK-thalia-hc'])], ['lock'], 'cast early', ['WK-thalia-hc'])
+C('Silence', [H('sim_winota.one_combat: cast on the turn-6+ swing when we are the threat -> pod.our_lock this turn', ['WK-silence'])], ['lethal-turn protection'], 'held for the swing that matters', ['WK-silence'])
+C('Professional Face-Breaker', [H('menace (two blockers needed)', ['WK-facebreaker']), H('sim_winota.v2_damage: combat damage to a player -> a Treasure', ['WK-facebreaker']), H('sim_winota.facebreaker: second main - sacrifice a Treasure, play our top card if possible', ['WK-facebreaker'])],
+  ['mana', 'card advantage'], 'cast; found by Winota', ['WK-facebreaker'])
+C('Lena, Selfless Champion', [H('sim_winota.on_enter: a 1/1 Soldier for each nontoken creature', ['WK-lena']), H('pod.respond: sacrificed against a destroy wipe - creatures with power less than 3 survive (Winota does not)', ['WK-lena'])], ['tokens', 'protection'], 'found by Winota', ['WK-lena'])
+C('Goldnight Commander', [H('sim_winota.goldnight: another creature enters -> our creatures +1/+1 until end of turn (tokens and Winota hits too)', ['WK-goldnight'])], ['pump'], 'top of HIT_RANK after the doublers', ['WK-goldnight'])
+C('Imperial Recruiter', [H('base.do_tutor: a creature with power 2 or less to hand', ['WK-imperial'])], ['tutor'], 'cast', ['WK-imperial'])
+C('Recruiter of the Guard', [H('base.do_tutor: a creature with toughness 2 or less to hand', ['WK-recruiter-guard'])], ['tutor'], 'cast', ['WK-recruiter-guard'])
+C("Greymond, Avacyn's Stalwart", [IN('the two abilities are chosen as it enters: first strike and lifelink'), H('sim_winota.v2_damage: Humans have lifelink (first strike only matters in blocks the model abstracts)', ['WK-greymond']),
+   H('sim_winota.power: four or more Humans -> Humans +2/+2', ['WK-greymond'])], ['anthem'], 'found by Winota', ['WK-greymond'])
+C('Geist-Honored Monk', [H('vigilance: it never needs to block', ['WK-monk']), H('sim_winota.power: power = creatures we control', ['WK-monk']), H('sim_winota.on_enter: two 1/1 flying Spirits (non-Human attackers)', ['WK-monk'])], ['tokens'], 'found by Winota', ['WK-monk'])
+C('Phoenix Chick', [H('flying, haste', ['WK-phoenix']), H("threats: can't block - excluded from our blockers", ['WK-phoenix-no-block']), H('sim_winota.one_combat: attacking with three or more, pay {R}{R}: back tapped and attacking with a +1/+1 counter', ['WK-phoenix'])],
+  ['recursive attacker'], 'cast early; returns when we go wide', ['WK-phoenix'])
+C('Spirit of the Labyrinth', [H('core.draw / threats.draw: each player draws at most one card a turn', ['WK-labyrinth', 'WK-labyrinth-them'])], ['lock'], 'cast early', ['WK-labyrinth'])
+C('Captain of the Watch', [H('vigilance', ['WK-captain']), H('sim_winota.power: other Soldiers +1/+1', ['WK-captain']), H('sim_winota.on_enter: three 1/1 Soldiers', ['WK-captain'])], ['tokens', 'anthem'], 'found by Winota', ['WK-captain'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)

@@ -59,7 +59,7 @@ class Pod:
         s.hand = [[c for c in s.lib[k][:7] if c] for k in range(3)]
         s.lib = [s.lib[k][7:] for k in range(3)]
         s.engines = [[], [], []]
-        s.arch = (g.mode == 'arch'); s.cast_n = [0, 0, 0]; s.gy = [[], [], []]; s._caster = None
+        s.arch = (g.mode == 'arch'); s.cast_n = [0, 0, 0]; s.noncre_n = [0, 0, 0]; s.gy = [[], [], []]; s._caster = None
         import threats; s.v2 = threats.POD2; s.opp = None
         if s.v2:
             inter = [set(n.split('#')[0] for n, v in CARDS.items() if v[0] == k) for k in range(3)]
@@ -87,17 +87,25 @@ class Pod:
     def tax(s, c):
         """Thalia, Guardian of Thraben: noncreature spells cost {1} more (all their answers are noncreature)."""
         return 1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c.split('#')[0])['type'] else 0
-    def archon(s): return s.g.on('Archon of Emeria')
+    def archon(s): return s.g.on('Archon of Emeria') or s.g.on('Eidolon of Rhetoric')        # each player can't cast more than one spell each turn
+    def noncre_cap(s): return s.g.on('Deafening Silence') or s.g.on('Ethersworn Canonist')  # one noncreature (Deafening) / one nonartifact (Canonist) spell each turn - their answers are both
     def can_cast(s, k, c):
         """Opponent k can afford c now (Thalia's tax) and has not used its one spell this turn under Archon of Emeria."""
         if s.archon() and s.cast_n[k] >= 1: return False
+        if s.noncre_cap() and s.noncre_n[k] >= 1: return False
         if getattr(s.g, 'hope_k', -1) == k and getattr(s.g, 'hope_T', -9) == s.g.T: return False        # Hope of Ghirapur: no noncreature spells (all their answers are)
         return CARDS[c][3] + s.tax(c) <= s.mana()
+    def sentinel(s, k):
+        """Esper Sentinel: their first noncreature spell each turn - we draw unless they pay {X} (X = its power, 1); they pay about half the time."""
+        g = s.g
+        for p in [p for p in g.bf if p.name == 'Esper Sentinel']:
+            if s.rng.random() < 0.5: g.draw(1); g.stats['sentinel_draw'] += 1
     def our_lock(s):
         """During our turn the opponents can't cast spells: Myrel, Shield of Argive / Voice of Victory on our battlefield, or Ranger-Captain sacrificed this turn."""
-        g = s.g; return g.on('Myrel, Shield of Argive') or g.on('Voice of Victory') or getattr(g, 'ranger_T', -1) == g.T
+        g = s.g; return g.on('Myrel, Shield of Argive') or g.on('Voice of Victory') or g.on('Grand Abolisher') or getattr(g, 'ranger_T', -1) == g.T or getattr(g, 'silence_T', -1) == g.T
     def spend(s, k, c):
-        s.cast_n[k] += 1; s.gy[k].append(c)
+        s.cast_n[k] += 1; s.gy[k].append(c); s.noncre_n[k] += 1
+        if s.noncre_n[k] == 1: s.sentinel(k)
         s.hand[k].remove(c); s.g.stats['pod_' + c.split('#')[0]] += 1
         if s.opp: s.opp[k].spent += CARDS[c][3]                     # the answer's mana is not there for their threats
         if s.opp and k == Y: s.opp[Y].trigger(c.split('#')[0])        # Y'shtola: their answers of mana value 3+ ping us too
@@ -123,6 +131,10 @@ class Pod:
         but with the right protection per effect: indestructible never stops exile, -X/-X or edicts; hexproof never stops wipes or edicts."""
         g = s.g
         if g.shield_T == g.T and how == 'destroy': return 'all'
+        if how == 'destroy' and target_kind == 'wipe' and g.on('Lena, Selfless Champion') and not any(p.name in ('Selfless Spirit', 'Boromir, Warden of the Tower') for p in g.bf):
+            le = next(p for p in g.bf if p.name == 'Lena, Selfless Champion'); g.leave(le); g.stats['lena_sac'] += 1
+            g.lena_keep = [p for p in g.bf if g.is_cre_perm(p) and g.mod.token_power(g, p) < 3]   # power less than Lena's (3)
+            return 'lena'
         if how == 'destroy':                                           # Selfless Spirit / Boromir on the battlefield: sacrifice - creatures gain indestructible
             sp = next((p for p in g.bf if p.name in ('Selfless Spirit', 'Boromir, Warden of the Tower')), None)
             if sp:
@@ -233,9 +245,14 @@ class Pod:
         r = s.respond(how, 'B', 'wipe')
         if r == 'all': g.stats['protected_wipe'] += 1; return
         keep = []
+        if r == 'lena': keep = getattr(g, 'lena_keep', [])
         if r == 'one':
             wk = getattr(g.mod, 'wipe_keep', None); keep = wk(g, g.protect_n) if wk else []
         dead = [p for p in g.bf if g.is_cre_perm(p) and p not in keep and not (how == 'destroy' and s.indestructible(p))]
+        if any(p.name == 'Skyclave Apparition' for p in dead) and getattr(g, 'sky', None):     # Skyclave leaves: the exiled card's owner gets an X/X Illusion
+            for k, mv in g.sky:
+                if s.opp: s.opp[k].tok += 1
+            g.sky = []
         for p in dead:
             g.leave(p)
             if p.name == g.cmd: g.stats['cmd_removed'] += 1
@@ -260,14 +277,14 @@ class Pod:
     # ---------------------------------------------------------------- their turns
     def their_turns(s):
         """After our turn: each opponent draws, engines work, and at most one sorcery-speed answer each."""
-        g = s.g; s.cast_n = [0, 0, 0]
+        g = s.g; s.cast_n = [0, 0, 0]; s.noncre_n = [0, 0, 0]
         for k in range(3):
             if s.opp:
                 if g.life[k] <= 0: s.opp[k].dead = True; continue
                 s.opp[k].step()
                 if g.mylife <= 0: return
             s.draw(k)
-            if s.opp and k == Y and s.opp[Y].on('Emet-Selch of the Third Seat') and not g.on('Soulless Jailer') and getattr(s, 'emet_T', -1) != g.T:
+            if s.opp and k == Y and s.opp[Y].on('Emet-Selch of the Third Seat') and not g.on('Soulless Jailer') and not g.on('Drannith Magistrate') and getattr(s, 'emet_T', -1) != g.T:
                 back = next((c for c in s.gy[Y] if CARDS[c][1] in ('kill', 'counter', 'wipe') and CARDS[c][4] in ('i', 's')), None)   # once a turn: an instant/sorcery from her graveyard (then exiled)
                 if back: s.gy[Y].remove(back); s.hand[Y].append(back); s.emet_T = g.T; g.stats['emet_recast'] += 1
             for e in s.engines[k]:
@@ -310,13 +327,15 @@ class Pod:
     # ---------------------------------------------------------------- v2: our answers against their boards
     THR = float(os.environ.get('ANSTHR', '4'))
     def teferi(s): return bool(s.opp) and s.opp[Y].on('Teferi, Time Raveler') and s.g.life[Y] > 0
-    def best_threat(s, kinds):
+    def best_threat(s, kinds, mvmax=99, nontoken=False):
         """The most dangerous public piece our answer can hit: (score, opp, piece) or None."""
         best = None
         for o in s.opp:
             if o.dead or s.g.life[o.k] <= 0: continue
             for sc, n, ks in o.threats():
                 if not (set(ks) & kinds): continue
+                if n == 'token' and nontoken: continue
+                if n != 'token' and card(n)['mv'] > mvmax: continue
                 if n == 'Purphoros, God of the Forge' and not s._exile: continue        # indestructible: only exile / bounce / sacrifice
                 if best is None or sc > best[0]: best = (sc, o, n)
         return best
@@ -326,9 +345,13 @@ class Pod:
         import threats
         g = s.g; t = g.text(c); kinds = threats.kinds_of(t)
         s._exile = bool(re.search(r'\bexile|return [^.]*owner.s hand|put [^.]*library|sacrifices', t, re.I))
-        b = s.best_threat(kinds)
+        m = re.search(r'mana value (\d+) or less', t)
+        b = s.best_threat(kinds, int(m.group(1)) if m else 99, nontoken='nontoken' in t)
         if not b: return False
         sc, o, n = b; o.remove(n, exile=s._exile); g.stats['ans_hit'] += 1; g.stats['ans_hit_' + 'KSY'[o.k]] += 1
+        if c == 'Skyclave Apparition': g.sky = getattr(g, 'sky', []) + [(o.k, card(o.CMD if n == o.CMD else n)['mv'] if n != 'token' else 0)]
+        if re.search(r'controller gains life equal to its power', t): o.gain(int(card(n)['p'] or 1) if n not in ('token',) and card(n)['p'] and str(card(n)['p']).isdigit() else 1)
+        if re.search(r'search their library for a basic land', t): o.lands += 1; o.spent += 1; g.stats['path_land'] += 1      # Path: they ramp a (tapped) basic
         if re.search(r'up to two target', t, re.I):                     # Force of Vigor: a second target
             b = s.best_threat(kinds)
             if b: b[1].remove(b[2], exile=s._exile); g.stats['ans_hit'] += 1

@@ -3259,5 +3259,649 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swords to Plowshares": {
+  "oracle_hash": "073f07d0065775be",
+  "clauses": [
+   {
+    "text": "Exile target creature. Its controller gains life equal to its power.",
+    "status": "HANDLED",
+    "where": "pod.window / pod.answer: exile their best creature threat at instant speed; its controller gains life equal to its power",
+    "fixtures": [
+     "WK-swords"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "held as an instant answer",
+   "fixtures": [
+    "WK-swords"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Path to Exile": {
+  "oracle_hash": "847556f477dc7c90",
+  "clauses": [
+   {
+    "text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "pod.answer: exile their best creature threat; they search a basic land tapped (+1 land, not usable that turn)",
+    "fixtures": [
+     "WK-path"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "held as an instant answer",
+   "fixtures": [
+    "WK-path"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyclave Apparition": {
+  "oracle_hash": "1b0bad21f94da377",
+  "clauses": [
+   {
+    "text": "When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less.",
+    "status": "HANDLED",
+    "where": "core.control_shot -> pod.answer: their best nonland, nontoken permanent with mana value 4 or less (exile: Purphoros too)",
+    "fixtures": [
+     "WK-skyclave",
+     "WK-skyclave-mv"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card.",
+    "status": "HANDLED",
+    "where": "pod.wipe: when it dies the owner of the exiled card gets an Illusion token",
+    "fixtures": [
+     "WK-skyclave-leaves"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "answer"
+   ],
+   "pilot": "cast when a target is worth it",
+   "fixtures": [
+    "WK-skyclave"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Grand Abolisher": {
+  "oracle_hash": "2290d8f153184de9",
+  "clauses": [
+   {
+    "text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+    "status": "HANDLED",
+    "where": "pod.our_lock: during our turn they cast no spells (counters and combat answers off)",
+    "fixtures": [
+     "WK-abolisher"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-abolisher"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Deafening Silence": {
+  "oracle_hash": "9e529507441afb54",
+  "clauses": [
+   {
+    "text": "Each player can't cast more than one noncreature spell each turn.",
+    "status": "HANDLED",
+    "where": "pod.can_cast / threats.develop: one noncreature spell each turn for them; base.main: us too",
+    "fixtures": [
+     "WK-deafening",
+     "WK-deafening-us"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-deafening-us"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Drannith Magistrate": {
+  "oracle_hash": "2a66260b1170eea9",
+  "clauses": [
+   {
+    "text": "Your opponents can't cast spells from anywhere other than their hands.",
+    "status": "HANDLED",
+    "where": "threats.develop: they cannot cast their commander from the command zone; pod: no Emet-Selch graveyard recast",
+    "fixtures": [
+     "WK-drannith"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-drannith"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eidolon of Rhetoric": {
+  "oracle_hash": "77aa8f9e9c0aaa86",
+  "clauses": [
+   {
+    "text": "Each player can't cast more than one spell each turn.",
+    "status": "HANDLED",
+    "where": "pod.archon: each player one spell a turn (core.one_spell binds us)",
+    "fixtures": [
+     "WK-eidolon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-eidolon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ethersworn Canonist": {
+  "oracle_hash": "1357103a95aabf8d",
+  "clauses": [
+   {
+    "text": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.",
+    "status": "HANDLED",
+    "where": "pod.noncre_cap / threats.develop: one nonartifact spell a turn for them; base.main: us too (our artifact creatures still flow)",
+    "fixtures": [
+     "WK-canonist"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-canonist"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Esper Sentinel": {
+  "oracle_hash": "04d863277ed5829a",
+  "clauses": [
+   {
+    "text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+    "status": "HANDLED",
+    "where": "pod.sentinel: their first noncreature spell each turn - we draw unless they pay {1} (about half the time)",
+    "fixtures": [
+     "WK-sentinel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "cast turn one",
+   "fixtures": [
+    "WK-sentinel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thalia, Heretic Cathar": {
+  "oracle_hash": "98ac4cb4e7a5a5e6",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "first strike",
+    "fixtures": [
+     "WK-thalia-hc"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Creatures and nonbasic lands your opponents control enter tapped.",
+    "status": "HANDLED",
+    "where": "threats: their creatures enter tapped (no hasty attacks, no blocks on our turn); their nonbasic lands enter tapped",
+    "fixtures": [
+     "WK-thalia-hc"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-thalia-hc"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Silence": {
+  "oracle_hash": "7c1a6752026fc4d9",
+  "clauses": [
+   {
+    "text": "Your opponents can't cast spells this turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: cast on the turn-6+ swing when we are the threat -> pod.our_lock this turn",
+    "fixtures": [
+     "WK-silence"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lethal-turn protection"
+   ],
+   "pilot": "held for the swing that matters",
+   "fixtures": [
+    "WK-silence"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Professional Face-Breaker": {
+  "oracle_hash": "eabea96544206c01",
+  "clauses": [
+   {
+    "text": "Menace",
+    "status": "HANDLED",
+    "where": "menace (two blockers needed)",
+    "fixtures": [
+     "WK-facebreaker"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: combat damage to a player -> a Treasure",
+    "fixtures": [
+     "WK-facebreaker"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.facebreaker: second main - sacrifice a Treasure, play our top card if possible",
+    "fixtures": [
+     "WK-facebreaker"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "card advantage"
+   ],
+   "pilot": "cast; found by Winota",
+   "fixtures": [
+    "WK-facebreaker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lena, Selfless Champion": {
+  "oracle_hash": "4f97f698dba21487",
+  "clauses": [
+   {
+    "text": "When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: a 1/1 Soldier for each nontoken creature",
+    "fixtures": [
+     "WK-lena"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "pod.respond: sacrificed against a destroy wipe - creatures with power less than 3 survive (Winota does not)",
+    "fixtures": [
+     "WK-lena"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tokens",
+    "protection"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-lena"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Goldnight Commander": {
+  "oracle_hash": "a3fed4af62215ef1",
+  "clauses": [
+   {
+    "text": "Whenever another creature you control enters, creatures you control get +1/+1 until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_winota.goldnight: another creature enters -> our creatures +1/+1 until end of turn (tokens and Winota hits too)",
+    "fixtures": [
+     "WK-goldnight"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "pump"
+   ],
+   "pilot": "top of HIT_RANK after the doublers",
+   "fixtures": [
+    "WK-goldnight"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Imperial Recruiter": {
+  "oracle_hash": "171bb0b3533bcf3a",
+  "clauses": [
+   {
+    "text": "When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.do_tutor: a creature with power 2 or less to hand",
+    "fixtures": [
+     "WK-imperial"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WK-imperial"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Recruiter of the Guard": {
+  "oracle_hash": "be1addfc6191dc1a",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.do_tutor: a creature with toughness 2 or less to hand",
+    "fixtures": [
+     "WK-recruiter-guard"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "WK-recruiter-guard"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Greymond, Avacyn's Stalwart": {
+  "oracle_hash": "9cac69c6bd2535c4",
+  "clauses": [
+   {
+    "text": "As Greymond, Avacyn's Stalwart enters, choose two abilities from among first strike, vigilance, and lifelink.",
+    "status": "INAPPLICABLE",
+    "note": "the two abilities are chosen as it enters: first strike and lifelink"
+   },
+   {
+    "text": "Humans you control have each of the chosen abilities.",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: Humans have lifelink (first strike only matters in blocks the model abstracts)",
+    "fixtures": [
+     "WK-greymond"
+    ],
+    "note": ""
+   },
+   {
+    "text": "As long as you control four or more Humans, Humans you control get +2/+2.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: four or more Humans -> Humans +2/+2",
+    "fixtures": [
+     "WK-greymond"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "anthem"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-greymond"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Geist-Honored Monk": {
+  "oracle_hash": "6501c8e835e45e40",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "vigilance: it never needs to block",
+    "fixtures": [
+     "WK-monk"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Geist-Honored Monk's power and toughness are each equal to the number of creatures you control.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: power = creatures we control",
+    "fixtures": [
+     "WK-monk"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, create two 1/1 white Spirit creature tokens with flying.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: two 1/1 flying Spirits (non-Human attackers)",
+    "fixtures": [
+     "WK-monk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tokens"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-monk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Phoenix Chick": {
+  "oracle_hash": "207393a7146feef1",
+  "clauses": [
+   {
+    "text": "Flying, haste",
+    "status": "HANDLED",
+    "where": "flying, haste",
+    "fixtures": [
+     "WK-phoenix"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This creature can't block.",
+    "status": "HANDLED",
+    "where": "threats: can't block - excluded from our blockers",
+    "fixtures": [
+     "WK-phoenix-no-block"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.",
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: attacking with three or more, pay {R}{R}: back tapped and attacking with a +1/+1 counter",
+    "fixtures": [
+     "WK-phoenix"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "recursive attacker"
+   ],
+   "pilot": "cast early; returns when we go wide",
+   "fixtures": [
+    "WK-phoenix"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Spirit of the Labyrinth": {
+  "oracle_hash": "c342d040c8fd8135",
+  "clauses": [
+   {
+    "text": "Each player can't draw more than one card each turn.",
+    "status": "HANDLED",
+    "where": "core.draw / threats.draw: each player draws at most one card a turn",
+    "fixtures": [
+     "WK-labyrinth",
+     "WK-labyrinth-them"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "lock"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "WK-labyrinth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Captain of the Watch": {
+  "oracle_hash": "6818ef929d53f197",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "vigilance",
+    "fixtures": [
+     "WK-captain"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Other Soldier creatures you control get +1/+1 and have vigilance.",
+    "status": "HANDLED",
+    "where": "sim_winota.power: other Soldiers +1/+1",
+    "fixtures": [
+     "WK-captain"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, create three 1/1 white Soldier creature tokens.",
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: three 1/1 Soldiers",
+    "fixtures": [
+     "WK-captain"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tokens",
+    "anthem"
+   ],
+   "pilot": "found by Winota",
+   "fixtures": [
+    "WK-captain"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

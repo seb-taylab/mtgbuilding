@@ -11,7 +11,7 @@ import core
 from core import card
 from base import Base
 
-HIT_RANK = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Khan, Despot by Design', 'Captain Jean-Luc Picard',
+HIT_RANK = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Goldnight Commander', 'Khan, Despot by Design', 'Captain Jean-Luc Picard', 'Captain of the Watch', 'Lena, Selfless Champion', 'Geist-Honored Monk',
             'Greymond, Avacyn\'s Stalwart', 'Myrel, Shield of Argive', 'Grand Abolisher', 'Thalia, Heretic Cathar', 'Professional Face-Breaker',
             'Yuffie, Materia Hunter', 'Imperial Recruiter', 'Recruiter of the Guard', 'Ranger-Captain of Eos', 'Black Widow, Agile Avenger',
             'Boromir, Warden of the Tower', 'Voice of Victory', 'Loyal Apprentice', 'Serra Ascendant', 'Thalia, Guardian of Thraben']
@@ -41,6 +41,14 @@ class Winota(Base):
     def on_enter(s, g, p):
         if p.name == "Urza's Saga": g.saga[id(p)] = g.T                  # chapter I on entry; II next turn; III the turn after (then it is sacrificed)
         if g.on('Kira Nerys, Firebrand') and p.name != 'Kira Nerys, Firebrand' and g.is_cre(p.name): p.tmp += 1     # +1/+1 until end of turn
+        if g.is_cre(p.name): s.goldnight(g, p)
+        if p.name == 'Lena, Selfless Champion':                             # a 1/1 Soldier for each nontoken creature we control
+            n = sum(1 for q in g.bf if g.is_cre_perm(q) and not q.token)
+            for _ in range(n): g.enter('Soldier', token=True, p=1, t=1, tags=('creature', 'soldier'))
+        if p.name == 'Captain of the Watch':
+            for _ in range(3): g.enter('Soldier', token=True, p=1, t=1, tags=('creature', 'soldier'))
+        if p.name == 'Geist-Honored Monk':
+            for _ in range(2): g.enter('Spirit', token=True, p=1, t=1, tags=('creature', 'spirit', 'flying'))
         if p.name == 'Khan, Despot by Design':                            # 1 damage to each opponent and each creature they control
             g.drain(1)
             if g.pod and g.pod.v2:
@@ -62,6 +70,13 @@ class Winota(Base):
                 best[1].bf[best[2]] -= 1; g.enter(best[2], sick=False); g.stats['yuffie_steal'] += 1
     def on_token(s, g, p):
         if g.on('Kira Nerys, Firebrand') and 'creature' in p.tags: p.tmp += 1
+        if 'creature' in p.tags: s.goldnight(g, p)
+    def goldnight(s, g, p):
+        """Goldnight Commander: whenever another creature enters under our control, our creatures get +1/+1 until end of turn."""
+        for gc in [q for q in g.bf if q.name == 'Goldnight Commander' and q is not p]:
+            for q in g.bf:
+                if g.is_cre_perm(q): q.tmp += 1
+            g.stats['goldnight'] += 1
     def resolve(s, g, c):
         if c == 'Test of Conviction':                                     # wide board: +1/+1 counter on each creature; otherwise draw two (an opponent draws one)
             cres = [p for p in g.bf if g.is_cre_perm(p)]
@@ -88,8 +103,15 @@ class Winota(Base):
         dec = atk if dec is None else dec
         pest = sum(1 for p in dec if p.name == 'Signal Pest')                  # battle cry: only a Signal Pest that attacked
         gob = sum(1 for p in atk if 'goblin' in p.tags or (not p.token and 'Goblin' in card(p.name)['type']))
+        humans = sum(1 for q in g.bf if g.is_cre_perm(q) and not q.token and human(q.name))
+        grey = 2 if g.on("Greymond, Avacyn's Stalwart") and humans >= 4 else 0
+        capt = sum(1 for q in g.bf if q.name == 'Captain of the Watch')
+        ncre = sum(1 for q in g.bf if g.is_cre_perm(q))
         def pw(p):
             base = s.token_power(g, p) + (anthem if p.name != 'Captain Jean-Luc Picard' else 0)
+            if p.name == 'Geist-Honored Monk': base += ncre                   # P/T = creatures we control
+            if grey and not p.token and human(p.name): base += grey
+            if capt and p.name != 'Captain of the Watch' and ('soldier' in p.tags or (not p.token and 'Soldier' in card(p.name)['type'])): base += capt
             if p.name == 'Goblin Rabblemaster' and p in dec: base += gob - 1      # +1/+0 for each other attacking Goblin
             return max(0, base + pest - (1 if p.name == 'Signal Pest' and pest else 0))
         return pw
@@ -117,9 +139,13 @@ class Winota(Base):
         if 'Legion Warboss' in names:                                      # mentor: +1/+1 counter on an attacking creature with lesser power
             m = next((p for p in atk if s.token_power(g, p) < 2 and p.name != 'Legion Warboss'), None)
             if m: m.ctr += 1; g.stats['mentor'] += 1
+        if 'Phoenix Chick' in g.gy and len(dec) >= 3 and g.can_pay('{R}{R}'):  # pay {R}{R}: back from the graveyard tapped and attacking with a +1/+1 counter (not declared: no Winota trigger)
+            g.pay('{R}{R}'); g.gy.remove('Phoenix Chick'); ph = g.enter('Phoenix Chick', sick=False); ph.tapped = True; ph.ctr += 1; ph.tags.add('flying'); atk.append(ph); g.stats['phoenix_back'] += 1
         if not g.cmd_zone and any(p.name == g.cmd for p in g.bf):
             for _ in trig: s.winota_trigger(g, atk)
         if g.pod and g.pod.v2:
+            if 'Silence' in g.hand and g.T >= 6 and g.pod.threat() and not g.pod.our_lock() and g.can_pay('{W}'):     # Silence on the swing that matters
+                g.pay('{W}'); g.hand.remove('Silence'); g.gy.append('Silence'); g.silence_T = g.T; g.stats['silence_cast'] += 1
             rc = next((p for p in g.bf if p.name == 'Ranger-Captain of Eos'), None)
             if rc and g.T >= 6 and g.pod.threat() and not g.pod.our_lock():      # the swing that matters: sacrifice for 'no noncreature spells this turn'
                 g.leave(rc); g.ranger_T = g.T; g.stats['ranger_sac'] += 1; atk = [p for p in atk if p is not rc]
@@ -199,9 +225,11 @@ class Winota(Base):
             if p.name == 'Ragavan, Nimble Pilferer' and thru > 0:              # combat damage to a player: a Treasure, and exile their top card - we may cast it this turn
                 g.enter('Treasure', token=True, tags=('treasure', 'artifact')); g.stats['ragavan_treasure'] += 1
                 s.ragavan_exile(g, g.pod.opp[k])
-            if not p.token and thru > 0 and 'Lifelink' in (card(p.name).get('kw') or []): g.gain_life(thru * mult)
+            if not p.token and thru > 0 and ('Lifelink' in (card(p.name).get('kw') or []) or (g.on("Greymond, Avacyn's Stalwart") and human(p.name))): g.gain_life(thru * mult)   # Greymond: Humans have lifelink (first strike + lifelink chosen)
             if p.name == 'Hope of Ghirapur' and thru > 0 and g.T >= 5 and p in g.bf:      # sacrifice after damage: that player can't cast noncreature spells until our next turn
                 g.leave(p); g.hope_k = k; g.hope_T = g.T; g.stats['hope_sac'] += 1
+        if g.on('Professional Face-Breaker') and any(d > 0 for d in plan.values()):    # creatures dealt combat damage to a player: a Treasure
+            g.enter('Treasure', token=True, tags=('treasure', 'artifact')); g.stats['facebreaker_treasure'] += 1
         H = getattr(s, 'HOLD_LIFE', 1)
         for k, d in plan.items():
             if d <= 0: continue
@@ -246,7 +274,20 @@ class Winota(Base):
         h.tapped = True
         for _ in range(n): g.enter('Speed', token=True, sick=False, tags=('src', 'any', 'temp'))
         g.stats['max_speed_mana'] += n
+    def facebreaker(s, g):
+        """Professional Face-Breaker: sacrifice a Treasure - exile our top card, we may play it this turn (a land if we still have a drop, else cast it if we can pay)."""
+        if not g.on('Professional Face-Breaker'): return
+        for t in [p for p in g.bf if 'treasure' in p.tags]:
+            if not g.lib: return
+            x = g.lib[0]
+            if g.is_land(x) and g.drops_used < 1 + g.bonus_drops: g.leave(t); g.lib.pop(0); g.hand.append(x); s.land_drops(g); g.stats['facebreaker_card'] += 1; continue
+            if not g.is_land(x):
+                g.leave(t)
+                if g.can_pay(card(x)['cost'] or '{0}'): g.lib.pop(0); g.pay(card(x)['cost'] or '{0}'); s.resolve(g, x); g.stats['facebreaker_card'] += 1
+                else: g.lib.pop(0); g.stats['facebreaker_miss'] += 1
+            return
     def main(s, g, second=False):
+        if second: s.facebreaker(g)
         if not second: s.max_speed(g)
         if not second: s.channel(g)                                     # before the land drop would use Sokenzan as a land
         super().main(g, second)

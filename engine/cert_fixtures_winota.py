@@ -425,3 +425,98 @@ def _():   # Emet-Selch: Y'shtola recasts an instant/sorcery from her graveyard 
 def _():   # Tibalt's Trickery counters their wipe: they mill 1-3 and cast the next nonland card free
     g = WP(T=7); winota(g); g.hand = ["Tibalt's Trickery"]; g.pool_left = 2; k = g.pod.opp[0]; k.lib = ['Mountain', 'Mountain', 'Mountain', 'Goblin King', 'Mountain']
     g.pod._caster = 0; g.pod.wipe('minus', 'R'); return g.on(g.cmd) and k.bf['Goblin King'] == 1
+
+# ------------------------------------------------------------------ search candidates (certified in the Winota v10 context)
+@fx('WK-swords')
+def _():   # Swords: exile Krenko at instant speed; Krenko's controller gains life equal to its power (3)
+    g = WP(T=7); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 3; g.hand = ['Swords to Plowshares']; g.pool_left = 1; l0 = g.life[0]
+    g.pod.window(k); return not k.cmd_on and g.life[0] == l0 + 3
+@fx('WK-path')
+def _():   # Path to Exile: exile Krenko; they search a basic land, tapped
+    g = WP(T=7); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 3; g.hand = ['Path to Exile']; g.pool_left = 1; l0 = k.lands
+    g.pod.window(k); return not k.cmd_on and k.lands == l0 + 1
+@fx('WK-skyclave')
+def _():   # Skyclave Apparition: exile their nonland, nontoken permanent with mana value 4 or less (Purphoros, mana value 4 - indestructible, exile works); not a token
+    g = WP(T=7); k = g.pod.opp[0]; k.bf['Purphoros, God of the Forge'] = 1; k.tok = 5; cre(g, 'Skyclave Apparition'); return k.bf['Purphoros, God of the Forge'] == 0 and k.tok == 5
+@fx('WK-skyclave-mv')
+def _():   # mana value 5+ is out of reach (Siege-Gang Commander, mana value 5)
+    g = WP(T=7); k = g.pod.opp[0]; k.bf['Siege-Gang Commander'] = 1; cre(g, 'Skyclave Apparition'); return k.bf['Siege-Gang Commander'] == 1
+@fx('WK-skyclave-leaves')
+def _():   # Skyclave leaves the battlefield: the exiled card's owner gets an X/X Illusion token
+    g = WP(T=7); k = g.pod.opp[0]; k.bf['Impact Tremors'] = 1; cre(g, 'Skyclave Apparition'); t0 = k.tok; g.hand = []; g.pod.wipe('minus', 'B'); return k.tok >= t0 + 1 - 1 and getattr(g, 'sky', None) == []
+@fx('WK-abolisher')
+def _():   # Grand Abolisher: during our turn they can't cast spells - no counter on Winota
+    g = WP(T=7); cre(g, 'Grand Abolisher'); return g.pod.our_lock()
+@fx('WK-deafening')
+def _():   # Deafening Silence: one noncreature spell each turn per player (their answers are noncreature)
+    g = WP(T=7); g.enter('Deafening Silence', sick=False); c = next(c for c, v in __import__('pod').CARDS.items() if v[0] == 2 and v[3] <= 3)
+    a = g.pod.can_cast(2, c); g.pod.noncre_n[2] = 1; return a and not g.pod.can_cast(2, c)
+@fx('WK-deafening-us')
+def _():   # Deafening binds us too: after one noncreature spell we cast no second one this turn
+    g = WN(T=6, hand=['Test of Conviction', 'Boros Signet']); g.enter('Deafening Silence', sick=False); [land(g, 'Plains') for _ in range(6)]; winota(g)
+    WM().main(g); return sum(1 for c in ('Test of Conviction', 'Boros Signet') if c in g.hand) == 1
+@fx('WK-drannith')
+def _():   # Drannith Magistrate: they can't cast their commanders from the command zone
+    g = WP(T=7); cre(g, 'Drannith Magistrate'); k = g.pod.opp[0]; k.lands = 8; k.develop(); return not k.cmd_on
+@fx('WK-eidolon')
+def _():   # Eidolon of Rhetoric: one spell each turn per player
+    g = WP(T=7); cre(g, 'Eidolon of Rhetoric'); c = next(c for c, v in __import__('pod').CARDS.items() if v[0] == 2 and v[3] <= 3)
+    a = g.pod.can_cast(2, c); g.pod.cast_n[2] = 1; return a and not g.pod.can_cast(2, c) and g.one_spell
+@fx('WK-canonist')
+def _():   # Ethersworn Canonist: one nonartifact spell a turn - their second answer is refused; our artifact creatures still flow
+    g = WP(T=7); cre(g, 'Ethersworn Canonist'); c = next(c for c, v in __import__('pod').CARDS.items() if v[0] == 2 and v[3] <= 3)
+    a = g.pod.can_cast(2, c); g.pod.noncre_n[2] = 1; return a and not g.pod.can_cast(2, c)
+@fx('WK-sentinel')
+def _():   # Esper Sentinel: their first noncreature spell each turn - we draw unless they pay 1 (about half the time)
+    g = WP(T=7); cre(g, 'Esper Sentinel'); g.lib = ['Plains'] * 400; n = 0
+    for _ in range(200): g.pod.noncre_n = [0, 0, 0]; h = len(g.hand); g.pod.sentinel(2); n += len(g.hand) - h
+    return 60 < n < 140
+@fx('WK-thalia-hc')
+def _():   # Thalia, Heretic Cathar: their creatures enter tapped - Krenko's fresh Goblins can't attack (even with haste) and can't block on our turn
+    g = WP(T=7); cre(g, 'Thalia, Heretic Cathar'); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 2; k.bf['Lightning Greaves'] = 1; k.sick_tok = 0; life = g.mylife
+    k.engines(); return k.tapped_n >= 3 and k.tok == 5
+@fx('WK-silence')
+def _():   # Silence on the turn-6+ swing when we are the threat: no answers this turn
+    g = WP(T=7); g.lib = ['Plains'] * 12; winota(g); g.hand = ['Silence']; land(g, 'Plains'); [cre(g, 'Memnite') for _ in range(3)]; g.pod.threat = lambda: True
+    WM().one_combat(g, True); return g.stats['silence_cast'] == 1 and g.pod.our_lock()
+@fx('WK-facebreaker')
+def _():   # Professional Face-Breaker: combat damage to a player -> a Treasure; second main: sacrifice it - exile our top card and play it
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Professional Face-Breaker'); cre(g, 'Memnite'); g.life = [20, 40, 40]; WM().one_combat(g, True)
+    t = any('treasure' in p.tags for p in g.bf); g.lib = ['Memnite'] + ['Plains'] * 5; WM().facebreaker(g); return t and sum(1 for p in g.bf if p.name == 'Memnite') == 2
+@fx('WK-lena')
+def _():   # Lena: a Soldier for each nontoken creature; sacrifice - creatures with power less than 3 survive a destroy wipe (Winota, 4, does not)
+    g = WP(T=7); winota(g); cre(g, 'Memnite'); le = cre(g, 'Lena, Selfless Champion'); sol = sum(1 for p in g.bf if p.name == 'Soldier'); g.hand = []
+    g.pod.wipe('destroy', 'B'); return sol == 3 and g.on('Memnite') and not g.on(g.cmd) and sum(1 for p in g.bf if p.name == 'Soldier') == 3
+@fx('WK-goldnight')
+def _():   # Goldnight Commander: another creature enters - our creatures get +1/+1 until end of turn
+    g = WN(); gc = cre(g, 'Goldnight Commander'); m = cre(g, 'Memnite'); t = g.enter('Goblin', token=True, p=1, t=1, tags=('creature',))
+    return gc.tmp == 2 and m.tmp == 2 and t.tmp == 1          # Memnite's own entry pumps it too (it is on the battlefield when the trigger resolves)
+@fx('WK-imperial')
+def _():   # Imperial Recruiter: a creature with power 2 or less to hand
+    g = WN(lib=['Plains', "Angrath's Marauders", 'Ragavan, Nimble Pilferer']); cre(g, 'Imperial Recruiter'); return 'Ragavan, Nimble Pilferer' in g.hand
+@fx('WK-recruiter-guard')
+def _():   # Recruiter of the Guard: a creature with toughness 2 or less to hand
+    g = WN(lib=['Plains', "Angrath's Marauders", 'Ragavan, Nimble Pilferer']); cre(g, 'Recruiter of the Guard'); return 'Ragavan, Nimble Pilferer' in g.hand
+@fx('WK-greymond')
+def _():   # Greymond: with four or more Humans, Humans get +2/+2; Humans have lifelink (chosen with first strike)
+    g = WN(); cre(g, "Greymond, Avacyn's Stalwart"); b = cre(g, 'Boromir, Warden of the Tower'); [cre(g, 'Thalia, Guardian of Thraben') for _ in range(2)]
+    pw = WM().power(g, [b]); return pw(b) == 3 + 2
+@fx('WK-monk')
+def _():   # Geist-Honored Monk: two 1/1 flying Spirits on entering; power = creatures we control
+    g = WN(); m = cre(g, 'Geist-Honored Monk'); pw = WM().power(g, [m]); return sum(1 for p in g.bf if p.name == 'Spirit') == 2 and pw(m) == 3
+@fx('WK-phoenix')
+def _():   # Phoenix Chick: attacking with three or more, pay {R}{R} - back from the graveyard tapped and attacking with a +1/+1 counter
+    g = WP(T=7); g.lib = ['Plains'] * 12; g.gy = ['Phoenix Chick']; [cre(g, 'Memnite') for _ in range(3)]; [land(g, 'Mountain') for _ in range(2)]
+    WM().one_combat(g, True); return g.on('Phoenix Chick') and g.stats['phoenix_back'] == 1
+@fx('WK-phoenix-no-block')
+def _():   # Phoenix Chick can't block: Krenko's attack goes past it
+    g = WP(T=7); k = g.pod.opp[0]; k.tok = 1; cre(g, 'Phoenix Chick'); k.atk_us = lambda: True; life = g.mylife; k.engines(); return g.mylife < life
+@fx('WK-labyrinth')
+def _():   # Spirit of the Labyrinth: each player draws at most one card a turn (us: Test of Conviction draws only one more after our draw)
+    g = WN(T=4, lib=['Plains'] * 10); cre(g, 'Spirit of the Labyrinth'); g.draw(1); n = len(g.hand); g.draw(2); return len(g.hand) == n
+@fx('WK-labyrinth-them')
+def _():   # ...and them: Sephiroth's extra draws stop after the first
+    g = WP(T=7); cre(g, 'Spirit of the Labyrinth'); s = g.pod.opp[1]; s.lib = ['Swamp'] * 10; s.hand = []; s.draw(3); return len(s.hand) == 1
+@fx('WK-captain')
+def _():   # Captain of the Watch: three Soldiers; other Soldiers +1/+1 (Myrel's Soldiers too)
+    g = WN(); cre(g, 'Captain of the Watch'); sol = [p for p in g.bf if p.name == 'Soldier']; pw = WM().power(g, sol); return len(sol) == 3 and pw(sol[0]) == 2

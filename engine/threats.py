@@ -65,13 +65,15 @@ class Opp:
     def creatures(s): return sum(q for n, q in s.bf.items() if is_cre(n)) + s.tok + (1 if s.cmd_on else 0)
     def draw(s, n=1):
         for _ in range(n):
+            if s.g.on('Spirit of the Labyrinth') and getattr(s, 'drawn_T', (-1, 0))[0] == s.g.T and s.drawn_T[1] >= 1: s.g.stats['labyrinth_stops'] += 1; return   # one card a turn
+            s.drawn_T = (s.g.T, (s.drawn_T[1] + 1) if getattr(s, 'drawn_T', (-1, 0))[0] == s.g.T else 1)
             if s.lib: s.hand.append(s.lib.pop(0))
     def land_drop(s):
         if s.skip_drop and s.g.T == 3: s.skip_drop = False; return
         l = next((c for c in s.hand if is_land(c)), None)
         if l:
             s.hand.remove(l); s.lands += 1
-            if s.g.on('Archon of Emeria') and 'Basic' not in card(l)['type']: s.spent += 1; s.g.stats['archon_tapped_land'] += 1   # enters tapped: not usable this turn
+            if (s.g.on('Archon of Emeria') or s.g.on('Thalia, Heretic Cathar')) and 'Basic' not in card(l)['type']: s.spent += 1; s.g.stats['archon_tapped_land'] += 1   # enters tapped: not usable this turn
     def cmd_cost(s): return int(card(s.CMD)['mv']) + s.tax
     def cast_order(s, c):
         """Cheaper ramp first, then the key pieces, then the rest by mana value (biggest that fits)."""
@@ -84,7 +86,7 @@ class Opp:
         if s.replace_q and s.rng.random() < (0.2 if s.g.on('Aven Mindcensor') else 0.5):   # a removed piece comes back (tutor / recursion); Mindcensor: their searches see only the top four
             n = s.replace_q.pop(0)
             if n in s.lib: s.lib.remove(n); s.hand.append(n)
-        if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd() and not (s.pod.archon() and s.pod.cast_n[s.k] >= 1):
+        if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd() and not (s.pod.archon() and s.pod.cast_n[s.k] >= 1) and not s.g.on('Drannith Magistrate'):
             s.pod.cast_n[s.k] += 1
             m -= s.cmd_cost(); s.cmd_on = True; s.cmd_sick = True; cast.append(s.CMD); s.enters(s.CMD)
             if POL == 'seb' and s.k == 0 and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
@@ -93,8 +95,12 @@ class Opp:
             if getattr(s.g, 'hope_k', -1) == s.k and getattr(s.g, 'hope_T', -9) == s.g.T and 'Creature' not in card(c)['type']: continue   # Hope of Ghirapur
             mv = int(card(c)['mv']) + (1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c)['type'] else 0)    # Thalia's tax
             if mv > m or c not in s.hand: continue
-            if s.pod.archon() and s.pod.cast_n[s.k] >= 1: break                 # Archon of Emeria: one spell each turn
+            if s.pod.archon() and s.pod.cast_n[s.k] >= 1: break                 # Archon of Emeria / Eidolon: one spell each turn
+            nc = ('Creature' not in card(c)['type']) if s.g.on('Deafening Silence') else ('Artifact' not in card(c)['type']) if s.g.on('Ethersworn Canonist') else False
+            if nc and s.pod.noncre_n[s.k] >= 1: continue                         # Deafening Silence (noncreature) / Canonist (nonartifact): one a turn
             s.hand.remove(c); m -= mv; cast.append(c); s.pod.cast_n[s.k] += 1; s.resolve(c)
+            if nc or 'Creature' not in card(c)['type']: s.pod.noncre_n[s.k] += 1
+            if 'Creature' not in card(c)['type'] and s.pod.noncre_n[s.k] == 1: s.pod.sentinel(s.k)
         return cast
     def want_cmd(s): return True
     def hold(s):
@@ -267,12 +273,14 @@ class Krenko(Opp):
             acts = 1 + (1 if s.on('Thousand-Year Elixir') and m >= 1 else 0)
             for _ in range(acts): s.make(s.goblins()); s.g.stats['krenko_acts'] += 1
         # attack: last turn's Goblins (+ haste)
-        atk = s.goblins() - (0 if s.haste() else s.sick_tok) - (1 if s.cmd_on else 0)
+        thc = g.on('Thalia, Heretic Cathar')                          # their creatures enter tapped: this turn's Goblins can't attack, and stay tapped through our turn
+        atk = s.goblins() - (0 if s.haste() and not thc else s.sick_tok) - (1 if s.cmd_on else 0)
         if s.on('Krenko, Tin Street Kingpin'):
             s.kp = getattr(s, 'kp', 1) + 1; s.make(s.kp); atk += s.kp if s.haste() else 0
         if s.on('General Kreat, the Boltbringer') and atk > 0: s.make(1); atk += 1
+        if thc: s.tapped_n = s.sick_tok
         if atk > 0 and g.T >= 3:
-            s.tapped_n = atk
+            s.tapped_n = atk + (s.sick_tok if thc else 0)
             pw = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (2 if getattr(s, 'quest', 0) >= 5 else 0)
             if s.on('Coat of Arms'): pw += max(0, s.goblins() - 1)
             if s.on('Shared Animosity'): pw += max(0, atk - 1)
@@ -404,7 +412,7 @@ TYPE_RX = {'creature': r'creature', 'artifact': r'artifact', 'enchantment': r'en
 def kinds_of(text):
     """Which permanent kinds a removal text can target (the words after 'target', up to the end of that sentence)."""
     t = re.sub(r'\([^)]*\)', '', text.lower())
-    if re.search(r'target (nonland |nonbasic )?permanent', t): return {'creature', 'artifact', 'enchantment', 'planeswalker'}
+    if re.search(r'target (nonland |nonbasic )?permanent|target nonland, nontoken permanent', t): return {'creature', 'artifact', 'enchantment', 'planeswalker'}
     out = set()
     for m in re.finditer(r'(destroy|exile|return|put|tap) (up to (one|two|three) )?(other )?target ([^.]*)', t):
         seg = m.group(5)
