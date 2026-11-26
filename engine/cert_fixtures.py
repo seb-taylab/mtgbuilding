@@ -884,3 +884,11 @@ def _():   # nobody is eliminated before every player has had turn 6: from seat 
 @fx('V2-threshold')
 def _():   # a lone 1/1 token is not worth a Swords: the pilot keeps it
     g = PV(); k = g.pod.opp[0]; k.tok = 1; g.hand = ['Swords to Plowshares']; g.pool_left = 1; g.pod.window(k); return 'Swords to Plowshares' in g.hand
+@fx('V2-vanquish-pilot')
+def _():   # the pilot wipes when the opponents' boards (10 Goblins) dwarf ours and T'Challa is not on the battlefield; Vanquish costs 1 less per creature on the battlefield (theirs too)
+    g = PV(); k = g.pod.opp[0]; k.tok = 10; g.hand = ['Vanquish the Horde']; [land(g, 'Plains') for _ in range(2)]
+    M().main(g); return k.tok == 0 and 'Vanquish the Horde' in g.gy
+@fx('V2-vanquish-hold')
+def _():   # two Goblin tokens are not worth wiping our own board
+    g = PV(); k = g.pod.opp[0]; k.tok = 2; g.hand = ['Vanquish the Horde']; [land(g, 'Plains') for _ in range(8)]
+    M().main(g); return k.tok == 2 and 'Vanquish the Horde' in g.hand

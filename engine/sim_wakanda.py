@@ -22,6 +22,7 @@ CRE_TUT = ['Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer', 'S
 _EQ = {}
 GENJI_FIRST = os.environ.get('GENJI', '1') == '1'
 HASTE_FIRST = os.environ.get('HASTE', '0') == '1'   # 1: a summoning-sick carrier gets a haste Equipment before anything else
+WIPE_OPP = int(os.environ.get('WIPEOPP', '8'))   # v2 pilot: cast a creature wipe once the opponents control this many creatures
 PIVOT = os.environ.get('PIVOT', '0') == '1'; PIVOT_TAX = int(os.environ.get('PIVOTTAX', '4'))   # pilot variant: after T'Challa has been answered (tax >= PIVOTTAX) equipment tutors fetch Kaldra Compleat
 SS_TARGET = os.environ.get('SSTARGET', 'carrier')   # carrier: Super State on T'Challa | other: on a second body
 WAIT = os.environ.get('WAIT', 'old')     # old: wait for T'Challa until tax 4 / turn 9 | mana: wait only if he can be recast now, else equip a backup body
@@ -161,7 +162,12 @@ class Wakanda(Base):
         if c == 'Super State': return 85 if s.aura_target(g) else None
         if c in CRE_AURAS: return CRE_AURAS[c] if s.aura_target(g) else None
         if c == 'Open the Vaults': return 70 if sum(1 for x in g.gy if any(t in card(x)['type'] for t in ('Artifact', 'Enchantment'))) >= 3 else None
-        if c == 'Vanquish the Horde': return 60 if (not g.on(g.cmd) and g.blockers() >= 2 and g.T >= 6) else None
+        if c == 'Vanquish the Horde':
+            if g.pod and g.pod.v2:                                    # v2: wipe when the opponents' creature boards outgrow ours (a Goblin army, a drain engine's fodder)
+                opp = sum(o.creatures() for o in g.pod.opp if not o.dead)
+                mine = sum(1 for q in g.bf if g.is_cre_perm(q) and 'indestructible' not in q.tags)
+                return 60 if g.T >= 4 and opp >= WIPE_OPP and opp >= 2 * mine + 2 and (not g.on(g.cmd) or g.mylife <= 25) else None
+            return 60 if (not g.on(g.cmd) and g.blockers() >= 2 and g.T >= 6) else None
         u = card(c); t = u['type']
         if c in ('Inscription of Abundance',): return None           # used at combat
         if c == 'Summoner\'s Pact' and g.n_lands() < 5: return None
@@ -188,7 +194,7 @@ class Wakanda(Base):
             rsv = g.reserve(); cast = False
             for pr, c in opts:
                 u = card(c); a = is_art(c); cost = u['cost']; extra = 0
-                if c == 'Vanquish the Horde': cost = '{%d}{W}{W}' % max(0, 6 - g.count(g.is_cre_perm) - g.blockers())
+                if c == 'Vanquish the Horde': cost = '{%d}{W}{W}' % max(0, 6 - g.count(g.is_cre_perm) - (sum(o.creatures() for o in g.pod.opp if not o.dead) if g.pod and g.pod.v2 else g.blockers()))
                 if g.on('Danitha Capashen, Paragon') and (is_eq(c) or 'Aura' in u['type']) and re.search(r'\{[1-9]', cost): extra = -1
                 if c == "Nature's Rhythm" or c == 'Chord of Calling': extra = 2
                 if rsv and g.avail() - u['mv'] - extra < rsv: continue
