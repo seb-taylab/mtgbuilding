@@ -112,7 +112,12 @@ class Wakanda(Base):
         k = set()
         for e in s.on_carrier(g, p):
             if e.name == "Hero's Heirloom" and not s.legendary(p): continue      # trample and haste only on a legendary creature
+            if e.name == "Champion's Helm" and not s.legendary(p): k |= eqinfo(e.name)['kw'] - {'hexproof'}; continue   # hexproof only while legendary
             k |= eqinfo(e.name)['kw']
+        if not p.token and p.name != 'Shalai, Voice of Plenty' and g.on('Shalai, Voice of Plenty'): k.add('hexproof')          # other creatures we control
+        if not p.token and 'Human' in card(p.name)['type'] and g.on("Sigarda, Heron's Grace"): k.add('hexproof')             # Humans we control (T'Challa)
+        if p.name == g.cmd and g.on('Bastion Protector'): k.add('indestructible')                                            # commander creatures
+        if p.token and 'trample' in p.tags: k.add('trample')
         if not p.token:
             kw = card(p.name).get('kw') or []
             for a, b in (('Flying', 'flying'), ('Trample', 'trample'), ('Double strike', 'double strike'), ('Indestructible', 'indestructible')):
@@ -124,7 +129,7 @@ class Wakanda(Base):
         return k | (p.tags & {'flying', 'unblockable', 'double strike'})
     def power(s, g, p):
         base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) or s.aura_on(g, p, 'Super State') else p.p
-        v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0)
+        v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0) + (2 if p.name == g.cmd and g.on('Bastion Protector') else 0)
         for a in s.auras_on(g, p):
             if a.name == 'All That Glitters': v += s.n_art(g) + sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'] and 'Artifact' not in card(q.name)['type'])
             elif a.name == 'Rancor': v += 2
@@ -196,6 +201,18 @@ class Wakanda(Base):
         for _ in range(30):
             if g.dead(): return
             if g.one_spell and g.casts >= 1: break
+            cb = next((q for q in g.bf if q.name == 'Command Beacon' and not q.tapped), None)
+            if g.cmd_zone and cb and g.tax >= 2 and g.T >= 2:                   # {T}, sacrifice: commander to hand - cast from hand, no tax (and no new tax)
+                g.sacrifice(cb)
+                if s.can(g, card(g.cmd)['cost'], 0, art=False):
+                    s.spend(g, card(g.cmd)['cost'], 0, art=False); g.casts += 1; g.tax -= 2; g.stats['beacon_cast'] += 1
+                    if g.pod and g.pod.counters(g.cmd): g.cmd_zone = True; g.stats['cmd_countered'] += 1; s.land_drops(g); continue   # countered from hand: to the command zone (owner's choice)
+                    g.cmd_zone = False; g.enter(g.cmd); g.stats['cmd_cast'] += 1; s.land_drops(g); continue
+                g.cmd_zone = False; g.tax -= 2; g.cmd_hand = True; g.hand.append(g.cmd); g.stats['beacon_hand'] += 1
+            if g.cmd in g.hand and s.can(g, card(g.cmd)['cost'], 0, art=False):
+                g.hand.remove(g.cmd); s.spend(g, card(g.cmd)['cost'], 0, art=False); g.casts += 1
+                if g.pod and g.pod.counters(g.cmd): g.cmd_zone = True; g.tax += 2; g.stats['cmd_countered'] += 1; continue
+                g.enter(g.cmd); g.stats['cmd_cast'] += 1; s.land_drops(g); continue
             if g.cmd_zone and g.T >= 2 and s.can(g, card(g.cmd)['cost'], g.tax, art=False):
                 s.spend(g, card(g.cmd)['cost'], g.tax, art=False); g.casts += 1
                 if g.pod and g.pod.counters(g.cmd): g.tax += 2; g.stats['cmd_countered'] += 1; s.land_drops(g); continue
@@ -451,11 +468,21 @@ class Wakanda(Base):
             if i['germ']:
                 germ = g.enter('Germ', token=True, p=0, t=0, tags=('creature', 'germ')); germ.sick = 'haste' not in i['kw']; s.attach(g, p, germ)
             car = s.carrier(g)
-            if car and (i['auto'] or g.on('Hammer of Nazahn') or g.on("Sigarda's Aid")) and not (i['germ'] and car.name != g.cmd): s.attach(g, p, car)
+            if car and (i['auto'] or g.on('Hammer of Nazahn') or g.on("Sigarda's Aid")) and not (i['germ'] and car.name != g.cmd) and not (re.search(r'attach it to target legendary creature', g.text(n)) and not s.legendary(car)): s.attach(g, p, car)
     def on_land(s, g, p):
         if p.name == "Urza's Saga": g.saga[id(p)] = g.T
     # ---------------- activated abilities, equipping, spare mana ----------------
     def abilities(s, g):
+        if g.on('Shalai, Voice of Plenty') and s.can(g, '{4}{G}{G}'):           # {4}{G}{G}: a +1/+1 counter on each creature we control (spare mana, after casting)
+            s.spend(g, '{4}{G}{G}'); [setattr(q, 'ctr', q.ctr + 1) for q in g.bf if g.is_cre_perm(q)]; g.stats['shalai_counters'] += 1
+        if g.on("Sigarda, Heron's Grace"):                                       # {2}, exile a card from our graveyard: a 1/1 Human Soldier (chump blockers, Propaganda bodies)
+            for _ in range(2):
+                if not g.gy or not s.can(g, '{2}'): break
+                s.spend(g, '{2}'); g.gy.pop(0); g.make((1, 1, ('Soldier', 'human'))); g.stats['sigarda_token'] += 1
+        sa = next((p for p in g.bf if p.name == 'Steelshaper Apprentice' and not p.sick and not p.tapped), None)
+        if sa and s.can(g, '{W}', art=False):                                 # {W}, {T}, return it to hand: an Equipment to hand (recast later)
+            e = s.eq_pick(g)
+            if e: s.spend(g, '{W}', art=False); g.lib.remove(e); g.hand.append(e); g.bf.remove(sa); g.hand.append('Steelshaper Apprentice'); g.stats['apprentice_tutor'] += 1
         sfm = next((p for p in g.bf if p.name == 'Stoneforge Mystic' and not p.sick and not p.tapped), None)
         if sfm:
             big = [e for e in g.hand if is_eq(e) and card(e)['mv'] >= 3]
@@ -644,7 +671,7 @@ class Wakanda(Base):
             else: g.life[x] -= dmg
             if cmd and cmbt: g.cdmg[x] += dmg
             g.lost_turn[x] += dmg
-        deal(k, True)
+        deal(k, True); g.hit_k = k
         if spread:
             for x in allal:
                 if x != k: deal(x, False)
@@ -692,6 +719,23 @@ class Wakanda(Base):
     def damage_triggers(s, g, p):
         """Combat damage to a player by p: Sword of Fire and Ice, Umezawa's Jitte (Cloud doubles them)."""
         n = s.trig_n(g, p)
+        k = getattr(g, 'hit_k', None)
+        for e in s.on_carrier(g, p):
+            for _ in range(n):
+                if e.name == 'Sword of Feast and Famine':                     # that player discards a card (their held answer first); untap all our lands
+                    if g.pod and k is not None:
+                        if g.pod.hand[k]: g.pod.hand[k].pop(0); g.stats['feast_discard_answer'] += 1
+                        elif g.pod.opp and g.pod.opp[k].hand: g.pod.opp[k].hand.pop(0); g.stats['feast_discard'] += 1
+                    for q in g.bf:
+                        if 'land' in q.tags: q.tapped = False
+                    g.stats['feast_untap'] += 1
+                if e.name == 'Sword of Light and Shadow':                     # gain 3; a creature card from our graveyard to hand
+                    g.gain_life(3); c = next((x for x in sorted(g.gy, key=lambda x: -card(x)['mv']) if g.is_cre(x)), None)
+                    if c: g.gy.remove(c); g.hand.append(c); g.stats['las_return'] += 1
+                if e.name == 'Sword of War and Peace' and k is not None and g.life[k] > 0:   # damage equal to cards in their hand; we gain 1 per card in ours
+                    x = (len(g.pod.hand[k]) + (len(g.pod.opp[k].hand) if g.pod.opp else 0)) if g.pod else 3
+                    if g.early(): x = max(0, min(x, g.life[k] - 1))
+                    g.life[k] -= x; g.lost_turn[k] += x; g.gain_life(len(g.hand)); g.stats['wap_dmg'] += x
         if g.on('Kutzil, Malamet Exemplar') and getattr(g, 'kz', None) != (g.T, g.kz_n) and s.power(g, p) > p.p:
             g.kz = (g.T, g.kz_n); g.draw(1); g.stats['kutzil_draw'] += 1     # power above its base power connected: draw (once per damage step)
         for e in s.on_carrier(g, p):
@@ -716,6 +760,8 @@ class Wakanda(Base):
                 if s.can(g, tax): s.spend(g, tax); g.stats['propaganda_paid'] += 1
                 else: g.no_hit = {2}; g.stats['propaganda_blocked'] += 1
         if lead.name == CMDR: s.vib(g, s.throne(g, CMDR))
+        if lead.name == g.cmd and g.on("W'Kabi, Shield of the Nation") and any(not q.token and is_art(q.name) and card(q.name)['mv'] >= 4 for q in g.bf):
+            g.make((4, 4, ('Rhino', 'trample'))); g.stats['wkabi_rhino'] += 1        # attack with our commander + an artifact of mana value 4+: a 4/4 trampling Rhino
         s.attack_triggers(g, atk, lead)
         if g.pod:                                                               # the table answers the attacker with held instants
             if g.silence(): pass

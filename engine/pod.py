@@ -120,7 +120,10 @@ class Pod:
         prot = set()
         if p.name == g.cmd and any(e.name == "Commander's Plate" for e in g.mod.on_carrier(g, p)): prot |= {'U', 'B', 'R'}
         if g.on("Akroma's Memorial"): prot |= {'B', 'R'}
-        if any(e.name == 'Sword of Fire and Ice' for e in g.mod.on_carrier(g, p)): prot |= {'R', 'U'}
+        CM = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}
+        for e in g.mod.on_carrier(g, p):                                # Equipment granting protection from colours (the Swords)
+            m = re.search(r'has protection from (white|blue|black|red|green)(?: and from (white|blue|black|red|green))?', g.text(e.name))
+            if m: prot |= {CM[x] for x in m.groups() if x}
         if any(q.name in ('Mother of Runes', 'Giver of Runes') and not q.sick and not q.tapped and q is not p for q in g.bf) or \
            any(q.name == 'Mother of Runes' and not q.sick and not q.tapped for q in g.bf if q is p):
             for q in g.bf:

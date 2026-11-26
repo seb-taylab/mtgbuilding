@@ -6177,5 +6177,615 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bastion Protector": {
+  "oracle_hash": "43120438dc6ead3d",
+  "clauses": [
+   {
+    "text": "Commander creatures you control get +2/+2 and have indestructible.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.power/kws: our commander +2/+2 and indestructible",
+    "fixtures": [
+     "SY-bastion",
+     "POD-destroy-vs-indestructible"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection",
+    "body"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "SY-bastion"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Champion's Helm": {
+  "oracle_hash": "ebdfef758f34d43c",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2.",
+    "status": "HANDLED",
+    "where": "eqinfo: +2/+2",
+    "fixtures": [
+     "SY-helm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "As long as equipped creature is legendary, it has hexproof.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.kws: hexproof only on a legendary wearer (T'Challa)",
+    "fixtures": [
+     "SY-helm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost / eqinfo: printed equip cost",
+    "fixtures": [
+     "SY-helm"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection",
+    "damage"
+   ],
+   "pilot": "equipped to the carrier",
+   "fixtures": [
+    "SY-helm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mithril Coat": {
+  "oracle_hash": "c9814f7525d76bdc",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: the pilot casts it in the main phase (it is not held to answer removal) - reopen if a flash-in-response rule is added"
+   },
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "art_wipe / kill_noncreature skip printed Indestructible",
+    "fixtures": [
+     "SY-coat"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When Mithril Coat enters, attach it to target legendary creature you control.",
+    "status": "HANDLED",
+    "where": "on_enter auto-attach: only to a legendary creature we control",
+    "fixtures": [
+     "SY-coat"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature has indestructible.",
+    "status": "HANDLED",
+    "where": "kws: indestructible",
+    "fixtures": [
+     "SY-coat",
+     "SY-plate"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost / eqinfo: printed equip cost",
+    "fixtures": [
+     "SY-coat"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection"
+   ],
+   "pilot": "cast when spare; attaches itself to T'Challa",
+   "fixtures": [
+    "SY-coat"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Darksteel Plate": {
+  "oracle_hash": "ab4da8c417c0b83b",
+  "clauses": [
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "art_wipe / kill_noncreature skip printed Indestructible",
+    "fixtures": [
+     "SY-plate"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature has indestructible.",
+    "status": "HANDLED",
+    "where": "kws: indestructible - destroy misses, exile and edicts do not",
+    "fixtures": [
+     "SY-plate"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost / eqinfo: printed equip cost",
+    "fixtures": [
+     "SY-plate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection"
+   ],
+   "pilot": "equipped to the carrier",
+   "fixtures": [
+    "SY-plate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shalai, Voice of Plenty": {
+  "oracle_hash": "ca2fd72937d08f18",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws: flying",
+    "fixtures": [
+     "SY-shalai"
+    ],
+    "note": ""
+   },
+   {
+    "text": "You, planeswalkers you control, and other creatures you control have hexproof.",
+    "status": "INAPPLICABLE",
+    "where": "kws: other creatures we control have hexproof (T'Challa)",
+    "fixtures": [
+     "SY-hexproof-stops-target",
+     "SY-shalai"
+    ],
+    "note": "HANDLED: kws: other creatures we control have hexproof (T'Challa) | INAPPLICABLE: you / planeswalkers hexproof: no opponent card in the model targets a player or our planeswalkers",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "kws: other creatures we control have hexproof (T'Challa)",
+      "fixtures": [
+       "SY-shalai",
+       "SY-hexproof-stops-target"
+      ],
+      "note": ""
+     },
+     {
+      "status": "INAPPLICABLE",
+      "note": "you / planeswalkers hexproof: no opponent card in the model targets a player or our planeswalkers"
+     }
+    ]
+   },
+   {
+    "text": "{4}{G}{G}: Put a +1/+1 counter on each creature you control.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.abilities: {4}{G}{G} with spare mana: +1/+1 counter on each creature",
+    "fixtures": [
+     "SY-shalai"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection",
+    "counters"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "SY-shalai"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sigarda, Heron's Grace": {
+  "oracle_hash": "2b18754c67b43485",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws: flying",
+    "fixtures": [
+     "SY-sigarda"
+    ],
+    "note": ""
+   },
+   {
+    "text": "You and Humans you control have hexproof.",
+    "status": "INAPPLICABLE",
+    "where": "kws: Humans we control have hexproof (T'Challa)",
+    "fixtures": [
+     "SY-sigarda"
+    ],
+    "note": "HANDLED: kws: Humans we control have hexproof (T'Challa) | INAPPLICABLE: you have hexproof: no opponent card in the model targets a player",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "kws: Humans we control have hexproof (T'Challa)",
+      "fixtures": [
+       "SY-sigarda"
+      ],
+      "note": ""
+     },
+     {
+      "status": "INAPPLICABLE",
+      "note": "you have hexproof: no opponent card in the model targets a player"
+     }
+    ]
+   },
+   {
+    "text": "{2}, Exile a card from your graveyard: Create a 1/1 white Human Soldier creature token.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.abilities: {2}, exile a graveyard card: a 1/1 Human Soldier (up to two a turn with spare mana)",
+    "fixtures": [
+     "SY-sigarda"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection",
+    "bodies"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "SY-sigarda"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Selfless Spirit": {
+  "oracle_hash": "5a9bb84ef9dad24a",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "kws: flying",
+    "fixtures": [
+     "SY-spirit"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice this creature: Creatures you control gain indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "pod.respond: sacrificed in response to a destroy wipe / destroy removal - our creatures indestructible",
+    "fixtures": [
+     "SY-spirit"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "wipe protection"
+   ],
+   "pilot": "cast early; sacrificed in response",
+   "fixtures": [
+    "SY-spirit"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sword of Feast and Famine": {
+  "oracle_hash": "1707a20357776468",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2 and has protection from black and from green.",
+    "status": "HANDLED",
+    "where": "eqinfo +2/+2; pod.shielded: protection from black and green",
+    "fixtures": [
+     "SY-sword-protection"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.damage_triggers: that player discards (held answer first); untap all our lands",
+    "fixtures": [
+     "SY-feast-trigger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost / eqinfo: printed equip cost",
+    "fixtures": [
+     "SY-sword-protection"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection (black removal)",
+    "disruption",
+    "mana"
+   ],
+   "pilot": "equipped to the carrier",
+   "fixtures": [
+    "SY-feast-trigger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sword of Light and Shadow": {
+  "oracle_hash": "86363782da200def",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2 and has protection from white and from black.",
+    "status": "HANDLED",
+    "where": "eqinfo +2/+2; pod.shielded: protection from white and black",
+    "fixtures": [
+     "SY-sword-protection"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature deals combat damage to a player, you gain 3 life and you may return up to one target creature card from your graveyard to your hand.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.damage_triggers: gain 3; best creature card from graveyard to hand",
+    "fixtures": [
+     "SY-light-shadow-trigger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost / eqinfo: printed equip cost",
+    "fixtures": [
+     "SY-sword-protection"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection (white + black removal)",
+    "recursion"
+   ],
+   "pilot": "equipped to the carrier",
+   "fixtures": [
+    "SY-light-shadow-trigger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sword of War and Peace": {
+  "oracle_hash": "54972a976f444642",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2 and has protection from red and from white.",
+    "status": "HANDLED",
+    "where": "eqinfo +2/+2; pod.shielded: protection from red and white",
+    "fixtures": [
+     "SY-sword-protection"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature deals combat damage to a player, this Equipment deals damage to that player equal to the number of cards in their hand and you gain 1 life for each card in your hand.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.damage_triggers: damage equal to cards in their hand (answers held + cards in hand), gain 1 per card in ours; held back before the floor",
+    "fixtures": [
+     "SY-war-peace-trigger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost / eqinfo: printed equip cost",
+    "fixtures": [
+     "SY-sword-protection"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander protection (red + white removal)",
+    "damage"
+   ],
+   "pilot": "equipped to the carrier",
+   "fixtures": [
+    "SY-war-peace-trigger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Command Beacon": {
+  "oracle_hash": "64abb649e9477603",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: C",
+    "fixtures": [
+     "SY-beacon-taps-for-C"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}, Sacrifice this land: Put your commander into your hand from the command zone.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.main: with tax >= 2, sacrifice - commander to hand, cast with no tax; the tax counter does not rise",
+    "fixtures": [
+     "SY-beacon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "commander recast"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "SY-beacon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Maul of the Skyclaves": {
+  "oracle_hash": "2370b3e8e9d1c7ec",
+  "clauses": [
+   {
+    "text": "When this Equipment enters, attach it to target creature you control.",
+    "status": "HANDLED",
+    "where": "on_enter auto-attach to the carrier",
+    "fixtures": [
+     "SY-maul"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +2/+2 and has flying and first strike.",
+    "status": "MODEL_LIMIT",
+    "where": "eqinfo: +2/+2 and flying",
+    "fixtures": [
+     "SY-maul"
+    ],
+    "note": "HANDLED: eqinfo: +2/+2 and flying | MODEL_LIMIT: first strike: combat damage steps are not split in the model",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "eqinfo: +2/+2 and flying",
+      "fixtures": [
+       "SY-maul"
+      ],
+      "note": ""
+     },
+     {
+      "status": "MODEL_LIMIT",
+      "note": "first strike: combat damage steps are not split in the model",
+      "where": "",
+      "fixtures": []
+     }
+    ]
+   },
+   {
+    "text": "Equip {2}{W}{W}",
+    "status": "HANDLED",
+    "where": "sim_wakanda.equip_cost / eqinfo: printed equip cost",
+    "fixtures": [
+     "SY-maul"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "evasion",
+    "damage"
+   ],
+   "pilot": "cast; attaches itself",
+   "fixtures": [
+    "SY-maul"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "W'Kabi, Shield of the Nation": {
+  "oracle_hash": "7678ac81cf072dd8",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "MODEL_LIMIT",
+    "note": "vigilance: our attackers are not counted as blockers on their turns in the model",
+    "where": "",
+    "fixtures": []
+   },
+   {
+    "text": "Whenever you attack with your commander, if you control an artifact with mana value 4 or greater, create a 4/4 green Rhino creature token with trample.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.one_combat: commander attacks + an artifact of mana value 4+: a 4/4 trampling Rhino",
+    "fixtures": [
+     "SY-wkabi"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "bodies"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "SY-wkabi"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Steelshaper Apprentice": {
+  "oracle_hash": "a5ae3e63cbf21c6f",
+  "clauses": [
+   {
+    "text": "{W}, {T}, Return this creature to its owner's hand: Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.abilities: {W}, {T}, back to hand - the best Equipment (eq_pick) to hand",
+    "fixtures": [
+     "SY-apprentice"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor (repeatable)"
+   ],
+   "pilot": "cast; used each turn it is untapped and unsick",
+   "fixtures": [
+    "SY-apprentice"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

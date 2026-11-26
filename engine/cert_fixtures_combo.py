@@ -240,3 +240,83 @@ def _():   # cast only when we have little to lose and the table a lot; otherwis
     h = PG(T=7); tchalla(h); perm(h, 'Swiftfoot Boots'); perm(h, 'Genji Glove'); h.pod.opp[0].tok = 9; b = M().vengeance_ok(h)
     c = W(T=6, hand=["Akroma's Vengeance"]); lands(c, 3, 'Forest'); c.lib = ['Wastes'] * 3; M().cycle(c)
     return a and not b and "Akroma's Vengeance" in c.gy and len(c.hand) == 1
+
+# ------------------------------------------------------------------ wider synergy search (owner 26 Nov 18:38): protecting / rebuilding / pushing T'Challa
+def eqon(g, n, car): e = perm(g, n); M().attach(g, e, car); return e
+@fx('SY-bastion')
+def _():   # commander creatures get +2/+2 and indestructible; other creatures don't
+    g = W(); t = tchalla(g); a = M().power(g, t); b = perm(g, 'Birds of Paradise'); perm(g, 'Bastion Protector')
+    return M().power(g, t) == a + 2 and 'indestructible' in M().kws(g, t) and 'indestructible' not in M().kws(g, b)
+@fx('SY-helm')
+def _():   # +2/+2; hexproof only while the wearer is legendary; equip {1}
+    g = W(); t = tchalla(g); e = eqon(g, "Champion's Helm", t); b = perm(g, 'Birds of Paradise'); e2 = eqon(g, "Champion's Helm", b)
+    from sim_wakanda import eqinfo
+    return M().power(g, t) == t.p + 2 and 'hexproof' in M().kws(g, t) and 'hexproof' not in M().kws(g, b) and eqinfo("Champion's Helm")['cost'] == 1
+@fx('SY-coat')
+def _():   # enters: attaches to a legendary creature (T'Challa) - not to a non-legendary carrier; equipped has indestructible; the Coat itself survives an artifact wipe
+    g = W(); t = tchalla(g); M().resolve(g, 'Mithril Coat'); c = next(p for p in g.bf if p.name == 'Mithril Coat')
+    h = W(); b = perm(h, 'Stonehewer Giant'); M().resolve(h, 'Mithril Coat'); c2 = next(p for p in h.bf if p.name == 'Mithril Coat')
+    p = PG(T=6); tchalla(p); perm(p, 'Mithril Coat'); p.pod.art_wipe()
+    from sim_wakanda import eqinfo
+    return g.att.get(id(c)) is t and 'indestructible' in M().kws(g, t) and h.att.get(id(c2)) is not b and p.on('Mithril Coat') and eqinfo('Mithril Coat')['cost'] == 3
+@fx('SY-plate')
+def _():   # equipped creature indestructible: a destroy effect misses; exile still works; the Plate survives an artifact wipe
+    g = PG(T=6); t = tchalla(g); eqon(g, 'Darksteel Plate', t); g.pod.kill_creature(2, 'Withering Torment', {'how': 'destroy'}, 'B'); a = g.on(g.cmd)
+    g.pod.kill_creature(2, 'Swords to Plowshares', {'how': 'exile'}, 'W'); b = not g.on(g.cmd)
+    h = PG(T=6); perm(h, 'Darksteel Plate'); h.pod.art_wipe(); return a and b and h.on('Darksteel Plate')
+@fx('SY-shalai')
+def _():   # other creatures we control have hexproof (T'Challa), Shalai itself does not; {4}{G}{G}: +1/+1 counter on each creature
+    g = W(); t = tchalla(g); s = perm(g, 'Shalai, Voice of Plenty'); a = 'hexproof' in M().kws(g, t) and 'hexproof' not in M().kws(g, s) and 'flying' in M().kws(g, s)
+    lands(g, 4); land(g, 'Forest'); land(g, 'Forest'); M().abilities(g); return a and t.ctr == 1 and s.ctr == 1
+@fx('SY-sigarda')
+def _():   # Humans we control have hexproof (T'Challa is a Human; Birds is not); {2}, exile a graveyard card: a 1/1 Human Soldier
+    g = W(); t = tchalla(g); b = perm(g, 'Birds of Paradise'); perm(g, "Sigarda, Heron's Grace"); a = 'hexproof' in M().kws(g, t) and 'hexproof' not in M().kws(g, b)
+    g.gy = ['Forest', 'Plains']; lands(g, 4); n = sum(1 for p in g.bf if p.token); M().abilities(g)
+    return a and sum(1 for p in g.bf if p.token) == n + 2 and not g.gy
+@fx('SY-hexproof-stops-target')
+def _():   # hexproof from Shalai stops targeted removal on T'Challa; an edict still makes us sacrifice (we give up Shalai, the lesser creature)
+    g = PG(T=6); t = tchalla(g); perm(g, 'Shalai, Voice of Plenty'); g.pod.kill_creature(2, 'Swords to Plowshares', {'how': 'exile'}, 'W'); a = g.on(g.cmd)
+    g.pod.edict(1); return a and g.on(g.cmd) and not g.on('Shalai, Voice of Plenty')
+@fx('SY-spirit')
+def _():   # sacrifice it: our creatures gain indestructible - a destroy wipe kills nothing else
+    g = PG(T=6); t = tchalla(g); b = perm(g, 'Birds of Paradise'); perm(g, 'Selfless Spirit'); g.pod.wipe('destroy')
+    return g.on(g.cmd) and g.on('Birds of Paradise') and not g.on('Selfless Spirit') and 'flying' in M().kws(g, perm(g, 'Selfless Spirit'))
+@fx('SY-sword-protection')
+def _():   # the Swords give protection from their two colours: Feast and Famine stops black removal, War and Peace white, Light and Shadow white + black
+    g = PG(T=6); t = tchalla(g); eqon(g, 'Sword of Feast and Famine', t); a = g.pod.shielded(t, 'B') and not g.pod.shielded(t, 'W')
+    h = PG(T=6); u = tchalla(h); eqon(h, 'Sword of War and Peace', u); b = h.pod.shielded(u, 'W') and h.pod.shielded(u, 'R') and not h.pod.shielded(u, 'B')
+    k = PG(T=6); v = tchalla(k); eqon(k, 'Sword of Light and Shadow', v); c = k.pod.shielded(v, 'W') and k.pod.shielded(v, 'B')
+    return a and b and c and M().power(g, t) == t.p + 2
+@fx('SY-feast-trigger')
+def _():   # combat damage: that player discards (their held answer first) and we untap all lands
+    g = PG(T=8, hands=[[], [], ['Counterspell', 'Swords to Plowshares']]); t = tchalla(g); eqon(g, 'Sword of Feast and Famine', t); l = land(g, 'Forest', tapped=True)
+    g.hit_k = 2; M().damage_triggers(g, t); return len(g.pod.hand[2]) == 1 and not l.tapped
+@fx('SY-light-shadow-trigger')
+def _():   # combat damage: gain 3 and the best creature card from the graveyard to hand
+    g = W(T=8); t = tchalla(g); eqon(g, 'Sword of Light and Shadow', t); g.gy = ['Forest', 'Stoneforge Mystic']; g.hit_k = 0; M().damage_triggers(g, t)
+    return g.mylife == 43 and 'Stoneforge Mystic' in g.hand and g.gy == ['Forest']
+@fx('SY-war-peace-trigger')
+def _():   # combat damage: damage equal to the cards in that player's hand; we gain 1 per card in ours
+    g = PG(T=8, hands=[[], ['Innocent Blood', 'Toxic Deluge'], []]); t = tchalla(g); eqon(g, 'Sword of War and Peace', t); g.hand = ['Forest'] * 3; g.hit_k = 1
+    o = len(g.pod.opp[1].hand) if g.pod.opp else 0; M().damage_triggers(g, t); return g.life[1] == 40 - 2 - o and g.mylife == 43
+@fx('SY-beacon')
+def _():   # T'Challa in the command zone with tax 4: sacrifice Command Beacon - cast from hand for {1}{G}{W}... no tax, and the next tax stays where it was
+    g = W(T=6); g.cmd_zone = True; g.tax = 4; land(g, 'Command Beacon'); lands(g, 2, 'Forest'); land(g, 'Plains'); land(g, 'Plains')
+    M().main(g); return g.on(g.cmd) and g.tax == 2 and not g.on('Command Beacon') and g.stats['beacon_cast'] == 1
+@fx('SY-beacon-taps-for-C')
+def _():   # it is also a colourless land
+    g = W(); land(g, 'Command Beacon'); return g.can_pay('{1}') and g.avail() == 1
+@fx('SY-maul')
+def _():   # enters: attaches to our creature; +2/+2 and flying; equip {2}{W}{W} (4)
+    g = W(); t = tchalla(g); M().resolve(g, 'Maul of the Skyclaves'); m = next(p for p in g.bf if p.name == 'Maul of the Skyclaves')
+    from sim_wakanda import eqinfo
+    return g.att.get(id(m)) is t and 'flying' in M().kws(g, t) and M().power(g, t) == t.p + 2 and eqinfo('Maul of the Skyclaves')['cost'] == 4
+@fx('SY-wkabi')
+def _():   # attacking with our commander while we control an artifact of mana value 4+: a 4/4 trampling Rhino; no big artifact: nothing
+    g = W(T=8); t = tchalla(g); perm(g, "W'Kabi, Shield of the Nation"); perm(g, 'Sol Ring'); g.lib = ['Wastes'] * 5; M().one_combat(g, t, True); a = sum(1 for p in g.bf if 'Rhino' in p.tags)
+    h = W(T=8); u = tchalla(h); perm(h, "W'Kabi, Shield of the Nation"); perm(h, 'Myr Battlesphere'); h.lib = ['Wastes'] * 5; M().one_combat(h, u, True)
+    r = [p for p in h.bf if 'Rhino' in p.tags]; return a == 0 and len(r) == 1 and r[0].p == 4 and 'trample' in M().kws(h, r[0])
+@fx('SY-apprentice')
+def _():   # {W}, {T}, return it to hand: an Equipment to hand
+    g = W(T=6); a = perm(g, 'Steelshaper Apprentice', sick=False); land(g, 'Plains'); g.lib = ['Wastes', 'Swiftfoot Boots']
+    M().abilities(g); return 'Swiftfoot Boots' in g.hand and 'Steelshaper Apprentice' in g.hand and not g.on('Steelshaper Apprentice')

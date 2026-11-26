@@ -280,6 +280,30 @@ C("Akroma's Vengeance", [H('sim_wakanda.resolve: destroys every artifact, creatu
    H('sim_wakanda.cycle: cycling {3} - draw a card - at our end step when it is not the reset we want', ['CP-vengeance-pilot'])],
   ['reset (one-sided only when our board is small)', 'card draw (cycling)'], 'cast when we have <= 2 breakable pieces and the table >= 8 creatures / pieces; else cycled', ['CP-vengeance-pilot'])
 
+# ------------------------------------------------------------------ wider synergy search (owner 26 Nov 18:38)
+EQC = lambda fx: H('sim_wakanda.equip_cost / eqinfo: printed equip cost', fx)
+C('Bastion Protector', [H('sim_wakanda.power/kws: our commander +2/+2 and indestructible', ['SY-bastion', 'POD-destroy-vs-indestructible'])], ['commander protection', 'body'], 'cast early', ['SY-bastion'])
+C("Champion's Helm", [H('eqinfo: +2/+2', ['SY-helm']), H('sim_wakanda.kws: hexproof only on a legendary wearer (T\'Challa)', ['SY-helm']), EQC(['SY-helm'])], ['commander protection', 'damage'], 'equipped to the carrier', ['SY-helm'])
+C('Mithril Coat', [IN('flash: the pilot casts it in the main phase (it is not held to answer removal) - reopen if a flash-in-response rule is added'),
+   H('art_wipe / kill_noncreature skip printed Indestructible', ['SY-coat']), H('on_enter auto-attach: only to a legendary creature we control', ['SY-coat']), H('kws: indestructible', ['SY-coat', 'SY-plate']), EQC(['SY-coat'])],
+  ['commander protection'], 'cast when spare; attaches itself to T\'Challa', ['SY-coat'])
+C('Darksteel Plate', [H('art_wipe / kill_noncreature skip printed Indestructible', ['SY-plate']), H('kws: indestructible - destroy misses, exile and edicts do not', ['SY-plate']), EQC(['SY-plate'])], ['commander protection'], 'equipped to the carrier', ['SY-plate'])
+C('Shalai, Voice of Plenty', [H('kws: flying', ['SY-shalai']), [H('kws: other creatures we control have hexproof (T\'Challa)', ['SY-shalai', 'SY-hexproof-stops-target']), IN('you / planeswalkers hexproof: no opponent card in the model targets a player or our planeswalkers')],
+   H('sim_wakanda.abilities: {4}{G}{G} with spare mana: +1/+1 counter on each creature', ['SY-shalai'])], ['commander protection', 'counters'], 'cast early', ['SY-shalai'])
+C("Sigarda, Heron's Grace", [H('kws: flying', ['SY-sigarda']), [H('kws: Humans we control have hexproof (T\'Challa)', ['SY-sigarda']), IN('you have hexproof: no opponent card in the model targets a player')],
+   H('sim_wakanda.abilities: {2}, exile a graveyard card: a 1/1 Human Soldier (up to two a turn with spare mana)', ['SY-sigarda'])], ['commander protection', 'bodies'], 'cast early', ['SY-sigarda'])
+C('Selfless Spirit', [H('kws: flying', ['SY-spirit']), H('pod.respond: sacrificed in response to a destroy wipe / destroy removal - our creatures indestructible', ['SY-spirit'])], ['wipe protection'], 'cast early; sacrificed in response', ['SY-spirit'])
+C('Sword of Feast and Famine', [H('eqinfo +2/+2; pod.shielded: protection from black and green', ['SY-sword-protection']), H('sim_wakanda.damage_triggers: that player discards (held answer first); untap all our lands', ['SY-feast-trigger']), EQC(['SY-sword-protection'])],
+  ['commander protection (black removal)', 'disruption', 'mana'], 'equipped to the carrier', ['SY-feast-trigger'])
+C('Sword of Light and Shadow', [H('eqinfo +2/+2; pod.shielded: protection from white and black', ['SY-sword-protection']), H('sim_wakanda.damage_triggers: gain 3; best creature card from graveyard to hand', ['SY-light-shadow-trigger']), EQC(['SY-sword-protection'])],
+  ['commander protection (white + black removal)', 'recursion'], 'equipped to the carrier', ['SY-light-shadow-trigger'])
+C('Sword of War and Peace', [H('eqinfo +2/+2; pod.shielded: protection from red and white', ['SY-sword-protection']), H('sim_wakanda.damage_triggers: damage equal to cards in their hand (answers held + cards in hand), gain 1 per card in ours; held back before the floor', ['SY-war-peace-trigger']), EQC(['SY-sword-protection'])],
+  ['commander protection (red + white removal)', 'damage'], 'equipped to the carrier', ['SY-war-peace-trigger'])
+C('Command Beacon', [H('core.sources: C', ['SY-beacon-taps-for-C']), H('sim_wakanda.main: with tax >= 2, sacrifice - commander to hand, cast with no tax; the tax counter does not rise', ['SY-beacon'])], LAND_ROLE + ['commander recast'], PILOT_LAND, ['SY-beacon'])
+C('Maul of the Skyclaves', [H('on_enter auto-attach to the carrier', ['SY-maul']), [H('eqinfo: +2/+2 and flying', ['SY-maul']), ML('first strike: combat damage steps are not split in the model')], EQC(['SY-maul'])], ['evasion', 'damage'], 'cast; attaches itself', ['SY-maul'])
+C("W'Kabi, Shield of the Nation", [ML('vigilance: our attackers are not counted as blockers on their turns in the model'), H('sim_wakanda.one_combat: commander attacks + an artifact of mana value 4+: a 4/4 trampling Rhino', ['SY-wkabi'])], ['bodies'], 'cast early', ['SY-wkabi'])
+C('Steelshaper Apprentice', [H('sim_wakanda.abilities: {W}, {T}, back to hand - the best Equipment (eq_pick) to hand', ['SY-apprentice'])], ['tutor (repeatable)'], 'cast; used each turn it is untapped and unsick', ['SY-apprentice'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)
