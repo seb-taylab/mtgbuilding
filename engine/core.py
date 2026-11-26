@@ -308,6 +308,11 @@ class Game:
         return perm
     def leave(s, perm, to='gy'):
         if perm in s.bf: s.bf.remove(perm)
+        if getattr(perm, 'ctr', 0) > 0 and s.is_cre_perm(perm) and any(q.name == 'The Ozolith' and not q.token for q in s.bf):   # its counters go onto The Ozolith
+            s.ozo = getattr(s, 'ozo', 0) + perm.ctr; s.stats['ozolith_kept'] += perm.ctr
+        if perm.name == 'The Ozolith' and not perm.token: s.ozo = 0
+        if to == 'gy' and not perm.token and re.search(r'would be put into a graveyard from anywhere, reveal [^.]* shuffle it into its owner.s library instead', s.text(perm.name)):
+            s.lib.insert(int(s.rng.random() * (len(s.lib) + 1)), perm.name); s.stats['colossus_shuffled'] += 1; return   # Darksteel Colossus
         if to == 'gy' and s.is_cre_perm(perm): s.died_T = s.T          # morbid (Caravan Vigil)
         if perm.token: return
         if perm.name == s.cmd: s.cmd_zone = True; s.tax += 2; return
@@ -353,7 +358,7 @@ class Game:
         s.hand.remove(c); t = s.text(c)
         for q in [q for q in s.bf if q.name == 'City of Traitors' and not q.token]: s.sacrifice(q); s.stats['traitors_sac'] += 1    # when you play another land, sacrifice it
         tapped = s.enters_tapped(c)
-        perm = s.enter(c, sick=False, tags=('land',)); perm.tapped = tapped
+        perm = s.enter(c, sick=False, tags=('land',)); perm.tapped = tapped and not s.on('Amulet of Vigor')     # Amulet: a permanent entering tapped untaps
         s.land_etb(perm); s.landfall(perm)
         if re.search(r'Sacrifice (this land|it|' + re.escape(c) + r'): Search your library for', t) or \
            re.search(r'\{T\}, Sacrifice [^:]*: Search your library for', t):
@@ -370,7 +375,7 @@ class Game:
         have = set().union(*[s.land_colours(p.name) for p in s.bf if 'land' in p.tags and not p.token]) if s.bf else set()
         tgt = max(pool, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c), len(s.land_colours(c))), default=None)
         if tgt:
-            s.lib.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = s.enters_tapped(tgt); s.land_etb(p); s.landfall(p)
+            s.lib.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = s.enters_tapped(tgt) and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)
     def enters_tapped_peek(s, c):
         t = s.text(c)
         return bool(re.search(r'enters tapped', t)) and not re.search(r'unless|you may pay', t)
@@ -385,7 +390,7 @@ class Game:
             if not cand: return
             have = set().union(*[s.land_colours(p.name) for p in s.bf if 'land' in p.tags and not p.token]) if s.bf else set()
             tgt = max(cand, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c)))
-            pool.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = tapped or s.enters_tapped(tgt); s.land_etb(p); s.landfall(p)
+            pool.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = (tapped or s.enters_tapped(tgt)) and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)
     def landfall(s, perm):
         s.stats['landfall'] += 1; s.mod.on_land(s, perm)
     def n_lands(s): return s.count(lambda p: 'land' in p.tags)

@@ -260,6 +260,20 @@ C('Walking Ballista', [H('never cast for a small X (HOLD): cast inside a line wi
    H('combo.go: the infinite mana buys infinite counters', ['CB-kci-live-kills', 'CB-ballista-on-battlefield']), H('combo.go: every counter pings - every opponent dies (a definite kill)', ['CB-kci-live-kills', 'CB-kill-in-game'])],
   ['combo kill outlet'], 'held in hand; tutored to hand once a line is close; can be countered when cast (activations cannot)', ['CB-tutor-outlet', 'CB-outlet-countered'], COMBO_I)
 
+# ------------------------------------------------------------------ fair value cards from the owner's notes (26 Nov)
+C('Kutzil, Malamet Exemplar', [H('pod.our_lock: opponents cast nothing during our turn - no counterspells, no instant removal, no combat answers, no combo responses', ['CP-kutzil-lock']),
+   H('sim_wakanda.damage_triggers: the carrier connects with power above its base power - draw one per damage step (the lead attacker only: others understate it)', ['CP-kutzil-draw'])],
+  ['protection (lock on our turn)', 'card draw', 'body'], 'cast early', ['CP-kutzil-lock'])
+C('The Ozolith', [H('core.leave: a creature of ours with counters leaves - its counters onto The Ozolith (lost if the Ozolith leaves)', ['CP-ozolith-keep-move', 'CP-ozolith-gone']),
+   H('sim_wakanda.combat: beginning of combat - all counters onto the carrier / T\'Challa', ['CP-ozolith-keep-move'])], ['counter insurance vs commander removal'], 'cast early (1 mana)', ['CP-ozolith-keep-move'])
+C('Inspiring Statuary', [H('sim_wakanda.can/spend: nonartifact spells may tap untapped artifacts (Vibranium) for generic mana; coloured pips still need coloured mana', ['CP-statuary-improvise'])],
+  ['mana fixing for Vibranium'], 'cast early', ['CP-statuary-improvise'])
+C('Amulet of Vigor', [H('Vibranium (sim_wakanda.vib) and lands entering tapped (core.play_land / put_lands / fetches) untap; nothing else of ours enters tapped in this list', ['CP-amulet-vib', 'CP-amulet-land'])],
+  ['mana (Vibranium usable at once)'], 'cast early (1 mana)', ['CP-amulet-vib'])
+C('Darksteel Colossus', [H('kws: trample', ['CP-colossus-shuffle']), H('kws: indestructible - destroy wipes and destroy removal miss (pod.indestructible)', ['CP-colossus-shuffle', 'POD-destroy-wipe-indestructible-lives']),
+   H('core.leave: to the graveyard from anywhere -> shuffled into the library instead', ['CP-colossus-shuffle'])],
+  ['threat (commander-independent)', 'big artifact: T\'Challa +2 counters'], 'cast at 11 mana (Vibranium pays: artifact)', ['CP-colossus-shuffle'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)

@@ -69,7 +69,7 @@ class Wakanda(Base):
     def vib(s, g, n=1):
         if g.on('Anointed Procession'): n *= 2                       # twice that many tokens
         for _ in range(n):
-            p = g.enter('Vibranium', token=True, sick=False, tags=('artifact', 'src', 'vib', 'indestructible')); p.tapped = True
+            p = g.enter('Vibranium', token=True, sick=False, tags=('artifact', 'src', 'vib', 'indestructible')); p.tapped = not g.on('Amulet of Vigor')   # Amulet of Vigor untaps it
             s.artifact_entered(g)
         g.stats['vibranium'] += n
     def artifact_entered(s, g):
@@ -159,8 +159,10 @@ class Wakanda(Base):
     # ---------------- mana: Vibranium pays for artifacts and abilities only ----------------
     def _lock(s, g): v = [p for p in g.bf if 'vib' in p.tags and not p.tapped]; [setattr(p, 'tapped', True) for p in v]; return v
     def can(s, g, cost, extra=0, art=True):
+        art = art or g.on('Inspiring Statuary')                    # improvise: untapped Vibranium (any artifact) pays generic for nonartifact spells
         v = [] if art else s._lock(g); r = g.can_pay(cost, extra); [setattr(p, 'tapped', False) for p in v]; return r
     def spend(s, g, cost, extra=0, art=True):
+        art = art or g.on('Inspiring Statuary')
         v = [] if art else s._lock(g); r = g.pay(cost, extra); [setattr(p, 'tapped', False) for p in v]; return r
     def gen(s, n): return '{%d}' % n if n else ''
     # ---------------- casting ----------------
@@ -628,6 +630,8 @@ class Wakanda(Base):
     def damage_triggers(s, g, p):
         """Combat damage to a player by p: Sword of Fire and Ice, Umezawa's Jitte (Cloud doubles them)."""
         n = s.trig_n(g, p)
+        if g.on('Kutzil, Malamet Exemplar') and getattr(g, 'kz', None) != (g.T, g.kz_n) and s.power(g, p) > p.p:
+            g.kz = (g.T, g.kz_n); g.draw(1); g.stats['kutzil_draw'] += 1     # power above its base power connected: draw (once per damage step)
         for e in s.on_carrier(g, p):
             if e.name == 'Sword of Fire and Ice':
                 for _ in range(n): g.damage(2); g.draw(1); g.stats['sofi'] += 1
@@ -635,6 +639,7 @@ class Wakanda(Base):
             if e.name == 'Holy Avenger' and 'Super State' in g.hand and not s.aura_on(g, p, 'Super State'):
                 g.hand.remove('Super State'); s.put_aura(g, 'Super State', p); g.stats['avenger_aura'] += 1
     def one_combat(s, g, car, first):
+        g.kz_n = getattr(g, 'kz_n', 0) + 1                                   # combat counter (Kutzil: one draw per combat damage step)
         atk = [p for p in s.attackers(g) if p is car or s.power(g, p) >= 2 and p.name not in DORKS]
         if g.on('Bast, Panther Goddess') and g.count(g.is_cre_perm) < 3: atk = [p for p in atk if p.name != 'Bast, Panther Goddess']
         if not atk: return False
@@ -735,6 +740,9 @@ class Wakanda(Base):
                 t.ctr += 3
     def combat(s, g):
         s.tez_emblem(g)
+        if getattr(g, 'ozo', 0) and g.on('The Ozolith'):                   # beginning of combat: move The Ozolith's counters onto the carrier
+            tg = s.carrier(g) or next((p for p in g.bf if p.name == g.cmd), None)
+            if tg: tg.ctr += g.ozo; g.stats['ozolith_moved'] += g.ozo; g.ozo = 0
         g.snap = (list(g.cdmg), list(g.poison))
         car = s.carrier(g)
         extra = s.one_combat(g, car, True)

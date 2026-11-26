@@ -102,7 +102,7 @@ class Pod:
             if s.rng.random() < 0.5: g.draw(1); g.stats['sentinel_draw'] += 1
     def our_lock(s):
         """During our turn the opponents can't cast spells: Myrel, Shield of Argive / Voice of Victory on our battlefield, or Ranger-Captain sacrificed this turn."""
-        g = s.g; return g.on('Myrel, Shield of Argive') or g.on('Voice of Victory') or g.on('Grand Abolisher') or getattr(g, 'ranger_T', -1) == g.T or getattr(g, 'silence_T', -1) == g.T
+        g = s.g; return g.on('Myrel, Shield of Argive') or g.on('Voice of Victory') or g.on('Grand Abolisher') or g.on('Kutzil, Malamet Exemplar') or getattr(g, 'ranger_T', -1) == g.T or getattr(g, 'silence_T', -1) == g.T
     def spend(s, k, c):
         s.cast_n[k] += 1; s.gy[k].append(c); s.noncre_n[k] += 1
         if s.noncre_n[k] == 1: s.sentinel(k)

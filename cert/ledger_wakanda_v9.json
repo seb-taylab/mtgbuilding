@@ -5941,5 +5941,172 @@
    }
   ],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kutzil, Malamet Exemplar": {
+  "oracle_hash": "7faa648055499627",
+  "clauses": [
+   {
+    "text": "Your opponents can't cast spells during your turn.",
+    "status": "HANDLED",
+    "where": "pod.our_lock: opponents cast nothing during our turn - no counterspells, no instant removal, no combat answers, no combo responses",
+    "fixtures": [
+     "CP-kutzil-lock"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever one or more creatures you control each with power greater than its base power deals combat damage to a player, draw a card.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.damage_triggers: the carrier connects with power above its base power - draw one per damage step (the lead attacker only: others understate it)",
+    "fixtures": [
+     "CP-kutzil-draw"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection (lock on our turn)",
+    "card draw",
+    "body"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "CP-kutzil-lock"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "The Ozolith": {
+  "oracle_hash": "c27c8f6ae5c95b4f",
+  "clauses": [
+   {
+    "text": "Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.",
+    "status": "HANDLED",
+    "where": "core.leave: a creature of ours with counters leaves - its counters onto The Ozolith (lost if the Ozolith leaves)",
+    "fixtures": [
+     "CP-ozolith-keep-move",
+     "CP-ozolith-gone"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.combat: beginning of combat - all counters onto the carrier / T'Challa",
+    "fixtures": [
+     "CP-ozolith-keep-move"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "counter insurance vs commander removal"
+   ],
+   "pilot": "cast early (1 mana)",
+   "fixtures": [
+    "CP-ozolith-keep-move"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Inspiring Statuary": {
+  "oracle_hash": "de1bbacda3f4eaca",
+  "clauses": [
+   {
+    "text": "Nonartifact spells you cast have improvise.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.can/spend: nonartifact spells may tap untapped artifacts (Vibranium) for generic mana; coloured pips still need coloured mana",
+    "fixtures": [
+     "CP-statuary-improvise"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana fixing for Vibranium"
+   ],
+   "pilot": "cast early",
+   "fixtures": [
+    "CP-statuary-improvise"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Amulet of Vigor": {
+  "oracle_hash": "5f86e8a954b8eec2",
+  "clauses": [
+   {
+    "text": "Whenever a permanent you control enters tapped, untap it.",
+    "status": "HANDLED",
+    "where": "Vibranium (sim_wakanda.vib) and lands entering tapped (core.play_land / put_lands / fetches) untap; nothing else of ours enters tapped in this list",
+    "fixtures": [
+     "CP-amulet-vib",
+     "CP-amulet-land"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana (Vibranium usable at once)"
+   ],
+   "pilot": "cast early (1 mana)",
+   "fixtures": [
+    "CP-amulet-vib"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Darksteel Colossus": {
+  "oracle_hash": "a4f27fbbd922582f",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "kws: trample",
+    "fixtures": [
+     "CP-colossus-shuffle"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "kws: indestructible - destroy wipes and destroy removal miss (pod.indestructible)",
+    "fixtures": [
+     "CP-colossus-shuffle",
+     "POD-destroy-wipe-indestructible-lives"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+    "status": "HANDLED",
+    "where": "core.leave: to the graveyard from anywhere -> shuffled into the library instead",
+    "fixtures": [
+     "CP-colossus-shuffle"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "threat (commander-independent)",
+    "big artifact: T'Challa +2 counters"
+   ],
+   "pilot": "cast at 11 mana (Vibranium pays: artifact)",
+   "fixtures": [
+    "CP-colossus-shuffle"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

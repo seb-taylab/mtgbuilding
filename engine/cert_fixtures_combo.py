@@ -166,3 +166,38 @@ def _():   # no {G}/{W} spare: no counter
 @fx('CP-ballista-held')
 def _():   # Ballista is never cast for a small X: kept as the combo's outlet
     g = W(T=8); lands(g, 8, 'Wastes'); g.hand = ['Walking Ballista']; M().main(g); return 'Walking Ballista' in g.hand
+
+# ------------------------------------------------------------------ fair value pieces from the owner's notes (26 Nov)
+@fx('CP-kutzil-lock')
+def _():   # opponents can't cast spells during our turn: the same lock as Grand Abolisher (no responses, no counterspells)
+    g = PG(T=8, hands=[[], [], ['Counterspell']]); a = g.pod.our_lock(); perm(g, 'Kutzil, Malamet Exemplar'); return not a and g.pod.our_lock()
+@fx('CP-kutzil-draw')
+def _():   # power above base power connects: draw once per damage step; a creature at its base power: no draw
+    g = W(T=8); perm(g, 'Kutzil, Malamet Exemplar'); t = tchalla(g); t.ctr = 2; g.kz_n = 1; n = len(g.hand)
+    M().damage_triggers(g, t); M().damage_triggers(g, t); a = len(g.hand) - n
+    b = perm(g, 'Stoneforge Mystic'); g.kz_n = 2; n = len(g.hand); M().damage_triggers(g, b)
+    return a == 1 and len(g.hand) == n
+@fx('CP-ozolith-keep-move')
+def _():   # T'Challa (4 counters) leaves: the counters go onto The Ozolith; at our next beginning of combat they move onto T'Challa again
+    g = W(T=8); g.seat = 4; perm(g, 'The Ozolith'); t = tchalla(g); t.ctr = 4; g.leave(t); k = g.ozo
+    t2 = tchalla(g, sick=False); g.lib = ['Wastes'] * 10; M().combat(g); return k == 4 and t2.ctr >= 4 and g.ozo == 0
+@fx('CP-ozolith-gone')
+def _():   # no Ozolith: counters are lost; the Ozolith leaving loses what it held
+    g = W(); t = tchalla(g); t.ctr = 3; g.leave(t); a = getattr(g, 'ozo', 0) == 0
+    o = perm(g, 'The Ozolith'); t = tchalla(g); t.ctr = 2; g.leave(t); g.leave(o); return a and g.ozo == 0
+@fx('CP-statuary-improvise')
+def _():   # improvise: untapped Vibranium pays the generic part of a nonartifact spell, never a coloured pip
+    g = W()
+    for _ in range(3): p = g.enter('Vibranium', token=True, sick=False, tags=('artifact', 'src', 'vib', 'indestructible')); p.tapped = False
+    a = M().can(g, '{3}', art=False); perm(g, 'Inspiring Statuary'); return not a and M().can(g, '{3}', art=False) and not M().can(g, '{G}{2}', art=False)
+@fx('CP-amulet-vib')
+def _():   # a Vibranium enters tapped: Amulet untaps it
+    g = W(); perm(g, 'Amulet of Vigor'); tchalla(g); return all(not p.tapped for p in g.bf if 'vib' in p.tags) and any('vib' in p.tags for p in g.bf)
+@fx('CP-amulet-land')
+def _():   # a land that enters tapped (Sunpetal Grove with no Forest/Plains) untaps
+    g = W(hand=['Sunpetal Grove']); perm(g, 'Amulet of Vigor'); M().land_drops(g); return not next(p for p in g.bf if p.name == 'Sunpetal Grove').tapped
+@fx('CP-colossus-shuffle')
+def _():   # would go to a graveyard: shuffled into the library instead; exile works normally; trample + indestructible
+    g = W(); g.lib = ['Wastes'] * 5; c = perm(g, 'Darksteel Colossus'); k = M().kws(g, c); g.leave(c)
+    a = 'Darksteel Colossus' in g.lib and 'Darksteel Colossus' not in g.gy
+    c2 = perm(g, 'Darksteel Colossus'); g.leave(c2, to='exile'); return a and {'trample', 'indestructible'} <= k and g.lib.count('Darksteel Colossus') == 1
