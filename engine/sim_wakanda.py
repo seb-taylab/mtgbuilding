@@ -653,7 +653,9 @@ class Wakanda(Base):
         evasive = bool(k & {'flying', 'unblockable', 'trample'})
         if not evasive and g.blockers() and g.on("Rogue's Passage") and g.avail() >= 5 and s.can(g, '{4}'): s.spend(g, '{4}'); evasive = True
         ds = 'double strike' in k; cmd = lead.name == g.cmd; inf = 'infect' in k
-        al = g.alive(); need = min(min(g.life[x], (21 - g.cdmg[x]) if cmd else 99, (10 - g.poison[x]) if inf else 99) for x in al)
+        al = g.alive()
+        if not al: return 0                                          # the table fell before our damage step (their own drains / fights)
+        need = min(min(g.life[x], (21 - g.cdmg[x]) if cmd else 99, (10 - g.poison[x]) if inf else 99) for x in al)
         if "Akroma's Will" in g.hand and not g.cmd_zone and not ds and pw * 2 >= need > pw * (1 if evasive else 0) and s.can(g, '{3}{W}', art=False):
             s.spend(g, '{3}{W}', art=False); g.hand.remove("Akroma's Will"); g.gy.append("Akroma's Will"); ds = True; evasive = True; g.stats['akroma'] += 1
             if not g.cmd_zone: lead.tags.add('lifelink')                 # we control a commander: both modes

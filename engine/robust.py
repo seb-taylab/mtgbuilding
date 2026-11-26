@@ -8,10 +8,12 @@ if not os.environ.get('_CHILD'):
 if os.environ.get('_CHILD'):
     import math, importlib, core
     mod = importlib.import_module(m); A, cmd = core.load(a); B, _ = core.load(b); n = int(N)
+    import fastrun                                         # cached chunks: the incumbent's games in each world are reused by every later challenger
+    os.environ['JOBS'] = '1'; fastrun.JOBS = 1             # the worlds already run in parallel
     def g(d):
-        K, _ = core.run(d, cmd, mod.MOD, n, 60606, os.environ.get('MODE', 'mix'), trace=True); return [100.0 * (x[0] <= 8) + 50.0 * x[1] for x in K.games], K
-    x, KA = g(A); y, KB = g(B); d = [q - p for p, q in zip(x, y)]; mu = sum(d) / n; se = math.sqrt(sum((v - mu) ** 2 for v in d) / (n - 1) / n)
-    print(json.dumps(dict(gain=round(mu, 2), lo=round(mu - 1.96 * se, 2), hi=round(mu + 1.96 * se, 2), A=(core.cum(KA, 8), KA.pw), B=(core.cum(KB, 8), KB.pw)))); sys.exit()
+        r = fastrun.rows(mod, d, cmd, 60606, n); return [x[0] for x in r], (round(100 * sum(1 for x in r if x[0] >= 100) / len(r), 1), round(sum(x[1] for x in r) / len(r), 1))
+    x, KA = g(A); y, KB = g(B); n = min(len(x), len(y)); d = [q - p for p, q in zip(x, y)]; mu = sum(d) / n; se = math.sqrt(sum((v - mu) ** 2 for v in d) / (n - 1) / n)
+    print(json.dumps(dict(gain=round(mu, 2), lo=round(mu - 1.96 * se, 2), hi=round(mu + 1.96 * se, 2), A=KA, B=KB))); sys.exit()
 W = [('base', {}), ('answers worth less', {'IVAL': '0.2'}), ('answers worth more', {'IVAL': '0.6'}), ('locks worth less', {'LOCK': '0.25'}), ('locks worth more', {'LOCK': '1.0'}),
      ('few must-answer threats', {'MUSTP': '0.15'}), ('many must-answer threats', {'MUSTP': '0.6'}), ('no control value at all', {'IVAL': '0'}), ('pilot holds answer mana', {'HOLDMANA': '1'}),
      ('fast pod (they kill 1 turn sooner)', {'DSHIFT': '-1'}), ('slow pod (1 turn later)', {'DSHIFT': '1'}),

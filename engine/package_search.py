@@ -15,7 +15,8 @@ P = json.load(open(pk)); CUTS = P.pop('_cuts'); TOP = P.pop('_top', 5)
 for name, cards in P.items():
     bad = [c for c in cards if not cert.certified_in(deck, c)]
     if bad: raise SystemExit('package %s has uncertified cards %s - certify first' % (name, bad))
-def rows(d, seed, n): R, _ = mod.run(d, C, n, seed, 'mix'); return [100.0 * (g[0] <= 8) + 50.0 * g[1] for g in R.games]
+import fastrun                                         # cached chunks: a rerun after a time-out replays nothing
+def rows(d, seed, n): return [x[0] for x in fastrun.rows(mod, d, C, seed, n)]
 def ci(x): m = sum(x) / len(x); sd = math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1)); h = 1.96 * sd / math.sqrt(len(x)); return round(m, 2), round(m - h, 2), round(m + h, 2)
 def build(cards):
     d = list(D); cut = []
@@ -29,7 +30,7 @@ if 'base' not in st: st['base'] = rows(D, 4242, NS); json.dump(st, open(out + '.
 res = st.setdefault('screen', {})
 for name, cards in P.items():
     if name in res: continue
-    d, cut = build(cards); r = ci([b - a for a, b in zip(st['base'], rows(d, 4242, NS))])
+    d, cut = build(cards); r = fastrun.gain(mod, D, d, C, 4242, NS)[:3]                 # a clearly worse package stops early
     res[name] = [r, cards, cut]; json.dump(st, open(out + '.state', 'w'))
     print('SCREEN %-34s +%s  -%s  gain %s' % (name, ' + '.join(cards), ' - '.join(cut), r), flush=True)
 best = sorted(res.items(), key=lambda kv: -kv[1][0][0])[:TOP]

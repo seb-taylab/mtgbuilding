@@ -5,3 +5,4 @@ __pycache__/
 *.log
 engine/oneoff_wakanda/*.json
 !engine/oneoff_wakanda/db.json
+cache/

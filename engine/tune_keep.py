@@ -29,22 +29,28 @@ def control(n):
     try: c = core.ctl(n); v = any((sum(x) if hasattr(x, '__len__') else x) for x in c)
     except Exception: v = False
     return v or bool(CTRL.search(core.card(n)['text'] or '')) or bool(core.Game.REMOVAL.search(core.card(n)['text'] or ''))
+import fastrun                                         # cached chunks + early drop of clearly-worse challengers (resumes for free after a time-out)
 def rows(d, seed, n=None):
-    try: return [(100.0 * (g[0] <= 8) + 50.0 * g[1], 100.0 * g[1]) for g in mod.run(d, C, n or N, seed, 'mix')[0].games]
+    try: return fastrun.rows(mod, d, C, seed, n or N)
     except Exception as e:                               # one odd card must not stop a whole-pool search: it scores as a total miss
         print('SKIP (model error)', [c for c in d if c not in D], repr(e)[:80], flush=True); return [(0.0, 0.0)] * (n or N)
 def ci(x): m = sum(x) / len(x); sd = math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1)); h = 1.96 * sd / math.sqrt(len(x)); return round(m, 2), round(m - h, 2), round(m + h, 2)
 def gain(A, B, i=0): return ci([b[i] - a[i] for a, b in zip(A, B)])
+def fgain(base, d, seed, n, early=True):
+    """Paired gain of d over base on cached chunks; a clearly worse d stops early."""
+    try: return fastrun.gain(mod, base, d, C, seed, n, early=early)[:3]
+    except Exception as e:
+        print('SKIP (model error)', [c for c in d if c not in base], repr(e)[:80], flush=True); return (-99.0, -99.0, -99.0)
 gc = sum(1 for n in set(D) if core.card(n).get('gc'))
 IN = [core.card(n)['name'] for n in IN if n.lower() in core.IDX and (core.card(n)['name'] not in D or 'Basic' in core.card(n)['type']) and not (gc >= 3 and core.card(n).get('gc')) and set(core.card(n)['ci']) <= set(core.card(C)['ci'])]
 ST = out + '.state'; S = json.load(open(ST)) if os.path.exists(ST) else {}
 def save(**k): S.update(k); json.dump(S, open(ST, 'w'))
 if 'slots' in S: slots = [tuple(x) for x in S['slots']]; print('resumed: slots', flush=True)
 else:
-  A = rows(D, 11, N // 2); slots = []
+  slots = [tuple(x) for x in S.get('slots_part', [])]; seen = {c for _, c in slots}
   for c in dict.fromkeys(D):
-    if c == C or 'Land' in core.card(c)['type'] or (os.environ.get('KEEPCTL', '1') == '1' and control(c)): continue
-    d = list(D); d[d.index(c)] = core.BLANK; slots.append((gain(A, rows(d, 11, N // 2))[0], c))
+    if c in seen or c == C or 'Land' in core.card(c)['type'] or (os.environ.get('KEEPCTL', '1') == '1' and control(c)): continue
+    d = list(D); d[d.index(c)] = core.BLANK; slots.append((fgain(D, d, 11, N // 2)[0], c)); save(slots_part=slots)
   slots.sort(reverse=True); save(slots=slots)
 print('weakest slots (gain from blanking the card):', slots[:10], flush=True)
 weak = [c for _, c in slots[:7]]
@@ -58,9 +64,11 @@ elif len(IN) > 250:                                    # whole-pool search: a qu
     first.sort(reverse=True); keep = max(120, len(IN) // 8); print('first cut:', len(IN), 'cards ->', keep, '| best', first[:12], flush=True); IN = [c for _, c in first[:keep]]; save(cut=IN)
 if 'sc' in S: sc = [tuple(x) for x in S['sc']]; print('resumed: screen', flush=True)
 else:
-    sc = []; A3 = rows(D, 15, N // 3)
+    sc = [tuple(x) for x in S.get('sc_part', [])]; seen = {c for _, c in sc}
     for c in IN:
-        d = list(D); d[d.index(weak[0])] = c; sc.append((gain(A3, rows(d, 15, N // 3))[0], c))
+        if c in seen: continue
+        d = list(D); d[d.index(weak[0])] = c; sc.append((fgain(D, d, 15, N // 3)[0], c))
+        if len(sc) % 5 == 0: save(sc_part=sc)
     sc.sort(reverse=True); save(sc=sc)
 print('screen in slot', weak[0], ':', sc[:25], flush=True)
 top = [c for v, c in sc[:int(os.environ.get('TOP', '16'))] if v > 0]; cur = S.get('cur', list(D)); acc = S.get('acc', []); done = S.get('done', [])
@@ -70,19 +78,19 @@ def blank(d, s): x = list(d); x[x.index(s)] = core.BLANK; return x
 rnd = S.get('rnd', 0); ROUNDS = int(os.environ.get('ROUNDS', '3'))
 while rnd < ROUNDS:
     if rnd > 0 and 'weak%d' % rnd not in S:              # fresh leave-one-out on the improved list; cards already swapped in stay unless they test weakest too
-        A = rows(cur, 11 + rnd * 100, N // 2); sl = []
+        sl = []
         for c in dict.fromkeys(cur):
             if c == C or 'Land' in core.card(c)['type'] or (os.environ.get('KEEPCTL', '1') == '1' and control(c)): continue
-            d = list(cur); d[d.index(c)] = core.BLANK; sl.append((gain(A, rows(d, 11 + rnd * 100, N // 2))[0], c))
+            d = list(cur); d[d.index(c)] = core.BLANK; sl.append((fgain(cur, d, 11 + rnd * 100, N // 2)[0], c))
         sl.sort(reverse=True); save(**{'weak%d' % rnd: [c for _, c in sl[:7]]}); done = []
         print('round', rnd + 1, 'weakest slots:', sl[:8], flush=True)
     wk = weak if rnd == 0 else S['weak%d' % rnd]; got = 0
     for s in wk:
         if s in done or s not in cur: continue
-        B0 = rows(cur, 12 + rnd * 100); best = None
+        best = None
         for c in top:
             if c in cur and 'Basic' not in core.card(c)['type']: continue
-            d = list(cur); d[d.index(s)] = c; g = gain(B0, rows(d, 12 + rnd * 100))
+            d = list(cur); d[d.index(s)] = c; g = fgain(cur, d, 12 + rnd * 100, N)
             if best is None or g[0] > best[0][0]: best = (g, c)
         if best and best[0][1] > 0:
             d = list(cur); d[d.index(s)] = best[1]; R0 = rows(cur, 13 + rnd * 100); R1 = rows(d, 13 + rnd * 100); g2 = gain(R0, R1)          # fresh shuffles
