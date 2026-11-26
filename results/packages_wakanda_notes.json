@@ -1,0 +1,50 @@
+{
+ "_cuts": [
+  "Veil of Summer",
+  "Machinist's Arsenal",
+  "Heroic Intervention",
+  "Selesnya Signet",
+  "Harmonize",
+  "Caravan Vigil",
+  "Flare of Fortitude",
+  "Loran's Escape"
+ ],
+ "_top": 6,
+ "Kutzil": [
+  "Kutzil, Malamet Exemplar"
+ ],
+ "The Ozolith": [
+  "The Ozolith"
+ ],
+ "Inspiring Statuary": [
+  "Inspiring Statuary"
+ ],
+ "Amulet of Vigor": [
+  "Amulet of Vigor"
+ ],
+ "Darksteel Colossus": [
+  "Darksteel Colossus"
+ ],
+ "Ozolith + Kutzil": [
+  "The Ozolith",
+  "Kutzil, Malamet Exemplar"
+ ],
+ "Statuary + Amulet": [
+  "Inspiring Statuary",
+  "Amulet of Vigor"
+ ],
+ "Kutzil + Ozolith + Statuary": [
+  "Kutzil, Malamet Exemplar",
+  "The Ozolith",
+  "Inspiring Statuary"
+ ],
+ "Notes package (Ozolith + Kutzil + Roaming Throne)": [
+  "The Ozolith",
+  "Kutzil, Malamet Exemplar",
+  "Roaming Throne"
+ ],
+ "Kutzil + Roaming Throne": [
+  "Kutzil, Malamet Exemplar",
+  "Roaming Throne"
+ ]
+}
