@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, '..', 'cache')
 CHUNK = int(os.environ.get('CHUNK', '250')); MINCH = int(os.environ.get('MINCH', '2'))
 ENVKEYS = ('POD', 'POD2', 'POL', 'KHANDI', 'SEPHFREE', 'ATKUS', 'XDMG', 'IVAL', 'MUSTP', 'DSHIFT', 'MODE', 'ANSTHR', 'POLICY', 'SEATRULE', 'SEATFIX',
-           'FOCUS', 'LOCK', 'HOLDMANA', 'REPEAT', 'WIPEOPP', 'PIVOT', 'PIVOTTAX', 'WAIT', 'HASTE', 'SSTARGET', 'FLOOR', 'PODSRC')
+           'FOCUS', 'LOCK', 'HOLDMANA', 'REPEAT', 'WIPEOPP', 'PIVOT', 'PIVOTTAX', 'WAIT', 'HASTE', 'SSTARGET', 'FLOOR', 'PODSRC', 'SPLITEQ')
 _FP = None
 def fingerprint():
     global _FP

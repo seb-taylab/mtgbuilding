@@ -1,0 +1,41 @@
+{
+ "_cuts": [
+  "Machinist's Arsenal",
+  "Heroic Intervention",
+  "Selesnya Signet",
+  "Harmonize",
+  "Caravan Vigil"
+ ],
+ "_top": 5,
+ "Shuri": [
+  "Shuri, the Black Panther"
+ ],
+ "Storm": [
+  "Storm, Queen of Wakanda"
+ ],
+ "Bast": [
+  "Bast, Panther Goddess"
+ ],
+ "Captain America": [
+  "Captain America, Liberator"
+ ],
+ "Armored Skyhunter": [
+  "Armored Skyhunter"
+ ],
+ "Ironsoul Enforcer": [
+  "Ironsoul Enforcer"
+ ],
+ "Shuri + Storm": [
+  "Shuri, the Black Panther",
+  "Storm, Queen of Wakanda"
+ ],
+ "Captain America + Skyhunter": [
+  "Captain America, Liberator",
+  "Armored Skyhunter"
+ ],
+ "Storm + Bast + Shuri": [
+  "Storm, Queen of Wakanda",
+  "Bast, Panther Goddess",
+  "Shuri, the Black Panther"
+ ]
+}

@@ -200,6 +200,8 @@ class Pod:
         g = s.g; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
         import combo
         tgt = combo.target(g, 'creature') or car or next((p for p in g.bf if p.name == g.cmd), None)
+        sc = g.mod.second(g, car) if hasattr(g.mod, 'second') else None
+        if sc is not None and tgt is car and s.ppow(sc) + 3 * len(g.mod.on_carrier(g, sc)) > s.ppow(car) + 3 * len(g.mod.on_carrier(g, car)): tgt = sc   # the bigger threat
         if tgt is None: return False
         how = prm.get('how')
         if how == 'dmg' and s.ppow(tgt) >= 0 and (tgt.t + tgt.ctr + (7 if hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, tgt, 'Super State') else 0)) > prm['n']: return False  # too tough

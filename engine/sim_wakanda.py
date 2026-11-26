@@ -26,6 +26,8 @@ HASTE_FIRST = os.environ.get('HASTE', '0') == '1'   # 1: a summoning-sick carrie
 WIPE_OPP = int(os.environ.get('WIPEOPP', '8'))   # v2 pilot: cast a creature wipe once the opponents control this many creatures
 PIVOT = os.environ.get('PIVOT', '0') == '1'; PIVOT_TAX = int(os.environ.get('PIVOTTAX', '4'))   # pilot variant: after T'Challa has been answered (tax >= PIVOTTAX) equipment tutors fetch Kaldra Compleat
 SS_TARGET = os.environ.get('SSTARGET', 'carrier')   # carrier: Super State on T'Challa | other: on a second body
+SPLIT = int(os.environ.get('SPLITEQ', '0'))     # two-carrier pilot: T'Challa keeps Equipment until he has this much power and evasion, the rest goes on a second body (0 = off)
+SECOND = ('Shuri, the Black Panther', 'Storm, Queen of Wakanda', 'Bast, Panther Goddess', 'Captain America, Liberator', 'Armored Skyhunter', 'Ironsoul Enforcer', 'Cloud, Midgar Mercenary', 'Kutzil, Malamet Exemplar', 'Stonehewer Giant')
 WAIT = os.environ.get('WAIT', 'old')     # old: wait for T'Challa until tax 4 / turn 9 | mana: wait only if he can be recast now, else equip a backup body
 def eqinfo(n):
     """power, per-thing scaling, keywords, equip cost, auto-attach - printed table first, parsed from the text otherwise."""
@@ -502,6 +504,23 @@ class Wakanda(Base):
         for p in [p for p in g.bf if p.name == "Urza's Saga" and g.T - g.saga.get(id(p), g.T) >= 2]:
             e = s.small_pick(g); g.leave(p)
             if e: g.lib.remove(e); g.enter(e); g.stats['saga'] += 1
+    def second(s, g, car):
+        """The second carrier (SPLITEQ on): our best other body from SECOND, only while T'Challa carries."""
+        if not SPLIT or car is None or car.name != g.cmd: return None
+        c = [p for p in g.bf if not p.token and p.name in SECOND and p is not car]
+        return max(c, key=lambda p: (s.power(g, p), 'flying' in s.kws(g, p))) if c else None
+    def enough(s, g, car):
+        k = s.kws(g, car); return s.power(g, car) >= SPLIT and bool(k & {'flying', 'unblockable', 'trample'})
+    def split_pass(s, g, car, sc):
+        """Loose Equipment: protection - the first piece to T'Challa, the next to the second body; damage pieces to T'Challa until he is 'enough', then to the second body."""
+        loose = [e for e in s.equips(g) if g.att.get(id(e)) not in g.bf and e.name != 'Grafted Exoskeleton']
+        prot = lambda e: bool(eqinfo(e.name)['kw'] & {'hexproof', 'shroud', 'indestructible'})
+        for e in sorted(loose, key=lambda e: -eqinfo(e.name)['p']):
+            to_sc = (prot(e) and (s.kws(g, car) & {'hexproof', 'shroud'})) or (not prot(e) and s.enough(g, car))
+            if not to_sc: continue
+            c = s.equip_cost(g, e, sc)
+            if s.can(g, s.gen(c)): s.spend(g, s.gen(c)); s.attach(g, e, sc); g.stats['equips'] += 1; g.stats['split_equip'] += 1
+        return True
     def equip_pass(s, g):
         hy = next((p for p in g.bf if p.name == 'Hydra Omnivore'), None)
         ex = next((e for e in s.equips(g) if e.name == 'Grafted Exoskeleton'), None)
@@ -510,7 +529,10 @@ class Wakanda(Base):
             if s.can(g, s.gen(c)): s.spend(g, s.gen(c)); s.attach(g, ex, hy); g.stats['equips'] += 1; g.stats['hydra_exo'] += 1
         car = s.carrier(g)
         if not car: return
-        todo = [e for e in s.equips(g) if g.att.get(id(e)) is not car and not (e.name == 'Grafted Exoskeleton' and g.att.get(id(e)) in g.bf) and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and car.name != g.cmd and False)]
+        sc = s.second(g, car)
+        if sc is not None:                                                    # two carriers: what T'Challa doesn't need goes on the second body
+            done = s.split_pass(g, car, sc)
+        todo = [e for e in s.equips(g) if g.att.get(id(e)) is not car and not (sc is not None and g.att.get(id(e)) is sc) and not (e.name == 'Grafted Exoskeleton' and g.att.get(id(e)) in g.bf) and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and car.name != g.cmd and False)]
         have = s.kws(g, car)
         need_haste = car.sick and not ('haste' in have)
         def gives_haste(e): return 'haste' in eqinfo(e.name)['kw'] and not (e.name == "Hero's Heirloom" and not s.legendary(car))
@@ -829,9 +851,10 @@ class Wakanda(Base):
                 o = g.pod.opp[g.force_k]; pp = s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1)
                 thru = o.block(pp, s.kws(g, p), g.life[g.force_k])
                 if thru <= 0: continue
-                s.hit(g, thru, p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p); continue
+                if s.hit(g, thru, p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p) and s.on_carrier(g, p): s.damage_triggers(g, p)
+                continue
             if p in ground[:kblock]: continue
-            s.hit(g, s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1), p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p)
+            if s.hit(g, s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1), p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p) and s.on_carrier(g, p): s.damage_triggers(g, p)
         g.force_k = None
         for p in atk: p.tags.discard('flying') if (p.token or 'Flying' not in (card(p.name).get('kw') or [])) else None; p.tags.discard('lifelink')
         again = (s.trig_n(g, lead) if any(e.name == 'Genji Glove' for e in s.on_carrier(g, lead)) else 0) if first else 0   # Cloud: Genji triggers twice = two extra combats
