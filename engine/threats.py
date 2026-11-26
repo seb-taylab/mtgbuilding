@@ -81,14 +81,16 @@ class Opp:
         if s.replace_q and s.rng.random() < 0.5:                     # a removed piece comes back (tutor / recursion / redundancy)
             n = s.replace_q.pop(0)
             if n in s.lib: s.lib.remove(n); s.hand.append(n)
-        if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd():
+        if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd() and not (s.pod.archon() and s.pod.cast_n[s.k] >= 1):
+            s.pod.cast_n[s.k] += 1
             m -= s.cmd_cost(); s.cmd_on = True; s.cmd_sick = True; cast.append(s.CMD); s.enters(s.CMD)
             if POL == 'seb' and s.k == 0 and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
                 s.handicapped = True; s.cmd_on = False; s.tax += 2; s.g.stats['krenko_handicap'] += 1     # the table answers Krenko on sight
         for c in sorted([c for c in s.hand if c != '_answer' and not is_land(c)], key=s.cast_order):
-            mv = int(card(c)['mv'])
+            mv = int(card(c)['mv']) + (1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c)['type'] else 0)    # Thalia's tax
             if mv > m or c not in s.hand: continue
-            s.hand.remove(c); m -= mv; cast.append(c); s.resolve(c)
+            if s.pod.archon() and s.pod.cast_n[s.k] >= 1: break                 # Archon of Emeria: one spell each turn
+            s.hand.remove(c); m -= mv; cast.append(c); s.pod.cast_n[s.k] += 1; s.resolve(c)
         return cast
     def want_cmd(s): return True
     def hold(s):
@@ -243,10 +245,13 @@ class Krenko(Opp):
         g = s.g; m = max(0, s.mana() - 2)
         # combat-step token makers
         s.make(s.bf['Legion Warboss'] + s.bf['Howlsquad Heavy'])
-        if s.on('Kiki-Jiki, Mirror Breaker') and s.on('Siege-Gang Commander'): s.make(4)            # a hasty Siege-Gang copy: itself + 3 tokens
+        lin = g.on('Linvala, Keeper of Silence')                   # Linvala: activated abilities of their creatures can't be activated
+        if lin: g.stats['linvala_stops'] += 1
+        if lin: pass
+        elif s.on('Kiki-Jiki, Mirror Breaker') and s.on('Siege-Gang Commander'): s.make(4)            # a hasty Siege-Gang copy: itself + 3 tokens
         elif s.on('Kiki-Jiki, Mirror Breaker'): s.make(1)
         # Krenko activations
-        if s.cmd_on and (not s.cmd_sick or s.haste()):
+        if s.cmd_on and (not s.cmd_sick or s.haste()) and not lin:
             acts = 1 + (1 if s.on('Thousand-Year Elixir') and m >= 1 else 0)
             for _ in range(acts): s.make(s.goblins()); s.g.stats['krenko_acts'] += 1
         # attack: last turn's Goblins (+ haste)
@@ -262,7 +267,7 @@ class Krenko(Opp):
             if s.atk_us():
                 blk = sum(1 for p in g.bf if g.is_cre_perm(p) and not p.tapped)
                 through = max(0, atk - blk)
-                for p in sorted([p for p in g.bf if g.is_cre_perm(p) and not p.tapped], key=lambda p: g.mod.power(g, p) if hasattr(g.mod, 'power') else p.p)[:min(blk, atk)]:
+                for p in sorted([p for p in g.bf if g.is_cre_perm(p) and not p.tapped], key=lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p))[:min(blk, atk)]:
                     if pw >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd: g.leave(p); g.stats['goblin_blocked_dead'] += 1
                 s.hit_us(through * pw); g.stats['k_combat_us'] += through * pw
             else:
@@ -293,7 +298,9 @@ class Sephiroth(Opp):
     def fod(s, v): s.tok = v
     def drains_each(s): return sum(s.bf[n] for n in DRAIN_EACH)
     def mult(s): return 2 if s.on('Drivnod, Carnage Dominus') else 1
-    def outlet(s): return any(s.on(n) for n in OUTLET_S)
+    def outlet(s):
+        lin = s.g.on('Linvala, Keeper of Silence')                   # Linvala shuts off creature sac outlets (Viscera Seer, Carrion Feeder, Yawgmoth...); Altars still work
+        return any(s.on(n) for n in OUTLET_S if not (lin and is_cre(n)))
     def cmd_score(s): return 6.0 + 2 * s.outlet()
     def live(s, n):
         if n in ('Phyrexian Altar', 'Gravecrawler') and s.on('Gravecrawler') + s.on('Phyrexian Altar') >= 1: return 2.0 if s.on('Gravecrawler') and s.on('Phyrexian Altar') else 1.3
@@ -320,6 +327,7 @@ class Sephiroth(Opp):
     def loop(s):
         """3-card loops (allowed in the pod: not 2-card) with any drainer: the table is drained out."""
         drain = s.drains_each() or s.cmd_on or s.on('Blood Artist')
+        if s.g.on('Soulless Jailer'): return False                      # Jailer: permanent cards in graveyards can't enter - Gravecrawler / Skeleton can't come back
         a = s.on('Gravecrawler') and s.on('Phyrexian Altar') and (s.fod and any(s.on(z) for z in ZOMBIE_S[1:]) or s.on('Gray Merchant of Asphodel'))
         b = s.on('Reassembling Skeleton') and s.on("Ashnod's Altar") and s.on('Pitiless Plunderer')
         return drain and (a or b)
@@ -330,7 +338,7 @@ class Sephiroth(Opp):
         if s.loop() and g.T >= 3:
             g.stats['seph_loop'] += 1; s.each(200); return
         if s.outlet():
-            recur = sum(s.bf[n] for n in RECUR_S)                       # recursive bodies come back every turn
+            recur = 0 if g.on('Soulless Jailer') else sum(s.bf[n] for n in RECUR_S)      # recursive bodies come back every turn (not past Soulless Jailer)
             deaths = s.fod + recur + (1 if s.cmd_on and s.creatures() >= 2 else 0)
             if deaths:
                 s.fod = 0; s.died(deaths)
@@ -338,7 +346,7 @@ class Sephiroth(Opp):
                 if s.on('Pitiless Plunderer'): s.treasure = min(3, getattr(s, 'treasure', 0) + deaths)
                 if s.on('Yawgmoth, Thran Physician'):                     # -1/-1 counters on our X/1s
                     for _ in range(min(deaths, 3)):
-                        x1 = [p for p in g.bf if g.is_cre_perm(p) and p.t + p.ctr <= 1 and 'indestructible' not in p.tags and (not hasattr(g.mod, 'power') or p.name != g.cmd)]
+                        x1 = [p for p in g.bf if g.is_cre_perm(p) and p.t + p.ctr <= 1 and 'indestructible' not in p.tags and p.name != g.cmd]
                         if x1: g.leave(x1[0]); g.stats['yawg_killed'] += 1; s.died(1, own=False)
         if s.on("Bolas's Citadel"): s.draw(1)
         atk = s.creatures() - s.tok

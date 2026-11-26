@@ -59,7 +59,7 @@ class Pod:
         s.hand = [[c for c in s.lib[k][:7] if c] for k in range(3)]
         s.lib = [s.lib[k][7:] for k in range(3)]
         s.engines = [[], [], []]
-        s.arch = (g.mode == 'arch')
+        s.arch = (g.mode == 'arch'); s.cast_n = [0, 0, 0]
         import threats; s.v2 = threats.POD2; s.opp = None
         if s.v2:
             inter = [set(n.split('#')[0] for n, v in CARDS.items() if v[0] == k) for k in range(3)]
@@ -72,14 +72,31 @@ class Pod:
     def threat(s):
         g = s.g; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
         if car is None: return False
-        pw = g.mod.power(g, car) if hasattr(g.mod, 'power') else car.p
+        pw = s.ppow(car)
         return pw >= 6 or (hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, car, 'Super State')) or len(g.mod.on_carrier(g, car)) >= 2
     def draw(s, k):
         if s.lib[k]:
             c = s.lib[k].pop(0)
             if c: s.hand[k].append(c)
     def mana(s): return s.g.T + 1                                     # their lands this round (they ramp a little)
+    def ppow(s, p):
+        """A creature's power for the pod's choices (deck modules differ: Wakanda computes per permanent; others use the printed / token power)."""
+        g = s.g; return g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)
+    # ---------------------------------------------------------------- our hate pieces acting on the pod
+    FREE = ('Fierce Guardianship', 'Deflecting Swat', 'Deadly Rollick', 'Deadly Rollick#Y', 'Snuff Out', 'Flare of Malice', 'Force of Will', 'Force of Negation', 'Mental Misstep')
+    def tax(s, c):
+        """Thalia, Guardian of Thraben: noncreature spells cost {1} more (all their answers are noncreature)."""
+        return 1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c.split('#')[0])['type'] else 0
+    def archon(s): return s.g.on('Archon of Emeria')
+    def can_cast(s, k, c):
+        """Opponent k can afford c now (Thalia's tax) and has not used its one spell this turn under Archon of Emeria."""
+        if s.archon() and s.cast_n[k] >= 1: return False
+        return CARDS[c][3] + s.tax(c) <= s.mana()
+    def our_lock(s):
+        """During our turn the opponents can't cast spells: Myrel, Shield of Argive / Voice of Victory on our battlefield, or Ranger-Captain sacrificed this turn."""
+        g = s.g; return g.on('Myrel, Shield of Argive') or g.on('Voice of Victory') or getattr(g, 'ranger_T', -1) == g.T
     def spend(s, k, c):
+        s.cast_n[k] += 1
         s.hand[k].remove(c); s.g.stats['pod_' + c.split('#')[0]] += 1
         if s.opp: s.opp[k].spent += CARDS[c][3]                     # the answer's mana is not there for their threats
         if s.opp and k == Y: s.opp[Y].trigger(c.split('#')[0])        # Y'shtola: their answers of mana value 3+ ping us too
@@ -146,7 +163,7 @@ class Pod:
         tgt = car or next((p for p in g.bf if p.name == g.cmd), None)
         if tgt is None: return False
         how = prm.get('how')
-        if how == 'dmg' and g.mod.power(g, tgt) >= 0 and (tgt.t + tgt.ctr + (7 if hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, tgt, 'Super State') else 0)) > prm['n']: return False  # too tough
+        if how == 'dmg' and s.ppow(tgt) >= 0 and (tgt.t + tgt.ctr + (7 if hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, tgt, 'Super State') else 0)) > prm['n']: return False  # too tough
         if c == 'Snuff Out' and 'B' in card(tgt.name)['ci'] if not tgt.token else False: return False
         if s.shielded(tgt, cols): g.stats['pod_shielded'] += 1; return True
         r = s.respond('destroy' if how in ('destroy', 'dmg') else how, cols, 'target', prm.get('uncounterable'))
@@ -178,7 +195,7 @@ class Pod:
             if kind == 'greatest': v = max(cre, key=lambda p: card(p.name)['mv'] if not p.token else 0)
             else:
                 car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
-                v = min(cre, key=lambda p: (p is car, p.name == g.cmd, g.mod.power(g, p) if hasattr(g.mod, 'power') else p.p, not p.token))
+                v = min(cre, key=lambda p: (p is car, p.name == g.cmd, s.ppow(p), not p.token))
             s.remove_perm(v); g.stats['pod_edict'] += 1
             if v.name == g.cmd: g.stats['cmd_removed'] += 1
     def wipe(s, how):
@@ -213,7 +230,7 @@ class Pod:
     # ---------------------------------------------------------------- their turns
     def their_turns(s):
         """After our turn: each opponent draws, engines work, and at most one sorcery-speed answer each."""
-        g = s.g
+        g = s.g; s.cast_n = [0, 0, 0]
         for k in range(3):
             if s.opp:
                 if g.life[k] <= 0: s.opp[k].dead = True; continue
@@ -227,7 +244,7 @@ class Pod:
                     if small and s.at_us(): g.leave(small[0]); g.stats['pod_pinged'] += 1
                 if e == 'engine_edict' and s.rng.random() < 0.5: s.edict(1)        # one of their creatures dies about every other round
             if g.T < 2: continue
-            opts = [c for c in s.hand[k] if CARDS[c][4] == 's' and CARDS[c][3] <= s.mana()] + [c for c in s.hand[k] if CARDS[c][1] in ('edict',) and CARDS[c][3] <= s.mana()]
+            opts = [c for c in s.hand[k] if CARDS[c][4] == 's' and s.can_cast(k, c)] + [c for c in s.hand[k] if CARDS[c][1] in ('edict',) and s.can_cast(k, c)]
             for c in dict.fromkeys(opts):
                 _, kind, prm, mv, sp, cols = CARDS[c]
                 if kind == 'edict': s.spend(k, c); s.edict(prm.get('n', 1), prm.get('kind', 'any')); break
@@ -255,7 +272,7 @@ class Pod:
         if s.opp:                                                      # held instants: the opponents also answer each other's engines
             for k in range(3):
                 if g.life[k] <= 0: continue
-                for c in [c for c in s.hand[k] if CARDS[c][4] == 'i' and CARDS[c][1] == 'kill' and CARDS[c][3] <= s.mana()]:
+                for c in [c for c in s.hand[k] if CARDS[c][4] == 'i' and CARDS[c][1] == 'kill' and s.can_cast(k, c)]:
                     if s.rng.random() < 0.5 and s.cross(k, c, CARDS[c][2]): break
     # ---------------------------------------------------------------- v2: our answers against their boards
     THR = float(os.environ.get('ANSTHR', '4'))
@@ -354,10 +371,12 @@ class Pod:
         """Our attack: each opponent may answer the attacker with a held instant (their best threat-answer)."""
         g = s.g
         if not s.threat(): return
+        if s.our_lock(): g.stats['pod_locked_out'] += 1; return
         for k in range(3):
             for c in list(s.hand[k]):
                 _, kind, prm, mv, sp, cols = CARDS[c]
-                if sp != 'i' or mv > s.mana() + (2 if c in ('Deadly Rollick', 'Deadly Rollick#Y', 'Fierce Guardianship', 'Snuff Out', 'Flare of Malice') else 0): continue
+                if sp != 'i' or mv + s.tax(c) > s.mana() + (2 if c in ('Deadly Rollick', 'Deadly Rollick#Y', 'Fierce Guardianship', 'Snuff Out', 'Flare of Malice') else 0): continue
+                if s.archon() and s.cast_n[k] >= 1: continue
                 if kind not in ('kill', 'abrade', 'edict'): continue
                 if not s.at_us(): continue
                 s.spend(k, c)
@@ -374,12 +393,17 @@ class Pod:
         g = s.g
         if c not in KEY_SPELLS and not (c == g.cmd): return False
         if g.on('Chimil, the Inner Sun') or getattr(g, 'veil_T', -1) == g.T: return False
+        if s.our_lock(): g.stats['pod_locked_out'] += 1; return False
         for cc in list(s.hand[Y]):
             _, kind, prm, mv, sp, cols = CARDS[cc]
             if kind != 'counter': continue
             if not prm.get('any') and 'Creature' in card(c)['type']: continue
-            if mv > s.mana() and cc != 'Fierce Guardianship': continue
+            if mv + s.tax(cc) > s.mana() and cc != 'Fierce Guardianship': continue
+            if s.archon() and s.cast_n[Y] >= 1: continue
             if not (s.arch or s.threat() or s.rng.random() < FOCUS_POD): return False
             if s.rng.random() < 0.5: return False                         # tapped out this time
-            s.spend(Y, cc); g.stats['pod_countered'] += 1; return True
+            free = cc in s.FREE and mv + s.tax(cc) > s.mana()
+            s.spend(Y, cc)
+            if free and g.on('Boromir, Warden of the Tower'): g.stats['boromir_countered'] += 1; return False     # cast with no mana: Boromir counters it
+            g.stats['pod_countered'] += 1; return True
         return False

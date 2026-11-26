@@ -34,15 +34,34 @@ class Winota(Base):
             return 60 + u['mv']
         if c == 'Own the Day': return 40
         return super().priority(g, c)
-    def cost(s, g, c):
-        if c == 'Ragavan, Nimble Pilferer': return '{1}{R}', 0   # dash
-        return super().cost(g, c)
+    # Ragavan is cast for {R} and stays (dash - haste, back to hand at end of turn - is not used: a legal choice, slightly conservative)
     HOLD_LIFE = 2                   # before turn 6 leave 2+ life: Khan (put in by Winota) pings each opponent for 1
     def ping_cost(s, g, c): return 1 if c == 'Khan, Despot by Design' else 0
     def on_enter(s, g, p):
         if p.name == "Urza's Saga": g.saga[id(p)] = g.T                  # chapter I on entry; II next turn; III the turn after (then it is sacrificed)
-        if p.name in ('Ragavan, Nimble Pilferer', 'Gingerbrute', 'Legion Loyalist', 'Fíli and Kíli, Joyous', 'Rograkh, Son of Rohgahh' and None): p.sick = False
-        if p.name == 'Khan, Despot by Design': g.drain(1)
+        if g.on('Kira Nerys, Firebrand') and p.name != 'Kira Nerys, Firebrand' and g.is_cre(p.name): p.tmp += 1     # +1/+1 until end of turn
+        if p.name == 'Khan, Despot by Design':                            # 1 damage to each opponent and each creature they control
+            g.drain(1)
+            if g.pod and g.pod.v2:
+                for o in g.pod.opp:
+                    if not o.dead and o.tok: n = o.tok; o.tok = 0; o.fly_tok = 0; o.died(n); g.stats['khan_tokens'] += n
+        if p.name == 'Yuffie, Materia Hunter' and g.pod and g.pod.v2:      # gain control of a noncreature artifact: their best one (Coat of Arms, an Altar, a rock)
+            import threats
+            best = None
+            for o in g.pod.opp:
+                if o.dead: continue
+                for n, q in o.bf.items():
+                    if q > 0 and 'Artifact' in card(n)['type'] and 'Creature' not in card(n)['type']:
+                        v = o.KEY.get(n, 0) * 2 + threats.ROCK.get(n, 0)
+                        if best is None or v > best[0]: best = (v, o, n)
+            if best:
+                best[1].bf[best[2]] -= 1; g.enter(best[2], sick=False); g.stats['yuffie_steal'] += 1
+    def on_token(s, g, p):
+        if g.on('Kira Nerys, Firebrand') and 'creature' in p.tags: p.tmp += 1
+    def resolve(s, g, c):
+        if g.on('Captain Jean-Luc Picard') and g.is_cre(c):                # whenever we cast a creature spell: a 1/1 Officer (a non-Human attacker)
+            g.enter('Officer', token=True, p=1, t=1, tags=('creature', 'officer')); g.stats['picard_officer'] += 1
+        super().resolve(g, c)
     def winota_trigger(s, g, atk):
         top = g.lib[:6]; g.lib = g.lib[6:]
         hum = [c for c in top if 'Creature' in card(c)['type'] and human(c)]
@@ -50,39 +69,104 @@ class Winota(Base):
         best = min(hum, key=lambda c: HIT_RANK.index(c) if c in HIT_RANK else 99)
         top.remove(best); g.rng.shuffle(top); g.lib += top
         p = g.enter(best, sick=False); p.tapped = True; p.tags.add('indestructible'); atk.append(p); g.stats['winota_hits'] += 1
-        if g.on('Kira Nerys, Firebrand'): p.tmp += 1
         return p
-    def power(s, g, atk):
+    def power(s, g, atk, dec=None):
         anthem = 1 if g.on('Captain Jean-Luc Picard') else 0
-        pest = sum(1 for p in atk if p.name == 'Signal Pest')
+        dec = atk if dec is None else dec
+        pest = sum(1 for p in dec if p.name == 'Signal Pest')                  # battle cry: only a Signal Pest that attacked
+        gob = sum(1 for p in atk if 'goblin' in p.tags or (not p.token and 'Goblin' in card(p.name)['type']))
         def pw(p):
             base = s.token_power(g, p) + (anthem if p.name != 'Captain Jean-Luc Picard' else 0)
+            if p.name == 'Goblin Rabblemaster' and p in dec: base += gob - 1      # +1/+0 for each other attacking Goblin
             return max(0, base + pest - (1 if p.name == 'Signal Pest' and pest else 0))
         return pw
     def one_combat(s, g, first=True):
+        """One combat. Declared attackers are the creatures that 'attack' (Winota, battle cry, Myrel, Voice of Victory, Combat Celebrant's exert,
+        Raph & Leo, Rabblemaster, Legion Loyalist's battalion, Phelia); Humans Winota puts in enter tapped and attacking - they never 'attack'."""
         for n, kind in TOKEN_EACH_COMBAT.items():
             for p in [p for p in g.bf if p.name == n]:
-                if n == 'Loyal Apprentice' and g.cmd_zone: continue
+                if n == 'Loyal Apprentice' and not g.on(g.cmd): continue        # lieutenant: only while we control our commander
                 t = g.enter(kind, token=True, p=1, t=1, tags=('creature', kind.lower()) + (('flying',) if kind == 'Thopter' else ()))
                 t.sick = False
-        atk = s.attackers(g)
-        if not atk: return False
-        for p in atk: p.tapped = True
-        trig = [p for p in atk if p.token or not human(p.name)]
-        if g.on('Voice of Victory') and any(p.name == 'Voice of Victory' for p in atk):
-            for _ in range(2): w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.sick = False; atk.append(w)
+        dec = s.attackers(g)
+        if not dec: return False
+        for p in dec: p.tapped = True
+        atk = list(dec); names = [p.name for p in dec]
+        trig = [p for p in dec if p.token or not human(p.name)]
+        if 'Voice of Victory' in names:                                     # mobilize 2: tapped and attacking (no Winota trigger)
+            for _ in range(2): w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.sick = False; w.tapped = True; atk.append(w)
+        if 'Myrel, Shield of Argive' in names:                              # X 1/1 Soldier artifact tokens, X = Soldiers we control (not attacking)
+            x = sum(1 for q in g.bf if 'soldier' in q.tags or (not q.token and 'Soldier' in card(q.name)['type']))
+            for _ in range(x): g.enter('Soldier', token=True, p=1, t=1, tags=('creature', 'soldier', 'artifact'))
+            g.stats['myrel_soldiers'] += x
         if not g.cmd_zone and any(p.name == g.cmd for p in g.bf):
             for _ in trig: s.winota_trigger(g, atk)
-        pw = s.power(g, atk)
-        hit, dmg = s.swing(g, atk, pw)
-        mult = (2 if g.on('Blade Historian') else 1) * (2 if g.on("Angrath's Marauders") else 1)
-        cmd_part = sum(pw(p) for p in hit if p.name == g.cmd) * mult
-        g.damage(cmd_part, cmd=True); g.damage(dmg * mult - cmd_part)
-        extra = first and any(p.name in ('Combat Celebrant', 'Raph & Leo, Sibling Rivals') for p in atk)
-        if extra:
+        if g.pod and g.pod.v2:
+            rc = next((p for p in g.bf if p.name == 'Ranger-Captain of Eos'), None)
+            if rc and g.T >= 6 and g.pod.threat() and not g.pod.our_lock():      # the swing that matters: sacrifice for 'no noncreature spells this turn'
+                g.leave(rc); g.ranger_T = g.T; g.stats['ranger_sac'] += 1; atk = [p for p in atk if p is not rc]
+            lead = next((p for p in atk if p.name == g.cmd), None) or max(atk, key=lambda p: s.token_power(g, p), default=None)
+            if lead: g.pod.combat_window(lead)                                  # they answer the attack with held instants
+            atk = [p for p in atk if p in g.bf]
+            if not atk: return False
+        pw = s.power(g, atk, dec)
+        mult = 2 if g.on("Angrath's Marauders") else 1
+        ds = g.on('Blade Historian')
+        battalion = 'Legion Loyalist' in names and len(dec) >= 3
+        if g.pod and g.pod.v2: s.v2_damage(g, atk, pw, mult, ds, battalion, dec)
+        else:
+            hit, dmg = s.swing(g, atk, pw)
+            cmd_part = sum(pw(p) for p in hit if p.name == g.cmd) * mult * (2 if ds else 1)
+            g.damage(cmd_part, cmd=True); g.damage(dmg * mult * (2 if ds else 1) - cmd_part)
+        if not first: return False
+        if 'Combat Celebrant' in names and not getattr(g, 'exerted_T', -1) == g.T:        # exert as it attacks: untap all others, one more combat
+            g.exerted_T = g.T
             for p in g.bf:
                 if p.name != 'Combat Celebrant': p.tapped = False
-        return extra
+            g.stats['celebrant'] += 1; return True
+        if 'Raph & Leo, Sibling Rivals' in names:                           # untap one or two target attacking creatures, one more combat
+            for p in sorted([p for p in atk if p in g.bf and p.name != 'Raph & Leo, Sibling Rivals'], key=lambda p: (p.name == g.cmd, pw(p)), reverse=True)[:2]: p.tapped = False
+            g.stats['raph'] += 1; return True
+        return False
+    def kws(s, g, p, battalion=False):
+        k = set()
+        if p.token:
+            if 'flying' in p.tags: k.add('flying')
+        else:
+            kw = ' '.join(card(p.name).get('kw') or [])
+            for w in ('Flying', 'Trample', 'Menace', 'First strike'):
+                if w in kw: k.add(w.lower())
+            if p.name == 'Signal Pest': k.add('flying')                        # can't be blocked except by fliers / reach
+            if p.name == 'Gingerbrute': k.add('unblockable')                   # {1}: only haste creatures can block it (the pod rarely has a hasty blocker untapped)
+        if battalion: k |= {'trample', 'no_token_block'}
+        return k
+    def v2_damage(s, g, atk, pw, mult, ds, battalion, dec):
+        """Pod v2: each attacker goes at the opponent closest to death; that opponent blocks with its real untapped creatures.
+        Phelia exiles one blocker for the turn. Before the floor every opponent is left at HOLD_LIFE or more."""
+        al = g.alive()
+        if not al: return
+        if 'Phelia, Exuberant Shepherd' in [p.name for p in dec]:
+            k0 = min(al, key=lambda x: g.life[x]); g.pod.opp[k0].blocked_n = getattr(g.pod.opp[k0], 'blocked_n', 0) + 1; g.stats['phelia_blink'] += 1
+        for o in g.pod.opp: o.blocked_n = getattr(o, 'blocked_n', 0) if 'Phelia, Exuberant Shepherd' in [p.name for p in dec] else 0
+        plan = {k: 0 for k in al}; cmdd = {k: 0 for k in al}
+        for p in sorted(atk, key=lambda p: pw(p), reverse=True):
+            dmg = pw(p) * (2 if ds or 'ds' in p.tags else 1)
+            if dmg <= 0: continue
+            live = [k for k in al if g.life[k] - plan[k] > 0] or al
+            k = min(live, key=lambda x: g.life[x] - plan[x])
+            o = g.pod.opp[k]; kk = s.kws(g, p, battalion)
+            if 'no_token_block' in kk:                                      # Legion Loyalist: creature tokens can't block
+                saved = o.tok; o.tok = 0; thru = o.block(dmg, kk, g.life[k] - plan[k]); o.tok = saved
+            else: thru = o.block(dmg, kk, g.life[k] - plan[k])
+            plan[k] += thru * mult
+            if p.name == g.cmd: cmdd[k] += thru * mult
+        H = getattr(s, 'HOLD_LIFE', 1)
+        for k, d in plan.items():
+            if d <= 0: continue
+            if g.early():
+                d = min(d, max(0, g.life[k] - H)); 
+                if d <= 0: g.stats['held_dmg'] += 1; g.ready_T = min(g.ready_T, g.T); continue
+            g.life[k] -= d; g.lost_turn[k] += d; g.cdmg[k] += min(d, cmdd[k])
     def combat(s, g):
         if s.one_combat(g, True) and not g.dead(): s.one_combat(g, False)
         for p in [p for p in g.bf if 'warrior' in p.tags]: g.leave(p)
@@ -110,6 +194,9 @@ class Winota(Base):
         if not second: s.channel(g)                                     # before the land drop would use Sokenzan as a land
         super().main(g, second)
         if not second: s.saga(g); s.channel(g)
+        q = next((p for p in g.bf if p.name == 'Quicksilver, Brash Blur' and 'ds' not in p.tags), None)
+        if q and not second and g.can_pay('{4}{R}') and not [c for c in g.hand if not g.is_land(c) and g.can_pay(card(c)['cost'] or '{0}')]:
+            g.pay('{4}{R}'); q.ctr += 1; q.tags.add('ds'); g.stats['quicksilver_power'] += 1      # power-up: +1/+1 counter and a double strike counter
     def upkeep(s, g):
         if g.on('Grand Abolisher') or g.on('Myrel, Shield of Argive'): g.stop_p = 0
         else: g.stop_p = g.prof['stop']

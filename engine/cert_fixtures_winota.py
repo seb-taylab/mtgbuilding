@@ -133,3 +133,102 @@ def _():   # Springleaf Drum: tap an untapped creature we control: any colour
 @fx('WN-R-ornithopter-paradise')
 def _():   # Ornithopter of Paradise: {T}: any colour (summoning sick the turn it enters)
     g = WN(); p = g.enter('Ornithopter of Paradise', sick=True); a = g.avail(); p.sick = False; return a == 0 and g.can_pay('{R}')
+
+# ------------------------------------------------------------------ Winota and her attackers
+def WP(T=7, seat=4):
+    """A Winota game with the v2 pod attached (opponents' boards empty) for combat / hate-piece fixtures."""
+    import pod
+    g = WN(T=T, seat=seat); g.pod = pod.Pod(g)
+    for o in g.pod.opp: o.hand = []; o.lib = []; o.bf.clear(); o.tok = 0; o.sick_tok = 0; o.cmd_on = False; o.tax = 0; o.lands = 0; o.spent = 0; o.tapped_n = 0; o.fly_tok = 0
+    for k in range(3): g.pod.hand[k] = []
+    return g
+def cre(g, n, sick=False): p = g.enter(n, sick=sick); return p
+@fx('WN-C-trigger')
+def _():   # a non-Human attacker triggers Winota: a Human from the top six enters tapped, attacking, indestructible
+    g = WN(lib=['Plains', 'Thalia, Guardian of Thraben', 'Plains']); winota(g); cre(g, 'Memnite'); atk = [p for p in WM().attackers(g)]
+    h = WM().winota_trigger(g, atk); return h and h.name == 'Thalia, Guardian of Thraben' and h.tapped and 'indestructible' in h.tags and h in atk
+@fx('WN-C-no-human')
+def _():   # no Human among the six: nothing enters, the six go to the bottom
+    g = WN(lib=['Plains'] * 6 + ['Thalia, Guardian of Thraben']); winota(g); h = WM().winota_trigger(g, []); return h is None and g.lib[0] == 'Thalia, Guardian of Thraben' and len(g.lib) == 7
+@fx('WN-C-humans-dont-trigger')
+def _():   # Humans attacking do not trigger Winota; Humans put in attacking never 'attack' either (no chain)
+    g = WP(T=7); g.lib = ['Thalia, Guardian of Thraben'] * 12; winota(g); cre(g, 'Memnite'); cre(g, 'Boromir, Warden of the Tower')
+    g.life = [40, 40, 40]; WM().one_combat(g, True); return g.stats['winota_hits'] == 1
+@fx('WN-C-celebrant-declared-only')
+def _():   # Combat Celebrant put in by Winota was never declared: it can't exert (no extra combat); declared, it can
+    g = WP(T=7); g.lib = ['Combat Celebrant'] + ['Plains'] * 12; winota(g); cre(g, 'Memnite'); a = WM().one_combat(g, True)
+    g2 = WP(T=7); g2.lib = ['Plains'] * 12; winota(g2); cre(g2, 'Combat Celebrant'); b = WM().one_combat(g2, True)
+    return a is False and b is True and all(not p.tapped for p in g2.bf if p.name != 'Combat Celebrant')
+@fx('WN-C-raph-two')
+def _():   # Raph & Leo: untap one or two attacking creatures (not all) and one more combat
+    g = WP(T=7); g.lib = ['Plains'] * 20; winota(g); cre(g, 'Raph & Leo, Sibling Rivals'); [cre(g, 'Memnite') for _ in range(3)]
+    ex = WM().one_combat(g, True); untapped = [p for p in g.bf if g.is_cre_perm(p) and not p.tapped]; return ex is True and len(untapped) == 2
+@fx('WN-C-voice-mobilize')
+def _():   # Voice of Victory attacks: two 1/1 Warriors tapped and attacking (no Winota trigger); sacrificed at end of combat
+    g = WP(T=7); g.lib = ['Plains'] * 12; winota(g); cre(g, 'Voice of Victory'); WM().combat(g)
+    return g.stats['winota_hits'] == 0 and not any(p.name == 'Warrior' for p in g.bf) and sum(40 - l for l in g.life) == 4 + 1 + 1 + 1
+@fx('WN-C-myrel')
+def _():   # Myrel attacks: X 1/1 Soldier artifact tokens, X = Soldiers we control (Myrel + Thalia = 2)
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Myrel, Shield of Argive'); cre(g, 'Thalia, Guardian of Thraben', sick=True); WM().one_combat(g, True)
+    return sum(1 for p in g.bf if p.name == 'Soldier') == 2
+@fx('WN-C-pest-battlecry')
+def _():   # Signal Pest attacking: each other attacker +1/+0 (Memnite 1 -> 2); fliers only can block it
+    g = WP(T=7); cre(g, 'Signal Pest'); m = cre(g, 'Memnite'); pw = WM().power(g, [g.bf[0], m]); return pw(m) == 2 and 'flying' in WM().kws(g, g.bf[0])
+@fx('WN-C-blade-angrath')
+def _():   # Blade Historian: double strike for attackers; Angrath's Marauders: damage doubled - a 1/1 deals 4
+    g = WP(T=8); cre(g, 'Blade Historian', sick=True); cre(g, "Angrath's Marauders", sick=True); cre(g, 'Memnite'); g.life = [40, 40, 40]
+    WM().one_combat(g, True); return sorted(g.life) == [36, 40, 40]
+@fx('WN-C-picard')
+def _():   # Captain Picard: other creatures +1/+1; casting a creature spell makes a 1/1 Officer
+    g = WN(); cre(g, 'Captain Jean-Luc Picard'); m = cre(g, 'Memnite'); pw = WM().power(g, [m]); WM().resolve(g, 'Ornithopter')
+    return pw(m) == 2 and any(p.name == 'Officer' for p in g.bf)
+@fx('WN-C-kira')
+def _():   # Kira Nerys: another creature entering gets +1/+1 until end of turn (tokens too)
+    g = WN(); cre(g, 'Kira Nerys, Firebrand'); m = cre(g, 'Memnite'); WM().on_token(g, g.enter('Goblin', token=True, p=1, t=1, tags=('creature',))); return m.tmp == 1
+@fx('WN-C-rabblemaster')
+def _():   # Goblin Rabblemaster: a hasty Goblin each combat; +1/+0 for each other attacking Goblin
+    g = WP(T=7); g.lib = ['Plains'] * 12; r = cre(g, 'Goblin Rabblemaster'); cre(g, 'Legion Loyalist')
+    WM().one_combat(g, True); return any(p.name == 'Goblin' for p in g.bf) and sum(40 - l for l in g.life) == (2 + 2) + 1 + 1
+@fx('WN-C-khan-v2')
+def _():   # Khan enters: 1 damage to each opponent and each of their creatures - Krenko's 1/1 Goblin tokens die
+    g = WP(T=7); k = g.pod.opp[0]; k.tok = 6; cre(g, 'Khan, Despot by Design'); return k.tok == 0 and g.life == [39, 39, 39]
+@fx('WN-C-loyalist-battalion')
+def _():   # Legion Loyalist + two more attackers: trample, first strike, and creature tokens can't block - Krenko's Goblins block nothing
+    g = WP(T=7); g.lib = ['Plains'] * 12; k = g.pod.opp[0]; k.tok = 8; g.life = [10, 40, 40]
+    cre(g, 'Legion Loyalist'); cre(g, 'Memnite'); cre(g, 'Ornithopter of Paradise'); [setattr(p, 'p', 3) for p in g.bf]
+    WM().one_combat(g, True); return k.tok == 8 and g.life[0] < 10
+@fx('WN-C-yuffie-steal')
+def _():   # Yuffie enters: gain control of a noncreature artifact - Krenko's Coat of Arms comes to us
+    g = WP(T=7); k = g.pod.opp[0]; k.bf['Coat of Arms'] = 1; cre(g, 'Yuffie, Materia Hunter'); return k.bf['Coat of Arms'] == 0 and g.on('Coat of Arms')
+@fx('WN-C-matron')
+def _():   # Goblin Matron: search for a Goblin card to hand
+    g = WN(lib=['Plains', 'Goblin Rabblemaster', 'Plains']); cre(g, 'Goblin Matron'); return 'Goblin Rabblemaster' in g.hand
+@fx('WN-C-ranger-tutor')
+def _():   # Ranger-Captain of Eos: a creature with mana value 1 or less to hand
+    g = WN(lib=['Plains', 'Ragavan, Nimble Pilferer', 'Plains']); cre(g, 'Ranger-Captain of Eos'); return 'Ragavan, Nimble Pilferer' in g.hand
+@fx('WN-C-ranger-sac')
+def _():   # on the swing that matters (turn 6+, we are the threat), Ranger-Captain is sacrificed: no noncreature spells - their held instant is not cast
+    g = WP(T=7); g.lib = ['Plains'] * 12; winota(g); cre(g, 'Ranger-Captain of Eos'); [cre(g, 'Memnite') for _ in range(4)]
+    g.pod.hand[2] = ['Swords to Plowshares#Y'] if 'Swords to Plowshares#Y' in __import__('pod').CARDS else []; g.pod.threat = lambda: True
+    WM().one_combat(g, True); return g.stats['ranger_sac'] == 1 and g.on(g.cmd)
+@fx('WN-C-pilgrim')
+def _():   # Pilgrim of the Ages: a basic Plains to hand
+    g = WN(lib=['Plateau', 'Plains']); cre(g, 'Pilgrim of the Ages'); return 'Plains' in g.hand
+@fx('WN-C-haste')
+def _():   # haste on the card (Ragavan only with dash, not used): Gingerbrute, Legion Loyalist, Fili and Kili, Quicksilver, Loyal Apprentice attack the turn they enter
+    g = WN(); ps = [cre(g, n, sick=True) for n in ('Gingerbrute', 'Legion Loyalist', 'Fíli and Kíli, Joyous', 'Quicksilver, Brash Blur', 'Loyal Apprentice')]
+    m = cre(g, 'Memnite', sick=True); return all(not p.sick for p in ps) and m.sick
+@fx('WN-C-zero-power-attacks')
+def _():   # 0-power non-Humans (Kobolds, Ornithopter, Phyrexian Walker) can attack: each is a Winota trigger
+    g = WN(); [cre(g, n) for n in ('Kobolds of Kher Keep', 'Crookshank Kobolds', 'Ornithopter', 'Phyrexian Walker')]; return len(WM().attackers(g)) == 4
+@fx('WN-C-loyal-apprentice')
+def _():   # Loyal Apprentice: a hasty 1/1 flying Thopter each combat only while we control our commander
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Loyal Apprentice'); WM().one_combat(g, True); a = any(p.name == 'Thopter' for p in g.bf)
+    g2 = WP(T=7); g2.lib = ['Plains'] * 12; winota(g2); cre(g2, 'Loyal Apprentice'); WM().one_combat(g2, True); return not a and any(p.name == 'Thopter' for p in g2.bf)
+@fx('WN-C-quicksilver-power')
+def _():   # Quicksilver power-up {4}{R}: +1/+1 counter and double strike, once, with nothing better to cast
+    g = WN(T=8); q = cre(g, 'Quicksilver, Brash Blur'); [land(g, 'Mountain') for _ in range(5)]; WM().main(g); return q.ctr == 1 and 'ds' in q.tags
+@fx('WN-C-phelia')
+def _():   # Phelia attacks: one blocker of the defending opponent is exiled until end step - one fewer chump
+    g = WP(T=7); g.lib = ['Plains'] * 12; k = g.pod.opp[0]; k.tok = 1; g.life = [10, 40, 40]; cre(g, 'Phelia, Exuberant Shepherd'); [setattr(p, 'p', 6) for p in g.bf]
+    WM().one_combat(g, True); return k.tok == 1 and g.life[0] < 10

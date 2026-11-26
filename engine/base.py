@@ -141,6 +141,7 @@ class Base:
                 if w in kind and col not in u['ci']: return False
             if re.search(r'(?<!non)legendary', kind) and 'Legendary' not in t: return False      # "a legendary card"
             if 'snow' in kind and 'Snow' not in t: return False
+            if re.search(r'(?<!non)basic', kind) and 'Basic' not in t: return False                # "a basic Plains card" (Pilgrim of the Ages) - not Plateau
             for k in ('creature', 'artifact', 'equipment', 'enchantment', 'instant', 'sorcery', 'planeswalker'):   # planeswalker: Call the Gatewatch finds nothing in a deck with none
                 if k in kind and k.title() not in t and not ('instant or sorcery' in kind and ('Instant' in t or 'Sorcery' in t)): return False
             m = re.search(r'(power|toughness|mana value) (\d+) or less', cond)
