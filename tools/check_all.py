@@ -2,7 +2,7 @@
 Checks per deck: 100 cards, singleton (basics excepted), commander legality + pairing (Partner, Partner with, Background, Friends forever, Doctor's companion),
 colour identity of every card within the commander(s), Commander legality, Game Changers <= house max, red lines (monarch / initiative), and optionally
 Commander Spellbook combos (2-card infinites = FAIL under house rules)."""
-import sys, os, re, json, glob, urllib.request
+import sys, os, re, json, glob, urllib.request, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import decklist as DL
 ROOT = DL.ROOT; BASICS = {'Plains', 'Island', 'Swamp', 'Mountain', 'Forest', 'Wastes'}
 HOUSE = dict(max_gc=3, red_lines=('monarch', 'initiative'), max_combo_pieces_infinite=2)
@@ -27,7 +27,9 @@ def check(name, U, idx, do_combos):
     items = DL.load(name); probs = []; warn = []
     cmds = [n for q, n, c in items if c]; total = sum(q for q, _, _ in items)
     if total != 100: probs.append(f'{total} cards (need 100)')
-    for q, n, c in items:
+    tot = collections.Counter()
+    for q, n, c in items: tot[U[idx[n.lower()]]['name']] += q          # the same card on two lines counts twice (Winota v9 had two '1 Plateau' lines)
+    for n, q in tot.items():
         if q > 1 and n not in BASICS and 'any number of cards named' not in (U[idx[n.lower()]]['text'] or '').lower(): probs.append(f'not singleton: {q} {n}')
     C = [U[idx[n.lower()]] for n in cmds]
     if not C: probs.append('no commander marked (# Commander section)')
