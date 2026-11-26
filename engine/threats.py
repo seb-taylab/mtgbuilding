@@ -130,7 +130,7 @@ class Opp:
         if not XDMG: return
         g = s.g; al = [j for j in range(3) if j != s.k and g.life[j] > 0]
         if not al: return
-        j = max(al, key=lambda j: g.life[j])
+        j = max(al, key=lambda j: g.life[j]); g.stats['xdmg_' + 'KSY'[s.k]] += n
         g.life[j] = max(1, g.life[j] - n) if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)) else g.life[j] - n
     def atk_us(s):
         """Is this turn's attack pointed at us? Focus mode 0.6 (they still swing at whoever they can kill); otherwise 0.5 once we are the biggest threat, else about our share (1 in 4)."""
@@ -317,7 +317,9 @@ class Sephiroth(Opp):
                         if x1: g.leave(x1[0]); g.stats['yawg_killed'] += 1; s.died(1, own=False)
         if s.on("Bolas's Citadel"): s.draw(1)
         atk = s.creatures() - s.tok
-        if atk >= 2 and s.atk_us(): s.hit_us(atk)                    # small attacks with the fliers / zombies
+        if atk >= 2:                                                  # small attacks with the fliers / zombies - at us or at another player
+            if s.atk_us(): s.hit_us(atk)
+            else: s.hit_others_one(atk)
     def spell(s, c):
         if c == 'Exsanguinate': x = max(0, s.mana() - 2); s.each(x); s.gain(3 * x)
 
@@ -343,6 +345,10 @@ class Yshtola(Opp):
         return cast
     def engines(s):
         if s.on('Bloodchief Ascension') and s.g.T >= 6: s.each(2); s.gain(2)
+        atk = sum(q * (int(card(n)['p'] or 0) if str(card(n)['p'] or '0').isdigit() else 1) for n, q in s.bf.items() if is_cre(n)) + (2 if s.cmd_on else 0)
+        if atk >= 2 and s.g.T >= 4:                                   # Y'shtola's creatures swing too (vigilance: she still holds up answers)
+            if s.atk_us(): s.hit_us(atk)
+            else: s.hit_others_one(atk)
 
 ENGINES = [Krenko, Sephiroth, Yshtola]
 
