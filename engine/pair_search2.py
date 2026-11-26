@@ -94,7 +94,8 @@ for k, v in sorted(P.items(), key=lambda kv: -kv[1]['gain'][0])[:3]:
 # 6. confirm on fresh shuffles
 sets = [(S2[c + ' @ ' + order(c)[0]][0], [c], [order(c)[0]]) for c in top[:3]] + \
        [(v['gain'][0], v['cards'], v['slots']) for v in P.values()] + [(v['gain'][0], v['cards'], v['slots']) for v in T.values()]
-sets = [x for x in sorted(sets, key=lambda x: -x[0]) if x[0] > 0][:6]
+sets = [x for x in sorted(sets, key=lambda x: -x[0]) if x[0] > 0]
+sets = sets[:6] + [x for x in sets[6:] if len(x[1]) == 1][:1]          # the best single is always confirmed: a bundle has to beat it on the same fresh games
 CF = st.setdefault('confirm', {})
 for _, cs, ss in sets:
     k = ' + '.join(cs)
