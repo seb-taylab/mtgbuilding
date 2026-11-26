@@ -1,0 +1,60 @@
+weakest slots: ['Ornithopter of Paradise', 'Soulless Jailer', "Alseid of Life's Bounty", 'Professional Face-Breaker', 'Selfless Spirit', 'Raph & Leo, Sibling Rivals', 'Linvala, Keeper of Silence', 'Thalia, Guardian of Thraben', 'Mox Opal', 'Cathar Commando', 'Yuffie, Materia Hunter', 'Blade Historian']
+SINGLE Aurelia, the Warleader               slot1 [-0.17, -1.28, 0.94]  slot2 [0.37, -0.17, 0.9]
+SINGLE Port Razer                           slot1 [-0.2, -1.35, 0.95]  slot2 [0.1, -0.35, 0.55]
+SINGLE Odric, Lunarch Marshal               slot1 [-2.3, -4.52, -0.08]  slot2 [-0.13, -0.85, 0.58]
+SINGLE Théoden, King of Rohan               slot1 [-0.57, -1.65, 0.51]  slot2 [-0.3, -0.99, 0.39]
+SINGLE Reinforcements                       slot1 [-2.3, -4.43, -0.17]  slot2 [-0.53, -1.15, 0.08]
+SINGLE Elixir of Immortality                slot1 [-0.8, -1.89, 0.29]  slot2 [-0.8, -1.58, -0.02]
+SINGLE Smothering Tithe                     slot1 [-2.5, -4.66, -0.34]  slot2 [-0.37, -0.97, 0.24]
+SINGLE Drannith Magistrate                  slot1 [-0.43, -1.61, 0.75]  slot2 [-0.07, -0.58, 0.45]
+SINGLE Solitude                             slot1 [-2.5, -4.82, -0.18]  slot2 [-0.07, -0.67, 0.54]
+SINGLE Grand Abolisher                      slot1 [-2.2, -4.29, -0.11]  slot2 [-0.13, -0.71, 0.44]
+SINGLE Imperial Recruiter                   slot1 [-0.87, -1.97, 0.24]  slot2 [-0.53, -1.21, 0.15]
+SINGLE Recruiter of the Guard               slot1 [-0.27, -1.34, 0.81]  slot2 [-0.1, -0.84, 0.64]
+SINGLE Bomat Courier                        slot1 [0.1, -1.06, 1.26]  slot2 [0.4, -0.24, 1.04]
+SINGLE Great Train Heist                    slot1 [-0.47, -1.54, 0.6]  slot2 [-0.2, -0.81, 0.41]
+SINGLE Krenko, Tin Street Kingpin           slot1 [0.6, -0.45, 1.65]  slot2 [0.33, -0.23, 0.9]
+SINGLE Stadium Headliner                    slot1 [-0.23, -1.3, 0.83]  slot2 [0.33, -0.29, 0.96]
+SINGLE Goblin Champion                      slot1 [0.47, -0.6, 1.53]  slot2 [0.5, -0.1, 1.1]
+SINGLE Scourge of the Throne                slot1 [-0.53, -1.65, 0.59]  slot2 [-0.03, -0.52, 0.45]
+PAIR Krenko, Tin Street Kingpin + Goblin Champion                 gain [-0.3, -1.43, 0.83]  synergy -1.40
+PAIR Krenko, Tin Street Kingpin + Bomat Courier                   gain [0.0, -1.25, 1.25]  synergy -1.00
+PAIR Krenko, Tin Street Kingpin + Aurelia, the Warleader          gain [-0.1, -1.25, 1.05]  synergy -1.07
+PAIR Krenko, Tin Street Kingpin + Stadium Headliner               gain [-0.17, -1.27, 0.94]  synergy -1.10
+PAIR Krenko, Tin Street Kingpin + Port Razer                      gain [-0.37, -1.58, 0.84]  synergy -1.07
+PAIR Krenko, Tin Street Kingpin + Scourge of the Throne           gain [-0.33, -1.51, 0.84]  synergy -0.90
+PAIR Goblin Champion + Bomat Courier                              gain [0.37, -0.92, 1.65]  synergy -0.50
+PAIR Goblin Champion + Aurelia, the Warleader                     gain [0.3, -0.86, 1.46]  synergy -0.54
+PAIR Goblin Champion + Stadium Headliner                          gain [0.17, -0.96, 1.3]  synergy -0.63
+PAIR Goblin Champion + Port Razer                                 gain [0.03, -1.19, 1.25]  synergy -0.54
+PAIR Goblin Champion + Scourge of the Throne                      gain [0.07, -1.12, 1.25]  synergy -0.37
+PAIR Bomat Courier + Aurelia, the Warleader                       gain [0.43, -0.77, 1.63]  synergy -0.04
+PAIR Bomat Courier + Stadium Headliner                            gain [0.17, -1.03, 1.36]  synergy -0.26
+PAIR Bomat Courier + Port Razer                                   gain [0.07, -1.21, 1.34]  synergy -0.13
+PAIR Bomat Courier + Scourge of the Throne                        gain [0.1, -1.15, 1.35]  synergy +0.03
+PAIR Aurelia, the Warleader + Stadium Headliner                   gain [-0.5, -1.61, 0.61]  synergy -0.66
+PAIR Aurelia, the Warleader + Port Razer                          gain [-0.77, -1.99, 0.45]  synergy -0.94
+PAIR Aurelia, the Warleader + Scourge of the Throne               gain [-0.73, -1.92, 0.45]  synergy -0.57
+PAIR Stadium Headliner + Port Razer                               gain [-0.6, -1.8, 0.6]  synergy -0.73
+PAIR Stadium Headliner + Scourge of the Throne                    gain [-0.57, -1.74, 0.6]  synergy -0.37
+PAIR Port Razer + Scourge of the Throne                           gain [-0.67, -1.85, 0.52]  synergy -0.44
+TRIPLE Aurelia, the Warleader + Bomat Courier + Krenko, Tin Street Kingpin    gain [0.77, -0.6, 2.13] (pair 0.43)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Goblin Champion               gain [0.7, -0.57, 1.97] (pair 0.43)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Stadium Headliner             gain [0.7, -0.54, 1.94] (pair 0.43)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Port Razer                    gain [0.27, -1.09, 1.62] (pair 0.43)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Scourge of the Throne         gain [0.03, -1.32, 1.39] (pair 0.43)
+TRIPLE Bomat Courier + Goblin Champion + Krenko, Tin Street Kingpin           gain [1.13, -0.23, 2.49] (pair 0.37)
+TRIPLE Bomat Courier + Goblin Champion + Stadium Headliner                    gain [0.6, -0.67, 1.87] (pair 0.37)
+TRIPLE Bomat Courier + Goblin Champion + Port Razer                           gain [0.57, -0.79, 1.92] (pair 0.37)
+TRIPLE Bomat Courier + Goblin Champion + Scourge of the Throne                gain [0.4, -0.95, 1.75] (pair 0.37)
+TRIPLE Aurelia, the Warleader + Goblin Champion + Krenko, Tin Street Kingpin  gain [0.77, -0.56, 2.09] (pair 0.3)
+TRIPLE Aurelia, the Warleader + Goblin Champion + Stadium Headliner           gain [0.37, -0.85, 1.58] (pair 0.3)
+TRIPLE Aurelia, the Warleader + Goblin Champion + Port Razer                  gain [0.2, -1.12, 1.52] (pair 0.3)
+TRIPLE Aurelia, the Warleader + Goblin Champion + Scourge of the Throne       gain [0.03, -1.28, 1.35] (pair 0.3)
+CONFIRM Goblin Champion + Bomat Courier + Krenko, Tin Street Kingpin           fresh [0.88, -0.1, 1.86]
+CONFIRM Bomat Courier + Aurelia, the Warleader + Krenko, Tin Street Kingpin    fresh [1.12, 0.17, 2.06]
+CONFIRM Goblin Champion + Aurelia, the Warleader + Krenko, Tin Street Kingpin  fresh [0.87, -0.06, 1.79]
+CONFIRM Bomat Courier + Aurelia, the Warleader + Goblin Champion               fresh [0.48, -0.41, 1.38]
+CONFIRM Bomat Courier + Aurelia, the Warleader + Stadium Headliner             fresh [0.22, -0.63, 1.06]
+CONFIRM Krenko, Tin Street Kingpin                                             fresh [0.17, -0.5, 0.84]
+BEST Bomat Courier + Aurelia, the Warleader + Krenko, Tin Street Kingpin - cuts ['Ornithopter of Paradise', 'Soulless Jailer', "Alseid of Life's Bounty"] fresh gain [1.12, 0.17, 2.06] | written to ../decks/winota_v12_pair
