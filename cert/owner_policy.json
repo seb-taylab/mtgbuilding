@@ -5,5 +5,6 @@
  ],
  "decided": "2026-11-25 20:29 SGT - owner: 'Lets deploy the model to optimize the wakanda deck first' (accepts the 7 listed opponent-model limits for Wakanda runs; results labelled)",
  "t6_boundary": "owner (26 Nov): nobody may be eliminated until every player has had their turn 6 - the last seat may kill on its own turn 6, earlier seats wait (modelled by seat, core.early)",
- "infinite_combos": "owner (26 Nov 17:16 SGT): 3+ card infinite combos allowed, all decks, as long as honest Bracket 3. 2-card infinites stay banned (check_all max_combo_pieces_infinite=2). The kill must still be definite and respect the turn-6 boundary; the commander counts as a piece."
+ "infinite_combos": "owner (26 Nov 17:16 SGT): 3+ card infinite combos allowed, all decks, as long as honest Bracket 3. 2-card infinites stay banned (check_all max_combo_pieces_infinite=2). The kill must still be definite and respect the turn-6 boundary; the commander counts as a piece.",
+ "two_card_combos": "owner (26 Nov 17:44 SGT): 2-card combos are fine if they fit Bracket 3 expectations and are not 2-card infinites (e.g. finite damage multipliers). check_all fails only Spellbook combos with <=2 pieces that produce an infinite."
 }
