@@ -5190,5 +5190,756 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eldrazi Displacer": {
+  "oracle_hash": "ff14fb65a3b091dc",
+  "clauses": [
+   {
+    "text": "Devoid",
+    "status": "INAPPLICABLE",
+    "note": "Devoid: colourless - only colour identity (checked by check_all) and protection-from-colour matter; no opponent card keys off it"
+   },
+   {
+    "text": "{2}{C}: Exile another target creature, then return it to the battlefield tapped under its owner's control.",
+    "status": "HANDLED",
+    "where": "combo.LINES: the 3-mana blink of every line (T'Challa / Battlesphere / Predator); the pilot never blinks outside a line (it would drop T'Challa's counters and Equipment)",
+    "fixtures": [
+     "CB-kci-live-kills",
+     "CB-battlesphere-line",
+     "CB-spawn-lines",
+     "CB-start-mana"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo blinker"
+   ],
+   "pilot": "cast when it advances a line (88); tutored first when a line is one short",
+   "fixtures": [
+    "CB-priority-piece",
+    "CB-tutor-missing-creature"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Emiel the Blessed": {
+  "oracle_hash": "0cc86d0e1adc736f",
+  "clauses": [
+   {
+    "text": "{3}: Exile another target creature you control, then return it to the battlefield under its owner's control.",
+    "status": "HANDLED",
+    "where": "combo.LINES: {3} blink - same lines as Eldrazi Displacer",
+    "fixtures": [
+     "CB-kci-emiel-blinker",
+     "CB-battlesphere-line"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever another creature you control enters, you may pay {G/W}. If you do, put a +1/+1 counter on it. If it's a Unicorn, put two +1/+1 counters on it instead.",
+    "status": "INAPPLICABLE",
+    "where": "sim_wakanda.on_enter: pays {G/W} for a +1/+1 counter on T'Challa / the carrier (pilot: not on other creatures)",
+    "fixtures": [
+     "CP-emiel-counter",
+     "CP-emiel-no-mana"
+    ],
+    "note": "HANDLED: sim_wakanda.on_enter: pays {G/W} for a +1/+1 counter on T'Challa / the carrier (pilot: not on other creatures) | INAPPLICABLE: Unicorn bonus: no other Unicorn in any list",
+    "parts": [
+     {
+      "status": "HANDLED",
+      "where": "sim_wakanda.on_enter: pays {G/W} for a +1/+1 counter on T'Challa / the carrier (pilot: not on other creatures)",
+      "fixtures": [
+       "CP-emiel-counter",
+       "CP-emiel-no-mana"
+      ],
+      "note": ""
+     },
+     {
+      "status": "INAPPLICABLE",
+      "note": "Unicorn bonus: no other Unicorn in any list"
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo blinker",
+    "counters"
+   ],
+   "pilot": "cast when it advances a line",
+   "fixtures": [
+    "CB-kci-emiel-blinker"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Krark-Clan Ironworks": {
+  "oracle_hash": "38cc4c6d125ff787",
+  "clauses": [
+   {
+    "text": "Sacrifice an artifact: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "combo.LINES: sacrifices the Vibranium / Myr for {C}{C} each inside a line; pilot never sacrifices Vibranium outside one (it is permanent mana)",
+    "fixtures": [
+     "CB-kci-live-kills",
+     "CB-kci-needs-doubler"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo mana outlet"
+   ],
+   "pilot": "cast when it advances a line; tutored by Enlightened Tutor / Forgemaster when missing",
+   "fixtures": [
+    "CB-target-noncreature-piece"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ashnod's Altar": {
+  "oracle_hash": "64ccfaf21827b7b1",
+  "clauses": [
+   {
+    "text": "Sacrifice a creature: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "combo.LINES: sacrifices Myr / Spawn for {C}{C} each inside a line; unused outside one",
+    "fixtures": [
+     "CB-battlesphere-line",
+     "CB-spawn-lines"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo mana outlet"
+   ],
+   "pilot": "cast when it advances a line",
+   "fixtures": [
+    "CB-battlesphere-line"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Roaming Throne": {
+  "oracle_hash": "e055e0720490de25",
+  "clauses": [
+   {
+    "text": "Ward {2}",
+    "status": "MODEL_LIMIT",
+    "note": "ward {2} is not charged to the table: removal at it is modelled as cheaper than it is (conservative against the combo)",
+    "where": "",
+    "fixtures": []
+   },
+   {
+    "text": "As this creature enters, choose a creature type.",
+    "status": "HANDLED",
+    "where": "pilot always names Human (T'Challa, Puresteel Paladin, Cloud are the Humans)",
+    "fixtures": [
+     "CP-throne-not-self"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This creature is the chosen type in addition to its other types.",
+    "status": "INAPPLICABLE",
+    "note": "being a Human too: no card in the list counts Humans"
+   },
+   {
+    "text": "If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.throne: T'Challa's ETB / attack Vibranium, his cast counters, Puresteel's draw, a Human's ETB tutor (Cloud) trigger twice; the doubled ETB makes the T'Challa line infinite",
+    "fixtures": [
+     "CP-throne-tchalla-etb",
+     "CP-throne-counters",
+     "CP-throne-not-self",
+     "CB-kci-live-kills"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "trigger doubler",
+    "combo piece"
+   ],
+   "pilot": "cast early (value alone); 88 when it advances a line",
+   "fixtures": [
+    "CB-priority-piece"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Anointed Procession": {
+  "oracle_hash": "699c9dce5bdba1cd",
+  "clauses": [
+   {
+    "text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.vib / core.make / Battlesphere and Predator ETBs: twice the tokens; Urza's Saga Constructs and Germs not doubled (understates it)",
+    "fixtures": [
+     "CP-procession-vib",
+     "CP-procession-make",
+     "CP-battlesphere-etb",
+     "CB-kci-procession-doubler",
+     "CB-spawn-lines"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "token doubler",
+    "combo piece"
+   ],
+   "pilot": "cast when it advances a line, else as a normal enchantment",
+   "fixtures": [
+    "CB-kci-procession-doubler"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Myr Battlesphere": {
+  "oracle_hash": "e5ab641d3cf4e132",
+  "clauses": [
+   {
+    "text": "When this creature enters, create four 1/1 colorless Myr artifact creature tokens.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: four 1/1 Myr artifact creature tokens (artifact-enter triggers fire for each)",
+    "fixtures": [
+     "CP-battlesphere-etb"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.attack_triggers: taps the untapped non-attacking Myr: +X/+0 and X damage to the defending player (held back before the floor like any damage)",
+    "fixtures": [
+     "CP-battlesphere-attack"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "threat",
+    "combo piece (no commander needed)"
+   ],
+   "pilot": "cast at 7 mana (Vibranium pays: artifact) - T'Challa gets +2 counters",
+   "fixtures": [
+    "CP-throne-counters",
+    "CB-battlesphere-line"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kozilek's Predator": {
+  "oracle_hash": "22bb81c513fd868c",
+  "clauses": [
+   {
+    "text": "When this creature enters, create two 0/1 colorless Eldrazi Spawn creature tokens. They have \"Sacrifice this token: Add {C}.\"",
+    "status": "HANDLED",
+    "where": "sim_wakanda.on_enter: two 0/1 Spawn tokens; their sacrifice mana is used only inside a line (outside: kept as blockers)",
+    "fixtures": [
+     "CP-predator-etb",
+     "CB-spawn-lines"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo piece",
+    "blockers"
+   ],
+   "pilot": "cast when it advances a line",
+   "fixtures": [
+    "CB-spawn-lines"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Walking Ballista": {
+  "oracle_hash": "bce28bd529905597",
+  "clauses": [
+   {
+    "text": "This creature enters with X +1/+1 counters on it.",
+    "status": "HANDLED",
+    "where": "never cast for a small X (HOLD): cast inside a line with the infinite colourless mana",
+    "fixtures": [
+     "CP-ballista-held",
+     "CB-kci-live-kills"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{4}: Put a +1/+1 counter on this creature.",
+    "status": "HANDLED",
+    "where": "combo.go: the infinite mana buys infinite counters",
+    "fixtures": [
+     "CB-kci-live-kills",
+     "CB-ballista-on-battlefield"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Remove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+    "status": "HANDLED",
+    "where": "combo.go: every counter pings - every opponent dies (a definite kill)",
+    "fixtures": [
+     "CB-kci-live-kills",
+     "CB-kill-in-game"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo kill outlet"
+   ],
+   "pilot": "held in hand; tutored to hand once a line is close; can be countered when cast (activations cannot)",
+   "fixtures": [
+    "CB-tutor-outlet",
+    "CB-outlet-countered"
+   ]
+  },
+  "interactions": [
+   {
+    "with": "turn-6 rule: waits, then kills",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-waits-before-floor",
+     "CB-seat-turn6"
+    ]
+   },
+   {
+    "with": "instant removal in response breaks a single-copy piece",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-respond-breaks",
+     "CB-respond-doubled-slot"
+    ]
+   },
+   {
+    "with": "our lock (Grand Abolisher) stops the response",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-lock-stops-response"
+    ]
+   },
+   {
+    "with": "table targets the pieces once the line is near",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-target-noncreature-piece",
+     "CB-target-creature-piece",
+     "CB-no-target-when-far"
+    ]
+   },
+   {
+    "with": "edict spares combo creatures",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-edict-spares-piece"
+    ]
+   },
+   {
+    "with": "no 2-card line exists in the model",
+    "status": "HANDLED",
+    "fixtures": [
+     "CB-no-two-card-line"
+    ]
+   }
+  ],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

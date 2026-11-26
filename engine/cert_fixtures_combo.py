@@ -1,0 +1,168 @@
+"""Certification fixtures: the infinite-combo model (combo.py) and the Wakanda combo pieces.
+Expected outcomes are written from the Oracle text and the owner's rules (3+ card infinites allowed, kill only once the turn-6 rule allows it)."""
+import random
+import core, combo
+from core import card
+from cert_fixtures import fx, W, M, land, perm, tchalla, PG
+
+def lands(g, n, name='Wastes'):
+    for _ in range(n): land(g, name)
+def kci_board(T=8, seat=4, doubler='Roaming Throne', ballista='hand', blinker='Eldrazi Displacer', mana=3):
+    g = W(T=T); g.seat = seat; tchalla(g); perm(g, blinker); perm(g, 'Krark-Clan Ironworks')
+    if doubler: perm(g, doubler)
+    lands(g, mana)
+    if ballista == 'hand': g.hand.append('Walking Ballista')
+    elif ballista == 'bf': perm(g, 'Walking Ballista')
+    return g
+def table_dead(g): return all(l <= 0 for l in g.life)
+
+# ------------------------------------------------------------------ lines
+@fx('CB-kci-live-kills')
+def _():   # T'Challa + Displacer + Ironworks + a doubler, 3 mana, Ballista in hand, turn 8: infinite mana -> Ballista kills every opponent
+    g = kci_board(); r = combo.go(g); return r and table_dead(g) and g.stats['combo_kill_tchalla_kci'] == 1 and g.on('Walking Ballista')
+@fx('CB-kci-needs-doubler')
+def _():   # one Vibranium per blink = 2 mana from Ironworks, the blink costs 3: not infinite
+    g = kci_board(doubler=None); return not combo.go(g) and not table_dead(g)
+@fx('CB-kci-procession-doubler')
+def _():   # Anointed Procession: two Vibranium per blink = 4 mana: infinite
+    g = kci_board(doubler='Anointed Procession'); return combo.go(g) and table_dead(g)
+@fx('CB-kci-emiel-blinker')
+def _():   # Emiel's {3} blink works the same as Displacer's
+    g = kci_board(blinker='Emiel the Blessed'); return combo.go(g) and table_dead(g)
+@fx('CB-waits-before-floor')
+def _():   # turn 5: every piece live but no elimination allowed - the pilot waits (nothing dies, the wait is recorded)
+    g = kci_board(T=5); return not combo.go(g) and not any(l <= 0 for l in g.life) and g.stats['combo_waiting'] == 1
+@fx('CB-seat-turn6')
+def _():   # turn 6: the last seat may kill, an earlier seat waits (owner's turn-6 rule)
+    a = kci_board(T=6, seat=4); b = kci_board(T=6, seat=2); return combo.go(a) and table_dead(a) and not combo.go(b) and not table_dead(b)
+@fx('CB-no-outlet')
+def _():   # infinite mana but no Walking Ballista anywhere reachable: no kill
+    g = kci_board(ballista=None); return not combo.go(g) and not table_dead(g) and g.stats['combo_assembled_no_outlet'] == 1
+@fx('CB-ballista-on-battlefield')
+def _():   # Ballista already out: its ability can't be countered - kill
+    g = kci_board(ballista='bf'); return combo.go(g) and table_dead(g)
+@fx('CB-start-mana')
+def _():   # the first blink needs 3 mana; 2 lands only: not yet. Untapped Vibranium pays an activated ability: then it goes
+    g = kci_board(mana=2)
+    a = combo.go(g)
+    p = g.enter('Vibranium', token=True, sick=False, tags=('artifact', 'src', 'vib', 'indestructible')); p.tapped = False
+    return not a and combo.go(g) and table_dead(g)
+@fx('CB-battlesphere-line')
+def _():   # Myr Battlesphere + Emiel + Ashnod's Altar (no commander): 4 Myr = 8 mana per 3-mana blink
+    g = W(T=8); g.seat = 4; perm(g, 'Myr Battlesphere'); perm(g, 'Emiel the Blessed'); perm(g, "Ashnod's Altar"); lands(g, 3); g.hand.append('Walking Ballista')
+    return combo.go(g) and table_dead(g) and g.stats['combo_kill_battlesphere'] == 1
+@fx('CB-battlesphere-no-outlet-sac')
+def _():   # Battlesphere + blinker without a sacrifice outlet: the Myr are not mana - no loop
+    g = W(T=8); g.seat = 4; perm(g, 'Myr Battlesphere'); perm(g, 'Emiel the Blessed'); lands(g, 3); g.hand.append('Walking Ballista'); return not combo.go(g)
+@fx('CB-spawn-lines')
+def _():   # Kozilek's Predator + Displacer + Ashnod's Altar (2 Spawn x 2 mana) or + Procession (4 Spawn x 1): infinite; alone: 2 mana per 3 - no
+    a = W(T=8); a.seat = 4; perm(a, "Kozilek's Predator"); perm(a, 'Eldrazi Displacer'); perm(a, "Ashnod's Altar"); lands(a, 3); a.hand.append('Walking Ballista')
+    b = W(T=8); b.seat = 4; perm(b, "Kozilek's Predator"); perm(b, 'Eldrazi Displacer'); perm(b, 'Anointed Procession'); lands(b, 3); b.hand.append('Walking Ballista')
+    c = W(T=8); c.seat = 4; perm(c, "Kozilek's Predator"); perm(c, 'Eldrazi Displacer'); lands(c, 3); c.hand.append('Walking Ballista')
+    return combo.go(a) and combo.go(b) and not combo.go(c)
+@fx('CB-no-two-card-line')
+def _():   # every modelled line needs at least 3 cards (the commander counts as one) - the owner's 2-card ban
+    return all(len(slots) >= 3 for _, slots in combo.LINES)
+
+# ------------------------------------------------------------------ the table's interaction
+def kci_pod(hands, T=8, extra=()):
+    g = PG(T=T, arch=True, hands=hands); g.seat = 4; tchalla(g); perm(g, 'Eldrazi Displacer'); perm(g, 'Krark-Clan Ironworks'); perm(g, 'Roaming Throne'); lands(g, 3)
+    for e in extra: perm(g, e)
+    g.hand.append('Walking Ballista'); return g
+@fx('CB-respond-breaks')
+def _():   # instant removal in response to the first blink kills the single blinker: the loop stops, nobody dies (arch: they always watch; some seeds tap out)
+    hit = 0
+    for sd in range(12):
+        g = kci_pod([[], [], ['Swords to Plowshares']]); g.pod.rng = random.Random(sd); g.rng = random.Random(sd)
+        r = combo.go(g)
+        if not r and (not g.on('Eldrazi Displacer') or not g.on(g.cmd)) and not table_dead(g): hit += 1
+        elif not (r and table_dead(g)): return False
+    return hit >= 1
+@fx('CB-lock-stops-response')
+def _():   # Grand Abolisher: opponents can't cast spells on our turn - no response, the line kills
+    g = kci_pod([[], [], ['Swords to Plowshares']], extra=('Grand Abolisher',)); return combo.go(g) and table_dead(g)
+@fx('CB-respond-doubled-slot')
+def _():   # two blinkers out: removal on one does not break the loop (the table can only stop single-copy pieces) - Swords goes at T'Challa instead
+    g = kci_pod([[], [], []], extra=('Emiel the Blessed',)); single = [p.name for p in g.bf if p.name in ('Eldrazi Displacer', 'Emiel the Blessed')]
+    return combo.target(g, 'creature') is not None and combo.target(g, 'creature').name == g.cmd and len(single) == 2
+@fx('CB-outlet-countered')
+def _():   # Ballista cast from hand can meet a held counterspell (a non-key spell is countered only through force=True)
+    cnt = 0; plain = 0
+    for sd in range(20):
+        g = PG(T=8, arch=True, hands=[[], [], ['Counterspell']]); g.pod.rng = random.Random(sd)
+        cnt += bool(g.pod.counters('Walking Ballista', force=True))
+        g2 = PG(T=8, arch=True, hands=[[], [], ['Counterspell']]); g2.pod.rng = random.Random(sd); plain += bool(g2.pod.counters('Walking Ballista'))
+    return cnt >= 1 and plain == 0
+@fx('CB-target-noncreature-piece')
+def _():   # one card short (no blinker yet) with Ballista in hand: the table's artifact answer goes at the single Ironworks
+    g = PG(T=8, arch=True); g.seat = 4; tchalla(g); k = perm(g, 'Krark-Clan Ironworks'); perm(g, 'Roaming Throne'); g.hand.append('Walking Ballista'); g.lib = ['Eldrazi Displacer']
+    t = g.pod.best_noncreature(); return t is not None and t.name == 'Krark-Clan Ironworks'
+@fx('CB-target-creature-piece')
+def _():   # live but waiting (turn 5): targeted creature removal goes at a creature piece, not only at T'Challa
+    g = PG(T=5, arch=True); g.seat = 4; tchalla(g); perm(g, 'Eldrazi Displacer'); perm(g, 'Krark-Clan Ironworks'); perm(g, 'Anointed Procession'); lands(g, 3); g.hand.append('Walking Ballista')
+    t = combo.target(g, 'creature'); return t is not None and t.name in ('Eldrazi Displacer', g.cmd)
+@fx('CB-no-target-when-far')
+def _():   # two cards short: no special targeting
+    g = PG(T=8, arch=True); tchalla(g); perm(g, 'Krark-Clan Ironworks'); g.lib = ['Eldrazi Displacer', 'Roaming Throne', 'Walking Ballista']
+    return combo.target(g, 'noncreature') is None and combo.target(g, 'creature') is None
+@fx('CB-edict-spares-piece')
+def _():   # an edict: we sacrifice a plain token before a combo creature
+    g = PG(T=8, arch=True); tchalla(g); perm(g, 'Eldrazi Displacer'); g.make((1, 1, ('Soldier',))); g.pod.edict(1)
+    return g.on('Eldrazi Displacer') and g.on(g.cmd) and not any(p.token and 'Soldier' in p.tags for p in g.bf)
+
+# ------------------------------------------------------------------ pilot
+@fx('CB-tutor-missing-creature')
+def _():   # a creature tutor fetches the missing blinker of a line that is one short
+    g = W(T=6); tchalla(g); perm(g, 'Krark-Clan Ironworks'); perm(g, 'Roaming Throne'); g.hand.append('Walking Ballista')
+    g.lib = ['Stoneforge Mystic', 'Eldrazi Displacer', 'Puresteel Paladin']; return M().cre_pick(g) == 'Eldrazi Displacer'
+@fx('CB-tutor-outlet')
+def _():   # line assembled but no Ballista: a tutor to hand takes the Ballista
+    g = W(T=6); tchalla(g); perm(g, 'Krark-Clan Ironworks'); perm(g, 'Roaming Throne'); perm(g, 'Eldrazi Displacer')
+    g.lib = ['Stoneforge Mystic', 'Walking Ballista']; return M().cre_pick(g) == 'Walking Ballista' and M().cre_pick(g, 2) != 'Walking Ballista'
+@fx('CB-priority-piece')
+def _():   # a piece that brings a line to one short is cast first (88); the Ballista is held for the kill
+    g = W(T=6, hand=['Roaming Throne', 'Walking Ballista']); tchalla(g); perm(g, 'Krark-Clan Ironworks'); g.lib = ['Eldrazi Displacer']
+    return M().priority(g, 'Roaming Throne') == 88 and M().priority(g, 'Walking Ballista') is None
+@fx('CB-kill-in-game')
+def _():   # end to end: a game where the line is on the table at turn 8 ends that turn with the table dead
+    g = kci_board(T=7); g.lib = ['Wastes'] * 30; g.maxT = 8
+    t = g.run(); return t == 8 and g.stats['combo_kill'] == 1
+
+# ------------------------------------------------------------------ the pieces' other clauses
+@fx('CP-throne-tchalla-etb')
+def _():   # Roaming Throne (Human): T'Challa's ETB triggers twice - two Vibranium
+    g = W(); perm(g, 'Roaming Throne'); tchalla(g); return sum(1 for p in g.bf if 'vib' in p.tags) == 2
+@fx('CP-throne-counters')
+def _():   # T'Challa's cast trigger (artifact mv>=4) twice: four +1/+1 counters
+    g = W(T=8); perm(g, 'Roaming Throne'); t = tchalla(g); lands(g, 8, 'Wastes'); g.hand = ['Myr Battlesphere']; M().main(g)
+    return g.on('Myr Battlesphere') and t.ctr == 4
+@fx('CP-throne-not-self')
+def _():   # only another creature of the type: Throne's own abilities are not doubled; a non-Human's trigger is not doubled
+    g = W(); perm(g, 'Roaming Throne'); return M().throne(g, 'Roaming Throne') == 1 and M().throne(g, 'Stoneforge Mystic') == 1 and M().throne(g, 'Puresteel Paladin') == 2
+@fx('CP-procession-vib')
+def _():   # Anointed Procession: T'Challa makes two Vibranium
+    g = W(); perm(g, 'Anointed Procession'); tchalla(g); return sum(1 for p in g.bf if 'vib' in p.tags) == 2
+@fx('CP-procession-make')
+def _():   # any token effect doubles (a Treasure -> two)
+    g = W(); perm(g, 'Anointed Procession'); g.make('treasure', 1); return sum(1 for p in g.bf if 'treasure' in p.tags) == 2
+@fx('CP-battlesphere-etb')
+def _():   # four 1/1 Myr artifact creatures (eight with Procession)
+    a = W(); perm(a, 'Myr Battlesphere'); b = W(); perm(b, 'Anointed Procession'); perm(b, 'Myr Battlesphere')
+    my = lambda g: [p for p in g.bf if 'myr' in p.tags]
+    return len(my(a)) == 4 and all('artifact' in p.tags and p.p == 1 for p in my(a)) and len(my(b)) == 8 and M().n_art(a) >= 5
+@fx('CP-battlesphere-attack')
+def _():   # attacking: tap the untapped Myr (4): +4/+0 and 4 damage to the defending player
+    g = W(T=8); g.seat = 4; bs = perm(g, 'Myr Battlesphere'); M().attack_triggers(g, [bs], bs)
+    return sum(40 - l for l in g.life) == 4 and bs.tmp == 4 and all(p.tapped for p in g.bf if 'myr' in p.tags)
+@fx('CP-predator-etb')
+def _():   # two 0/1 Eldrazi Spawn
+    g = W(); perm(g, "Kozilek's Predator"); s = [p for p in g.bf if 'spawn' in p.tags]; return len(s) == 2 and all(p.p == 0 and p.t == 1 for p in s)
+@fx('CP-emiel-counter')
+def _():   # another creature enters (T'Challa): pay {G/W}, +1/+1 counter
+    g = W(); perm(g, 'Emiel the Blessed'); land(g, 'Forest'); t = tchalla(g); return t.ctr == 1 and all(p.tapped for p in g.bf if p.name == 'Forest')
+@fx('CP-emiel-no-mana')
+def _():   # no {G}/{W} spare: no counter
+    g = W(); perm(g, 'Emiel the Blessed'); t = tchalla(g); return t.ctr == 0
+@fx('CP-ballista-held')
+def _():   # Ballista is never cast for a small X: kept as the combo's outlet
+    g = W(T=8); lands(g, 8, 'Wastes'); g.hand = ['Walking Ballista']; M().main(g); return 'Walking Ballista' in g.hand

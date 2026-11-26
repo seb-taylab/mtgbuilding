@@ -315,6 +315,7 @@ class Game:
     def sacrifice(s, perm):
         s.leave(perm); s.mod.on_sac(s, perm)
     def make(s, kind, n=1):
+        if s.on('Anointed Procession'): n *= 2                          # twice that many tokens
         for _ in range(n):
             if kind in ('treasure', 'clue', 'food'):
                 s.enter(kind.title(), token=True, sick=False, tags=('artifact', kind))
@@ -522,6 +523,7 @@ class Game:
             if hasattr(s.mod, 'draw_step_extra'): s.mod.draw_step_extra(s)
             if s.pod and s.pod.v2: s.pod.our_main()
             s.mod.main(s)
+            if getattr(s.mod, 'COMBOS', False): __import__('combo').go(s)
             if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
             if s.dead(): return s.T
             before = [l for l in s.life]
@@ -532,6 +534,7 @@ class Game:
                     s.stop_used += 1; s.life = before; s.stats['lethal_stopped'] += 1
                 else: return s.T
             s.mod.main(s, second=True)
+            if getattr(s.mod, 'COMBOS', False) and __import__('combo').go(s): return s.T
             s.mod.end_step(s)
             s.bf = [p for p in s.bf if 'temp' not in p.tags]      # mana that lasts only this turn (Howlsquad's max speed)
             s.generic_end_step()

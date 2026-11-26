@@ -10,6 +10,7 @@ def fx(i):
     return d
 def run_all():
     import cert_fixtures_winota                       # registers the Winota fixtures
+    import cert_fixtures_combo                        # the infinite-combo model and the Wakanda combo pieces
     out = {}
     for i, f in REG.items():
         try: r = f(); out[i] = (bool(r), '' if r else 'expected result not met')

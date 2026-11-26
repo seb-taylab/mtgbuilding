@@ -11,6 +11,7 @@ import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
 from core import card
+import combo
 from base import Base, WORD
 
 CMDR = "T'Challa, the Black Panther"
@@ -53,7 +54,8 @@ def is_art(c): return 'Artifact' in card(c)['type']
 class Wakanda(Base):
     PERM_POWER = True              # power(g, p) is per permanent here
     POD_READY = True
-    HOLD = {"Akroma's Will", "Orim's Chant"}
+    HOLD = {"Akroma's Will", "Orim's Chant", 'Walking Ballista'}   # Ballista: the combo's kill outlet, cast with the infinite mana
+    COMBOS = True                                                      # owner 26 Nov: 3+ card infinites allowed (combo.py)
     HALF_SILENCE = ("Orim's Chant",)
     KEY = ['Leyline Axe', 'Shadowspear', 'Vibranium Strike Gauntlets', 'Genji Glove', 'Blackblade Reforged', 'Hammer of Nazahn', 'Kaldra Compleat', 'Colossus Hammer']
     # ---------------- state ----------------
@@ -61,7 +63,11 @@ class Wakanda(Base):
         g.att = {}; g.poison = [0, 0, 0]; g.ring = 0; g.saga = {}; g.snap = None; g.stops_seen = 0; g.tez = False
         g.aura = {}; g.chip = 0; g.tez_loy = 0; g.tez_used = -1; g.sprawl = {}; g.sprawl_host = {}
         if 'Leyline Axe' in g.hand: g.hand.remove('Leyline Axe'); g.enter('Leyline Axe')
+    def throne(s, g, who):
+        """Roaming Throne (pilot names Human: T'Challa, Puresteel Paladin, Cloud): a triggered ability of another Human creature we control triggers twice."""
+        return 2 if who != 'Roaming Throne' and any(p.name == 'Roaming Throne' and not p.token for p in g.bf) and 'Human' in card(who)['type'] else 1
     def vib(s, g, n=1):
+        if g.on('Anointed Procession'): n *= 2                       # twice that many tokens
         for _ in range(n):
             p = g.enter('Vibranium', token=True, sick=False, tags=('artifact', 'src', 'vib', 'indestructible')); p.tapped = True
             s.artifact_entered(g)
@@ -160,6 +166,7 @@ class Wakanda(Base):
     # ---------------- casting ----------------
     def priority(s, g, c):
         if c in s.HOLD: return None
+        if combo.advances(g, c): return 88                             # a combo piece that brings a line to one card short or live
         if c == 'Super State': return 85 if s.aura_target(g) else None
         if c in CRE_AURAS: return CRE_AURAS[c] if s.aura_target(g) else None
         if c == 'Open the Vaults': return 70 if sum(1 for x in g.gy if any(t in card(x)['type'] for t in ('Artifact', 'Enchantment'))) >= 3 else None
@@ -203,7 +210,7 @@ class Wakanda(Base):
                     s.spend(g, cost, extra, art=a); g.hand.remove(c); g.casts += 1
                     if a and u['mv'] >= 4:
                         t = next((p for p in g.bf if p.name == CMDR), None)
-                        if t: t.ctr += 2; g.stats['tchalla_counters'] += 2
+                        if t: t.ctr += 2 * s.throne(g, CMDR); g.stats['tchalla_counters'] += 2 * s.throne(g, CMDR)
                     if (is_eq(c) or 'Aura' in u['type'] or 'Vehicle' in u['type']) and g.on('Sram, Senior Edificer'): g.draw(1)
                     if g.pod and g.pod.counters(c): g.gy.append(c); cast = True; break        # Y'shtola counters it
                     s.resolve(g, c); cast = True; break
@@ -243,6 +250,8 @@ class Wakanda(Base):
         return next((n for n in g.lib if card(n)['mv'] <= 1 and is_art(n) and not g.is_land(n)), None)
     def cre_pick(s, g, limit=99, green=False):
         ok = lambda n: not green or 'G' in card(n)['ci']
+        cp = combo.missing(g, g.lib, lambda n: g.is_cre(n) and card(n)['mv'] <= limit and ok(n) and (n not in combo.OUTLET or limit >= 99))   # the outlet only to hand / top (Sylvan), never via Chord (X=0 Ballista dies)
+        if cp: return cp
         exo = g.on('Grafted Exoskeleton') or 'Grafted Exoskeleton' in g.hand
         if exo and 'Hydra Omnivore' in g.lib and card('Hydra Omnivore')['mv'] <= limit and not g.on('Hydra Omnivore') and 'Hydra Omnivore' not in g.hand: return 'Hydra Omnivore'
         for n in CRE_TUT:
@@ -251,7 +260,7 @@ class Wakanda(Base):
         return max(pool, key=lambda n: card(n)['mv']) if pool else None
     def resolve(s, g, c):
         if c == 'Enlightened Tutor':                                   # artifact to the top of the library
-            e = s.eq_pick(g)
+            e = combo.missing(g, g.lib, lambda n: any(t in card(n)['type'] for t in ('Artifact', 'Enchantment'))) or s.eq_pick(g)
             if e: g.lib.remove(e); g.lib.insert(0, e); g.stats['tutored'] += 1
             g.gy.append(c); return
         if c in ('Open the Armory', 'Federation Resupply'):
@@ -295,7 +304,7 @@ class Wakanda(Base):
                 else: g.gy.remove(x); g.enter(x)
             g.gy.append(c); g.stats['vaults'] += 1; return
         if c == 'Idyllic Tutor':
-            p = next((x for x in ('Super State', 'All That Glitters', 'Sylvan Library', 'Rancor') if x in g.lib and x not in g.hand and not g.on(x)), None)
+            p = combo.missing(g, g.lib, lambda n: 'Enchantment' in card(n)['type']) or next((x for x in ('Super State', 'All That Glitters', 'Sylvan Library', 'Rancor') if x in g.lib and x not in g.hand and not g.on(x)), None)
             if p: g.lib.remove(p); g.hand.append(p); g.stats['tutored'] += 1
             g.gy.append(c); return
         if c == 'Three Dreams':
@@ -321,11 +330,17 @@ class Wakanda(Base):
     OWN_ETB = ('Stoneforge Mystic', 'Brightglass Gearhulk', 'Tezzeret, Cruel Captain')
     def generic_etb(s, g, p):
         if p.name in s.OWN_ETB: return                                   # handled in on_enter (the shared rule would tutor a second time)
-        super().generic_etb(g, p)
+        for _ in range(s.throne(g, p.name) if g.is_cre(p.name) else 1): super().generic_etb(g, p)   # Roaming Throne: a Human's ETB tutor (Cloud) twice
     def on_enter(s, g, p):
         n = p.name
-        if n == CMDR: s.vib(g, 1)
+        if n == CMDR: s.vib(g, s.throne(g, CMDR))
         if n == "Shuri's Fabricator": s.vib(g, 2)
+        if n == 'Myr Battlesphere':                                     # four 1/1 Myr artifact creature tokens (Anointed Procession: eight)
+            for _ in range(4 * (2 if g.on('Anointed Procession') else 1)): g.enter('Myr', token=True, p=1, t=1, tags=('creature', 'artifact', 'myr')); s.artifact_entered(g)
+        if n in ("Kozilek's Predator", 'Eyeless Watcher'):              # two 0/1 Spawn / 1/1 Scion tokens (sacrifice: {C}); kept as blockers and combo fodder
+            for _ in range(2 * (2 if g.on('Anointed Procession') else 1)): g.enter('Spawn', token=True, p=0 if n != 'Eyeless Watcher' else 1, t=1, tags=('creature', 'spawn'))
+        if g.on('Emiel the Blessed') and n != 'Emiel the Blessed' and not p.token and g.is_cre(n) and (n == CMDR or p is s.carrier(g)) and (s.can(g, '{G}', art=False) or s.can(g, '{W}', art=False)):
+            s.spend(g, '{G}' if s.can(g, '{G}', art=False) else '{W}', art=False); p.ctr += 1; g.stats['emiel_counter'] += 1   # pilot: pays {G/W} for T'Challa / the carrier only
         if n == 'Chrome Mox':
             x = next((h for h in sorted(g.hand, key=lambda h: card(h)['mv'], reverse=True) if not g.is_land(h) and not is_art(h) and h not in s.KEY), None)
             if x: g.hand.remove(x)
@@ -365,11 +380,11 @@ class Wakanda(Base):
             hero = g.enter('Hero', token=True, p=1, t=1, tags=('creature',)); s.attach(g, p, hero); g.stats['job_select'] += 1
             car = s.carrier(g)
             if car and (g.on('Hammer of Nazahn') or g.on("Sigarda's Aid")): s.attach(g, p, car)
-            if g.on('Puresteel Paladin'): g.draw(1)
+            if g.on('Puresteel Paladin'): g.draw(s.throne(g, 'Puresteel Paladin'))
             return
         if is_eq(n):
             i = eqinfo(n)
-            if g.on('Puresteel Paladin'): g.draw(1)
+            if g.on('Puresteel Paladin'): g.draw(s.throne(g, 'Puresteel Paladin'))
             if i['germ']:
                 germ = g.enter('Germ', token=True, p=0, t=0, tags=('creature', 'germ')); germ.sick = 'haste' not in i['kw']; s.attach(g, p, germ)
             car = s.carrier(g)
@@ -390,7 +405,7 @@ class Wakanda(Base):
         fm = next((p for p in g.bf if p.name == 'Kuldotha Forgemaster' and not p.sick and not p.tapped), None)
         if fm:
             fod = [p for p in g.bf if 'vib' in p.tags or p.name in ('Chrome Mox', 'Mox Amber') and not p.token][:3]
-            tgt = next((n for n in ('Kaldra Compleat', 'Colossus Hammer', 'Genji Glove', 'Leyline Axe') if n in g.lib), None)
+            tgt = combo.missing(g, g.lib, lambda n: 'Artifact' in card(n)['type'] and n not in combo.OUTLET) or next((n for n in ('Kaldra Compleat', 'Colossus Hammer', 'Genji Glove', 'Leyline Axe') if n in g.lib), None)
             if len(fod) == 3 and tgt:
                 for p in fod: g.leave(p)
                 fm.tapped = True; g.lib.remove(tgt); g.enter(tgt); g.stats['forgemaster'] += 1
@@ -503,7 +518,7 @@ class Wakanda(Base):
                         g.casts += 1                                       # cast without paying: cast triggers happen
                         if is_art(c) and card(c)['mv'] >= 4:
                             tc = next((p for p in g.bf if p.name == CMDR), None)
-                            if tc: tc.ctr += 2; g.stats['tchalla_counters'] += 2
+                            if tc: tc.ctr += 2 * s.throne(g, CMDR); g.stats['tchalla_counters'] += 2 * s.throne(g, CMDR)
                         s.resolve(g, c)
                     g.stats['discover'] += 1; break
                 ex.append(c)
@@ -586,6 +601,11 @@ class Wakanda(Base):
                 if s.n_art(g) >= 6: g.shuri_pump = g.T
             if n == 'Captain America, Liberator':
                 for _ in range(len(s.on_carrier(g, p))): g.make((1, 1, ('Soldier',)))
+        bs = next((p for p in atk if p.name == 'Myr Battlesphere' and not p.token), None)
+        if bs:                                                                # tap X untapped Myr: +X/+0 and X damage to the defending player
+            myr = [q for q in g.bf if 'myr' in q.tags and not q.tapped and q not in atk]
+            for q in myr: q.tapped = True
+            if myr: bs.tmp += len(myr); g.damage(len(myr)); g.stats['battlesphere_dmg'] += len(myr)
         if len(atk) == 1:                                                     # attacks alone
             a = atk[0]
             if any(e.name == "Bilbo's Ring" for e in s.on_carrier(g, a)): g.draw(1); g.lose_life(1, 'bilbo')
@@ -600,7 +620,7 @@ class Wakanda(Base):
                 c = max(ok, key=lambda c: (c == 'Super State', is_eq(c), card(c)['mv'])); top.remove(c); g.casts += 1; g.stats['cube_cast'] += 1
                 if is_art(c) and card(c)['mv'] >= 4:
                     tc = next((p for p in g.bf if p.name == CMDR), None)
-                    if tc: tc.ctr += 2
+                    if tc: tc.ctr += 2 * s.throne(g, CMDR)
                 s.resolve(g, c)
             g.rng.shuffle(top); g.lib.extend(top)
         j = next((e for e in s.on_carrier(g, lead) if e.name == "Umezawa's Jitte"), None)
@@ -628,7 +648,7 @@ class Wakanda(Base):
                 tax = '{%d}' % (2 * n * len(atk))
                 if s.can(g, tax): s.spend(g, tax); g.stats['propaganda_paid'] += 1
                 else: g.no_hit = {2}; g.stats['propaganda_blocked'] += 1
-        if lead.name == CMDR: s.vib(g, 1)
+        if lead.name == CMDR: s.vib(g, s.throne(g, CMDR))
         s.attack_triggers(g, atk, lead)
         if g.pod:                                                               # the table answers the attacker with held instants
             if g.silence(): pass

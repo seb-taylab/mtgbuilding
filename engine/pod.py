@@ -195,7 +195,8 @@ class Pod:
     # ---------------------------------------------------------------- effects
     def kill_creature(s, k, c, prm, cols):
         g = s.g; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
-        tgt = car or next((p for p in g.bf if p.name == g.cmd), None)
+        import combo
+        tgt = combo.target(g, 'creature') or car or next((p for p in g.bf if p.name == g.cmd), None)
         if tgt is None: return False
         how = prm.get('how')
         if how == 'dmg' and s.ppow(tgt) >= 0 and (tgt.t + tgt.ctr + (7 if hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, tgt, 'Super State') else 0)) > prm['n']: return False  # too tough
@@ -210,6 +211,9 @@ class Pod:
     def best_noncreature(s):
         """What an artifact / nonland answer hits: Cosmic Cube, Super State, Akroma's Memorial, Genji Glove, then the best Equipment."""
         g = s.g
+        import combo
+        ct = combo.target(g, 'noncreature')
+        if ct is not None: return ct
         for n in ('Super State', 'Cosmic Cube', "Akroma's Memorial", 'Genji Glove', 'The Ten Rings'):
             p = next((q for q in g.bf if q.name == n and not q.token), None)
             if p: return p
@@ -230,7 +234,8 @@ class Pod:
             if kind == 'greatest': v = max(cre, key=lambda p: card(p.name)['mv'] if not p.token else 0)
             else:
                 car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
-                v = min(cre, key=lambda p: (p is car, p.name == g.cmd, s.ppow(p), not p.token))
+                import combo; keep = combo.pieces(g) if getattr(g.mod, 'COMBOS', False) else ()
+                v = min(cre, key=lambda p: (p is car, p.name == g.cmd, p.name in keep and not p.token, s.ppow(p), not p.token))
             s.remove_perm(v); g.stats['pod_edict'] += 1
             if v.name == g.cmd: g.stats['cmd_removed'] += 1
     def wipe(s, how, col='B'):
@@ -453,10 +458,10 @@ class Pod:
                 g.stats['pod_combat_answer'] += 1
                 if lead not in g.bf: return
                 break
-    def counters(s, c):
+    def counters(s, c, force=False):
         """Y'shtola counters a key spell of ours (she keeps mana up about half the time). True if countered."""
         g = s.g
-        if c not in getattr(g.mod, 'KEY_SPELLS', KEY_SPELLS) and not (c == g.cmd): return False
+        if not force and c not in getattr(g.mod, 'KEY_SPELLS', KEY_SPELLS) and not (c == g.cmd): return False
         if g.on('Chimil, the Inner Sun') or getattr(g, 'veil_T', -1) == g.T: return False
         if s.our_lock(): g.stats['pod_locked_out'] += 1; return False
         for cc in list(s.hand[Y]):

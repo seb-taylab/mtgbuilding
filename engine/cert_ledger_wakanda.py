@@ -233,6 +233,33 @@ C('Portal to Phyrexia', [H('enters: each opponent sacrifices three creatures (ab
 C('Open the Vaults', [[H('all artifact and enchantment cards from our graveyard back (Auras only with a creature)', ['B-vaults', 'B-vaults-pilot']), ML("opponents' graveyards return their artifacts and enchantments too - opponent permanents are abstract, so that gift is not charged")]], ['recursion'], 'cast with 3+ artifacts/enchantments in our graveyard', ['B-vaults-pilot'])
 C("Akroma's Memorial", [[H('flying, trample, haste for our creatures', ['B-memorial']), ML('first strike, vigilance: ' + NOCOMBAT), H('protection from black and red: saves the B/R share (BR_SHARE ~0.78) of targeted removal on T\'Challa', ['B-memorial'], 'pod colours assumed')]], ['evasion', 'haste', 'protection'], 'cast at 7 mana', ["U-cast-Akroma's Memorial"])
 
+# ------------------------------------------------------------------ infinite-combo pieces (owner 26 Nov: 3+ card infinites allowed; combo.py)
+COMBO_I = [I('turn-6 rule: waits, then kills', ['CB-waits-before-floor', 'CB-seat-turn6']), I('instant removal in response breaks a single-copy piece', ['CB-respond-breaks', 'CB-respond-doubled-slot']),
+           I('our lock (Grand Abolisher) stops the response', ['CB-lock-stops-response']), I('table targets the pieces once the line is near', ['CB-target-noncreature-piece', 'CB-target-creature-piece', 'CB-no-target-when-far']),
+           I('edict spares combo creatures', ['CB-edict-spares-piece']), I('no 2-card line exists in the model', ['CB-no-two-card-line'])]
+C('Eldrazi Displacer', [IN('Devoid: colourless - only colour identity (checked by check_all) and protection-from-colour matter; no opponent card keys off it'),
+   H("combo.LINES: the 3-mana blink of every line (T'Challa / Battlesphere / Predator); the pilot never blinks outside a line (it would drop T'Challa's counters and Equipment)", ['CB-kci-live-kills', 'CB-battlesphere-line', 'CB-spawn-lines', 'CB-start-mana'])],
+  ['combo blinker'], 'cast when it advances a line (88); tutored first when a line is one short', ['CB-priority-piece', 'CB-tutor-missing-creature'], COMBO_I)
+C('Emiel the Blessed', [H("combo.LINES: {3} blink - same lines as Eldrazi Displacer", ['CB-kci-emiel-blinker', 'CB-battlesphere-line']),
+   [H("sim_wakanda.on_enter: pays {G/W} for a +1/+1 counter on T'Challa / the carrier (pilot: not on other creatures)", ['CP-emiel-counter', 'CP-emiel-no-mana']), IN('Unicorn bonus: no other Unicorn in any list')]],
+  ['combo blinker', 'counters'], 'cast when it advances a line', ['CB-kci-emiel-blinker'], COMBO_I)
+C('Krark-Clan Ironworks', [H('combo.LINES: sacrifices the Vibranium / Myr for {C}{C} each inside a line; pilot never sacrifices Vibranium outside one (it is permanent mana)', ['CB-kci-live-kills', 'CB-kci-needs-doubler'])],
+  ['combo mana outlet'], 'cast when it advances a line; tutored by Enlightened Tutor / Forgemaster when missing', ['CB-target-noncreature-piece'], COMBO_I)
+C("Ashnod's Altar", [H('combo.LINES: sacrifices Myr / Spawn for {C}{C} each inside a line; unused outside one', ['CB-battlesphere-line', 'CB-spawn-lines'])], ['combo mana outlet'], 'cast when it advances a line', ['CB-battlesphere-line'], COMBO_I)
+C('Roaming Throne', [ML('ward {2} is not charged to the table: removal at it is modelled as cheaper than it is (conservative against the combo)'),
+   H('pilot always names Human (T\'Challa, Puresteel Paladin, Cloud are the Humans)', ['CP-throne-not-self']), IN('being a Human too: no card in the list counts Humans'),
+   H("sim_wakanda.throne: T'Challa's ETB / attack Vibranium, his cast counters, Puresteel's draw, a Human's ETB tutor (Cloud) trigger twice; the doubled ETB makes the T'Challa line infinite", ['CP-throne-tchalla-etb', 'CP-throne-counters', 'CP-throne-not-self', 'CB-kci-live-kills'])],
+  ['trigger doubler', 'combo piece'], 'cast early (value alone); 88 when it advances a line', ['CB-priority-piece'], COMBO_I)
+C('Anointed Procession', [H('sim_wakanda.vib / core.make / Battlesphere and Predator ETBs: twice the tokens; Urza\'s Saga Constructs and Germs not doubled (understates it)', ['CP-procession-vib', 'CP-procession-make', 'CP-battlesphere-etb', 'CB-kci-procession-doubler', 'CB-spawn-lines'])],
+  ['token doubler', 'combo piece'], 'cast when it advances a line, else as a normal enchantment', ['CB-kci-procession-doubler'], COMBO_I)
+C('Myr Battlesphere', [H('sim_wakanda.on_enter: four 1/1 Myr artifact creature tokens (artifact-enter triggers fire for each)', ['CP-battlesphere-etb']),
+   H('sim_wakanda.attack_triggers: taps the untapped non-attacking Myr: +X/+0 and X damage to the defending player (held back before the floor like any damage)', ['CP-battlesphere-attack'])],
+  ['threat', 'combo piece (no commander needed)'], "cast at 7 mana (Vibranium pays: artifact) - T'Challa gets +2 counters", ['CP-throne-counters', 'CB-battlesphere-line'], COMBO_I)
+C("Kozilek's Predator", [H('sim_wakanda.on_enter: two 0/1 Spawn tokens; their sacrifice mana is used only inside a line (outside: kept as blockers)', ['CP-predator-etb', 'CB-spawn-lines'])], ['combo piece', 'blockers'], 'cast when it advances a line', ['CB-spawn-lines'], COMBO_I)
+C('Walking Ballista', [H('never cast for a small X (HOLD): cast inside a line with the infinite colourless mana', ['CP-ballista-held', 'CB-kci-live-kills']),
+   H('combo.go: the infinite mana buys infinite counters', ['CB-kci-live-kills', 'CB-ballista-on-battlefield']), H('combo.go: every counter pings - every opponent dies (a definite kill)', ['CB-kci-live-kills', 'CB-kill-in-game'])],
+  ['combo kill outlet'], 'held in hand; tutored to hand once a line is close; can be countered when cast (activations cannot)', ['CB-tutor-outlet', 'CB-outlet-countered'], COMBO_I)
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     if miss: print('NOT ADJUDICATED:', miss); sys.exit(1)
