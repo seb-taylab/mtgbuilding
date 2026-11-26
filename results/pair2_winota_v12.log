@@ -1,0 +1,61 @@
+weakest slots: ['Ornithopter of Paradise', 'Soulless Jailer', "Alseid of Life's Bounty"]
+SCREEN Aurelia, the Warleader             best cut Alseid of Life's Bounty      [0.6, -0.64, 1.84]
+SCREEN Port Razer                         best cut Alseid of Life's Bounty      [0.6, -0.64, 1.84]
+SCREEN Odric, Lunarch Marshal             best cut Soulless Jailer              [0.6, -0.67, 1.87]
+SCREEN Théoden, King of Rohan             best cut Soulless Jailer              [0.3, -1.02, 1.62]
+SCREEN Reinforcements                     best cut Alseid of Life's Bounty      [-0.1, -1.29, 1.09]
+SCREEN Elixir of Immortality              best cut Alseid of Life's Bounty      [-0.1, -1.29, 1.09]
+SCREEN Smothering Tithe                   best cut Alseid of Life's Bounty      [0.2, -1.19, 1.59]
+SCREEN Drannith Magistrate                best cut Soulless Jailer              [0.4, -0.71, 1.51]
+SCREEN Solitude                           best cut Alseid of Life's Bounty      [0.6, -0.58, 1.78]
+SCREEN Grand Abolisher                    best cut Soulless Jailer              [0.1, -1.03, 1.23]
+SCREEN Imperial Recruiter                 best cut Alseid of Life's Bounty      [0.1, -1.58, 1.78]
+SCREEN Recruiter of the Guard             best cut Soulless Jailer              [0.5, -0.66, 1.66]
+SCREEN Bomat Courier                      best cut Soulless Jailer              [1.0, -0.52, 2.52]
+SCREEN Great Train Heist                  best cut Alseid of Life's Bounty      [0.0, -1.18, 1.18]
+SCREEN Krenko, Tin Street Kingpin         best cut Alseid of Life's Bounty      [0.5, -0.87, 1.87]
+SCREEN Stadium Headliner                  best cut Soulless Jailer              [0.3, -0.6, 1.2]
+SCREEN Goblin Champion                    best cut Soulless Jailer              [0.2, -1.01, 1.41]
+SCREEN Scourge of the Throne              best cut Alseid of Life's Bounty      [0.6, -0.64, 1.84]
+FULL   Bomat Courier                      Soulless Jailer              [0.57, -0.23, 1.36]
+FULL   Aurelia, the Warleader             Alseid of Life's Bounty      [0.23, -0.5, 0.97]
+FULL   Port Razer                         Alseid of Life's Bounty      [0.0, -0.71, 0.71]
+FULL   Odric, Lunarch Marshal             Soulless Jailer              [0.47, -0.33, 1.26]
+FULL   Solitude                           Alseid of Life's Bounty      [0.07, -0.62, 0.76]
+FULL   Scourge of the Throne              Alseid of Life's Bounty      [-0.1, -0.78, 0.58]
+FULL   Recruiter of the Guard             Soulless Jailer              [0.7, -0.04, 1.44]
+FULL   Krenko, Tin Street Kingpin         Alseid of Life's Bounty      [0.1, -0.64, 0.84]
+FULL   Drannith Magistrate                Soulless Jailer              [0.67, -0.05, 1.39]
+PAIR Recruiter of the Guard + Drannith Magistrate               gain [1.17, 0.17, 2.17]  synergy [0.3, -0.31, 0.91]
+PAIR Recruiter of the Guard + Bomat Courier                     gain [0.9, -0.01, 1.81]  synergy [-0.1, -0.37, 0.17]
+PAIR Recruiter of the Guard + Odric, Lunarch Marshal            gain [0.53, -0.46, 1.53]  synergy [0.23, -0.37, 0.84]
+PAIR Recruiter of the Guard + Aurelia, the Warleader            gain [1.07, 0.06, 2.07]  synergy [0.13, -0.14, 0.41]
+PAIR Recruiter of the Guard + Krenko, Tin Street Kingpin        gain [0.83, -0.18, 1.85]  synergy [0.03, -0.25, 0.32]
+PAIR Drannith Magistrate + Bomat Courier                        gain [0.57, -0.34, 1.47]  synergy [-0.4, -0.79, -0.01]
+PAIR Drannith Magistrate + Odric, Lunarch Marshal               gain [0.33, -0.67, 1.34]  synergy [0.07, -0.4, 0.53]
+PAIR Drannith Magistrate + Aurelia, the Warleader               gain [1.0, 0.0, 2.0]  synergy [0.1, -0.18, 0.38]
+PAIR Drannith Magistrate + Krenko, Tin Street Kingpin           gain [0.73, -0.26, 1.72]  synergy [-0.03, -0.32, 0.25]
+PAIR Bomat Courier + Odric, Lunarch Marshal                     gain [0.53, -0.54, 1.61]  synergy [0.37, -0.01, 0.74]
+PAIR Bomat Courier + Aurelia, the Warleader                     gain [1.13, 0.11, 2.16]  synergy [0.33, -0.01, 0.68]
+PAIR Bomat Courier + Krenko, Tin Street Kingpin                 gain [0.87, -0.18, 1.91]  synergy [0.2, -0.09, 0.49]
+PAIR Odric, Lunarch Marshal + Aurelia, the Warleader            gain [0.83, -0.22, 1.88]  synergy [0.13, -0.16, 0.43]
+PAIR Odric, Lunarch Marshal + Krenko, Tin Street Kingpin        gain [0.53, -0.51, 1.58]  synergy [-0.03, -0.32, 0.25]
+PAIR Aurelia, the Warleader + Krenko, Tin Street Kingpin        gain [0.57, -0.31, 1.45]  synergy [0.1, -0.1, 0.3]
+TRIPLE Bomat Courier + Drannith Magistrate + Recruiter of the Guard         gain [0.3, -1.16, 1.76] (pair 1.17)
+TRIPLE Drannith Magistrate + Odric, Lunarch Marshal + Recruiter of the Guard gain [-0.17, -1.61, 1.28] (pair 1.17)
+TRIPLE Aurelia, the Warleader + Drannith Magistrate + Recruiter of the Guard gain [0.53, -0.93, 2.0] (pair 1.17)
+TRIPLE Drannith Magistrate + Krenko, Tin Street Kingpin + Recruiter of the Guard gain [0.63, -0.81, 2.08] (pair 1.17)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Recruiter of the Guard      gain [0.5, -1.01, 2.01] (pair 1.13)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Drannith Magistrate         gain [0.93, -0.53, 2.4] (pair 1.13)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Odric, Lunarch Marshal      gain [0.07, -1.46, 1.6] (pair 1.13)
+TRIPLE Aurelia, the Warleader + Bomat Courier + Krenko, Tin Street Kingpin  gain [0.9, -0.56, 2.36] (pair 1.13)
+TRIPLE Aurelia, the Warleader + Odric, Lunarch Marshal + Recruiter of the Guard gain [-0.3, -1.78, 1.18] (pair 1.07)
+TRIPLE Aurelia, the Warleader + Krenko, Tin Street Kingpin + Recruiter of the Guard gain [0.47, -1.0, 1.93] (pair 1.07)
+CONFIRM Recruiter of the Guard + Drannith Magistrate                         fresh [-1.07, -1.79, -0.35]
+CONFIRM Bomat Courier + Aurelia, the Warleader                               fresh [0.85, 0.14, 1.56]
+CONFIRM Recruiter of the Guard + Aurelia, the Warleader                      fresh [-0.38, -1.12, 0.36]
+CONFIRM Drannith Magistrate + Aurelia, the Warleader                         fresh [-0.12, -0.82, 0.59]
+CONFIRM Bomat Courier + Aurelia, the Warleader + Drannith Magistrate         fresh [0.82, -0.15, 1.78]
+CONFIRM Recruiter of the Guard + Bomat Courier                               fresh [0.0, -0.77, 0.77]
+BEST Bomat Courier + Aurelia, the Warleader - cuts ['Soulless Jailer', "Alseid of Life's Bounty"] fresh gain [0.85, 0.14, 1.56] | written to ../decks/winota_v12_pair2
+EXIT 0

@@ -1,0 +1,903 @@
+{
+ "cuts": [
+  "Ornithopter of Paradise",
+  "Soulless Jailer",
+  "Alseid of Life's Bounty",
+  "Professional Face-Breaker",
+  "Selfless Spirit",
+  "Raph & Leo, Sibling Rivals",
+  "Linvala, Keeper of Silence",
+  "Thalia, Guardian of Thraben",
+  "Mox Opal",
+  "Cathar Commando",
+  "Yuffie, Materia Hunter",
+  "Blade Historian"
+ ],
+ "screen": {
+  "Aurelia, the Warleader @ Ornithopter of Paradise": [
+   -0.6,
+   -2.69,
+   1.49
+  ],
+  "Aurelia, the Warleader @ Soulless Jailer": [
+   0.5,
+   -0.82,
+   1.82
+  ],
+  "Aurelia, the Warleader @ Alseid of Life's Bounty": [
+   0.6,
+   -0.64,
+   1.84
+  ],
+  "Port Razer @ Ornithopter of Paradise": [
+   -1.2,
+   -3.2,
+   0.8
+  ],
+  "Port Razer @ Soulless Jailer": [
+   0.0,
+   -0.92,
+   0.92
+  ],
+  "Port Razer @ Alseid of Life's Bounty": [
+   0.6,
+   -0.64,
+   1.84
+  ],
+  "Odric, Lunarch Marshal @ Ornithopter of Paradise": [
+   -1.9,
+   -4.16,
+   0.36
+  ],
+  "Odric, Lunarch Marshal @ Soulless Jailer": [
+   0.6,
+   -0.67,
+   1.87
+  ],
+  "Odric, Lunarch Marshal @ Alseid of Life's Bounty": [
+   -0.4,
+   -1.87,
+   1.07
+  ],
+  "Th\u00e9oden, King of Rohan @ Ornithopter of Paradise": [
+   -1.7,
+   -3.87,
+   0.47
+  ],
+  "Th\u00e9oden, King of Rohan @ Soulless Jailer": [
+   0.3,
+   -1.02,
+   1.62
+  ],
+  "Th\u00e9oden, King of Rohan @ Alseid of Life's Bounty": [
+   -0.1,
+   -1.5,
+   1.3
+  ],
+  "Reinforcements @ Ornithopter of Paradise": [
+   -1.4,
+   -3.56,
+   0.76
+  ],
+  "Reinforcements @ Soulless Jailer": [
+   -0.3,
+   -1.39,
+   0.79
+  ],
+  "Reinforcements @ Alseid of Life's Bounty": [
+   -0.1,
+   -1.29,
+   1.09
+  ],
+  "Elixir of Immortality @ Ornithopter of Paradise": [
+   -1.4,
+   -3.51,
+   0.71
+  ],
+  "Elixir of Immortality @ Soulless Jailer": [
+   -0.2,
+   -1.2,
+   0.8
+  ],
+  "Elixir of Immortality @ Alseid of Life's Bounty": [
+   -0.1,
+   -1.29,
+   1.09
+  ],
+  "Smothering Tithe @ Ornithopter of Paradise": [
+   -1.5,
+   -3.67,
+   0.67
+  ],
+  "Smothering Tithe @ Soulless Jailer": [
+   -0.2,
+   -1.2,
+   0.8
+  ],
+  "Smothering Tithe @ Alseid of Life's Bounty": [
+   0.2,
+   -1.19,
+   1.59
+  ],
+  "Drannith Magistrate @ Ornithopter of Paradise": [
+   -0.6,
+   -2.66,
+   1.46
+  ],
+  "Drannith Magistrate @ Soulless Jailer": [
+   0.4,
+   -0.71,
+   1.51
+  ],
+  "Drannith Magistrate @ Alseid of Life's Bounty": [
+   0.2,
+   -0.98,
+   1.38
+  ],
+  "Solitude @ Ornithopter of Paradise": [
+   -1.5,
+   -3.45,
+   0.45
+  ],
+  "Solitude @ Soulless Jailer": [
+   -0.6,
+   -1.64,
+   0.44
+  ],
+  "Solitude @ Alseid of Life's Bounty": [
+   0.6,
+   -0.58,
+   1.78
+  ],
+  "Grand Abolisher @ Ornithopter of Paradise": [
+   -1.5,
+   -3.64,
+   0.64
+  ],
+  "Grand Abolisher @ Soulless Jailer": [
+   0.1,
+   -1.03,
+   1.23
+  ],
+  "Grand Abolisher @ Alseid of Life's Bounty": [
+   -0.2,
+   -1.61,
+   1.21
+  ],
+  "Imperial Recruiter @ Ornithopter of Paradise": [
+   -2.5,
+   -4.82,
+   -0.18
+  ],
+  "Imperial Recruiter @ Soulless Jailer": [
+   -1.0,
+   -2.33,
+   0.33
+  ],
+  "Imperial Recruiter @ Alseid of Life's Bounty": [
+   0.1,
+   -1.58,
+   1.78
+  ],
+  "Recruiter of the Guard @ Ornithopter of Paradise": [
+   -1.9,
+   -4.12,
+   0.32
+  ],
+  "Recruiter of the Guard @ Soulless Jailer": [
+   0.5,
+   -0.66,
+   1.66
+  ],
+  "Recruiter of the Guard @ Alseid of Life's Bounty": [
+   0.2,
+   -1.34,
+   1.74
+  ],
+  "Bomat Courier @ Ornithopter of Paradise": [
+   -0.1,
+   -2.19,
+   1.99
+  ],
+  "Bomat Courier @ Soulless Jailer": [
+   1.0,
+   -0.52,
+   2.52
+  ],
+  "Bomat Courier @ Alseid of Life's Bounty": [
+   0.0,
+   -0.96,
+   0.96
+  ],
+  "Great Train Heist @ Ornithopter of Paradise": [
+   -1.6,
+   -3.73,
+   0.53
+  ],
+  "Great Train Heist @ Soulless Jailer": [
+   -0.1,
+   -1.12,
+   0.92
+  ],
+  "Great Train Heist @ Alseid of Life's Bounty": [
+   0.0,
+   -1.18,
+   1.18
+  ],
+  "Krenko, Tin Street Kingpin @ Ornithopter of Paradise": [
+   -0.5,
+   -2.55,
+   1.55
+  ],
+  "Krenko, Tin Street Kingpin @ Soulless Jailer": [
+   0.3,
+   -0.46,
+   1.06
+  ],
+  "Krenko, Tin Street Kingpin @ Alseid of Life's Bounty": [
+   0.5,
+   -0.87,
+   1.87
+  ],
+  "Stadium Headliner @ Ornithopter of Paradise": [
+   -1.1,
+   -3.27,
+   1.07
+  ],
+  "Stadium Headliner @ Soulless Jailer": [
+   0.3,
+   -0.6,
+   1.2
+  ],
+  "Stadium Headliner @ Alseid of Life's Bounty": [
+   -0.3,
+   -1.28,
+   0.68
+  ],
+  "Goblin Champion @ Ornithopter of Paradise": [
+   -0.8,
+   -2.97,
+   1.37
+  ],
+  "Goblin Champion @ Soulless Jailer": [
+   0.2,
+   -1.01,
+   1.41
+  ],
+  "Goblin Champion @ Alseid of Life's Bounty": [
+   -0.2,
+   -0.68,
+   0.28
+  ],
+  "Scourge of the Throne @ Ornithopter of Paradise": [
+   -1.1,
+   -3.15,
+   0.95
+  ],
+  "Scourge of the Throne @ Soulless Jailer": [
+   0.5,
+   -0.52,
+   1.52
+  ],
+  "Scourge of the Throne @ Alseid of Life's Bounty": [
+   0.6,
+   -0.64,
+   1.84
+  ]
+ },
+ "full": {
+  "Bomat Courier @ Soulless Jailer": [
+   0.57,
+   -0.23,
+   1.36
+  ],
+  "Aurelia, the Warleader @ Alseid of Life's Bounty": [
+   0.23,
+   -0.5,
+   0.97
+  ],
+  "Port Razer @ Alseid of Life's Bounty": [
+   0.0,
+   -0.71,
+   0.71
+  ],
+  "Odric, Lunarch Marshal @ Soulless Jailer": [
+   0.47,
+   -0.33,
+   1.26
+  ],
+  "Solitude @ Alseid of Life's Bounty": [
+   0.07,
+   -0.62,
+   0.76
+  ],
+  "Scourge of the Throne @ Alseid of Life's Bounty": [
+   -0.1,
+   -0.78,
+   0.58
+  ],
+  "Recruiter of the Guard @ Soulless Jailer": [
+   0.7,
+   -0.04,
+   1.44
+  ],
+  "Krenko, Tin Street Kingpin @ Alseid of Life's Bounty": [
+   0.1,
+   -0.64,
+   0.84
+  ],
+  "Drannith Magistrate @ Soulless Jailer": [
+   0.67,
+   -0.05,
+   1.39
+  ]
+ },
+ "pairs": {
+  "Recruiter of the Guard + Drannith Magistrate": {
+   "gain": [
+    1.17,
+    0.17,
+    2.17
+   ],
+   "syn": [
+    0.3,
+    -0.31,
+    0.91
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Drannith Magistrate"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Recruiter of the Guard + Bomat Courier": {
+   "gain": [
+    0.9,
+    -0.01,
+    1.81
+   ],
+   "syn": [
+    -0.1,
+    -0.37,
+    0.17
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Bomat Courier"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Recruiter of the Guard + Odric, Lunarch Marshal": {
+   "gain": [
+    0.53,
+    -0.46,
+    1.53
+   ],
+   "syn": [
+    0.23,
+    -0.37,
+    0.84
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Odric, Lunarch Marshal"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Recruiter of the Guard + Aurelia, the Warleader": {
+   "gain": [
+    1.07,
+    0.06,
+    2.07
+   ],
+   "syn": [
+    0.13,
+    -0.14,
+    0.41
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Recruiter of the Guard + Krenko, Tin Street Kingpin": {
+   "gain": [
+    0.83,
+    -0.18,
+    1.85
+   ],
+   "syn": [
+    0.03,
+    -0.25,
+    0.32
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Drannith Magistrate + Bomat Courier": {
+   "gain": [
+    0.57,
+    -0.34,
+    1.47
+   ],
+   "syn": [
+    -0.4,
+    -0.79,
+    -0.01
+   ],
+   "cards": [
+    "Drannith Magistrate",
+    "Bomat Courier"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Drannith Magistrate + Odric, Lunarch Marshal": {
+   "gain": [
+    0.33,
+    -0.67,
+    1.34
+   ],
+   "syn": [
+    0.07,
+    -0.4,
+    0.53
+   ],
+   "cards": [
+    "Drannith Magistrate",
+    "Odric, Lunarch Marshal"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Drannith Magistrate + Aurelia, the Warleader": {
+   "gain": [
+    1.0,
+    0.0,
+    2.0
+   ],
+   "syn": [
+    0.1,
+    -0.18,
+    0.38
+   ],
+   "cards": [
+    "Drannith Magistrate",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Drannith Magistrate + Krenko, Tin Street Kingpin": {
+   "gain": [
+    0.73,
+    -0.26,
+    1.72
+   ],
+   "syn": [
+    -0.03,
+    -0.32,
+    0.25
+   ],
+   "cards": [
+    "Drannith Magistrate",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Bomat Courier + Odric, Lunarch Marshal": {
+   "gain": [
+    0.53,
+    -0.54,
+    1.61
+   ],
+   "syn": [
+    0.37,
+    -0.01,
+    0.74
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Odric, Lunarch Marshal"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Bomat Courier + Aurelia, the Warleader": {
+   "gain": [
+    1.13,
+    0.11,
+    2.16
+   ],
+   "syn": [
+    0.33,
+    -0.01,
+    0.68
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Bomat Courier + Krenko, Tin Street Kingpin": {
+   "gain": [
+    0.87,
+    -0.18,
+    1.91
+   ],
+   "syn": [
+    0.2,
+    -0.09,
+    0.49
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Odric, Lunarch Marshal + Aurelia, the Warleader": {
+   "gain": [
+    0.83,
+    -0.22,
+    1.88
+   ],
+   "syn": [
+    0.13,
+    -0.16,
+    0.43
+   ],
+   "cards": [
+    "Odric, Lunarch Marshal",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Odric, Lunarch Marshal + Krenko, Tin Street Kingpin": {
+   "gain": [
+    0.53,
+    -0.51,
+    1.58
+   ],
+   "syn": [
+    -0.03,
+    -0.32,
+    0.25
+   ],
+   "cards": [
+    "Odric, Lunarch Marshal",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Aurelia, the Warleader + Krenko, Tin Street Kingpin": {
+   "gain": [
+    0.57,
+    -0.31,
+    1.45
+   ],
+   "syn": [
+    0.1,
+    -0.1,
+    0.3
+   ],
+   "cards": [
+    "Aurelia, the Warleader",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Alseid of Life's Bounty",
+    "Soulless Jailer"
+   ]
+  }
+ },
+ "triples": {
+  "Bomat Courier + Drannith Magistrate + Recruiter of the Guard": {
+   "gain": [
+    0.3,
+    -1.16,
+    1.76
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Drannith Magistrate",
+    "Bomat Courier"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Drannith Magistrate + Odric, Lunarch Marshal + Recruiter of the Guard": {
+   "gain": [
+    -0.17,
+    -1.61,
+    1.28
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Drannith Magistrate",
+    "Odric, Lunarch Marshal"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Aurelia, the Warleader + Drannith Magistrate + Recruiter of the Guard": {
+   "gain": [
+    0.53,
+    -0.93,
+    2.0
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Drannith Magistrate",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Drannith Magistrate + Krenko, Tin Street Kingpin + Recruiter of the Guard": {
+   "gain": [
+    0.63,
+    -0.81,
+    2.08
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Drannith Magistrate",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Aurelia, the Warleader + Bomat Courier + Recruiter of the Guard": {
+   "gain": [
+    0.5,
+    -1.01,
+    2.01
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Recruiter of the Guard"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Aurelia, the Warleader + Bomat Courier + Drannith Magistrate": {
+   "gain": [
+    0.93,
+    -0.53,
+    2.4
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Drannith Magistrate"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Aurelia, the Warleader + Bomat Courier + Odric, Lunarch Marshal": {
+   "gain": [
+    0.07,
+    -1.46,
+    1.6
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Odric, Lunarch Marshal"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Aurelia, the Warleader + Bomat Courier + Krenko, Tin Street Kingpin": {
+   "gain": [
+    0.9,
+    -0.56,
+    2.36
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Aurelia, the Warleader + Odric, Lunarch Marshal + Recruiter of the Guard": {
+   "gain": [
+    -0.3,
+    -1.78,
+    1.18
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Aurelia, the Warleader",
+    "Odric, Lunarch Marshal"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Aurelia, the Warleader + Krenko, Tin Street Kingpin + Recruiter of the Guard": {
+   "gain": [
+    0.47,
+    -1.0,
+    1.93
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Aurelia, the Warleader",
+    "Krenko, Tin Street Kingpin"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  }
+ },
+ "confirm": {
+  "Recruiter of the Guard + Drannith Magistrate": {
+   "gain": [
+    -1.07,
+    -1.79,
+    -0.35
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Drannith Magistrate"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Bomat Courier + Aurelia, the Warleader": {
+   "gain": [
+    0.85,
+    0.14,
+    1.56
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Recruiter of the Guard + Aurelia, the Warleader": {
+   "gain": [
+    -0.38,
+    -1.12,
+    0.36
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Drannith Magistrate + Aurelia, the Warleader": {
+   "gain": [
+    -0.12,
+    -0.82,
+    0.59
+   ],
+   "cards": [
+    "Drannith Magistrate",
+    "Aurelia, the Warleader"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  },
+  "Bomat Courier + Aurelia, the Warleader + Drannith Magistrate": {
+   "gain": [
+    0.82,
+    -0.15,
+    1.78
+   ],
+   "cards": [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Drannith Magistrate"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty",
+    "Ornithopter of Paradise"
+   ]
+  },
+  "Recruiter of the Guard + Bomat Courier": {
+   "gain": [
+    0.0,
+    -0.77,
+    0.77
+   ],
+   "cards": [
+    "Recruiter of the Guard",
+    "Bomat Courier"
+   ],
+   "slots": [
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  }
+ }
+}

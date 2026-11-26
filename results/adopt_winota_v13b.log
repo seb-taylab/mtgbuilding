@@ -1,0 +1,23 @@
+CUT: ["Alseid of Life's Bounty", 'Soulless Jailer']
+ADD: ['Aurelia, the Warleader', 'Bomat Courier']
+  Aurelia, the Warleader | {2}{R}{R}{W}{W} | Legendary Creature — Angel | Flying, vigilance, haste / Whenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.
+  Bomat Courier | {1} | Artifact Creature — Construct | Haste / Whenever this creature attacks, exile the top card of your library face down. (You can't look at it.) / {R}, Discard your hand, Sacrifice this creature: Put all cards exiled with this creature into their owners' hands.
+ANSWERS (removal, counters, locks): 9 -> 8   (fewer: the 14-situation test has to carry it)
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   0.56 [  0.01,  1.10]  A T8/pw [82.4, 90.5]  B T8/pw [82.8, 90.9]
+Krenko answered early less often       gain   0.68 [  0.11,  1.24]  A T8/pw [81.4, 89.5]  B T8/pw [81.8, 89.9]
+Krenko never answered early            gain   0.66 [  0.09,  1.23]  A T8/pw [80.5, 88.3]  B T8/pw [81.0, 88.8]
+Sephiroth answered from turn 6         gain   0.60 [  0.06,  1.14]  A T8/pw [82.5, 90.6]  B T8/pw [82.9, 91.0]
+open politics (all answer all)         gain   0.85 [  0.30,  1.40]  A T8/pw [78.8, 88.9]  B T8/pw [79.4, 89.3]
+attacks come at us more                gain   0.83 [  0.25,  1.41]  A T8/pw [80.4, 88.0]  B T8/pw [81.0, 88.5]
+attacks come at us less                gain   0.38 [ -0.12,  0.89]  A T8/pw [84.0, 92.8]  B T8/pw [84.2, 93.0]
+opponents never hit each other         gain   0.94 [  0.40,  1.48]  A T8/pw [81.4, 89.8]  B T8/pw [82.1, 90.3]
+removed pieces come back fast          gain   0.51 [ -0.03,  1.05]  A T8/pw [82.5, 90.5]  B T8/pw [82.8, 90.9]
+fast pod (they develop a turn sooner)  gain   0.72 [  0.09,  1.34]  A T8/pw [75.9, 82.4]  B T8/pw [76.4, 82.8]
+slow pod (a turn later)                gain   0.47 [ -0.05,  1.00]  A T8/pw [83.5, 92.7]  B T8/pw [83.9, 92.8]
+table always focuses us                gain   0.65 [  0.05,  1.25]  A T8/pw [76.1, 84.3]  B T8/pw [76.6, 84.7]
+table ignores us                       gain   0.52 [  0.12,  0.92]  A T8/pw [88.6, 96.6]  B T8/pw [89.1, 96.8]
+our answers fire freely                gain   0.62 [  0.08,  1.17]  A T8/pw [82.8, 91.0]  B T8/pw [83.3, 91.3]
+NOT ROBUST in every world ../decks/winota_v12 -> ../decks/winota_v13b
+VERDICT: REJECT: gain not above zero in every situation ../decks/winota_v12 -> ../decks/winota_v13b
+EXIT 0
