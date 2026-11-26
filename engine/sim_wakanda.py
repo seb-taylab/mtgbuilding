@@ -548,10 +548,13 @@ class Wakanda(Base):
         def need(k): return min(g.life[k], (21 - g.cdmg[k]) if cmd else 99, (10 - g.poison[k]) if infect else 99)
         def need_nc(k): return min(g.life[k], (10 - g.poison[k]) if infect else 99)
         k = min(al, key=need)
+        fk = getattr(g, 'force_k', None)
+        if fk in al: k = fk                                  # v2: the opponent we attacked (and who blocked) takes the hit
         if g.early():                                       # house rule: hold back, nobody eliminated before the floor
             ok = [x for x in al if need(x) > 1]
             if not ok: g.stats['held_dmg'] += dmg; g.ready_T = min(g.ready_T, g.T); return False
-            k = min(ok, key=need); dmg = min(dmg, need(k) - 1)
+            if k not in ok: k = min(ok, key=need)
+            dmg = min(dmg, need(k) - 1)
             if spread: dmg = min([dmg] + [need_nc(x) - 1 for x in allal if x != k])      # the spread trigger is mandatory: hold back so it cannot eliminate either
             if dmg <= 0: g.stats['held_dmg'] += 1; g.ready_T = min(g.ready_T, g.T); return False
         def deal(x, cmbt):
@@ -655,11 +658,29 @@ class Wakanda(Base):
             s.spend(g, '{3}{W}', art=False); g.hand.remove("Akroma's Will"); g.gy.append("Akroma's Will"); ds = True; evasive = True; g.stats['akroma'] += 1
             if not g.cmd_zone: lead.tags.add('lifelink')                 # we control a commander: both modes
             for p in atk: p.tags.add('flying')
-        blocked = (not evasive) and g.blockers() > 0 and g.rng.random() < 0.5
-        if 'flying' in k and 'trample' not in k and 'unblockable' not in k and g.blockers() and g.rng.random() < 0.15: blocked = True
+        v2 = bool(g.pod and g.pod.v2); g.force_k = None
+        if v2:                                                         # v2: the defending opponent blocks with its real untapped creatures
+            for o in g.pod.opp: o.blocked_n = 0
+            al_h = [x for x in g.alive() if x not in getattr(g, 'no_hit', ())]
+            if al_h:
+                kd = min(al_h, key=lambda x: min(g.life[x], (21 - g.cdmg[x]) if cmd else 99, (10 - g.poison[x]) if inf else 99))
+                if g.early():
+                    okd = [x for x in al_h if min(g.life[x], (21 - g.cdmg[x]) if cmd else 99) > 1]
+                    kd = min(okd, key=lambda x: g.life[x]) if okd else kd
+                g.force_k = kd; o = g.pod.opp[kd]
+                kk = set(k) | ({'menace'} if not lead.token and 'Menace' in (card(lead.name).get('kw') or []) else set())
+                if 'flying' in lead.tags: kk.add('flying')                 # Akroma's Will
+                if evasive and not (kk & {'flying', 'trample', 'unblockable'}): kk.add('unblockable')   # Rogue's Passage
+                thru = o.block(pw * (2 if ds else 1), kk, g.life[kd])
+                blocked = thru <= 0; v2dmg = thru
+            else: blocked = True; v2dmg = 0
+        else:
+            blocked = (not evasive) and g.blockers() > 0 and g.rng.random() < 0.5
+            if 'flying' in k and 'trample' not in k and 'unblockable' not in k and g.blockers() and g.rng.random() < 0.15: blocked = True
         if not blocked:
             dmg = pw * (2 if ds else 1)
-            if 'trample' in k and not (k & {'flying', 'unblockable'}) and g.blockers() and g.rng.random() < 0.5: dmg = max(0, dmg - 3 * (2 if ds else 1) + (3 if ds else 0))   # a chump soaks ~3
+            if v2: dmg = v2dmg
+            elif 'trample' in k and not (k & {'flying', 'unblockable'}) and g.blockers() and g.rng.random() < 0.5: dmg = max(0, dmg - 3 * (2 if ds else 1) + (3 if ds else 0))   # a chump soaks ~3
             link = any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, lead)) or 'lifelink' in lead.tags
             if s.hit(g, dmg, cmd, inf, link, who=lead):
                 if any(e.name == 'Vibranium Strike Gauntlets' for e in s.on_carrier(g, lead)): g.draw(s.trig_n(g, lead))
@@ -668,8 +689,14 @@ class Wakanda(Base):
         kblock = max(0, g.blockers() - (1 if blocked else 0))
         ground = sorted([p for p in others if not (s.kws(g, p) & {'flying', 'unblockable', 'trample'})], key=lambda p: s.power(g, p), reverse=True)
         for p in others:
+            if v2 and g.force_k is not None:
+                o = g.pod.opp[g.force_k]; pp = s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1)
+                thru = o.block(pp, s.kws(g, p), g.life[g.force_k])
+                if thru <= 0: continue
+                s.hit(g, thru, p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p); continue
             if p in ground[:kblock]: continue
             s.hit(g, s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1), p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p)
+        g.force_k = None
         for p in atk: p.tags.discard('flying') if (p.token or 'Flying' not in (card(p.name).get('kw') or [])) else None; p.tags.discard('lifelink')
         again = (s.trig_n(g, lead) if any(e.name == 'Genji Glove' for e in s.on_carrier(g, lead)) else 0) if first else 0   # Cloud: Genji triggers twice = two extra combats
         if again: lead.tapped = False

@@ -17,8 +17,22 @@ W = [('base', {}), ('answers worth less', {'IVAL': '0.2'}), ('answers worth more
      ('fast pod (they kill 1 turn sooner)', {'DSHIFT': '-1'}), ('slow pod (1 turn later)', {'DSHIFT': '1'}),
      ('table always focuses us', {'MODE': 'arch'}), ('table ignores us', {'MODE': 'pod'}),
      ('threat-heavy pod, answers matter', {'MUSTP': '0.6', 'IVAL': '0.6'})]
+if os.environ.get('POD') == '1' and os.environ.get('POD2', '1') == '1':
+    # pod model v2 (opponents' threat boards): the situations are the things we are actually unsure of in that model
+    W = [('base', {}),
+         ('Krenko answered early less often', {'KHANDI': '0.3'}), ('Krenko never answered early', {'KHANDI': '0'}),
+         ('Sephiroth answered from turn 6', {'SEPHFREE': '6'}), ('open politics (all answer all)', {'POL': 'open'}),
+         ('attacks come at us more', {'ATKUS': '0.8,0.7,0.4'}), ('attacks come at us less', {'ATKUS': '0.4,0.3,0.15'}),
+         ('opponents never hit each other', {'XDMG': '0'}), ('removed pieces come back fast', {'IVAL': '0.2'}),
+         ('fast pod (they develop a turn sooner)', {'DSHIFT': '-1'}), ('slow pod (a turn later)', {'DSHIFT': '1'}),
+         ('table always focuses us', {'MODE': 'arch'}), ('table ignores us', {'MODE': 'pod'}),
+         ('our answers fire freely', {'ANSTHR': '2'})]
+from concurrent.futures import ThreadPoolExecutor
+def one(item):
+    name, env = item
+    return name, json.loads(subprocess.run([sys.executable, __file__, a, b, m, N], env=dict(os.environ, _CHILD='1', **env), capture_output=True, text=True).stdout.strip().split('\n')[-1])
 ok = True
-for name, env in W:
-    r = json.loads(subprocess.run([sys.executable, __file__, a, b, m, N], env=dict(os.environ, _CHILD='1', **env), capture_output=True, text=True).stdout.strip().split('\n')[-1])
-    ok &= r['lo'] > 0; print(f"{name:34s} gain {r['gain']:6.2f} [{r['lo']:6.2f},{r['hi']:6.2f}]  A T8/pw {r['A']}  B T8/pw {r['B']}", flush=True)
+with ThreadPoolExecutor(int(os.environ.get('JOBS', os.cpu_count() or 2))) as ex:    # the worlds run in parallel, printed in order
+    for name, r in ex.map(one, W):
+        ok &= r['lo'] > 0; print(f"{name:38s} gain {r['gain']:6.2f} [{r['lo']:6.2f},{r['hi']:6.2f}]  A T8/pw {r['A']}  B T8/pw {r['B']}", flush=True)
 print('ROBUST' if ok else 'NOT ROBUST in every world', a, '->', b)

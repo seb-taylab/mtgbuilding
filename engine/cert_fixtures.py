@@ -906,3 +906,23 @@ def _():   # owner's pod: Sephiroth never answers Krenko, and nobody touches Sep
     a = not g.pod.cross(1, 'Withering Torment', {'how': 'destroy'}) if False else g.pod.polite(1, k)
     b = g.pod.polite(2, s); g.T = 9; c = not g.pod.polite(2, s)
     return a and b and c
+@fx('V2-real-chump')
+def _():   # Krenko's untapped Goblin tokens chump a big ground T'Challa: no damage, one token dies
+    g = PV(); k = g.pod.opp[0]; k.tok = 5; g.life = [40, 40, 40]; t = tchalla(g); t.ctr = 8
+    for o in g.pod.opp[1:]: o.dead = False
+    g.life = [10, 40, 40]; M().one_combat(g, t, True); return g.life[0] == 10 and k.tok == 4
+@fx('V2-tapped-attackers-cannot-block')
+def _():   # Goblins that attacked on Krenko's turn are still tapped on ours: no chump
+    g = PV(); k = g.pod.opp[0]; k.tok = 5; k.tapped_n = 5; t = tchalla(g); t.ctr = 8; g.life = [10, 40, 40]
+    M().one_combat(g, t, True); return g.life[0] <= 1 and k.tok == 5
+@fx('V2-flier-over-goblins')
+def _():   # Goblin tokens cannot block a flier
+    g = PV(); k = g.pod.opp[0]; k.tok = 5; t = tchalla(g); t.ctr = 8; t.tags.add('flying'); g.life = [10, 40, 40]
+    M().one_combat(g, t, True); return g.life[0] <= 1 and k.tok == 5
+@fx('V2-faerie-blocks-flier')
+def _():   # Sephiroth's Bitterblossom Faeries fly: they chump a flying T'Challa, and the dying Faerie drains us through Zulaport
+    g = PV(); s = g.pod.opp[1]; s.tok = 2; s.fly_tok = 2; s.bf['Zulaport Cutthroat'] = 1; t = tchalla(g); t.ctr = 8; t.tags.add('flying')
+    g.life = [40, 10, 40]; life = g.mylife; M().one_combat(g, t, True); return g.life[1] >= 10 and s.tok == 1 and g.mylife == life - 1   # (Sephiroth also gains from the drain)
+@fx('V2-trample-through-chump')
+def _():   # trample: a 1-toughness chump soaks 1, the rest goes through
+    g = PV(); k = g.pod.opp[0]; k.tok = 5; thru = k.block(10, {'trample'}, 30); return thru == 9 and k.tok == 4

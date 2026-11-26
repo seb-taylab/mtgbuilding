@@ -56,7 +56,7 @@ class Opp:
         s.lib = list(lst); s.rng.shuffle(s.lib)
         s.hand = s.lib[:7]; s.lib = s.lib[7:]
         s.lands = 0; s.bf = collections.Counter(); s.tok = 0; s.sick_tok = 0; s.cmd_on = False; s.cmd_sick = False; s.tax = 0
-        s.dead = False; s.life_gain = 0; s.replace_q = []; s.spent = 0
+        s.dead = False; s.life_gain = 0; s.replace_q = []; s.spent = 0; s.tapped_n = 0; s.fly_tok = 0
         if SHIFT < 0: s.lands += 1                      # fast pod: an extra land up front
         s.skip_drop = SHIFT > 0                         # slow pod: one missed land drop
     # ------------------------------------------------------------ helpers
@@ -162,6 +162,29 @@ class Opp:
         for c in [c for c in s.bf if is_cre(c) and c not in survive]: s.bf[c] = 0
         g.stats['opp_wiped_' + 'KSY'[s.k]] += 1
     def died(s, n, own=True): pass
+    def fliers(s):
+        """Untapped creatures able to block a flier: flying / reach cards on the board, plus flying tokens (Bitterblossom Faeries)."""
+        n = sum(q for c, q in s.bf.items() if is_cre(c) and re.search(r'\b(Flying|Reach)\b', ' '.join(card(c).get('kw') or [])))
+        return n + min(s.fly_tok, s.tok)
+    def block(s, pw, kws, life):
+        """Our attacker (power pw, keywords kws) comes at this opponent (at life). Real blockers: untapped creatures that did not attack last turn.
+        A big hit is chumped with the cheapest body (a token first). Returns damage that gets through; a chump blocker dies (dies-triggers fire)."""
+        if 'unblockable' in kws: return pw
+        avail = max(0, s.creatures() - s.tapped_n - getattr(s, 'blocked_n', 0))
+        if 'flying' in kws: avail = min(avail, s.fliers())
+        need = 2 if 'menace' in kws else 1
+        if avail < need: return pw
+        worth = pw >= 5 or pw >= life / 3 or (s.tok >= 3 and pw >= 2)
+        if not worth: return pw
+        s.blocked_n = getattr(s, 'blocked_n', 0) + need; s.g.stats['real_chump'] += 1
+        for _ in range(need):
+            if s.tok > 0: s.tok -= 1; s.fly_tok = min(s.fly_tok, s.tok)
+            else:
+                cre = [(s.KEY.get(c, 0), c) for c, q in s.bf.items() if q > 0 and is_cre(c)]
+                if cre: s.bf[min(cre)[1]] -= 1
+                elif s.cmd_on: s.cmd_on = False; s.tax += 2
+            s.died(1, own=True)
+        return max(0, pw - need) if 'trample' in kws else 0
     def threats(s):
         """[(score, piece name or CMD or 'token', kinds that can hit it)] - kinds: creature, artifact, enchantment, planeswalker."""
         out = []
@@ -177,7 +200,7 @@ class Opp:
     def step(s):
         """Their whole turn. Called once per round after our turn."""
         if s.dead: return
-        s.draw(1); s.sick_tok = 0; s.cmd_sick = False
+        s.draw(1); s.sick_tok = 0; s.cmd_sick = False; s.tapped_n = 0     # untap step: last turn's attackers can block again
         cast = s.develop()
         s.pod.window(s)                                  # our instant-speed answers before their engines run (summoning-sick threats die first)
         s.engines()
@@ -232,6 +255,7 @@ class Krenko(Opp):
             s.kp = getattr(s, 'kp', 1) + 1; s.make(s.kp); atk += s.kp if s.haste() else 0
         if s.on('General Kreat, the Boltbringer') and atk > 0: s.make(1); atk += 1
         if atk > 0 and g.T >= 3:
+            s.tapped_n = atk
             pw = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (2 if getattr(s, 'quest', 0) >= 5 else 0)
             if s.on('Coat of Arms'): pw += max(0, s.goblins() - 1)
             if s.on('Shared Animosity'): pw += max(0, atk - 1)
@@ -250,6 +274,7 @@ class Krenko(Opp):
 # ===================================================================== Sephiroth
 DRAIN_EACH = ('Zulaport Cutthroat', 'Bastion of Remembrance', 'Marionette Apprentice', 'Syr Konrad, the Grim')
 OUTLET_S = ('Viscera Seer', 'Carrion Feeder', "Ashnod's Altar", 'Phyrexian Altar', 'Yawgmoth, Thran Physician', 'Warren Soultrader', 'Ayara, First of Locthwain')
+FLY_S = ('Bitterblossom', 'Bitterbloom Bearer')     # their tokens are flying Faeries
 FOD_S = {'Bitterblossom': 1, 'Bitterbloom Bearer': 1, 'Dreadhorde Invasion': 1, 'Ophiomancer': 1, 'Jadar, Ghoulcaller of Nephalia': 1}
 RECUR_S = ('Bloodghast', 'Gravecrawler', 'Reassembling Skeleton', 'Nether Traitor', 'Nine-Lives Familiar', 'Forsaken Miner')
 ZOMBIE_S = ('Gravecrawler', 'Gray Merchant of Asphodel', 'Jadar, Ghoulcaller of Nephalia', 'Dreadhorde Invasion')   # Jadar / Dreadhorde make Zombie tokens
@@ -300,7 +325,7 @@ class Sephiroth(Opp):
         return drain and (a or b)
     def engines(s):
         g = s.g
-        s.fod += sum(s.bf[n] * v for n, v in FOD_S.items())
+        s.fod += sum(s.bf[n] * v for n, v in FOD_S.items()); s.fly_tok += sum(s.bf[n] for n in FLY_S)
         if s.on('Bitterblossom'): s.gain(-1)
         if s.loop() and g.T >= 3:
             g.stats['seph_loop'] += 1; s.each(200); return
@@ -318,6 +343,7 @@ class Sephiroth(Opp):
         if s.on("Bolas's Citadel"): s.draw(1)
         atk = s.creatures() - s.tok
         if atk >= 2:                                                  # small attacks with the fliers / zombies - at us or at another player
+            s.tapped_n = atk
             if s.atk_us(): s.hit_us(atk)
             else: s.hit_others_one(atk)
     def spell(s, c):
