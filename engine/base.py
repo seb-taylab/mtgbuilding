@@ -84,7 +84,9 @@ class Base:
             if g.one_spell and g.casts >= 1: break                          # our own Rule of Law effect binds us too
             g.paying_for = g.cmd                                                # Cavern of Souls: coloured only for the chosen creature type
             if g.cmd_zone and s.want_cmd(g) and g.can_pay(card(g.cmd)['cost'], g.tax):
-                g.pay(card(g.cmd)['cost'], g.tax); g.cmd_zone = False; g.casts += 1; g.enter(g.cmd); g.stats['cmd_cast'] += 1
+                g.pay(card(g.cmd)['cost'], g.tax); g.casts += 1
+                if s.countered(g, g.cmd): g.tax += 2; g.stats['cmd_countered'] += 1; s.land_drops(g); continue
+                g.cmd_zone = False; g.enter(g.cmd); g.stats['cmd_cast'] += 1
                 s.land_drops(g); continue
             opts = [(s.priority(g, c), c) for c in g.hand if not g.is_land(c)]
             opts = sorted([o for o in opts if o[0] is not None], reverse=True)
@@ -98,12 +100,19 @@ class Base:
                 if rsv and g.avail() - card(c)['mv'] - extra < rsv and not (g.dead()): continue    # keep the answer mana open
                 if g.can_pay(cost, extra):
                     g.pay(cost, extra); g.hand.remove(c); g.casts += 1
+                    if s.countered(g, c): g.gy.append(c); cast = True; break
                     if getattr(g, 'vial_free', None) == c: g.vial_used = g.T; g.vial_free = None; g.stats['vial'] += 1
                     if EXTRA_LAND.search(g.text(c)): g.bonus_drops += 1          # Urban Evolution, Explore
                     s.resolve(g, c); cast = True; break
             g.paying_for = None
             if not cast and not s.harmonize(g): break
             s.land_drops(g)
+    def countered(s, g, c):
+        """Pod v2: Y'shtola may counter a key spell of ours. Cavern of Souls makes a Human creature spell of the chosen type uncounterable."""
+        if not (g.pod and g.pod.v2): return False
+        ty = getattr(s, 'CAVERN_TYPE', None)
+        if ty and g.on('Cavern of Souls') and 'Creature' in card(c)['type'] and ty in card(c)['type']: g.stats['cavern_uncounterable'] += 1; return False
+        return g.pod.counters(c)
     def ping_cost(s, g, c):
         """Mandatory damage to each opponent that casting c would cause (deck modules override)."""
         return 0

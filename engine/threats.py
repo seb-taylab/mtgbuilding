@@ -69,7 +69,9 @@ class Opp:
     def land_drop(s):
         if s.skip_drop and s.g.T == 3: s.skip_drop = False; return
         l = next((c for c in s.hand if is_land(c)), None)
-        if l: s.hand.remove(l); s.lands += 1
+        if l:
+            s.hand.remove(l); s.lands += 1
+            if s.g.on('Archon of Emeria') and 'Basic' not in card(l)['type']: s.spent += 1; s.g.stats['archon_tapped_land'] += 1   # enters tapped: not usable this turn
     def cmd_cost(s): return int(card(s.CMD)['mv']) + s.tax
     def cast_order(s, c):
         """Cheaper ramp first, then the key pieces, then the rest by mana value (biggest that fits)."""
@@ -77,6 +79,7 @@ class Opp:
         return (1, -s.KEY.get(c, 0), -card(c)['mv'])
     def develop(s):
         """Main phase: land, commander, then spells that fit (one pass, biggest key first). Returns the cast cards."""
+        s.spent += getattr(s, 'tapped_next', 0); s.tapped_next = 0
         s.land_drop(); m = s.mana() - s.spent - s.hold(); cast = []; s.spent = 0
         if s.replace_q and s.rng.random() < (0.2 if s.g.on('Aven Mindcensor') else 0.5):   # a removed piece comes back (tutor / recursion); Mindcensor: their searches see only the top four
             n = s.replace_q.pop(0)
@@ -233,7 +236,14 @@ class Krenko(Opp):
         if c in TOKENS_K and c != 'token': s.tok += TOKENS_K[c]; s.sick_tok += TOKENS_K[c]; s.enters('token', TOKENS_K[c])
         if c == 'token' and s.on('Quest for the Goblin Lord'): s.quest = getattr(s, 'quest', 0) + n
     def spell(s, c):
+        if c == 'Faithless Looting': s.loot(); s.loot_fb = True                # flashback available later
         if c in TOKENS_K: s.tok += TOKENS_K[c]; s.sick_tok += TOKENS_K[c]; s.enters('token', TOKENS_K[c])
+    def loot(s):
+        s.draw(2)
+        for _ in range(2):
+            bad = [c for c in s.hand if c == '_answer'] or ([c for c in s.hand if is_land(c)] if sum(1 for c in s.hand if is_land(c)) >= 2 or s.lands >= 5 else []) or sorted(s.hand, key=lambda c: s.KEY.get(c, 0) if c != '_answer' else -1)
+            if bad: s.hand.remove(bad[0])
+        s.g.stats['krenko_loot'] += 1
     def make(s, n):
         n = int(n)
         if n <= 0: return
@@ -244,6 +254,7 @@ class Krenko(Opp):
         if d: s.target(d * n)
     def engines(s):
         g = s.g; m = max(0, s.mana() - 2)
+        if getattr(s, 'loot_fb', False) and m >= 3 and not g.on('Soulless Jailer'): s.loot_fb = False; s.loot(); g.stats['krenko_flashback'] += 1   # Jailer: no casting from the graveyard
         # combat-step token makers
         s.make(s.bf['Legion Warboss'] + s.bf['Howlsquad Heavy'])
         lin = g.on('Linvala, Keeper of Silence')                   # Linvala: activated abilities of their creatures can't be activated

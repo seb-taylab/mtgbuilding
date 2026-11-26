@@ -46,6 +46,9 @@ class Winota(Base):
             if g.pod and g.pod.v2:
                 for o in g.pod.opp:
                     if not o.dead and o.tok: n = o.tok; o.tok = 0; o.fly_tok = 0; o.died(n); g.stats['khan_tokens'] += n
+        if p.name == 'White Orchid Phantom' and g.pod and g.pod.v2:
+            o = max([o for o in g.pod.opp if not o.dead], key=lambda o: sum(sc for sc, _, _ in o.threats()), default=None)
+            if o: o.tapped_next = getattr(o, 'tapped_next', 0) + 1; g.stats['orchid_land'] += 1
         if p.name == 'Yuffie, Materia Hunter' and g.pod and g.pod.v2:      # gain control of a noncreature artifact: their best one (Coat of Arms, an Altar, a rock)
             import threats
             best = None
@@ -107,8 +110,13 @@ class Winota(Base):
             for _ in range(2): w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.sick = False; w.tapped = True; atk.append(w)
         if 'Myrel, Shield of Argive' in names:                              # X 1/1 Soldier artifact tokens, X = Soldiers we control (not attacking)
             x = sum(1 for q in g.bf if 'soldier' in q.tags or (not q.token and 'Soldier' in card(q.name)['type']))
-            for _ in range(x): g.enter('Soldier', token=True, p=1, t=1, tags=('creature', 'soldier', 'artifact'))
+            for _ in range(x):
+                t = g.enter('Soldier', token=True, p=1, t=1, tags=('creature', 'soldier', 'artifact'))
+                if g.on('Kira Nerys, Firebrand'): t.tapped = True; atk.append(t); g.stats['kira_attacking'] += 1    # Kira: enters tapped and attacking
             g.stats['myrel_soldiers'] += x
+        if 'Legion Warboss' in names:                                      # mentor: +1/+1 counter on an attacking creature with lesser power
+            m = next((p for p in atk if s.token_power(g, p) < 2 and p.name != 'Legion Warboss'), None)
+            if m: m.ctr += 1; g.stats['mentor'] += 1
         if not g.cmd_zone and any(p.name == g.cmd for p in g.bf):
             for _ in trig: s.winota_trigger(g, atk)
         if g.pod and g.pod.v2:
@@ -138,6 +146,16 @@ class Winota(Base):
             for p in sorted([p for p in atk if p in g.bf and p.name != 'Raph & Leo, Sibling Rivals'], key=lambda p: (p.name == g.cmd, pw(p)), reverse=True)[:2]: p.tapped = False
             g.stats['raph'] += 1; return True
         return False
+    def ragavan_exile(s, g, o):
+        """Their top card is exiled (gone from their library); we cast it after combat if its colours are ours and we can pay:
+        a creature joins our board, a removal spell hits their best threat; anything else is just denied to them."""
+        import threats
+        while o.lib and o.lib[0] == '_answer': o.lib.pop(0)
+        if not o.lib: return
+        x = o.lib.pop(0); g.stats['ragavan_exiled'] += 1
+        if threats.is_land(x) or not set(card(x)['ci']) <= set(g.ci) or not g.can_pay(card(x)['cost'] or '{0}'): return
+        if g.is_cre(x): g.pay(card(x)['cost'] or '{0}'); g.enter(x); g.stats['ragavan_cast'] += 1
+        elif g.REMOVAL.search(g.text(x)) and g.pod.answer(x): g.pay(card(x)['cost'] or '{0}'); g.stats['ragavan_cast'] += 1
     def kws(s, g, p, battalion=False):
         k = set()
         if p.token:
@@ -156,7 +174,11 @@ class Winota(Base):
         al = g.alive()
         if not al: return
         if 'Phelia, Exuberant Shepherd' in [p.name for p in dec]:
-            k0 = min(al, key=lambda x: g.life[x]); g.pod.opp[k0].blocked_n = getattr(g.pod.opp[k0], 'blocked_n', 0) + 1; g.stats['phelia_blink'] += 1
+            k0 = min(al, key=lambda x: g.life[x]); o0 = g.pod.opp[k0]
+            if o0.creatures() - o0.tapped_n > 0: o0.blocked_n = getattr(o0, 'blocked_n', 0) + 1; g.stats['phelia_blink'] += 1
+            else:
+                own = next((q for n in ('Khan, Despot by Design', 'Solitude', 'Yuffie, Materia Hunter', 'Goblin Matron', 'Ranger-Captain of Eos', 'Pilgrim of the Ages') for q in g.bf if q.name == n and q not in atk), None)
+                if own: g.phelia_back = own.name; g.leave(own); g.stats['phelia_own'] += 1
         for o in g.pod.opp: o.blocked_n = getattr(o, 'blocked_n', 0) if 'Phelia, Exuberant Shepherd' in [p.name for p in dec] else 0
         plan = {k: 0 for k in al}; cmdd = {k: 0 for k in al}
         for p in sorted(atk, key=lambda p: pw(p), reverse=True):
@@ -171,8 +193,10 @@ class Winota(Base):
             plan[k] += thru * mult
             if thru > 0: p.hit_T = g.T                                        # connected (Ocelot Pride's lifelink check, Ragavan)
             if p.name == g.cmd: cmdd[k] += thru * mult
-            if p.name == 'Ragavan, Nimble Pilferer' and thru > 0:              # combat damage to a player: a Treasure (the exiled card is not cast - stated limit)
+            if p.name == 'Skrelv, Defector Mite' and thru > 0: g.poison[k] += 1; g.stats['toxic'] += 1      # toxic 1
+            if p.name == 'Ragavan, Nimble Pilferer' and thru > 0:              # combat damage to a player: a Treasure, and exile their top card - we may cast it this turn
                 g.enter('Treasure', token=True, tags=('treasure', 'artifact')); g.stats['ragavan_treasure'] += 1
+                s.ragavan_exile(g, g.pod.opp[k])
             if not p.token and thru > 0 and 'Lifelink' in (card(p.name).get('kw') or []): g.gain_life(thru * mult)
             if p.name == 'Hope of Ghirapur' and thru > 0 and g.T >= 5 and p in g.bf:      # sacrifice after damage: that player can't cast noncreature spells until our next turn
                 g.leave(p); g.hope_k = k; g.hope_T = g.T; g.stats['hope_sac'] += 1
@@ -185,6 +209,8 @@ class Winota(Base):
             g.life[k] -= d; g.lost_turn[k] += d; g.cdmg[k] += min(d, cmdd[k])
     def combat(s, g):
         if s.one_combat(g, True) and not g.dead(): s.one_combat(g, False)
+        if getattr(g, 'phelia_back', None):                                # returns at the beginning of the next end step, a +1/+1 counter on it (its ETB fires again)
+            q = g.enter(g.phelia_back); q.ctr += 1; g.phelia_back = None
         for p in [p for p in g.bf if 'warrior' in p.tags]: g.leave(p)
     def saga(s, g):
         """Urza's Saga, precombat main: chapter II from its second turn - {2},{T}: a 0/0 Construct (+1/+1 per artifact we control, a non-Human attacker);
@@ -206,7 +232,20 @@ class Winota(Base):
         if g.can_pay(cost):
             g.pay(cost); g.hand.remove('Sokenzan, Crucible of Defiance'); g.gy.append('Sokenzan, Crucible of Defiance'); g.stats['sokenzan_channel'] += 1
             for _ in range(2): t = g.enter('Spirit', token=True, p=1, t=1, tags=('creature', 'spirit')); t.sick = False
+    def end_step(s, g):
+        if sum(g.lost_turn) > 0 and getattr(g, 'speed', 0) < 4 and (g.on('Howlsquad Heavy') or getattr(g, 'speed', 0) > 0):   # start your engines: speed +1 a turn when an opponent lost life
+            g.speed = getattr(g, 'speed', 0) + 1; g.stats['speed_up'] += 1
+        super().end_step(g)
+    def max_speed(s, g):
+        """Max speed - {T}: add {R} for each Goblin we control (used before casting when there is something to cast; Howlsquad then does not attack)."""
+        h = next((p for p in g.bf if p.name == 'Howlsquad Heavy' and not p.tapped and not p.sick), None)
+        if not h or getattr(g, 'speed', 0) < 4 or not [c for c in g.hand if not g.is_land(c)]: return
+        n = sum(1 for q in g.bf if 'goblin' in q.tags or (not q.token and 'Goblin' in card(q.name)['type']))
+        h.tapped = True
+        for _ in range(n): g.enter('Speed', token=True, sick=False, tags=('src', 'any', 'temp'))
+        g.stats['max_speed_mana'] += n
     def main(s, g, second=False):
+        if not second: s.max_speed(g)
         if not second: s.channel(g)                                     # before the land drop would use Sokenzan as a land
         super().main(g, second)
         if not second: s.saga(g); s.channel(g)

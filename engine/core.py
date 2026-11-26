@@ -126,10 +126,10 @@ def pips(cost):
     return c
 
 class Perm:
-    __slots__ = ('name', 'sick', 'tapped', 'p', 't', 'ctr', 'token', 'tags', 'tmp', 'hit_T')
+    __slots__ = ('name', 'sick', 'tapped', 'p', 't', 'ctr', 'token', 'tags', 'tmp', 'hit_T', 'born')
     def __init__(s, name, sick=True, token=False, p=0, t=0, tags=()):
         s.name, s.sick, s.tapped, s.token = name, sick, False, token
-        s.p, s.t, s.ctr, s.tags, s.tmp, s.hit_T = p, t, 0, set(tags), 0, 0
+        s.p, s.t, s.ctr, s.tags, s.tmp, s.hit_T, s.born = p, t, 0, set(tags), 0, 0, -1
 
 class Game:
     def __init__(s, deck, cmd, mod, rng, mode='gold', maxT=14):
@@ -291,7 +291,7 @@ class Game:
         u = card(c) if not token else None
         pw = p if p is not None else _int(u['p']) if u else 0
         tg = t if t is not None else _int(u['t']) if u else 0
-        perm = Perm(c, sick=sick, token=token, p=pw, t=tg, tags=tags)
+        perm = Perm(c, sick=sick, token=token, p=pw, t=tg, tags=tags); perm.born = s.T
         if u and 'Haste' in (u.get('kw') or []): perm.sick = False
         s.bf.append(perm)
         if not token:
@@ -392,6 +392,7 @@ class Game:
     def lose_life(s, n, why='cost'):
         if n > 0: s.mylife -= n; s.stats['life_' + why] += n
     def gain_life(s, n):
+        if n > 0: s.gained_T = s.T
         if n > 0: s.mylife += n; s.stats['life_gain'] += n
     def early(s): return POLICY and (s.T < FLOOR or (s.T == FLOOR and s.seat < 4))   # house rule (owner, 26 Nov): no elimination until every player has had turn FLOOR - on turn FLOOR only the last seat may kill
     def drain(s, n):
@@ -529,6 +530,7 @@ class Game:
                 else: return s.T
             s.mod.main(s, second=True)
             s.mod.end_step(s)
+            s.bf = [p for p in s.bf if 'temp' not in p.tags]      # mana that lasts only this turn (Howlsquad's max speed)
             s.generic_end_step()
             if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
             if s.dead(): return s.T
@@ -555,10 +557,13 @@ class Game:
             s.hand.remove(c); s.gy.append(c); s.stats['eot_discard'] += 1; s.stats['disc:' + c] += 1
     def generic_end_step(s):
         """Ocelot Pride: a 1/1 Cat if we gained life this turn (a lifelink creature connected); with ten permanents, copies of this turn's tokens too."""
+        if any(not p.token and OCELOT.search(s.text(p.name)) for p in s.bf) and len(s.bf) >= 10: s.blessing = True     # ascend: the city's blessing stays once we control ten permanents
         for p in [p for p in s.bf if not p.token and OCELOT.search(s.text(p.name))]:
-            if not any(getattr(q, 'hit_T', 0) == s.T and 'Lifelink' in (card(q.name).get('kw') or []) for q in s.bf if not q.token): continue
+            if not any(getattr(q, 'hit_T', 0) == s.T and 'Lifelink' in (card(q.name).get('kw') or []) for q in s.bf if not q.token) and not getattr(s, 'gained_T', -1) == s.T: continue
             s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_cat'] += 1
-            if len(s.bf) >= 10: s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_copy'] += 1
+            if getattr(s, 'blessing', False):                    # a copy of each token that entered this turn
+                for q in [q for q in s.bf if q.token and getattr(q, 'born', -1) == s.T and 'creature' in q.tags]:
+                    s.enter(q.name, token=True, p=q.p, t=q.t, tags=tuple(q.tags)); s.stats['ocelot_copy'] += 1
     def opponents_turns(s):
         if s.pod:
             for p in s.bf:

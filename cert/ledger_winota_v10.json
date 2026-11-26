@@ -414,12 +414,14 @@
    },
    {
     "text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
-    "status": "MODEL_LIMIT",
-    "where": "core.land_colours: any colour only while paying for a Human creature spell (base.main sets paying_for)",
+    "status": "HANDLED",
+    "where": "core.land_colours: any colour only while paying for a Human creature spell (base.main sets paying_for); base.countered: a Human creature spell can't be countered while Cavern of Souls is on the battlefield",
     "fixtures": [
-     "WN-L-cavern-human"
+     "WN-L-cavern-human",
+     "WN-X-cavern-uncounterable",
+     "WN-X-countered"
     ],
-    "note": "HANDLED: core.land_colours: any colour only while paying for a Human creature spell (base.main sets paying_for) | MODEL_LIMIT: can't be countered: Y'shtola's counters only target our KEY spells; the uncounterable rider is not tracked per payment",
+    "note": "HANDLED: core.land_colours: any colour only while paying for a Human creature spell (base.main sets paying_for) | HANDLED: base.countered: a Human creature spell can't be countered while Cavern of Souls is on the battlefield",
     "parts": [
      {
       "status": "HANDLED",
@@ -430,10 +432,13 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "can't be countered: Y'shtola's counters only target our KEY spells; the uncounterable rider is not tracked per payment",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "base.countered: a Human creature spell can't be countered while Cavern of Souls is on the battlefield",
+      "fixtures": [
+       "WN-X-cavern-uncounterable",
+       "WN-X-countered"
+      ],
+      "note": ""
      }
     ]
    }
@@ -1536,12 +1541,13 @@
    },
    {
     "text": "Sacrifice Boromir: Creatures you control gain indestructible until end of turn. The Ring tempts you.",
-    "status": "MODEL_LIMIT",
-    "where": "pod.respond: sacrificed - creatures gain indestructible (destroy wipes / removal)",
+    "status": "HANDLED",
+    "where": "pod.respond: sacrificed - creatures gain indestructible (destroy wipes / removal); pod.respond: the Ring tempts us - Winota becomes Ring-bearer (legendary already; can't be blocked by greater power: their blockers are 1/1 tokens, so it rarely matters)",
     "fixtures": [
-     "WN-P-boromir-sac"
+     "WN-P-boromir-sac",
+     "WN-X-ring"
     ],
-    "note": "HANDLED: pod.respond: sacrificed - creatures gain indestructible (destroy wipes / removal) | MODEL_LIMIT: the Ring tempts you: no Ring-bearer benefit is modelled (Boromir is gone)",
+    "note": "HANDLED: pod.respond: sacrificed - creatures gain indestructible (destroy wipes / removal) | HANDLED: pod.respond: the Ring tempts us - Winota becomes Ring-bearer (legendary already; can't be blocked by greater power: their blockers are 1/1 tokens, so it rarely matters)",
     "parts": [
      {
       "status": "HANDLED",
@@ -1552,10 +1558,12 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "the Ring tempts you: no Ring-bearer benefit is modelled (Boromir is gone)",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "pod.respond: the Ring tempts us - Winota becomes Ring-bearer (legendary already; can't be blocked by greater power: their blockers are 1/1 tokens, so it rarely matters)",
+      "fixtures": [
+       "WN-X-ring"
+      ],
+      "note": ""
      }
     ]
    }
@@ -1787,10 +1795,12 @@
   "clauses": [
    {
     "text": "Other Goblin creatures you control attack each combat if able.",
-    "status": "MODEL_LIMIT",
-    "note": "other Goblins must attack: in this deck they always attack anyway",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "base.attackers: every able creature attacks each combat - other Goblins included",
+    "fixtures": [
+     "WN-C-rabblemaster"
+    ],
+    "note": ""
    },
    {
     "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste.",
@@ -1829,10 +1839,12 @@
   "clauses": [
    {
     "text": "Mentor",
-    "status": "MODEL_LIMIT",
-    "note": "mentor (+1/+1 counter on a smaller attacker): not modelled - small",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: mentor - +1/+1 counter on an attacker with lesser power",
+    "fixtures": [
+     "WN-X-mentor"
+    ],
+    "note": ""
    },
    {
     "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.",
@@ -1861,10 +1873,12 @@
   "clauses": [
    {
     "text": "Start your engines!",
-    "status": "MODEL_LIMIT",
-    "note": "start your engines (speed): max speed mana ability not used",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "sim_winota.end_step: speed +1 once a turn when an opponent lost life during our turn (max 4)",
+    "fixtures": [
+     "WN-X-speed"
+    ],
+    "note": ""
    },
    {
     "text": "Other Goblins you control have haste.",
@@ -1886,10 +1900,12 @@
    },
    {
     "text": "Max speed — {T}: Add {R} for each Goblin you control.",
-    "status": "MODEL_LIMIT",
-    "note": "max speed {T}: add {R} per Goblin - not used",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "sim_winota.max_speed: at speed 4, {T}: {R} per Goblin (this turn only) when there is something to cast",
+    "fixtures": [
+     "WN-X-speed"
+    ],
+    "note": ""
    }
   ],
   "usage": {
@@ -2272,12 +2288,13 @@
   "clauses": [
    {
     "text": "Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.",
-    "status": "MODEL_LIMIT",
-    "where": "sim_winota.v2_damage: combat damage to a player -> a Treasure",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: combat damage to a player -> a Treasure; sim_winota.ragavan_exile: their top card exiled (denied); cast after combat if its colours are ours and affordable (a creature joins us, removal hits their best threat)",
     "fixtures": [
-     "WN-C-ragavan"
+     "WN-C-ragavan",
+     "WN-X-ragavan-cast"
     ],
-    "note": "HANDLED: sim_winota.v2_damage: combat damage to a player -> a Treasure | MODEL_LIMIT: the exiled top card of their library is not cast",
+    "note": "HANDLED: sim_winota.v2_damage: combat damage to a player -> a Treasure | HANDLED: sim_winota.ragavan_exile: their top card exiled (denied); cast after combat if its colours are ours and affordable (a creature joins us, removal hits their best threat)",
     "parts": [
      {
       "status": "HANDLED",
@@ -2288,10 +2305,12 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "the exiled top card of their library is not cast",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "sim_winota.ragavan_exile: their top card exiled (denied); cast after combat if its colours are ours and affordable (a creature joins us, removal hits their best threat)",
+      "fixtures": [
+       "WN-X-ragavan-cast"
+      ],
+      "note": ""
      }
     ]
    },
@@ -2354,12 +2373,13 @@
    },
    {
     "text": "Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.",
-    "status": "MODEL_LIMIT",
-    "where": "sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step",
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step; sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
     "fixtures": [
-     "WN-C-phelia"
+     "WN-C-phelia",
+     "WN-X-phelia-own"
     ],
-    "note": "HANDLED: sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step | MODEL_LIMIT: blinking our own permanent for a +1/+1 counter is not used",
+    "note": "HANDLED: sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step | HANDLED: sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
     "parts": [
      {
       "status": "HANDLED",
@@ -2370,10 +2390,12 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "blinking our own permanent for a +1/+1 counter is not used",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
+      "fixtures": [
+       "WN-X-phelia-own"
+      ],
+      "note": ""
      }
     ]
    }
@@ -2414,10 +2436,12 @@
    },
    {
     "text": "Nonbasic lands your opponents control enter tapped.",
-    "status": "MODEL_LIMIT",
-    "note": "nonbasic lands they play enter tapped: their mana is an abstract curve",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "threats.land_drop: a nonbasic land they play enters tapped - one less mana that turn",
+    "fixtures": [
+     "WN-X-archon-land"
+    ],
+    "note": ""
    }
   ],
   "usage": {
@@ -2520,10 +2544,13 @@
    },
    {
     "text": "Players can't cast noncreature spells from graveyards or exile.",
-    "status": "MODEL_LIMIT",
-    "note": "casting from graveyard / exile: their flashback / exile casting is not modelled",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "threats.Krenko: no Faithless Looting flashback; pod: no Emet-Selch recast from Y'shtola's graveyard",
+    "fixtures": [
+     "WN-X-jailer-flashback",
+     "WN-X-emet"
+    ],
+    "note": ""
    }
   ],
   "usage": {
@@ -2657,10 +2684,12 @@
   "clauses": [
    {
     "text": "Toxic 1",
-    "status": "MODEL_LIMIT",
-    "note": "toxic 1: poison counters never decide a game here",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "sim_winota.v2_damage: toxic 1 - a poison counter when it connects",
+    "fixtures": [
+     "WN-X-toxic"
+    ],
+    "note": ""
    },
    {
     "text": "Skrelv can't block.",
@@ -2741,17 +2770,20 @@
    },
    {
     "text": "Ascend",
-    "status": "MODEL_LIMIT",
-    "note": "ascend: city's blessing counted as ten permanents in core.generic_end_step",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "core.generic_end_step: ascend - the city's blessing is kept once we control ten permanents",
+    "fixtures": [
+     "WN-X-ocelot-blessing"
+    ],
+    "note": ""
    },
    {
     "text": "At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's blessing, for each token you control that entered this turn, create a token that's a copy of it.",
     "status": "HANDLED",
-    "where": "core.generic_end_step: life gained this turn -> a 1/1 Cat; with ten permanents a copy too",
+    "where": "core.generic_end_step: life gained this turn -> a 1/1 Cat; with the city's blessing a copy of each token that entered this turn",
     "fixtures": [
-     "WN-C-ocelot-lifelink"
+     "WN-C-ocelot-lifelink",
+     "WN-X-ocelot-blessing"
     ],
     "note": ""
    }
@@ -2782,10 +2814,12 @@
    },
    {
     "text": "If a creature you control would enter while you control an attacking creature, instead it enters tapped and attacking.",
-    "status": "MODEL_LIMIT",
-    "note": "creatures entering while we control an attacker enter tapped and attacking: only Winota's Humans do so in the model",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "sim_winota.one_combat: creatures entering while we attack enter tapped and attacking (Myrel's Soldiers; Winota's Humans already do)",
+    "fixtures": [
+     "WN-X-kira-soldiers"
+    ],
+    "note": ""
    },
    {
     "text": "Whenever another creature you control enters, it gets +1/+1 until end of turn.",
@@ -2823,10 +2857,12 @@
    },
    {
     "text": "When this creature enters, destroy up to one target nonbasic land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
-    "status": "MODEL_LIMIT",
-    "note": "destroy a nonbasic land: their mana is an abstract curve and they fetch a basic back",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "sim_winota.on_enter: their nonbasic destroyed, a basic searched that enters tapped - one less mana on their next turn",
+    "fixtures": [
+     "WN-X-orchid"
+    ],
+    "note": ""
    }
   ],
   "usage": {
@@ -3071,12 +3107,13 @@
   "clauses": [
    {
     "text": "Counter target spell. Choose 1, 2, or 3 at random. Its controller mills that many cards, then exiles cards from the top of their library until they exile a nonland card with a different name than that spell. They may cast that card without paying its mana cost. Then they put the exiled cards on the bottom of their library in a random order.",
-    "status": "MODEL_LIMIT",
-    "where": "pod.respond: counter target spell (a wipe or removal)",
+    "status": "HANDLED",
+    "where": "pod.respond: counter target spell (a wipe or removal); pod.respond: they mill 1-3, then cast the next nonland card of their library free",
     "fixtures": [
-     "WN-P-trickery"
+     "WN-P-trickery",
+     "WN-X-trickery-freecast"
     ],
-    "note": "HANDLED: pod.respond: counter target spell (a wipe or removal) | MODEL_LIMIT: they mill and cast a random replacement card: not modelled",
+    "note": "HANDLED: pod.respond: counter target spell (a wipe or removal) | HANDLED: pod.respond: they mill 1-3, then cast the next nonland card of their library free",
     "parts": [
      {
       "status": "HANDLED",
@@ -3087,10 +3124,12 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "they mill and cast a random replacement card: not modelled",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "pod.respond: they mill 1-3, then cast the next nonland card of their library free",
+      "fixtures": [
+       "WN-X-trickery-freecast"
+      ],
+      "note": ""
      }
     ]
    }

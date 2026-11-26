@@ -363,3 +363,65 @@ _wregister()
 def _():   # Skrelv can't block: Krenko's attack goes past it
     g = WP(T=7); k = g.pod.opp[0]; k.tok = 1; k.tapped_n = 0; cre(g, 'Skrelv, Defector Mite'); k.atk_us = lambda: True; life = g.mylife
     k.engines(); return g.mylife < life and g.on('Skrelv, Defector Mite')
+
+# ------------------------------------------------------------------ the 15 details the owner asked to model (26 Nov)
+def _ycounter():
+    import pod; return next(c for c, v in pod.CARDS.items() if v[0] == 2 and v[1] == 'counter' and v[2].get('any'))
+@fx('WN-X-countered')
+def _():   # Y'shtola counters Winota (a key spell) when she holds a counter and mana: tax goes up by 2
+    g = WP(T=6); g.hand = []; [land(g, 'Plains') for _ in range(2)]; [land(g, 'Mountain') for _ in range(2)]; g.pod.hand[2] = [_ycounter()]; g.pod.arch = True; g.pod.rng.random = lambda: 0.9
+    WM().main(g); return g.cmd_zone and g.tax == 2 and g.stats['cmd_countered'] == 1
+@fx('WN-X-cavern-uncounterable')
+def _():   # Cavern of Souls (Human) on the battlefield: Winota (a Human) can't be countered
+    g = WP(T=6); g.hand = []; land(g, 'Cavern of Souls'); land(g, 'Plains'); [land(g, 'Mountain') for _ in range(2)]; g.pod.hand[2] = [_ycounter()]; g.pod.arch = True; g.pod.rng.random = lambda: 0.9
+    WM().main(g); return not g.cmd_zone and g.stats['cavern_uncounterable'] == 1 and g.pod.hand[2]
+@fx('WN-X-ring')
+def _():   # Boromir sacrificed: creatures indestructible, and the Ring tempts us (Winota Ring-bearer)
+    g = WP(T=7); winota(g); cre(g, 'Boromir, Warden of the Tower'); g.hand = []; g.pod.wipe('destroy', 'B'); return g.on(g.cmd) and getattr(g, 'ring', 0) == 1
+@fx('WN-X-mentor')
+def _():   # Legion Warboss attacks: mentor puts a +1/+1 counter on an attacker with lesser power (its own Goblin token)
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Legion Warboss'); WM().one_combat(g, True); return any(p.name == 'Goblin' and p.ctr == 1 for p in g.bf)
+@fx('WN-X-speed')
+def _():   # start your engines: speed +1 at end of a turn an opponent lost life; at max speed Howlsquad taps for {R} per Goblin (this turn only)
+    g = WN(T=5); h = cre(g, 'Howlsquad Heavy'); g.lost_turn = [3, 0, 0]; g.speed = 3; WM().end_step(g); a = g.speed
+    [g.enter('Goblin', token=True, p=1, t=1, tags=('creature', 'goblin')) for _ in range(2)]; g.hand = ['Memnite']; WM().max_speed(g); n = g.avail()
+    return a == 4 and n == 3 and h.tapped
+@fx('WN-X-ragavan-cast')
+def _():   # Ragavan connects: their top card is exiled; a castable red creature of theirs (Goblin Instigator) comes to our side
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Ragavan, Nimble Pilferer'); [land(g, 'Mountain') for _ in range(3)]; g.pod.opp[0].lib = ['Goblin Instigator', 'Mountain']
+    g.life = [20, 40, 40]; WM().one_combat(g, True); return g.on('Goblin Instigator') and g.pod.opp[0].lib == ['Mountain']
+@fx('WN-X-phelia-own')
+def _():   # Phelia attacks into an empty board: blink our Khan - it comes back with a +1/+1 counter and pings each opponent again
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Phelia, Exuberant Shepherd'); k = cre(g, 'Khan, Despot by Design', sick=True); l0 = list(g.life)
+    WM().combat(g); kh = next((p for p in g.bf if p.name == 'Khan, Despot by Design'), None); return kh and kh.ctr == 1 and sum(l0) - sum(g.life) >= 3 + 2
+@fx('WN-X-toxic')
+def _():   # Skrelv connects: toxic 1 - a poison counter
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Skrelv, Defector Mite'); g.life = [20, 40, 40]; WM().one_combat(g, True); return sum(g.poison) == 1
+@fx('WN-X-ocelot-blessing')
+def _():   # Ocelot Pride with the city's blessing (ten permanents): the Cat plus a copy of each token that entered this turn
+    g = WN(T=5); cre(g, 'Ocelot Pride'); [land(g, 'Plains') for _ in range(9)]; g.enter('Goblin', token=True, p=1, t=1, tags=('creature', 'goblin')); g.gain_life(1)
+    g.generic_end_step(); return getattr(g, 'blessing', False) and sum(1 for p in g.bf if p.name == 'Goblin') == 2 and sum(1 for p in g.bf if p.name == 'Cat') == 2
+@fx('WN-X-kira-soldiers')
+def _():   # Kira: Myrel's Soldiers enter tapped and attacking
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Kira Nerys, Firebrand', sick=True); cre(g, 'Myrel, Shield of Argive'); WM().one_combat(g, True)
+    return g.stats['kira_attacking'] >= 1 and all(p.tapped for p in g.bf if p.name == 'Soldier')
+@fx('WN-X-archon-land')
+def _():   # Archon: a nonbasic land they play enters tapped - one less mana that turn
+    g = WP(T=7); cre(g, 'Archon of Emeria'); y = g.pod.opp[2]; y.hand = ['Watery Grave'] if core.card('Watery Grave') else []; y.land_drop(); return y.spent == 1
+@fx('WN-X-orchid')
+def _():   # White Orchid Phantom: their nonbasic destroyed, a basic comes back tapped - one less mana on their next turn
+    g = WP(T=7); g.pod.opp[0].bf['Impact Tremors'] = 1; cre(g, 'White Orchid Phantom'); return g.pod.opp[0].tapped_next == 1
+@fx('WN-X-jailer-flashback')
+def _():   # Soulless Jailer: Krenko can't flash back Faithless Looting
+    g = WP(T=7); k = g.pod.opp[0]; k.lands = 6; k.loot_fb = True; cre(g, 'Soulless Jailer'); k.engines(); a = k.loot_fb
+    g2 = WP(T=7); k2 = g2.pod.opp[0]; k2.lands = 6; k2.loot_fb = True; k2.lib = ['Mountain'] * 5; k2.engines(); return a and not k2.loot_fb
+@fx('WN-X-emet')
+def _():   # Emet-Selch: Y'shtola recasts an instant/sorcery from her graveyard once a turn; Soulless Jailer stops it
+    import pod; kc = next(c for c, v in pod.CARDS.items() if v[0] == 2 and v[1] == 'kill')
+    g = WP(T=7); g.pod.opp[2].bf['Emet-Selch of the Third Seat'] = 1; g.pod.gy[2] = [kc]; g.pod.their_turns(); a = g.stats.get('emet_recast', 0)
+    g2 = WP(T=7); cre(g2, 'Soulless Jailer'); g2.pod.opp[2].bf['Emet-Selch of the Third Seat'] = 1; g2.pod.gy[2] = [kc]; g2.pod.their_turns()
+    return a == 1 and not g2.stats.get('emet_recast', 0)
+@fx('WN-X-trickery-freecast')
+def _():   # Tibalt's Trickery counters their wipe: they mill 1-3 and cast the next nonland card free
+    g = WP(T=7); winota(g); g.hand = ["Tibalt's Trickery"]; g.pool_left = 2; k = g.pod.opp[0]; k.lib = ['Mountain', 'Mountain', 'Mountain', 'Goblin King', 'Mountain']
+    g.pod._caster = 0; g.pod.wipe('minus', 'R'); return g.on(g.cmd) and k.bf['Goblin King'] == 1

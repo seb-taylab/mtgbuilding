@@ -59,7 +59,7 @@ class Pod:
         s.hand = [[c for c in s.lib[k][:7] if c] for k in range(3)]
         s.lib = [s.lib[k][7:] for k in range(3)]
         s.engines = [[], [], []]
-        s.arch = (g.mode == 'arch'); s.cast_n = [0, 0, 0]
+        s.arch = (g.mode == 'arch'); s.cast_n = [0, 0, 0]; s.gy = [[], [], []]; s._caster = None
         import threats; s.v2 = threats.POD2; s.opp = None
         if s.v2:
             inter = [set(n.split('#')[0] for n, v in CARDS.items() if v[0] == k) for k in range(3)]
@@ -97,7 +97,7 @@ class Pod:
         """During our turn the opponents can't cast spells: Myrel, Shield of Argive / Voice of Victory on our battlefield, or Ranger-Captain sacrificed this turn."""
         g = s.g; return g.on('Myrel, Shield of Argive') or g.on('Voice of Victory') or getattr(g, 'ranger_T', -1) == g.T
     def spend(s, k, c):
-        s.cast_n[k] += 1
+        s.cast_n[k] += 1; s.gy[k].append(c)
         s.hand[k].remove(c); s.g.stats['pod_' + c.split('#')[0]] += 1
         if s.opp: s.opp[k].spent += CARDS[c][3]                     # the answer's mana is not there for their threats
         if s.opp and k == Y: s.opp[Y].trigger(c.split('#')[0])        # Y'shtola: their answers of mana value 3+ ping us too
@@ -125,7 +125,10 @@ class Pod:
         if g.shield_T == g.T and how == 'destroy': return 'all'
         if how == 'destroy':                                           # Selfless Spirit / Boromir on the battlefield: sacrifice - creatures gain indestructible
             sp = next((p for p in g.bf if p.name in ('Selfless Spirit', 'Boromir, Warden of the Tower')), None)
-            if sp: g.leave(sp); g.stats['sac_indestructible'] += 1; return 'all'
+            if sp:
+                g.leave(sp); g.stats['sac_indestructible'] += 1
+                if sp.name == 'Boromir, Warden of the Tower': g.ring = getattr(g, 'ring', 0) + 1; g.stats['ring_tempts'] += 1   # the Ring tempts you: Winota becomes Ring-bearer (legendary; can't be blocked by greater power - their blockers are 1/1s)
+                return 'all'
         best = None
         for c in list(g.hand):
             u = card(c); t = g.text(c)
@@ -153,6 +156,12 @@ class Pod:
         if not best: return False
         c, res, free, mn = best
         g.hand.remove(c); g.gy.append(c)
+        if c == "Tibalt's Trickery" and s.opp and s._caster is not None:
+            o = s.opp[s._caster]
+            for _ in range(s.rng.choice([1, 2, 3])):
+                if o.lib: o.lib.pop(0)
+            while o.lib and (o.lib[0] == '_answer' or __import__('threats').is_land(o.lib[0])): o.lib.pop(0)
+            if o.lib: x = o.lib.pop(0); o.resolve(x); g.stats['trickery_free_cast'] += 1
         if not free and g.pool_left >= card(c)['mv']: g.pool_left -= int(card(c)['mv'])
         elif not free:                                                   # paid with the alternative cost
             t = g.text(c)
@@ -258,6 +267,9 @@ class Pod:
                 s.opp[k].step()
                 if g.mylife <= 0: return
             s.draw(k)
+            if s.opp and k == Y and s.opp[Y].on('Emet-Selch of the Third Seat') and not g.on('Soulless Jailer') and getattr(s, 'emet_T', -1) != g.T:
+                back = next((c for c in s.gy[Y] if CARDS[c][1] in ('kill', 'counter', 'wipe') and CARDS[c][4] in ('i', 's')), None)   # once a turn: an instant/sorcery from her graveyard (then exiled)
+                if back: s.gy[Y].remove(back); s.hand[Y].append(back); s.emet_T = g.T; g.stats['emet_recast'] += 1
             for e in s.engines[k]:
                 if e == 'engine_art' and s.at_us(): s.kill_noncreature(k, 'Goblin Trashmaster', 'R', art_only=True)
                 if e == 'engine_ping':
@@ -272,8 +284,8 @@ class Pod:
                 if kind in ('engine_art', 'engine_ping', 'engine_edict'): s.spend(k, c); s.engines[k].append(kind); break
                 if kind == 'wipe':
                     big = s.threat() and g.count(g.is_cre_perm) >= 1
-                    if big and (s.arch or s.rng.random() < 0.5): s.spend(k, c); s.wipe(prm['how'], cols); break
-                    if s.opp and s.board_big(k) and not (k == S and __import__('threats').POL == 'seb') and s.rng.random() < 0.7: s.spend(k, c); s.wipe(prm['how'], cols); g.stats['pod_wipe_for_table'] += 1; break
+                    if big and (s.arch or s.rng.random() < 0.5): s._caster = k; s.spend(k, c); s.wipe(prm['how'], cols); break
+                    if s.opp and s.board_big(k) and not (k == S and __import__('threats').POL == 'seb') and s.rng.random() < 0.7: s._caster = k; s.spend(k, c); s.wipe(prm['how'], cols); g.stats['pod_wipe_for_table'] += 1; break
                 if kind == 'nova':
                     if s.threat() and (s.arch or s.rng.random() < 0.5):
                         s.spend(k, c)
