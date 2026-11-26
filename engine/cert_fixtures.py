@@ -9,6 +9,7 @@ def fx(i):
     def d(f): REG[i] = f; return f
     return d
 def run_all():
+    import cert_fixtures_winota                       # registers the Winota fixtures
     out = {}
     for i, f in REG.items():
         try: r = f(); out[i] = (bool(r), '' if r else 'expected result not met')

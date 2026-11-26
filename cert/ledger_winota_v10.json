@@ -1,0 +1,1325 @@
+{
+ "Winota, Joiner of Forces": {
+  "oracle_hash": "807f9017ea568dca",
+  "clauses": [
+   {
+    "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Ancient Tomb": {
+  "oracle_hash": "bd9289b79c10a32b",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}. This land deals 2 damage to you.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Angrath's Marauders": {
+  "oracle_hash": "b3bb3c34bdd5c92f",
+  "clauses": [
+   {
+    "text": "If a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Archivist of Oghma": {
+  "oracle_hash": "f6aaae6d9cb33b87",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "GAP"
+   },
+   {
+    "text": "Whenever an opponent searches their library, you gain 1 life and draw a card.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Archon of Emeria": {
+  "oracle_hash": "8d4fedc4658b9827",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "GAP"
+   },
+   {
+    "text": "Each player can't cast more than one spell each turn.",
+    "status": "GAP"
+   },
+   {
+    "text": "Nonbasic lands your opponents control enter tapped.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Arena of Glory": {
+  "oracle_hash": "c0ed0caed4320bc4",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Mountain.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R}.",
+    "status": "GAP"
+   },
+   {
+    "text": "{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Arid Mesa": {
+  "oracle_hash": "ad6fe6725f9777d1",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Aven Mindcensor": {
+  "oracle_hash": "4998d2f769f88a00",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "GAP"
+   },
+   {
+    "text": "Flying",
+    "status": "GAP"
+   },
+   {
+    "text": "If an opponent would search a library, that player searches the top four cards of that library instead.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Battlefield Forge": {
+  "oracle_hash": "354a6e483bc9f379",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R} or {W}. This land deals 1 damage to you.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Blade Historian": {
+  "oracle_hash": "1ac66ed60ea68dd5",
+  "clauses": [
+   {
+    "text": "Attacking creatures you control have double strike.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Bloodstained Mire": {
+  "oracle_hash": "7755d46d99f30a4c",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Boromir, Warden of the Tower": {
+  "oracle_hash": "a4ee51fc97467297",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "GAP"
+   },
+   {
+    "text": "Whenever an opponent casts a spell, if no mana was spent to cast it, counter that spell.",
+    "status": "GAP"
+   },
+   {
+    "text": "Sacrifice Boromir: Creatures you control gain indestructible until end of turn. The Ring tempts you.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Boros Signet": {
+  "oracle_hash": "7ba22a5754969925",
+  "clauses": [
+   {
+    "text": "{1}, {T}: Add {R}{W}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Captain Jean-Luc Picard": {
+  "oracle_hash": "227fdc0e62b5d179",
+  "clauses": [
+   {
+    "text": "Other creatures you control get +1/+1.",
+    "status": "GAP"
+   },
+   {
+    "text": "Whenever you cast a creature or Spacecraft spell, create a 1/1 red Officer creature token.",
+    "status": "GAP"
+   },
+   {
+    "text": "Tap seven untapped Officers you control: Search your library for a Spacecraft card, put it onto the battlefield with seven charge counters on it, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Cathar Commando": {
+  "oracle_hash": "d95d6104465d7826",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "GAP"
+   },
+   {
+    "text": "{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Cavern of Souls": {
+  "oracle_hash": "b968f93d729e698e",
+  "clauses": [
+   {
+    "text": "As this land enters, choose a creature type.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Chrome Mox": {
+  "oracle_hash": "259d1cbf8d99c1c6",
+  "clauses": [
+   {
+    "text": "Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add one mana of any of the exiled card's colors.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "City of Brass": {
+  "oracle_hash": "4bd77fa0a807847a",
+  "clauses": [
+   {
+    "text": "Whenever this land becomes tapped, it deals 1 damage to you.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add one mana of any color.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "City of Traitors": {
+  "oracle_hash": "442ff947cfc9988f",
+  "clauses": [
+   {
+    "text": "When you play another land, sacrifice this land.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Clifftop Retreat": {
+  "oracle_hash": "6d0dc592f3179856",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Mountain or a Plains.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Combat Celebrant": {
+  "oracle_hash": "9c5a3042bfb8bf82",
+  "clauses": [
+   {
+    "text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Command Tower": {
+  "oracle_hash": "66c16441c3cc0bda",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color in your commander's color identity.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Deflecting Swat": {
+  "oracle_hash": "17fd663aeb1c0658",
+  "clauses": [
+   {
+    "text": "If you control a commander, you may cast this spell without paying its mana cost.",
+    "status": "GAP"
+   },
+   {
+    "text": "You may choose new targets for target spell or ability.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Eiganjo, Seat of the Empire": {
+  "oracle_hash": "c18dc56be866acbb",
+  "clauses": [
+   {
+    "text": "{T}: Add {W}.",
+    "status": "GAP"
+   },
+   {
+    "text": "Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Goblin Matron": {
+  "oracle_hash": "e5710f08a90938a5",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Flare of Fortitude": {
+  "oracle_hash": "7abff7bd1c1ca675",
+  "clauses": [
+   {
+    "text": "You may sacrifice a nontoken white creature rather than pay this spell's mana cost.",
+    "status": "GAP"
+   },
+   {
+    "text": "Until end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Flawless Maneuver": {
+  "oracle_hash": "e790d818a4bef2d7",
+  "clauses": [
+   {
+    "text": "If you control a commander, you may cast this spell without paying its mana cost.",
+    "status": "GAP"
+   },
+   {
+    "text": "Creatures you control gain indestructible until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Flooded Strand": {
+  "oracle_hash": "93e35fbd43e99f6f",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Fíli and Kíli, Joyous": {
+  "oracle_hash": "6783542c8aa028a1",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Gemstone Caverns": {
+  "oracle_hash": "e4a0428b5ff2c573",
+  "clauses": [
+   {
+    "text": "If this card is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Gingerbrute": {
+  "oracle_hash": "fe99a656254ff795",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "GAP"
+   },
+   {
+    "text": "{1}: This creature can't be blocked this turn except by creatures with haste.",
+    "status": "GAP"
+   },
+   {
+    "text": "{2}, {T}, Sacrifice this creature: You gain 3 life.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Giver of Runes": {
+  "oracle_hash": "88cd9c584af0f0aa",
+  "clauses": [
+   {
+    "text": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Goblin Rabblemaster": {
+  "oracle_hash": "ce516df23d18375a",
+  "clauses": [
+   {
+    "text": "Other Goblin creatures you control attack each combat if able.",
+    "status": "GAP"
+   },
+   {
+    "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste.",
+    "status": "GAP"
+   },
+   {
+    "text": "Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Goblin.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Pilgrim of the Ages": {
+  "oracle_hash": "02d28ca306958748",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
+    "status": "GAP"
+   },
+   {
+    "text": "{6}: Return this card from your graveyard to your hand.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Alseid of Life's Bounty": {
+  "oracle_hash": "4803f424a6ef810d",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "GAP"
+   },
+   {
+    "text": "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Hope of Ghirapur": {
+  "oracle_hash": "7569368cbb70db89",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "GAP"
+   },
+   {
+    "text": "Sacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Howlsquad Heavy": {
+  "oracle_hash": "533470557d183dda",
+  "clauses": [
+   {
+    "text": "Start your engines!",
+    "status": "GAP"
+   },
+   {
+    "text": "Other Goblins you control have haste.",
+    "status": "GAP"
+   },
+   {
+    "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token attacks this combat if able.",
+    "status": "GAP"
+   },
+   {
+    "text": "Max speed — {T}: Add {R} for each Goblin you control.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Springleaf Drum": {
+  "oracle_hash": "eaa6ff19a5ec1e5e",
+  "clauses": [
+   {
+    "text": "{T}, Tap an untapped creature you control: Add one mana of any color.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Inspiring Vantage": {
+  "oracle_hash": "47bc8ef949f63745",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control two or fewer other lands.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Khan, Despot by Design": {
+  "oracle_hash": "1b87feb652549ab1",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "GAP"
+   },
+   {
+    "text": "When Khan enters, he deals 1 damage to each opponent and each creature your opponents control.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Kira Nerys, Firebrand": {
+  "oracle_hash": "7bc7956ae148ce37",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "GAP"
+   },
+   {
+    "text": "If a creature you control would enter while you control an attacking creature, instead it enters tapped and attacking.",
+    "status": "GAP"
+   },
+   {
+    "text": "Whenever another creature you control enters, it gets +1/+1 until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Legion Loyalist": {
+  "oracle_hash": "d25b2f868ac43490",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "GAP"
+   },
+   {
+    "text": "Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Legion Warboss": {
+  "oracle_hash": "e3a09fdcc124c1d0",
+  "clauses": [
+   {
+    "text": "Mentor",
+    "status": "GAP"
+   },
+   {
+    "text": "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Linvala, Keeper of Silence": {
+  "oracle_hash": "ae458f815e5fd2da",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "GAP"
+   },
+   {
+    "text": "Activated abilities of creatures your opponents control can't be activated.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Lotus Petal": {
+  "oracle_hash": "aaf522dacc76dfb6",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Loyal Apprentice": {
+  "oracle_hash": "5922b3e7e61d6134",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "GAP"
+   },
+   {
+    "text": "Lieutenant — At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Mana Confluence": {
+  "oracle_hash": "e780ccbf2ed55557",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life: Add one mana of any color.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Mana Vault": {
+  "oracle_hash": "247b6e7fe8bfe951",
+  "clauses": [
+   {
+    "text": "This artifact doesn't untap during your untap step.",
+    "status": "GAP"
+   },
+   {
+    "text": "At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.",
+    "status": "GAP"
+   },
+   {
+    "text": "At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {C}{C}{C}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Marsh Flats": {
+  "oracle_hash": "472ddb989040ee26",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Memnite": {
+  "oracle_hash": "1c393b61c42f1366",
+  "clauses": [],
+  "usage": {},
+  "interactions": null
+ },
+ "Mother of Runes": {
+  "oracle_hash": "c0f23320f3da1f1f",
+  "clauses": [
+   {
+    "text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Mountain": {
+  "oracle_hash": "1b02c9a52587eb1b",
+  "clauses": [],
+  "usage": {},
+  "interactions": null
+ },
+ "Mox Amber": {
+  "oracle_hash": "b0ccaf69138653fe",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Mox Opal": {
+  "oracle_hash": "d1c28e346ae5c84c",
+  "clauses": [
+   {
+    "text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Myrel, Shield of Argive": {
+  "oracle_hash": "a2c134ffe4a7f250",
+  "clauses": [
+   {
+    "text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+    "status": "GAP"
+   },
+   {
+    "text": "Whenever Myrel attacks, create X 1/1 colorless Soldier artifact creature tokens, where X is the number of Soldiers you control.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Needleverge Pathway // Pillarverge Pathway": {
+  "oracle_hash": "111c75264aa49687",
+  "clauses": [
+   {
+    "text": "{T}: Add {R}.",
+    "status": "GAP"
+   },
+   {
+    "text": "//",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {W}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Ocelot Pride": {
+  "oracle_hash": "56567292e73f9e6d",
+  "clauses": [
+   {
+    "text": "First strike, lifelink",
+    "status": "GAP"
+   },
+   {
+    "text": "Ascend",
+    "status": "GAP"
+   },
+   {
+    "text": "At the beginning of your end step, if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's blessing, for each token you control that entered this turn, create a token that's a copy of it.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Ornithopter": {
+  "oracle_hash": "702e75e747760229",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Ornithopter of Paradise": {
+  "oracle_hash": "eae25fb7f7a9ec26",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add one mana of any color.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Test of Conviction": {
+  "oracle_hash": "5b0dbae779039858",
+  "clauses": [
+   {
+    "text": "Choose one —",
+    "status": "GAP"
+   },
+   {
+    "text": "• Battle Stations — Put a +1/+1 counter on each creature you control.",
+    "status": "GAP"
+   },
+   {
+    "text": "• Begin Negotiations — Target opponent draws a card. You draw two cards.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Phelia, Exuberant Shepherd": {
+  "oracle_hash": "314ac7bf6a164cc1",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "GAP"
+   },
+   {
+    "text": "Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Phyrexian Walker": {
+  "oracle_hash": "2e62305a6b7ef684",
+  "clauses": [],
+  "usage": {},
+  "interactions": null
+ },
+ "Plains": {
+  "oracle_hash": "0a1c56073a2c9203",
+  "clauses": [],
+  "usage": {},
+  "interactions": null
+ },
+ "Plateau": {
+  "oracle_hash": "1c80a365cf57b382",
+  "clauses": [],
+  "usage": {},
+  "interactions": null
+ },
+ "Soulless Jailer": {
+  "oracle_hash": "935d440cef56ffe8",
+  "clauses": [
+   {
+    "text": "Permanent cards in graveyards can't enter the battlefield.",
+    "status": "GAP"
+   },
+   {
+    "text": "Players can't cast noncreature spells from graveyards or exile.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Sunset Strikemaster": {
+  "oracle_hash": "65a3007f814aebd8",
+  "clauses": [
+   {
+    "text": "{T}: Add {R}.",
+    "status": "GAP"
+   },
+   {
+    "text": "{2}{R}, {T}, Sacrifice this creature: It deals 6 damage to target creature with flying.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Quicksilver, Brash Blur": {
+  "oracle_hash": "cd19d1e82d17aeaa",
+  "clauses": [
+   {
+    "text": "If Quicksilver, Brash Blur is in your opening hand, you may begin the game with him on the battlefield.",
+    "status": "GAP"
+   },
+   {
+    "text": "Haste",
+    "status": "GAP"
+   },
+   {
+    "text": "Power-up — {4}{R}: Put a +1/+1 counter and a double strike counter on Quicksilver.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Ragavan, Nimble Pilferer": {
+  "oracle_hash": "e23d1ce25b3a85e9",
+  "clauses": [
+   {
+    "text": "Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.",
+    "status": "GAP"
+   },
+   {
+    "text": "Dash {1}{R}",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Ranger-Captain of Eos": {
+  "oracle_hash": "2481e725db8ac8c1",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "GAP"
+   },
+   {
+    "text": "Sacrifice this creature: Your opponents can't cast noncreature spells this turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Raph & Leo, Sibling Rivals": {
+  "oracle_hash": "620bbbcbc3b9a14d",
+  "clauses": [
+   {
+    "text": "Whenever Raph & Leo attack, if it's the first combat phase of the turn, untap one or two target attacking creatures. After this phase, there is an additional combat phase.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Loran's Escape": {
+  "oracle_hash": "1be6a4e3f607a39e",
+  "clauses": [
+   {
+    "text": "Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Rograkh, Son of Rohgahh": {
+  "oracle_hash": "40f2f7b3e25f43e1",
+  "clauses": [
+   {
+    "text": "First strike, menace, trample",
+    "status": "GAP"
+   },
+   {
+    "text": "Partner",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Sacred Foundry": {
+  "oracle_hash": "e71f648d272e61ee",
+  "clauses": [
+   {
+    "text": "As this land enters, you may pay 2 life. If you don't, it enters tapped.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Selfless Spirit": {
+  "oracle_hash": "5a9bb84ef9dad24a",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "GAP"
+   },
+   {
+    "text": "Sacrifice this creature: Creatures you control gain indestructible until end of turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Tibalt's Trickery": {
+  "oracle_hash": "3314da0b41de60fa",
+  "clauses": [
+   {
+    "text": "Counter target spell. Choose 1, 2, or 3 at random. Its controller mills that many cards, then exiles cards from the top of their library until they exile a nonland card with a different name than that spell. They may cast that card without paying its mana cost. Then they put the exiled cards on the bottom of their library in a random order.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Signal Pest": {
+  "oracle_hash": "cd5850ebe581cbd2",
+  "clauses": [
+   {
+    "text": "Battle cry",
+    "status": "GAP"
+   },
+   {
+    "text": "This creature can't be blocked except by creatures with flying or reach.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Crookshank Kobolds": {
+  "oracle_hash": "9ed08075a0ca2849",
+  "clauses": [],
+  "usage": {},
+  "interactions": null
+ },
+ "Skrelv, Defector Mite": {
+  "oracle_hash": "94b1f264da0399b5",
+  "clauses": [
+   {
+    "text": "Toxic 1",
+    "status": "GAP"
+   },
+   {
+    "text": "Skrelv can't block.",
+    "status": "GAP"
+   },
+   {
+    "text": "{W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Sokenzan, Crucible of Defiance": {
+  "oracle_hash": "c96085516733c3d8",
+  "clauses": [
+   {
+    "text": "{T}: Add {R}.",
+    "status": "GAP"
+   },
+   {
+    "text": "Channel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Sol Ring": {
+  "oracle_hash": "1d1ab505d0ad7444",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Solitude": {
+  "oracle_hash": "4e46cda9c7f40e54",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "GAP"
+   },
+   {
+    "text": "Lifelink",
+    "status": "GAP"
+   },
+   {
+    "text": "When this creature enters, exile up to one other target creature. That creature's controller gains life equal to its power.",
+    "status": "GAP"
+   },
+   {
+    "text": "Evoke—Exile a white card from your hand.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Spectator Seating": {
+  "oracle_hash": "a227667500f71827",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you have two or more opponents.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Sunbaked Canyon": {
+  "oracle_hash": "ccc6274b5a1d0180",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life: Add {R} or {W}.",
+    "status": "GAP"
+   },
+   {
+    "text": "{1}, {T}, Sacrifice this land: Draw a card.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Sundown Pass": {
+  "oracle_hash": "2d8389e168b358fc",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control two or more other lands.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R} or {W}.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Kobolds of Kher Keep": {
+  "oracle_hash": "c933ea61fdaf2684",
+  "clauses": [],
+  "usage": {},
+  "interactions": null
+ },
+ "Talisman of Conviction": {
+  "oracle_hash": "a535d58d5df7e378",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "GAP"
+   },
+   {
+    "text": "{T}: Add {R} or {W}. This artifact deals 1 damage to you.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Thalia, Guardian of Thraben": {
+  "oracle_hash": "920730bd41d01a8e",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "GAP"
+   },
+   {
+    "text": "Noncreature spells cost {1} more to cast.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Scout's Warning": {
+  "oracle_hash": "1ea66c50305cc867",
+  "clauses": [
+   {
+    "text": "The next creature card you play this turn can be played as though it had flash.",
+    "status": "GAP"
+   },
+   {
+    "text": "Draw a card.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Surge of Salvation": {
+  "oracle_hash": "c5733428e332c507",
+  "clauses": [
+   {
+    "text": "You and permanents you control gain hexproof until end of turn. Prevent all damage that black and/or red sources would deal to creatures you control this turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Urza's Saga": {
+  "oracle_hash": "59639232e2c63a6b",
+  "clauses": [
+   {
+    "text": "I — This Saga gains \"{T}: Add {C}.\"",
+    "status": "GAP"
+   },
+   {
+    "text": "II — This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+    "status": "GAP"
+   },
+   {
+    "text": "III — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Voice of Victory": {
+  "oracle_hash": "e98c8fecc139052f",
+  "clauses": [
+   {
+    "text": "Mobilize 2",
+    "status": "GAP"
+   },
+   {
+    "text": "Your opponents can't cast spells during your turn.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "White Orchid Phantom": {
+  "oracle_hash": "491943781e91d8bf",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "GAP"
+   },
+   {
+    "text": "When this creature enters, destroy up to one target nonbasic land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Windswept Heath": {
+  "oracle_hash": "f5ee0bb80ce6a242",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ },
+ "Yuffie, Materia Hunter": {
+  "oracle_hash": "e57108255288127a",
+  "clauses": [
+   {
+    "text": "Ninjutsu {1}{R}",
+    "status": "GAP"
+   },
+   {
+    "text": "When Yuffie enters, gain control of target noncreature artifact for as long as you control Yuffie. Then you may attach an Equipment you control to Yuffie.",
+    "status": "GAP"
+   }
+  ],
+  "usage": {},
+  "interactions": null
+ }
+}

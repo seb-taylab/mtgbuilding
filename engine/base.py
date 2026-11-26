@@ -82,6 +82,7 @@ class Base:
         for _ in range(30):
             if g.dead(): return
             if g.one_spell and g.casts >= 1: break                          # our own Rule of Law effect binds us too
+            g.paying_for = g.cmd                                                # Cavern of Souls: coloured only for the chosen creature type
             if g.cmd_zone and s.want_cmd(g) and g.can_pay(card(g.cmd)['cost'], g.tax):
                 g.pay(card(g.cmd)['cost'], g.tax); g.cmd_zone = False; g.casts += 1; g.enter(g.cmd); g.stats['cmd_cast'] += 1
                 s.land_drops(g); continue
@@ -93,13 +94,14 @@ class Base:
             cast = False
             rsv = g.reserve()
             for pr, c in opts:
-                cost, extra = s.cost(g, c)
+                cost, extra = s.cost(g, c); g.paying_for = c
                 if rsv and g.avail() - card(c)['mv'] - extra < rsv and not (g.dead()): continue    # keep the answer mana open
                 if g.can_pay(cost, extra):
                     g.pay(cost, extra); g.hand.remove(c); g.casts += 1
                     if getattr(g, 'vial_free', None) == c: g.vial_used = g.T; g.vial_free = None; g.stats['vial'] += 1
                     if EXTRA_LAND.search(g.text(c)): g.bonus_drops += 1          # Urban Evolution, Explore
                     s.resolve(g, c); cast = True; break
+            g.paying_for = None
             if not cast and not s.harmonize(g): break
             s.land_drops(g)
     def ping_cost(s, g, c):
@@ -203,10 +205,15 @@ class Base:
         out = []
         for p in g.bf:
             if p.sick or p.tapped or not g.is_cre_perm(p): continue
-            if p.token and (s.power(g, p) if hasattr(s, 'power') else p.p + p.ctr + p.tmp) <= 0: continue   # a 0/0 Germ wearing its Equipment (or an Aura) attacks with its real power
+            if p.token and (s.power(g, p) if getattr(s, 'PERM_POWER', False) else s.token_power(g, p)) <= 0: continue   # a 0/0 Germ wearing its Equipment (or an Aura) / a Construct counting artifacts attacks with its real power
             if not p.token and re.search(r"can't attack|Defender", g.text(p.name)) and 'animated' not in p.tags: continue
             out.append(p)
         return out
+    def token_power(s, g, p):
+        """A token's power before combat pumps: printed + counters + until-end-of-turn, and a Construct's +1/+1 per artifact we control."""
+        v = p.p + p.ctr + p.tmp
+        if 'construct' in p.tags: v += sum(1 for q in g.bf if 'artifact' in q.tags or (not q.token and 'Artifact' in card(q.name)['type']))
+        return v
     def evasive(s, g, p):
         if 'flying' in p.tags or 'unblockable' in p.tags: return True
         if p.token: return False

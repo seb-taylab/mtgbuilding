@@ -19,9 +19,12 @@ TOKEN_EACH_COMBAT = {'Goblin Rabblemaster': 'Goblin', 'Legion Warboss': 'Goblin'
 
 def human(c): return 'Human' in card(c)['type']
 
+SAGA_PICK = ['Signal Pest', 'Gingerbrute', 'Hope of Ghirapur', 'Memnite', 'Ornithopter', 'Sol Ring', 'Mana Vault', 'Springleaf Drum', 'Chrome Mox', 'Mox Opal', 'Mox Amber', 'Lotus Petal', 'Phyrexian Walker']
 class Winota(Base):
+    CAVERN_TYPE = 'Human'          # Cavern of Souls names Human: coloured mana for our Human creature spells, {C} otherwise
     KEY = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Khan, Despot by Design', 'Captain Jean-Luc Picard', 'Goblin Rabblemaster', 'Legion Warboss']
     def setup(s, g):
+        g.saga = {}
         if 'Quicksilver, Brash Blur' in g.hand: g.hand.remove('Quicksilver, Brash Blur'); g.enter('Quicksilver, Brash Blur', sick=False)
     def priority(s, g, c):
         if c == g.cmd: return None
@@ -37,6 +40,7 @@ class Winota(Base):
     HOLD_LIFE = 2                   # before turn 6 leave 2+ life: Khan (put in by Winota) pings each opponent for 1
     def ping_cost(s, g, c): return 1 if c == 'Khan, Despot by Design' else 0
     def on_enter(s, g, p):
+        if p.name == "Urza's Saga": g.saga[id(p)] = g.T                  # chapter I on entry; II next turn; III the turn after (then it is sacrificed)
         if p.name in ('Ragavan, Nimble Pilferer', 'Gingerbrute', 'Legion Loyalist', 'Fíli and Kíli, Joyous', 'Rograkh, Son of Rohgahh' and None): p.sick = False
         if p.name == 'Khan, Despot by Design': g.drain(1)
     def winota_trigger(s, g, atk):
@@ -52,7 +56,7 @@ class Winota(Base):
         anthem = 1 if g.on('Captain Jean-Luc Picard') else 0
         pest = sum(1 for p in atk if p.name == 'Signal Pest')
         def pw(p):
-            base = p.p + p.ctr + p.tmp + (anthem if p.name != 'Captain Jean-Luc Picard' else 0)
+            base = s.token_power(g, p) + (anthem if p.name != 'Captain Jean-Luc Picard' else 0)
             return max(0, base + pest - (1 if p.name == 'Signal Pest' and pest else 0))
         return pw
     def one_combat(s, g, first=True):
@@ -82,6 +86,30 @@ class Winota(Base):
     def combat(s, g):
         if s.one_combat(g, True) and not g.dead(): s.one_combat(g, False)
         for p in [p for p in g.bf if 'warrior' in p.tags]: g.leave(p)
+    def saga(s, g):
+        """Urza's Saga, precombat main: chapter II from its second turn - {2},{T}: a 0/0 Construct (+1/+1 per artifact we control, a non-Human attacker);
+        chapter III on its third turn - search for an artifact with mana cost {0} or {1}, put it onto the battlefield, sacrifice the Saga."""
+        for p in [p for p in g.bf if p.name == "Urza's Saga"]:
+            age = g.T - g.saga.get(id(p), g.T)
+            if age >= 2:
+                pick = next((n for n in (['Sol Ring', 'Mana Vault'] if g.n_lands() < 4 else []) + SAGA_PICK if n in g.lib and re.fullmatch(r'(\{[01]\})?', card(n)['cost'] or '')), None)
+                g.leave(p); g.stats['saga_sac'] += 1
+                if pick: g.lib.remove(pick); g.enter(pick); g.stats['saga_tutor'] += 1
+            elif age >= 1 and not p.tapped and g.can_pay('{2}'):
+                p.tapped = True; g.pay('{2}'); g.enter('Construct', token=True, p=0, t=0, tags=('creature', 'construct', 'artifact')); g.stats['saga_construct'] += 1
+    def channel(s, g):
+        """Sokenzan, Crucible of Defiance: channel {3}{R} (1 less per legendary creature we control), discard it - two 1/1 hasty Spirits: two more Winota triggers.
+        Pilot: only with Winota on the battlefield, 4+ lands out, before combat."""
+        if 'Sokenzan, Crucible of Defiance' not in g.hand or g.cmd_zone or not g.on(g.cmd) or g.n_lands() < 4: return
+        legend = sum(1 for p in g.bf if not p.token and 'Legendary' in card(p.name)['type'] and 'Creature' in card(p.name)['type'])
+        cost = '{%d}{R}' % max(0, 3 - legend)
+        if g.can_pay(cost):
+            g.pay(cost); g.hand.remove('Sokenzan, Crucible of Defiance'); g.gy.append('Sokenzan, Crucible of Defiance'); g.stats['sokenzan_channel'] += 1
+            for _ in range(2): t = g.enter('Spirit', token=True, p=1, t=1, tags=('creature', 'spirit')); t.sick = False
+    def main(s, g, second=False):
+        if not second: s.channel(g)                                     # before the land drop would use Sokenzan as a land
+        super().main(g, second)
+        if not second: s.saga(g); s.channel(g)
     def upkeep(s, g):
         if g.on('Grand Abolisher') or g.on('Myrel, Shield of Argive'): g.stop_p = 0
         else: g.stop_p = g.prof['stop']

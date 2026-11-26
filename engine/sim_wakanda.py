@@ -51,6 +51,7 @@ def is_eq(c): return 'Equipment' in card(c)['type']
 def is_art(c): return 'Artifact' in card(c)['type']
 
 class Wakanda(Base):
+    PERM_POWER = True              # power(g, p) is per permanent here
     POD_READY = True
     HOLD = {"Akroma's Will", "Orim's Chant"}
     HALF_SILENCE = ("Orim's Chant",)

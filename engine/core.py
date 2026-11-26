@@ -149,6 +149,12 @@ class Game:
         s.cmd_out_T2 = s.cmd_out_T + rng.choice([2, 3]) if s.prof.get('again') and s.cmd_out_T < 99 and rng.random() < s.prof['again'] else 99
         s.must_T = rng.choice([4, 5, 6, 7]) if s.prof.get('must') and rng.random() < s.prof['must'] else 99
         s.mulligan()
+        s.luck = False
+        if 'Gemstone Caverns' in s.hand and s.seat != 1:             # not the starting player: begin with it on the battlefield (luck counter), exile a card from hand
+            s.hand.remove('Gemstone Caverns'); s.enter('Gemstone Caverns', sick=False, tags=('land',)); s.luck = True; s.stats['gemstone_luck'] += 1
+            lands = [c for c in s.hand if s.is_land(c)]
+            x = lands[-1] if len(lands) >= 3 else max((c for c in s.hand if not s.is_land(c)), key=lambda c: card(c)['mv'], default=None) or (lands[-1] if lands else None)
+            if x: s.hand.remove(x); s.exile.append(x) if hasattr(s, 'exile') else None
         mod.setup(s)
         s.pod = None
         if POD and getattr(mod, 'POD_READY', False):                    # card-based opponent interaction from the pod's real lists
@@ -183,6 +189,10 @@ class Game:
 
     def land_colours(s, c):
         u = card(c); prod = set(u.get('prod') or [])
+        if c == 'Cavern of Souls':                       # any colour only for a creature spell of the chosen type (the deck's main type, e.g. Human), else {C}
+            pf = getattr(s, 'paying_for', None); ty = getattr(s.mod, 'CAVERN_TYPE', None)
+            return (set(s.ci) | {'C'}) if pf and ty and 'Creature' in card(pf)['type'] and ty in card(pf)['type'] else {'C'}
+        if c == 'Gemstone Caverns': return (set(s.ci) | {'C'}) if getattr(s, 'luck', False) else {'C'}   # any colour only with its luck counter
         if re.search(r"any color in your commander's color identity", s.text(c)): return set(s.ci) or {'C'}     # Command Tower
         if re.search(r'any color that a land an opponent controls could produce', s.text(c)): return set(s.ci) & OPP_COLOURS or {'C'}   # Exotic Orchard
         if 'any' in prod or not prod and re.search(r'search your library for a', s.text(c), re.I): return set(s.ci) | {'C'}
@@ -319,6 +329,11 @@ class Game:
             return True
         m = re.search(r'enters tapped unless you control an? (\w+) or an? (\w+)', t)
         if m: return bool(forced) or not any('land' in p.tags and not p.token and (m.group(1) in card(p.name)['type'] or m.group(2) in card(p.name)['type']) for p in s.bf)
+        m = re.search(r'enters tapped unless you control an? ([A-Z]\w+)\.', t)                      # Arena of Glory: unless you control a Mountain
+        if m: return bool(forced) or not any('land' in p.tags and not p.token and m.group(1) in card(p.name)['type'] for p in s.bf)
+        if re.search(r'enters tapped unless you control two or more other lands', t): return bool(forced) or s.n_lands() < 2      # Sundown Pass (slow lands)
+        if re.search(r'enters tapped unless you control two or fewer other lands', t): return bool(forced) or s.n_lands() > 2     # Inspiring Vantage (fast lands)
+        if re.search(r'enters tapped unless you have two or more opponents', t): return bool(forced)                          # Spectator Seating: always 3 opponents here
         if re.search(r'(^|\n)This land enters tapped\.', t) or re.search(r'enters tapped\.', t) and not re.search(r'unless|if ', t): return True
         return bool(forced)
     def land_etb(s, perm):
@@ -332,6 +347,7 @@ class Game:
             elif not s.is_land(top) and card(top)['mv'] > s.n_lands() + 3: s.lib.pop(0); s.gy.append(top); s.stats['surveil_bin'] += 1
     def play_land(s, c):
         s.hand.remove(c); t = s.text(c)
+        for q in [q for q in s.bf if q.name == 'City of Traitors' and not q.token]: s.sacrifice(q); s.stats['traitors_sac'] += 1    # when you play another land, sacrifice it
         tapped = s.enters_tapped(c)
         perm = s.enter(c, sick=False, tags=('land',)); perm.tapped = tapped
         s.land_etb(perm); s.landfall(perm)
