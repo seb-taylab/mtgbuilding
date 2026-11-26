@@ -78,7 +78,7 @@ class Opp:
     def develop(s):
         """Main phase: land, commander, then spells that fit (one pass, biggest key first). Returns the cast cards."""
         s.land_drop(); m = s.mana() - s.spent - s.hold(); cast = []; s.spent = 0
-        if s.replace_q and s.rng.random() < 0.5:                     # a removed piece comes back (tutor / recursion / redundancy)
+        if s.replace_q and s.rng.random() < (0.2 if s.g.on('Aven Mindcensor') else 0.5):   # a removed piece comes back (tutor / recursion); Mindcensor: their searches see only the top four
             n = s.replace_q.pop(0)
             if n in s.lib: s.lib.remove(n); s.hand.append(n)
         if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd() and not (s.pod.archon() and s.pod.cast_n[s.k] >= 1):
@@ -87,6 +87,7 @@ class Opp:
             if POL == 'seb' and s.k == 0 and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
                 s.handicapped = True; s.cmd_on = False; s.tax += 2; s.g.stats['krenko_handicap'] += 1     # the table answers Krenko on sight
         for c in sorted([c for c in s.hand if c != '_answer' and not is_land(c)], key=s.cast_order):
+            if getattr(s.g, 'hope_k', -1) == s.k and getattr(s.g, 'hope_T', -9) == s.g.T and 'Creature' not in card(c)['type']: continue   # Hope of Ghirapur
             mv = int(card(c)['mv']) + (1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c)['type'] else 0)    # Thalia's tax
             if mv > m or c not in s.hand: continue
             if s.pod.archon() and s.pod.cast_n[s.k] >= 1: break                 # Archon of Emeria: one spell each turn

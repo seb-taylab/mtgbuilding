@@ -91,6 +91,7 @@ class Pod:
     def can_cast(s, k, c):
         """Opponent k can afford c now (Thalia's tax) and has not used its one spell this turn under Archon of Emeria."""
         if s.archon() and s.cast_n[k] >= 1: return False
+        if getattr(s.g, 'hope_k', -1) == k and getattr(s.g, 'hope_T', -9) == s.g.T: return False        # Hope of Ghirapur: no noncreature spells (all their answers are)
         return CARDS[c][3] + s.tax(c) <= s.mana()
     def our_lock(s):
         """During our turn the opponents can't cast spells: Myrel, Shield of Argive / Voice of Victory on our battlefield, or Ranger-Captain sacrificed this turn."""
@@ -122,6 +123,9 @@ class Pod:
         but with the right protection per effect: indestructible never stops exile, -X/-X or edicts; hexproof never stops wipes or edicts."""
         g = s.g
         if g.shield_T == g.T and how == 'destroy': return 'all'
+        if how == 'destroy':                                           # Selfless Spirit / Boromir on the battlefield: sacrifice - creatures gain indestructible
+            sp = next((p for p in g.bf if p.name in ('Selfless Spirit', 'Boromir, Warden of the Tower')), None)
+            if sp: g.leave(sp); g.stats['sac_indestructible'] += 1; return 'all'
         best = None
         for c in list(g.hand):
             u = card(c); t = g.text(c)
@@ -136,7 +140,11 @@ class Pod:
             ok = ctr or ret or phase or (indes and how == 'destroy') or (target_kind == 'target' and (hexp or veil))
             if not ok: continue
             free = ('without paying its mana cost' in t and not g.cmd_zone)
-            alt = re.search(r'rather than pay', t)
+            alt = None
+            if re.search(r'rather than pay', t):                       # the alternative cost must be payable (Flare: sacrifice a nontoken white creature, not the one we save)
+                m = re.search(r'sacrifice an? nontoken (white )?creature', t, re.I)
+                if m: alt = next((p for p in g.bf if g.is_cre_perm(p) and not p.token and p.name != g.cmd and (not m.group(1) or 'W' in card(p.name)['ci'])), None)
+                elif re.search(r'exile an? (white|blue|black|red|green) card', t, re.I): alt = next((h for h in g.hand if h != c and not g.is_land(h)), None)
             if not (free or alt or g.pool_left >= u['mv'] or g.can_pay(u['cost'])): continue
             single = bool(re.search(r'(^|\. )Target (artifact or creature|creature|permanent|artifact)\b|target (creature|permanent|artifact)[^.]*you control', t)) and not (ctr or ret)
             mn = re.search(r'[Uu]p to (two|three|four|five) target permanents you control', t)
@@ -146,6 +154,12 @@ class Pod:
         c, res, free, mn = best
         g.hand.remove(c); g.gy.append(c)
         if not free and g.pool_left >= card(c)['mv']: g.pool_left -= int(card(c)['mv'])
+        elif not free:                                                   # paid with the alternative cost
+            t = g.text(c)
+            m = re.search(r'sacrifice an? nontoken (white )?creature', t, re.I)
+            if m:
+                x = next((p for p in g.bf if g.is_cre_perm(p) and not p.token and p.name != g.cmd and (not m.group(1) or 'W' in card(p.name)['ci'])), None)
+                if x: g.leave(x); g.stats['alt_sac'] += 1
         if mn: g.protect_n = {'two': 2, 'three': 3, 'four': 4, 'five': 5}[mn.group(1)]
         m = re.search(r'You gain (\d+) life', g.text(c))
         if m: g.gain_life(int(m.group(1)))
@@ -198,8 +212,15 @@ class Pod:
                 v = min(cre, key=lambda p: (p is car, p.name == g.cmd, s.ppow(p), not p.token))
             s.remove_perm(v); g.stats['pod_edict'] += 1
             if v.name == g.cmd: g.stats['cmd_removed'] += 1
-    def wipe(s, how):
+    def wipe(s, how, col='B'):
         g = s.g
+        if col in ('R', 'B') and 'Surge of Salvation' in g.hand and g.pool_left >= 1 and not s.teferi():     # prevent all damage red / black sources would deal: Blasphemous Act's 13 is prevented
+            if how == 'destroy' and col == 'R' or how == 'dmg':
+                g.hand.remove('Surge of Salvation'); g.gy.append('Surge of Salvation'); g.pool_left -= 1; g.stats['surge_saved'] += 1
+                if s.opp:
+                    for o in s.opp:
+                        if not o.dead: o.wipe_creatures(survive=('Purphoros, God of the Forge',))
+                return
         r = s.respond(how, 'B', 'wipe')
         if r == 'all': g.stats['protected_wipe'] += 1; return
         keep = []
@@ -251,8 +272,8 @@ class Pod:
                 if kind in ('engine_art', 'engine_ping', 'engine_edict'): s.spend(k, c); s.engines[k].append(kind); break
                 if kind == 'wipe':
                     big = s.threat() and g.count(g.is_cre_perm) >= 1
-                    if big and (s.arch or s.rng.random() < 0.5): s.spend(k, c); s.wipe(prm['how']); break
-                    if s.opp and s.board_big(k) and not (k == S and __import__('threats').POL == 'seb') and s.rng.random() < 0.7: s.spend(k, c); s.wipe(prm['how']); g.stats['pod_wipe_for_table'] += 1; break
+                    if big and (s.arch or s.rng.random() < 0.5): s.spend(k, c); s.wipe(prm['how'], cols); break
+                    if s.opp and s.board_big(k) and not (k == S and __import__('threats').POL == 'seb') and s.rng.random() < 0.7: s.spend(k, c); s.wipe(prm['how'], cols); g.stats['pod_wipe_for_table'] += 1; break
                 if kind == 'nova':
                     if s.threat() and (s.arch or s.rng.random() < 0.5):
                         s.spend(k, c)
@@ -305,6 +326,15 @@ class Pod:
         g = s.g
         if s.teferi() or g.T < 2: return
         import threats
+        cc = next((p for p in g.bf if p.name == 'Cathar Commando'), None)       # {1}, sacrifice: destroy target artifact or enchantment
+        if cc and g.pool_left >= 1:
+            b = s.best_threat({'artifact', 'enchantment'})
+            if b and b[0] >= s.THR: g.leave(cc); g.pool_left -= 1; s._exile = False; b[1].remove(b[2]); g.stats['cathar_answer'] += 1; g.stats['answers'] += 1
+        if 'Solitude' in g.hand:                                          # evoke: exile a white card from hand - exile their best creature
+            pitch = next((h for h in g.hand if h != 'Solitude' and not g.is_land(h) and 'W' in card(h)['ci'] and h not in getattr(g.mod, 'KEY', [])), None)
+            s._exile = True; b = s.best_threat({'creature'})
+            if pitch and b and b[0] >= s.THR:
+                g.hand.remove('Solitude'); g.hand.remove(pitch); g.gy.append('Solitude'); b[1].remove(b[2], exile=True); g.stats['solitude_evoke'] += 1; g.stats['answers'] += 1
         for _ in range(2):
             opts = g.answer_options()
             if not opts: return
@@ -391,7 +421,7 @@ class Pod:
     def counters(s, c):
         """Y'shtola counters a key spell of ours (she keeps mana up about half the time). True if countered."""
         g = s.g
-        if c not in KEY_SPELLS and not (c == g.cmd): return False
+        if c not in getattr(g.mod, 'KEY_SPELLS', KEY_SPELLS) and not (c == g.cmd): return False
         if g.on('Chimil, the Inner Sun') or getattr(g, 'veil_T', -1) == g.T: return False
         if s.our_lock(): g.stats['pod_locked_out'] += 1; return False
         for cc in list(s.hand[Y]):
@@ -402,7 +432,7 @@ class Pod:
             if s.archon() and s.cast_n[Y] >= 1: continue
             if not (s.arch or s.threat() or s.rng.random() < FOCUS_POD): return False
             if s.rng.random() < 0.5: return False                         # tapped out this time
-            free = cc in s.FREE and mv + s.tax(cc) > s.mana()
+            free = cc in s.FREE                                             # these are cast for their free alternative when they can be
             s.spend(Y, cc)
             if free and g.on('Boromir, Warden of the Tower'): g.stats['boromir_countered'] += 1; return False     # cast with no mana: Boromir counters it
             g.stats['pod_countered'] += 1; return True

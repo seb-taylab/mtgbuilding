@@ -59,6 +59,15 @@ class Winota(Base):
     def on_token(s, g, p):
         if g.on('Kira Nerys, Firebrand') and 'creature' in p.tags: p.tmp += 1
     def resolve(s, g, c):
+        if c == 'Test of Conviction':                                     # wide board: +1/+1 counter on each creature; otherwise draw two (an opponent draws one)
+            cres = [p for p in g.bf if g.is_cre_perm(p)]
+            if len(cres) >= 4:
+                for p in cres: p.ctr += 1
+                g.stats['test_counters'] += 1
+            else:
+                g.draw(2); g.stats['test_draw'] += 1
+                if g.pod and g.pod.v2: o = min([o for o in g.pod.opp if not o.dead], key=lambda o: g.life[o.k], default=None); o and o.draw(1)
+            g.gy.append(c); return
         if g.on('Captain Jean-Luc Picard') and g.is_cre(c):                # whenever we cast a creature spell: a 1/1 Officer (a non-Human attacker)
             g.enter('Officer', token=True, p=1, t=1, tags=('creature', 'officer')); g.stats['picard_officer'] += 1
         super().resolve(g, c)
@@ -160,6 +169,8 @@ class Winota(Base):
             else: thru = o.block(dmg, kk, g.life[k] - plan[k])
             plan[k] += thru * mult
             if p.name == g.cmd: cmdd[k] += thru * mult
+            if p.name == 'Hope of Ghirapur' and thru > 0 and g.T >= 5 and p in g.bf:      # sacrifice after damage: that player can't cast noncreature spells until our next turn
+                g.leave(p); g.hope_k = k; g.hope_T = g.T; g.stats['hope_sac'] += 1
         H = getattr(s, 'HOLD_LIFE', 1)
         for k, d in plan.items():
             if d <= 0: continue
@@ -200,6 +211,11 @@ class Winota(Base):
     def upkeep(s, g):
         if g.on('Grand Abolisher') or g.on('Myrel, Shield of Argive'): g.stop_p = 0
         else: g.stop_p = g.prof['stop']
+    KEY_SPELLS = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Captain Jean-Luc Picard', 'Myrel, Shield of Argive', 'Linvala, Keeper of Silence', 'Archon of Emeria']
+    def wipe_keep(s, g, n=1):
+        """Single-target protection on a wipe saves Winota first, then the best other creatures."""
+        cres = sorted([p for p in g.bf if g.is_cre_perm(p)], key=lambda p: (p.name == g.cmd, p.name in s.KEY, s.token_power(g, p)), reverse=True)
+        return cres[:n]
     def engine_target(s, g): return next((p for p in g.bf if p.name == g.cmd), None)
     def cmd_shield(s, g):
         """Mother / Giver of Runes and Skrelv give Winota protection each turn; Alseid does it once."""

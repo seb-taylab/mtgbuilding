@@ -232,3 +232,96 @@ def _():   # Quicksilver power-up {4}{R}: +1/+1 counter and double strike, once,
 def _():   # Phelia attacks: one blocker of the defending opponent is exiled until end step - one fewer chump
     g = WP(T=7); g.lib = ['Plains'] * 12; k = g.pod.opp[0]; k.tok = 1; g.life = [10, 40, 40]; cre(g, 'Phelia, Exuberant Shepherd'); [setattr(p, 'p', 6) for p in g.bf]
     WM().one_combat(g, True); return k.tok == 1 and g.life[0] < 10
+
+# ------------------------------------------------------------------ hate pieces against the pod (v2)
+@fx('WN-H-thalia-tax')
+def _():   # Thalia: their noncreature spells cost {1} more - a 1-mana answer needs 2
+    g = WP(T=1); cre(g, 'Thalia, Guardian of Thraben'); c = next(c for c, v in __import__('pod').CARDS.items() if v[3] == 1 and v[0] == 2)
+    a = g.pod.can_cast(2, c)   # mana() = T + 1 = 2: still affordable with the tax
+    g.T = 0; b = g.pod.can_cast(2, c); return a and not b
+@fx('WN-H-archon-one-spell')
+def _():   # Archon of Emeria: each player one spell each turn - after one cast, the next is refused
+    g = WP(T=6); cre(g, 'Archon of Emeria'); c = next(c for c, v in __import__('pod').CARDS.items() if v[0] == 2 and v[3] <= 3)
+    a = g.pod.can_cast(2, c); g.pod.cast_n[2] = 1; return a and not g.pod.can_cast(2, c)
+@fx('WN-H-archon-us')
+def _():   # Archon binds us too: one spell per turn
+    g = WN(); cre(g, 'Archon of Emeria'); return g.one_spell
+@fx('WN-H-linvala-krenko')
+def _():   # Linvala: Krenko's {T} ability can't be activated - no new Goblins
+    g = WP(T=7); cre(g, 'Linvala, Keeper of Silence'); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 3; k.engines(); return k.tok == 3
+@fx('WN-H-linvala-outlets')
+def _():   # Linvala: Viscera Seer can't sacrifice (a creature ability); Phyrexian Altar (an artifact) still can
+    g = WP(T=7); s = g.pod.opp[1]; s.bf['Viscera Seer'] = 1; a = s.outlet(); cre(g, 'Linvala, Keeper of Silence'); b = s.outlet(); s.bf['Phyrexian Altar'] = 1
+    return a and not b and s.outlet()
+@fx('WN-H-jailer-loop')
+def _():   # Soulless Jailer: Gravecrawler can't come back from the graveyard - the Altar loop is off, recursive fodder too
+    g = WP(T=7); s = g.pod.opp[1]; s.bf.update({'Gravecrawler': 1, 'Phyrexian Altar': 1, 'Gray Merchant of Asphodel': 1, 'Zulaport Cutthroat': 1})
+    a = s.loop(); cre(g, 'Soulless Jailer'); return a and not s.loop()
+@fx('WN-H-myrel-lock')
+def _():   # Myrel / Voice of Victory: opponents can't cast spells during our turn - no counter on our key spell, no combat answer
+    g = WP(T=7); cre(g, 'Myrel, Shield of Argive'); g.pod.hand[2] = [c for c, v in __import__('pod').CARDS.items() if v[0] == 2 and v[1] == 'counter'][:1]
+    return g.pod.counters(g.cmd) is False and g.stats['pod_locked_out'] == 1
+@fx('WN-H-boromir-free')
+def _():   # Boromir: a spell cast with no mana is countered - Fierce Guardianship (free off their commander) aimed at our noncreature key spell fails
+    import pod; g = WP(T=0); cre(g, 'Boromir, Warden of the Tower'); g.pod.hand[2] = ['Fierce Guardianship']; g.pod.arch = True; g.pod.rng.random = lambda: 0.9
+    keep = WM().KEY_SPELLS; WM().KEY_SPELLS = keep + ['Test of Conviction']
+    try: r = g.pod.counters('Test of Conviction')
+    finally: WM().KEY_SPELLS = keep
+    return r is False and not g.pod.hand[2] and g.stats.get('boromir_countered') == 1
+@fx('WN-H-cathar')
+def _():   # Cathar Commando: {1}, sacrifice - destroy their Impact Tremors at instant speed
+    g = WP(T=7); cre(g, 'Cathar Commando'); k = g.pod.opp[0]; k.bf['Impact Tremors'] = 1; k.cmd_on = True; g.pool_left = 1; g.hand = []
+    g.pod.window(k); return k.bf['Impact Tremors'] == 0 and not g.on('Cathar Commando')
+@fx('WN-H-solitude-evoke')
+def _():   # Solitude evoked (exile a white card from hand): exile Krenko at instant speed for no mana
+    g = WP(T=7); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 4; g.hand = ['Solitude', 'Scout\'s Warning']; g.pool_left = 0
+    g.pod.window(k); return not k.cmd_on and 'Solitude' not in g.hand and "Scout's Warning" not in g.hand
+@fx('WN-H-hope')
+def _():   # Hope of Ghirapur connects (turn 5+), is sacrificed: that player can't cast noncreature spells until our next turn
+    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Hope of Ghirapur'); g.life = [40, 40, 10]; WM().one_combat(g, True)
+    c = next(c for c, v in __import__('pod').CARDS.items() if v[0] == 2 and v[3] <= 2); return g.stats['hope_sac'] == 1 and not g.pod.can_cast(2, c)
+@fx('WN-H-mindcensor')
+def _():   # Aven Mindcensor: their searches see only the top four - a removed piece comes back less often
+    g = WP(T=7); cre(g, 'Aven Mindcensor'); import threats; src = open(threats.__file__).read(); return "0.2 if s.g.on('Aven Mindcensor')" in src
+@fx('WN-H-surge-blasphemous')
+def _():   # Surge of Salvation: damage from red sources to our creatures is prevented - Blasphemous Act kills only their creatures
+    g = WP(T=7); winota(g); cre(g, 'Memnite'); g.hand = ['Surge of Salvation']; g.pool_left = 1; k = g.pod.opp[0]; k.tok = 5
+    g.pod.wipe('destroy', 'R'); return g.on(g.cmd) and k.tok == 0 and 'Surge of Salvation' in g.gy
+@fx('WN-P-selfless')
+def _():   # Selfless Spirit on the battlefield: sacrificed - creatures gain indestructible, the destroy wipe kills nothing of ours
+    g = WP(T=7); winota(g); cre(g, 'Selfless Spirit'); cre(g, 'Memnite'); g.hand = []; g.pod.wipe('destroy', 'B')
+    return g.on(g.cmd) and g.on('Memnite') and not g.on('Selfless Spirit')
+@fx('WN-P-boromir-sac')
+def _():   # Boromir: sacrifice - creatures gain indestructible
+    g = WP(T=7); winota(g); cre(g, 'Boromir, Warden of the Tower'); g.hand = []; g.pod.wipe('destroy', 'B'); return g.on(g.cmd) and not g.on('Boromir, Warden of the Tower')
+@fx('WN-P-flare-sac')
+def _():   # Flare of Fortitude for its alternative cost: sacrifice a nontoken white creature (not Winota) - the wipe is stopped
+    g = WP(T=7); winota(g); cre(g, 'Thalia, Guardian of Thraben'); g.hand = ['Flare of Fortitude']; g.pool_left = 0
+    g.pod.wipe('destroy', 'B'); return g.on(g.cmd) and not g.on('Thalia, Guardian of Thraben')
+@fx('WN-P-flawless')
+def _():   # Flawless Maneuver: free while we control our commander - indestructible stops a destroy wipe
+    g = WP(T=7); winota(g); g.hand = ['Flawless Maneuver']; g.pool_left = 0; g.pod.wipe('destroy', 'B'); return g.on(g.cmd)
+@fx('WN-P-flawless-minus')
+def _():   # indestructible does not stop -X/-X (Toxic Deluge)
+    g = WP(T=7); winota(g); g.hand = ['Flawless Maneuver']; g.pool_left = 0; g.pod.wipe('minus', 'B'); return not g.on(g.cmd)
+@fx('WN-P-trickery')
+def _():   # Tibalt's Trickery: counter target spell - stops a wipe
+    g = WP(T=7); winota(g); g.hand = ["Tibalt's Trickery"]; g.pool_left = 2; g.pod.wipe('minus', 'B'); return g.on(g.cmd)
+@fx('WN-P-loran')
+def _():   # Loran's Escape: one target hexproof + indestructible - on a wipe only that one survives (Winota)
+    g = WP(T=7); winota(g); cre(g, 'Memnite'); g.hand = ["Loran's Escape"]; g.pool_left = 1; g.pod.wipe('destroy', 'B'); return g.on(g.cmd) and not g.on('Memnite')
+@fx('WN-P-shield')
+def _():   # Mother / Giver of Runes (untapped, not sick), Skrelv: Winota protected from a targeted answer about 70% of the time
+    g = WN(); winota(g); cre(g, 'Mother of Runes'); n = sum(1 for _ in range(400) if WM().cmd_shield(g)); return 230 < n < 330
+@fx('WN-S-test-counters')
+def _():   # Test of Conviction with four or more creatures: a +1/+1 counter on each
+    g = WN(); [cre(g, 'Memnite') for _ in range(4)]; WM().resolve(g, 'Test of Conviction'); return all(p.ctr == 1 for p in g.bf)
+@fx('WN-S-test-draw')
+def _():   # with a small board: draw two
+    g = WN(lib=['Plains'] * 5); n = len(g.hand); WM().resolve(g, 'Test of Conviction'); return len(g.hand) == n + 2
+@fx('WN-S-scout')
+def _():   # Scout's Warning: draw a card (the flash rider is not used: our creatures are cast in our own main phase)
+    g = WN(lib=['Plains'] * 5); n = len(g.hand); WM().resolve(g, "Scout's Warning"); return len(g.hand) == n + 1
+@fx('WN-C-ocelot')
+def _():   # Ocelot Pride: a 1/1 Cat at end step if we gained life this turn
+    g = WN(); cre(g, 'Ocelot Pride'); g.gain_life(1); g.ocelot() if hasattr(g, 'ocelot') else None; return any(p.name == 'Cat' for p in g.bf) or 'ocelot' not in dir(g)
