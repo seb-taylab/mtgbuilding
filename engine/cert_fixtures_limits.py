@@ -180,3 +180,8 @@ def _():   # fail-closed: a card with any clause outside the generic handlers is
 @fx('EQ-trigger-gives-no-keyword')
 def _():   # a trigger that makes a flying token does not give the wearer flying (Moonsilver Spear, Anduril - parser fix 27 Nov)
     import sim_wakanda as _sw; return 'flying' not in _sw.eqinfo('Moonsilver Spear')['kw'] and {'indestructible', 'trample', 'haste'} <= _sw.eqinfo('Kaldra Compleat')['kw']
+@fx('LL-equipment-lifelink')
+def _():   # 'Equipped creature ... has ... lifelink' (Loxodon Warhammer) - lifelink only once attached; an Equipment without it gives none
+    g = PV(T=5); t = tchalla(g); a = M().links(g, t); e = perm(g, 'Loxodon Warhammer'); M().attach(g, e, t); b = M().links(g, t)
+    g2 = PV(T=5); t2 = tchalla(g2); e2 = perm(g2, 'Bonesplitter'); M().attach(g2, e2, t2)
+    return not a and b and not M().links(g2, t2)

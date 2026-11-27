@@ -4563,7 +4563,7 @@
    {
     "text": "Equipped creature has first strike.",
     "status": "HANDLED",
-    "where": "AUTO kws (Equipment that has first strike / vigilance)",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
     "fixtures": [
      "AUTO-Moonsilver Spear"
     ],
@@ -5080,6 +5080,6235 @@
    "pilot": "cast",
    "fixtures": [
     "AUTO-Warlord's Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aardvark Sloth": {
+  "oracle_hash": "1324715135768b76",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Aardvark Sloth"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Aardvark Sloth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Abbey Griffin": {
+  "oracle_hash": "f2e2369b1b22a565",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Abbey Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Abbey Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Accorder's Shield": {
+  "oracle_hash": "e614d057b2f1d3bd",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +0/+3 and has vigilance.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Accorder's Shield"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Accorder's Shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Accorder's Shield"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aerial Responder": {
+  "oracle_hash": "55065500f10b4d3d",
+  "clauses": [
+   {
+    "text": "Flying, vigilance, lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Aerial Responder"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Aerial Responder"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aeronaut's Wings": {
+  "oracle_hash": "57c9c28a0552eda1",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+0 and has flying.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Aeronaut's Wings"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Aeronaut's Wings"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Aeronaut's Wings"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Affa Protector": {
+  "oracle_hash": "4faba8e9855fc835",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Affa Protector"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Affa Protector"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ajani's Sunstriker": {
+  "oracle_hash": "879cac7e312194d3",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ajani's Sunstriker"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ajani's Sunstriker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Alabaster Host Sanctifier": {
+  "oracle_hash": "e67a2baaf2076ac8",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Alabaster Host Sanctifier"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Alabaster Host Sanctifier"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Alabaster Kirin": {
+  "oracle_hash": "6b5621716b23d09d",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Alabaster Kirin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Alabaster Kirin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Alaborn Grenadier": {
+  "oracle_hash": "8ade576ea62db679",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Alaborn Grenadier"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Alaborn Grenadier"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Alaborn Musketeer": {
+  "oracle_hash": "57f55aedf1e6412a",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Alaborn Musketeer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Alaborn Musketeer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Alert Shu Infantry": {
+  "oracle_hash": "7a8b6f0a56411e57",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Alert Shu Infantry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Alert Shu Infantry"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Alpine Watchdog": {
+  "oracle_hash": "baf2dfee6ee73702",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Alpine Watchdog"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Alpine Watchdog"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ancient Spider": {
+  "oracle_hash": "dd874e655b9fb229",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ancient Spider"
+    ],
+    "note": ""
+   },
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ancient Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ancient Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Angel of Light": {
+  "oracle_hash": "70a701061ca93975",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Angel of Light"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Angel of Light"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Angel of Retribution": {
+  "oracle_hash": "93f6ab37ca1ffda1",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Angel of Retribution"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Angel of Retribution"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Anvilwrought Raptor": {
+  "oracle_hash": "0c2f1723efddce69",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Anvilwrought Raptor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Anvilwrought Raptor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Anvilwrought Raptor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Arachnoid": {
+  "oracle_hash": "1e50599a11548138",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Arachnoid"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Arachnoid"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Archangel": {
+  "oracle_hash": "776c475a985960af",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Archangel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Archangel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Archweaver": {
+  "oracle_hash": "384245448f132cdf",
+  "clauses": [
+   {
+    "text": "Reach, trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Archweaver"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Archweaver"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ardent Militia": {
+  "oracle_hash": "8beb9be66a4743ab",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ardent Militia"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ardent Militia"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Argothian Swine": {
+  "oracle_hash": "3c103add2b67d152",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Argothian Swine"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Argothian Swine"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Armored Griffin": {
+  "oracle_hash": "0f97e4f005274fd3",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Armored Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Armored Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Armored Pegasus": {
+  "oracle_hash": "c27e90fbff117192",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Armored Pegasus"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Armored Pegasus"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Assault Griffin": {
+  "oracle_hash": "ae47ae1fa07b2579",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Assault Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Assault Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aven Sentry": {
+  "oracle_hash": "799a36f14f61078e",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Aven Sentry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Aven Sentry"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Aven Skirmisher": {
+  "oracle_hash": "3525026faf0f4c2f",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Aven Skirmisher"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Aven Skirmisher"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Battlefield Raptor": {
+  "oracle_hash": "e13301ff41e5446e",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Battlefield Raptor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Battlefield Raptor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Battle Hurda": {
+  "oracle_hash": "f6baf19f0b4ff22b",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Battle Hurda"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Battle Hurda"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Behemoth Sledge": {
+  "oracle_hash": "65fbd597d02c3d9f",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2 and has trample and lifelink.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Behemoth Sledge"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Behemoth Sledge"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Behemoth Sledge"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bishop's Soldier": {
+  "oracle_hash": "a88e885dde11a122",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Bishop's Soldier"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Bishop's Soldier"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bitterbow Sharpshooters": {
+  "oracle_hash": "31d2701a0b35cc26",
+  "clauses": [
+   {
+    "text": "Reach, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Bitterbow Sharpshooters"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Bitterbow Sharpshooters"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bladed Pinions": {
+  "oracle_hash": "fec63e6718d6e4fb",
+  "clauses": [
+   {
+    "text": "Equipped creature has flying and first strike.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Bladed Pinions"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Bladed Pinions"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Bladed Pinions"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Border Patrol": {
+  "oracle_hash": "3ed803f81b6709d3",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Border Patrol"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Border Patrol"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Brambleweft Behemoth": {
+  "oracle_hash": "c0fa9ab528690083",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Brambleweft Behemoth"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Brambleweft Behemoth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Brawler's Plate": {
+  "oracle_hash": "85f5d4116715e781",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2 and has trample.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Brawler's Plate"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {4}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Brawler's Plate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Brawler's Plate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Brightblade Stoat": {
+  "oracle_hash": "293f4df828d5d0e8",
+  "clauses": [
+   {
+    "text": "First strike, lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Brightblade Stoat"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Brightblade Stoat"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Brushstrider": {
+  "oracle_hash": "f3c983d34a6654fc",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Brushstrider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Brushstrider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Canopy Spider": {
+  "oracle_hash": "69c9245a3b4d34a5",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Canopy Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Canopy Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Caravan Hurda": {
+  "oracle_hash": "599dc118488aea79",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Caravan Hurda"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Caravan Hurda"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cathar's Shield": {
+  "oracle_hash": "5c1f085458b39956",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +0/+3 and has vigilance.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Cathar's Shield"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Cathar's Shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Cathar's Shield"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Champion of Arashin": {
+  "oracle_hash": "14ff6f4bfa5a5421",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Champion of Arashin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Champion of Arashin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Chapel Geist": {
+  "oracle_hash": "ddae9e562cf9b945",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Chapel Geist"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Chapel Geist"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Chardalyn Dragon": {
+  "oracle_hash": "a88c5068c22349dc",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Chardalyn Dragon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Chardalyn Dragon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Charging Badger": {
+  "oracle_hash": "e37f7060a948113a",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Charging Badger"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Charging Badger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cloudcrown Oak": {
+  "oracle_hash": "1e74015d4a1d370e",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Cloudcrown Oak"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Cloudcrown Oak"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cloud Crusader": {
+  "oracle_hash": "9dc3c57f90ca0c2a",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Cloud Crusader"
+    ],
+    "note": ""
+   },
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Cloud Crusader"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Cloud Crusader"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cobbled Wings": {
+  "oracle_hash": "c91b995993fd74a7",
+  "clauses": [
+   {
+    "text": "Equipped creature has flying.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Cobbled Wings"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Cobbled Wings"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Cobbled Wings"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Coiled Tinviper": {
+  "oracle_hash": "d48d4b20352f38b9",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Coiled Tinviper"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Coiled Tinviper"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Colorful Feiyi Sparrow": {
+  "oracle_hash": "7b94152e3ca86e81",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Colorful Feiyi Sparrow"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Colorful Feiyi Sparrow"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Colossadactyl": {
+  "oracle_hash": "4ee1c0d71464e1e3",
+  "clauses": [
+   {
+    "text": "Reach, trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Colossadactyl"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Colossadactyl"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Colossal Dreadmaw": {
+  "oracle_hash": "02f3840986824355",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Colossal Dreadmaw"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Colossal Dreadmaw"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Concordia Pegasus": {
+  "oracle_hash": "a01252bb77bb5e71",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Concordia Pegasus"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Concordia Pegasus"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Courier Hawk": {
+  "oracle_hash": "e17fe30ed78a611c",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Courier Hawk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Courier Hawk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Crash of Rhinos": {
+  "oracle_hash": "2e71304e9a34b0e4",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Crash of Rhinos"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Crash of Rhinos"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Dancing Scimitar": {
+  "oracle_hash": "74692756ecb3142a",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Dancing Scimitar"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Dancing Scimitar"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Darksteel Gargoyle": {
+  "oracle_hash": "102d60672a824ba2",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Darksteel Gargoyle"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Darksteel Gargoyle"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Darksteel Gargoyle"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Darksteel Myr": {
+  "oracle_hash": "11332e925dac9726",
+  "clauses": [
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Darksteel Myr"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Darksteel Myr"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Darksteel Relic": {
+  "oracle_hash": "4e8004b601ea8da9",
+  "clauses": [
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Darksteel Relic"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Darksteel Relic"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Dawn Gryff": {
+  "oracle_hash": "13de1fe5b63ea304",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Dawn Gryff"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Dawn Gryff"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Dawnstrike Paladin": {
+  "oracle_hash": "6efefc6ff511368a",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Dawnstrike Paladin"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Dawnstrike Paladin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Dawnstrike Paladin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Daybreak Chaplain": {
+  "oracle_hash": "3d0d1cd413be051d",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Daybreak Chaplain"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Daybreak Chaplain"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Defiant Elf": {
+  "oracle_hash": "1e6b9618ee0fd4e2",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Defiant Elf"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Defiant Elf"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Diving Griffin": {
+  "oracle_hash": "a2cb55fab5858404",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Diving Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Diving Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Duskdale Wurm": {
+  "oracle_hash": "d900b6bf8e8403e7",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Duskdale Wurm"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Duskdale Wurm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eagle of the Watch": {
+  "oracle_hash": "4b9533c260676649",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Eagle of the Watch"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Eagle of the Watch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Earthshaking Si": {
+  "oracle_hash": "5ab4e92e5c68634b",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Earthshaking Si"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Earthshaking Si"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ebony Rhino": {
+  "oracle_hash": "6c26ebac022dcd75",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ebony Rhino"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ebony Rhino"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ekundu Griffin": {
+  "oracle_hash": "5efc529fd699b38e",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ekundu Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ekundu Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Eldrazi Devastator": {
+  "oracle_hash": "a46723f6616d9827",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Eldrazi Devastator"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Eldrazi Devastator"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Elfhame Wurm": {
+  "oracle_hash": "abf03d1f51dec0ae",
+  "clauses": [
+   {
+    "text": "Vigilance, trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Elfhame Wurm"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Elfhame Wurm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Elvish Archers": {
+  "oracle_hash": "392369068c2f7499",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Elvish Archers"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Elvish Archers"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Enforcer Griffin": {
+  "oracle_hash": "789479d69221e4ac",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Enforcer Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Enforcer Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Exultant Skymarcher": {
+  "oracle_hash": "4587aeb33005dde1",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Exultant Skymarcher"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Exultant Skymarcher"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Faithbearer Paladin": {
+  "oracle_hash": "333b04c9b5d681fd",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Faithbearer Paladin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Faithbearer Paladin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Fangren Hunter": {
+  "oracle_hash": "3874507dd99eb9c1",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Fangren Hunter"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Fangren Hunter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Feiyi Snake": {
+  "oracle_hash": "2817a56dd263593f",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Feiyi Snake"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Feiyi Snake"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Fencing Ace": {
+  "oracle_hash": "f0bce103eafe43c3",
+  "clauses": [
+   {
+    "text": "Double strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Fencing Ace"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Fencing Ace"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Force of Savagery": {
+  "oracle_hash": "ca67bd87df421883",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Force of Savagery"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Force of Savagery"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Frog-Squirrels": {
+  "oracle_hash": "3c16b24a64a0e04f",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Frog-Squirrels"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Frog-Squirrels"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Garruk's Companion": {
+  "oracle_hash": "cc8a1a35720f3589",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Garruk's Companion"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Garruk's Companion"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Geist of the Moors": {
+  "oracle_hash": "da54bcabba4c2b1e",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Geist of the Moors"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Geist of the Moors"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ghirapur Osprey": {
+  "oracle_hash": "715b475623e81b12",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ghirapur Osprey"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ghirapur Osprey"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ghostly Sentinel": {
+  "oracle_hash": "039567a313358d4a",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ghostly Sentinel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ghostly Sentinel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Giant Mantis": {
+  "oracle_hash": "f7e179d2e4dd7238",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Giant Mantis"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Giant Mantis"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Giant Spider": {
+  "oracle_hash": "4720ec69c970d254",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Giant Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Giant Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Giant Warthog": {
+  "oracle_hash": "d5f6f185f11afb00",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Giant Warthog"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Giant Warthog"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Gnottvold Recluse": {
+  "oracle_hash": "47dd72c65b8d096f",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Gnottvold Recluse"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Gnottvold Recluse"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Golden-Tail Disciple": {
+  "oracle_hash": "1b28304b68a59c63",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Golden-Tail Disciple"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Golden-Tail Disciple"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Gold-Forged Sentinel": {
+  "oracle_hash": "1df5f0468dfc5bc8",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Gold-Forged Sentinel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Gold-Forged Sentinel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Goliath Beetle": {
+  "oracle_hash": "0e4e803ba4e748dd",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Goliath Beetle"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Goliath Beetle"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Goliath Spider": {
+  "oracle_hash": "40a290187321a529",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Goliath Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Goliath Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Gorn Captain": {
+  "oracle_hash": "3733b4cf0f4a208c",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Gorn Captain"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Gorn Captain"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Grappler Spider": {
+  "oracle_hash": "3d8d5c96fc8ce944",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Grappler Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Grappler Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Grazing Whiptail": {
+  "oracle_hash": "9b8fec5e47839b30",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Grazing Whiptail"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Grazing Whiptail"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Greenwood Sentinel": {
+  "oracle_hash": "cc09536eda4407b0",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Greenwood Sentinel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Greenwood Sentinel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Griffin Sentinel": {
+  "oracle_hash": "e2cee68484ccbe7b",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Griffin Sentinel"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Griffin Sentinel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Griffin Sentinel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Guardian Lions": {
+  "oracle_hash": "851ca9e6f16c6407",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Guardian Lions"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Guardian Lions"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hawkeye, Clint Barton": {
+  "oracle_hash": "bf5dffa592dac61a",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Hawkeye, Clint Barton"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Hawkeye, Clint Barton"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Head of Security": {
+  "oracle_hash": "d51a88698fcbfdc4",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Head of Security"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Head of Security"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Healer's Flock": {
+  "oracle_hash": "d44fc3279b6ad8fb",
+  "clauses": [
+   {
+    "text": "Flying, lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Healer's Flock"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Healer's Flock"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Healer's Hawk": {
+  "oracle_hash": "eea60057dc78aafb",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Healer's Hawk"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Healer's Hawk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Healer's Hawk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hippo-Cows": {
+  "oracle_hash": "06cc54bb4dc30c49",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Hippo-Cows"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Hippo-Cows"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hitchclaw Recluse": {
+  "oracle_hash": "8e1158fa09bd2a24",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Hitchclaw Recluse"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Hitchclaw Recluse"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hornet Cobra": {
+  "oracle_hash": "fda9597af2478f8b",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Hornet Cobra"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Hornet Cobra"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hovermyr": {
+  "oracle_hash": "2ea1ca941bce7829",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Hovermyr"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Hovermyr"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Huatli's Snubhorn": {
+  "oracle_hash": "3b6dad83b14567f8",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Huatli's Snubhorn"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Huatli's Snubhorn"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Iron Giant": {
+  "oracle_hash": "ab6a47acac12c57b",
+  "clauses": [
+   {
+    "text": "Reach, vigilance, trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Iron Giant"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Iron Giant"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Iron Tusk Elephant": {
+  "oracle_hash": "8ea3cca2f452148c",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Iron Tusk Elephant"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Iron Tusk Elephant"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Jhovall Queen": {
+  "oracle_hash": "14cf91dfa144f4e9",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Jhovall Queen"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Jhovall Queen"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Jhovall Rider": {
+  "oracle_hash": "8188b5fe8b9e45f0",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Jhovall Rider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Jhovall Rider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Keen-Eyed Archers": {
+  "oracle_hash": "92ad0d26610dd73c",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Keen-Eyed Archers"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Keen-Eyed Archers"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kitesail": {
+  "oracle_hash": "404cb88158cf9988",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+0 and has flying.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Kitesail"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Kitesail"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Kitesail"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kitesail Scout": {
+  "oracle_hash": "e605fd97caf3e485",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Kitesail Scout"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Kitesail Scout"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kithkin Billyrider": {
+  "oracle_hash": "99c7181c82d5a4f1",
+  "clauses": [
+   {
+    "text": "Double strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Kithkin Billyrider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Kithkin Billyrider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Knight of Meadowgrain": {
+  "oracle_hash": "46e1e89207b560b4",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Knight of Meadowgrain"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Knight of Meadowgrain"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Knight of Meadowgrain"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Knight of the Tusk": {
+  "oracle_hash": "415cf762591d9c41",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Knight of the Tusk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Knight of the Tusk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kor Halberd": {
+  "oracle_hash": "7bd332c992d85374",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1 and has vigilance.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Kor Halberd"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Kor Halberd"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Kor Halberd"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Land Leeches": {
+  "oracle_hash": "dfabde948a2fc0ae",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Land Leeches"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Land Leeches"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lantern Kami": {
+  "oracle_hash": "8fc37c5219b77935",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Lantern Kami"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Lantern Kami"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Leonin Skyhunter": {
+  "oracle_hash": "3d1f5227c0c28864",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Leonin Skyhunter"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Leonin Skyhunter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Longbow Archer": {
+  "oracle_hash": "fbdc2e1e7328d35c",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Longbow Archer"
+    ],
+    "note": ""
+   },
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Longbow Archer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Longbow Archer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Loxodon Warhammer": {
+  "oracle_hash": "832b23cfc268a7ec",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +3/+0 and has trample and lifelink.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Loxodon Warhammer"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Loxodon Warhammer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Loxodon Warhammer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lucent Liminid": {
+  "oracle_hash": "cded0d667d67009a",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Lucent Liminid"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Lucent Liminid"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lumengrid Gargoyle": {
+  "oracle_hash": "5c35afa676040e47",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Lumengrid Gargoyle"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Lumengrid Gargoyle"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Magnigoth Sentry": {
+  "oracle_hash": "86489fb88e9438b0",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Magnigoth Sentry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Magnigoth Sentry"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Makindi Aeronaut": {
+  "oracle_hash": "a44ec1cd12b5bdf6",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Makindi Aeronaut"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Makindi Aeronaut"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Makindi Griffin": {
+  "oracle_hash": "aba6be2fa9e41114",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Makindi Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Makindi Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mammoth Spider": {
+  "oracle_hash": "dde0e13ae687966f",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Mammoth Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Mammoth Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Maned Serval": {
+  "oracle_hash": "b2594f88927ed876",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Maned Serval"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Maned Serval"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mesa Unicorn": {
+  "oracle_hash": "ca4a6d5d7a4e1688",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Mesa Unicorn"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Mesa Unicorn"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Millennial Gargoyle": {
+  "oracle_hash": "e775c780da458264",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Millennial Gargoyle"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Millennial Gargoyle"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mistral Charger": {
+  "oracle_hash": "d850f027dbe9bb58",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Mistral Charger"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Mistral Charger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Moon Sprite": {
+  "oracle_hash": "e962d51657a010c4",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Moon Sprite"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Moon Sprite"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Moorish Cavalry": {
+  "oracle_hash": "4b65baee2ab2caff",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Moorish Cavalry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Moorish Cavalry"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mosscoat Goriak": {
+  "oracle_hash": "7c73c66d9f5e195f",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Mosscoat Goriak"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Mosscoat Goriak"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Moss Kami": {
+  "oracle_hash": "705f02e8f41260a8",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Moss Kami"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Moss Kami"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Needleshot Gourna": {
+  "oracle_hash": "ff420145d1721176",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Needleshot Gourna"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Needleshot Gourna"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Neurok Hoversail": {
+  "oracle_hash": "1f15131e47890746",
+  "clauses": [
+   {
+    "text": "Equipped creature has flying.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Neurok Hoversail"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Neurok Hoversail"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Neurok Hoversail"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Nightguard Patrol": {
+  "oracle_hash": "fe9673c7e14f1243",
+  "clauses": [
+   {
+    "text": "First strike, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Nightguard Patrol"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Nightguard Patrol"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "No-Dachi": {
+  "oracle_hash": "bd5571b1b743b41c",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0 and has first strike.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-No-Dachi"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-No-Dachi"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-No-Dachi"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Norwood Archers": {
+  "oracle_hash": "eed4647ab435c628",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Norwood Archers"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Norwood Archers"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Oakgnarl Warrior": {
+  "oracle_hash": "1ed7f866d1198f63",
+  "clauses": [
+   {
+    "text": "Vigilance, trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Oakgnarl Warrior"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Oakgnarl Warrior"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ornithopter": {
+  "oracle_hash": "702e75e747760229",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Ornithopter"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ornithopter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Pardic Wanderer": {
+  "oracle_hash": "6faf14339cb10dc0",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Pardic Wanderer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Pardic Wanderer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Pegasus Charger": {
+  "oracle_hash": "85c12464a0d1ccd6",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Pegasus Charger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Pegasus Charger"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Pegasus Charger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Peregrine Griffin": {
+  "oracle_hash": "af0eceb4a04ab041",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Peregrine Griffin"
+    ],
+    "note": ""
+   },
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Peregrine Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Peregrine Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Pilgrim of the Fires": {
+  "oracle_hash": "278e37ce7c98f1c5",
+  "clauses": [
+   {
+    "text": "First strike, trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Pilgrim of the Fires"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Pilgrim of the Fires"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Plated Spider": {
+  "oracle_hash": "127da76ea51d17df",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Plated Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Plated Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Plover Knights": {
+  "oracle_hash": "ffbedbfed81836b9",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Plover Knights"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Plover Knights"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Porcelain Legionnaire": {
+  "oracle_hash": "a2157bd4d0ead193",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Porcelain Legionnaire"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Porcelain Legionnaire"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Prized Griffin": {
+  "oracle_hash": "a5f39ca8718b9b2a",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Prized Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Prized Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Pygmy Razorback": {
+  "oracle_hash": "aa6c5182f30fa9f9",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Pygmy Razorback"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Pygmy Razorback"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Razorfoot Griffin": {
+  "oracle_hash": "1c611f9103d0ffad",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Razorfoot Griffin"
+    ],
+    "note": ""
+   },
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Razorfoot Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Razorfoot Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rib Cage Spider": {
+  "oracle_hash": "0d83ad7b3a5e8822",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Rib Cage Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Rib Cage Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Risen Sanctuary": {
+  "oracle_hash": "55b0b9dbb592d8bd",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Risen Sanctuary"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Risen Sanctuary"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rootbreaker Wurm": {
+  "oracle_hash": "d425942cb4ee9c5c",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Rootbreaker Wurm"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Rootbreaker Wurm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Royal Falcon": {
+  "oracle_hash": "f94e7de5afd5c970",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Royal Falcon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Royal Falcon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rustwing Falcon": {
+  "oracle_hash": "4bb2f2bfcefd3400",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Rustwing Falcon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Rustwing Falcon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Scion of Ugin": {
+  "oracle_hash": "ad19db2bbaca2c56",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Scion of Ugin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Scion of Ugin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Scryb Sprites": {
+  "oracle_hash": "896857fe5a5aabc0",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Scryb Sprites"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Scryb Sprites"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Segovian Angel": {
+  "oracle_hash": "ecbcaebb5a9a37a8",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Segovian Angel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Segovian Angel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sentinel Spider": {
+  "oracle_hash": "a61451a529e53258",
+  "clauses": [
+   {
+    "text": "Reach, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sentinel Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sentinel Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Seraph of Dawn": {
+  "oracle_hash": "e4678c72c17b08ef",
+  "clauses": [
+   {
+    "text": "Flying, lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Seraph of Dawn"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Seraph of Dawn"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Seraph of the Suns": {
+  "oracle_hash": "5484b891027d4e25",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Seraph of the Suns"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Seraph of the Suns"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Seraph of the Suns"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Serra Angel": {
+  "oracle_hash": "c5ad37bc12b6e084",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Serra Angel"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Serra Angel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Serra Angel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Serra Zealot": {
+  "oracle_hash": "662a41a6fd6ae3aa",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Serra Zealot"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Serra Zealot"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shadow Glider": {
+  "oracle_hash": "548978acceccdfa2",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Shadow Glider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Shadow Glider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shepherd of the Lost": {
+  "oracle_hash": "118cfd7331e885f9",
+  "clauses": [
+   {
+    "text": "Flying, first strike, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Shepherd of the Lost"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Shepherd of the Lost"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shining Aerosaur": {
+  "oracle_hash": "de97125a0d97e388",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Shining Aerosaur"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Shining Aerosaur"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shrike Force": {
+  "oracle_hash": "89c3b1423f14b67d",
+  "clauses": [
+   {
+    "text": "Flying, double strike, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Shrike Force"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Shrike Force"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sickbay Orderly": {
+  "oracle_hash": "1025deb3331afe7a",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sickbay Orderly"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sickbay Orderly"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Silverbeak Griffin": {
+  "oracle_hash": "954281fbb804e35b",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Silverbeak Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Silverbeak Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Silverclaw Griffin": {
+  "oracle_hash": "7ca70fea3d24cdaf",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Silverclaw Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Silverclaw Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyblade of the Legion": {
+  "oracle_hash": "29ccf98d5399cdf5",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyblade of the Legion"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skyblade of the Legion"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyhunter Patrol": {
+  "oracle_hash": "6185b010f812722f",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyhunter Patrol"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skyhunter Patrol"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyhunter Prowler": {
+  "oracle_hash": "55fab87e333b9079",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyhunter Prowler"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skyhunter Prowler"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyhunter Skirmisher": {
+  "oracle_hash": "541a7f138ad60cab",
+  "clauses": [
+   {
+    "text": "Flying, double strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyhunter Skirmisher"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skyhunter Skirmisher"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyshroud Falcon": {
+  "oracle_hash": "7463e9e7ee951f80",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyshroud Falcon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skyshroud Falcon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skysnare Spider": {
+  "oracle_hash": "0283b2736897a50f",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skysnare Spider"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skysnare Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skysnare Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyspear Cavalry": {
+  "oracle_hash": "f5ba83b9e3601d39",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyspear Cavalry"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Double strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyspear Cavalry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skyspear Cavalry"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Skyswirl Harrier": {
+  "oracle_hash": "a4b0dd7fb76df0dd",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Skyswirl Harrier"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Skyswirl Harrier"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sokka, Wolf Cove's Protector": {
+  "oracle_hash": "807c96ac0c3a2eb0",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sokka, Wolf Cove's Protector"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sokka, Wolf Cove's Protector"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Spiked Baloth": {
+  "oracle_hash": "fc50a87afcea210a",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Spiked Baloth"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Spiked Baloth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sporecap Spider": {
+  "oracle_hash": "0e9ec0c03809a33d",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sporecap Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sporecap Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Spotted Griffin": {
+  "oracle_hash": "4c628f3fce805e27",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Spotted Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Spotted Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Stampeding Rhino": {
+  "oracle_hash": "3582e489da8309b0",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Stampeding Rhino"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Stampeding Rhino"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Standing Troops": {
+  "oracle_hash": "ef867bbf2c59d8cf",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Standing Troops"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Standing Troops"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Starlit Angel": {
+  "oracle_hash": "2ed5edc5cbde546d",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Starlit Angel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Starlit Angel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Steadfast Guard": {
+  "oracle_hash": "fa0b8a18c94fdd96",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Steadfast Guard"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Steadfast Guard"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Steadfast Paladin": {
+  "oracle_hash": "af9516bf37b0afac",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Steadfast Paladin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Steadfast Paladin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Steeple Roc": {
+  "oracle_hash": "887ce7336c13f2b1",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Steeple Roc"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Steeple Roc"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Stomper Cub": {
+  "oracle_hash": "5d9f975bfb4ce8fd",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Stomper Cub"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Stomper Cub"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Stormfront Pegasus": {
+  "oracle_hash": "6c70e4ffec67f047",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Stormfront Pegasus"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Stormfront Pegasus"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Story Seeker": {
+  "oracle_hash": "6bba6faf29f5a9c8",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Story Seeker"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Story Seeker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sunblade Angel": {
+  "oracle_hash": "c1679532e590617f",
+  "clauses": [
+   {
+    "text": "Flying, first strike, vigilance, lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sunblade Angel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sunblade Angel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sungrace Pegasus": {
+  "oracle_hash": "085d51a1115bb16c",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sungrace Pegasus"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sungrace Pegasus"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sungrace Pegasus"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sun Sentinel": {
+  "oracle_hash": "a83b86b6f0623bea",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sun Sentinel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sun Sentinel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sunspire Griffin": {
+  "oracle_hash": "3391218add368290",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Sunspire Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Sunspire Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Suntail Hawk": {
+  "oracle_hash": "1437d34c0a2bb2f0",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Suntail Hawk"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Suntail Hawk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swooping Lookout": {
+  "oracle_hash": "97c8d20309b8d194",
+  "clauses": [
+   {
+    "text": "Flying, vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Swooping Lookout"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Swooping Lookout"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tajuru Pathwarden": {
+  "oracle_hash": "e6cead3a05d14df9",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Tajuru Pathwarden"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Tajuru Pathwarden"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Tajuru Pathwarden"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tajuru Snarecaster": {
+  "oracle_hash": "42d462d79318cbea",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Tajuru Snarecaster"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Tajuru Snarecaster"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Talarian Hook Spider": {
+  "oracle_hash": "3561b73f914a7a29",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Talarian Hook Spider"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Talarian Hook Spider"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tangle Mantis": {
+  "oracle_hash": "84dcde5ea91b96a7",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Tangle Mantis"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Tangle Mantis"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Territorial Roc": {
+  "oracle_hash": "e19f553c8b6e33ad",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Territorial Roc"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Territorial Roc"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "The Fabulous Frog-Man": {
+  "oracle_hash": "624e4bfcb2908cd1",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-The Fabulous Frog-Man"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-The Fabulous Frog-Man"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thraben Valiant": {
+  "oracle_hash": "d37aed8f0545eb17",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Thraben Valiant"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Thraben Valiant"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thundering Tanadon": {
+  "oracle_hash": "715c1ac77d593e3f",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Thundering Tanadon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Thundering Tanadon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thunder Spirit": {
+  "oracle_hash": "dbd4084d1079048f",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Thunder Spirit"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Thunder Spirit"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tormented Angel": {
+  "oracle_hash": "49dea0d1cccb962f",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Tormented Angel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Tormented Angel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Towering Indrik": {
+  "oracle_hash": "dcc3ccaf993dd3e9",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Towering Indrik"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Towering Indrik"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Trained Caracal": {
+  "oracle_hash": "ecf06bfea64c23ed",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Trained Caracal"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Trained Caracal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tree Monkey": {
+  "oracle_hash": "b223f7c6edc38f6b",
+  "clauses": [
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Tree Monkey"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Tree Monkey"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tundra Wolves": {
+  "oracle_hash": "ec08a1a6394c119a",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Tundra Wolves"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Tundra Wolves"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Venerable Lammasu": {
+  "oracle_hash": "d90026af1e5ffd11",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Venerable Lammasu"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Venerable Lammasu"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vernadi Shieldmate": {
+  "oracle_hash": "22d3f6228246af73",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Vernadi Shieldmate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Vernadi Shieldmate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Veteran Cavalier": {
+  "oracle_hash": "e56ad8aa0f37a224",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Veteran Cavalier"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Veteran Cavalier"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vigilant Baloth": {
+  "oracle_hash": "dc569a4b4123864a",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Vigilant Baloth"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Vigilant Baloth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Viridian Claw": {
+  "oracle_hash": "54f069845923bab9",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+0 and has first strike.",
+    "status": "HANDLED",
+    "where": "AUTO kws / links (Equipment that has keywords, + optional +X/+Y)",
+    "fixtures": [
+     "AUTO-Viridian Claw"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Viridian Claw"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Viridian Claw"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Voiceless Spirit": {
+  "oracle_hash": "2575abf54df358ff",
+  "clauses": [
+   {
+    "text": "Flying, first strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Voiceless Spirit"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Voiceless Spirit"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vulpine Goliath": {
+  "oracle_hash": "a951374c5da4bee2",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Vulpine Goliath"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Vulpine Goliath"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Warclamp Mastiff": {
+  "oracle_hash": "dafcb9dc1a99f6a4",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Warclamp Mastiff"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Warclamp Mastiff"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "War Mammoth": {
+  "oracle_hash": "e6706e5fab26f6a4",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-War Mammoth"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-War Mammoth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Warriors of Wakanda": {
+  "oracle_hash": "2a6bbd0302ddb155",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Warriors of Wakanda"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Warriors of Wakanda"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Wary Okapi": {
+  "oracle_hash": "61b5510ca8f94d08",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Wary Okapi"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Wary Okapi"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Wild Elephant": {
+  "oracle_hash": "aca569fabf314ffe",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Wild Elephant"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Wild Elephant"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Wild Griffin": {
+  "oracle_hash": "32b0c629fa33f57d",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Wild Griffin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Wild Griffin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Wildwood Patrol": {
+  "oracle_hash": "6eb548bd964e5af5",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Wildwood Patrol"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Wildwood Patrol"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Willow Faerie": {
+  "oracle_hash": "cc19fb23849ad3b9",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Willow Faerie"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Willow Faerie"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Wilt-Leaf Cavaliers": {
+  "oracle_hash": "8d3b8a679dd41bd2",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Wilt-Leaf Cavaliers"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Wilt-Leaf Cavaliers"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Woodland Patrol": {
+  "oracle_hash": "2a780e076571598b",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Woodland Patrol"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Woodland Patrol"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Worf, Chief Tactical Officer": {
+  "oracle_hash": "b988d29fe770ec92",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Worf, Chief Tactical Officer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Worf, Chief Tactical Officer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Yavimaya Wurm": {
+  "oracle_hash": "0de845a4e03e7dcd",
+  "clauses": [
+   {
+    "text": "Trample",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Yavimaya Wurm"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Yavimaya Wurm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Yotian Medic": {
+  "oracle_hash": "eae4d56309ab1e6a",
+  "clauses": [
+   {
+    "text": "Lifelink",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Yotian Medic"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Yotian Medic"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Yotian Soldier": {
+  "oracle_hash": "cf19ab01a47b02d4",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Yotian Soldier"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Yotian Soldier"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Youthful Knight": {
+  "oracle_hash": "0ec3c0246ba0e29c",
+  "clauses": [
+   {
+    "text": "First strike",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Youthful Knight"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Youthful Knight"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Zetalpa, Primal Dawn": {
+  "oracle_hash": "930a501b4ffb763d",
+  "clauses": [
+   {
+    "text": "Flying, double strike, vigilance, trample, indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Zetalpa, Primal Dawn"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Zetalpa, Primal Dawn"
    ]
   },
   "interactions": [],

@@ -43,7 +43,7 @@ def eqinfo(n):
         if sc[1] and n not in EQP: pw = 0
         if n == "Conqueror's Flail": sc = None
     body = ' '.join(re.sub(r'"[^"]*"', '', x) for x in re.split(r'\.|\n', L.split('equip {')[0]) if 'equipped creature' in x and not re.match(r' *(whenever|at the beginning)', x))   # what the Equipment gives its wearer - not a trigger ('whenever equipped creature attacks, create a 4/4 Angel with flying' gives no flying)
-    kw = {k for k in ('double strike', 'trample', 'flying', 'infect', 'indestructible', 'hexproof', 'shroud', 'haste') if re.search(r'(has|have|and|,) [^.]*' + k, body)}
+    kw = {k for k in ('double strike', 'trample', 'flying', 'infect', 'indestructible', 'hexproof', 'shroud', 'haste', 'lifelink') if re.search(r'(has|have|and|,) [^.]*' + k, body)}
     if re.search(r"equipped creature[^.]*can't be blocked", L): kw.add('unblockable')
     if 'loses flying' in L: kw.discard('flying')
     ec = [int(x) + len(re.findall(r'\{[wubrg]\}', y)) for x, y in re.findall(r'(?<!equip commander )(?<!equip hero )(?<!equip legendary creature )(?<!equip halfling )equip \{(\d+)\}((?:\{[wubrg]\})*)', L)]
@@ -144,7 +144,7 @@ class Wakanda(Base):
                 g.stats['battle_cry'] += 1
     def links(s, g, p):
         """Lifelink: an Equipment that grants it, a printed Lifelink keyword, a lifelink token, or Akroma's Will this turn."""
-        return any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)) or bool(p.tags & {'lifelink', 'lifelink_t'}) or \
+        return any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') or 'lifelink' in eqinfo(e.name)['kw'] for e in s.on_carrier(g, p)) or bool(p.tags & {'lifelink', 'lifelink_t'}) or \
                (not p.token and 'Lifelink' in (card(p.name).get('kw') or []))
     def legendary(s, p): return not p.token and 'Legendary' in card(p.name)['type']
     def kws(s, g, p):

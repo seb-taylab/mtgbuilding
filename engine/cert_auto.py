@@ -6,19 +6,27 @@ plays the clause in a real game state and checks the result, so 'auto' never mea
 
 Handlers (Wakanda engine):
   kw       a keyword line made only of keywords the engine plays: Flying, Vigilance, First strike, Double strike, Trample, Reach,
-           Indestructible (kws) - fixture: the creature has each keyword
+           Indestructible (kws), Lifelink (links: life gained when it connects) - fixture: the creature has each keyword
   toktrig  'At the beginning of your upkeep / your end step / combat on your turn, create N P/T ... creature token(s) [with kws]',
            'Whenever this creature / equipped creature attacks, create ...' (sim_wakanda.tok_triggers) - fixture: the trigger makes
            exactly those tokens at that moment, with those keywords
   eqstat   'Equipped creature gets +X/+Y.' (eqinfo) - fixture: the carrier's power rises by X
   equip    'Equip {N}' (eqinfo cost) - fixture: eqinfo reads cost N
-  eqkw     'Equipped creature has first strike / vigilance.' (kws) - fixture: the carrier has it only once equipped
+  eqkw     'Equipped creature [gets +X/+Y and] has <first strike / vigilance / trample / lifelink / flying / double strike / indestructible ...>.'
+           (kws; lifelink: links) - fixture: the carrier has each only once equipped, and gains +X power
 Front faces only: a double-faced card's back face is not certified (the engine never transforms), so DFCs with a back face are refused."""
 import re
 import core, cert
 from core import card
 KW = {'Flying': 'flying', 'Vigilance': 'vigilance', 'First strike': 'first strike', 'Double strike': 'double strike', 'Trample': 'trample',
-      'Reach': 'reach', 'Indestructible': 'indestructible'}
+      'Reach': 'reach', 'Indestructible': 'indestructible', 'Lifelink': 'lifelink'}
+EQKW = r'(first strike|vigilance|trample|lifelink|flying|double strike|indestructible)'
+EQKW_RX = re.compile(r'Equipped creature (?:gets \+(\d+)/\+(\d+) and )?has (' + EQKW + r'(?:(?:, | and |, and )' + EQKW + r')*)\.')
+def _kwlist(x): return [w for w in re.split(r', and |, | and ', x) if w]
+def has_kw(g, p, w):
+    """Does the engine play keyword w on p? lifelink is played by links() (life gained when it connects), the rest by kws()."""
+    M = __import__('cert_fixtures').M
+    return M().links(g, p) if w == 'lifelink' else w in M().kws(g, p)
 def _tokre():
     import sim_wakanda; return sim_wakanda.Wakanda.TOKTRIG
 def classify(name):
@@ -29,7 +37,7 @@ def classify(name):
     for cl in cert.clauses(c['text'] or ''):
         k = [x.strip().capitalize() for x in cl.split(',')]
         if all(x in KW for x in k): out.append((cl, 'kw')); continue
-        if re.fullmatch(r'Equipped creature has (first strike|vigilance)\.', cl) and 'Equipment' in c['type']: out.append((cl, 'eqkw')); continue
+        if EQKW_RX.fullmatch(cl) and 'Equipment' in c['type']: out.append((cl, 'eqkw')); continue
         if _tokre().fullmatch(cl): out.append((cl, 'toktrig')); continue
         import sim_wakanda as _sw
         if _sw.Wakanda.ADELINE.fullmatch(cl): out.append((cl, 'adeline')); continue
@@ -49,13 +57,14 @@ def fixture(name):
             g = PV(T=5)
             if h == 'kw':
                 p = g.enter(name, sick=False)
-                if not all(KW[x.strip().capitalize()] in M().kws(g, p) for x in cl.split(',')): return False
+                if not all(has_kw(g, p, KW[x.strip().capitalize()]) for x in cl.split(',')): return False
             elif h == 'eqkw':
-                w = re.fullmatch(r'Equipped creature has (first strike|vigilance)\.', cl).group(1)
-                t = tchalla(g); e = g.enter(name, sick=False)
-                if w in M().kws(g, t): return False                          # not before it is attached
+                m = EQKW_RX.fullmatch(cl); ws = _kwlist(m.group(3))
+                t = tchalla(g); p0 = M().power(g, t); e = g.enter(name, sick=False)
+                if any(has_kw(g, t, w) for w in ws if not has_kw(PV(T=5), tchalla(PV(T=5)), w)): return False   # not before it is attached
                 M().attach(g, e, t)
-                if w not in M().kws(g, t): return False
+                if not all(has_kw(g, t, w) for w in ws): return False
+                if m.group(1) and M().power(g, t) != p0 + int(m.group(1)): return False
             elif h == 'toktrig':
                 m = sim_wakanda.Wakanda.TOKTRIG.fullmatch(cl); n = core.NUM.get(m.group(4)) or int(m.group(4))
                 kws = set(re.split(r', and |, | and ', m.group(9))) if m.group(9) else set()
@@ -107,5 +116,5 @@ def fixture(name):
 def clauses_for_ledger(name):
     """Ledger clauses (H entries) for an auto card - every one cites the card's generated fixture."""
     from cert_ledger_wakanda import H
-    where = {'adeline': 'sim_wakanda.tok_triggers (whenever you attack: a token per opponent, attacking)', 'battlecry': 'sim_wakanda.tok_triggers (battle cry, after attacking tokens join)', 'cda': 'sim_wakanda.power (power = creatures we control)', 'eqkw': 'kws (Equipment that has first strike / vigilance)', 'kw': 'kws (generic keywords)', 'toktrig': 'sim_wakanda.tok_triggers (generic)', 'eqstat': 'eqinfo (generic +X/+Y)', 'equip': 'eqinfo (equip cost)'}
+    where = {'adeline': 'sim_wakanda.tok_triggers (whenever you attack: a token per opponent, attacking)', 'battlecry': 'sim_wakanda.tok_triggers (battle cry, after attacking tokens join)', 'cda': 'sim_wakanda.power (power = creatures we control)', 'eqkw': 'kws / links (Equipment that has keywords, + optional +X/+Y)', 'kw': 'kws (generic keywords)', 'toktrig': 'sim_wakanda.tok_triggers (generic)', 'eqstat': 'eqinfo (generic +X/+Y)', 'equip': 'eqinfo (equip cost)'}
     return [H('AUTO ' + where[h], ['AUTO-' + name]) for _, h in classify(name)]
