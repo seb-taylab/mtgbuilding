@@ -1,0 +1,18 @@
+weakest slots: ['Thran Dynamo', 'Sword of Feast and Famine', "Shuri's Fabricator"]
+SCREEN Mother of Runes                    best cut Sword of Feast and Famine    [-0.58, -1.75, 0.58]
+SCREEN Giver of Runes                     best cut Thran Dynamo                 [0.33, -1.41, 2.08]
+SCREEN Ranger-Captain of Eos              best cut Thran Dynamo                 [-0.83, -2.58, 0.91]
+SCREEN Aetherflux Reservoir               best cut Shuri's Fabricator           [1.25, 0.26, 2.24]
+FULL   Aetherflux Reservoir               Shuri's Fabricator           [0.4, -0.17, 0.97]
+FULL   Giver of Runes                     Thran Dynamo                 [-0.28, -1.11, 0.56]
+FULL   Mother of Runes                    Sword of Feast and Famine    [-0.4, -1.09, 0.29]
+FULL   Ranger-Captain of Eos              Thran Dynamo                 [-1.52, -2.4, -0.65]
+PAIR Aetherflux Reservoir + Giver of Runes                      gain [-0.23, -1.22, 0.77]  synergy [-0.35, -0.66, -0.04]
+PAIR Aetherflux Reservoir + Mother of Runes                     gain [-0.07, -0.96, 0.81]  synergy [-0.07, -0.3, 0.15]
+PAIR Aetherflux Reservoir + Ranger-Captain of Eos               gain [-1.27, -2.28, -0.27]  synergy [-0.15, -0.46, 0.16]
+PAIR Giver of Runes + Mother of Runes                           gain [-0.62, -1.69, 0.44]  synergy [0.05, -0.24, 0.34]
+PAIR Giver of Runes + Ranger-Captain of Eos                     gain [-1.0, -2.03, 0.03]  synergy [-0.05, -0.5, 0.4]
+PAIR Mother of Runes + Ranger-Captain of Eos                    gain [-1.48, -2.53, -0.42]  synergy [0.45, -0.0, 0.9]
+CONFIRM Aetherflux Reservoir                                                 fresh [-0.2, -2.15, 1.75]
+BEST none: no set holds on fresh shuffles
+EXIT 0
