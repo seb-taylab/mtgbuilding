@@ -176,6 +176,31 @@ class Opp:
         for c in [c for c in s.bf if is_cre(c) and c not in survive]: s.bf[c] = 0
         g.stats['opp_wiped_' + 'KSY'[s.k]] += 1
     def died(s, n, own=True): pass
+    def swing_us(s, n_atk, dmg, n_fly):
+        """n_atk of this opponent's nontoken creatures (n_fly of them flying) attack us for dmg in all (avg power a each).
+        Storm, Queen of Wakanda: 'whenever a creature with flying attacks you, Storm deals damage equal to her power to that creature' -
+        a flier with toughness (~a) <= her power dies before blocks. Our untapped creatures block (flying / reach ones take the fliers first,
+        then the ground); a blocked attacker deals us nothing; our blocker dies if a >= its toughness. Returns damage that got through."""
+        g = s.g
+        if n_atk <= 0 or dmg <= 0: return 0
+        a = dmg / n_atk; mp = lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)
+        st = next((p for p in g.bf if p.name == 'Storm, Queen of Wakanda'), None)
+        if st and n_fly and mp(st) >= a:
+            fl = [c for c, q in s.bf.items() if q > 0 and is_cre(c) and 'Flying' in (card(c).get('kw') or [])]
+            for c in fl[:n_fly]:
+                k = s.bf[c]; s.bf[c] = 0; s.died(k, own=True); g.stats['storm_kills_flier'] += k
+            killed = min(n_fly, sum(1 for _ in fl)); n_atk -= killed; n_fly -= killed; dmg = n_atk * a
+            if n_atk <= 0: return 0
+        cb = lambda p: g.is_cre_perm(p) and not p.tapped and (p.token or "can't block" not in g.text(p.name))
+        kw = (lambda p: g.mod.kws(g, p)) if hasattr(g.mod, 'kws') else (lambda p: set())
+        ours = sorted([p for p in g.bf if cb(p)], key=mp)
+        air = [p for p in ours if kw(p) & {'flying', 'reach'}]; used = air[:n_fly]
+        ground = [p for p in ours if p not in used][:n_atk - n_fly]
+        blocked = len(used) + len(ground); g.stats['opp_atk_blocked'] += blocked
+        for p in used + ground:
+            if a >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd and not (kw(p) & {'first strike', 'double strike'} and mp(p) >= a):
+                g.leave(p); g.stats['opp_atk_blocker_dead'] += 1
+        through = int(round((n_atk - blocked) * a)); s.hit_us(through); return through
     def fliers(s):
         """Untapped creatures able to block a flier: flying / reach cards on the board, plus flying tokens (Bitterblossom Faeries)."""
         n = sum(q for c, q in s.bf.items() if is_cre(c) and re.search(r'\b(Flying|Reach)\b', ' '.join(card(c).get('kw') or [])))
@@ -290,11 +315,15 @@ class Krenko(Opp):
                 cb = lambda p: g.is_cre_perm(p) and not p.tapped and (p.token or "can't block" not in g.text(p.name))     # Skrelv can't block
                 blk = sum(1 for p in g.bf if cb(p))
                 through = max(0, atk - blk)
-                for p in sorted([p for p in g.bf if cb(p)], key=lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p))[:min(blk, atk)]:
+                bpow = lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)
+                killed = 0
+                for p in sorted([p for p in g.bf if cb(p)], key=bpow)[:min(blk, atk)]:
                     kw = g.mod.kws(g, p) if hasattr(g.mod, 'kws') else set()
                     gt = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (max(0, s.goblins() - 1) if s.on('Coat of Arms') else 0)   # a Goblin's toughness
-                    if kw & {'first strike', 'double strike'} and (g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)) >= gt: g.stats['fs_block_saved'] += 1; continue   # first strike: it kills the Goblin first
+                    if bpow(p) >= gt: killed += 1                                  # our blocker kills the Goblin it blocks (damage is simultaneous)
+                    if kw & {'first strike', 'double strike'} and bpow(p) >= gt: g.stats['fs_block_saved'] += 1; continue   # first strike: it kills the Goblin first
                     if pw >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd: g.leave(p); g.stats['goblin_blocked_dead'] += 1
+                if killed: s.tok = max(0, s.tok - killed); s.tapped_n = max(0, s.tapped_n - killed); s.died(killed); g.stats['goblin_killed_by_block'] += killed
                 s.hit_us(through * pw); g.stats['k_combat_us'] += through * pw
             else:
                 s.hit_others_one(max(0, atk - 3) * pw)                  # the other players chump with ~3 bodies
@@ -378,7 +407,8 @@ class Sephiroth(Opp):
         atk = s.creatures() - s.tok
         if atk >= 2:                                                  # small attacks with the fliers / zombies - at us or at another player
             s.tapped_n = atk
-            if s.atk_us(): s.hit_us(atk)
+            nf = sum(q for c, q in s.bf.items() if q > 0 and is_cre(c) and 'Flying' in (card(c).get('kw') or []))
+            if s.atk_us(): s.swing_us(atk, atk, min(nf, atk))           # 1 damage each (fliers / zombies), blockable
             else: s.hit_others_one(atk)
     def spell(s, c):
         if c == 'Exsanguinate': x = max(0, s.mana() - 2); s.each(x); s.gain(3 * x)
@@ -407,7 +437,10 @@ class Yshtola(Opp):
         if s.on('Bloodchief Ascension') and s.g.T >= 6: s.each(2); s.gain(2)
         atk = sum(q * (int(card(n)['p'] or 0) if str(card(n)['p'] or '0').isdigit() else 1) for n, q in s.bf.items() if is_cre(n)) + (2 if s.cmd_on else 0)
         if atk >= 2 and s.g.T >= 4:                                   # Y'shtola's creatures swing too (vigilance: she still holds up answers)
-            if s.atk_us(): s.hit_us(atk)
+            if s.atk_us():
+                n = sum(q for c, q in s.bf.items() if q > 0 and is_cre(c)) + (1 if s.cmd_on else 0)
+                nf = sum(q for c, q in s.bf.items() if q > 0 and is_cre(c) and 'Flying' in (card(c).get('kw') or []))
+                s.swing_us(max(1, n), atk, min(nf, n))
             else: s.hit_others_one(atk)
 
 ENGINES = [Krenko, Sephiroth, Yshtola]

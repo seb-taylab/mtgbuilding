@@ -95,11 +95,32 @@ def _():   # opponents' permanents have no hexproof in the model; indestructible
 def _():   # opponents' removal never pays ward: ward is not charged (conservative - our ward permanents die more easily than they should)
     src = inspect.getsource(PODM.Pod.kill_creature) + inspect.getsource(PODM.Pod.kill_noncreature) + inspect.getsource(PODM.Pod.counters)
     return not re.search(r'\bward\b', src, re.I)
-@fx('LIM-no-fliers-at-us')
-def _():   # no opponent attack at us is made by fliers: flying blockers (reach) and 'whenever a creature with flying attacks you' never trigger
-    src = inspect.getsource(threats)
-    lines = [l for l in src.split('\n') if 'hit_us(' in l or 'atk_us()' in l]
-    return lines and not any(re.search(r'fly|flying|fliers', l) for l in lines)
+def seph_swing(g, ground=0, fly=0):
+    """Sephiroth (seat 1) swings his nontoken creatures at us: ground = 1/1 Zombies (Bloodghast), fly = 1/1 fliers (Vampire Nighthawk-like)."""
+    o = g.pod.opp[1]; o.bf.clear(); o.tok = 0
+    if ground: o.bf['Bloodghast'] = ground
+    if fly: o.bf['Vampire Nighthawk'] = fly
+    o.atk_us = lambda: True; return o
+@fx('SW-ground-blocked')
+def _():   # 3 ground attackers, 2 untapped blockers of ours: 2 blocked, 1 damage gets through
+    g = PV(T=7); g.mylife = 40; perm(g, 'Danitha Capashen, Paragon'); perm(g, 'Stonehewer Giant'); o = seph_swing(g, ground=3)
+    return o.swing_us(3, 3, 0) == 1 and g.mylife == 39
+@fx('SW-flier-needs-reach')
+def _():   # 2 fliers: our ground creatures cannot block them, a flier can (Storm has flying; Bast has reach)
+    g = PV(T=7); g.mylife = 40; perm(g, 'Danitha Capashen, Paragon'); o = seph_swing(g, fly=2); a = o.swing_us(2, 4, 2) == 4
+    g2 = PV(T=7); g2.mylife = 40; perm(g2, 'Bast, Panther Goddess'); o2 = seph_swing(g2, fly=2); b = o2.swing_us(2, 4, 2) == 2
+    return a and b
+@fx('SW-storm-kills-fliers')
+def _():   # Storm (power 4): each flier with toughness <= 4 that attacks us takes 4 and dies before blocks - nothing gets through
+    g = PV(T=7); g.mylife = 40; perm(g, 'Storm, Queen of Wakanda'); o = seph_swing(g, fly=2)
+    return o.swing_us(2, 4, 2) == 0 and o.bf['Vampire Nighthawk'] == 0 and g.stats['storm_kills_flier'] == 2
+@fx('SW-blocker-dies')
+def _():   # a 3-power attacker kills our 2/2 blocker
+    g = PV(T=7); perm(g, 'Grizzly Bears'); o = seph_swing(g, ground=1); o.swing_us(1, 3, 0); return not g.on('Grizzly Bears')
+@fx('SW-yshtola-uses-it')
+def _():   # Y'shtola's creatures attacking us go through the same blocks (one blocker stops one attacker)
+    g = PV(T=7); g.mylife = 40; perm(g, 'Stonehewer Giant'); y = g.pod.opp[2]; y.bf.clear(); y.bf['Bloodghast'] = 2; y.cmd_on = False
+    y.atk_us = lambda: True; y.engines(); return g.stats['opp_atk_blocked'] == 1
 @fx('LIM-flare-no-lock')
 def _():   # "your life total can't change" is not applied: damage still lands after Flare of Fortitude (conservative)
     src = inspect.getsource(threats.Opp.hit_us); return 'Flare' not in src and 'lifelock' not in src
@@ -114,3 +135,14 @@ def _():   # our attacker is never damaged by a blocker (they only chump), so fi
 def _():   # an Aura 'enchanted creature ... has first strike' (Ethereal Armor) and Super State grant first strike
     g = PV(); t = tchalla(g); M().put_aura(g, 'Ethereal Armor', t); b = perm(g, 'Birds of Paradise'); M().put_aura(g, 'Super State', b)
     return 'first strike' in M().kws(g, t) and 'first strike' in M().kws(g, b)
+@fx('BLK-kills-goblin')
+def _():   # 2 Goblins (1/1) attack us; one blocker with power >= 1 kills the Goblin it blocks (the token is gone), the other gets through
+    g = PV(T=7); g.mylife = 40; perm(g, 'Danitha Capashen, Paragon'); k = krenko_swing(g, 2); k.engines()
+    return k.tok == 1 and g.stats['goblin_killed_by_block'] == 1 and g.mylife == 39
+@fx('BLK-too-small')
+def _():   # a 0-power blocker (Ornithopter) stops a Goblin but does not kill it
+    g = PV(T=7); perm(g, 'Ornithopter'); k = krenko_swing(g, 1); k.engines(); return k.tok == 1 and g.stats['goblin_killed_by_block'] == 0
+@fx('BLK-trade')
+def _():   # 2/2 Goblins (Goblin King): a 2/2 blocker and the Goblin kill each other
+    g = PV(T=7); perm(g, 'Grizzly Bears'); k = krenko_swing(g, 1, ['Goblin King']); k.engines()
+    return not g.on('Grizzly Bears') and k.tok == 0

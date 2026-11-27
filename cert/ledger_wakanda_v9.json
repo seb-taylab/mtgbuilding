@@ -3843,12 +3843,12 @@
    },
    {
     "text": "Whenever a creature with flying attacks you, Storm deals damage equal to her power to that creature.",
-    "status": "MODEL_LIMIT",
-    "note": "damages flying creatures that attack us: no opponent attacks us with fliers in the model",
-    "where": "",
+    "status": "HANDLED",
+    "where": "threats.swing_us: each flier attacking us with toughness <= her power dies before blocks",
     "fixtures": [
-     "LIM-no-fliers-at-us"
-    ]
+     "SW-storm-kills-fliers"
+    ],
+    "note": ""
    }
   ],
   "usage": {
@@ -3869,13 +3869,13 @@
   "clauses": [
    {
     "text": "Reach, trample, indestructible",
-    "status": "MODEL_LIMIT",
-    "note": "reach: no opponent attacks us with fliers in the model",
-    "where": "",
+    "status": "HANDLED",
+    "where": "kws: printed Reach; threats.swing_us: flying / reach creatures block fliers attacking us",
     "fixtures": [
      "K-bast",
-     "LIM-no-fliers-at-us"
-    ]
+     "SW-flier-needs-reach"
+    ],
+    "note": ""
    },
    {
     "text": "Bast can't attack or block unless you control three or more creatures.",

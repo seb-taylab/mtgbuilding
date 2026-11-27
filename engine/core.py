@@ -89,6 +89,7 @@ KEEP_MODE = 'smart'   # 'smart' uses the deck module's keep() rule
 NUM = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 WUBRG = 'WUBRG'
 
+_PROD = {}   # producer() memo: card name -> (colours, amount) or None
 def card(n):
     return U[IDX[n.lower()]]
 
@@ -201,7 +202,10 @@ class Game:
         if 'any' in prod or not prod and re.search(r'search your library for a', s.text(c), re.I): return set(s.ci) | {'C'}
         return {x for x in prod if x in WUBRG or x == 'C'} or {'C'}
     def producer(s, c):
-        """(colours, amount) if a nonland permanent taps for mana."""
+        """(colours, amount) if a nonland permanent taps for mana. Depends only on the card's Oracle text, so it is memoised."""
+        if c in _PROD: return _PROD[c]
+        r = _PROD[c] = s._producer(c); return r
+    def _producer(s, c):
         t = re.sub(r'\([^)]*\)', '', s.text(c))          # reminder text (a token's mana ability) is not this card's ability
         t = re.sub(r'"[^"]*"', '', t)                    # nor is an ability it grants to something else (Paradise Mantle)
         if 'Land' in card(c)['type']: return None
