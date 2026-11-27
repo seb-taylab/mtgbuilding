@@ -188,6 +188,10 @@ C('Bast, Panther Goddess', [H('kws: printed Reach; threats.swing_us: flying / re
 C('Sram, Senior Edificer', [H('cast an Aura, Equipment or Vehicle: draw', ['K-sram'])], ['card draw'], 'cast early', ['U-cast-Sram, Senior Edificer'])
 C('Ardenn, Intrepid Archaeologist', [H('free attaching each combat (equip cost 0)', ['K-ardenn']), IN('Partner: only matters in deck construction; Ardenn is in the 99, not a second commander')], ['equip engine'], 'cast', ['U-cast-Ardenn, Intrepid Archaeologist'])
 C('Mother of Runes', [H('commander shield 70% when untapped and not summoning sick (protection from the removal colour)', ['K-mother'], 'opponent-model share')], ['protection'], 'cast', ['U-cast-Mother of Runes'])
+# automatic certification (cert_auto): every clause generic, each card with its own generated fixture
+import json as _json, os as _os, cert_auto as _ca
+for _n in _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'cert', 'auto_wakanda.json'))):
+    if _ca.classify(_n): C(_n, _ca.clauses_for_ledger(_n), ['auto'], 'cast', ['AUTO-' + _n])
 C('Flayer Husk', [H('living weapon Germ (eqinfo germ)', ['FD-husk-germ']), H('+1/+1', ['FD-husk-germ']), H('equip 2', ['FD-husk-germ'])], EQ_ROLE + ['edict fodder'], 'cast; the Germ is a spare body', ['U-cast-Flayer Husk'])
 C('Raise the Alarm', [H('sim_wakanda.resolve: two 1/1 Soldier creature tokens', ['FD-raise-alarm', 'FD-edict-takes-fodder'])], ['edict fodder'], 'cast when T\'Challa is alone', ['FD-raise-alarm'])
 C('Benevolent Bodyguard', [H('pod.shielded: sacrificed - the targeted creature gains protection from the removal\'s colour (not against colourless)', ['FD-bodyguard', 'FD-bodyguard-colourless'])], ['protection', 'edict fodder'], 'cast; held on the battlefield', ['U-cast-Benevolent Bodyguard'])

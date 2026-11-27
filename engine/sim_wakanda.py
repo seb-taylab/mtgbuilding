@@ -42,7 +42,7 @@ def eqinfo(n):
                               ('equipment' if 'attached' in m.group(3) else 'equipment_all') if 'equipment' in k else 'creature' if 'creature' in k else 'color' if 'color' in k else None)
         if sc[1] and n not in EQP: pw = 0
         if n == "Conqueror's Flail": sc = None
-    body = ' '.join(x for x in re.split(r'\.|\n', L.split('equip {')[0]) if 'equipped creature' in x)       # only what the Equipment gives its wearer
+    body = ' '.join(re.sub(r'"[^"]*"', '', x) for x in re.split(r'\.|\n', L.split('equip {')[0]) if 'equipped creature' in x and not re.match(r' *(whenever|at the beginning)', x))   # what the Equipment gives its wearer - not a trigger ('whenever equipped creature attacks, create a 4/4 Angel with flying' gives no flying)
     kw = {k for k in ('double strike', 'trample', 'flying', 'infect', 'indestructible', 'hexproof', 'shroud', 'haste') if re.search(r'(has|have|and|,) [^.]*' + k, body)}
     if re.search(r"equipped creature[^.]*can't be blocked", L): kw.add('unblockable')
     if 'loses flying' in L: kw.discard('flying')
@@ -111,6 +111,21 @@ class Wakanda(Base):
         elif s.can(g, card(g.cmd)['cost'], g.tax, art=False) and g.cmd_zone: return None      # he can be recast right now: he will carry
         bodies = [p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS]
         return max(bodies, key=lambda p: (p.name == 'Storm, Queen of Wakanda', s.power(g, p))) if bodies else None
+    TOKTRIG = re.compile(r"^(At the beginning of (your upkeep|your end step|combat on your turn)|Whenever (this creature|equipped creature) attacks), create (a|an|one|two|three|\d+) (\d+)/(\d+) ([a-z ]*?)([A-Z][a-z]+(?: [A-Z][a-z]+)?) creature tokens?(?: with ((?:flying|vigilance|first strike|reach|trample|lifelink|haste)(?:(?:, | and |, and )(?:flying|vigilance|first strike|reach|trample|lifelink|haste))*))?\.$", re.M)
+    def tok_triggers(s, g, when, atk=()):
+        """Generic repeatable token makers (owner, 27 Nov: T'Challa dies to back-to-back edicts when he is alone):
+        'At the beginning of your upkeep / your end step / combat on your turn, create ...' and 'Whenever this creature / equipped
+        creature attacks, create ...' - the tokens (with any listed keywords) enter summoning sick, not attacking."""
+        for p in list(g.bf):
+            if p.token: continue
+            for m in s.TOKTRIG.finditer(g.text(p.name)):
+                w = {'your upkeep': 'upkeep', 'your end step': 'end', 'combat on your turn': 'combat'}.get(m.group(2)) or 'attack'
+                if w != when: continue
+                if w == 'attack':
+                    if m.group(3) == 'this creature' and p not in atk: continue
+                    if m.group(3) == 'equipped creature' and g.att.get(id(p)) not in atk: continue
+                n = core.NUM.get(m.group(4)) or int(m.group(4)); kw = tuple(re.split(r', and |, | and ', m.group(9))) if m.group(9) else ()
+                g.make((int(m.group(5)), int(m.group(6)), (m.group(8).split()[-1],) + kw), n); g.stats['tok_trig'] += n
     def legendary(s, p): return not p.token and 'Legendary' in card(p.name)['type']
     def kws(s, g, p):
         k = set()
@@ -132,7 +147,7 @@ class Wakanda(Base):
         for a in s.auras_on(g, p): k |= {w for w in ('first strike', 'vigilance') if re.search(r'enchanted creature (gets [^.]*and )?has [^.]*\b' + w, g.text(a.name).lower())}
         if g.on("Akroma's Memorial"): k |= {'flying', 'first strike', 'vigilance', 'trample', 'haste'}
         if any(e.name == 'Colossus Hammer' for e in s.on_carrier(g, p)): k.discard('flying')
-        return k | (p.tags & {'flying', 'unblockable', 'double strike'})
+        return k | (p.tags & {'flying', 'unblockable', 'double strike', 'vigilance', 'first strike', 'reach'})
     def power(s, g, p):
         base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) or s.aura_on(g, p, 'Super State') else p.p
         v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0) + (2 if p.name == g.cmd and g.on('Bastion Protector') else 0)
@@ -601,6 +616,7 @@ class Wakanda(Base):
         if mound and g.avail() >= 4 and s.can(g, '{3}'): s.spend(g, '{3}'); mound.tapped = True; s.vib(g, 1)
     # ---------------- turn hooks ----------------
     def upkeep(s, g):
+        s.tok_triggers(g, 'upkeep')
         if g.on('The One Ring'):
             g.lose_life(g.ring, 'ring')                                # upkeep: lose 1 life per burden counter
             if g.mylife - (g.ring + 1) > 8: g.ring += 1; g.draw(g.ring); g.stats['ring_draw'] += g.ring     # tap: a burden counter, then draw one per counter (stop before it kills us)
@@ -629,6 +645,7 @@ class Wakanda(Base):
         if keep: g.lose_life(4, 'library'); g.stats['library_paid'] += 1
         g.stats['library_used'] += 1
     def end_step(s, g):
+        s.tok_triggers(g, 'end')
         s.cycle(g)
         if g.on('The Ten Rings') and len(g.hand) < 10: n = min(10 - len(g.hand), max(0, len(g.lib) - 2)); g.draw(n); g.stats['ten_rings'] += n
         s._end_step(g)
@@ -781,6 +798,7 @@ class Wakanda(Base):
                 g.hand.remove('Super State'); s.put_aura(g, 'Super State', p); g.stats['avenger_aura'] += 1
     def one_combat(s, g, car, first):
         g.kz_n = getattr(g, 'kz_n', 0) + 1                                   # combat counter (Kutzil: one draw per combat damage step)
+        s.tok_triggers(g, 'combat')
         atk = [p for p in s.attackers(g) if p is car or s.power(g, p) >= 2 and p.name not in DORKS]
         if g.on('Bast, Panther Goddess') and g.count(g.is_cre_perm) < 3: atk = [p for p in atk if p.name != 'Bast, Panther Goddess']
         if not atk: return False
@@ -798,6 +816,7 @@ class Wakanda(Base):
         if lead.name == g.cmd and g.on("W'Kabi, Shield of the Nation") and any(not q.token and is_art(q.name) and card(q.name)['mv'] >= 4 for q in g.bf):
             g.make((4, 4, ('Rhino', 'trample'))); g.stats['wkabi_rhino'] += 1        # attack with our commander + an artifact of mana value 4+: a 4/4 trampling Rhino
         s.attack_triggers(g, atk, lead)
+        s.tok_triggers(g, 'attack', atk)
         if g.pod:                                                               # the table answers the attacker with held instants
             if g.silence(): pass
             else:

@@ -3988,6 +3988,917 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Bone Saw": {
+  "oracle_hash": "d9e76a50f0901ee9",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Bone Saw"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Bone Saw"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Bone Saw"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kite Shield": {
+  "oracle_hash": "68d9e0ee75eddb54",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +0/+3.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Kite Shield"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Kite Shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Kite Shield"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bronze Sword": {
+  "oracle_hash": "d1c8a27856311371",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Bronze Sword"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Bronze Sword"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Bronze Sword"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Greataxe": {
+  "oracle_hash": "295dc4c0f9730148",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +4/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Greataxe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {5}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Greataxe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Greataxe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Honed Khopesh": {
+  "oracle_hash": "6095e765d990c08d",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Honed Khopesh"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Honed Khopesh"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Honed Khopesh"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Leonin Scimitar": {
+  "oracle_hash": "77afe54c5386fa0c",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Leonin Scimitar"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Leonin Scimitar"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Leonin Scimitar"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Short Sword": {
+  "oracle_hash": "6f84993229241d83",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Short Sword"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Short Sword"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Short Sword"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shuko": {
+  "oracle_hash": "41f2b8eeb0d59d99",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Shuko"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {0}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Shuko"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Shuko"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Slagwurm Armor": {
+  "oracle_hash": "806b83fbd19b4e9e",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +0/+6.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Slagwurm Armor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Slagwurm Armor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Slagwurm Armor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vanquisher's Axe": {
+  "oracle_hash": "4518c307260470ee",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Vanquisher's Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Vanquisher's Axe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Vanquisher's Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vibranium Energy Daggers": {
+  "oracle_hash": "1b9c713d588b074e",
+  "clauses": [
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Vibranium Energy Daggers"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +2/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Vibranium Energy Daggers"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Vibranium Energy Daggers"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Vibranium Energy Daggers"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Bonesplitter": {
+  "oracle_hash": "88179414705c5d2b",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Bonesplitter"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Bonesplitter"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Bonesplitter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Darksteel Axe": {
+  "oracle_hash": "ece2469c5d0abfab",
+  "clauses": [
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Darksteel Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Darksteel Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Darksteel Axe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Darksteel Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Trusty Machete": {
+  "oracle_hash": "20aa812327ec9447",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Trusty Machete"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Trusty Machete"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Trusty Machete"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "+2 Mace": {
+  "oracle_hash": "06c05e652ca73230",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-+2 Mace"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-+2 Mace"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-+2 Mace"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cultist's Staff": {
+  "oracle_hash": "62bc55809a5f4d03",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Cultist's Staff"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Cultist's Staff"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Cultist's Staff"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Marauder's Axe": {
+  "oracle_hash": "fc65750d6f5d21e4",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Marauder's Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Marauder's Axe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Marauder's Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Riot Gear": {
+  "oracle_hash": "61f19b0175cfd6dc",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Riot Gear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Riot Gear"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Riot Gear"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Torch Gauntlet": {
+  "oracle_hash": "1ae77defeb186d6a",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Torch Gauntlet"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Torch Gauntlet"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Torch Gauntlet"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Veteran's Sidearm": {
+  "oracle_hash": "07a310747078560c",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Veteran's Sidearm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Veteran's Sidearm"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Veteran's Sidearm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vulshok Morningstar": {
+  "oracle_hash": "96c49d69ea5c05a8",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Vulshok Morningstar"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Vulshok Morningstar"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Vulshok Morningstar"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Greatsword": {
+  "oracle_hash": "1e314110a58c2ebd",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +3/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Greatsword"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Greatsword"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Greatsword"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vulshok Battlegear": {
+  "oracle_hash": "60591b00f571c7ef",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +3/+3.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Vulshok Battlegear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Vulshok Battlegear"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Vulshok Battlegear"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Warlord's Axe": {
+  "oracle_hash": "237f32d827b6493b",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +3/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Warlord's Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {4}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Warlord's Axe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Warlord's Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ogre's Cleaver": {
+  "oracle_hash": "e0fe221f3e633377",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +5/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Ogre's Cleaver"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {5}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Ogre's Cleaver"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ogre's Cleaver"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Moonsilver Spear": {
+  "oracle_hash": "75ed1d30156a298d",
+  "clauses": [
+   {
+    "text": "Equipped creature has first strike.",
+    "status": "HANDLED",
+    "where": "AUTO kws (Equipment that has first strike / vigilance)",
+    "fixtures": [
+     "AUTO-Moonsilver Spear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature attacks, create a 4/4 white Angel creature token with flying.",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (generic)",
+    "fixtures": [
+     "AUTO-Moonsilver Spear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {4}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Moonsilver Spear"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Moonsilver Spear"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Flayer Husk": {
   "oracle_hash": "d2c72a2a108f5cb5",
   "clauses": [
