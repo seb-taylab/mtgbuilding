@@ -26,12 +26,13 @@ def forge_names():
                 for line in z.read(f).decode('utf-8', 'ignore').split('\n'):
                     if line.startswith('Name:'): _NAMES.add(line[5:].strip().lower())
     return _NAMES
+CMDS = {}   # Forge deck name -> our commander's name (filled by export)
 STANDIN = {'W': 'Plains', 'U': 'Island', 'B': 'Swamp', 'R': 'Mountain', 'G': 'Forest'}
 def export(name):
     """Engine decklist -> Forge .dck (MY_<name>). A card this Forge build does not know (newer sets) would be dropped silently,
     so it is replaced by a basic land of the commander's colours and reported - both versions of a deck get the same stand-ins."""
     items = DL.load(name); dn = 'MY_' + name; known = forge_names(); U, idx = DL.universe()
-    cmd = [n for q, n, c in items if c]; ci = sorted(U[idx[cmd[0].lower()]]['ci']) or ['W']
+    cmd = [n for q, n, c in items if c]; ci = sorted(U[idx[cmd[0].lower()]]['ci']) or ['W']; CMDS[dn] = cmd[0]
     main, missing = [], []
     for q, n, c in items:
         if c: continue
@@ -48,12 +49,22 @@ def play(decks, seed, clock):
     try:
         p = subprocess.run(args, cwd=FORGE, capture_output=True, text=True, timeout=clock + 180)
         out = p.stdout
-    except subprocess.TimeoutExpired: return 'draw', 0, int(1000 * (time.time() - t0))
+    except subprocess.TimeoutExpired: return 'draw', 0, int(1000 * (time.time() - t0)), {}
     m = re.search(r'Game Outcome: Turn (\d+)', out)                       # the round the game ended in
     if m: turn = int(m.group(1))
     m = re.search(r'Game Outcome: Ai\(\d+\)-(\S+) has won', out)
     if m: win = m.group(1)
-    return win, turn, int(1000 * (time.time() - t0))
+    me = re.escape(decks[[d.startswith('MY_') for d in decks].index(True)]) if any(d.startswith('MY_') for d in decks) else None
+    info = {}
+    if me:                                                                 # how OUR seat was piloted: mana by our 4th turn, commander cast turn, hand kept
+        n = 0; lands = 0; cmdT = 0
+        for line in out.split('\n'):
+            if re.match(r'Turn: Turn \d+ \(Ai\(\d+\)-' + me + r'\)', line): n += 1
+            elif n <= 4 and re.match(r'Land: Ai\(\d+\)-' + me + ' played', line): lands += 1
+            elif not cmdT and re.match(r'Add To Stack: Ai\(\d+\)-' + me + ' cast ', line) and CMDS.get(me.replace('\\', '')) and CMDS[me.replace('\\', '')] in line: cmdT = n
+        k = re.search(r'Mulligan: Ai\(\d+\)-' + me + r' has kept a hand of (\d+)', out)
+        info = dict(lands_t4=lands, cmd_turn=cmdT, kept=int(k.group(1)) if k else 0)
+    return win, turn, int(1000 * (time.time() - t0)), info
 def run(names, games, opp, clock, jobs=2):
     b3 = sorted(f[:-4] for f in os.listdir(DECKDIR) if f.startswith('B3_') and f[:-4] not in POD)
     tasks = []
@@ -68,8 +79,9 @@ def run(names, games, opp, clock, jobs=2):
     new = not os.path.exists(LOG)
     def one(t):
         name, dn, seat, decks, seed, o = t
-        w, turn, ms = play(decks, seed, clock)
-        row = dict(date=datetime.date.today().isoformat(), deck=name, opp=o, seat=seat + 1, seed=seed, winner=w, won=int(w == dn), draw=int(w == 'draw'), turns=turn, ms=ms)
+        w, turn, ms, info = play(decks, seed, clock)
+        row = dict(date=datetime.date.today().isoformat(), deck=name, opp=o, seat=seat + 1, seed=seed, winner=w, won=int(w == dn), draw=int(w == 'draw'), turns=turn, ms=ms,
+                   lands_t4=info.get('lands_t4', ''), cmd_turn=info.get('cmd_turn', ''), kept=info.get('kept', ''))
         with open(LOG, 'a', newline='') as f:
             wr = csv.DictWriter(f, fieldnames=list(row));
             if f.tell() == 0: wr.writeheader()
@@ -84,7 +96,9 @@ def report():
     for (d, o), rs in sorted(by.items()):
         n = len(rs); w = sum(int(r['won']) for r in rs) / n; h = 1.96 * math.sqrt(max(w * (1 - w), 1e-9) / n)
         t = [int(r['turns']) for r in rs if int(r['turns'])]
-        print('%-16s %-4s %6d %7.0f%% %7.0f%% - %3.0f%% %6.0f%% %10.1f' % (d, o, n, 100 * w, 100 * max(0, w - h), 100 * min(1, w + h), 100 * sum(int(r['draw']) for r in rs) / n, sum(t) / len(t) if t else 0))
+        lt = [int(r['lands_t4']) for r in rs if r.get('lands_t4') not in (None, '')]; ct = [int(r['cmd_turn']) for r in rs if r.get('cmd_turn') not in (None, '', '0')]
+        print('%-16s %-4s %6d %7.0f%% %7.0f%% - %3.0f%% %6.0f%% %10.1f   %s' % (d, o, n, 100 * w, 100 * max(0, w - h), 100 * min(1, w + h), 100 * sum(int(r['draw']) for r in rs) / n, sum(t) / len(t) if t else 0,
+              ('lands by our T4 %.1f (3 or fewer: %d%%), commander cast on our turn %.1f' % (sum(lt) / len(lt), 100 * sum(1 for x in lt if x <= 3) / len(lt), sum(ct) / len(ct) if ct else 0)) if lt else ''))
     print('(a fair 4-player share is 25%; Forge AI pilots every seat and ignores the turn-6 rule; the model figure to compare is its pod win)')
 if __name__ == '__main__':
     a = sys.argv[1:]
