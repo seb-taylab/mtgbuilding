@@ -176,7 +176,7 @@ for _n in _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file
     if _ca.classify(_n): _REG['AUTO-' + _n] = _ca.fixture(_n)
 @fx('AUTO-refuses-unhandled')
 def _():   # fail-closed: a card with any clause outside the generic handlers is refused (Sigarda: 'Humans you control get +1/+1'; Hero of Bladehold: battle cry)
-    return _ca.classify('Sigarda, Champion of Light') is None and _ca.classify('Hero of Bladehold') is None and _ca.classify("Adeline, Resplendent Cathar") is None
+    return _ca.classify('Sigarda, Champion of Light') is None and _ca.classify('Lossarnach Captain') is None and _ca.classify('Master of the Wild Hunt') is None
 @fx('EQ-trigger-gives-no-keyword')
 def _():   # a trigger that makes a flying token does not give the wearer flying (Moonsilver Spear, Anduril - parser fix 27 Nov)
     import sim_wakanda as _sw; return 'flying' not in _sw.eqinfo('Moonsilver Spear')['kw'] and {'indestructible', 'trample', 'haste'} <= _sw.eqinfo('Kaldra Compleat')['kw']

@@ -111,7 +111,9 @@ class Wakanda(Base):
         elif s.can(g, card(g.cmd)['cost'], g.tax, art=False) and g.cmd_zone: return None      # he can be recast right now: he will carry
         bodies = [p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS]
         return max(bodies, key=lambda p: (p.name == 'Storm, Queen of Wakanda', s.power(g, p))) if bodies else None
-    TOKTRIG = re.compile(r"^(At the beginning of (your upkeep|your end step|combat on your turn)|Whenever (this creature|equipped creature) attacks), create (a|an|one|two|three|\d+) (\d+)/(\d+) ([a-z ]*?)([A-Z][a-z]+(?: [A-Z][a-z]+)?) creature tokens?(?: with ((?:flying|vigilance|first strike|reach|trample|lifelink|haste)(?:(?:, | and |, and )(?:flying|vigilance|first strike|reach|trample|lifelink|haste))*))?\.$", re.M)
+    TOKTRIG = re.compile(r"^(At the beginning of (your upkeep|your end step|combat on your turn)|Whenever (this creature|equipped creature) attacks), create (a|an|one|two|three|\d+) (\d+)/(\d+) ([a-z ]*?)([A-Z][a-z]+(?: [A-Z][a-z]+)?) creature tokens?(?: with ((?:flying|vigilance|first strike|reach|trample|lifelink|haste)(?:(?:, | and |, and )(?:flying|vigilance|first strike|reach|trample|lifelink|haste))*))?( that are tapped and attacking)?\.$", re.M)
+    ADELINE = re.compile(r"^Whenever you attack, for each opponent, create a (\d+)/(\d+) ([a-z ]*?)([A-Z][a-z]+) creature token that's tapped and attacking that player or a planeswalker they control\.$", re.M)
+    BATTLECRY = re.compile(r"^Battle cry\b", re.M)
     def tok_triggers(s, g, when, atk=()):
         """Generic repeatable token makers (owner, 27 Nov: T'Challa dies to back-to-back edicts when he is alone):
         'At the beginning of your upkeep / your end step / combat on your turn, create ...' and 'Whenever this creature / equipped
@@ -125,7 +127,25 @@ class Wakanda(Base):
                     if m.group(3) == 'this creature' and p not in atk: continue
                     if m.group(3) == 'equipped creature' and g.att.get(id(p)) not in atk: continue
                 n = core.NUM.get(m.group(4)) or int(m.group(4)); kw = tuple(re.split(r', and |, | and ', m.group(9))) if m.group(9) else ()
-                g.make((int(m.group(5)), int(m.group(6)), (m.group(8).split()[-1],) + kw), n); g.stats['tok_trig'] += n
+                b0 = len(g.bf); g.make((int(m.group(5)), int(m.group(6)), (m.group(8).split()[-1],) + kw), n); g.stats['tok_trig'] += n
+                if m.group(10) and w == 'attack' and isinstance(atk, list):        # 'that are tapped and attacking': they join this attack
+                    for q in g.bf[b0:]: q.tapped = True; q.sick = False; atk.append(q)
+                    g.stats['tok_attacking'] += len(g.bf) - b0
+        if when == 'attack' and isinstance(atk, list) and atk:
+            for p in [p for p in g.bf if not p.token]:                         # Adeline: 'whenever you attack, for each opponent, create a 1/1 ... tapped and attacking'
+                m = s.ADELINE.search(g.text(p.name))
+                if m:
+                    b0 = len(g.bf); g.make((int(m.group(1)), int(m.group(2)), (m.group(4),)), max(1, len(g.alive())))
+                    for q in g.bf[b0:]: q.tapped = True; q.sick = False; atk.append(q)
+                    g.stats['adeline_tok'] += len(g.bf) - b0
+            for p in [p for p in atk if not p.token and s.BATTLECRY.search(g.text(p.name))]:   # battle cry (after the tokens join, so they get it too)
+                for q in atk:
+                    if q is not p: q.tmp += 1
+                g.stats['battle_cry'] += 1
+    def links(s, g, p):
+        """Lifelink: an Equipment that grants it, a printed Lifelink keyword, a lifelink token, or Akroma's Will this turn."""
+        return any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)) or bool(p.tags & {'lifelink', 'lifelink_t'}) or \
+               (not p.token and 'Lifelink' in (card(p.name).get('kw') or []))
     def legendary(s, p): return not p.token and 'Legendary' in card(p.name)['type']
     def kws(s, g, p):
         k = set()
@@ -150,6 +170,7 @@ class Wakanda(Base):
         return k | (p.tags & {'flying', 'unblockable', 'double strike', 'vigilance', 'first strike', 'reach'})
     def power(s, g, p):
         base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) or s.aura_on(g, p, 'Super State') else p.p
+        if not p.token and re.search(r"'s power is equal to the number of creatures you control", g.text(p.name)): base = g.count(g.is_cre_perm)   # Adeline
         v = base + p.ctr + p.tmp + (s.n_art(g) if 'construct' in p.tags else 0) + (2 if p.name == g.cmd and g.on('Bastion Protector') else 0)
         for a in s.auras_on(g, p):
             if a.name == 'All That Glitters': v += s.n_art(g) + sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'] and 'Artifact' not in card(q.name)['type'])
@@ -646,6 +667,7 @@ class Wakanda(Base):
         g.stats['library_used'] += 1
     def end_step(s, g):
         s.tok_triggers(g, 'end')
+        for p in g.bf: p.tmp = 0                                          # 'until end of turn' pumps (battle cry) end here, not at our next untap
         s.cycle(g)
         if g.on('The Ten Rings') and len(g.hand) < 10: n = min(10 - len(g.hand), max(0, len(g.lib) - 2)); g.draw(n); g.stats['ten_rings'] += n
         s._end_step(g)
@@ -846,7 +868,7 @@ class Wakanda(Base):
         need = min(min(g.life[x], (21 - g.cdmg[x]) if cmd else 99, (10 - g.poison[x]) if inf else 99) for x in al)
         if "Akroma's Will" in g.hand and not g.cmd_zone and not ds and pw * 2 >= need > pw * (1 if evasive else 0) and s.can(g, '{3}{W}', art=False):
             s.spend(g, '{3}{W}', art=False); g.hand.remove("Akroma's Will"); g.gy.append("Akroma's Will"); ds = True; evasive = True; g.stats['akroma'] += 1
-            if not g.cmd_zone: lead.tags.add('lifelink')                 # we control a commander: both modes
+            if not g.cmd_zone: lead.tags.add('lifelink_t')               # we control a commander: both modes (lifelink until end of turn)
             for p in atk: p.tags.add('flying')
         v2 = bool(g.pod and g.pod.v2); g.force_k = None
         if v2:                                                         # v2: the defending opponent blocks with its real untapped creatures
@@ -871,7 +893,7 @@ class Wakanda(Base):
             dmg = pw * (2 if ds else 1)
             if v2: dmg = v2dmg
             elif 'trample' in k and not (k & {'flying', 'unblockable'}) and g.blockers() and g.rng.random() < 0.5: dmg = max(0, dmg - 3 * (2 if ds else 1) + (3 if ds else 0))   # a chump soaks ~3
-            link = any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, lead)) or 'lifelink' in lead.tags
+            link = s.links(g, lead)
             if s.hit(g, dmg, cmd, inf, link, who=lead):
                 if any(e.name == 'Vibranium Strike Gauntlets' for e in s.on_carrier(g, lead)): g.draw(s.trig_n(g, lead))
                 s.damage_triggers(g, lead)
@@ -883,12 +905,12 @@ class Wakanda(Base):
                 o = g.pod.opp[g.force_k]; pp = s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1)
                 thru = o.block(pp, s.kws(g, p), g.life[g.force_k])
                 if thru <= 0: continue
-                if s.hit(g, thru, p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p) and s.on_carrier(g, p): s.damage_triggers(g, p)
+                if s.hit(g, thru, p.name == g.cmd, 'infect' in s.kws(g, p), s.links(g, p), who=p) and s.on_carrier(g, p): s.damage_triggers(g, p)
                 continue
             if p in ground[:kblock]: continue
-            if s.hit(g, s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1), p.name == g.cmd, 'infect' in s.kws(g, p), any(e.name in ('Shadowspear', 'Batterskull', 'Loxodon Warhammer') for e in s.on_carrier(g, p)), who=p) and s.on_carrier(g, p): s.damage_triggers(g, p)
+            if s.hit(g, s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1), p.name == g.cmd, 'infect' in s.kws(g, p), s.links(g, p), who=p) and s.on_carrier(g, p): s.damage_triggers(g, p)
         g.force_k = None
-        for p in atk: p.tags.discard('flying') if (p.token or 'Flying' not in (card(p.name).get('kw') or [])) else None; p.tags.discard('lifelink')
+        for p in atk: p.tags.discard('flying') if (p.token or 'Flying' not in (card(p.name).get('kw') or [])) else None; p.tags.discard('lifelink_t')
         again = (s.trig_n(g, lead) if any(e.name == 'Genji Glove' for e in s.on_carrier(g, lead)) else 0) if first else 0   # Cloud: Genji triggers twice = two extra combats
         if again: lead.tapped = False
         return again

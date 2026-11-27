@@ -31,6 +31,10 @@ def classify(name):
         if all(x in KW for x in k): out.append((cl, 'kw')); continue
         if re.fullmatch(r'Equipped creature has (first strike|vigilance)\.', cl) and 'Equipment' in c['type']: out.append((cl, 'eqkw')); continue
         if _tokre().fullmatch(cl): out.append((cl, 'toktrig')); continue
+        import sim_wakanda as _sw
+        if _sw.Wakanda.ADELINE.fullmatch(cl): out.append((cl, 'adeline')); continue
+        if cl == 'Battle cry': out.append((cl, 'battlecry')); continue
+        if re.fullmatch(r"[A-Z][^.]*'s power is equal to the number of creatures you control\.", cl) and c['p'] == '*': out.append((cl, 'cda')); continue
         if re.fullmatch(r'Equipped creature gets \+(\d+)/\+(\d+)\.', cl) and 'Equipment' in c['type']: out.append((cl, 'eqstat')); continue
         if re.fullmatch(r'Equip \{(\d+)\}', cl) and 'Equipment' in c['type']: out.append((cl, 'equip')); continue
         return None
@@ -57,10 +61,10 @@ def fixture(name):
                 kws = set(re.split(r', and |, | and ', m.group(9))) if m.group(9) else set()
                 p = g.enter(name, sick=False)
                 w = {'your upkeep': 'upkeep', 'your end step': 'end', 'combat on your turn': 'combat'}.get(m.group(2)) or 'attack'
-                atk = ()
+                atk = []
                 if w == 'attack':
-                    if m.group(3) == 'equipped creature': t = tchalla(g); M().attach(g, p, t); atk = (t,)
-                    else: atk = (p,)
+                    if m.group(3) == 'equipped creature': t = tchalla(g); M().attach(g, p, t); atk = [t]
+                    else: atk = [p]
                 before = sum(1 for q in g.bf if q.token)                        # counted after setup (T'Challa's ETB makes a Vibranium token)
                 if w == 'attack':
                     M().tok_triggers(g, 'upkeep', atk)                      # wrong moment: nothing
@@ -72,6 +76,26 @@ def fixture(name):
                 new = [q for q in g.bf if q.token][before:]
                 if len(new) != n or any((q.p, q.t) != (int(m.group(5)), int(m.group(6))) or not g.is_cre_perm(q) for q in new): return False
                 if not all(k in q.tags for q in new for k in kws): return False
+                if m.group(10) and not all(q.tapped and q in atk for q in new): return False           # 'tapped and attacking': in this attack
+                if not m.group(10) and any(q in atk for q in new): return False
+            elif h == 'adeline':
+                p = g.enter(name, sick=False); atk = [p]; b0 = len(g.bf); M().tok_triggers(g, 'attack', atk)
+                new = g.bf[b0:]
+                if len(new) != len(g.alive()) or not all(q.token and q.tapped and q in atk and (q.p, q.t) == (1, 1) for q in new): return False
+                g2 = PV(T=5); g2.enter(name, sick=False); b1 = len(g2.bf); M().tok_triggers(g2, 'attack', [])   # no attack: nothing
+                if len(g2.bf) != b1: return False
+            elif h == 'battlecry':
+                p = g.enter(name, sick=False); t = tchalla(g); atk = [p, t]; p0, t0 = M().power(g, p), M().power(g, t)
+                M().tok_triggers(g, 'attack', atk)
+                toks = [q for q in atk if q.token]
+                if M().power(g, t) != t0 + 1 or M().power(g, p) != p0 or any(M().power(g, q) != q.p + 1 for q in toks): return False
+                M().end_step(g)
+                if M().power(g, t) != t0: return False                             # until end of turn
+            elif h == 'cda':
+                p = g.enter(name, sick=False); n0 = g.count(g.is_cre_perm)
+                if M().power(g, p) != n0: return False
+                g.enter('Grizzly Bears', sick=False)
+                if M().power(g, p) != n0 + 1: return False
             elif h == 'eqstat':
                 x = int(re.fullmatch(r'Equipped creature gets \+(\d+)/\+(\d+)\.', cl).group(1))
                 t = tchalla(g); p0 = M().power(g, t); e = g.enter(name, sick=False); M().attach(g, e, t)
@@ -83,5 +107,5 @@ def fixture(name):
 def clauses_for_ledger(name):
     """Ledger clauses (H entries) for an auto card - every one cites the card's generated fixture."""
     from cert_ledger_wakanda import H
-    where = {'eqkw': 'kws (Equipment that has first strike / vigilance)', 'kw': 'kws (generic keywords)', 'toktrig': 'sim_wakanda.tok_triggers (generic)', 'eqstat': 'eqinfo (generic +X/+Y)', 'equip': 'eqinfo (equip cost)'}
+    where = {'adeline': 'sim_wakanda.tok_triggers (whenever you attack: a token per opponent, attacking)', 'battlecry': 'sim_wakanda.tok_triggers (battle cry, after attacking tokens join)', 'cda': 'sim_wakanda.power (power = creatures we control)', 'eqkw': 'kws (Equipment that has first strike / vigilance)', 'kw': 'kws (generic keywords)', 'toktrig': 'sim_wakanda.tok_triggers (generic)', 'eqstat': 'eqinfo (generic +X/+Y)', 'equip': 'eqinfo (equip cost)'}
     return [H('AUTO ' + where[h], ['AUTO-' + name]) for _, h in classify(name)]

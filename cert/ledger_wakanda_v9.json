@@ -3988,6 +3988,108 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "+2 Mace": {
+  "oracle_hash": "06c05e652ca73230",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-+2 Mace"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-+2 Mace"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-+2 Mace"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Accorder Paladin": {
+  "oracle_hash": "060a7e7a2dbcc438",
+  "clauses": [
+   {
+    "text": "Battle cry",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (battle cry, after attacking tokens join)",
+    "fixtures": [
+     "AUTO-Accorder Paladin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Accorder Paladin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Adeline, Resplendent Cathar": {
+  "oracle_hash": "95af2b2bff200d30",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Adeline, Resplendent Cathar"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Adeline's power is equal to the number of creatures you control.",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.power (power = creatures we control)",
+    "fixtures": [
+     "AUTO-Adeline, Resplendent Cathar"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever you attack, for each opponent, create a 1/1 white Human creature token that's tapped and attacking that player or a planeswalker they control.",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (whenever you attack: a token per opponent, attacking)",
+    "fixtures": [
+     "AUTO-Adeline, Resplendent Cathar"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Adeline, Resplendent Cathar"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Bone Saw": {
   "oracle_hash": "d9e76a50f0901ee9",
   "clauses": [
@@ -4022,24 +4124,24 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
- "Kite Shield": {
-  "oracle_hash": "68d9e0ee75eddb54",
+ "Bonesplitter": {
+  "oracle_hash": "88179414705c5d2b",
   "clauses": [
    {
-    "text": "Equipped creature gets +0/+3.",
+    "text": "Equipped creature gets +2/+0.",
     "status": "HANDLED",
     "where": "AUTO eqinfo (generic +X/+Y)",
     "fixtures": [
-     "AUTO-Kite Shield"
+     "AUTO-Bonesplitter"
     ],
     "note": ""
    },
    {
-    "text": "Equip {3}",
+    "text": "Equip {1}",
     "status": "HANDLED",
     "where": "AUTO eqinfo (equip cost)",
     "fixtures": [
-     "AUTO-Kite Shield"
+     "AUTO-Bonesplitter"
     ],
     "note": ""
    }
@@ -4050,7 +4152,7 @@
    ],
    "pilot": "cast",
    "fixtures": [
-    "AUTO-Kite Shield"
+    "AUTO-Bonesplitter"
    ]
   },
   "interactions": [],
@@ -4090,6 +4192,83 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Cultist's Staff": {
+  "oracle_hash": "62bc55809a5f4d03",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Cultist's Staff"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Cultist's Staff"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Cultist's Staff"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Darksteel Axe": {
+  "oracle_hash": "ece2469c5d0abfab",
+  "clauses": [
+   {
+    "text": "Indestructible",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Darksteel Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Darksteel Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Darksteel Axe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Darksteel Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Greataxe": {
   "oracle_hash": "295dc4c0f9730148",
   "clauses": [
@@ -4119,6 +4298,74 @@
    "pilot": "cast",
    "fixtures": [
     "AUTO-Greataxe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Greatsword": {
+  "oracle_hash": "1e314110a58c2ebd",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +3/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Greatsword"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Greatsword"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Greatsword"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hero of Bladehold": {
+  "oracle_hash": "846e33f12dd1b887",
+  "clauses": [
+   {
+    "text": "Battle cry",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (battle cry, after attacking tokens join)",
+    "fixtures": [
+     "AUTO-Hero of Bladehold"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (generic)",
+    "fixtures": [
+     "AUTO-Hero of Bladehold"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Hero of Bladehold"
    ]
   },
   "interactions": [],
@@ -4158,6 +4405,40 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Kite Shield": {
+  "oracle_hash": "68d9e0ee75eddb54",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +0/+3.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Kite Shield"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {3}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Kite Shield"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Kite Shield"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Leonin Scimitar": {
   "oracle_hash": "77afe54c5386fa0c",
   "clauses": [
@@ -4187,6 +4468,201 @@
    "pilot": "cast",
    "fixtures": [
     "AUTO-Leonin Scimitar"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Leonin Warleader": {
+  "oracle_hash": "7ff12193d67e71f9",
+  "clauses": [
+   {
+    "text": "Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking.",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (generic)",
+    "fixtures": [
+     "AUTO-Leonin Warleader"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Leonin Warleader"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Loxodon Partisan": {
+  "oracle_hash": "82550021851339f1",
+  "clauses": [
+   {
+    "text": "Battle cry",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (battle cry, after attacking tokens join)",
+    "fixtures": [
+     "AUTO-Loxodon Partisan"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Loxodon Partisan"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Marauder's Axe": {
+  "oracle_hash": "fc65750d6f5d21e4",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Marauder's Axe"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Marauder's Axe"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Marauder's Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Moonsilver Spear": {
+  "oracle_hash": "75ed1d30156a298d",
+  "clauses": [
+   {
+    "text": "Equipped creature has first strike.",
+    "status": "HANDLED",
+    "where": "AUTO kws (Equipment that has first strike / vigilance)",
+    "fixtures": [
+     "AUTO-Moonsilver Spear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever equipped creature attacks, create a 4/4 white Angel creature token with flying.",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.tok_triggers (generic)",
+    "fixtures": [
+     "AUTO-Moonsilver Spear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {4}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Moonsilver Spear"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Moonsilver Spear"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ogre's Cleaver": {
+  "oracle_hash": "e0fe221f3e633377",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +5/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Ogre's Cleaver"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {5}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Ogre's Cleaver"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Ogre's Cleaver"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Riot Gear": {
+  "oracle_hash": "61f19b0175cfd6dc",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+2.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Riot Gear"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Riot Gear"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Riot Gear"
    ]
   },
   "interactions": [],
@@ -4294,6 +4770,108 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Snow Villiers": {
+  "oracle_hash": "5532cc2fb911a95a",
+  "clauses": [
+   {
+    "text": "Vigilance",
+    "status": "HANDLED",
+    "where": "AUTO kws (generic keywords)",
+    "fixtures": [
+     "AUTO-Snow Villiers"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Snow Villiers's power is equal to the number of creatures you control.",
+    "status": "HANDLED",
+    "where": "AUTO sim_wakanda.power (power = creatures we control)",
+    "fixtures": [
+     "AUTO-Snow Villiers"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Snow Villiers"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Torch Gauntlet": {
+  "oracle_hash": "1ae77defeb186d6a",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+0.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Torch Gauntlet"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Torch Gauntlet"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Torch Gauntlet"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Trusty Machete": {
+  "oracle_hash": "20aa812327ec9447",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +2/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Trusty Machete"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Trusty Machete"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Trusty Machete"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Vanquisher's Axe": {
   "oracle_hash": "4518c307260470ee",
   "clauses": [
@@ -4323,6 +4901,40 @@
    "pilot": "cast",
    "fixtures": [
     "AUTO-Vanquisher's Axe"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Veteran's Sidearm": {
+  "oracle_hash": "07a310747078560c",
+  "clauses": [
+   {
+    "text": "Equipped creature gets +1/+1.",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (generic +X/+Y)",
+    "fixtures": [
+     "AUTO-Veteran's Sidearm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "AUTO eqinfo (equip cost)",
+    "fixtures": [
+     "AUTO-Veteran's Sidearm"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "auto"
+   ],
+   "pilot": "cast",
+   "fixtures": [
+    "AUTO-Veteran's Sidearm"
    ]
   },
   "interactions": [],
@@ -4371,126 +4983,15 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
- "Bonesplitter": {
-  "oracle_hash": "88179414705c5d2b",
+ "Vulshok Battlegear": {
+  "oracle_hash": "60591b00f571c7ef",
   "clauses": [
    {
-    "text": "Equipped creature gets +2/+0.",
+    "text": "Equipped creature gets +3/+3.",
     "status": "HANDLED",
     "where": "AUTO eqinfo (generic +X/+Y)",
     "fixtures": [
-     "AUTO-Bonesplitter"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {1}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Bonesplitter"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Bonesplitter"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Darksteel Axe": {
-  "oracle_hash": "ece2469c5d0abfab",
-  "clauses": [
-   {
-    "text": "Indestructible",
-    "status": "HANDLED",
-    "where": "AUTO kws (generic keywords)",
-    "fixtures": [
-     "AUTO-Darksteel Axe"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equipped creature gets +2/+0.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Darksteel Axe"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {2}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Darksteel Axe"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Darksteel Axe"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Trusty Machete": {
-  "oracle_hash": "20aa812327ec9447",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +2/+1.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Trusty Machete"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {2}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Trusty Machete"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Trusty Machete"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "+2 Mace": {
-  "oracle_hash": "06c05e652ca73230",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +2/+2.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-+2 Mace"
+     "AUTO-Vulshok Battlegear"
     ],
     "note": ""
    },
@@ -4499,7 +5000,7 @@
     "status": "HANDLED",
     "where": "AUTO eqinfo (equip cost)",
     "fixtures": [
-     "AUTO-+2 Mace"
+     "AUTO-Vulshok Battlegear"
     ],
     "note": ""
    }
@@ -4510,177 +5011,7 @@
    ],
    "pilot": "cast",
    "fixtures": [
-    "AUTO-+2 Mace"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Cultist's Staff": {
-  "oracle_hash": "62bc55809a5f4d03",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +2/+2.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Cultist's Staff"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {3}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Cultist's Staff"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Cultist's Staff"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Marauder's Axe": {
-  "oracle_hash": "fc65750d6f5d21e4",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +2/+0.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Marauder's Axe"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {2}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Marauder's Axe"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Marauder's Axe"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Riot Gear": {
-  "oracle_hash": "61f19b0175cfd6dc",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +1/+2.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Riot Gear"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {2}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Riot Gear"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Riot Gear"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Torch Gauntlet": {
-  "oracle_hash": "1ae77defeb186d6a",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +2/+0.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Torch Gauntlet"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {2}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Torch Gauntlet"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Torch Gauntlet"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Veteran's Sidearm": {
-  "oracle_hash": "07a310747078560c",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +1/+1.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Veteran's Sidearm"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {1}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Veteran's Sidearm"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Veteran's Sidearm"
+    "AUTO-Vulshok Battlegear"
    ]
   },
   "interactions": [],
@@ -4720,74 +5051,6 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
- "Greatsword": {
-  "oracle_hash": "1e314110a58c2ebd",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +3/+0.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Greatsword"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {3}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Greatsword"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Greatsword"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Vulshok Battlegear": {
-  "oracle_hash": "60591b00f571c7ef",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +3/+3.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Vulshok Battlegear"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {3}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Vulshok Battlegear"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Vulshok Battlegear"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
  "Warlord's Axe": {
   "oracle_hash": "237f32d827b6493b",
   "clauses": [
@@ -4817,83 +5080,6 @@
    "pilot": "cast",
    "fixtures": [
     "AUTO-Warlord's Axe"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Ogre's Cleaver": {
-  "oracle_hash": "e0fe221f3e633377",
-  "clauses": [
-   {
-    "text": "Equipped creature gets +5/+0.",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (generic +X/+Y)",
-    "fixtures": [
-     "AUTO-Ogre's Cleaver"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {5}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Ogre's Cleaver"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Ogre's Cleaver"
-   ]
-  },
-  "interactions": [],
-  "adjudicator": "Claude (same author as the engine - not independent)"
- },
- "Moonsilver Spear": {
-  "oracle_hash": "75ed1d30156a298d",
-  "clauses": [
-   {
-    "text": "Equipped creature has first strike.",
-    "status": "HANDLED",
-    "where": "AUTO kws (Equipment that has first strike / vigilance)",
-    "fixtures": [
-     "AUTO-Moonsilver Spear"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Whenever equipped creature attacks, create a 4/4 white Angel creature token with flying.",
-    "status": "HANDLED",
-    "where": "AUTO sim_wakanda.tok_triggers (generic)",
-    "fixtures": [
-     "AUTO-Moonsilver Spear"
-    ],
-    "note": ""
-   },
-   {
-    "text": "Equip {4}",
-    "status": "HANDLED",
-    "where": "AUTO eqinfo (equip cost)",
-    "fixtures": [
-     "AUTO-Moonsilver Spear"
-    ],
-    "note": ""
-   }
-  ],
-  "usage": {
-   "roles": [
-    "auto"
-   ],
-   "pilot": "cast",
-   "fixtures": [
-    "AUTO-Moonsilver Spear"
    ]
   },
   "interactions": [],
