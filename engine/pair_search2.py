@@ -104,8 +104,15 @@ for _, cs, ss in sets:
 singles = [v['gain'][0] for v in CF.values() if len(v['cards']) == 1 and v['gain'][1] > 0]
 bar = max(singles) if singles else 0.0
 win = [(v['gain'][0], k) for k, v in CF.items() if v['gain'][1] > 0 and (len(v['cards']) == 1 or v['gain'][0] > bar)]
+# ties: two different sets with the same fresh result play (almost) the same games - the cards that differ barely matter in the model
+from collections import defaultdict
+same = defaultdict(list)
+for k, v in CF.items(): same[tuple(v['gain'])].append(k)
+for gk, ks in same.items():
+    if len(ks) > 1: print('TIE %s: %s - the cards that differ rarely change a game; tie broken by lower total mana value' % (list(gk), ' | '.join(ks)), flush=True)
+mvsum = lambda k: sum(core.card(c)['mv'] for c in CF[k]['cards'])
 if win:
-    _, k = max(win); v = CF[k]; d = put(v['cards'], v['slots'])
+    _, k = max(win, key=lambda x: (x[0], -mvsum(x[1]))); v = CF[k]; d = put(v['cards'], v['slots'])
     nd = deck.rstrip('/') + '_pair2'; os.makedirs(nd, exist_ok=True); cnt = Counter(d)
     open(os.path.join(nd, 'list.txt'), 'w').write('\n'.join(['# Commander', C, '# Deck'] + ['%d %s' % (q, n) for n, q in cnt.items() if n != C]))
     print('BEST', k, '- cuts', v['slots'], 'fresh gain', v['gain'], '| written to', nd, flush=True)
