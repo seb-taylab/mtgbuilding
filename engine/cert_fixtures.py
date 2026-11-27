@@ -13,10 +13,14 @@ def run_all():
     import cert_fixtures_combo                        # the infinite-combo model and the Wakanda combo pieces
     import cert_fixtures_limits                       # model-limit probes and the combat keywords that replaced stale limits
     import cert_fixtures_pod                          # the pod model's Y'shtola card flow (Forge calibration)
+    import threats
+    keep = (threats.DMGUS, threats.YCARDS); threats.DMGUS, threats.YCARDS = 1.0, True   # fixtures check the rules at default settings, whatever world a search runs in
     out = {}
-    for i, f in REG.items():
-        try: r = f(); out[i] = (bool(r), '' if r else 'expected result not met')
-        except Exception as e: out[i] = (False, 'error: %r' % e)
+    try:
+        for i, f in REG.items():
+            try: r = f(); out[i] = (bool(r), '' if r else 'expected result not met')
+            except Exception as e: out[i] = (False, 'error: %r' % e)
+    finally: threats.DMGUS, threats.YCARDS = keep
     return out
 
 # ------------------------------------------------------------------ helpers
