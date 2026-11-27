@@ -6,7 +6,7 @@ Academy Ruins,0,1,0,
 Adaptive Omnitool,0,0,1,
 "Aesi, Tyrant of Gyre Strait",0,0,1,batch 2 final v2
 Aether Vial,0,1,0,
-Aetherflux Reservoir,0,1,0,
+Aetherflux Reservoir,1,1,0,real copy confirmed by owner 27 Nov
 Agatha's Soul Cauldron,0,1,0,
 Akroma's Memorial,0,0,1,
 Akroma's Will,0,1,0,
@@ -48,6 +48,7 @@ Assassin's Trophy,1,0,0,precon: Blight Curse
 Augur of Autumn,0,1,0,
 "Auntie Ool, Cursewretch",1,0,0,precon: Blight Curse
 Auratouched Mage,0,1,0,
+"Aurelia, the Warleader",0,0,1,batch 2 final
 Avacyn's Pilgrim,0,0,0,
 Aven Interrupter,0,1,0,
 Aven Mindcensor,0,1,0,
@@ -69,7 +70,7 @@ Beast Whisperer,0,0,0,
 Beast Within,2,0,0,precon: Elven Council; precon: Wakanda Forever
 Beastrider Vanguard,0,1,0,
 Big Score,0,0,1,batch 2 final
-Bilbo's Ring,0,0,1,
+Bilbo's Ring,0,0,0,
 Binding the Old Gods,1,0,0,precon: Blight Curse
 Birds of Paradise,2,0,0,own (Ashaya); precon: Wakanda Forever
 "Birgi, God of Storytelling // Harnfel, Horn of Bounty",0,0,0,batch 2 final
@@ -92,6 +93,7 @@ Blooming Marsh,0,1,0,
 Blossoming Tortoise,0,1,0,
 Blowfly Infestation,1,0,0,precon: Blight Curse
 Bojuka Bog,0,0,0,batch 2 final
+Bomat Courier,0,0,1,batch 2 final
 Borne Upon a Wind,0,0,1,batch 2 final
 "Boromir, Warden of the Tower",0,1,0,
 Boros Signet,0,0,1,batch 2 final
@@ -220,7 +222,7 @@ Does Machines,0,1,0,
 Dokuchi Silencer,0,0,0,
 Dora Milaje Elite,1,0,0,precon: Wakanda Forever
 Dosan the Falling Leaf,0,1,0,
-Doubling Season,0,1,0,
+Doubling Season,1,1,0,real copy confirmed by owner 27 Nov
 "Drafna, Founder of Lat-Nam",0,0,1,combo spare
 Dragon-Cursed Halls,0,1,0,
 Dragonskull Summit,1,1,0,precon: Blight Curse
@@ -350,7 +352,7 @@ Gilded Goose,0,0,0,batch 2 final
 Gilded Lotus,1,0,0,precon: Wakanda Forever
 Gingerbrute,0,1,0,
 Gitaxian Probe,0,0,1,batch 2 final
-Giver of Runes,0,2,0,
+Giver of Runes,1,2,0,real copy confirmed by owner 27 Nov
 Glacial Fortress,0,1,0,
 Glissa Sunslayer,1,0,0,precon: Blight Curse
 Goblin Bombardment,0,0,0,batch 2 final
@@ -449,6 +451,7 @@ Jeska's Will,0,1,0,
 "Juri, Master of the Revue",0,0,0,batch 2 final
 Kaito Shizuki,0,0,0,
 Kaldra Compleat,0,1,0,
+"Karlach, Fury of Avernus",0,0,1,batch 2 final
 Karn's Bastion,1,0,0,own (Wakanda)
 Karplusan Forest,0,0,0,
 "Kavaron, Memorial World",0,1,0,
@@ -470,6 +473,7 @@ Kor Outfitter,0,0,0,
 Krark-Clan Ironworks,0,1,0,
 Kuldotha Forgemaster,0,1,0,
 Kulrath Knight,1,0,0,precon: Blight Curse
+"Kutzil, Malamet Exemplar",0,0,1,batch 2 final
 "Lady Octopus, Inspired Inventor",0,1,0,
 Last March of the Ents,0,1,0,
 Lasting Tarfire,1,0,0,precon: Blight Curse
@@ -563,7 +567,7 @@ Model of Unity,1,0,0,precon: Elven Council
 Molten Duplication,0,1,0,
 Moon-Circuit Hacker,0,0,0,
 Morphic Pool,0,1,0,
-Mother of Runes,0,1,0,
+Mother of Runes,1,1,0,real copy confirmed by owner 27 Nov
 Mountain,4,0,0,precon: Blight Curse
 Mox Amber,0,4,0,
 Mox Diamond,1,4,0,own (Wakanda)
@@ -593,7 +597,7 @@ Needleverge Pathway // Pillarverge Pathway,0,1,0,
 Negate,0,0,1,batch 2 final
 Nest of Scarabs,0,0,0,batch 2 final
 Nesting Grounds,1,0,0,precon: Blight Curse
-Nettlecyst,0,1,1,
+Nettlecyst,1,1,1,real copy confirmed by owner 27 Nov
 Nevinyrral's Disk,0,1,0,
 Nexus of Becoming,0,1,0,
 Night's Whisper,1,0,0,precon: Blight Curse
@@ -602,7 +606,7 @@ Ninja of the Deep Hours,0,0,0,
 "Niv-Mizzet, Visionary",0,0,1,batch 2 final
 Null Rod,0,1,0,
 "Nykthos, Shrine to Nyx",0,1,0,
-O-Naginata,0,0,1,batch 2 final
+O-Naginata,0,0,0,batch 2 final
 Ocelot Pride,0,1,0,
 Octopus Form,0,1,0,
 Oft-Nabbed Goat,1,0,0,precon: Blight Curse
@@ -682,7 +686,7 @@ Rampaging Baloths,0,0,0,batch 2 final v2
 Rampant Growth,1,0,0,precon: Elven Council
 Ramunap Excavator,0,0,1,batch 2 final v2
 Rancor,0,0,0,batch 2 final
-Ranger-Captain of Eos,0,2,0,
+Ranger-Captain of Eos,1,2,0,real copy confirmed by owner 27 Nov
 "Raph & Leo, Sibling Rivals",0,1,0,
 Rapid Hybridization,0,1,0,
 Rattleclaw Mystic,0,0,0,
@@ -855,9 +859,10 @@ Survival of the Fittest,0,1,0,
 Survivors' Encampment,0,1,0,
 Swamp,8,0,0,precon: Blight Curse
 Swan Song,2,1,0,own (Iron Man); precon: Elven Council
-Swiftfoot Boots,0,1,1,
+Swiftfoot Boots,1,1,1,real copy confirmed by owner 27 Nov
 Sword of Feast and Famine,0,1,0,
 Sword of Fire and Ice,0,1,0,
+Sword of Light and Shadow,0,0,1,batch 2 final
 Sword of the Animist,1,0,0,precon: Wakanda Forever
 Swords to Plowshares,1,1,0,own (Wakanda)
 Swordsman's Steel,0,0,1,
