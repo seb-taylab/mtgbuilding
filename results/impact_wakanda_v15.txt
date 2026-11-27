@@ -1,0 +1,78 @@
+wakanda_v15  3000 games  score 49.5  (win by T8 21.9%, pod win 55.2%)
+
+1. HOW THE GAMES END
+   outcome                             games   cmd hit  cmd x2+  countrd   no cmd
+   win by T8                           21.9%       49%       9%       3%       0%
+   win after T8                        33.3%       86%      52%      11%       0%
+   died to the pod by T8               23.4%       75%      35%      14%       2%
+   died to the pod after T8            17.3%       93%      72%      21%       0%
+   died to our own costs                3.5%       77%      35%      12%       0%
+   stalled (alive, no kill by T14)      0.6%      100%      89%      21%       0%
+   (cmd hit = our commander removed at least once; x2+ = twice or more; countrd = countered; no cmd = never cast)
+
+2. CARD IMPACT  (played by T5 vs seen by T5 but not played)
+   card                                     mv seen T5  played|s  score P  score H    P - H
+   Lightning Greaves                         2     11%       90%     57.5     23.5     34.0
+   All That Glitters                         2     12%       81%     50.0     17.4     32.6
+   Thran Dynamo                              4     11%       89%     57.3     26.3     31.0
+   Chimil, the Inner Sun                     6     10%       24%     69.6     41.0     28.6
+   Open the Armory                           2     11%       87%     50.0     23.3     26.7
+   Cosmic Cube                               5     11%       28%     67.4     42.4     25.0
+   Sigarda's Aid                             1     11%       85%     51.2     26.5     24.7
+   Genji Glove                               5     10%       76%     54.6     31.2     23.4
+   Kutzil, Malamet Exemplar                  3     11%       32%     66.7     43.7     22.9
+   Stoneforge Mystic                         2     18%       89%     56.9     34.8     22.0
+   Eladamri's Call                           2     11%       50%     65.6     43.9     21.7
+   Vibranium Strike Gauntlets                4     11%       68%     53.7     34.0     19.7
+   Hammer of Nazahn                          4     11%       60%     58.0     39.1     18.9
+   Bilbo's Ring                              3     11%       86%     44.0     28.9     15.1
+   Harmonize                                 4      9%       29%     56.9     42.8     14.1
+   Stonehewer Giant                          5     11%       15%     63.7     51.3     12.5
+   Sword of Light and Shadow                 3     11%       79%     49.4     37.1     12.3
+   Tamiyo's Safekeeping                      1     12%       11%     61.8     50.3     11.5
+   Rocket-Powered Goblin Glider              3     10%       86%     51.1     39.8     11.4
+   Loran's Escape                            1     11%       12%     59.0     47.8     11.1
+   Tezzeret, Cruel Captain                   3     11%       42%     57.5     46.7     10.8
+   The One Ring                              4     12%       37%     52.7     42.9      9.8
+   Caravan Vigil                             1     11%       81%     54.0     44.4      9.6
+   Puresteel Paladin                         2     10%       74%     59.5     50.0      9.5
+   Grafted Exoskeleton                       4     11%       59%     53.7     45.1      8.5
+   Nature's Rhythm                           2     11%       15%     54.3     45.9      8.3
+   Sylvan Tutor                              1     11%       85%     49.6     41.7      8.0
+   Federation Resupply                       2     10%       64%     56.2     49.1      7.0
+   Super State                               7      9%       18%     61.0     55.0      6.0
+   Machinist's Arsenal                       5     10%       41%     50.8     44.9      5.9
+   Idyllic Tutor                             3     12%       37%     48.1     43.5      4.5
+   Three Dreams                              5     11%       18%     50.0     46.2      3.8
+   Nettlecyst                                3     12%       67%     52.8     49.6      3.2
+   Cloud, Midgar Mercenary                   2     10%       45%     55.8     52.8      2.9
+   Conqueror's Flail                         2     11%       89%     45.5     42.9      2.7
+   Adaptive Omnitool                         2     10%       84%     52.9     51.0      1.9
+   Sram, Senior Edificer                     2     11%       89%     53.2     51.4      1.8
+   Swordsman's Steel                         4     11%       52%     50.0     48.4      1.6
+   Tyvar's Stand                             1     10%       11%     53.2     52.0      1.3
+   Flawless Maneuver                         3     10%       15%     50.0     51.9     -1.9
+   Reverent Mantra                           4     10%       10%     45.0     47.8     -2.8
+   Akroma's Will                             4     11%        3%     33.3     42.1        -
+   Arcane Signet                             2     12%       95%     47.8     32.4        -
+   Birds of Paradise                         1     13%       93%     51.1     37.5        -
+   Chord of Calling                          3     10%        9%     69.6     45.8        -
+   Fellwar Stone                             2     13%       97%     48.1     25.0        -
+   Flare of Fortitude                        4     11%        6%     47.2     48.5        -
+   Hero's Heirloom                           2     10%       94%     54.8     42.1        -
+   Heroic Intervention                       2     10%        8%     52.1     45.4        -
+   Invisible Force Field                     2     11%        8%     55.6     50.9        -
+   Mox Amber                                 0     13%      100%     50.1        -        -
+   Mox Opal                                  0     13%      100%     53.1     50.0        -
+   Nature's Lore                             2     11%       93%     53.9     39.6        -
+   Reprieve                                  2     12%        6%     63.6     46.4        -
+   Selesnya Signet                           2     13%       97%     47.3     55.0        -
+   Shadowspear                               1     11%       98%     47.7     50.0        -
+   Sol Ring                                  1     12%       99%     59.7     66.7        -
+   Steelshaper's Gift                        1     11%       95%     55.4     20.6        -
+   Swiftfoot Boots                           2     11%       92%     51.9     33.9        -
+   Talisman of Unity                         2     14%       97%     55.3     37.5        -
+   (played|s = played by T5 when seen by T5; P - H shown only with 30+ games each side; correlation, not cause)
+
+3. OFTEN HELD, RARELY PLAYED  (seen by T5 in 20%+ of games, played by T5 in under 40% of those)
+   none

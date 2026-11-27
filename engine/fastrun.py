@@ -9,23 +9,29 @@
    of the time is saved there. A candidate that is not clearly worse is played to the full count - accepts are never cut short.
 Score per game = 100 x (kill by turn 8) + 50 x pod win, as everywhere else.
 """
-import os, json, hashlib, math, glob
+import re, os, json, hashlib, math, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, '..', 'cache')
 CHUNK = int(os.environ.get('CHUNK', '250')); MINCH = int(os.environ.get('MINCH', '2'))
 ENVKEYS = ('POD', 'POD2', 'POL', 'KHANDI', 'SEPHFREE', 'ATKUS', 'XDMG', 'IVAL', 'MUSTP', 'DSHIFT', 'MODE', 'ANSTHR', 'POLICY', 'SEATRULE', 'SEATFIX',
            'FOCUS', 'LOCK', 'HOLDMANA', 'REPEAT', 'WIPEOPP', 'PIVOT', 'PIVOTTAX', 'WAIT', 'HASTE', 'SSTARGET', 'FLOOR', 'PODSRC', 'SPLITEQ')
 _FP = None
+NOT_GAME = {'JOBS', 'CHUNK', 'MINCH', '_CHILD', 'AUDIT', 'PAIRK', 'NSLOT', 'NCUT', 'CUTG', 'PRE', 'PREKEEP'}   # run plumbing, not game rules or pilot
 def fingerprint():
-    global _FP
+    """Engine code + every environment setting the engine reads. The setting names are found by scanning the engine source for
+    os.environ.get('X' (owner, 27 Nov: a hand-kept list missed GENJI, so a GENJI=0 test would have reused GENJI=1 games).
+    The code hash is computed once; the settings part is read on every call, so a setting changed mid-run is never missed."""
+    global _FP, _KEYS
     if _FP is None:
-        h = hashlib.sha256()
+        h = hashlib.sha256(); keys = set(ENVKEYS)
         for f in sorted(glob.glob(os.path.join(HERE, '*.py'))):
-            if os.path.basename(f).startswith(('cert', 'tune', 'package', 'robust', 'adopt', 'fastrun')): continue   # search scripts do not change game results
-            h.update(open(f, 'rb').read())
-        h.update(json.dumps({k: os.environ.get(k) for k in ENVKEYS}, sort_keys=True).encode())
-        _FP = h.hexdigest()[:16]
-    return _FP
+            src = open(f, 'rb').read()
+            if os.path.basename(f).startswith(('cert', 'tune', 'package', 'robust', 'adopt', 'fastrun', 'pair_search', 'pilot', 'p0_', 'ss_probe')): continue   # search scripts do not change game results
+            h.update(src)
+            if '_pre' not in os.path.basename(f): keys |= set(re.findall(r"os\.environ\.get\(['\"]([A-Z0-9_]+)['\"]", src.decode('utf-8', 'ignore')))
+        _FP = h.hexdigest()[:16]; _KEYS = sorted(keys - NOT_GAME)
+    return _FP + hashlib.sha256(json.dumps({k: os.environ.get(k) for k in _KEYS}, sort_keys=True).encode()).hexdigest()[:8]
+_KEYS = None
 def _key(d, C, seed, n):
     return hashlib.sha256(json.dumps([sorted(d), C, seed, n, fingerprint()]).encode()).hexdigest()[:24]
 def chunk(mod, d, C, seed, n=CHUNK):

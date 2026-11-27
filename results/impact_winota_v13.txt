@@ -1,0 +1,84 @@
+winota_v13  3000 games  score 126.7  (win by T8 81.5%, pod win 90.5%)
+
+1. HOW THE GAMES END
+   outcome                             games   cmd hit  cmd x2+  countrd   no cmd
+   win by T8                           81.5%        5%       0%       4%       0%
+   win after T8                         9.1%       24%       4%      15%       2%
+   died to the pod by T8                5.4%       22%       3%      17%      30%
+   died to the pod after T8             3.0%       37%      12%      18%      27%
+   died to our own costs                0.7%       35%       5%      20%       5%
+   stalled (alive, no kill by T14)      0.4%       17%       8%       0%       0%
+   (cmd hit = our commander removed at least once; x2+ = twice or more; countrd = countered; no cmd = never cast)
+
+2. CARD IMPACT  (played by T5 vs seen by T5 but not played)
+   card                                     mv seen T5  played|s  score P  score H    P - H
+   Raph & Leo, Sibling Rivals                3     10%       74%    135.4     91.8     43.6
+   Legion Warboss                            3     11%       83%    142.8    105.4     37.4
+   Goblin Rabblemaster                       3     10%       76%    141.2    107.6     33.5
+   Angrath's Marauders                       7     10%       13%    143.6    113.1     30.5
+   Goblin Matron                             3     12%       76%    127.4     97.0     30.5
+   Howlsquad Heavy                           3     11%       76%    143.2    113.3     29.9
+   Eidolon of Rhetoric                       3     11%       69%    137.4    111.4     26.0
+   Archon of Emeria                          3     10%       64%    131.3    106.0     25.3
+   Karlach, Fury of Avernus                  5     11%       28%    141.1    116.8     24.3
+   Kira Nerys, Firebrand                     3     10%       80%    132.4    108.5     23.9
+   Lena, Selfless Champion                   6     10%       19%    139.3    115.9     23.4
+   Blade Historian                           4     10%       15%    136.7    114.0     22.7
+   Captain of the Watch                      6     11%       19%    141.7    119.7     22.0
+   Aurelia, the Warleader                    6     12%       18%    147.7    125.7     22.0
+   Yuffie, Materia Hunter                    3      9%       56%    134.7    113.4     21.3
+   Fíli and Kíli, Joyous                     3     11%       65%    132.2    112.4     19.8
+   Myrel, Shield of Argive                   4      9%       35%    136.2    116.7     19.6
+   Pilgrim of the Ages                       3     11%       86%    126.4    110.0     16.4
+   Ranger-Captain of Eos                     3     11%       45%    131.9    115.9     16.0
+   Thalia, Guardian of Thraben               2     12%       68%    127.9    111.9     15.9
+   Geist-Honored Monk                        5     10%       27%    128.6    113.9     14.7
+   Loyal Apprentice                          2     11%       62%    132.9    118.4     14.5
+   Test of Conviction                        2     11%       56%    129.3    116.7     12.6
+   Khan, Despot by Design                    5     10%       30%    127.5    114.9     12.6
+   Sunset Strikemaster                       2     12%       64%    127.7    115.9     11.8
+   Mother of Runes                           1     10%       87%    122.9    111.8     11.1
+   Greymond, Avacyn's Stalwart               4     10%       35%    122.5    111.6     10.9
+   Esper Sentinel                            1     11%       83%    131.6    121.7      9.9
+   Cathar Commando                           2      9%       66%    125.1    116.0      9.2
+   Captain Jean-Luc Picard                   3     10%       41%    131.7    122.8      9.0
+   Goldnight Commander                       4     11%       37%    125.4    118.9      6.5
+   Linvala, Keeper of Silence                4     10%       48%    131.3    125.9      5.4
+   Voice of Victory                          2      9%       73%    119.9    115.3      4.6
+   Professional Face-Breaker                 3     10%       47%    125.2    120.9      4.2
+   Scout's Warning                           1     11%       88%    124.9    124.4      0.6
+   Combat Celebrant                          3     11%       45%    120.9    121.6     -0.7
+   Boromir, Warden of the Tower              3     10%       38%    116.8    119.9     -3.1
+   Alseid of Life's Bounty                   1     10%       96%    126.6    104.2        -
+   Archivist of Oghma                        2     12%       94%    127.1    111.9        -
+   Bomat Courier                             1     10%       97%    127.4    100.0        -
+   Boros Signet                              2     14%       96%    128.8     94.1        -
+   Chrome Mox                                0     13%      100%    135.1    150.0        -
+   Crookshank Kobolds                        0     11%       99%    124.6    125.0        -
+   Gingerbrute                               1     11%       97%    127.1     90.9        -
+   Giver of Runes                            1     11%       97%    125.9     83.3        -
+   Hope of Ghirapur                          1     11%       98%    126.1    125.0        -
+   Kobolds of Kher Keep                      0     11%       97%    124.4    135.0        -
+   Legion Loyalist                           1     11%       96%    129.1     96.2        -
+   Memnite                                   0     11%       99%    128.2    150.0        -
+   Mox Amber                                 0     14%       99%    127.3    120.0        -
+   Mox Opal                                  0     12%       98%    120.8    150.0        -
+   Ocelot Pride                              1     11%       96%    132.4    126.9        -
+   Ornithopter                               0     10%       98%    127.5    120.0        -
+   Ornithopter of Paradise                   2     13%       95%    125.8     65.0        -
+   Phelia, Exuberant Shepherd                2     12%       95%    129.2    106.2        -
+   Phoenix Chick                             1     11%       95%    128.6     96.7        -
+   Phyrexian Walker                          0     11%       99%    127.3    150.0        -
+   Quicksilver, Brash Blur                   1     11%       98%    131.8     93.8        -
+   Ragavan, Nimble Pilferer                  1     10%       94%    127.0     83.3        -
+   Rograkh, Son of Rohgahh                   0     10%       98%    125.1    150.0        -
+   Signal Pest                               1     10%       98%    127.8     78.6        -
+   Skrelv, Defector Mite                     1      9%       96%    127.2     45.0        -
+   Sol Ring                                  1     13%       97%    138.3    115.4        -
+   Springleaf Drum                           1     14%       98%    133.2    137.5        -
+   Talisman of Conviction                    2     13%       97%    126.6     95.5        -
+   White Orchid Phantom                      2     10%       91%    128.9     94.8        -
+   (played|s = played by T5 when seen by T5; P - H shown only with 30+ games each side; correlation, not cause)
+
+3. OFTEN HELD, RARELY PLAYED  (seen by T5 in 20%+ of games, played by T5 in under 40% of those)
+   none

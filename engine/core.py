@@ -139,7 +139,7 @@ class Game:
         s.rng, s.mod, s.mode, s.prof, s.maxT = rng, mod, mode, PROF[mode], maxT
         s.cmd = cmd; s.ci = set(card(cmd)['ci'])
         s.lib = [c for c in deck if c != cmd]; rng.shuffle(s.lib)
-        s.hand, s.gy, s.bf, s.lands = [], [], [], []; s.seenT = {}
+        s.hand, s.gy, s.bf, s.lands = [], [], [], []; s.seenT = {}; s.playT = {}; s.trace_T = []
         s.cmd_zone, s.tax = True, 0
         s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]; s.mylife = 40   # our life: our own costs and gains, plus the pod model's attacks and drains at us (threats.hit_us)
         s.T = 0; s.ready_T = 99; s.died_T = -1; s.extra_blockers = 0; s.rebound_q = []; s.shield_T = -1; s.protect_n = 1; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
@@ -550,6 +550,9 @@ class Game:
             if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
             if s.dead(): return s.T
             s.cleanup()
+            if AUDIT:                                          # impact report: first turn each card was played / used (battlefield or graveyard; lands excluded)
+                for c in [p.name for p in s.bf if not p.token] + list(s.gy): s.playT.setdefault(c, s.T)
+                s.trace_T.append((s.T, s.mylife, sum(1 for p in s.bf if p.name == s.cmd), len(s.hand)))
             s.pool_left = s.avail()
             s.opponents_turns()
             if s.pod and s.pod.v2:
@@ -747,7 +750,7 @@ def _int(x):
     except Exception: return 0
 
 def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
-    rng = random.Random(seed); K = collections.Counter(); ST = collections.Counter(); pw = 0.0; G = []
+    rng = random.Random(seed); K = collections.Counter(); ST = collections.Counter(); pw = 0.0; G = []; A = []
     for _ in range(N):
         g = Game(deck, cmd, mod, random.Random(rng.random()), mode, maxT)
         t = g.run(); K[t] += 1; ST.update(g.stats)
@@ -760,7 +763,10 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
         dt = round(g.delay, 1); gd = tuple(round(x, 1) for x in g.gd)
         w = (1.0 if t < 99 else 0.0) if (g.pod and g.pod.v2) else (_pwin(max(t, FLOOR), dt, gd) if t < 99 else 0.0)   # v2: we won if we eliminated the table before they eliminated us
         pw += w; G.append((t, w, g.stats.get('mull', 0), g.stats.get('open_lands', 0), dt, gd))
-    R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1); R.games = G
+        if AUDIT:
+            for c in [p.name for p in g.bf if not p.token] + list(g.gy): g.playT.setdefault(c, min(t, maxT))
+            A.append({'t': t, 'w': w, 'play': dict(g.playT), 'seen': dict(g.seenT), 'trace': list(g.trace_T), 'st': dict(g.stats), 'life': g.mylife})
+    R = KDist({t: v / N for t, v in K.items()}); R.pw = round(100 * pw / N, 1); R.games = G; R.audit = A
     return R, {k: v / N for k, v in ST.items()}
 
 # Drawbacks the sim does not charge: the card hands an opponent something, shrinks our hand, or taxes a later upkeep.

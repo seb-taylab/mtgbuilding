@@ -1,6 +1,9 @@
 """Does deck B beat deck A whatever my assumptions are?  python3 robust.py <deckA> <deckB> <sim module> [games]
 Re-runs the paired comparison in each 'world' (one assumption halved or doubled at a time) and prints the gain with its 95% range.
-A swap set is ROBUST only if the gain is above zero in every world."""
+A swap set is ROBUST only if the gain is above zero in every world.
+BENV="KEY=VAL,KEY2=VAL" (owner, 27 Nov): B is played with these pilot settings on top - so A and B can be the SAME list played two
+ways (a piloting test). B's games run in their own process, because the sims read their pilot settings once, at import; the shuffles
+are the same seeds as A's, so the comparison stays paired."""
 import sys, os, subprocess, json
 a, b, m = sys.argv[1:4]; N = sys.argv[4] if len(sys.argv) > 4 else '6000'
 if not os.environ.get('_CHILD'):
@@ -12,7 +15,15 @@ if os.environ.get('_CHILD'):
     os.environ['JOBS'] = '1'; fastrun.JOBS = 1             # the worlds already run in parallel
     def g(d):
         r = fastrun.rows(mod, d, cmd, 60606, n); return [x[0] for x in r], (round(100 * sum(1 for x in r if x[0] >= 100) / len(r), 1), round(sum(x[1] for x in r) / len(r), 1))
-    x, KA = g(A); y, KB = g(B); n = min(len(x), len(y)); d = [q - p for p, q in zip(x, y)]; mu = sum(d) / n; se = math.sqrt(sum((v - mu) ** 2 for v in d) / (n - 1) / n)
+    if os.environ.get('_ROWS'):                            # grandchild: B's rows under its pilot settings
+        print(json.dumps(g(B))); sys.exit()
+    x, KA = g(A)
+    if os.environ.get('BENV'):
+        extra = dict(kv.split('=', 1) for kv in os.environ['BENV'].split(','))
+        env = dict(os.environ, _ROWS='1', **extra); env.pop('BENV')
+        y, KB = json.loads(subprocess.run([sys.executable, __file__, a, b, m, N], env=env, capture_output=True, text=True).stdout.strip().split('\n')[-1])
+    else: y, KB = g(B)
+    n = min(len(x), len(y)); d = [q - p for p, q in zip(x, y)]; mu = sum(d) / n; se = math.sqrt(sum((v - mu) ** 2 for v in d) / (n - 1) / n)
     print(json.dumps(dict(gain=round(mu, 2), lo=round(mu - 1.96 * se, 2), hi=round(mu + 1.96 * se, 2), A=KA, B=KB))); sys.exit()
 W = [('base', {}), ('answers worth less', {'IVAL': '0.2'}), ('answers worth more', {'IVAL': '0.6'}), ('locks worth less', {'LOCK': '0.25'}), ('locks worth more', {'LOCK': '1.0'}),
      ('few must-answer threats', {'MUSTP': '0.15'}), ('many must-answer threats', {'MUSTP': '0.6'}), ('no control value at all', {'IVAL': '0'}), ('pilot holds answer mana', {'HOLDMANA': '1'}),
@@ -37,4 +48,4 @@ ok = True
 with ThreadPoolExecutor(int(os.environ.get('JOBS', os.cpu_count() or 2))) as ex:    # the worlds run in parallel, printed in order
     for name, r in ex.map(one, W):
         ok &= r['lo'] > 0; print(f"{name:38s} gain {r['gain']:6.2f} [{r['lo']:6.2f},{r['hi']:6.2f}]  A T8/pw {r['A']}  B T8/pw {r['B']}", flush=True)
-print('ROBUST' if ok else 'NOT ROBUST in every world', a, '->', b)
+print('ROBUST' if ok else 'NOT ROBUST in every world', a, '->', b, ('played with ' + os.environ['BENV']) if os.environ.get('BENV') else '')
