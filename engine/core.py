@@ -140,7 +140,7 @@ class Game:
         s.lib = [c for c in deck if c != cmd]; rng.shuffle(s.lib)
         s.hand, s.gy, s.bf, s.lands = [], [], [], []; s.seenT = {}
         s.cmd_zone, s.tax = True, 0
-        s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]; s.mylife = 40   # our life: changed only by our own costs and gains (opponents' damage is the measured clock)
+        s.life = [40, 40, 40]; s.cdmg = [0, 0, 0]; s.lost_turn = [0, 0, 0]; s.mylife = 40   # our life: our own costs and gains, plus the pod model's attacks and drains at us (threats.hit_us)
         s.T = 0; s.ready_T = 99; s.died_T = -1; s.extra_blockers = 0; s.rebound_q = []; s.shield_T = -1; s.protect_n = 1; s.drops_used = 0; s.pool_left = 0; s.stop_used = False; s.bonus_drops = 0; s.pact_due = []
         s.cmd_out_T = rng.choice([3, 4, 5, 6]) if rng.random() < s.prof['cmd'] else 99
         s.wipe_T = rng.choice(WIPE_T) if rng.random() < s.prof['wipe'] else 99

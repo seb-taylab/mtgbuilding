@@ -69,6 +69,7 @@ def card_status(name, entry, ci, fx):
             if not cl.get('note'): p.append('EXECUTION: clause %d marked inapplicable without a reason' % (i + 1))
         elif st == 'MODEL_LIMIT':                                                        # the card is executed, but the abstract opponent model has nothing it acts on
             if not cl.get('note'): p.append('EXECUTION: clause %d MODEL_LIMIT without a written limitation' % (i + 1))
+            if not any(x.startswith('LIM-') for x in cl.get('fixtures', [])): p.append('EXECUTION: clause %d MODEL_LIMIT has no LIM- probe proving the written limit is still true of the engine' % (i + 1))   # owner, 27 Nov: a limit is a claim about the engine - it must be checked
         else: p.append('EXECUTION: clause %d is a GAP: %s' % (i + 1, (cl.get('text') or '')[:70]))
         for f in cl.get('fixtures', []):
             if f not in fx: p.append('EXECUTION: fixture %s does not exist' % f)

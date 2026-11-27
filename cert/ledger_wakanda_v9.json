@@ -1839,12 +1839,16 @@
   "clauses": [
    {
     "text": "First strike, trample",
-    "status": "MODEL_LIMIT",
-    "note": "first strike and trample matter only against modelled blockers; the abstract table has no combat damage or blocks against our creatures",
-    "where": "eqinfo/kws",
+    "status": "HANDLED",
+    "where": "kws: printed First strike / Trample; threats.block: trample spills over a chump; Krenko attacking us: a first-strike blocker kills its Goblin first",
     "fixtures": [
-     "T-gearhulk"
-    ]
+     "T-gearhulk",
+     "KW-first-strike-kws",
+     "V2-trample-through-chump",
+     "FS-block-saves",
+     "FS-block-too-small"
+    ],
+    "note": ""
    },
    {
     "text": "When this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
@@ -1874,12 +1878,15 @@
   "clauses": [
    {
     "text": "Vigilance",
-    "status": "MODEL_LIMIT",
-    "note": "vigilance only matters when opponents attack us; the opponent model has no combat against us",
-    "where": "",
+    "status": "HANDLED",
+    "where": "kws: printed Vigilance; one_combat: a vigilant attacker does not tap, so it blocks Krenko on his turn",
     "fixtures": [
-     "E-stonehewer"
-    ]
+     "E-stonehewer",
+     "KW-vigilance-kws",
+     "KW-vigilance-attack",
+     "KW-no-vigilance-taps"
+    ],
+    "note": ""
    },
    {
     "text": "{1}{W}, {T}: Search your library for an Equipment card, put it onto the battlefield, attach it to a creature you control, then shuffle.",
@@ -2640,7 +2647,8 @@
     "note": "'your life total can't change' is not applied (conservative: opponents do damage us in the pod model, so Flare is slightly undervalued); hexproof+indestructible part executed",
     "where": "core.try_protect",
     "fixtures": [
-     "P-flare-alt"
+     "P-flare-alt",
+     "LIM-flare-no-lock"
     ]
    }
   ],
@@ -2680,10 +2688,11 @@
    {
     "text": "• Creatures you control gain lifelink, indestructible, and protection from each color until end of turn.",
     "status": "MODEL_LIMIT",
-    "note": "mode 2: lifelink executed; indestructible and protection from each colour only matter against opponents answering during our combat, which the model treats as a typeless stop",
+    "note": "mode 2: lifelink executed; indestructible and protection from each colour are not used: the opponents' combat answers (pod.combat_window) resolve before our combat tricks, so they never meet the protection (conservative)",
     "where": "sim_wakanda.one_combat",
     "fixtures": [
-     "P-akroma-lethal"
+     "P-akroma-lethal",
+     "LIM-answers-before-tricks"
     ]
    }
   ],
@@ -2705,13 +2714,14 @@
   "clauses": [
    {
     "text": "Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn.",
-    "status": "MODEL_LIMIT",
-    "where": "core.try_protect: draws when it was a blue/black answer; hexproof from blue and black: saves from the U/B share of targeted removal only (UB_SHARE 2/3 from the pod), never a wipe",
+    "status": "HANDLED",
+    "where": "core.try_protect: draws when it was a blue/black answer; pod.counters: veil_T - our spells can't be countered for the rest of the turn; hexproof from blue and black: saves from the U/B share of targeted removal only (UB_SHARE 2/3 from the pod), never a wipe",
     "fixtures": [
+     "CT-veil-turn",
      "P-veil-not-wipe",
      "P-veil-partial"
     ],
-    "note": "HANDLED: core.try_protect: draws when it was a blue/black answer | MODEL_LIMIT: can't be countered: the opponent model never counters our spells | HANDLED: pod colours from pods/seb_pod.yaml",
+    "note": "HANDLED: core.try_protect: draws when it was a blue/black answer | HANDLED: pod.counters: veil_T - our spells can't be countered for the rest of the turn | HANDLED: pod colours from pods/seb_pod.yaml",
     "parts": [
      {
       "status": "HANDLED",
@@ -2722,10 +2732,12 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "can't be countered: the opponent model never counters our spells",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "pod.counters: veil_T - our spells can't be countered for the rest of the turn",
+      "fixtures": [
+       "CT-veil-turn"
+      ],
+      "note": ""
      },
      {
       "status": "HANDLED",
@@ -2953,11 +2965,14 @@
    {
     "text": "Equipped creature gets +5/+5 and has first strike, trample, indestructible, haste, and \"Whenever this creature deals combat damage to a creature, exile that creature.\"",
     "status": "MODEL_LIMIT",
-    "where": "+5/+5, trample, indestructible, haste",
+    "where": "+5/+5, trample, indestructible, haste; kws / threats.block",
     "fixtures": [
-     "K-kaldra"
+     "FS-block-saves",
+     "K-kaldra",
+     "KW-first-strike-kws",
+     "LIM-chump-dies"
     ],
-    "note": "HANDLED: +5/+5, trample, indestructible, haste | MODEL_LIMIT: first strike and \"exile a creature it damages\": opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
+    "note": "HANDLED: +5/+5, trample, indestructible, haste | MODEL_LIMIT: first strike handled (kws: a blocker kills its Goblin first); \"exile a creature it damages\": the creatures it damages are chump blockers, destroyed rather than exiled (their dies triggers fire - conservative)",
     "parts": [
      {
       "status": "HANDLED",
@@ -2969,9 +2984,13 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "first strike and \"exile a creature it damages\": opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
-      "where": "",
-      "fixtures": []
+      "note": "first strike handled (kws: a blocker kills its Goblin first); \"exile a creature it damages\": the creatures it damages are chump blockers, destroyed rather than exiled (their dies triggers fire - conservative)",
+      "where": "kws / threats.block",
+      "fixtures": [
+       "KW-first-strike-kws",
+       "FS-block-saves",
+       "LIM-chump-dies"
+      ]
      }
     ]
    },
@@ -3012,13 +3031,15 @@
    },
    {
     "text": "Equipped creature gets +4/+4 and has vigilance and lifelink.",
-    "status": "MODEL_LIMIT",
-    "where": "+4/+4 lifelink",
+    "status": "HANDLED",
+    "where": "+4/+4 lifelink; kws: Equipment that has vigilance; one_combat: a vigilant attacker does not tap",
     "fixtures": [
      "K-batterskull",
-     "K-batterskull-lifelink"
+     "K-batterskull-lifelink",
+     "KW-vigilance-attack",
+     "KW-vigilance-kws"
     ],
-    "note": "HANDLED: +4/+4 lifelink | MODEL_LIMIT: vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
+    "note": "HANDLED: +4/+4 lifelink | HANDLED: kws: Equipment that has vigilance; one_combat: a vigilant attacker does not tap",
     "parts": [
      {
       "status": "HANDLED",
@@ -3030,10 +3051,13 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "kws: Equipment that has vigilance; one_combat: a vigilant attacker does not tap",
+      "fixtures": [
+       "KW-vigilance-kws",
+       "KW-vigilance-attack"
+      ],
+      "note": ""
      }
     ]
    },
@@ -3128,10 +3152,14 @@
    },
    {
     "text": "{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.",
-    "status": "MODEL_LIMIT",
-    "note": "{1}: opponents' permanents lose hexproof/indestructible - opponent permanents are abstract",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "pod.can_strip / best_threat / answer: {1} - Purphoros (the only indestructible opponent permanent in the model) loses indestructible so our destroy effect hits it; {1} paid; opponents have no hexproof in the model",
+    "fixtures": [
+     "SS-strip-purphoros",
+     "SS-no-spear-no-hit",
+     "LIM-opp-no-hexproof"
+    ],
+    "note": ""
    },
    {
     "text": "Equip {2}",
@@ -3437,9 +3465,11 @@
    {
     "text": "• Target creature gets -1/-1 until end of turn.",
     "status": "MODEL_LIMIT",
-    "note": "-1/-1 mode: opponent creatures are abstract",
+    "note": "-1/-1 mode: opponent creatures are abstract (counts with no toughness) - the mode is not used",
     "where": "",
-    "fixtures": []
+    "fixtures": [
+     "LIM-opp-creatures-abstract"
+    ]
    },
    {
     "text": "• You gain 2 life.",
@@ -3814,9 +3844,11 @@
    {
     "text": "Whenever a creature with flying attacks you, Storm deals damage equal to her power to that creature.",
     "status": "MODEL_LIMIT",
-    "note": "damages flying creatures that attack us: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
+    "note": "damages flying creatures that attack us: no opponent attacks us with fliers in the model",
     "where": "",
-    "fixtures": []
+    "fixtures": [
+     "LIM-no-fliers-at-us"
+    ]
    }
   ],
   "usage": {
@@ -3838,10 +3870,11 @@
    {
     "text": "Reach, trample, indestructible",
     "status": "MODEL_LIMIT",
-    "note": "reach: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
+    "note": "reach: no opponent attacks us with fliers in the model",
     "where": "",
     "fixtures": [
-     "K-bast"
+     "K-bast",
+     "LIM-no-fliers-at-us"
     ]
    },
    {
@@ -4104,12 +4137,13 @@
   "clauses": [
    {
     "text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
-    "status": "MODEL_LIMIT",
-    "where": "exile an opponent threat (core.interact)",
+    "status": "HANDLED",
+    "where": "exile an opponent threat (core.interact); pod.answer: its controller ramps a tapped basic",
     "fixtures": [
-     "K-path"
+     "K-path",
+     "PATH-ramps-them"
     ],
-    "note": "HANDLED: exile an opponent threat (core.interact) | MODEL_LIMIT: its controller fetches a basic land: opponent mana is not modelled",
+    "note": "HANDLED: exile an opponent threat (core.interact) | HANDLED: pod.answer: its controller ramps a tapped basic",
     "parts": [
      {
       "status": "HANDLED",
@@ -4120,10 +4154,12 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "its controller fetches a basic land: opponent mana is not modelled",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "pod.answer: its controller ramps a tapped basic",
+      "fixtures": [
+       "PATH-ramps-them"
+      ],
+      "note": ""
      }
     ]
    }
@@ -4384,9 +4420,11 @@
    {
     "text": "• Target creature you control fights target creature you don't control.",
     "status": "MODEL_LIMIT",
-    "note": "fight mode: opponent creatures are abstract",
+    "note": "fight mode: opponent creatures are abstract (counts with no power or toughness) - the mode is not used",
     "where": "",
-    "fixtures": []
+    "fixtures": [
+     "LIM-opp-creatures-abstract"
+    ]
    }
   ],
   "usage": {
@@ -4576,12 +4614,14 @@
    },
    {
     "text": "Enchanted creature has base power and toughness 9/9 and has flying, first strike, trample, and haste.",
-    "status": "MODEL_LIMIT",
-    "where": "base 9/9 flying, trample, haste",
+    "status": "HANDLED",
+    "where": "base 9/9 flying, trample, haste; kws: first strike (a blocker kills its Goblin first)",
     "fixtures": [
+     "FS-block-saves",
+     "KW-aura-first-strike",
      "S-superstate"
     ],
-    "note": "HANDLED: base 9/9 flying, trample, haste | MODEL_LIMIT: first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
+    "note": "HANDLED: base 9/9 flying, trample, haste | HANDLED: kws: first strike (a blocker kills its Goblin first)",
     "parts": [
      {
       "status": "HANDLED",
@@ -4592,10 +4632,13 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "kws: first strike (a blocker kills its Goblin first)",
+      "fixtures": [
+       "KW-aura-first-strike",
+       "FS-block-saves"
+      ],
+      "note": ""
      }
     ]
    },
@@ -4738,12 +4781,14 @@
    },
    {
     "text": "Enchanted creature gets +1/+1 for each enchantment you control and has first strike.",
-    "status": "MODEL_LIMIT",
-    "where": "+1/+1 per enchantment we control",
+    "status": "HANDLED",
+    "where": "+1/+1 per enchantment we control; kws: an Aura that has first strike (a blocker kills its Goblin first)",
     "fixtures": [
-     "A2-ethereal"
+     "A2-ethereal",
+     "FS-block-saves",
+     "KW-aura-first-strike"
     ],
-    "note": "HANDLED: +1/+1 per enchantment we control | MODEL_LIMIT: first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
+    "note": "HANDLED: +1/+1 per enchantment we control | HANDLED: kws: an Aura that has first strike (a blocker kills its Goblin first)",
     "parts": [
      {
       "status": "HANDLED",
@@ -4754,10 +4799,13 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "first strike: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "kws: an Aura that has first strike (a blocker kills its Goblin first)",
+      "fixtures": [
+       "KW-aura-first-strike",
+       "FS-block-saves"
+      ],
+      "note": ""
      }
     ]
    }
@@ -4829,12 +4877,15 @@
   "clauses": [
    {
     "text": "First strike, vigilance, lifelink",
-    "status": "MODEL_LIMIT",
-    "note": "first strike, vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued); lifelink handled when she connects",
-    "where": "",
+    "status": "HANDLED",
+    "where": "kws: printed First strike / Vigilance (blocks a Goblin and kills it first; attacks without tapping); lifelink handled when she connects",
     "fixtures": [
-     "A2-danitha"
-    ]
+     "A2-danitha",
+     "KW-first-strike-kws",
+     "KW-vigilance-attack",
+     "FS-block-saves"
+    ],
+    "note": ""
    },
    {
     "text": "Aura and Equipment spells you cast cost {1} less to cast.",
@@ -5019,10 +5070,11 @@
    {
     "text": "Ward {2}",
     "status": "MODEL_LIMIT",
-    "note": "ward 2: no opponent removal aimed at our artifacts is modelled",
+    "note": "ward 2 is not charged: opponents' removal at it pays no ward (conservative)",
     "where": "",
     "fixtures": [
-     "B-cube"
+     "B-cube",
+     "LIM-no-ward"
     ]
    },
    {
@@ -5066,9 +5118,10 @@
     "status": "MODEL_LIMIT",
     "where": "upkeep: a creature card from our graveyard back",
     "fixtures": [
-     "B-portal"
+     "B-portal",
+     "LIM-opp-no-graveyard"
     ],
-    "note": "HANDLED: upkeep: a creature card from our graveyard back | MODEL_LIMIT: opponents' graveyards are abstract - only our graveyard is used",
+    "note": "HANDLED: upkeep: a creature card from our graveyard back | MODEL_LIMIT: opponents have no graveyards in the model - only ours is used",
     "parts": [
      {
       "status": "HANDLED",
@@ -5080,9 +5133,11 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "opponents' graveyards are abstract - only our graveyard is used",
+      "note": "opponents have no graveyards in the model - only ours is used",
       "where": "",
-      "fixtures": []
+      "fixtures": [
+       "LIM-opp-no-graveyard"
+      ]
      }
     ]
    }
@@ -5109,9 +5164,10 @@
     "where": "all artifact and enchantment cards from our graveyard back (Auras only with a creature)",
     "fixtures": [
      "B-vaults",
-     "B-vaults-pilot"
+     "B-vaults-pilot",
+     "LIM-opp-no-graveyard"
     ],
-    "note": "HANDLED: all artifact and enchantment cards from our graveyard back (Auras only with a creature) | MODEL_LIMIT: opponents' graveyards return their artifacts and enchantments too - opponent permanents are abstract, so that gift is not charged",
+    "note": "HANDLED: all artifact and enchantment cards from our graveyard back (Auras only with a creature) | MODEL_LIMIT: opponents' graveyards return their artifacts and enchantments too - opponents have no graveyards in the model, so that gift is not charged (NOT conservative: overstates Open the Vaults)",
     "parts": [
      {
       "status": "HANDLED",
@@ -5124,9 +5180,11 @@
      },
      {
       "status": "MODEL_LIMIT",
-      "note": "opponents' graveyards return their artifacts and enchantments too - opponent permanents are abstract, so that gift is not charged",
+      "note": "opponents' graveyards return their artifacts and enchantments too - opponents have no graveyards in the model, so that gift is not charged (NOT conservative: overstates Open the Vaults)",
       "where": "",
-      "fixtures": []
+      "fixtures": [
+       "LIM-opp-no-graveyard"
+      ]
      }
     ]
    }
@@ -5148,12 +5206,14 @@
   "clauses": [
    {
     "text": "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.",
-    "status": "MODEL_LIMIT",
-    "where": "flying, trample, haste for our creatures; protection from black and red: saves the B/R share (BR_SHARE ~0.78) of targeted removal on T'Challa",
+    "status": "HANDLED",
+    "where": "flying, trample, haste for our creatures; kws: first strike and vigilance for our creatures; protection from black and red: saves the B/R share (BR_SHARE ~0.78) of targeted removal on T'Challa",
     "fixtures": [
-     "B-memorial"
+     "B-memorial",
+     "FS-block-saves",
+     "KW-vigilance-kws"
     ],
-    "note": "HANDLED: flying, trample, haste for our creatures | MODEL_LIMIT: first strike, vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued) | HANDLED: pod colours assumed",
+    "note": "HANDLED: flying, trample, haste for our creatures | HANDLED: kws: first strike and vigilance for our creatures | HANDLED: pod colours assumed",
     "parts": [
      {
       "status": "HANDLED",
@@ -5164,10 +5224,13 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "first strike, vigilance: opponents never block or fight; their attacks at us are abstract (blockers absorb them), with no first-strike damage step (conservative: our first strike is slightly undervalued)",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "kws: first strike and vigilance for our creatures",
+      "fixtures": [
+       "KW-vigilance-kws",
+       "FS-block-saves"
+      ],
+      "note": ""
      },
      {
       "status": "HANDLED",
@@ -5535,7 +5598,9 @@
     "status": "MODEL_LIMIT",
     "note": "ward {2} is not charged to the table: removal at it is modelled as cheaper than it is (conservative against the combo)",
     "where": "",
-    "fixtures": []
+    "fixtures": [
+     "LIM-no-ward"
+    ]
    },
    {
     "text": "As this creature enters, choose a creature type.",
@@ -6688,12 +6753,15 @@
    },
    {
     "text": "Equipped creature gets +2/+2 and has flying and first strike.",
-    "status": "MODEL_LIMIT",
-    "where": "eqinfo: +2/+2 and flying",
+    "status": "HANDLED",
+    "where": "eqinfo: +2/+2 and flying; kws: Equipment has first strike (a blocker kills its Goblin first); on our attack, blockers only chump, so no first-strike step is needed",
     "fixtures": [
+     "FS-block-saves",
+     "KW-first-strike-kws",
+     "LIM-attack-no-fs-step",
      "SY-maul"
     ],
-    "note": "HANDLED: eqinfo: +2/+2 and flying | MODEL_LIMIT: first strike: combat damage steps are not split in the model",
+    "note": "HANDLED: eqinfo: +2/+2 and flying | HANDLED: kws: Equipment has first strike (a blocker kills its Goblin first); on our attack, blockers only chump, so no first-strike step is needed",
     "parts": [
      {
       "status": "HANDLED",
@@ -6704,10 +6772,14 @@
       "note": ""
      },
      {
-      "status": "MODEL_LIMIT",
-      "note": "first strike: combat damage steps are not split in the model",
-      "where": "",
-      "fixtures": []
+      "status": "HANDLED",
+      "where": "kws: Equipment has first strike (a blocker kills its Goblin first); on our attack, blockers only chump, so no first-strike step is needed",
+      "fixtures": [
+       "KW-first-strike-kws",
+       "FS-block-saves",
+       "LIM-attack-no-fs-step"
+      ],
+      "note": ""
      }
     ]
    },
@@ -6739,10 +6811,13 @@
   "clauses": [
    {
     "text": "Vigilance",
-    "status": "MODEL_LIMIT",
-    "note": "vigilance: our attackers are not counted as blockers on their turns in the model",
-    "where": "",
-    "fixtures": []
+    "status": "HANDLED",
+    "where": "kws: printed Vigilance; one_combat: attacks without tapping, so it blocks on their turns",
+    "fixtures": [
+     "KW-vigilance-kws",
+     "KW-vigilance-attack"
+    ],
+    "note": ""
    },
    {
     "text": "Whenever you attack with your commander, if you control an artifact with mana value 4 or greater, create a 4/4 green Rhino creature token with trample.",

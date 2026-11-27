@@ -291,6 +291,9 @@ class Krenko(Opp):
                 blk = sum(1 for p in g.bf if cb(p))
                 through = max(0, atk - blk)
                 for p in sorted([p for p in g.bf if cb(p)], key=lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p))[:min(blk, atk)]:
+                    kw = g.mod.kws(g, p) if hasattr(g.mod, 'kws') else set()
+                    gt = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (max(0, s.goblins() - 1) if s.on('Coat of Arms') else 0)   # a Goblin's toughness
+                    if kw & {'first strike', 'double strike'} and (g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)) >= gt: g.stats['fs_block_saved'] += 1; continue   # first strike: it kills the Goblin first
                     if pw >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd: g.leave(p); g.stats['goblin_blocked_dead'] += 1
                 s.hit_us(through * pw); g.stats['k_combat_us'] += through * pw
             else:

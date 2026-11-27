@@ -1,0 +1,116 @@
+"""Certification fixtures: model-limit PROBES and the combat keywords that replaced stale limits (owner, 27 Nov: 'advance the system further').
+
+Why: The One Ring's protection sat unmodelled for weeks behind a written limit ('nothing in the model aims at us') that stopped being
+true when pod v2 began attacking us. A written limit is a claim about the engine; nothing checked it. Now every MODEL_LIMIT clause
+must name a LIM-* probe: a fixture that FAILS the moment the claim stops being true, which blocks the card (fail-closed) until the
+limit is re-assessed - modelled, or re-worded truthfully.
+Probes are tripwires on the engine's structure or behaviour; they prove the limit still holds, not that it is harmless."""
+import inspect, re, collections
+import core, threats, pod as PODM
+from core import card
+from cert_fixtures import fx, W, M, perm, tchalla, PV, land
+
+def krenko_swing(g, goblins=2, lords=()):
+    """Krenko (seat 0) swings his Goblins at us this turn."""
+    k = g.pod.opp[0]; k.tok = goblins; k.sick_tok = 0; k.tapped_n = 0
+    for n in lords: k.bf[n] += 1
+    k.atk_us = lambda: True; return k
+
+# ---- keywords that used to be limits -------------------------------------------------------------------------------------------
+@fx('KW-vigilance-kws')
+def _():   # printed Vigilance, Equipment that grants it (Batterskull 'has vigilance and lifelink'), Akroma's Memorial
+    g = PV(); a = perm(g, 'Stonehewer Giant'); t = tchalla(g); e = perm(g, 'Batterskull'); M().attach(g, e, t)
+    ok = 'vigilance' in M().kws(g, a) and 'vigilance' in M().kws(g, t)
+    b = perm(g, 'Birds of Paradise'); ok2 = 'vigilance' not in M().kws(g, b); perm(g, "Akroma's Memorial")
+    return ok and ok2 and 'vigilance' in M().kws(g, b)
+@fx('KW-vigilance-attack')
+def _():   # 'attacking doesn't cause this creature to tap': our vigilant attacker stays untapped (a blocker on their turn); others tap
+    g = PV(T=7); t = tchalla(g); e = perm(g, 'Batterskull'); M().attach(g, e, t); x = perm(g, 'Danitha Capashen, Paragon'); d = perm(g, 'Stonehewer Giant')
+    M().one_combat(g, t, True); return not t.tapped and not x.tapped and not d.tapped
+@fx('KW-no-vigilance-taps')
+def _():   # control: without vigilance the attacker taps
+    g = PV(T=7); t = tchalla(g); M().one_combat(g, t, True); return t.tapped
+@fx('KW-first-strike-kws')
+def _():   # printed First strike (Danitha), Equipment 'has first strike' (Maul, Kaldra), Aura 'has first strike' (Ethereal Armor)
+    g = PV(); d = perm(g, 'Danitha Capashen, Paragon'); t = tchalla(g); m = perm(g, 'Maul of the Skyclaves'); M().attach(g, m, t)
+    b = perm(g, 'Birds of Paradise'); return 'first strike' in M().kws(g, d) and 'first strike' in M().kws(g, t) and 'first strike' not in M().kws(g, b)
+@fx('FS-block-saves')
+def _():   # 2/2 Goblins (Goblin King) attack us; Danitha (2/2 first strike) blocks: she kills hers first and survives
+    g = PV(T=7); d = perm(g, 'Danitha Capashen, Paragon'); k = krenko_swing(g, 1, ['Goblin King']); k.engines()
+    return g.on('Danitha Capashen, Paragon') and g.stats['fs_block_saved'] == 1
+@fx('FS-block-control')
+def _():   # control: a 2/2 without first strike blocking a 2/2 Goblin dies
+    g = PV(T=7); p = perm(g, 'Grizzly Bears')
+    if p is None: return False
+    k = krenko_swing(g, 1, ['Goblin King']); k.engines(); return not g.on('Grizzly Bears')
+@fx('FS-block-too-small')
+def _():   # first strike is not enough when our power is below the Goblin's toughness: 3/3 Goblins (King + Chieftain) kill a 2/2 first-striker
+    g = PV(T=7); perm(g, 'Danitha Capashen, Paragon'); k = krenko_swing(g, 1, ['Goblin King', 'Goblin Chieftain']); k.engines()
+    return not g.on('Danitha Capashen, Paragon')
+@fx('CT-uncounterable')
+def _():   # 'This spell can't be countered' (generic): Y'shtola's counterspell can't touch it, even when forced
+    g = PV(); g.pod.hand[2] = ['Counterspell']; g.pod.opp[2].lands = 6
+    return g.pod.counters('Carnage Tyrant', force=True) is False and g.stats['uncounterable'] == 1
+@fx('CT-veil-turn')
+def _():   # Veil of Summer: 'spells you control can't be countered this turn' - after it resolves (veil_T), nothing of ours is countered
+    g = PV(); g.pod.hand[2] = ['Counterspell']; g.pod.opp[2].lands = 6; g.pod.threat = lambda: True; g.veil_T = g.T
+    return not any(g.pod.counters('Swords to Plowshares', force=True) for _ in range(5))
+@fx('CT-control-counterable')
+def _():   # control: the same counterspell does hit an ordinary key spell when forced (so the probe above is not vacuous)
+    g = PV(); g.pod.hand[2] = ['Counterspell']; g.pod.opp[2].lands = 6; g.pod.threat = lambda: True
+    import random; g.pod.rng = random.Random(1)
+    return any(g.pod.counters('Swords to Plowshares', force=True) for _ in range(5))
+@fx('PATH-ramps-them')
+def _():   # Path to Exile: 'its controller may search their library for a basic land card ... tapped' - the opponent gains a land
+    g = PV(); o = g.pod.opp[1]; o.bf['Sephiroth, Fabled SOLDIER'] = 0; o.cmd_on = True; l0 = o.lands
+    ok = g.pod.answer('Path to Exile'); return ok and o.lands == l0 + 1 and g.stats['path_land'] == 1
+
+# ---- probes: the claims behind the limits that remain --------------------------------------------------------------------------
+@fx('LIM-opp-creatures-abstract')
+def _():   # opponents' creatures are counts of names with no power/toughness: no -1/-1, fight or 'creature it damages' target exists
+    o = PV().pod.opp[0]
+    return isinstance(o.bf, collections.Counter) and isinstance(o.tok, int) and not any(hasattr(o, a) for a in ('creatures_list', 'perms', 'objs'))
+@fx('LIM-chump-dies')
+def _():   # a creature our attacker damages is a chump blocker that is destroyed (dies triggers fire), never exiled
+    src = inspect.getsource(threats.Opp.block); return 's.died(' in src and 'exile' not in src
+@fx('LIM-opp-no-graveyard')
+def _():   # opponents have no graveyard in the model: 'all graveyards' effects only see ours
+    o = PV().pod.opp[0]; return not any(hasattr(o, a) for a in ('gy', 'graveyard'))
+@fx('SS-strip-purphoros')
+def _():   # Shadowspear {1}: Purphoros loses indestructible, so our destroy effect can hit it; the {1} is paid
+    g = PV(); o = g.pod.opp[0]; o.bf['Purphoros, God of the Forge'] = 1; perm(g, 'Shadowspear')
+    for _ in range(2): land(g, 'Plains')
+    m0 = g.avail(); ok = g.pod.answer('Vindicate')
+    return ok and o.bf['Purphoros, God of the Forge'] == 0 and g.stats['shadowspear_strip'] == 1 and g.avail() == m0 - 1
+@fx('SS-no-spear-no-hit')
+def _():   # control: without Shadowspear, destroy cannot touch Purphoros (only exile / bounce / sacrifice)
+    g = PV(); o = g.pod.opp[0]; o.bf.clear(); o.bf['Purphoros, God of the Forge'] = 1
+    for _ in range(2): land(g, 'Plains')
+    g.pod.answer('Vindicate'); return o.bf['Purphoros, God of the Forge'] == 1
+@fx('LIM-opp-no-hexproof')
+def _():   # opponents' permanents have no hexproof in the model; indestructible exists only on Purphoros (stripped by Shadowspear above)
+    src = inspect.getsource(PODM.Pod.answer) + inspect.getsource(PODM.Pod.best_threat)
+    return not re.search(r'hexproof', src) and set(re.findall(r"n == '([^']+)' and not s._exile", src)) == {'Purphoros, God of the Forge'}
+@fx('LIM-no-ward')
+def _():   # opponents' removal never pays ward: ward is not charged (conservative - our ward permanents die more easily than they should)
+    src = inspect.getsource(PODM.Pod.kill_creature) + inspect.getsource(PODM.Pod.kill_noncreature) + inspect.getsource(PODM.Pod.counters)
+    return not re.search(r'\bward\b', src, re.I)
+@fx('LIM-no-fliers-at-us')
+def _():   # no opponent attack at us is made by fliers: flying blockers (reach) and 'whenever a creature with flying attacks you' never trigger
+    src = inspect.getsource(threats)
+    lines = [l for l in src.split('\n') if 'hit_us(' in l or 'atk_us()' in l]
+    return lines and not any(re.search(r'fly|flying|fliers', l) for l in lines)
+@fx('LIM-flare-no-lock')
+def _():   # "your life total can't change" is not applied: damage still lands after Flare of Fortitude (conservative)
+    src = inspect.getsource(threats.Opp.hit_us); return 'Flare' not in src and 'lifelock' not in src
+@fx('LIM-answers-before-tricks')
+def _():   # opponents' combat answers (combat_window) come before our combat tricks (Akroma's Will), so its protection never meets one
+    src = inspect.getsource(M().__class__.one_combat); i, j = src.find('combat_window'), src.find("Akroma's Will\" in g.hand")
+    return 0 <= i < j
+@fx('LIM-attack-no-fs-step')
+def _():   # our attacker is never damaged by a blocker (they only chump), so first strike on OUR attack changes nothing
+    src = inspect.getsource(threats.Opp.block); return 'leave(' not in src and 'mylife' not in src
+@fx('KW-aura-first-strike')
+def _():   # an Aura 'enchanted creature ... has first strike' (Ethereal Armor) and Super State grant first strike
+    g = PV(); t = tchalla(g); M().put_aura(g, 'Ethereal Armor', t); b = perm(g, 'Birds of Paradise'); M().put_aura(g, 'Super State', b)
+    return 'first strike' in M().kws(g, t) and 'first strike' in M().kws(g, b)

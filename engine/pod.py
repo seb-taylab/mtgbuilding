@@ -338,6 +338,10 @@ class Pod:
     # ---------------------------------------------------------------- v2: our answers against their boards
     THR = float(os.environ.get('ANSTHR', '4'))
     def teferi(s): return bool(s.opp) and s.opp[Y].on('Teferi, Time Raveler') and s.g.life[Y] > 0
+    def can_strip(s):
+        """Shadowspear: '{1}: permanents your opponents control lose hexproof and indestructible until end of turn' - and we can pay {1}."""
+        g = s.g; m = g.mod
+        return g.on('Shadowspear') and hasattr(m, 'can') and m.can(g, '{1}')
     def best_threat(s, kinds, mvmax=99, nontoken=False):
         """The most dangerous public piece our answer can hit: (score, opp, piece) or None."""
         best = None
@@ -347,7 +351,7 @@ class Pod:
                 if not (set(ks) & kinds): continue
                 if n == 'token' and nontoken: continue
                 if n != 'token' and card(n)['mv'] > mvmax: continue
-                if n == 'Purphoros, God of the Forge' and not s._exile: continue        # indestructible: only exile / bounce / sacrifice
+                if n == 'Purphoros, God of the Forge' and not s._exile and not s.can_strip(): continue        # indestructible: only exile / bounce / sacrifice - unless Shadowspear strips it
                 if best is None or sc > best[0]: best = (sc, o, n)
         return best
     _exile = False
@@ -359,7 +363,9 @@ class Pod:
         m = re.search(r'mana value (\d+) or less', t)
         b = s.best_threat(kinds, int(m.group(1)) if m else 99, nontoken='nontoken' in t)
         if not b: return False
-        sc, o, n = b; o.remove(n, exile=s._exile); g.stats['ans_hit'] += 1; g.stats['ans_hit_' + 'KSY'[o.k]] += 1
+        sc, o, n = b
+        if n == 'Purphoros, God of the Forge' and not s._exile: g.mod.spend(g, '{1}'); g.stats['shadowspear_strip'] += 1   # pay Shadowspear's {1} first
+        o.remove(n, exile=s._exile); g.stats['ans_hit'] += 1; g.stats['ans_hit_' + 'KSY'[o.k]] += 1
         if c == 'Skyclave Apparition': g.sky = getattr(g, 'sky', []) + [(o.k, card(o.CMD if n == o.CMD else n)['mv'] if n != 'token' else 0)]
         if re.search(r'controller gains life equal to its power', t): o.gain(int(card(n)['p'] or 1) if n not in ('token',) and card(n)['p'] and str(card(n)['p']).isdigit() else 1)
         if re.search(r'search their library for a basic land', t): o.lands += 1; o.spent += 1; g.stats['path_land'] += 1      # Path: they ramp a (tapped) basic
@@ -469,6 +475,7 @@ class Pod:
         g = s.g
         if not force and c not in getattr(g.mod, 'KEY_SPELLS', KEY_SPELLS) and not (c == g.cmd): return False
         if g.on('Chimil, the Inner Sun') or getattr(g, 'veil_T', -1) == g.T: return False
+        if re.search(r"(this spell|it) can't be countered", g.text(c), re.I): g.stats['uncounterable'] += 1; return False
         if s.our_lock(): g.stats['pod_locked_out'] += 1; return False
         for cc in list(s.hand[Y]):
             _, kind, prm, mv, sp, cols = CARDS[cc]

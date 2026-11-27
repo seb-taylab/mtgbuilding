@@ -5,7 +5,8 @@ free attach, Blackblade's legendary cost; living-weapon Germs; Genji Glove extra
 Stoneforge, Steelshaper's Gift, Open the Armory, Gearhulk, Tezzeret, Urza's Saga, Forgemaster, creature tutors; One Ring / Sylvan Library /
 Sram / Puresteel / Gauntlets / Omnitool / Chimil card flow; Rogue's Passage, The Great Mound; Mother / Giver of Runes shielding the commander.
 A carrier kills one opponent per combat (trample does not spill over), so three opponents need three connecting combats.
-Lifelink (Shadowspear, Batterskull) feeds Aetherflux Reservoir's 50-life shot; our life drops 3 a turn from turn 4 (estimate).
+Lifelink (Shadowspear, Batterskull) feeds Aetherflux Reservoir's 50-life shot; our life is hit by the pod model (Krenko's Goblins, drains).
+Vigilance and first strike are real keywords: a vigilant attacker stays a blocker, a first-strike blocker kills its Goblin first.
 Not modelled: opponents' edicts and artifact wipes, Vanquish the Horde (held)."""
 import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -116,17 +117,19 @@ class Wakanda(Base):
             if e.name == "Hero's Heirloom" and not s.legendary(p): continue      # trample and haste only on a legendary creature
             if e.name == "Champion's Helm" and not s.legendary(p): k |= eqinfo(e.name)['kw'] - {'hexproof'}; continue   # hexproof only while legendary
             k |= eqinfo(e.name)['kw']
+            k |= {w for w in ('first strike', 'vigilance') if re.search(r'equipped creature (gets [^.]*and )?has [^.]*\b' + w, g.text(e.name).lower())}
         if not p.token and p.name != 'Shalai, Voice of Plenty' and g.on('Shalai, Voice of Plenty'): k.add('hexproof')          # other creatures we control
         if not p.token and 'Human' in card(p.name)['type'] and g.on("Sigarda, Heron's Grace"): k.add('hexproof')             # Humans we control (T'Challa)
         if p.name == g.cmd and g.on('Bastion Protector'): k.add('indestructible')                                            # commander creatures
         if p.token and 'trample' in p.tags: k.add('trample')
         if not p.token:
             kw = card(p.name).get('kw') or []
-            for a, b in (('Flying', 'flying'), ('Trample', 'trample'), ('Double strike', 'double strike'), ('Indestructible', 'indestructible')):
+            for a, b in (('Flying', 'flying'), ('Trample', 'trample'), ('Double strike', 'double strike'), ('Indestructible', 'indestructible'), ('First strike', 'first strike'), ('Vigilance', 'vigilance'), ('Reach', 'reach')):
                 if a in kw: k.add(b)
         if s.aura_on(g, p, 'Super State'): k |= {'flying', 'first strike', 'trample', 'haste'}
         if s.aura_on(g, p, 'Rancor'): k.add('trample')
-        if g.on("Akroma's Memorial"): k |= {'flying', 'first strike', 'trample', 'haste'}
+        for a in s.auras_on(g, p): k |= {w for w in ('first strike', 'vigilance') if re.search(r'enchanted creature (gets [^.]*and )?has [^.]*\b' + w, g.text(a.name).lower())}
+        if g.on("Akroma's Memorial"): k |= {'flying', 'first strike', 'vigilance', 'trample', 'haste'}
         if any(e.name == 'Colossus Hammer' for e in s.on_carrier(g, p)): k.discard('flying')
         return k | (p.tags & {'flying', 'unblockable', 'double strike'})
     def power(s, g, p):
@@ -775,7 +778,7 @@ class Wakanda(Base):
         if g.on('Bast, Panther Goddess') and g.count(g.is_cre_perm) < 3: atk = [p for p in atk if p.name != 'Bast, Panther Goddess']
         if not atk: return False
         for p in atk:
-            if not any(e.name == 'Batterskull' for e in s.on_carrier(g, p)): p.tapped = True
+            if 'vigilance' not in s.kws(g, p): p.tapped = True                # vigilance: attacks without tapping (stays a blocker on their turns)
         lead = car if car in atk else max(atk, key=lambda p: s.power(g, p))
         g.no_hit = set()
         if g.pod and g.pod.v2 and g.life[2] > 0:                       # Propaganda / Ghostly Prison: {2} per creature attacking Y'shtola
