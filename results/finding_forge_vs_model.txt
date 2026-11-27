@@ -1,0 +1,33 @@
+Forge vs model - where they disagree (27 Nov 2026; 16 traced Forge games vs the pod's real lists, Default AI, no house rule)
+
+0. Correction. Forge's "Game Outcome: Turn N" is not rounds (a 39-player-turn game reports "Turn 20"). Real figures from the
+   turn-by-turn logs: games last ~9 rounds, first elimination ~round 7.7. The turn-6 rule almost never binds in Forge.
+   forge_bench now logs rounds, our_turns, died_on, first_death_round from the log itself.
+
+1. Winota triggers. Model: 11.5 Humans fetched per game. Forge: Winota TRIGGERED ~1.5 times per game (8 games, 12 triggers).
+   Forge's AI does not attack small non-Humans into blockers; the model (like a human pilot) swings every non-Human.
+   -> Paired pilot test (Default vs Reckless AI, same seeds, turn-6 rule on): results/forge_pilot_test.log
+
+2. Pressure on us. Life we have lost before our turn k (Forge, both decks / model winota_v13 / model wakanda_v16):
+      before T6:  Forge 15.1 (K 7.2, S 3.4, Y 4.4)   model 3.4 (K 1.2 S 1.5 Y 0.7)   model 5.7 (K 2.3 S 2.1 Y 1.3)
+      before T7:  Forge 22.8 (K 10.5, S 5.2, Y 7.0)  model 6.8                        model 12.0
+   We died in all 16 traced games, on our turn 7-10. Model: Winota killed in 8% of games, Wakanda 39%.
+   78% of our life loss in Forge is drain (non-combat): Y'shtola 115, Sephiroth + emblem 116, Purphoros 37, Muxus 32 (16 games).
+   Partly expected: the real pod handicaps Krenko early and runs Propaganda (owner's notes) - Forge has no table politics.
+   Not explained by politics: Y'shtola. Damage triggers before our turn 7: Forge 1.65/game, model 0.53/game, though she lands
+   at about the same time (median round ~5 both). The model already fires her on answers (pod.py:111); the gap is how many
+   noncreature MV3+ spells she casts (Forge: Quantum Misalignment, Void Rend, Transpose, Archaeomancer's Map, Relic of Legends...).
+
+3. Sephiroth's life. Forge peak 37-74 (a third of games 60+): the table takes more killing than 40 each.
+
+Not yet decided which side is right on 2 - Forge's three AIs play a politics-free game that is not the owner's pod either.
+The real-game log (games/game_log.csv, tools/calibrate.py) is the tie-breaker: 'died by turn 8' and 'commander removed' are the
+two numbers it checks.
+
+4. Paired pilot test (24 seeds x 2, turn-6 rule on, our seat Default vs Reckless AI):
+      winota_v13  Default 3/12 won   Reckless 3/12 won (same games)   died on our turn 7.9 vs 9.2
+      wakanda_v16 Default 1/12 won   Reckless 0/12
+   Reckless only attacks into trades; it is still not Winota-aware (triggers per game, Reckless: 7,0,2,0,5,0,7,23,13,0,2,1).
+   So Forge cannot settle how fast Winota really kills: no Forge pilot plays her the way the model (or the owner) does.
+   (Bug found and fixed: the two pilots' logs shared a file name, so the Default logs of this test were overwritten.)
+   What Forge DOES show regardless of our pilot: the pod's pressure on us (point 2) - that is the opponents' play, not ours.

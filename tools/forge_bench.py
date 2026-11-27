@@ -79,7 +79,7 @@ def play(decks, seed, clock):
         out = p.stdout
         if os.environ.get('KEEPLOG'):                                      # full game log kept for tracing (tools/forge_trace.py)
             d = os.path.join(ROOT, 'results', 'forge_logs'); os.makedirs(d, exist_ok=True)
-            open(os.path.join(d, '%s_%d.log' % ('-'.join(decks), seed)), 'w').write(out)
+            open(os.path.join(d, '%s_%s%s_%d.log' % ('-'.join(decks), os.environ.get('OURAI', 'Default'), 'T6' if os.environ.get('RULE') == '1' else '', seed)), 'w').write(out)   # pilot + rule in the name: paired runs must not overwrite each other
     except subprocess.TimeoutExpired: return 'draw', 0, int(1000 * (time.time() - t0)), {}
     win, turn, info = parse(out, decks, os.environ.get('RULE') == '1')
     return win, turn, int(1000 * (time.time() - t0)), info
