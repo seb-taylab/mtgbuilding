@@ -124,6 +124,9 @@ class Pod:
         for e in g.mod.on_carrier(g, p):                                # Equipment granting protection from colours (the Swords)
             m = re.search(r'has protection from (white|blue|black|red|green)(?: and from (white|blue|black|red|green))?', g.text(e.name))
             if m: prot |= {CM[x] for x in m.groups() if x}
+        bg = next((q for q in g.bf if q.name == 'Benevolent Bodyguard' and q is not p), None)
+        if bg and cols:                                                  # 'Sacrifice this creature: target creature you control gains protection from the colour of your choice' (no tap: works the turn it lands)
+            g.leave(bg); g.stats['bodyguard_saved'] += 1; return True
         if any(q.name in ('Mother of Runes', 'Giver of Runes') and not q.sick and not q.tapped and q is not p for q in g.bf) or \
            any(q.name == 'Mother of Runes' and not q.sick and not q.tapped for q in g.bf if q is p):
             for q in g.bf:
@@ -211,7 +214,7 @@ class Pod:
         if r: return True
         if how in ('destroy', 'dmg') and s.indestructible(tgt): g.stats['pod_indestructible'] += 1; return True
         s.remove_perm(tgt, exile=(how == 'exile')); g.stats['pod_killed_carrier'] += 1
-        if tgt.name == g.cmd: g.stats['cmd_removed'] += 1
+        if tgt.name == g.cmd: g.stats['cmd_removed'] += 1; g.stats['cmd_by:%s %s (%s)' % ('KSY'[k] if isinstance(k, int) else '?', c, how)] += 1
         return True
     def best_noncreature(s):
         """What an artifact / nonland answer hits: Cosmic Cube, Super State, Akroma's Memorial, Genji Glove, then the best Equipment."""
@@ -242,7 +245,7 @@ class Pod:
                 import combo; keep = combo.pieces(g) if getattr(g.mod, 'COMBOS', False) else ()
                 v = min(cre, key=lambda p: (p is car, p.name == g.cmd, p.name in keep and not p.token, s.ppow(p), not p.token))
             s.remove_perm(v); g.stats['pod_edict'] += 1
-            if v.name == g.cmd: g.stats['cmd_removed'] += 1
+            if v.name == g.cmd: g.stats['cmd_removed'] += 1; g.stats['cmd_by:edict (%s)' % ('alone' if len(cre) == 1 else 'chosen')] += 1
     def wipe(s, how, col='B'):
         g = s.g
         if col in ('R', 'B') and 'Surge of Salvation' in g.hand and g.pool_left >= 1 and not s.teferi():     # prevent all damage red / black sources would deal: Blasphemous Act's 13 is prevented
@@ -265,7 +268,7 @@ class Pod:
             g.sky = []
         for p in dead:
             g.leave(p)
-            if p.name == g.cmd: g.stats['cmd_removed'] += 1
+            if p.name == g.cmd: g.stats['cmd_removed'] += 1; g.stats['cmd_by:wipe (%s)' % how] += 1
         if hasattr(g.mod, 'after_wipe'): g.mod.after_wipe(g)
         g.stats['wiped'] += 1
         if s.opp:                                                      # a wipe is symmetric: the opponents' creatures die too (Sephiroth drains for every death)

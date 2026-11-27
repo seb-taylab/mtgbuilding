@@ -3988,6 +3988,103 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Flayer Husk": {
+  "oracle_hash": "d2c72a2a108f5cb5",
+  "clauses": [
+   {
+    "text": "Living weapon",
+    "status": "HANDLED",
+    "where": "living weapon Germ (eqinfo germ)",
+    "fixtures": [
+     "FD-husk-germ"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +1/+1.",
+    "status": "HANDLED",
+    "where": "+1/+1",
+    "fixtures": [
+     "FD-husk-germ"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "equip 2",
+    "fixtures": [
+     "FD-husk-germ"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "Equipment",
+    "edict fodder"
+   ],
+   "pilot": "cast; the Germ is a spare body",
+   "fixtures": [
+    "U-cast-Flayer Husk"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Raise the Alarm": {
+  "oracle_hash": "b020c468829128b4",
+  "clauses": [
+   {
+    "text": "Create two 1/1 white Soldier creature tokens.",
+    "status": "HANDLED",
+    "where": "sim_wakanda.resolve: two 1/1 Soldier creature tokens",
+    "fixtures": [
+     "FD-raise-alarm",
+     "FD-edict-takes-fodder"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "edict fodder"
+   ],
+   "pilot": "cast when T'Challa is alone",
+   "fixtures": [
+    "FD-raise-alarm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Benevolent Bodyguard": {
+  "oracle_hash": "2ae24bc031d32e01",
+  "clauses": [
+   {
+    "text": "Sacrifice this creature: Target creature you control gains protection from the color of your choice until end of turn.",
+    "status": "HANDLED",
+    "where": "pod.shielded: sacrificed - the targeted creature gains protection from the removal's colour (not against colourless)",
+    "fixtures": [
+     "FD-bodyguard",
+     "FD-bodyguard-colourless"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "edict fodder"
+   ],
+   "pilot": "cast; held on the battlefield",
+   "fixtures": [
+    "U-cast-Benevolent Bodyguard"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Giver of Runes": {
   "oracle_hash": "88cd9c584af0f0aa",
   "clauses": [

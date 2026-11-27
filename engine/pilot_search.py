@@ -8,14 +8,16 @@ deck, m = sys.argv[1:3]; NS = sys.argv[3] if len(sys.argv) > 3 else '3000'; NF =
 KNOBS = {'sim_wakanda': [('GENJI=0', 'equipment tutors do NOT fetch Genji Glove first'), ('HASTE=1', 'a summoning-sick carrier gets a haste Equipment first'),
                          ('WIPEOPP=5', 'cast a creature wipe once the opponents have 5 creatures (default 8)'), ('WIPEOPP=12', 'wipe only at 12 opponent creatures'),
                          ('PIVOT=1', "after T'Challa has been answered twice, tutors fetch Kaldra Compleat"), ('SSTARGET=other', "Super State on a second body, not T'Challa"),
-                         ('WAIT=mana', "wait for T'Challa only if he can be recast now, else equip a backup body"), ('SPLITEQ=8', 'two carriers: spread Equipment past 8 power')]}
+                         ('WAIT=mana', "wait for T'Challa only if he can be recast now, else equip a backup body"), ('SPLITEQ=8', 'two carriers: spread Equipment past 8 power'),
+                         ('FODDER=1', "keep the last living-weapon Germ (don't move its Equipment) while it is T'Challa's only other creature")]}
 def robust(benv, n, base_only):
     env = dict(os.environ, BENV=benv)
     if base_only: env['_CHILD'] = '1'
     out = subprocess.run([sys.executable, os.path.join(HERE, 'robust.py'), deck, deck, m, n], env=env, capture_output=True, text=True, cwd=HERE).stdout.strip().split('\n')
     return out
 res = []
-for benv, why in KNOBS.get(m, []):
+ONLY = os.environ.get('ONLY')
+for benv, why in [k for k in KNOBS.get(m, []) if not ONLY or k[0] in ONLY.split('|')]:
     r = json.loads(robust(benv, NS, True)[-1]); res.append((r['gain'], benv, why, r))
     print('SCREEN %-16s gain %6.2f [%6.2f, %6.2f]  T8/pw default %s -> %s   (%s)' % (benv, r['gain'], r['lo'], r['hi'], r['A'], r['B'], why), flush=True)
 best = max(res) if res else None

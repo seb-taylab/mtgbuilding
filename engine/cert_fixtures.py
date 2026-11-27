@@ -656,7 +656,8 @@ def register_candidate_usage():
               'Sword of Fire and Ice', "Umezawa's Jitte", "Commander's Plate", 'Hulkbuster Armor', "Bilbo's Ring", 'Forge Anew', 'Armored Skyhunter',
               'Captain America, Liberator', 'Shuri, the Black Panther', 'Ironsoul Enforcer', 'Storm, Queen of Wakanda', 'Bast, Panther Goddess',
               'Sram, Senior Edificer', 'Ardenn, Intrepid Archaeologist', 'Mother of Runes', 'Giver of Runes', 'Kuldotha Forgemaster', "Shuri's Fabricator",
-              'Chrome Mox', 'Three Visits', 'Search for Glory', "Avacyn's Pilgrim", 'Ranger-Captain of Eos', 'Aetherflux Reservoir']:
+              'Chrome Mox', 'Three Visits', 'Search for Glory', "Avacyn's Pilgrim", 'Ranger-Captain of Eos', 'Aetherflux Reservoir',
+              'Flayer Husk', 'Benevolent Bodyguard']:
         REG['U-cast-' + n] = _usage_cast(n)
     REG['U-land-Exotic Orchard'] = _usage_land('Exotic Orchard')
     REG['U-cast-Summoner\'s Pact'] = _usage_cast("Summoner's Pact")

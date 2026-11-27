@@ -29,6 +29,7 @@ PIVOT = os.environ.get('PIVOT', '0') == '1'; PIVOT_TAX = int(os.environ.get('PIV
 SS_TARGET = os.environ.get('SSTARGET', 'carrier')   # carrier: Super State on T'Challa | other: on a second body
 SPLIT = int(os.environ.get('SPLITEQ', '0'))     # two-carrier pilot: T'Challa keeps Equipment until he has this much power and evasion, the rest goes on a second body (0 = off)
 SECOND = ('Shuri, the Black Panther', 'Storm, Queen of Wakanda', 'Bast, Panther Goddess', 'Captain America, Liberator', 'Armored Skyhunter', 'Ironsoul Enforcer', 'Cloud, Midgar Mercenary', 'Kutzil, Malamet Exemplar', 'Stonehewer Giant')
+FODDER = os.environ.get('FODDER', '0') == '1'   # pilot: never strip the last Germ while it is T'Challa's only other creature (51% of his removals are edicts with him alone)
 WAIT = os.environ.get('WAIT', 'old')     # old: wait for T'Challa until tax 4 / turn 9 | mana: wait only if he can be recast now, else equip a backup body
 def eqinfo(n):
     """power, per-thing scaling, keywords, equip cost, auto-attach - printed table first, parsed from the text otherwise."""
@@ -411,6 +412,10 @@ class Wakanda(Base):
         if c == 'Vanquish the Horde':                                  # destroy all creatures - ours too (indestructible survives)
             for q in [q for q in g.bf if g.is_cre_perm(q) and 'indestructible' not in q.tags]: g.leave(q)
             s.after_wipe(g); g.control_shot(c); g.gy.append(c); g.stats['vanquish'] += 1; return
+        m = re.search(r'^[Cc]reate (a|an|one|two|three|four|\d+) (\d+)/(\d+) ([a-z ]*?)([A-Z][a-z]+) creature tokens?\.$', g.text(c).strip())
+        if m and re.search(r'Instant|Sorcery', card(c)['type']):              # a creature-token spell (Raise the Alarm): bodies - edict fodder for T'Challa
+            n = core.NUM.get(m.group(1), None) or int(m.group(1)); g.make((int(m.group(2)), int(m.group(3)), (m.group(5),)), n)
+            g.stats['token_spell'] += 1; g.gy.append(c); return
         super().resolve(g, c)
     OWN_ETB = ('Stoneforge Mystic', 'Brightglass Gearhulk', 'Tezzeret, Cruel Captain')
     def generic_etb(s, g, p):
@@ -553,6 +558,8 @@ class Wakanda(Base):
             if movers and c > 0 and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf): movers.pop().tapped = True; s.attach(g, e, car); g.stats['equips'] += 1; continue
             if vendor and c > 1 and s.can(g, '{1}'): vendor = False; s.spend(g, '{1}'); s.attach(g, e, car); g.stats['equips'] += 1; continue
             if eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and c > 3: continue        # the Germ keeps swinging on its own
+            if FODDER and eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and sum(1 for q in g.bf if g.is_cre_perm(q) and q is not car) <= 1:
+                g.stats['fodder_kept'] += 1; continue                                           # pilot: the Germ is T'Challa's only edict fodder - keep it
             if s.can(g, s.gen(c)):
                 if g.on('Forge Anew') and getattr(g, 'anew_T', -1) != g.T: g.anew_T = g.T
                 s.spend(g, s.gen(c)); s.attach(g, e, car); g.stats['equips'] += 1

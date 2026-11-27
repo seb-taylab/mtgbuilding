@@ -146,3 +146,25 @@ def _():   # a 0-power blocker (Ornithopter) stops a Goblin but does not kill it
 def _():   # 2/2 Goblins (Goblin King): a 2/2 blocker and the Goblin kill each other
     g = PV(T=7); perm(g, 'Grizzly Bears'); k = krenko_swing(g, 1, ['Goblin King']); k.engines()
     return not g.on('Grizzly Bears') and k.tok == 0
+
+# ---- edict fodder (owner, 27 Nov: 51% of T'Challa's removals were edicts with him as our only creature) ----
+@fx('FD-raise-alarm')
+def _():   # Raise the Alarm: two 1/1 Soldier creature tokens
+    g = PV(T=5); M().resolve(g, 'Raise the Alarm'); return sum(1 for p in g.bf if p.token and g.is_cre_perm(p) and p.p == 1 and p.t == 1) == 2 and 'Raise the Alarm' in g.gy
+@fx('FD-edict-takes-fodder')
+def _():   # an edict with a Soldier token beside T'Challa takes the token, not T'Challa
+    g = PV(T=5); t = tchalla(g); M().resolve(g, 'Raise the Alarm'); g.pod.edict(1); return t in g.bf and g.stats['cmd_removed'] == 0
+@fx('FD-edict-alone')
+def _():   # control: T'Challa alone dies to the edict (and the removal is recorded as 'edict (alone)')
+    g = PV(T=5); t = tchalla(g); g.pod.edict(1); return t not in g.bf and g.stats['cmd_by:edict (alone)'] == 1
+@fx('FD-husk-germ')
+def _():   # Flayer Husk: living weapon - a 0/0 Germ enters with it attached (1/1)
+    g = PV(T=5); g.enter('Flayer Husk', sick=False); ge = [p for p in g.bf if p.name == 'Germ']
+    return len(ge) == 1 and g.att.get(id(next(p for p in g.bf if p.name == 'Flayer Husk'))) is ge[0] and M().power(g, ge[0]) == 1
+@fx('FD-bodyguard')
+def _():   # Benevolent Bodyguard: sacrificed, T'Challa gains protection from the removal's colour - the removal fizzles, Bodyguard is gone
+    g = PV(T=5); t = tchalla(g); perm(g, 'Benevolent Bodyguard'); ok = g.pod.shielded(t, {'B'})
+    return ok and not g.on('Benevolent Bodyguard') and g.stats['bodyguard_saved'] == 1
+@fx('FD-bodyguard-colourless')
+def _():   # protection from a colour does nothing against colourless removal: Bodyguard stays
+    g = PV(T=5); t = tchalla(g); perm(g, 'Benevolent Bodyguard'); return not g.pod.shielded(t, set()) and g.on('Benevolent Bodyguard')
