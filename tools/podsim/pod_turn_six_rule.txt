@@ -1,0 +1,6 @@
+Name:Pod Turn Six Rule
+ManaCost:no cost
+Types:Conspiracy
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | Layer$ CantHappen | CheckSVar$ Turns | SVarCompare$ LT24 | Description$ House rule: you can't lose the game until every player has started their sixth turn (24 turns in a 4-player game).
+SVar:Turns:Count$TotalTurns
+Oracle:House rule: you can't lose the game until every player has started their sixth turn.
