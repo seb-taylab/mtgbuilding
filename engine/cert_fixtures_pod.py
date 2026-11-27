@@ -52,3 +52,12 @@ def _():   # YCARDS=0 restores the old model (one card a turn): nothing above fi
         g = PV(T=5); y = Y(g); y.bf['Archmage Emeritus'] = 1; y.trigger('Swords to Plowshares'); y.spell('Risky Shortcut'); y.end_draw([9, 0, 0, 0])
         return len(y.hand) == 0
     finally: threats.YCARDS = old
+@fx('DMG-scale-pressure')
+def _():   # gate situation 15: DMGUS scales the pod's damage at us; fractions carry over (2.5 x two hits of 1 = 2 + 3 = 5)
+    import threats; old = threats.DMGUS; threats.DMGUS = 2.5
+    try:
+        g = PV(T=9); o = g.pod.opp[0]; my = g.mylife; o.hit_us(1); a = g.mylife == my - 2; o.hit_us(1); return a and g.mylife == my - 5
+    finally: threats.DMGUS = old
+@fx('DMG-scale-off')
+def _():   # default: unchanged
+    g = PV(T=9); my = g.mylife; g.pod.opp[0].hit_us(3); return g.mylife == my - 3

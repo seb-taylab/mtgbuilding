@@ -1,0 +1,9 @@
+1
+base                                   gain   1.78 [  0.90,  2.66]  A T8/pw [21.8, 53.2]  B T8/pw [22.4, 55.4]
+pod hits us 2.5x harder (Forge pressure) gain   2.22 [  1.38,  3.06]  A T8/pw [15.0, 26.7]  B T8/pw [16.1, 29.0]
+ROBUST ../decks/wakanda_v15 -> ../decks/wakanda_v16 
+base                                   gain   1.02 [  0.49,  1.55]  A T8/pw [80.4, 90.0]  B T8/pw [81.3, 90.3]
+pod hits us 2.5x harder (Forge pressure) gain   1.21 [  0.58,  1.84]  A T8/pw [77.1, 82.3]  B T8/pw [78.0, 82.8]
+ROBUST ../decks/winota_v12 -> ../decks/winota_v13 
+
+[exited with code 0]

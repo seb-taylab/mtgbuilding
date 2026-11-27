@@ -22,6 +22,7 @@ import os, re, random, collections
 from core import card, FLOOR, POLICY
 
 POD2 = os.environ.get('POD2', '1') == '1'
+DMGUS = float(os.environ.get('DMGUS', '1'))        # (27 Nov) the pod's damage / life loss at us, scaled: 2.5 = the pressure Forge's AIs put on us (gate situation 15)
 YCARDS = os.environ.get('YCARDS', '1') == '1'      # 1 (27 Nov): Y'shtola's real card flow - end-step draw, magecraft, Alphinaud, auras, Black Market, her draw spells, Wizard tokens
 XDMG = os.environ.get('XDMG', '1') == '1'          # 1: opponents' damage also hits the other opponents (they fight each other too)
 SHIFT = float(os.environ.get('DSHIFT', '0'))       # world: the pod develops one turn faster (-1) / slower (+1)
@@ -124,6 +125,8 @@ class Opp:
         if n <= 0: return
         if not each and getattr(g, 'ring_safe', None) == g.T:          # The One Ring: protection from everything until our next turn - damage to us is prevented (each-opponent life loss is not damage)
             g.stats['ring_prevented'] += n; return
+        if DMGUS != 1:                                                    # scaled pressure: fractions carried, so 2.5 x (1, 1) = 2 + 3
+            x = n * DMGUS + getattr(g, 'dmg_frac', 0.0); n = int(x); g.dmg_frac = x - n
         if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)): n = min(n, max(0, g.mylife - 1))
         g.mylife -= n; g.stats['opp_dmg_' + 'KSY'[s.k]] += n
     def hit_others(s, n):

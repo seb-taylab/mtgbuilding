@@ -3,7 +3,7 @@
 2. Drawbacks the sim does not charge (core.gift) - each must be read and listed in OKFLAG="Card|Card" before adoption.
 3. Answer count old vs new (removal, counters, removal bodies, locks) - fewer is allowed, but it is shown.
 4. Legality, Game Changers and Spellbook combos (tools/check_all.py --combos).
-5. The 14-situation test (robust.py).
+5. The 15-situation test (robust.py).
 Verdict: ADOPT only if 4 passes, 5 is ROBUST and every flag is read; otherwise REVIEW or REJECT with the reason."""
 import sys, os, re, json, subprocess, collections
 import core
@@ -25,7 +25,7 @@ def answer(n):
     except Exception: lock = False
     return bool(core.Game.REMOVAL.search(t)) or lock or bool(re.search(r'counter target', t, re.I))
 na, nb = sum(map(answer, A)), sum(map(answer, B))
-print(f'ANSWERS (removal, counters, locks): {na} -> {nb}' + ('   (fewer: the 14-situation test has to carry it)' if nb < na else ''))
+print(f'ANSWERS (removal, counters, locks): {na} -> {nb}' + ('   (fewer: the 15-situation test has to carry it)' if nb < na else ''))
 import importlib
 st = importlib.import_module(m).run(B, C, 1500, 5, 'mix')[1]           # does each new tutor find something? (Pattern Matcher, Call the Gatewatch)
 dead = []
@@ -34,7 +34,7 @@ for n in dict.fromkeys(adds):
     if hit + miss: print(f'TUTOR {n}: finds a card {100 * hit / (hit + miss):.0f}% of casts'); dead += [n] if hit < miss else []
 r = subprocess.run([sys.executable, os.path.join(HERE, '..', 'tools', 'check_all.py'), new, '--combos'], capture_output=True, text=True).stdout
 legal = '"verdict": "PASS"' in r; print('LEGALITY / GC / COMBOS:', 'PASS' if legal else 'FAIL\n' + r[-1500:])
-rob = subprocess.run([sys.executable, os.path.join(HERE, 'robust.py'), old, new, m, N], capture_output=True, text=True, cwd=HERE).stdout
+rob = subprocess.run([sys.executable, os.path.join(HERE, 'robust.py'), old, new, m, N], capture_output=True, text=True, cwd=HERE, env={k: v for k, v in os.environ.items() if k != 'WORLDS'}).stdout   # the gate always runs every situation
 print(rob.rstrip()); robust = rob.strip().split('\n')[-1].startswith('ROBUST')
 unread = [n for n, _ in flags if n not in ok]
 v = 'REJECT: ' + ('fails legality/combo check' if not legal else 'gain not above zero in every situation') if not (legal and robust) else \

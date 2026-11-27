@@ -39,12 +39,14 @@ if os.environ.get('POD') == '1' and os.environ.get('POD2', '1') == '1':
          ('opponents never hit each other', {'XDMG': '0'}), ('removed pieces come back fast', {'IVAL': '0.2'}),
          ('fast pod (they develop a turn sooner)', {'DSHIFT': '-1'}), ('slow pod (a turn later)', {'DSHIFT': '1'}),
          ('table always focuses us', {'MODE': 'arch'}), ('table ignores us', {'MODE': 'pod'}),
-         ('our answers fire freely', {'ANSTHR': '2'})]
+         ('our answers fire freely', {'ANSTHR': '2'}),
+         ('pod hits us 2.5x harder (Forge pressure)', {'DMGUS': '2.5'})]     # owner, 27 Nov: a change must also hold if Forge is right about the pressure
 from concurrent.futures import ThreadPoolExecutor
 def one(item):
     name, env = item
     return name, json.loads(subprocess.run([sys.executable, __file__, a, b, m, N], env=dict(os.environ, _CHILD='1', **env), capture_output=True, text=True).stdout.strip().split('\n')[-1])
 ok = True
+if os.environ.get('WORLDS'): W = [w for w in W if any(x in w[0] for x in os.environ['WORLDS'].split('|'))]   # a subset, for checks (the gate always runs all)
 with ThreadPoolExecutor(int(os.environ.get('JOBS', os.cpu_count() or 2))) as ex:    # the worlds run in parallel, printed in order
     for name, r in ex.map(one, W):
         ok &= r['lo'] > 0; print(f"{name:38s} gain {r['gain']:6.2f} [{r['lo']:6.2f},{r['hi']:6.2f}]  A T8/pw {r['A']}  B T8/pw {r['B']}", flush=True)
