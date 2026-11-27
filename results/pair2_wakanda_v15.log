@@ -1,0 +1,58 @@
+weakest slots: ['Vibranium Strike Gauntlets', "Bilbo's Ring", 'Birds of Paradise']
+SCREEN Flayer Husk                        best cut Birds of Paradise            [0.6, -1.18, 2.38]
+SCREEN Raise the Alarm                    best cut Bilbo's Ring                 [0.4, -0.64, 1.44]
+SCREEN Benevolent Bodyguard               best cut Bilbo's Ring                 [1.1, -0.18, 2.38]
+SCREEN W'Kabi, Shield of the Nation       best cut Birds of Paradise            [1.6, -0.28, 3.48]
+SCREEN Colossus Hammer                    best cut Birds of Paradise            [1.0, -1.59, 3.59]
+SCREEN Sword of Fire and Ice              best cut Bilbo's Ring                 [0.4, -0.71, 1.51]
+SCREEN Sword of Feast and Famine          best cut Bilbo's Ring                 [1.3, 0.05, 2.55]
+SCREEN Giver of Runes                     best cut Birds of Paradise            [1.0, -0.59, 2.59]
+SCREEN Mother of Runes                    best cut Bilbo's Ring                 [0.1, -1.13, 1.33]
+SCREEN Clever Concealment                 best cut Bilbo's Ring                 [0.6, -0.61, 1.81]
+SCREEN Kaldra Compleat                    best cut Bilbo's Ring                 [1.1, -1.13, 3.33]
+SCREEN Batterskull                        best cut Birds of Paradise            [1.0, -1.04, 3.04]
+SCREEN Sword of War and Peace             best cut Bilbo's Ring                 [1.5, 0.16, 2.84]
+SCREEN Brightglass Gearhulk               best cut Bilbo's Ring                 [1.3, -0.25, 2.85]
+SCREEN Hulkbuster Armor                   best cut Bilbo's Ring                 [0.9, -0.7, 2.5]
+FULL   W'Kabi, Shield of the Nation       Birds of Paradise            [1.0, -0.07, 2.07]
+FULL   Sword of War and Peace             Bilbo's Ring                 [0.43, -0.37, 1.24]
+FULL   Sword of Feast and Famine          Bilbo's Ring                 [1.3, 0.4, 2.2]
+FULL   Brightglass Gearhulk               Bilbo's Ring                 [1.3, 0.29, 2.31]
+FULL   Benevolent Bodyguard               Bilbo's Ring                 [0.8, -0.15, 1.75]
+FULL   Kaldra Compleat                    Bilbo's Ring                 [-0.2, -1.41, 1.01]
+FULL   Colossus Hammer                    Birds of Paradise            [-0.1, -1.5, 1.3]
+FULL   Giver of Runes                     Birds of Paradise            [0.37, -0.55, 1.28]
+PAIR Sword of Feast and Famine + Brightglass Gearhulk           gain [1.87, 0.47, 3.26]  synergy [-0.3, -0.74, 0.14]
+PAIR Sword of Feast and Famine + W'Kabi, Shield of the Nation   gain [1.93, 0.58, 3.29]  synergy [-0.37, -0.75, 0.02]
+PAIR Sword of Feast and Famine + Benevolent Bodyguard           gain [0.63, -0.6, 1.86]  synergy [-0.53, -0.99, -0.07]
+PAIR Sword of Feast and Famine + Sword of War and Peace         gain [0.73, -0.61, 2.08]  synergy [-0.3, -0.76, 0.16]
+PAIR Sword of Feast and Famine + Giver of Runes                 gain [1.17, -0.05, 2.38]  synergy [-0.5, -1.0, 0.0]
+PAIR Brightglass Gearhulk + W'Kabi, Shield of the Nation        gain [2.37, 0.94, 3.79]  synergy [0.07, -0.5, 0.63]
+PAIR Brightglass Gearhulk + Benevolent Bodyguard                gain [1.13, -0.23, 2.5]  synergy [-0.03, -0.5, 0.43]
+PAIR Brightglass Gearhulk + Sword of War and Peace              gain [1.23, -0.19, 2.65]  synergy [0.2, -0.31, 0.71]
+PAIR Brightglass Gearhulk + Giver of Runes                      gain [1.6, 0.26, 2.94]  synergy [-0.07, -0.65, 0.52]
+PAIR W'Kabi, Shield of the Nation + Benevolent Bodyguard        gain [1.73, 0.32, 3.15]  synergy [-0.07, -0.48, 0.35]
+PAIR W'Kabi, Shield of the Nation + Sword of War and Peace      gain [1.23, -0.06, 2.53]  synergy [-0.2, -0.57, 0.17]
+PAIR W'Kabi, Shield of the Nation + Giver of Runes              gain [1.3, -0.07, 2.67]  synergy [-0.33, -0.75, 0.08]
+PAIR Benevolent Bodyguard + Sword of War and Peace              gain [0.53, -0.86, 1.93]  synergy [0.0, -0.45, 0.45]
+PAIR Benevolent Bodyguard + Giver of Runes                      gain [1.03, -0.27, 2.34]  synergy [-0.13, -0.6, 0.33]
+PAIR Sword of War and Peace + Giver of Runes                    gain [0.3, -0.83, 1.43]  synergy [-0.5, -0.92, -0.08]
+TRIPLE Brightglass Gearhulk + Sword of Feast and Famine + W'Kabi, Shield of the Nation gain [1.33, -0.51, 3.18] (pair 2.37)
+TRIPLE Benevolent Bodyguard + Brightglass Gearhulk + W'Kabi, Shield of the Nation gain [0.6, -1.18, 2.38] (pair 2.37)
+TRIPLE Brightglass Gearhulk + Sword of War and Peace + W'Kabi, Shield of the Nation gain [1.0, -0.76, 2.76] (pair 2.37)
+TRIPLE Brightglass Gearhulk + Giver of Runes + W'Kabi, Shield of the Nation gain [1.2, -0.56, 2.96] (pair 2.37)
+TRIPLE Benevolent Bodyguard + Sword of Feast and Famine + W'Kabi, Shield of the Nation gain [-0.27, -2.0, 1.46] (pair 1.93)
+TRIPLE Sword of Feast and Famine + Sword of War and Peace + W'Kabi, Shield of the Nation gain [0.23, -1.48, 1.95] (pair 1.93)
+TRIPLE Giver of Runes + Sword of Feast and Famine + W'Kabi, Shield of the Nation gain [0.37, -1.34, 2.07] (pair 1.93)
+TRIPLE Benevolent Bodyguard + Brightglass Gearhulk + Sword of Feast and Famine gain [0.03, -1.74, 1.81] (pair 1.87)
+TRIPLE Brightglass Gearhulk + Sword of Feast and Famine + Sword of War and Peace gain [0.23, -1.5, 1.97] (pair 1.87)
+TRIPLE Brightglass Gearhulk + Giver of Runes + Sword of Feast and Famine    gain [0.8, -0.97, 2.57] (pair 1.87)
+CONFIRM Brightglass Gearhulk + W'Kabi, Shield of the Nation                  fresh [1.38, 0.41, 2.35]
+CONFIRM Sword of Feast and Famine + W'Kabi, Shield of the Nation             fresh [0.6, -0.32, 1.52]
+CONFIRM Sword of Feast and Famine + Brightglass Gearhulk                     fresh [1.13, 0.19, 2.08]
+CONFIRM W'Kabi, Shield of the Nation + Benevolent Bodyguard                  fresh [0.3, -0.66, 1.26]
+CONFIRM Brightglass Gearhulk + Giver of Runes                                fresh [1.43, 0.52, 2.35]
+CONFIRM Brightglass Gearhulk + W'Kabi, Shield of the Nation + Sword of Feast and Famine fresh [2.43, 1.19, 3.67]
+CONFIRM Sword of Feast and Famine                                            fresh [0.33, -0.27, 0.94]
+BEST Brightglass Gearhulk + W'Kabi, Shield of the Nation + Sword of Feast and Famine - cuts ["Bilbo's Ring", 'Birds of Paradise', 'Vibranium Strike Gauntlets'] fresh gain [2.43, 1.19, 3.67] | written to ../decks/wakanda_v15_pair2
+EXIT 0

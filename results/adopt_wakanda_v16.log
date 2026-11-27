@@ -1,0 +1,24 @@
+CUT: ['Birds of Paradise', "Bilbo's Ring", 'Vibranium Strike Gauntlets']
+ADD: ["W'Kabi, Shield of the Nation", 'Brightglass Gearhulk', 'Sword of Feast and Famine']
+  W'Kabi, Shield of the Nation | {1}{G} | Legendary Creature — Human Warrior Hero | Vigilance / Whenever you attack with your commander, if you control an artifact with mana value 4 or greater, create a 4/4 green Rhino creature token with trample.
+  Brightglass Gearhulk | {G}{G}{W}{W} | Artifact Creature — Construct | First strike, trample / When this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.
+  Sword of Feast and Famine | {3} | Artifact — Equipment | Equipped creature gets +2/+2 and has protection from black and from green. / Whenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control. / Equip {2}
+ANSWERS (removal, counters, locks): 1 -> 1
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   1.54 [  0.67,  2.41]  A T8/pw [22.1, 56.2]  B T8/pw [22.8, 58.0]
+Krenko answered early less often       gain   1.92 [  1.03,  2.80]  A T8/pw [21.5, 53.8]  B T8/pw [22.5, 55.7]
+Krenko never answered early            gain   1.71 [  0.83,  2.58]  A T8/pw [21.4, 51.9]  B T8/pw [22.1, 53.8]
+Sephiroth answered from turn 6         gain   1.57 [  0.71,  2.44]  A T8/pw [22.3, 57.0]  B T8/pw [23.0, 58.7]
+open politics (all answer all)         gain   1.81 [  0.93,  2.69]  A T8/pw [23.4, 57.0]  B T8/pw [24.1, 59.2]
+attacks come at us more                gain   1.97 [  1.07,  2.86]  A T8/pw [20.4, 48.5]  B T8/pw [21.0, 51.1]
+attacks come at us less                gain   1.28 [  0.42,  2.15]  A T8/pw [24.0, 64.0]  B T8/pw [24.7, 65.2]
+opponents never hit each other         gain   1.55 [  0.69,  2.41]  A T8/pw [20.5, 50.2]  B T8/pw [20.9, 52.5]
+removed pieces come back fast          gain   1.62 [  0.75,  2.50]  A T8/pw [22.1, 55.8]  B T8/pw [22.8, 57.7]
+fast pod (they develop a turn sooner)  gain   2.49 [  1.60,  3.38]  A T8/pw [19.6, 42.2]  B T8/pw [20.6, 45.0]
+slow pod (a turn later)                gain   1.52 [  0.65,  2.39]  A T8/pw [22.8, 60.3]  B T8/pw [23.7, 61.6]
+table always focuses us                gain   2.24 [  1.37,  3.11]  A T8/pw [16.7, 41.0]  B T8/pw [17.5, 43.9]
+table ignores us                       gain   2.37 [  1.41,  3.32]  A T8/pw [28.2, 71.0]  B T8/pw [29.3, 73.5]
+our answers fire freely                gain   1.69 [  0.81,  2.57]  A T8/pw [23.1, 58.1]  B T8/pw [23.9, 59.9]
+ROBUST ../decks/wakanda_v15 -> ../decks/wakanda_v16
+VERDICT: ADOPT ../decks/wakanda_v15 -> ../decks/wakanda_v16
+EXIT 0
