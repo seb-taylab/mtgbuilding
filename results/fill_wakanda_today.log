@@ -1,0 +1,15 @@
+missing on hand: 24 (23 spells -> empty slots, 1 lands -> basics): Adaptive Omnitool, Super State, Federation Resupply, Loran's Escape, Rocket-Powered Goblin Glider, Three Dreams, Swordsman's Steel, Caravan Vigil, Invisible Force Field, Reverent Mantra, Stonehewer Giant, Tyvar's Stand, Selesnya Signet, Machinist's Arsenal, Reprieve, Hero's Heirloom, Rogue's Passage, Cosmic Cube, Cloud, Midgar Mercenary, Flare of Fortitude, All That Glitters, Idyllic Tutor, Sword of Light and Shadow, Kutzil, Malamet Exemplar
+  try Storm, Queen of Wakanda            screen (1.38, -0.15, 2.9)  vs a Forest on fresh shuffles (-0.2, -1.1, 0.7)
+  try Shuri, the Black Panther           screen (1.12, -0.66, 2.91)  vs a Forest on fresh shuffles (0.13, -0.76, 1.02)
+ADD Shuri, the Black Panther (22 empty left)
+  try Storm, Queen of Wakanda            screen (1.38, 0.31, 2.44)  vs a Forest on fresh shuffles (0.13, -0.72, 0.99)
+ADD Storm, Queen of Wakanda (21 empty left)
+  try Commander's Plate                  screen (1.88, -0.06, 3.81)  vs a Forest on fresh shuffles (-0.07, -0.93, 0.8)
+  try Vibranium Strike Gauntlets         screen (1.25, -1.32, 3.82)  vs a Forest on fresh shuffles (1.1, -0.33, 2.53)
+ADD Vibranium Strike Gauntlets (20 empty left)
+  try Kaldra Compleat                    screen (3.25, 0.49, 6.01)  vs a Forest on fresh shuffles (-0.47, -1.77, 0.84)
+  try Kuldotha Forgemaster               screen (2.88, 1.04, 4.71)  vs a Forest on fresh shuffles (-0.63, -1.66, 0.39)
+  try Commander's Plate                  screen (1.75, -0.24, 3.74)  vs a Forest on fresh shuffles (-0.9, -1.85, 0.05)
+no card beats a basic land now: the 20 remaining slots become basics
+WROTE wakanda_today added: ['Shuri, the Black Panther', 'Storm, Queen of Wakanda', 'Vibranium Strike Gauntlets']
+EXIT 0
