@@ -31,3 +31,13 @@ two numbers it checks.
    So Forge cannot settle how fast Winota really kills: no Forge pilot plays her the way the model (or the owner) does.
    (Bug found and fixed: the two pilots' logs shared a file name, so the Default logs of this test were overwritten.)
    What Forge DOES show regardless of our pilot: the pod's pressure on us (point 2) - that is the opponents' play, not ours.
+
+5. Y'shtola card flow added to the pod model (threats.Yshtola, YCARDS=1 default; 10 Y-* fixtures, 744/744 pass):
+   end-step draw, Archmage Emeritus, Alphinaud, Baleful Strix / Tataru, Black Market Connections, Curiosity / Ophidian Eye / Helm,
+   Risky Shortcut, Circle of Power, Transpose, Frantic Search, Syphon Mind (we discard), Wizard tokens. She now draws ~5.2 extra
+   cards a game. Effect on our numbers is small (wakanda_v16: pod win 57 -> 56%, killed 39 -> 40%): she was mana-bound, not card-bound.
+   What still differs (tools/pod_vs_forge.py), life we lost before our turn 7, Forge vs model:
+      Krenko 9.1 vs 4.8   Sephiroth 7.2 vs 4.5   Y'shtola 7.3 vs 3.0
+   Krenko: expected (the real table handicaps him early; Forge has no politics). The rest is mostly politics too: Forge's AIs fire
+   removal at each other's boards freely (each Y'shtola spell pings everyone), the model's pod holds answers for us.
+   Not a model bug to fix blind - real games decide how open the owner's table is.

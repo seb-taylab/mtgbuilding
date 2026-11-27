@@ -291,11 +291,15 @@ class Pod:
     def their_turns(s):
         """After our turn: each opponent draws, engines work, and at most one sorcery-speed answer each."""
         g = s.g; s.cast_n = [0, 0, 0]; s.noncre_n = [0, 0, 0]
+        if s.opp: s.opp[Y].end_draw(list(g.lost_turn))                   # Y'shtola at our end step: did an opponent lose 4+ on our turn?
         for k in range(3):
             if s.opp:
                 if g.life[k] <= 0: s.opp[k].dead = True; continue
                 if hasattr(g.mod, 'opp_turn'): g.mod.opp_turn(g, k)       # their untap step / upkeep: Unwinding Clock, our instant-speed blinks
+                s.cur_k = k; before = list(g.life) + [g.mylife]
                 s.opp[k].step()
+                s.opp[Y].end_draw([b - a for b, a in zip(before, list(g.life) + [g.mylife])])   # ... and at the end of each of their turns
+                s.cur_k = -1
                 if g.mylife <= 0: return
             s.draw(k)
             if s.opp and k == Y and s.opp[Y].on('Emet-Selch of the Third Seat') and not g.on('Soulless Jailer') and not g.on('Drannith Magistrate') and getattr(s, 'emet_T', -1) != g.T:

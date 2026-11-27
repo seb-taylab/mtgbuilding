@@ -22,6 +22,7 @@ import os, re, random, collections
 from core import card, FLOOR, POLICY
 
 POD2 = os.environ.get('POD2', '1') == '1'
+YCARDS = os.environ.get('YCARDS', '1') == '1'      # 1 (27 Nov): Y'shtola's real card flow - end-step draw, magecraft, Alphinaud, auras, Black Market, her draw spells, Wizard tokens
 XDMG = os.environ.get('XDMG', '1') == '1'          # 1: opponents' damage also hits the other opponents (they fight each other too)
 SHIFT = float(os.environ.get('DSHIFT', '0'))       # world: the pod develops one turn faster (-1) / slower (+1)
 ANSW = float(os.environ.get('IVAL', '0.4')) / 0.4  # world: answers worth less / more - chance a removed piece is NOT replaced right away (1 = never replaced)
@@ -421,13 +422,48 @@ class Yshtola(Opp):
            'Emet-Selch of the Third Seat': 3, 'Alisaie Leveilleur': 2, 'Alphinaud Leveilleur': 2, 'Delney, Streetwise Lookout': 2, 'Kambal, Consul of Allocation': 2}
     def cmd_score(s): return 7.0
     def big(s, c): return 'Creature' not in card(c)['type'] and card(c)['mv'] >= 3 and not is_land(c)
+    # Card flow (27 Nov, Forge calibration: the model's Y'shtola drew exactly one card a turn and cast ~60% of the spells she casts in
+    # Forge with her real list; her damage triggers before our turn 7 were 0.53 a game against Forge's 1.65). YCARDS=0 turns it off.
+    def lose(s, n): s.g.life[s.k] -= n                                   # her own life payments (gain() ignores negatives)
+    def ydraw(s, n, why):
+        if not YCARDS or n <= 0: return
+        s.draw(n); s.g.stats['y_draw_' + why] += n
     def trigger(s, c):
+        """Every spell she casts (her turn, or an answer from pod.py): Y'shtola's ping, magecraft, Alphinaud, Wizard tokens."""
+        ty = card(c)['type']
         if s.cmd_on and s.big(c): s.each(2); s.gain(2); s.g.stats['yshtola_trig'] += 1
+        if not YCARDS: return
+        if 'Creature' not in ty and getattr(s, 'wiz', 0): s.each(s.wiz); s.g.stats['y_wizard_dmg'] += s.wiz   # Wizard tokens: 1 to each opponent per noncreature spell
+        if ('Instant' in ty or 'Sorcery' in ty) and s.on('Archmage Emeritus'): s.ydraw(s.bf['Archmage Emeritus'], 'archmage')
+        s.ncast = (s.ncast + 1) if getattr(s, 'ncast_T', None) == (s.g.T, s.pod_turn()) else 1; s.ncast_T = (s.g.T, s.pod_turn())
+        if s.ncast == 2 and s.on('Alphinaud Leveilleur'): s.ydraw(1, 'alphinaud')
+    def pod_turn(s): return getattr(s.pod, 'cur_k', -1)
     def resolve(s, c):
         s.trigger(c); super().resolve(c)
+        if YCARDS and c in ('Baleful Strix', 'Tataru Taru'): s.ydraw(1, 'etb')
     def spell(s, c):
         if c == 'Exsanguinate': x = max(0, s.mana() - 2); s.each(x); s.gain(3 * x)
+        if not YCARDS: return
+        if c == 'Risky Shortcut': s.ydraw(2, 'spell'); s.each(2); s.lose(2)
+        if c == 'Circle of Power': s.ydraw(2, 'spell'); s.lose(2); s.wiz = getattr(s, 'wiz', 0) + 1
+        if c == 'Transpose': s.ydraw(1, 'spell'); s.discard_worst(); s.lose(1); s.wiz = getattr(s, 'wiz', 0) + 1
+        if c == 'Frantic Search': s.ydraw(2, 'spell'); s.discard_worst(); s.discard_worst()
+        if c == 'Syphon Mind':                                           # each other player discards: we lose a card (a land first), she draws for each
+            g = s.g; n = 1 + sum(1 for j in range(3) if j != s.k and g.life[j] > 0)
+            if g.hand:
+                x = next((h for h in g.hand if g.is_land(h)), g.hand[-1]); g.hand.remove(x); g.gy.append(x); g.stats['y_syphon_discard'] += 1
+            s.ydraw(n, 'spell')
+    def discard_worst(s):
+        """Discard: the extra land if she has 2+ in hand, else the cheapest spell."""
+        if not s.hand: return
+        ls = [c for c in s.hand if is_land(c)]
+        x = ls[0] if len(ls) >= 2 else min(s.hand, key=lambda c: (c == '_answer', card(c)['mv'] if c != '_answer' else 99))
+        s.hand.remove(x)
+    def end_draw(s, lost):
+        """'At the beginning of each end step, if a player lost 4 or more life this turn, you draw a card.' lost: life lost per player this turn."""
+        if YCARDS and s.cmd_on and not s.dead and max(lost, default=0) >= 4: s.ydraw(1, 'end_step')
     def develop(s):
+        if YCARDS and s.on('Black Market Connections') and s.g.life[s.k] > 12: s.ydraw(s.bf['Black Market Connections'], 'bmc'); s.lose(2)   # Buy Information (its Treasure mode is the ROCK value)
         cast = super().develop()
         if s.on("Bolas's Citadel") and s.lib and s.g.life[s.k] > 15:
             c = s.lib[0]
@@ -440,8 +476,10 @@ class Yshtola(Opp):
             if s.atk_us():
                 n = sum(q for c, q in s.bf.items() if q > 0 and is_cre(c)) + (1 if s.cmd_on else 0)
                 nf = sum(q for c, q in s.bf.items() if q > 0 and is_cre(c) and 'Flying' in (card(c).get('kw') or []))
-                s.swing_us(max(1, n), atk, min(nf, n))
-            else: s.hit_others_one(atk)
+                got = s.swing_us(max(1, n), atk, min(nf, n))
+            else: s.hit_others_one(atk); got = atk
+            if YCARDS and got:                                           # Curiosity / Ophidian Eye / Helm of the Ghastlord: the enchanted creature connected
+                s.ydraw(sum(s.bf[a] for a in ('Curiosity', 'Ophidian Eye', 'Helm of the Ghastlord')), 'aura')
 
 ENGINES = [Krenko, Sephiroth, Yshtola]
 
