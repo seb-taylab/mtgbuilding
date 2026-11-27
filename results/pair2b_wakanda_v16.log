@@ -1,0 +1,51 @@
+weakest slots: ["Hero's Heirloom", 'Sword of Feast and Famine', "Conqueror's Flail"]
+SCREEN Adeline, Resplendent Cathar        best cut Sword of Feast and Famine    [2.0, 0.17, 3.83]
+SCREEN Hero of Bladehold                  best cut Sword of Feast and Famine    [1.2, -0.62, 3.02]
+SCREEN Leonin Warleader                   best cut Sword of Feast and Famine    [1.3, -0.53, 3.13]
+SCREEN Accorder Paladin                   best cut Sword of Feast and Famine    [0.0, -1.44, 1.44]
+SCREEN Loxodon Partisan                   best cut Sword of Feast and Famine    [0.7, -0.86, 2.26]
+SCREEN Snow Villiers                      best cut Sword of Feast and Famine    [0.7, -1.02, 2.42]
+SCREEN Moonsilver Spear                   best cut Sword of Feast and Famine    [0.0, -1.44, 1.44]
+SCREEN Benevolent Bodyguard               best cut Conqueror's Flail            [0.6, -1.04, 2.24]
+SCREEN Raise the Alarm                    best cut Sword of Feast and Famine    [0.5, -1.11, 2.11]
+SCREEN Flayer Husk                        best cut Sword of Feast and Famine    [0.2, -1.39, 1.79]
+SCREEN Giver of Runes                     best cut Sword of Feast and Famine    [1.1, -0.66, 2.86]
+SCREEN Sword of War and Peace             best cut Conqueror's Flail            [0.5, -0.66, 1.66]
+FULL   Adeline, Resplendent Cathar        Sword of Feast and Famine    [0.27, -0.75, 1.29]
+FULL   Leonin Warleader                   Sword of Feast and Famine    [-0.57, -1.57, 0.44]
+FULL   Hero of Bladehold                  Sword of Feast and Famine    [-0.47, -1.5, 0.57]
+FULL   Giver of Runes                     Sword of Feast and Famine    [-0.1, -1.13, 0.93]
+FULL   Loxodon Partisan                   Sword of Feast and Famine    [-1.13, -2.19, -0.08]
+FULL   Snow Villiers                      Sword of Feast and Famine    [-0.4, -1.34, 0.54]
+PAIR Adeline, Resplendent Cathar + Giver of Runes               gain [0.4, -0.92, 1.72]  synergy [-0.33, -0.95, 0.28]
+PAIR Adeline, Resplendent Cathar + Snow Villiers                gain [0.4, -0.92, 1.72]  synergy [-0.1, -0.76, 0.56]
+PAIR Adeline, Resplendent Cathar + Hero of Bladehold            gain [0.57, -0.74, 1.87]  synergy [-0.3, -0.84, 0.24]
+PAIR Adeline, Resplendent Cathar + Leonin Warleader             gain [0.5, -0.79, 1.79]  synergy [-0.33, -0.88, 0.21]
+PAIR Adeline, Resplendent Cathar + Loxodon Partisan             gain [-0.17, -1.51, 1.18]  synergy [0.0, -0.59, 0.59]
+PAIR Giver of Runes + Snow Villiers                             gain [-0.13, -1.46, 1.2]  synergy [-0.27, -0.76, 0.23]
+PAIR Giver of Runes + Hero of Bladehold                         gain [0.27, -1.05, 1.58]  synergy [-0.23, -0.7, 0.23]
+PAIR Giver of Runes + Leonin Warleader                          gain [0.17, -1.14, 1.48]  synergy [-0.3, -0.78, 0.18]
+PAIR Giver of Runes + Loxodon Partisan                          gain [-0.63, -2.02, 0.75]  synergy [-0.1, -0.62, 0.42]
+PAIR Snow Villiers + Hero of Bladehold                          gain [0.13, -1.14, 1.41]  synergy [-0.07, -0.49, 0.36]
+PAIR Snow Villiers + Leonin Warleader                           gain [0.07, -1.19, 1.32]  synergy [-0.1, -0.54, 0.34]
+PAIR Snow Villiers + Loxodon Partisan                           gain [-0.83, -2.16, 0.49]  synergy [0.0, -0.45, 0.45]
+PAIR Hero of Bladehold + Leonin Warleader                       gain [-0.2, -1.54, 1.14]  synergy [-0.3, -0.64, 0.04]
+PAIR Hero of Bladehold + Loxodon Partisan                       gain [-0.9, -2.3, 0.5]  synergy [0.0, -0.42, 0.42]
+PAIR Leonin Warleader + Loxodon Partisan                        gain [-0.97, -2.34, 0.41]  synergy [0.03, -0.36, 0.43]
+TRIPLE Adeline, Resplendent Cathar + Giver of Runes + Hero of Bladehold     gain [-0.63, -2.24, 0.97] (pair 0.57)
+TRIPLE Adeline, Resplendent Cathar + Hero of Bladehold + Snow Villiers      gain [-0.77, -2.42, 0.89] (pair 0.57)
+TRIPLE Adeline, Resplendent Cathar + Hero of Bladehold + Leonin Warleader   gain [-0.83, -2.48, 0.82] (pair 0.57)
+TRIPLE Adeline, Resplendent Cathar + Hero of Bladehold + Loxodon Partisan   gain [-1.1, -2.73, 0.53] (pair 0.57)
+TRIPLE Adeline, Resplendent Cathar + Giver of Runes + Leonin Warleader      gain [-0.77, -2.36, 0.82] (pair 0.5)
+TRIPLE Adeline, Resplendent Cathar + Leonin Warleader + Snow Villiers       gain [-0.83, -2.48, 0.81] (pair 0.5)
+TRIPLE Adeline, Resplendent Cathar + Leonin Warleader + Loxodon Partisan    gain [-1.27, -2.89, 0.35] (pair 0.5)
+TRIPLE Adeline, Resplendent Cathar + Giver of Runes + Snow Villiers         gain [-0.97, -2.64, 0.7] (pair 0.4)
+TRIPLE Adeline, Resplendent Cathar + Giver of Runes + Loxodon Partisan      gain [-1.03, -2.67, 0.6] (pair 0.4)
+CONFIRM Adeline, Resplendent Cathar + Hero of Bladehold                      fresh [0.05, -0.95, 1.05]
+CONFIRM Adeline, Resplendent Cathar + Leonin Warleader                       fresh [-0.12, -1.11, 0.88]
+CONFIRM Adeline, Resplendent Cathar + Giver of Runes                         fresh [0.27, -0.69, 1.22]
+CONFIRM Adeline, Resplendent Cathar + Snow Villiers                          fresh [-0.37, -1.33, 0.6]
+CONFIRM Adeline, Resplendent Cathar                                          fresh [0.28, -0.42, 0.99]
+CONFIRM Giver of Runes + Hero of Bladehold                                   fresh [-0.3, -1.28, 0.68]
+BEST none: no set holds on fresh shuffles
+EXIT 0

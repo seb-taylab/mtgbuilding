@@ -1,0 +1,7 @@
+Wakanda v16 - edicts on T'Challa (27 Nov)
+T'Challa removed 1.39 / game; 0.71 of it edicts with him as our only creature; about 2 edicts land in those games.
+Alone-edicts by turn: T3 23%, T5 21%, T6 14%, T7 11% - spread through the game, not early only.
+One token maker (Adeline) is drawn too rarely: in 93% of alone-edicts she is neither in hand nor on the battlefield.
+Body packages in the 3 / 6 weakest non-creature slots: alone-edicts 0.71 -> 0.66 / 0.63, but gain -0.88 / -2.18 (Equipment density is worth more).
+Conclusion: the edict losses are the price of the voltron plan in this model; no swap of this kind pays for itself. The open check is the real
+edict rate in the pod (the model has Sephiroth at ~1.2 edicts at us per game) - games/game_log.csv.
