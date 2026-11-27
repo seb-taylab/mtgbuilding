@@ -1,0 +1,11 @@
+SCREEN GENJI=0          gain  -2.53 [ -3.64,  -1.43]  T8/pw default [22.4, 55.6] -> [20.4, 54.6]   (equipment tutors do NOT fetch Genji Glove first)
+SCREEN HASTE=1          gain   0.13 [ -0.21,   0.48]  T8/pw default [22.4, 55.6] -> [22.5, 55.8]   (a summoning-sick carrier gets a haste Equipment first)
+SCREEN WIPEOPP=5        gain   0.00 [  0.00,   0.00]  T8/pw default [22.4, 55.6] -> [22.4, 55.6]   (cast a creature wipe once the opponents have 5 creatures (default 8))
+SCREEN WIPEOPP=12       gain   0.00 [  0.00,   0.00]  T8/pw default [22.4, 55.6] -> [22.4, 55.6]   (wipe only at 12 opponent creatures)
+SCREEN PIVOT=1          gain   0.00 [  0.00,   0.00]  T8/pw default [22.4, 55.6] -> [22.4, 55.6]   (after T'Challa has been answered twice, tutors fetch Kaldra Compleat)
+SCREEN SSTARGET=other   gain  -1.63 [ -2.21,  -1.05]  T8/pw default [22.4, 55.6] -> [21.1, 54.9]   (Super State on a second body, not T'Challa)
+SCREEN WAIT=mana        gain   0.12 [ -0.24,   0.47]  T8/pw default [22.4, 55.6] -> [22.5, 55.6]   (wait for T'Challa only if he can be recast now, else equip a backup body)
+SCREEN SPLITEQ=8        gain  -1.33 [ -1.78,  -0.89]  T8/pw default [22.4, 55.6] -> [21.4, 55.0]   (two carriers: spread Equipment past 8 power)
+
+No pilot setting beats the default on the screen - the current piloting stays.
+EXIT 0
