@@ -1,0 +1,21 @@
+CUT: []
+ADD: []
+ANSWERS (removal, counters, locks): 5 -> 5
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   0.00 [  0.00,  0.00]  A T8/pw [44.3, 74.5]  B T8/pw [44.3, 74.5]
+Krenko answered early less often       gain   0.00 [  0.00,  0.00]  A T8/pw [42.8, 72.3]  B T8/pw [42.8, 72.3]
+Krenko never answered early            gain   0.00 [  0.00,  0.00]  A T8/pw [41.8, 69.5]  B T8/pw [41.8, 69.5]
+Sephiroth answered from turn 6         gain   0.00 [  0.00,  0.00]  A T8/pw [44.4, 75.2]  B T8/pw [44.4, 75.2]
+open politics (all answer all)         gain   0.00 [  0.00,  0.00]  A T8/pw [41.0, 71.9]  B T8/pw [41.0, 71.9]
+attacks come at us more                gain   0.00 [  0.00,  0.00]  A T8/pw [40.6, 69.3]  B T8/pw [40.6, 69.3]
+attacks come at us less                gain   0.00 [  0.00,  0.00]  A T8/pw [47.2, 79.5]  B T8/pw [47.2, 79.5]
+opponents never hit each other         gain   0.00 [  0.00,  0.00]  A T8/pw [42.1, 72.8]  B T8/pw [42.1, 72.8]
+removed pieces come back fast          gain   0.00 [  0.00,  0.00]  A T8/pw [44.0, 74.2]  B T8/pw [44.0, 74.2]
+fast pod (they develop a turn sooner)  gain   0.00 [  0.00,  0.00]  A T8/pw [36.5, 56.7]  B T8/pw [36.5, 56.7]
+slow pod (a turn later)                gain   0.00 [  0.00,  0.00]  A T8/pw [46.4, 80.1]  B T8/pw [46.4, 80.1]
+table always focuses us                gain   0.00 [  0.00,  0.00]  A T8/pw [35.5, 60.9]  B T8/pw [35.5, 60.9]
+table ignores us                       gain   0.00 [  0.00,  0.00]  A T8/pw [51.4, 86.3]  B T8/pw [51.4, 86.3]
+our answers fire freely                gain   0.00 [  0.00,  0.00]  A T8/pw [44.9, 75.8]  B T8/pw [44.9, 75.8]
+pod hits us 2.5x harder (Forge pressure) gain   0.00 [  0.00,  0.00]  A T8/pw [36.9, 52.3]  B T8/pw [36.9, 52.3]
+NOT ROBUST in every world ../decks/aesi_landfall_v10 -> ../decks/aesi_landfall_v10t
+VERDICT: REJECT: gain not above zero in every situation ../decks/aesi_landfall_v10 -> ../decks/aesi_landfall_v10t
