@@ -178,12 +178,20 @@ class Landfall(Base):
         if g.on('Sylvan Library') and g.T <= 8 and g.mylife > 20: g.draw(1); g.lose_life(4, 'library'); g.stats['library'] += 1   # pay 4 life for one extra card while life is high (28 Nov: was free)
     def on_token(s, g, p): pass
     def end_step(s, g):
-        for p in [p for p in g.bf if 'temp' in p.tags]: g.leave(p)
-        if g.on('Burgeoning'):
+        for p in [p for p in g.bf if 'temp' in p.tags]: g.leave(p)       # Lotus Cobra / Nissa mana: unspent mana empties at end of turn
+        if g.on('Burgeoning') and not (g.pod and g.pod.v2):                # no opponent model: assume each opponent plays a land a turn (old behaviour)
             for _ in range(3):
                 l = next((c for c in g.hand if g.is_land(c)), None)
                 if not l: break
                 g.play_land(l)
+    def opp_land(s, g, k):
+        """Burgeoning: 'Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.' (on their turn)"""
+        for _ in range(sum(1 for p in g.bf if p.name == 'Burgeoning' and not p.token)):
+            l = next((c for c in sorted(g.hand, key=lambda c: (not FETCH.search(g.text(c)), bool(re.search('enters tapped', g.text(c))))) if g.is_land(c)), None)
+            if not l: break
+            g.play_land(l); g.stats['burgeoning'] += 1
+    def opp_end(s, g, k):
+        for p in [p for p in g.bf if 'temp' in p.tags]: g.leave(p)       # mana made on an opponent's turn (Cobra off a Burgeoning land) is not ours to keep
     # -------- combat --------
     def combat(s, g):
         s.reclaim(g)

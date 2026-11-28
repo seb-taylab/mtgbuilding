@@ -85,6 +85,34 @@ C('Yavimaya, Cradle of Growth', [H('core.ltype / core.land_colours: every land i
 C('Coiling Oracle', [H('sim_landfall.on_enter: reveal the top card - a land onto the battlefield (landfall), anything else into hand', ['LF-coiling'])], ['value', 'landfall'], RP, ['LF-coiling'],
   inherent={'note': '1/1 Snake Elf Druid body', 'fixtures': ['LF-coiling'] + INH})
 
+# ================================================================== round 2 (28 Nov): land-drop and landfall engines
+ENG = ['engine', 'landfall']; EP = "sim_landfall.priority: engines first (95), cast as early as mana allows"
+XD = lambda n: H('sim_landfall.extra_drops: +%d land a turn (stacks)' % n, ['LF-extra-drops'])
+GYL = H('sim_landfall.land_drops: with no land in hand, a fetch is played from the graveyard (two landfalls again); other graveyard lands are not replayed (understates it)', ['LF-gy-lands'])
+BODY = lambda fx: {'note': 'creature body (printed P/T)', 'fixtures': [fx] + INH}
+C('Aesi, Tyrant of Gyre Strait', [XD(1), H('sim_landfall.on_land: draw a card on every landfall (always taken)', ['LF-aesi'])], ENG + ['commander', 'card draw'],
+  'cast from the command zone as soon as possible (base.want_cmd)', ['LF-aesi'], inherent={'note': '5/5 commander; recast costs 2 more each time', 'fixtures': ['LF-aesi'] + INH})
+C('Azusa, Lost but Seeking', [XD(2)], ENG, EP, ['LF-extra-drops'], inherent=BODY('LF-extra-drops'))
+C('Exploration', [XD(1)], ENG, EP, ['LF-extra-drops'])
+C('Oracle of Mul Daya', [XD(1), IN('revealing the top card only informs the opponents - the pod model has no hidden-information play'),
+   H('sim_landfall.land_drops: a land on top of the library is played from there', ['LF-top-of-library'])], ENG, EP, ['LF-top-of-library'], inherent=BODY('LF-top-of-library'))
+C('Augur of Autumn', [IN('looking at the top card: the land rule below already uses it; no other choice depends on it'),
+   H('sim_landfall.land_drops: a land on top of the library is played from there', ['LF-top-of-library']),
+   IN('coven - casting creature spells from the top: the pilot never does (legal; understates it) - reopen if the pilot learns it')], ENG, EP, ['LF-top-of-library'], inherent=BODY('LF-top-of-library'))
+C('Burgeoning', [H("sim_landfall.opp_land (pod.their_turns): each land an opponent plays, a land from our hand onto the battlefield, on their turn", ['LF-burgeoning', 'LF-burgeoning-no-land'])], ENG, EP, ['LF-burgeoning'])
+C('Lotus Cobra', [H('sim_landfall.on_land: one mana of any colour per landfall (a temporary Treasure that is gone at the end of the turn - ours or theirs)', ['LF-cobra'])], ENG + ['mana'], EP, ['LF-cobra'], inherent=BODY('LF-cobra'))
+C('Nissa, Resurgent Animist', [H('sim_landfall.on_land: one mana per landfall; on the second this turn, reveal until an Elf or Elemental, it to hand, the rest to the bottom', ['LF-nissa'])], ENG + ['mana', 'card advantage'], EP, ['LF-nissa'], inherent=BODY('LF-nissa'))
+C('Tatyova, Benthic Druid', [H('sim_landfall.on_land: gain 1 life and draw a card per landfall', ['LF-tatyova'])], ENG + ['card draw'], EP, ['LF-tatyova'], inherent=BODY('LF-tatyova'))
+C('Tireless Provisioner', [H('sim_landfall.on_land: a Treasure per landfall (Food never chosen)', ['LF-provisioner'])], ENG + ['mana'], EP, ['LF-provisioner'], inherent=BODY('LF-provisioner'))
+C('Crucible of Worlds', [GYL], ENG, EP, ['LF-gy-lands'])
+C('Ramunap Excavator', [GYL], ENG, EP, ['LF-gy-lands'], inherent=BODY('LF-gy-lands'))
+C('Conduit of Worlds', [GYL, IN('{T}: cast a nonland permanent card from the graveyard: the pilot never activates it (understates it) - reopen if graveyard recasting is modelled')], ENG, EP, ['LF-gy-lands'])
+C('Urban Evolution', [H('base.draw_n: draw three; base EXTRA_LAND: one more land drop this turn', ['LF-urban'])], ['card draw', 'landfall'], 'base.priority', ['LF-urban'])
+C('Splendid Reclamation', [H('sim_landfall.resolve: every land card in the graveyard onto the battlefield tapped, a landfall each', ['LF-splendid'])], ['landfall burst'], 'sim_landfall.priority: 72 with 3+ lands in the graveyard', ['LF-splendid'])
+C("Uro, Titan of Nature's Wrath", [H('sim_landfall.on_enter: sacrificed (never escaped)', ['LF-uro']), H('sim_landfall.on_enter: gain 3, draw a card, a land from hand onto the battlefield - on entering (it never attacks)', ['LF-uro']),
+   IN('escape: the pilot never escapes it (legal; understates it) - reopen if graveyard-casting is modelled')], ['ramp', 'card draw'], 'base.priority', ['LF-uro'])
+C('Sylvan Library', [H('sim_landfall.upkeep: one extra card a turn for 4 life (the other one goes back) while life is above 20, up to turn 8', ['LF-library'])], ['card selection'], EP, ['LF-library'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

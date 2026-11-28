@@ -188,3 +188,80 @@ def _():   # Yavimaya: each land is a Forest - check lands see it (Castle Garenb
 def _():   # Coiling Oracle: reveal the top card - a land onto the battlefield (landfall), anything else into hand
     g = LG(lib=['Forest', 'Sol Ring']); g.enter('Coiling Oracle'); a = on(g, 'Forest') is not None and g.stats['landfall'] == 1 and 'Forest' not in g.hand
     g2 = LG(lib=['Sol Ring', 'Forest']); g2.enter('Coiling Oracle'); return a and 'Sol Ring' in g2.hand and g2.n_lands() == 0
+# ================================================================== round 2 (28 Nov): land-drop and landfall engines
+def LPG(T=5):
+    """A landfall game with the pod model (opponents that take turns and play lands)."""
+    import pod as PODM
+    g = LG(T=T); g.pod = PODM.Pod(g); g.pod.hand = [[], [], []]; g.pod.lib = [[], [], []]
+    for o in (g.pod.opp or []): o.hand = []; o.lib = []; o.bf.clear(); o.tok = 0; o.sick_tok = 0; o.cmd_on = False; o.tax = 0; o.lands = 0; o.spent = 0
+    return g
+def drops_after(names, hand=6):
+    g = LG(hand=['Forest', 'Island'] * (hand // 2), lib=['Sol Ring'] * 10)
+    for n in names: g.enter(n, sick=False)
+    g.drops_used = 0; MO().land_drops(g); return g.n_lands()
+@fx('LF-extra-drops')
+def _():   # one land a turn, +1 each for Aesi / Exploration / Oracle of Mul Daya, +2 for Azusa - they stack
+    return (drops_after([]) == 1 and drops_after(['Exploration']) == 2 and drops_after(['Aesi, Tyrant of Gyre Strait']) == 2 and
+            drops_after(['Azusa, Lost but Seeking']) == 3 and drops_after(['Oracle of Mul Daya']) == 2 and drops_after(['Azusa, Lost but Seeking', 'Exploration']) == 4)
+@fx('LF-top-of-library')
+def _():   # Oracle of Mul Daya / Augur of Autumn: lands may be played from the top of the library (no land in hand needed); a nonland top stays
+    out = []
+    for n in ('Oracle of Mul Daya', 'Augur of Autumn'):
+        g = LG(hand=[], lib=['Forest', 'Island', 'Sol Ring']); g.enter(n, sick=False); g.drops_used = 0; MO().land_drops(g)
+        out.append(g.n_lands() == (2 if n == 'Oracle of Mul Daya' else 1) and g.lib[0] == ('Sol Ring' if n == 'Oracle of Mul Daya' else 'Island'))
+    g = LG(hand=[], lib=['Sol Ring', 'Forest']); g.enter('Oracle of Mul Daya', sick=False); MO().land_drops(g)
+    return all(out) and g.n_lands() == 0 and g.lib[0] == 'Sol Ring'
+@fx('LF-burgeoning')
+def _():   # Burgeoning: whenever an OPPONENT plays a land, a land from our hand onto the battlefield - on their turn, once per land they play
+    g = LPG(); g.enter('Burgeoning', sick=False); g.hand = ['Forest', 'Island', 'Sol Ring']; o = g.pod.opp[0]; o.hand = ['Mountain']; o.lib = []
+    l0 = o.lands; o.step() if False else None
+    o.hand = ['Mountain']; before = g.n_lands()
+    g.pod.their_turns()
+    played = sum(1 for x in g.pod.opp if x.lands > 0)
+    return g.n_lands() - before == min(played, 2) and played >= 1 and g.stats['burgeoning'] == g.n_lands() - before
+@fx('LF-burgeoning-no-land')
+def _():   # no land played by them: nothing
+    g = LPG(); g.enter('Burgeoning', sick=False); g.hand = ['Forest']
+    for o in g.pod.opp: o.hand = []
+    g.pod.their_turns(); return g.n_lands() == 0 and 'Forest' in g.hand
+@fx('LF-cobra')
+def _():   # Lotus Cobra: each landfall adds one mana (any colour); unspent, it is gone at the end of the turn (ours or theirs)
+    g = LG(hand=['Forest']); g.enter('Lotus Cobra', sick=False); drop(g, 'Forest'); a = g.avail() == 2 and g.can_pay('{U}{G}')
+    MO().end_step(g); b = g.avail() == 1
+    g2 = LG(); g2.enter('Lotus Cobra', sick=False); land(g2, 'Island'); g2.landfall(on(g2, 'Island')); MO().opp_end(g2, 0); return a and b and g2.avail() == 1
+@fx('LF-nissa')
+def _():   # Nissa: each landfall one mana; the SECOND landfall this turn also reveals until an Elf or Elemental, to hand, the rest to the bottom
+    g = LG(lib=['Sol Ring', 'Avenger of Zendikar', 'Island']); g.enter('Nissa, Resurgent Animist', sick=False)
+    land(g, 'Forest'); g.landfall(on(g, 'Forest')); a = 'Avenger of Zendikar' not in g.hand and g.avail() == 2
+    land(g, 'Island'); g.landfall(g.bf[-1]); b = 'Avenger of Zendikar' in g.hand and g.lib[-1] == 'Sol Ring'
+    land(g, 'Forest'); g.landfall(g.bf[-1]); return a and b and g.stats['nissa_hit'] == 1
+@fx('LF-tatyova')
+def _():   # Tatyova, Benthic Druid: each landfall gain 1 life and draw a card
+    g = LG(lib=['Sol Ring'] * 3); g.enter('Tatyova, Benthic Druid', sick=False); drop(g, 'Forest'); return g.mylife == 41 and g.hand.count('Sol Ring') == 1
+@fx('LF-provisioner')
+def _():   # Tireless Provisioner: each landfall a Food or Treasure (we take Treasure: it stays)
+    g = LG(); g.enter('Tireless Provisioner', sick=False); drop(g, 'Forest'); MO().end_step(g); return sum(1 for p in g.bf if 'treasure' in p.tags) == 1
+@fx('LF-gy-lands')
+def _():   # Crucible / Ramunap / Conduit: play lands from the graveyard - with no land in hand, a fetch from the graveyard is played (two landfalls again)
+    out = []
+    for n in ('Crucible of Worlds', 'Ramunap Excavator', 'Conduit of Worlds'):
+        g = LG(hand=[], lib=['Forest', 'Island']); g.gy = ['Misty Rainforest']; g.enter(n, sick=False); g.drops_used = 0; MO().land_drops(g)
+        out.append(g.stats['landfall'] == 2 and 'Misty Rainforest' in g.gy)
+    g = LG(hand=[], lib=['Forest']); g.gy = ['Misty Rainforest']; MO().land_drops(g); return all(out) and g.stats['landfall'] == 0
+@fx('LF-urban')
+def _():   # Urban Evolution: draw three, one additional land this turn
+    g = LG(lib=['Sol Ring'] * 4); g.hand = ['Urban Evolution', 'Forest', 'Island']; [land(g, n) for n in ('Forest', 'Island', 'Forest', 'Island', 'Forest')]; g.drops_used = 0
+    g.cmd_zone = False; MO().main(g)                                                   # (Aesi kept out of it)
+    return g.stats['drawn'] == 3 and g.bonus_drops == 1 and g.n_lands() == 7 and 'Urban Evolution' in g.gy     # (the drawn Sol Rings get cast)
+@fx('LF-splendid')
+def _():   # Splendid Reclamation: every land card in our graveyard onto the battlefield tapped (a landfall each)
+    g = LG(); g.gy = ['Forest', 'Misty Rainforest', 'Sol Ring']; cast(g, 'Splendid Reclamation')
+    return g.n_lands() >= 2 and 'Sol Ring' in g.gy and g.stats['landfall'] >= 2 and on(g, 'Forest').tapped
+@fx('LF-uro')
+def _():   # Uro cast from hand: gain 3, draw a card, may put a land from hand onto the battlefield, then sacrificed (not escaped)
+    g = LG(hand=['Forest'], lib=['Sol Ring']); g.enter("Uro, Titan of Nature's Wrath")
+    return g.mylife == 43 and 'Sol Ring' in g.hand and on(g, 'Forest') is not None and not on(g, "Uro, Titan of Nature's Wrath") and "Uro, Titan of Nature's Wrath" in g.gy
+@fx('LF-library')
+def _():   # Sylvan Library: one extra card for 4 life at upkeep while life is high (not when low)
+    g = LG(lib=['Sol Ring'] * 3); g.enter('Sylvan Library', sick=False); MO().upkeep(g); a = len(g.hand) == 1 and g.mylife == 36
+    g2 = LG(lib=['Sol Ring'] * 3); g2.mylife = 15; g2.enter('Sylvan Library', sick=False); MO().upkeep(g2); return a and len(g2.hand) == 0

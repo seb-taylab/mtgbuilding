@@ -296,8 +296,10 @@ class Pod:
             if s.opp:
                 if g.life[k] <= 0: s.opp[k].dead = True; continue
                 if hasattr(g.mod, 'opp_turn'): g.mod.opp_turn(g, k)       # their untap step / upkeep: Unwinding Clock, our instant-speed blinks
-                s.cur_k = k; before = list(g.life) + [g.mylife]
+                s.cur_k = k; before = list(g.life) + [g.mylife]; l0 = s.opp[k].lands
                 s.opp[k].step()
+                if s.opp[k].lands > l0 and hasattr(g.mod, 'opp_land'): g.mod.opp_land(g, k)     # Burgeoning: whenever an opponent plays a land
+                if hasattr(g.mod, 'opp_end'): g.mod.opp_end(g, k)                                # end of their turn: our mana from their turn empties
                 s.opp[Y].end_draw([b - a for b, a in zip(before, list(g.life) + [g.mylife])])   # ... and at the end of each of their turns
                 s.cur_k = -1
                 if g.mylife <= 0: return

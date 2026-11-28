@@ -1496,5 +1496,586 @@
     "INH-pool-empties"
    ]
   }
+ },
+ "Aesi, Tyrant of Gyre Strait": {
+  "oracle_hash": "736a3076b83848ad",
+  "clauses": [
+   {
+    "text": "You may play an additional land on each of your turns.",
+    "status": "HANDLED",
+    "where": "sim_landfall.extra_drops: +1 land a turn (stacks)",
+    "fixtures": [
+     "LF-extra-drops"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Landfall — Whenever a land you control enters, you may draw a card.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: draw a card on every landfall (always taken)",
+    "fixtures": [
+     "LF-aesi"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall",
+    "commander",
+    "card draw"
+   ],
+   "pilot": "cast from the command zone as soon as possible (base.want_cmd)",
+   "fixtures": [
+    "LF-aesi"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "5/5 commander; recast costs 2 more each time",
+   "fixtures": [
+    "LF-aesi",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Azusa, Lost but Seeking": {
+  "oracle_hash": "bf3a0a8e42df4ca0",
+  "clauses": [
+   {
+    "text": "You may play two additional lands on each of your turns.",
+    "status": "HANDLED",
+    "where": "sim_landfall.extra_drops: +2 land a turn (stacks)",
+    "fixtures": [
+     "LF-extra-drops"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-extra-drops"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-extra-drops",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Exploration": {
+  "oracle_hash": "95633fbd390da89f",
+  "clauses": [
+   {
+    "text": "You may play an additional land on each of your turns.",
+    "status": "HANDLED",
+    "where": "sim_landfall.extra_drops: +1 land a turn (stacks)",
+    "fixtures": [
+     "LF-extra-drops"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-extra-drops"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Oracle of Mul Daya": {
+  "oracle_hash": "bf8c004ebc5f1193",
+  "clauses": [
+   {
+    "text": "You may play an additional land on each of your turns.",
+    "status": "HANDLED",
+    "where": "sim_landfall.extra_drops: +1 land a turn (stacks)",
+    "fixtures": [
+     "LF-extra-drops"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Play with the top card of your library revealed.",
+    "status": "INAPPLICABLE",
+    "note": "revealing the top card only informs the opponents - the pod model has no hidden-information play"
+   },
+   {
+    "text": "You may play lands from the top of your library.",
+    "status": "HANDLED",
+    "where": "sim_landfall.land_drops: a land on top of the library is played from there",
+    "fixtures": [
+     "LF-top-of-library"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-top-of-library"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-top-of-library",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Augur of Autumn": {
+  "oracle_hash": "f52fdb57bff9fc9c",
+  "clauses": [
+   {
+    "text": "You may look at the top card of your library any time.",
+    "status": "INAPPLICABLE",
+    "note": "looking at the top card: the land rule below already uses it; no other choice depends on it"
+   },
+   {
+    "text": "You may play lands from the top of your library.",
+    "status": "HANDLED",
+    "where": "sim_landfall.land_drops: a land on top of the library is played from there",
+    "fixtures": [
+     "LF-top-of-library"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Coven — As long as you control three or more creatures with different powers, you may cast creature spells from the top of your library.",
+    "status": "INAPPLICABLE",
+    "note": "coven - casting creature spells from the top: the pilot never does (legal; understates it) - reopen if the pilot learns it"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-top-of-library"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-top-of-library",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Burgeoning": {
+  "oracle_hash": "070d7c5a03b48a5a",
+  "clauses": [
+   {
+    "text": "Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_landfall.opp_land (pod.their_turns): each land an opponent plays, a land from our hand onto the battlefield, on their turn",
+    "fixtures": [
+     "LF-burgeoning",
+     "LF-burgeoning-no-land"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-burgeoning"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lotus Cobra": {
+  "oracle_hash": "59515f2579c901f1",
+  "clauses": [
+   {
+    "text": "Landfall — Whenever a land you control enters, add one mana of any color.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: one mana of any colour per landfall (a temporary Treasure that is gone at the end of the turn - ours or theirs)",
+    "fixtures": [
+     "LF-cobra"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall",
+    "mana"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-cobra"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-cobra",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Nissa, Resurgent Animist": {
+  "oracle_hash": "56f3333845c7f5da",
+  "clauses": [
+   {
+    "text": "Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: one mana per landfall; on the second this turn, reveal until an Elf or Elemental, it to hand, the rest to the bottom",
+    "fixtures": [
+     "LF-nissa"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall",
+    "mana",
+    "card advantage"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-nissa"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-nissa",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Tatyova, Benthic Druid": {
+  "oracle_hash": "50ca3103cf7a266f",
+  "clauses": [
+   {
+    "text": "Landfall — Whenever a land you control enters, you gain 1 life and draw a card.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: gain 1 life and draw a card per landfall",
+    "fixtures": [
+     "LF-tatyova"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall",
+    "card draw"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-tatyova"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-tatyova",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Tireless Provisioner": {
+  "oracle_hash": "ac0a02d747da46a9",
+  "clauses": [
+   {
+    "text": "Landfall — Whenever a land you control enters, create a Food token or a Treasure token.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: a Treasure per landfall (Food never chosen)",
+    "fixtures": [
+     "LF-provisioner"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall",
+    "mana"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-provisioner"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-provisioner",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Crucible of Worlds": {
+  "oracle_hash": "6ef09f9f4dedca92",
+  "clauses": [
+   {
+    "text": "You may play lands from your graveyard.",
+    "status": "HANDLED",
+    "where": "sim_landfall.land_drops: with no land in hand, a fetch is played from the graveyard (two landfalls again); other graveyard lands are not replayed (understates it)",
+    "fixtures": [
+     "LF-gy-lands"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-gy-lands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ramunap Excavator": {
+  "oracle_hash": "0450853c0c43cb38",
+  "clauses": [
+   {
+    "text": "You may play lands from your graveyard.",
+    "status": "HANDLED",
+    "where": "sim_landfall.land_drops: with no land in hand, a fetch is played from the graveyard (two landfalls again); other graveyard lands are not replayed (understates it)",
+    "fixtures": [
+     "LF-gy-lands"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-gy-lands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-gy-lands",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Conduit of Worlds": {
+  "oracle_hash": "b78e67a33b984091",
+  "clauses": [
+   {
+    "text": "You may play lands from your graveyard.",
+    "status": "HANDLED",
+    "where": "sim_landfall.land_drops: with no land in hand, a fetch is played from the graveyard (two landfalls again); other graveyard lands are not replayed (understates it)",
+    "fixtures": [
+     "LF-gy-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn. Activate only as a sorcery.",
+    "status": "INAPPLICABLE",
+    "note": "{T}: cast a nonland permanent card from the graveyard: the pilot never activates it (understates it) - reopen if graveyard recasting is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-gy-lands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Urban Evolution": {
+  "oracle_hash": "1fae0d85c4cee75f",
+  "clauses": [
+   {
+    "text": "Draw three cards. You may play an additional land this turn.",
+    "status": "HANDLED",
+    "where": "base.draw_n: draw three; base EXTRA_LAND: one more land drop this turn",
+    "fixtures": [
+     "LF-urban"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw",
+    "landfall"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-urban"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Splendid Reclamation": {
+  "oracle_hash": "d5950f656d484726",
+  "clauses": [
+   {
+    "text": "Return all land cards from your graveyard to the battlefield tapped.",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve: every land card in the graveyard onto the battlefield tapped, a landfall each",
+    "fixtures": [
+     "LF-splendid"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "landfall burst"
+   ],
+   "pilot": "sim_landfall.priority: 72 with 3+ lands in the graveyard",
+   "fixtures": [
+    "LF-splendid"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Uro, Titan of Nature's Wrath": {
+  "oracle_hash": "bb2fc164b12ca4e9",
+  "clauses": [
+   {
+    "text": "When Uro enters, sacrifice it unless it escaped.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: sacrificed (never escaped)",
+    "fixtures": [
+     "LF-uro"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: gain 3, draw a card, a land from hand onto the battlefield - on entering (it never attacks)",
+    "fixtures": [
+     "LF-uro"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard.",
+    "status": "INAPPLICABLE",
+    "note": "escape: the pilot never escapes it (legal; understates it) - reopen if graveyard-casting is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-uro"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sylvan Library": {
+  "oracle_hash": "d5ca92c76cea0dde",
+  "clauses": [
+   {
+    "text": "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library.",
+    "status": "HANDLED",
+    "where": "sim_landfall.upkeep: one extra card a turn for 4 life (the other one goes back) while life is above 20, up to turn 8",
+    "fixtures": [
+     "LF-library"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card selection"
+   ],
+   "pilot": "sim_landfall.priority: engines first (95), cast as early as mana allows",
+   "fixtures": [
+    "LF-library"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }
