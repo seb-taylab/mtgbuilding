@@ -2395,5 +2395,460 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Negate": {
+  "oracle_hash": "03ddb20357dc8eb3",
+  "clauses": [
+   {
+    "text": "Counter target noncreature spell.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable - noncreature spells only (all the pod's removal spells are)",
+    "fixtures": [
+     "LF-ctr-negate",
+     "LF-ctr-not-abilities"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-negate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "An Offer You Can't Refuse": {
+  "oracle_hash": "245d7a3e8611a4ab",
+  "clauses": [
+   {
+    "text": "Counter target noncreature spell. Its controller creates two Treasure tokens.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable; its controller gets two Treasures (their mana)",
+    "fixtures": [
+     "LF-ctr-negate",
+     "LF-ctr-offer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-offer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swan Song": {
+  "oracle_hash": "91188d78c024199e",
+  "clauses": [
+   {
+    "text": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable - enchantment / instant / sorcery; its controller gets a 2/2 flying Bird",
+    "fixtures": [
+     "LF-ctr-swan"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-swan"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Fierce Guardianship": {
+  "oracle_hash": "fbdfe4b2a0e1b315",
+  "clauses": [
+   {
+    "text": "If you control a commander, you may cast this spell without paying its mana cost.",
+    "status": "HANDLED",
+    "where": "pod.respond: free while our commander is on the battlefield, else its 3 mana",
+    "fixtures": [
+     "LF-ctr-fierce"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Counter target noncreature spell.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable",
+    "fixtures": [
+     "LF-ctr-fierce"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-fierce"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Force of Negation": {
+  "oracle_hash": "66aeee033ffcc40d",
+  "clauses": [
+   {
+    "text": "If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.",
+    "status": "HANDLED",
+    "where": "pod.respond: free only on an opponent's turn, by exiling a blue card from hand (not a key piece); else 3 mana",
+    "fixtures": [
+     "LF-ctr-fon"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable; the countered spell is exiled (the pod never recasts it either way)",
+    "fixtures": [
+     "LF-ctr-fon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-fon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Pact of Negation": {
+  "oracle_hash": "84857639026ce6e4",
+  "clauses": [
+   {
+    "text": "Counter target spell.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable - free now",
+    "fixtures": [
+     "LF-ctr-pact"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.",
+    "status": "HANDLED",
+    "where": "core.charge_pact / pact_ok: {3}{U}{U} at our next upkeep (we lose if we cannot); only cast when the lands can pay it",
+    "fixtures": [
+     "LF-ctr-pact"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-pact"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Forceful Denial": {
+  "oracle_hash": "14d0f3658472e553",
+  "clauses": [
+   {
+    "text": "Cascade",
+    "status": "INAPPLICABLE",
+    "note": "cascade: the cascaded spell is never cast (it is a \"may\"; understates it) - reopen if cascade is modelled"
+   },
+   {
+    "text": "Counter target spell.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable - its full 5 mana (the reminder text does not make it free)",
+    "fixtures": [
+     "LF-ctr-forceful"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-forceful"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hurl into History": {
+  "oracle_hash": "585ffcd591ec4ed5",
+  "clauses": [
+   {
+    "text": "Counter target artifact or creature spell. Discover X, where X is that spell's mana value.",
+    "status": "INAPPLICABLE",
+    "note": "counters artifact or creature spells only: the pod model aims no such spell at our board, so the pilot never casts it (understates it; discover never happens) - reopen if their creature/artifact spells become counterable"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-ctr-hurl"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Heroic Intervention": {
+  "oracle_hash": "d831c58ff41dd086",
+  "clauses": [
+   {
+    "text": "Permanents you control gain hexproof and indestructible until end of turn.",
+    "status": "HANDLED",
+    "where": "pod.respond: hexproof + indestructible - stops targeted removal (exile too, via hexproof) and destroy wipes; not exile / -X/-X wipes",
+    "fixtures": [
+     "LF-heroic"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-heroic"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Simic Charm": {
+  "oracle_hash": "4e2c1b6dadaf5241",
+  "clauses": [
+   {
+    "text": "Choose one —",
+    "status": "INAPPLICABLE",
+    "note": "choose one: the pilot only ever chooses the hexproof mode"
+   },
+   {
+    "text": "• Target creature gets +3/+3 until end of turn.",
+    "status": "INAPPLICABLE",
+    "note": "+3/+3 mode never chosen (understates it)"
+   },
+   {
+    "text": "• Permanents you control gain hexproof until end of turn.",
+    "status": "HANDLED",
+    "where": "pod.respond: permanents we control gain hexproof - stops targeted removal, not wipes",
+    "fixtures": [
+     "LF-simic-charm"
+    ],
+    "note": ""
+   },
+   {
+    "text": "• Return target creature to its owner's hand.",
+    "status": "INAPPLICABLE",
+    "note": "bounce mode never chosen (understates it)"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open",
+   "fixtures": [
+    "LF-simic-charm"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Beast Within": {
+  "oracle_hash": "bf5bf612c99d8d3c",
+  "clauses": [
+   {
+    "text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+    "status": "HANDLED",
+    "where": "pod.answer / window: destroys the opponents' best threat of any permanent type; its controller gets a 3/3 Beast (a body)",
+    "fixtures": [
+     "LF-beast-within"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "removal"
+   ],
+   "pilot": "pod.window: cast at instant speed on their turn when a threat scores above the answer threshold",
+   "fixtures": [
+    "LF-beast-within"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Manglehorn": {
+  "oracle_hash": "b8eb38c8784f112d",
+  "clauses": [
+   {
+    "text": "When this creature enters, you may destroy target artifact.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter -> core.control_shot: destroys their best artifact threat if there is one ('may')",
+    "fixtures": [
+     "LF-manglehorn"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Artifacts your opponents control enter tapped.",
+    "status": "HANDLED",
+    "where": "threats.Opp.resolve / mana: their artifacts enter tapped - a new rock gives no mana that turn",
+    "fixtures": [
+     "LF-manglehorn"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "removal",
+    "stax"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-manglehorn"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-manglehorn",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Scourge of Fleets": {
+  "oracle_hash": "c92e6f77cf1afa0d",
+  "clauses": [
+   {
+    "text": "When this creature enters, return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you control.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: every opponent creature with toughness <= our Islands back to hand (commanders too, recast at the same cost); their tokens vanish",
+    "fixtures": [
+     "LF-scourge"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tempo",
+    "board reset"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-scourge"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-scourge",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Sink into Stupor // Soporific Springs": {
+  "oracle_hash": "374af3fd4d2c4c39",
+  "clauses": [
+   {
+    "text": "Return target spell or nonland permanent an opponent controls to its owner's hand.",
+    "status": "INAPPLICABLE",
+    "note": "the spell face is never cast: the pilot always plays this card as its land face (legal choice; understates it) - reopen if MDFC choice is modelled"
+   },
+   {
+    "text": "//",
+    "status": "INAPPLICABLE",
+    "note": "the face separator"
+   },
+   {
+    "text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: pay 3 life (turn 2+, 11+ life) or tapped",
+    "fixtures": [
+     "LF-sink"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: {U}",
+    "fixtures": [
+     "LF-sink"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-sink"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

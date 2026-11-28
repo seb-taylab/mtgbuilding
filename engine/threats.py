@@ -63,7 +63,17 @@ class Opp:
         s.skip_drop = SHIFT > 0                         # slow pod: one missed land drop
     # ------------------------------------------------------------ helpers
     def on(s, n): return s.bf[n] > 0
-    def mana(s): return s.lands + sum(ROCK.get(n, 0) * q for n, q in s.bf.items()) + getattr(s, 'treasure', 0)
+    def mana(s):
+        m = s.lands + sum(ROCK.get(n, 0) * q for n, q in s.bf.items()) + getattr(s, 'treasure', 0)
+        rt = getattr(s, 'rock_T', None)                                 # Manglehorn: 'Artifacts your opponents control enter tapped' - a rock gives no mana the turn it enters
+        return m - rt[1] if rt and rt[0] == (s.g.T, s.k) else m
+    def resolve(s, c):
+        ty = card(c)['type']
+        if 'Instant' in ty or 'Sorcery' in ty: s.spell(c); return
+        if 'Artifact' in ty and ROCK.get(c) and s.g.on('Manglehorn'):
+            rt = getattr(s, 'rock_T', None); s.rock_T = ((s.g.T, s.k), (rt[1] if rt and rt[0] == (s.g.T, s.k) else 0) + ROCK[c]); s.g.stats['manglehorn_tapped'] += 1
+        s.bf[c] += 1
+        if is_cre(c): s.enters(c)
     def creatures(s): return sum(q for n, q in s.bf.items() if is_cre(n)) + s.tok + (1 if s.cmd_on else 0)
     def draw(s, n=1):
         for _ in range(n):
@@ -111,11 +121,6 @@ class Opp:
         return min(h) if h else 0
     def pod_cards(s):
         import pod; return pod.CARDS
-    def resolve(s, c):
-        ty = card(c)['type']
-        if 'Instant' in ty or 'Sorcery' in ty: s.spell(c); return
-        s.bf[c] += 1
-        if is_cre(c): s.enters(c)
     def spell(s, c): pass
     def enters(s, c, n=1): pass
     # ------------------------------------------------------------ damage

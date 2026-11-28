@@ -497,7 +497,7 @@ class Game:
             if swap and kind == 'wipe': continue            # redirect spells do nothing to a wrath
             if kind == 'wipe' and not re.search(r'indestructible|phases? out|counter target|Return target spell', tp, re.I): continue   # hexproof / protection from a colour do not stop 'destroy all creatures'
             if kind == 'wipe' and re.search(r'counter target [^.]*that targets', t, re.I) and not re.search(r'indestructible|phase out', t, re.I): continue   # Dawn Charm-style counters miss a wrath
-            free = 'without paying its mana cost' in t and not s.cmd_zone
+            free = 'without paying its mana cost' in re.sub(r'\([^)]*\)', '', t) and not s.cmd_zone   # not from reminder text (cascade)
             alt = None
             if not free and 'rather than pay' in t:                                     # pitch costs must actually be paid
                 m = re.search(r'exile an? (white|blue|black|red|green) card from your hand', t, re.I)

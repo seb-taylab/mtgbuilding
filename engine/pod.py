@@ -23,7 +23,7 @@ K, S, Y = 0, 1, 2
 CARDS = {
  # Krenko (R)
  'Abrade': (K, 'abrade', {}, 2, 'i', 'R'), 'Lightning Bolt': (K, 'kill', {'how': 'dmg', 'n': 3}, 1, 'i', 'R'),
- 'Massive Raid': (K, 'kill', {'how': 'dmg', 'n': 5}, 3, 'i', 'R'), 'Gempalm Incinerator': (K, 'kill', {'how': 'dmg', 'n': 4}, 2, 'i', 'R'),
+ 'Massive Raid': (K, 'kill', {'how': 'dmg', 'n': 5}, 3, 'i', 'R'), 'Gempalm Incinerator': (K, 'kill', {'how': 'dmg', 'n': 4, 'uncounterable': 1}, 2, 'i', 'R'),   # its damage is a cycling trigger: not a spell
  'Goblin Trashmaster': (K, 'engine_art', {}, 4, 's', 'R'), 'Vandalblast': (K, 'vandal', {}, 1, 's', 'R'),
  'Blasphemous Act': (K, 'wipe', {'how': 'destroy'}, 5, 's', 'R'), 'Siege-Gang Commander': (K, 'engine_ping', {'n': 2}, 5, 's', 'R'),
  'Pashalik Mons': (K, 'engine_ping', {'n': 1}, 3, 's', 'R'), 'Thornbite Staff': (K, 'engine_ping', {'n': 1}, 2, 's', 'R'), 'Goblin Bombardment': (K, 'engine_ping', {'n': 1}, 2, 's', 'R'),
@@ -160,13 +160,18 @@ class Pod:
             veil = bool(re.search(r'hexproof from blue and from black', t)) and target_kind == 'target' and set(cols) & {'U', 'B'}
             ok = ctr or ret or phase or (indes and how == 'destroy') or (target_kind == 'target' and (hexp or veil))
             if not ok: continue
-            free = ('without paying its mana cost' in t and not g.cmd_zone)
+            free = ('without paying its mana cost' in re.sub(r'\([^)]*\)', '', t) and not g.cmd_zone)   # not from reminder text (Forceful Denial's cascade; 28 Nov: made it free)
             alt = None
             if re.search(r'rather than pay', t):                       # the alternative cost must be payable (Flare: sacrifice a nontoken white creature, not the one we save)
                 m = re.search(r'sacrifice an? nontoken (white )?creature', t, re.I)
                 if m: alt = next((p for p in g.bf if g.is_cre_perm(p) and not p.token and p.name != g.cmd and (not m.group(1) or 'W' in card(p.name)['ci'])), None)
-                elif re.search(r'exile an? (white|blue|black|red|green) card', t, re.I): alt = next((h for h in g.hand if h != c and not g.is_land(h)), None)
+                elif re.search(r'exile an? (white|blue|black|red|green) card', t, re.I):     # pitch a card OF THAT COLOUR (28 Nov: any card); Force of Negation only on an opponent's turn
+                    col = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}[re.search(r'exile an? (white|blue|black|red|green) card', t, re.I).group(1).lower()]
+                    theirs = getattr(s, 'cur_k', -1) >= 0
+                    if theirs or not re.search(r"If it's not your turn", t):
+                        alt = next((h for h in g.hand if h != c and not g.is_land(h) and col in card(h)['ci'] and h not in getattr(g.mod, 'KEY', [])), None)
             if not (free or alt or g.pool_left >= u['mv'] or g.can_pay(u['cost'])): continue
+            if hasattr(g, 'pact_ok') and not g.pact_ok(c): continue      # a Pact only when next upkeep's {3}{U}{U} can be paid
             single = bool(re.search(r'(^|\. )Target (artifact or creature|creature|permanent|artifact)\b|target (creature|permanent|artifact)[^.]*you control', t)) and not (ctr or ret)
             mn = re.search(r'[Uu]p to (two|three|four|five) target permanents you control', t)
             res = 'one' if single and target_kind == 'wipe' else 'all'
@@ -180,13 +185,22 @@ class Pod:
                 if o.lib: o.lib.pop(0)
             while o.lib and (o.lib[0] == '_answer' or __import__('threats').is_land(o.lib[0])): o.lib.pop(0)
             if o.lib: x = o.lib.pop(0); o.resolve(x); g.stats['trickery_free_cast'] += 1
+        t = g.text(c)
         if not free and g.pool_left >= card(c)['mv']: g.pool_left -= int(card(c)['mv'])
         elif not free:                                                   # paid with the alternative cost
-            t = g.text(c)
             m = re.search(r'sacrifice an? nontoken (white )?creature', t, re.I)
             if m:
                 x = next((p for p in g.bf if g.is_cre_perm(p) and not p.token and p.name != g.cmd and (not m.group(1) or 'W' in card(p.name)['ci'])), None)
                 if x: g.leave(x); g.stats['alt_sac'] += 1
+            m = re.search(r'exile an? (white|blue|black|red|green) card from your hand', t, re.I)
+            if m:                                                        # the pitched card goes (28 Nov: it stayed in hand)
+                col = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}[m.group(1).lower()]
+                x = next((h for h in g.hand if not g.is_land(h) and col in card(h)['ci'] and h not in getattr(g.mod, 'KEY', [])), None)
+                if x: g.hand.remove(x); g.stats['pitched'] += 1
+        if hasattr(g, 'charge_pact'): g.charge_pact(c)                   # Pact of Negation: {3}{U}{U} next upkeep or we lose (28 Nov: was never charged)
+        cst = s.opp[s._caster] if (s.opp and getattr(s, '_caster', None) is not None) else None
+        if cst is not None and re.search(r'Its controller creates two Treasure tokens', t): cst.treasure = getattr(cst, 'treasure', 0) + 2; g.stats['gift_treasure'] += 2   # An Offer You Can't Refuse
+        if cst is not None and re.search(r'Its controller creates a 2/2 blue Bird creature token with flying', t): cst.tok += 1; cst.fly_tok += 1; g.stats['gift_bird'] += 1   # Swan Song
         if mn: g.protect_n = {'two': 2, 'three': 3, 'four': 4, 'five': 5}[mn.group(1)]
         m = re.search(r'You gain (\d+) life', g.text(c))
         if m: g.gain_life(int(m.group(1)))
@@ -200,7 +214,7 @@ class Pod:
         if hasattr(g.mod, 'after_wipe'): g.mod.after_wipe(g)
     # ---------------------------------------------------------------- effects
     def kill_creature(s, k, c, prm, cols):
-        g = s.g; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
+        g = s.g; s._caster = k; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
         import combo
         tgt = combo.target(g, 'creature') or car or next((p for p in g.bf if p.name == g.cmd), None)
         sc = g.mod.second(g, car) if hasattr(g.mod, 'second') else None
@@ -228,7 +242,7 @@ class Pod:
         et = g.mod.engine_target(g) if hasattr(g.mod, 'engine_target') else None
         return et
     def kill_noncreature(s, k, c, cols, art_only=False, uncounterable=False):
-        g = s.g; p = s.best_noncreature()
+        g = s.g; s._caster = k; p = s.best_noncreature()
         if p is None or (art_only and 'Artifact' not in card(p.name)['type']): return False
         if 'indestructible' in p.tags or re.search(r'(^|\n)Indestructible', g.text(p.name)): return False
         r = s.respond('destroy', cols, 'art', uncounterable)
@@ -308,7 +322,7 @@ class Pod:
                 back = next((c for c in s.gy[Y] if CARDS[c][1] in ('kill', 'counter', 'wipe') and CARDS[c][4] in ('i', 's')), None)   # once a turn: an instant/sorcery from her graveyard (then exiled)
                 if back: s.gy[Y].remove(back); s.hand[Y].append(back); s.emet_T = g.T; g.stats['emet_recast'] += 1
             for e in s.engines[k]:
-                if e == 'engine_art' and s.at_us(): s.kill_noncreature(k, 'Goblin Trashmaster', 'R', art_only=True)
+                if e == 'engine_art' and s.at_us(): s.kill_noncreature(k, 'Goblin Trashmaster', 'R', art_only=True, uncounterable=True)   # an activated ability: no counterspell stops it (28 Nov)
                 if e == 'engine_ping':
                     small = [p for p in g.bf if g.is_cre_perm(p) and p.t + p.ctr <= 1 and not s.indestructible(p)]
                     if small and s.at_us(): g.leave(small[0]); g.stats['pod_pinged'] += 1
@@ -317,7 +331,7 @@ class Pod:
             opts = [c for c in s.hand[k] if CARDS[c][4] == 's' and s.can_cast(k, c)] + [c for c in s.hand[k] if CARDS[c][1] in ('edict',) and s.can_cast(k, c)]
             for c in dict.fromkeys(opts):
                 _, kind, prm, mv, sp, cols = CARDS[c]
-                if kind == 'edict': s.spend(k, c); s.edict(prm.get('n', 1), prm.get('kind', 'any')); break
+                if kind == 'edict': s._caster = k; s.spend(k, c); s.edict(prm.get('n', 1), prm.get('kind', 'any')); break
                 if kind in ('engine_art', 'engine_ping', 'engine_edict'): s.spend(k, c); s.engines[k].append(kind); break
                 if kind == 'wipe':
                     big = s.threat() and g.count(g.is_cre_perm) >= 1
@@ -378,6 +392,7 @@ class Pod:
         if c == 'Skyclave Apparition': g.sky = getattr(g, 'sky', []) + [(o.k, card(o.CMD if n == o.CMD else n)['mv'] if n != 'token' else 0)]
         if re.search(r'controller gains life equal to its power', t): o.gain(int(card(n)['p'] or 1) if n not in ('token',) and card(n)['p'] and str(card(n)['p']).isdigit() else 1)
         if re.search(r'search their library for a basic land', t): o.lands += 1; o.spent += 1; g.stats['path_land'] += 1      # Path: they ramp a (tapped) basic
+        if re.search(r'Its controller creates a 3/3 green Beast creature token', t): o.tok += 1; g.stats['gift_beast'] += 1     # Beast Within (28 Nov: they got nothing)
         if re.search(r'up to two target', t, re.I):                     # Force of Vigor: a second target
             b = s.best_threat(kinds)
             if b: b[1].remove(b[2], exile=s._exile); g.stats['ans_hit'] += 1

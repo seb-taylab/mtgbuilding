@@ -131,6 +131,27 @@ C('Natural Order', [H('sim_landfall.resolve: sacrifices our least useful green c
 C("Green Sun's Zenith", [H("sim_landfall.cost / resolve: X = 7 (Avenger) or 8 (Craterhoof) paid; the creature onto the battlefield. It goes to the graveyard instead of shuffling back (understates it)", ['LF-gsz'])], ['tutor'], TP, ['LF-gsz'])
 C('Finale of Devastation', [H('sim_landfall.cost / resolve: X = 7 or 8 paid, from the library; the X 10+ pump is never reached (understates it)', ['LF-gsz'])], ['tutor'], TP, ['LF-gsz'])
 
+# ================================================================== round 4 (28 Nov): interaction
+HELD = ['protection', 'interaction']; HP = 'held in hand: pod.respond casts it when the pod aims removal, a wipe or an edict-free answer at our board and its mana is open'
+CNT = "pod.respond: counters a removal SPELL aimed at our board (not abilities: Trashmaster, Gempalm's cycling). Never used on the opponents' own threats (understates it) - reopen if their threat spells become counterable"
+C('Negate', [H(CNT + ' - noncreature spells only (all the pod\'s removal spells are)', ['LF-ctr-negate', 'LF-ctr-not-abilities'])], HELD, HP, ['LF-ctr-negate'])
+C("An Offer You Can't Refuse", [H(CNT + '; its controller gets two Treasures (their mana)', ['LF-ctr-negate', 'LF-ctr-offer'])], HELD, HP, ['LF-ctr-offer'])
+C('Swan Song', [H(CNT + ' - enchantment / instant / sorcery; its controller gets a 2/2 flying Bird', ['LF-ctr-swan'])], HELD, HP, ['LF-ctr-swan'])
+C('Fierce Guardianship', [H('pod.respond: free while our commander is on the battlefield, else its 3 mana', ['LF-ctr-fierce']), H(CNT, ['LF-ctr-fierce'])], HELD, HP, ['LF-ctr-fierce'])
+C('Force of Negation', [H("pod.respond: free only on an opponent's turn, by exiling a blue card from hand (not a key piece); else 3 mana", ['LF-ctr-fon']), H(CNT + '; the countered spell is exiled (the pod never recasts it either way)', ['LF-ctr-fon'])], HELD, HP, ['LF-ctr-fon'])
+C('Pact of Negation', [H(CNT + ' - free now', ['LF-ctr-pact']), H('core.charge_pact / pact_ok: {3}{U}{U} at our next upkeep (we lose if we cannot); only cast when the lands can pay it', ['LF-ctr-pact'])], HELD, HP, ['LF-ctr-pact'])
+C('Forceful Denial', [IN('cascade: the cascaded spell is never cast (it is a "may"; understates it) - reopen if cascade is modelled'), H(CNT + ' - its full 5 mana (the reminder text does not make it free)', ['LF-ctr-forceful'])], HELD, HP, ['LF-ctr-forceful'])
+C('Hurl into History', [IN('counters artifact or creature spells only: the pod model aims no such spell at our board, so the pilot never casts it (understates it; discover never happens) - reopen if their creature/artifact spells become counterable')], HELD, HP, ['LF-ctr-hurl'])
+C('Heroic Intervention', [H('pod.respond: hexproof + indestructible - stops targeted removal (exile too, via hexproof) and destroy wipes; not exile / -X/-X wipes', ['LF-heroic'])], HELD, HP, ['LF-heroic'])
+C('Simic Charm', [IN('choose one: the pilot only ever chooses the hexproof mode'), IN('+3/+3 mode never chosen (understates it)'),
+   H('pod.respond: permanents we control gain hexproof - stops targeted removal, not wipes', ['LF-simic-charm']), IN('bounce mode never chosen (understates it)')], HELD, HP, ['LF-simic-charm'])
+C('Beast Within', [H("pod.answer / window: destroys the opponents' best threat of any permanent type; its controller gets a 3/3 Beast (a body)", ['LF-beast-within'])], ['removal'], 'pod.window: cast at instant speed on their turn when a threat scores above the answer threshold', ['LF-beast-within'])
+C('Manglehorn', [H("sim_landfall.on_enter -> core.control_shot: destroys their best artifact threat if there is one ('may')", ['LF-manglehorn']),
+   H("threats.Opp.resolve / mana: their artifacts enter tapped - a new rock gives no mana that turn", ['LF-manglehorn'])], ['removal', 'stax'], 'base.priority', ['LF-manglehorn'], inherent=BODY('LF-manglehorn'))
+C('Scourge of Fleets', [H("sim_landfall.on_enter: every opponent creature with toughness <= our Islands back to hand (commanders too, recast at the same cost); their tokens vanish", ['LF-scourge'])], ['tempo', 'board reset'], 'base.priority', ['LF-scourge'], inherent=BODY('LF-scourge'))
+C('Sink into Stupor // Soporific Springs', [IN('the spell face is never cast: the pilot always plays this card as its land face (legal choice; understates it) - reopen if MDFC choice is modelled'), IN('the face separator'),
+   H('core.enters_tapped: pay 3 life (turn 2+, 11+ life) or tapped', ['LF-sink']), H('core.land_colours: {U}', ['LF-sink'])], LAND, PILOT, ['LF-sink'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

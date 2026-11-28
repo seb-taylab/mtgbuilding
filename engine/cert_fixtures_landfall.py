@@ -320,3 +320,74 @@ def _():   # Green Sun's Zenith / Finale of Devastation: X paid (7 for Avenger, 
     g = LG(lib=['Avenger of Zendikar', 'Craterhoof Behemoth']); lands(g, 9); cst, x = MO().cost(g, "Green Sun's Zenith"); cast(g, "Green Sun's Zenith")
     a = x in (7, 8) and (on(g, 'Avenger of Zendikar') or on(g, 'Craterhoof Behemoth'))
     g2 = LG(lib=['Avenger of Zendikar']); lands(g2, 9); cast(g2, 'Finale of Devastation'); return a and on(g2, 'Avenger of Zendikar') is not None
+# ================================================================== round 4 (28 Nov): interaction
+def held(c, T=6, their=True, pool=5, extra=(), cmd_out=True):
+    """A pod landfall game with c held in hand and exactly `pool` mana open (untapped Islands; the rest tapped), on an opponent's turn (their=True) or ours."""
+    g = LPG(T=T); g.hand = [c] + list(extra); g.pool_left = pool; g.pod.cur_k = 0 if their else -1; g.pod._caster = 1
+    [land(g, 'Island', tapped=i >= pool) for i in range(6)]
+    if cmd_out: g.cmd_zone = False; g.enter('Aesi, Tyrant of Gyre Strait', sick=False)
+    return g
+@fx('LF-ctr-negate')
+def _():   # Negate / An Offer You Can't Refuse: counter target noncreature spell - stops removal aimed at us; needs its mana
+    g = held('Negate', pool=2); a = g.pod.respond('destroy', 'B', 'target') == 'all' and 'Negate' in g.gy and g.pool_left == 0
+    g2 = held('Negate', pool=1); return a and g2.pod.respond('destroy', 'B', 'target') is False and 'Negate' in g2.hand
+@fx('LF-ctr-offer')
+def _():   # An Offer You Can't Refuse: its controller creates two Treasure tokens
+    g = held("An Offer You Can't Refuse", pool=1); o = g.pod.opp[1]; t0 = getattr(o, 'treasure', 0)
+    return g.pod.respond('destroy', 'B', 'target') == 'all' and o.treasure == t0 + 2
+@fx('LF-ctr-swan')
+def _():   # Swan Song: counter an enchantment / instant / sorcery; its controller gets a 2/2 flying Bird
+    g = held('Swan Song', pool=1); o = g.pod.opp[1]; return g.pod.respond('destroy', 'B', 'wipe') == 'all' and o.tok == 1 and o.fly_tok == 1
+@fx('LF-ctr-fierce')
+def _():   # Fierce Guardianship: free while we control our commander; otherwise its 3 mana
+    g = held('Fierce Guardianship', pool=0); a = g.pod.respond('destroy', 'B', 'target') == 'all'
+    g2 = held('Fierce Guardianship', pool=0, cmd_out=False); return a and g2.pod.respond('destroy', 'B', 'target') is False
+@fx('LF-ctr-fon')
+def _():   # Force of Negation: free by exiling a BLUE card, only if it's not our turn; else 3 mana
+    g = held('Force of Negation', pool=0, extra=['Negate']); a = g.pod.respond('destroy', 'B', 'target') == 'all' and 'Negate' not in g.hand
+    g2 = held('Force of Negation', pool=0, their=False, extra=['Negate']); b = g2.pod.respond('destroy', 'B', 'target') is False
+    g3 = held('Force of Negation', pool=0, extra=['Rampant Growth']); return a and b and g3.pod.respond('destroy', 'B', 'target') is False
+@fx('LF-ctr-pact')
+def _():   # Pact of Negation: free now, {3}{U}{U} at our next upkeep (charged) - only cast when the lands can pay it
+    g = held('Pact of Negation', pool=0); a = g.pod.respond('destroy', 'B', 'target') == 'all' and len(g.pact_due) == 1
+    g2 = held('Pact of Negation', pool=0); [g2.leave(p) for p in [p for p in g2.bf if 'land' in p.tags][2:]]
+    return a and g2.pod.respond('destroy', 'B', 'target') is False
+@fx('LF-ctr-forceful')
+def _():   # Forceful Denial: counter target spell (5 mana) - the cascade spell is declined
+    g = held('Forceful Denial', pool=5); a = g.pod.respond('exile', 'W', 'target') == 'all'
+    g2 = held('Forceful Denial', pool=4); return a and g2.pod.respond('exile', 'W', 'target') is False
+@fx('LF-ctr-hurl')
+def _():   # Hurl into History: artifact or creature spells only - it never stops the pod's removal spells
+    g = held('Hurl into History', pool=5); return g.pod.respond('destroy', 'B', 'target') is False and 'Hurl into History' in g.hand
+@fx('LF-heroic')
+def _():   # Heroic Intervention: hexproof and indestructible - stops a destroy wipe and targeted removal; not an exile wipe
+    g = held('Heroic Intervention', pool=2); a = g.pod.respond('destroy', 'B', 'wipe') == 'all'
+    g2 = held('Heroic Intervention', pool=2); b = g2.pod.respond('exile', 'W', 'target') == 'all'
+    g3 = held('Heroic Intervention', pool=2); return a and b and g3.pod.respond('exile', 'W', 'wipe') is False
+@fx('LF-simic-charm')
+def _():   # Simic Charm, hexproof mode: saves from targeted removal, not from a wipe (the other modes are never used)
+    g = held('Simic Charm', pool=2); a = g.pod.respond('destroy', 'B', 'target') == 'all'
+    g2 = held('Simic Charm', pool=2); return a and g2.pod.respond('destroy', 'B', 'wipe') is False
+@fx('LF-beast-within')
+def _():   # Beast Within: destroy their best threat (any permanent type); its controller gets a 3/3 Beast
+    g = LPG(T=6); o = g.pod.opp[1]; o.cmd_on = True; return g.pod.answer('Beast Within') and not o.cmd_on and o.tok == 1
+@fx('LF-manglehorn')
+def _():   # Manglehorn: on entering, destroy their best artifact; while it is out, their artifacts enter tapped (a new rock gives no mana that turn)
+    g = LPG(T=6); s_ = g.pod.opp[1]; s_.bf['Phyrexian Altar'] = 1; g.enter('Manglehorn'); a = s_.bf['Phyrexian Altar'] == 0; o = g.pod.opp[2]
+    g.pod.cur_k = 2; m0 = o.mana(); o.resolve('Arcane Signet'); b = o.mana() == m0
+    g2 = LPG(T=6); o2 = g2.pod.opp[2]; m1 = o2.mana(); o2.resolve('Arcane Signet'); return a and b and o2.mana() == m1 + 1
+@fx('LF-scourge')
+def _():   # Scourge of Fleets: their creatures with toughness <= Islands we control go back to hand; tokens vanish
+    g = LPG(T=8); [land(g, 'Island') for _ in range(3)]; k = g.pod.opp[0]; k.cmd_on = True; k.tok = 6; y = g.pod.opp[2]; y.cmd_on = True
+    g.enter('Scourge of Fleets'); a = not k.cmd_on and k.tok == 0 and y.cmd_on                                   # Krenko 3/3 bounced, Y'shtola 2/4 stays
+    g2 = LPG(T=8); land(g2, 'Forest'); k2 = g2.pod.opp[0]; k2.cmd_on = True; k2.tok = 4; g2.enter('Scourge of Fleets'); return a and k2.cmd_on and k2.tok == 4
+@fx('LF-sink')
+def _():   # Sink into Stupor // Soporific Springs: always played as its land face - pay 3 life (turn 2+, 11+ life) or tapped; taps for {U}; never held as protection
+    n = 'Sink into Stupor // Soporific Springs'
+    g = LG(T=3); drop(g, n); p = on(g, n); a = p is not None and not p.tapped and g.mylife == 37 and g.land_colours(n) == {'U'}
+    g2 = held(n, pool=3); return a and g2.pod.respond('destroy', 'B', 'target') is False
+@fx('LF-ctr-not-abilities')
+def _():   # counterspells stop spells only: Goblin Trashmaster's ability and Gempalm Incinerator's cycling trigger go through Negate
+    import pod as PODM
+    g = held('Negate', pool=2); r = g.pod.respond('destroy', 'R', 'art', True); a = r is False and 'Negate' in g.hand
+    return a and PODM.CARDS['Gempalm Incinerator'][2].get('uncounterable') == 1

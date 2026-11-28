@@ -138,6 +138,16 @@ class Landfall(Base):
             g.gain_life(3); g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.sacrifice(p)
         elif n == 'Wood Elves': g.put_lands(1, tapped=False)
         elif n == 'Tireless Tracker': pass
+        elif n == 'Scourge of Fleets' and g.pod and g.pod.v2 and g.pod.opp:   # bounce every opponent creature with toughness X or less, X = Islands we control (28 Nov: did nothing)
+            X = sum(1 for q in g.bf if 'land' in q.tags and not q.token and 'Island' in g.ltype(q))
+            from threats import is_cre
+            for o in g.pod.opp:
+                if o.dead or X < 1: continue
+                if o.tok: g.stats['scourge_tokens'] += o.tok; o.tok = 0; o.fly_tok = 0; o.sick_tok = 0      # their tokens (1/1 Goblins, Wizards, Birds) cease to exist
+                for c in [c for c in list(o.bf) if o.bf[c] > 0 and is_cre(c) and str(card(c)['t']).isdigit() and int(card(c)['t']) <= X]:
+                    o.hand += [c] * o.bf[c]; g.stats['scourge_bounced'] += o.bf[c]; o.bf[c] = 0
+                if o.cmd_on and str(card(o.CMD)['t']).isdigit() and int(card(o.CMD)['t']) <= X: o.cmd_on = False; g.stats['scourge_cmd'] += 1   # to hand: recast at the same cost
+        elif not p.token and g.pod and g.pod.v2 and re.search(r'When this creature enters, you may (destroy|exile) target', g.text(n)): g.control_shot(n)   # Manglehorn: its ETB removal at their board (28 Nov: never fired)
         elif n == 'Eternal Witness': g.draw(1)
         elif n == 'Coiling Oracle' and g.lib:                                    # reveal the top card: a land goes onto the battlefield (landfall), anything else to hand (28 Nov: was a plain draw)
             x = g.lib.pop(0)
