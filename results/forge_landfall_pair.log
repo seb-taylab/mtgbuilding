@@ -1,0 +1,58 @@
+aesi_landfall_v9 seat 4 vs pod: WON (turn 14, 74s)
+aesi_landfall_v10 seat 2 vs pod: lost to B3_yshtola_nights_blessed (turn 16, 61s)
+aesi_landfall_v9 seat 3 vs pod: lost to B3_yshtola_nights_blessed (turn 20, 146s)
+aesi_landfall_v9 seat 2 vs pod: lost to B3_krenko_mob_boss (turn 14, 71s)
+aesi_landfall_v10 seat 3 vs pod: WON (turn 21, 238s)
+aesi_landfall_v10 seat 1 vs pod: WON (turn 22, 615s)
+aesi_landfall_v10 seat 2 vs pod: lost to B3_yshtola_nights_blessed (turn 22, 366s)
+aesi_landfall_v10 seat 4 vs pod: lost to B3_sephiroth_fabled_soldier (turn 20, 209s)
+aesi_landfall_v10 seat 3 vs pod: WON (turn 16, 627s)
+aesi_landfall_v9 seat 2 vs pod: lost to B3_yshtola_nights_blessed (turn 21, 205s)
+aesi_landfall_v9 seat 1 vs pod: lost to B3_yshtola_nights_blessed (turn 25, 300s)
+aesi_landfall_v10 seat 4 vs pod: lost to B3_yshtola_nights_blessed (turn 20, 230s)
+aesi_landfall_v10 seat 3 vs pod: lost to B3_sephiroth_fabled_soldier (turn 18, 111s)
+aesi_landfall_v9 seat 4 vs pod: WON (turn 20, 110s)
+aesi_landfall_v10 seat 1 vs pod: WON (turn 18, 625s)
+aesi_landfall_v10 seat 4 vs pod: lost to B3_sephiroth_fabled_soldier (turn 16, 129s)
+aesi_landfall_v9 seat 2 vs pod: lost to B3_krenko_mob_boss (turn 21, 178s)
+aesi_landfall_v10 seat 2 vs pod: lost to B3_yshtola_nights_blessed (turn 18, 98s)
+aesi_landfall_v10 seat 2 vs pod: lost to B3_krenko_mob_boss (turn 13, 619s)
+aesi_landfall_v9 seat 2 vs pod: lost to B3_krenko_mob_boss (turn 14, 108s)
+aesi_landfall_v9 seat 3 vs pod: lost to B3_krenko_mob_boss (turn 16, 299s)
+aesi_landfall_v9 seat 4 vs pod: lost to B3_sephiroth_fabled_soldier (turn 21, 182s)
+aesi_landfall_v10 seat 1 vs pod: lost to B3_krenko_mob_boss (turn 16, 109s)
+aesi_landfall_v9 seat 3 vs pod: lost to B3_sephiroth_fabled_soldier (turn 25, 186s)
+aesi_landfall_v9 seat 1 vs pod: lost to B3_sephiroth_fabled_soldier (turn 21, 123s)
+aesi_landfall_v10 seat 1 vs pod: lost to B3_sephiroth_fabled_soldier (turn 19, 92s)
+aesi_landfall_v9 seat 4 vs pod: lost to B3_krenko_mob_boss (turn 15, 622s)
+aesi_landfall_v9 seat 1 vs pod: lost to B3_sephiroth_fabled_soldier (turn 25, 350s)
+aesi_landfall_v10 seat 3 vs pod: WON (turn 30, 618s)
+aesi_landfall_v10 seat 4 vs pod: lost to B3_yshtola_nights_blessed (turn 17, 232s)
+aesi_landfall_v9 seat 1 vs pod: lost to B3_yshtola_nights_blessed (turn 23, 85s)
+aesi_landfall_v9 seat 3 vs pod: lost to B3_krenko_mob_boss (turn 16, 613s)
+deck             opp           games    win %        95% range   draws  avg turns
+aesi_landfall_v10 pod+T6           16      31%       9% -  54%      0%       18.9   lands by our T4 4.2 (3 or fewer: 18%), commander cast on our turn 5.4
+aesi_landfall_v9 pod+T6           32      12%       1% -  24%      0%       19.2   lands by our T4 3.9 (3 or fewer: 21%), commander cast on our turn 6.3
+wakanda_v14      pod              32      12%       1% -  24%      0%       18.0   lands by our T4 3.9 (3 or fewer: 12%), commander cast on our turn 4.0
+wakanda_v16      b3               10      10%       0% -  29%      0%       19.7   lands by our T4 4.0 (3 or fewer: 0%), commander cast on our turn 3.4
+wakanda_v16      pod              40      18%       6% -  29%      0%       18.4   lands by our T4 3.9 (3 or fewer: 12%), commander cast on our turn 3.9
+wakanda_v16      pod+T6           12       8%       0% -  24%      8%       18.2   lands by our T4 3.6 (3 or fewer: 33%), commander cast on our turn 3.7
+wakanda_v16      pod+T6+Reck      12       0%       0% -   0%      8%       18.8   lands by our T4 3.6 (3 or fewer: 33%), commander cast on our turn 3.7
+winota_v12       pod              32      31%      15% -  47%      0%       17.4   lands by our T4 3.6 (3 or fewer: 31%), commander cast on our turn 4.8
+winota_v13       b3               10      20%       0% -  45%      0%       17.3   lands by our T4 3.8 (3 or fewer: 10%), commander cast on our turn 4.5
+winota_v13       pod              40      15%       4% -  26%      0%       18.1   lands by our T4 3.6 (3 or fewer: 29%), commander cast on our turn 4.4
+winota_v13       pod+T6           12      25%       1% -  50%      0%       19.1   lands by our T4 3.6 (3 or fewer: 41%), commander cast on our turn 4.5
+winota_v13       pod+T6+Reck      12      25%       1% -  50%      0%       20.2   lands by our T4 3.6 (3 or fewer: 41%), commander cast on our turn 4.5
+(a fair 4-player share is 25%; the model figure to compare is its pod win)
+
+Speed (games with our-turn data only): how soon we win and die, counted in OUR turns - the model's T8 figure is "won by our turn 8"
+deck             opp           games  won by our T8  our turn at win  first death rnd    game rounds
+aesi_landfall_v10 pod+T6           16             0%   11 (of 5 wins)              7.9            9.4
+aesi_landfall_v9 pod+T6           32             3%   12 (of 4 wins)              8.1            9.5
+wakanda_v16      pod               8             0%                -              7.8            9.3
+wakanda_v16      pod+T6           12             0%    9 (of 1 wins)              7.6            9.0
+wakanda_v16      pod+T6+Reck      12             0%                -              7.6            9.2
+winota_v13       pod               8             0%                -              7.7            9.2
+winota_v13       pod+T6           12             8%   12 (of 3 wins)              7.6            9.5
+winota_v13       pod+T6+Reck      12            17%    8 (of 3 wins)              7.6           10.0
+EXIT 0
