@@ -16,6 +16,7 @@ RECUR = {'Ramunap Excavator', 'Crucible of Worlds', 'Conduit of Worlds'}
 FETCH = re.compile(r'Sacrifice [^:]*: Search your library for', re.I)
 
 class Landfall(Base):
+    POD_READY = True               # 29 Nov: certified 100/100 - plays against the pod model v2 (its real lists, answers, counters, attacks)
     KEY = ['Craterhoof Behemoth', 'Avenger of Zendikar', 'Scute Swarm', 'Exploration', 'Azusa, Lost but Seeking', 'Tatyova, Steward of Tides']
     HOLD = {'Craterhoof Behemoth'}
     def extra_drops(s, g):
