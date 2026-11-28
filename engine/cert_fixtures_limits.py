@@ -185,3 +185,27 @@ def _():   # 'Equipped creature ... has ... lifelink' (Loxodon Warhammer) - life
     g = PV(T=5); t = tchalla(g); a = M().links(g, t); e = perm(g, 'Loxodon Warhammer'); M().attach(g, e, t); b = M().links(g, t)
     g2 = PV(T=5); t2 = tchalla(g2); e2 = perm(g2, 'Bonesplitter'); M().attach(g2, e2, t2)
     return not a and b and not M().links(g2, t2)
+# ------------------------------------------------------------------ Doubling Season (owner owns one, 28 Nov)
+from cert_fixtures import W, perm, tchalla, land
+@fx('DS-vibranium')
+def _():   # 'If an effect would create one or more tokens under your control, it creates twice that many' - T'Challa's ETB: two Vibranium
+    g = W(); perm(g, 'Doubling Season'); tchalla(g); return sum(1 for p in g.bf if 'vib' in p.tags) == 2
+@fx('DS-stacks-with-procession')
+def _():   # two replacement effects, each doubles: four
+    g = W(); perm(g, 'Doubling Season'); perm(g, 'Anointed Procession'); tchalla(g); return sum(1 for p in g.bf if 'vib' in p.tags) == 4
+@fx('DS-treasure')
+def _():   # core.make (Treasure / Clue / creature tokens) doubles too
+    g = W(); perm(g, 'Doubling Season'); n0 = len(g.bf); g.make('treasure'); return len(g.bf) - n0 == 2
+@fx('DS-tchalla-counters')
+def _():   # 'If an effect would put one or more counters on a permanent you control, it puts twice that many' - T'Challa's two counters become four
+    g = W(T=5, hand=['Thran Dynamo', 'Sol Ring']); perm(g, 'Doubling Season'); t = tchalla(g); [land(g, 'Plains') for _ in range(5)]
+    M().main(g); return t.ctr == 4
+@fx('DS-inscription')
+def _():   # Inscription of Abundance's two counters: four
+    g = W(T=7, hand=['Inscription of Abundance']); perm(g, 'Doubling Season'); t = tchalla(g); [land(g, 'Forest') for _ in range(2)]; M().one_combat(g, t, True); return t.ctr == 4
+@fx('DS-not-without-it')
+def _():   # control: no Doubling Season, no doubling
+    g = W(); tchalla(g); a = sum(1 for p in g.bf if 'vib' in p.tags) == 1; return a and g.tokx() == 1 and g.ctrx() == 1
+@fx('DS-opponents-tokens')
+def _():   # 'under your control' only: the pod's tokens are not doubled (the pod model never reads our doublers)
+    import inspect, threats; return 'tokx' not in inspect.getsource(threats)

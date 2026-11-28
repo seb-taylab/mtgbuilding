@@ -323,8 +323,14 @@ class Game:
         if to == 'gy': s.gy.append(perm.name)
     def sacrifice(s, perm):
         s.leave(perm); s.mod.on_sac(s, perm)
+    def tokx(s):
+        """Token doublers we control: Anointed Procession, Doubling Season - 'twice that many' each, so they stack (both: four times)."""
+        return 2 ** sum(1 for p in s.bf if not p.token and p.name in ('Anointed Procession', 'Doubling Season'))
+    def ctrx(s):
+        """Doubling Season: 'If an effect would put one or more counters on a permanent you control, it puts twice that many of those counters.'"""
+        return 2 ** sum(1 for p in s.bf if not p.token and p.name == 'Doubling Season')
     def make(s, kind, n=1):
-        if s.on('Anointed Procession'): n *= 2                          # twice that many tokens
+        n *= s.tokx()                                                   # twice that many tokens (per doubler)
         for _ in range(n):
             if kind in ('treasure', 'clue', 'food'):
                 s.enter(kind.title(), token=True, sick=False, tags=('artifact', kind))
@@ -578,10 +584,10 @@ class Game:
         if any(not p.token and OCELOT.search(s.text(p.name)) for p in s.bf) and len(s.bf) >= 10: s.blessing = True     # ascend: the city's blessing stays once we control ten permanents
         for p in [p for p in s.bf if not p.token and OCELOT.search(s.text(p.name))]:
             if not any(getattr(q, 'hit_T', 0) == s.T and 'Lifelink' in (card(q.name).get('kw') or []) for q in s.bf if not q.token) and not getattr(s, 'gained_T', -1) == s.T: continue
-            s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_cat'] += 1
+            for _ in range(s.tokx()): s.enter('Cat', token=True, p=1, t=1, tags=('creature',)); s.stats['ocelot_cat'] += 1
             if getattr(s, 'blessing', False):                    # a copy of each token that entered this turn
                 for q in [q for q in s.bf if q.token and getattr(q, 'born', -1) == s.T and 'creature' in q.tags]:
-                    s.enter(q.name, token=True, p=q.p, t=q.t, tags=tuple(q.tags)); s.stats['ocelot_copy'] += 1
+                    for _ in range(s.tokx()): s.enter(q.name, token=True, p=q.p, t=q.t, tags=tuple(q.tags)); s.stats['ocelot_copy'] += 1
     def opponents_turns(s):
         if s.pod:
             for p in s.bf:
