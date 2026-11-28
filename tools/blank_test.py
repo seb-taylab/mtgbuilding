@@ -3,7 +3,7 @@
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'engine')); os.chdir(os.path.join(HERE, '..', 'engine'))
 import core, fastrun, importlib
-deck, modn = sys.argv[1:3]; N = int(sys.argv[3]) if len(sys.argv) > 3 else 1000; out = sys.argv[4] if len(sys.argv) > 4 else None
+deck, modn = sys.argv[1:3]; N = int(sys.argv[3]) if len(sys.argv) > 3 else 1000; out = os.path.abspath(os.path.join(HERE, '..', sys.argv[4])) if len(sys.argv) > 4 else None   # relative to the repo root
 m = importlib.import_module(modn); D, C = core.load('../decks/' + deck)
 rows = lambda d: [r[0] for r in fastrun.rows(m, d, C, 4242, N)]
 b = rows(D); res = []

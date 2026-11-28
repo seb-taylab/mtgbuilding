@@ -435,3 +435,12 @@ def _():   # no mana open and no free cost: no counter
 @fx('LF-ctr-threat-fierce')
 def _():   # Fierce Guardianship is free with our commander out: counters Coat of Arms with no mana open
     g, o, cast = opp_casts('Coat of Arms', 0, 'Fierce Guardianship', pool=0); return o.bf['Coat of Arms'] == 0
+# ================================================================== round 8 (29 Nov): the pod's real blockers
+@fx('BLK-real-boards')
+def _():   # our 9 ground attackers split 3/3/3 over three opponents: Krenko (20 untapped Goblins) blocks his 3, the empty boards block none; fliers unblocked
+    g = LPG(T=7); k, sp, y = g.pod.opp; k.tok = 20; k.cmd_on = True; sp.cmd_on = False; y.cmd_on = False
+    atk = [g.make((2, 2, ('Insect',))) or g.bf[-1] for _ in range(9)]
+    hit, dmg = MO().swing(g, atk, lambda p: 2); a = len(hit) == 6 and dmg == 12
+    k.tapped_n = 21; hit2, _ = MO().swing(g, atk, lambda p: 2); b = len(hit2) == 9                    # their attackers are tapped: no blocks
+    g3 = LPG(T=7); [o.__setattr__('tok', 5) for o in g3.pod.opp]; atk3 = [g3.make((2, 2, ('Insect',))) or g3.bf[-1] for _ in range(4)]
+    hit3, _ = MO().swing(g3, atk3, lambda p: 2); return a and b and len(hit3) == 0

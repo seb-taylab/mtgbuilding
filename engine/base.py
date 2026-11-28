@@ -1,5 +1,5 @@
 """Generic pilot: land drops, commander, priority casting, generic ramp/draw spells, simple combat."""
-import re
+import re, os
 from core import card, pips, Perm, ctl, SILENCE
 
 WORD = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
@@ -8,6 +8,7 @@ LANDWORD = re.compile(r'\b(land|forest|plains|island|mountain|swamp|basic)\b')
 EXTRA_LAND = re.compile(r'you may play an additional land this turn', re.I)
 HARM = re.compile(r'^Harmonize (\{[^}\n]*\}(?:\{[^}\n]*\})*)', re.M)
 STOP = {'or', 'and', 'a', 'an', 'with', 'mana', 'value', 'the', 'white', 'blue', 'black', 'red', 'green', 'colorless', 'multicolored', 'nonland', 'noncreature', 'nonlegendary', 'legendary', 'basic', 'permanent', 'card', 'cards', 'different', 'named', 'one', 'two', 'up', 'to', 'of', 'other', 'any', 'number', 'historic', 'snow', 'instant', 'sorcery', 'creature', 'artifact', 'enchantment', 'land', 'planeswalker'}
+BLKREAL = os.environ.get('BLKREAL', '1') == '1'   # 29 Nov: our attacks are blocked by the pod's real untapped creatures (0 = old abstract 0-3 blockers)
 class Base:
     CMD_EARLY = True          # cast commander as soon as possible
     HOLD = set()              # cards never cast proactively (held as protection / combo spares)
@@ -243,10 +244,18 @@ class Base:
         if p.token: return False
         t = g.text(p.name); kw = card(p.name).get('kw') or []
         return 'Flying' in kw or "can't be blocked" in t or 'Menace' in kw or 'Trample' in kw
+    def real_blockers(s, g, n_ground):
+        """29 Nov: the pod's real boards block (was an abstract 0-3 whatever they had - Krenko's twenty Goblins blocked like three).
+        Our ground attackers are split evenly over the living opponents; each blocks the ones sent at it with its untapped creatures."""
+        opp = [o for k, o in enumerate(g.pod.opp) if not o.dead and g.life[k] > 0]
+        if not opp or not n_ground: return 0
+        share = -(-n_ground // len(opp))
+        k = sum(min(share, max(0, o.creatures() - o.tapped_n)) for o in opp)
+        g.stats['real_blocks'] += min(k, n_ground); return min(k, n_ground)
     def swing(s, g, atk, power):
         """Return (connected attackers, total damage) after the table's blockers eat the biggest non-evasive ones."""
-        k = g.blockers()
         ground = sorted([p for p in atk if not s.evasive(g, p)], key=power, reverse=True)
+        k = s.real_blockers(g, len(ground)) if (BLKREAL and g.pod and g.pod.v2 and g.pod.opp) else g.blockers()
         blocked = set(ground[:k])
         hit = [p for p in atk if p not in blocked]
         for p in hit: p.hit_T = g.T
