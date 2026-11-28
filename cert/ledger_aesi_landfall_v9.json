@@ -2850,5 +2850,119 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "See Beyond": {
+  "oracle_hash": "a0434ab328c8725c",
+  "clauses": [
+   {
+    "text": "Draw two cards, then shuffle a card from your hand into your library.",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve: draw two, then our least useful card shuffled back (one card net)",
+    "fixtures": [
+     "LF-see-beyond"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-see-beyond"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Inspired Idea": {
+  "oracle_hash": "f78b5079824d5fac",
+  "clauses": [
+   {
+    "text": "Cleave {3}{U}{U}",
+    "status": "HANDLED",
+    "where": "sim_landfall.cost: cleaved for {3}{U}{U} when 5 mana is open and we have no Reliquary Tower",
+    "fixtures": [
+     "LF-inspired-idea"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Draw three cards. [Your maximum hand size is reduced by three for the rest of the game.]",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve / core.cleanup: draw three; uncleaved, our maximum hand size is 3 lower for the rest of the game",
+    "fixtures": [
+     "LF-inspired-idea"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-inspired-idea"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lórien Revealed": {
+  "oracle_hash": "ce02010bfd214c5c",
+  "clauses": [
+   {
+    "text": "Draw three cards.",
+    "status": "HANDLED",
+    "where": "base.draw_n: draw three",
+    "fixtures": [
+     "LF-lorien"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Islandcycling {1}",
+    "status": "INAPPLICABLE",
+    "note": "islandcycling {1}: the pilot always hard-casts it (legal; understates it early) - reopen if cycling is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-lorien"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Predict": {
+  "oracle_hash": "56bc064a9b8df6f0",
+  "clauses": [
+   {
+    "text": "Choose a card name, then target player mills a card. If a card with the chosen name was milled this way, you draw two cards. Otherwise, you draw a card.",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve: we target ourselves and mill our top card; with the top card visible (Oracle of Mul Daya / Augur) we named it - draw two; blind, draw one",
+    "fixtures": [
+     "LF-predict"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "LF-predict"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

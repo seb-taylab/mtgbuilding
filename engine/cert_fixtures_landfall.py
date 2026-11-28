@@ -391,3 +391,20 @@ def _():   # counterspells stop spells only: Goblin Trashmaster's ability and Ge
     import pod as PODM
     g = held('Negate', pool=2); r = g.pod.respond('destroy', 'R', 'art', True); a = r is False and 'Negate' in g.hand
     return a and PODM.CARDS['Gempalm Incinerator'][2].get('uncounterable') == 1
+# ================================================================== round 5 (28 Nov): the draw spells
+@fx('LF-see-beyond')
+def _():   # See Beyond: draw two, then shuffle a card from hand back into the library - one card net
+    g = LG(hand=['Forest', 'Forest', 'Forest'], lib=['Sol Ring', 'Negate', 'Island']); cast(g, 'See Beyond'); return len(g.hand) == 4 and len(g.lib) == 2
+@fx('LF-predict')
+def _():   # Predict: mill our top card; we see it (Oracle of Mul Daya) -> named it, draw two; blind -> draw one
+    g = LG(lib=['Forest', 'Sol Ring', 'Negate']); g.enter('Oracle of Mul Daya', sick=False); cast(g, 'Predict'); a = len(g.hand) == 2 and 'Forest' in g.gy
+    g2 = LG(lib=['Forest', 'Sol Ring', 'Negate']); cast(g2, 'Predict'); return a and len(g2.hand) == 1 and 'Forest' in g2.gy
+@fx('LF-inspired-idea')
+def _():   # Inspired Idea: draw three; cast normally, our maximum hand size drops by three for the rest of the game; cleaved (5 mana), it does not
+    g = LG(lib=['Sol Ring'] * 4); [land(g, 'Island') for _ in range(3)]; c, x = MO().cost(g, 'Inspired Idea'); cast(g, 'Inspired Idea')
+    g.hand += ['Forest'] * 4; g.cleanup(); a = c == '{2}{U}' and len(g.hand) == 4
+    g2 = LG(lib=['Sol Ring'] * 4); [land(g2, 'Island') for _ in range(5)]; c2, _ = MO().cost(g2, 'Inspired Idea'); cast(g2, 'Inspired Idea')
+    g2.hand += ['Forest'] * 4; g2.cleanup(); return a and c2 == '{3}{U}{U}' and len(g2.hand) == 7
+@fx('LF-lorien')
+def _():   # Lórien Revealed: draw three (hard-cast; its islandcycling is not counted as cards)
+    g = LG(lib=['Sol Ring'] * 4); cast(g, 'Lórien Revealed'); return len(g.hand) == 3 and MO().draw_n(g, 'Lórien Revealed') == 3

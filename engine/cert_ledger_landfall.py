@@ -152,6 +152,14 @@ C('Scourge of Fleets', [H("sim_landfall.on_enter: every opponent creature with t
 C('Sink into Stupor // Soporific Springs', [IN('the spell face is never cast: the pilot always plays this card as its land face (legal choice; understates it) - reopen if MDFC choice is modelled'), IN('the face separator'),
    H('core.enters_tapped: pay 3 life (turn 2+, 11+ life) or tapped', ['LF-sink']), H('core.land_colours: {U}', ['LF-sink'])], LAND, PILOT, ['LF-sink'])
 
+# ================================================================== round 5 (28 Nov): the draw spells
+DRAW = ['card draw']; DP = 'base.priority'
+C('See Beyond', [H('sim_landfall.resolve: draw two, then our least useful card shuffled back (one card net)', ['LF-see-beyond'])], DRAW, DP, ['LF-see-beyond'])
+C('Inspired Idea', [H('sim_landfall.cost: cleaved for {3}{U}{U} when 5 mana is open and we have no Reliquary Tower', ['LF-inspired-idea']),
+   H('sim_landfall.resolve / core.cleanup: draw three; uncleaved, our maximum hand size is 3 lower for the rest of the game', ['LF-inspired-idea'])], DRAW, DP, ['LF-inspired-idea'])
+C('Lórien Revealed', [H('base.draw_n: draw three', ['LF-lorien']), IN('islandcycling {1}: the pilot always hard-casts it (legal; understates it early) - reopen if cycling is modelled')], DRAW, DP, ['LF-lorien'])
+C('Predict', [H('sim_landfall.resolve: we target ourselves and mill our top card; with the top card visible (Oracle of Mul Daya / Augur) we named it - draw two; blind, draw one', ['LF-predict'])], DRAW, DP, ['LF-predict'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

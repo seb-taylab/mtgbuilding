@@ -606,7 +606,7 @@ class Game:
         The pilot pitches spare lands once 5 are in play, otherwise the most expensive spells; a deck module can choose instead (discard_pick)."""
         if HANDMAX == 0: return
         if any(not p.token and re.search(r'no maximum hand size', s.text(p.name), re.I) for p in s.bf): return
-        mx = max(0, (10 if any(not p.token and re.search(r'Your maximum hand size is ten', s.text(p.name)) for p in s.bf) else 7) - 3 * sum(1 for c in s.gy if re.search(r'maximum hand size is reduced by three', s.text(c), re.I)))
+        mx = max(0, (10 if any(not p.token and re.search(r'Your maximum hand size is ten', s.text(p.name)) for p in s.bf) else 7) - 3 * max(0, sum(1 for c in s.gy if re.search(r'maximum hand size is reduced by three', s.text(c), re.I)) - getattr(s, 'cleaved', 0)))   # a cleaved Inspired Idea has no penalty
         while len(s.hand) > mx:
             pick = getattr(s.mod, 'discard_pick', None)
             c = pick(s) if pick else None

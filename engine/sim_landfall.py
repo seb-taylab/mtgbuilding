@@ -45,6 +45,13 @@ class Landfall(Base):
         need = sum(g.life[k] for k in g.alive())
         k = g.blockers()   # blockers die to trample; lose only their toughness (~2 each)
         return dmg - 2 * k >= need, X
+    def worst_in_hand(s, g):
+        """The card we would put back: an extra land once we have six or more lands, else our lowest-priority spell."""
+        if not g.hand: return None
+        ls = [c for c in g.hand if g.is_land(c)]
+        if ls and (g.n_lands() >= 6 or len(ls) >= 3): return ls[0]
+        sp = [c for c in g.hand if not g.is_land(c)]
+        return min(sp, key=lambda c: s.priority(g, c) or 0) if sp else ls[0]
     def colour(s, g, p):
         """A permanent's colours: a token's from its tags (Plants, Insects, Beasts are green), a card's from its identity."""
         if p.token: return {'G'} if p.tags & {'plant', 'scute', 'Insect', 'Beast'} else set()      # Plants, Insects, Scute copies, Beasts are green; Zombies black
@@ -83,6 +90,9 @@ class Landfall(Base):
     def cost(s, g, c):
         if c in ('Green Sun\'s Zenith', 'Finale of Devastation'):
             return card(c)['cost'], 8 if 'Craterhoof Behemoth' in g.lib and s.hoof_lethal(g)[0] else 7
+        if c == 'Inspired Idea':                                                 # cleave for {3}{U}{U} when we can, unless hand size does not matter (Reliquary Tower)
+            g.cleave_now = g.avail() >= 5 and not g.on('Reliquary Tower')
+            return ('{3}{U}{U}', 0) if g.cleave_now else (card(c)['cost'], 0)
         if c == 'Genesis Wave':                                                  # {X}{G}{G}{G}: X is paid (28 Nov: X was taken from mana left over, unpaid)
             g.gw_X = max(0, g.avail() - 3); return card(c)['cost'], g.gw_X
         return super().cost(g, c)
@@ -98,6 +108,17 @@ class Landfall(Base):
             if tgt in g.lib: g.lib.remove(tgt); g.enter(tgt)
             g.gy.append(c); return
         if c == 'Growth Spiral': g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.gy.append(c); return
+        if c == 'See Beyond':                                              # draw two, then shuffle a card from hand into the library (28 Nov: counted as +2)
+            g.draw(2); x = s.worst_in_hand(g)
+            if x: g.hand.remove(x); g.lib.insert(int(g.rng.random() * (len(g.lib) + 1)), x)
+            g.gy.append(c); return
+        if c == 'Predict':                                                 # name the top card if we can see it (Oracle of Mul Daya / Augur), target ourselves: draw 2; else draw 1 (28 Nov: always 2)
+            see = any(p.name in ('Oracle of Mul Daya', 'Augur of Autumn') for p in g.bf)
+            if g.lib: g.gy.append(g.lib.pop(0))
+            g.draw(2 if see else 1); g.stats['predict_hit' if see else 'predict_miss'] += 1; g.gy.append(c); return
+        if c == 'Inspired Idea':                                           # cleaved (5 mana): no hand-size penalty
+            if getattr(g, 'cleave_now', False): g.cleaved = getattr(g, 'cleaved', 0) + 1; g.stats['cleaved'] += 1
+            g.cleave_now = False; g.draw(3); g.gy.append(c); return
         if c == 'Three Visits': g.put_lands(1, tapped=False, types=('Forest',)); g.gy.append(c); return   # a Forest card only (28 Nov: took any basic)
         if c == 'Splendid Reclamation' or c == 'World Shaper' and False:
             for x in [x for x in g.gy if g.is_land(x)]:
