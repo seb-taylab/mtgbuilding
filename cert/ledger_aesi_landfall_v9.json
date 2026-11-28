@@ -2077,5 +2077,323 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Avenger of Zendikar": {
+  "oracle_hash": "019c5f7173925330",
+  "clauses": [
+   {
+    "text": "When this creature enters, create a 0/1 green Plant creature token for each land you control.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: a 0/1 green Plant per land we control",
+    "fixtures": [
+     "LF-avenger"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Landfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: a +1/+1 counter on each Plant per landfall (always taken)",
+    "fixtures": [
+     "LF-avenger"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "win condition"
+   ],
+   "pilot": "sim_landfall.priority: payoffs at 75; Craterhoof only when it kills or X >= 8 (HOLD)",
+   "fixtures": [
+    "LF-avenger"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-avenger",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Craterhoof Behemoth": {
+  "oracle_hash": "2b185dded88bfc40",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: not summoning sick (haste)",
+    "fixtures": [
+     "LF-hoof"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, creatures you control gain trample and get +X/+X until end of turn, where X is the number of creatures you control.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: +X/+X to our creatures (X = creatures we control) and trample (sim_landfall.kws; combat pushes trample damage past blockers)",
+    "fixtures": [
+     "LF-hoof"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "win condition"
+   ],
+   "pilot": "sim_landfall.priority: payoffs at 75; Craterhoof only when it kills or X >= 8 (HOLD)",
+   "fixtures": [
+    "LF-hoof"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-hoof",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Scute Swarm": {
+  "oracle_hash": "8322c553d819a86e",
+  "clauses": [
+   {
+    "text": "Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: a 1/1 Insect per landfall; with six or more lands a copy of Scute Swarm instead (copies trigger too; capped at 400 for run time)",
+    "fixtures": [
+     "LF-scute"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "win condition"
+   ],
+   "pilot": "sim_landfall.priority: payoffs at 75; Craterhoof only when it kills or X >= 8 (HOLD)",
+   "fixtures": [
+    "LF-scute"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body (printed P/T)",
+   "fixtures": [
+    "LF-scute",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Ashaya, Soul of the Wild": {
+  "oracle_hash": "9c0ee2518f612eb8",
+  "clauses": [
+   {
+    "text": "Ashaya's power and toughness are each equal to the number of lands you control.",
+    "status": "HANDLED",
+    "where": "sim_landfall.refresh: P/T = lands we control",
+    "fixtures": [
+     "LF-ashaya"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Nontoken creatures you control are Forest lands in addition to their other types.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: nontoken creatures are Forest lands (counted, tap for G, a landfall when one enters)",
+    "fixtures": [
+     "LF-ashaya"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "win condition",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.priority: payoffs at 75; Craterhoof only when it kills or X >= 8 (HOLD)",
+   "fixtures": [
+    "LF-ashaya"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lumra, Bellow of the Woods": {
+  "oracle_hash": "713474e62ae32eb5",
+  "clauses": [
+   {
+    "text": "Reach, vigilance",
+    "status": "HANDLED",
+    "where": "sim_landfall.kws: reach (blocks fliers in pod.swing_us), vigilance (does not tap to attack)",
+    "fixtures": [
+     "LF-lumra",
+     "LF-attack-taps"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Lumra's power and toughness are each equal to the number of lands you control.",
+    "status": "HANDLED",
+    "where": "sim_landfall.refresh: P/T = lands we control",
+    "fixtures": [
+     "LF-lumra"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: mill four, then every land card in the graveyard onto the battlefield tapped (a landfall each)",
+    "fixtures": [
+     "LF-lumra"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "win condition",
+    "landfall burst"
+   ],
+   "pilot": "sim_landfall.priority: 72 with 3+ lands in the graveyard",
+   "fixtures": [
+    "LF-lumra"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Genesis Wave": {
+  "oracle_hash": "553278274e2f47d4",
+  "clauses": [
+   {
+    "text": "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+    "status": "HANDLED",
+    "where": "sim_landfall.cost / resolve: X paid from our mana; of the top X, every permanent with mana value X or less onto the battlefield (lands give landfall), the rest to the graveyard",
+    "fixtures": [
+     "LF-genesis",
+     "LF-genesis-cost"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "win condition",
+    "landfall burst"
+   ],
+   "pilot": "sim_landfall.priority: only with 7+ mana (X 4+)",
+   "fixtures": [
+    "LF-genesis"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Natural Order": {
+  "oracle_hash": "5c57eebd81676393",
+  "clauses": [
+   {
+    "text": "As an additional cost to cast this spell, sacrifice a green creature.",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve: sacrifices our least useful green creature (a token first); not cast without one",
+    "fixtures": [
+     "LF-natural-order",
+     "LF-natural-order-needs-fodder"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Search your library for a green creature card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve: Craterhoof when it kills, else Avenger, onto the battlefield",
+    "fixtures": [
+     "LF-natural-order"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "sim_landfall.priority: Craterhoof when it kills, else Avenger with 6+ lands; otherwise held",
+   "fixtures": [
+    "LF-natural-order"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Green Sun's Zenith": {
+  "oracle_hash": "6853ffb6cdbae6d8",
+  "clauses": [
+   {
+    "text": "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library.",
+    "status": "HANDLED",
+    "where": "sim_landfall.cost / resolve: X = 7 (Avenger) or 8 (Craterhoof) paid; the creature onto the battlefield. It goes to the graveyard instead of shuffling back (understates it)",
+    "fixtures": [
+     "LF-gsz"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "sim_landfall.priority: Craterhoof when it kills, else Avenger with 6+ lands; otherwise held",
+   "fixtures": [
+    "LF-gsz"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Finale of Devastation": {
+  "oracle_hash": "488b3ba691f4561c",
+  "clauses": [
+   {
+    "text": "Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_landfall.cost / resolve: X = 7 or 8 paid, from the library; the X 10+ pump is never reached (understates it)",
+    "fixtures": [
+     "LF-gsz"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "sim_landfall.priority: Craterhoof when it kills, else Avenger with 6+ lands; otherwise held",
+   "fixtures": [
+    "LF-gsz"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

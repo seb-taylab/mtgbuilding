@@ -49,10 +49,21 @@ class Landfall(Base):
         """A permanent's colours: a token's from its tags (Plants, Insects, Beasts are green), a card's from its identity."""
         if p.token: return {'G'} if p.tags & {'plant', 'scute', 'Insect', 'Beast'} else set()      # Plants, Insects, Scute copies, Beasts are green; Zombies black
         return set(card(p.name).get('colors') or card(p.name)['ci'])
+    LANDSIZE = ('Lumra, Bellow of the Woods', 'Ashaya, Soul of the Wild')
     def pw(s, p):
         if 'plant' in p.tags: return p.p + p.ctr + p.tmp
-        if p.name == 'Lumra, Bellow of the Woods' and not p.token: return p.p + p.tmp
         return p.p + p.ctr + p.tmp
+    def refresh(s, g):
+        """Lumra / Ashaya: power and toughness each equal to the number of lands we control (28 Nov: Lumra's was fixed at entry, Ashaya's printed 0)."""
+        n = g.n_lands()
+        for p in g.bf:
+            if p.name in s.LANDSIZE and not p.token: p.p = p.t = n
+    def kws(s, g, p):
+        """Keywords our permanents have (pod.swing_us blocking, vigilance on attack): printed keywords, token tags."""
+        if p.token: return {k for k in ('flying', 'reach', 'vigilance', 'trample', 'haste') if k in p.tags}
+        k = {x.lower() for x in (card(p.name).get('kw') or [])}
+        if g.on('Craterhoof Behemoth') and getattr(g, 'hoof_T', -1) == g.T and g.is_cre_perm(p): k.add('trample')
+        return k
     def priority(s, g, c):
         if c == 'Craterhoof Behemoth':
             ok, X = s.hoof_lethal(g)
@@ -115,7 +126,7 @@ class Landfall(Base):
             X = sum(1 for q in g.bf if g.is_cre_perm(q))
             for q in g.bf:
                 if g.is_cre_perm(q): q.tmp += X
-            p.sick = False; g.stats['hoof'] += 1
+            p.sick = False; g.hoof_T = g.T; g.stats['hoof'] += 1
         elif n == 'Sakura-Tribe Elder':
             g.sacrifice(p); g.put_lands(1, tapped=True)
         elif n == 'Lumra, Bellow of the Woods':
@@ -132,8 +143,9 @@ class Landfall(Base):
             x = g.lib.pop(0)
             if g.is_land(x): q = g.enter(x, sick=False, tags=('land',)); q.tapped = g.enters_tapped(x); g.land_etb(q); g.landfall(q); g.stats['oracle_land'] += 1
             else: g.hand.append(x)
-        if 'Creature' in card(n)['type'] and n == 'Lumra, Bellow of the Woods': p.p = g.n_lands()
+        s.refresh(g)
     def on_land(s, g, land):
+        s.refresh(g)
         names = [p.name for p in list(g.bf)]
         nl = g.n_lands()
         if 'Aesi, Tyrant of Gyre Strait' in names: g.draw(1)
@@ -194,7 +206,7 @@ class Landfall(Base):
         for p in [p for p in g.bf if 'temp' in p.tags]: g.leave(p)       # mana made on an opponent's turn (Cobra off a Burgeoning land) is not ours to keep
     # -------- combat --------
     def combat(s, g):
-        s.reclaim(g)
+        s.reclaim(g); s.refresh(g)
         atk = [p for p in s.attackers(g) if p.name != 'Aesi, Tyrant of Gyre Strait' or g.T >= 9]
         atk += [p for p in g.bf if 'animated' in p.tags and not p.tapped and p not in atk]
         if not atk: return
@@ -205,6 +217,8 @@ class Landfall(Base):
             dmg += sum(max(0, s.pw(p) - 2) for p in blocked)
         cmd_part = sum(s.pw(p) for p in hit if p.name == g.cmd)
         g.damage(cmd_part, cmd=True); g.damage(dmg - cmd_part)
+        for p in atk:                                                    # attacking taps (28 Nov: attackers stayed untapped and blocked on their turns too) - not with vigilance
+            if 'vigilance' not in s.kws(g, p): p.tapped = True
     def after_wipe(s, g): pass
     def engine_target(s, g):
         for n in ('Aesi, Tyrant of Gyre Strait', 'Avenger of Zendikar', 'Scute Swarm', 'Exploration', 'Azusa, Lost but Seeking'):

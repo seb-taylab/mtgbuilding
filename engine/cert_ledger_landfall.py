@@ -113,6 +113,24 @@ C("Uro, Titan of Nature's Wrath", [H('sim_landfall.on_enter: sacrificed (never e
    IN('escape: the pilot never escapes it (legal; understates it) - reopen if graveyard-casting is modelled')], ['ramp', 'card draw'], 'base.priority', ['LF-uro'])
 C('Sylvan Library', [H('sim_landfall.upkeep: one extra card a turn for 4 life (the other one goes back) while life is above 20, up to turn 8', ['LF-library'])], ['card selection'], EP, ['LF-library'])
 
+# ================================================================== round 3 (28 Nov): payoffs and tutors
+PAY = ['payoff', 'win condition']; PP = 'sim_landfall.priority: payoffs at 75; Craterhoof only when it kills or X >= 8 (HOLD)'
+TP = 'sim_landfall.priority: Craterhoof when it kills, else Avenger with 6+ lands; otherwise held'
+C('Avenger of Zendikar', [H('sim_landfall.on_enter: a 0/1 green Plant per land we control', ['LF-avenger']), H('sim_landfall.on_land: a +1/+1 counter on each Plant per landfall (always taken)', ['LF-avenger'])],
+  PAY, PP, ['LF-avenger'], inherent=BODY('LF-avenger'))
+C('Craterhoof Behemoth', [H('sim_landfall.on_enter: not summoning sick (haste)', ['LF-hoof']), H('sim_landfall.on_enter: +X/+X to our creatures (X = creatures we control) and trample (sim_landfall.kws; combat pushes trample damage past blockers)', ['LF-hoof'])],
+  PAY, PP, ['LF-hoof'], inherent=BODY('LF-hoof'))
+C('Scute Swarm', [H('sim_landfall.on_land: a 1/1 Insect per landfall; with six or more lands a copy of Scute Swarm instead (copies trigger too; capped at 400 for run time)', ['LF-scute'])], PAY, PP, ['LF-scute'], inherent=BODY('LF-scute'))
+C('Ashaya, Soul of the Wild', [H('sim_landfall.refresh: P/T = lands we control', ['LF-ashaya']), H('sim_landfall.on_enter: nontoken creatures are Forest lands (counted, tap for G, a landfall when one enters)', ['LF-ashaya'])], PAY + ['landfall'], PP, ['LF-ashaya'])
+C('Lumra, Bellow of the Woods', [H('sim_landfall.kws: reach (blocks fliers in pod.swing_us), vigilance (does not tap to attack)', ['LF-lumra', 'LF-attack-taps']), H('sim_landfall.refresh: P/T = lands we control', ['LF-lumra']),
+   H('sim_landfall.on_enter: mill four, then every land card in the graveyard onto the battlefield tapped (a landfall each)', ['LF-lumra'])], PAY + ['landfall burst'], 'sim_landfall.priority: 72 with 3+ lands in the graveyard', ['LF-lumra'])
+C('Genesis Wave', [H('sim_landfall.cost / resolve: X paid from our mana; of the top X, every permanent with mana value X or less onto the battlefield (lands give landfall), the rest to the graveyard', ['LF-genesis', 'LF-genesis-cost'])],
+  PAY + ['landfall burst'], 'sim_landfall.priority: only with 7+ mana (X 4+)', ['LF-genesis'])
+C('Natural Order', [H('sim_landfall.resolve: sacrifices our least useful green creature (a token first); not cast without one', ['LF-natural-order', 'LF-natural-order-needs-fodder']),
+   H('sim_landfall.resolve: Craterhoof when it kills, else Avenger, onto the battlefield', ['LF-natural-order'])], ['tutor'], TP, ['LF-natural-order'])
+C("Green Sun's Zenith", [H("sim_landfall.cost / resolve: X = 7 (Avenger) or 8 (Craterhoof) paid; the creature onto the battlefield. It goes to the graveyard instead of shuffling back (understates it)", ['LF-gsz'])], ['tutor'], TP, ['LF-gsz'])
+C('Finale of Devastation', [H('sim_landfall.cost / resolve: X = 7 or 8 paid, from the library; the X 10+ pump is never reached (understates it)', ['LF-gsz'])], ['tutor'], TP, ['LF-gsz'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

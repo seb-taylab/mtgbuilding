@@ -265,3 +265,58 @@ def _():   # Uro cast from hand: gain 3, draw a card, may put a land from hand o
 def _():   # Sylvan Library: one extra card for 4 life at upkeep while life is high (not when low)
     g = LG(lib=['Sol Ring'] * 3); g.enter('Sylvan Library', sick=False); MO().upkeep(g); a = len(g.hand) == 1 and g.mylife == 36
     g2 = LG(lib=['Sol Ring'] * 3); g2.mylife = 15; g2.enter('Sylvan Library', sick=False); MO().upkeep(g2); return a and len(g2.hand) == 0
+# ================================================================== round 3 (28 Nov): payoffs and tutors
+def lands(g, n): [land(g, ('Forest', 'Island')[i % 2]) for i in range(n)]
+@fx('LF-avenger')
+def _():   # Avenger of Zendikar: a 0/1 Plant per land we control on entering; each landfall a +1/+1 counter on each Plant
+    g = LG(); lands(g, 5); g.enter('Avenger of Zendikar'); pl = [p for p in g.bf if 'plant' in p.tags]
+    a = len(pl) == 5 and all((p.p, p.t) == (0, 1) for p in pl)
+    drop(g, 'Forest'); return a and all(p.ctr == 1 for p in pl) and len([p for p in g.bf if 'plant' in p.tags]) == 5
+@fx('LF-hoof')
+def _():   # Craterhoof: haste; on entering, our creatures get +X/+X and trample, X = creatures we control (Hoof counted)
+    g = LG(); lands(g, 8); b = g.enter('Birds of Paradise', sick=False); g.make((1, 1, ('Insect',))); h = g.enter('Craterhoof Behemoth')
+    X = sum(1 for q in g.bf if g.is_cre_perm(q))
+    return X == 3 and b.tmp == 3 and not h.sick and 'trample' in MO().kws(g, b) and MO().pw(h) == 5 + 3
+@fx('LF-scute')
+def _():   # Scute Swarm: each landfall a 1/1 Insect; with six or more lands a copy of Scute Swarm instead (which triggers too)
+    g = LG(); lands(g, 3); g.enter('Scute Swarm', sick=False); drop(g, 'Forest'); a = sum(1 for p in g.bf if p.token and 'Insect' in p.tags) == 1
+    g2 = LG(); lands(g2, 6); g2.enter('Scute Swarm', sick=False); drop(g2, 'Forest'); s1 = sum(1 for p in g2.bf if 'scute' in p.tags)
+    g2.drops_used = 0; g2.hand.append('Island'); MO().land_drops(g2); s2 = sum(1 for p in g2.bf if 'scute' in p.tags)
+    return a and s1 == 1 and s2 == 3
+@fx('LF-ashaya')
+def _():   # Ashaya: P/T = lands we control; nontoken creatures are Forest lands too (count as lands, a landfall when one enters)
+    g = LG(); lands(g, 3); b = g.enter('Birds of Paradise', sick=False); a = g.enter('Ashaya, Soul of the Wild')
+    ok = g.n_lands() == 5 and a.p == a.t == 5 and 'land' in b.tags
+    lf = g.stats['landfall']; g.enter('Coiling Oracle'); return ok and g.stats['landfall'] >= lf + 1 and a.p == g.n_lands()
+@fx('LF-lumra')
+def _():   # Lumra: mill four, every land card in the graveyard back tapped (a landfall each); P/T = lands; reach and vigilance
+    g = LG(lib=['Forest', 'Sol Ring', 'Island', 'Misty Rainforest', 'Sol Ring']); lands(g, 2); g.gy = ['Forest']
+    l = g.enter('Lumra, Bellow of the Woods'); n = g.n_lands()
+    a = n == 2 + 3 + 1 - 0 and l.p == l.t == g.n_lands() and 'Sol Ring' in g.gy and g.lib == ['Sol Ring']
+    return a and {'reach', 'vigilance'} <= MO().kws(g, l)
+@fx('LF-attack-taps')
+def _():   # attacking taps the attackers; vigilance (Lumra) does not
+    g = LG(T=7); lands(g, 6); b = g.enter('Avenger of Zendikar', sick=False); l = g.enter('Lumra, Bellow of the Woods', sick=False); g.prof = dict(g.prof, block=0)
+    MO().combat(g); return b.tapped and not l.tapped
+@fx('LF-genesis')
+def _():   # Genesis Wave: X is paid; of the top X, permanents with mana value X or less onto the battlefield, the rest to the graveyard
+    g = LG(lib=['Forest', 'Avenger of Zendikar', 'Sol Ring', 'Harrow', 'Craterhoof Behemoth', 'Island']); g.gw_X = 5
+    cast(g, 'Genesis Wave')
+    return on(g, 'Forest') and on(g, 'Sol Ring') and not on(g, 'Avenger of Zendikar') and 'Avenger of Zendikar' in g.gy and 'Harrow' in g.gy and g.lib == ['Island']
+@fx('LF-genesis-cost')
+def _():   # its X comes out of our mana: with 9 mana, X = 6 is paid (6 + GGG), nothing left over
+    g = LG(); lands(g, 9); cst, x = MO().cost(g, 'Genesis Wave'); return x == 6 and g.can_pay(cst, x) and g.avail() - 3 - x == 0
+@fx('LF-natural-order')
+def _():   # Natural Order: sacrifice a green creature (the least useful), then a green creature card onto the battlefield (Craterhoof when it kills)
+    g = LG(lib=['Craterhoof Behemoth', 'Avenger of Zendikar']); lands(g, 8); g.make((1, 1, ('Insect',))); b = g.enter('Birds of Paradise', sick=False)
+    for _ in range(12): g.make((1, 1, ('Insect',)))
+    n0 = sum(1 for p in g.bf if 'Insect' in p.tags); cast(g, 'Natural Order')
+    return (on(g, 'Craterhoof Behemoth') or on(g, 'Avenger of Zendikar')) and sum(1 for p in g.bf if 'Insect' in p.tags) == n0 - 1 and on(g, 'Birds of Paradise') is not None and g.stats['natural_order_sac'] == 1
+@fx('LF-natural-order-needs-fodder')
+def _():   # no green creature: not castable
+    g = LG(hand=['Natural Order']); lands(g, 6); return MO().priority(g, 'Natural Order') is None
+@fx('LF-gsz')
+def _():   # Green Sun's Zenith / Finale of Devastation: X paid (7 for Avenger, 8 for Craterhoof); the creature onto the battlefield
+    g = LG(lib=['Avenger of Zendikar', 'Craterhoof Behemoth']); lands(g, 9); cst, x = MO().cost(g, "Green Sun's Zenith"); cast(g, "Green Sun's Zenith")
+    a = x in (7, 8) and (on(g, 'Avenger of Zendikar') or on(g, 'Craterhoof Behemoth'))
+    g2 = LG(lib=['Avenger of Zendikar']); lands(g2, 9); cast(g2, 'Finale of Devastation'); return a and on(g2, 'Avenger of Zendikar') is not None
