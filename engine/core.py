@@ -192,6 +192,10 @@ class Game:
     def count(s, pred): return sum(1 for p in s.bf if pred(p))
 
     def land_colours(s, c):
+        cols = s._land_colours(c)
+        if c != 'Yavimaya, Cradle of Growth' and any(q.name == 'Yavimaya, Cradle of Growth' and not q.token for q in s.bf): cols = cols | {'G'}   # a Forest also taps for {G}
+        return cols
+    def _land_colours(s, c):
         u = card(c); prod = set(u.get('prod') or [])
         if c == 'Cavern of Souls':                       # any colour only for a creature spell of the chosen type (the deck's main type, e.g. Human), else {C}
             pf = getattr(s, 'paying_for', None); ty = getattr(s.mod, 'CAVERN_TYPE', None)
@@ -209,14 +213,20 @@ class Game:
     def mod_haste(s, p):
         """Haste for a land creature (a module may grant it; none does yet)."""
         return bool(getattr(s.mod, 'land_haste', lambda g, q: False)(s, p))
+    def ltype(s, p):
+        """A permanent's type line on the battlefield: with Yavimaya, Cradle of Growth out, every land is also a Forest."""
+        t = card(p.name)['type'] if not p.token else ''
+        if 'land' in p.tags and any(q.name == 'Yavimaya, Cradle of Growth' and not q.token for q in s.bf): t += ' Forest'
+        return t
     def land_colours_plain(s, c):
         """A land's colours without the filter-land rule (to avoid two filter lands vouching for each other)."""
         if re.search(r'\{T\}: Add \{C\}\.\n\{(\w)/(\w)\}, \{T\}: Add', s.text(c)): return {'C'}
         return s.land_colours(c)
     def producer(s, c):
         """(colours, amount) if a nonland permanent taps for mana. Depends only on the card's Oracle text, so it is memoised."""
-        if c in _PROD: return _PROD[c]
-        r = _PROD[c] = s._producer(c); return r
+        k = (c, tuple(sorted(s.ci)))                     # keyed by commander identity too: Arcane Signet / Command Tower-style mana depends on it (28 Nov: a mixed run kept the first deck's colours)
+        if k in _PROD: return _PROD[k]
+        r = _PROD[k] = s._producer(c); return r
     def _producer(s, c):
         t = re.sub(r'\([^)]*\)', '', s.text(c))          # reminder text (a token's mana ability) is not this card's ability
         t = re.sub(r'"[^"]*"', '', t)                    # nor is an ability it grants to something else (Paradise Mantle)
@@ -270,7 +280,11 @@ class Game:
                 if p.name == 'Springleaf Drum' and not any(q is not p and s.is_cre_perm(q) and not q.tapped for q in s.bf): continue   # needs a creature to tap
                 pr = s.producer(p.name) if not p.token else None
                 if pr and not (p.sick and s.is_cre(p.name)): out.append([p, pr[0], pr[1]])
+        if out and all(not p.token and 'land' not in p.tags and s.needs_mana(p.name) for p, _, _ in out): return []   # Signets: '{1}, {T}' needs mana from something else (28 Nov: made mana alone)
         return out
+    def needs_mana(s, c):
+        """A mana ability that itself costs mana and nothing else taps for free ({1}, {T}: Add {G}{U}) - it cannot start the chain."""
+        t = s.text(c); return bool(re.search(r'\{\d\}, \{T\}: Add', t)) and not re.search(r'(^|\n)\{T\}: Add', t)
     def avail(s): return sum(a for _, _, a in s.sources())
     def pain(s, p, coloured):
         """Life a mana source costs when tapped: Ancient Tomb 2 always; pain lands / Talismans 1 only for coloured mana; Horizon lands 1 always."""
@@ -364,9 +378,9 @@ class Game:
         m = re.search(r'you may reveal an? (\w+) or (?:an? )?(\w+) card from your hand\. If you don\'t, this land enters tapped', t)   # snarls (28 Nov: entered untapped always)
         if m: return bool(forced) or not any(h != c and (m.group(1) in card(h)['type'] or m.group(2) in card(h)['type']) for h in s.hand)
         m = re.search(r'enters tapped unless you control an? (\w+) or an? (\w+)', t)
-        if m: return bool(forced) or not any('land' in p.tags and not p.token and (m.group(1) in card(p.name)['type'] or m.group(2) in card(p.name)['type']) for p in s.bf)
+        if m: return bool(forced) or not any('land' in p.tags and not p.token and (m.group(1) in s.ltype(p) or m.group(2) in s.ltype(p)) for p in s.bf)
         m = re.search(r'enters tapped unless you control an? ([A-Z]\w+)\.', t)                      # Arena of Glory: unless you control a Mountain
-        if m: return bool(forced) or not any('land' in p.tags and not p.token and m.group(1) in card(p.name)['type'] for p in s.bf)
+        if m: return bool(forced) or not any('land' in p.tags and not p.token and m.group(1) in s.ltype(p) for p in s.bf)
         if re.search(r'enters tapped unless you control two or more other lands', t): return bool(forced) or s.n_lands() < 2      # Sundown Pass (slow lands)
         if re.search(r'enters tapped unless you control two or fewer other lands', t): return bool(forced) or s.n_lands() > 2     # Inspiring Vantage (fast lands)
         if re.search(r'enters tapped unless you have two or more opponents', t): return bool(forced)                          # Spectator Seating: always 3 opponents here

@@ -1006,5 +1006,495 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rampant Growth": {
+  "oracle_hash": "f2afd141179682bf",
+  "clauses": [
+   {
+    "text": "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: a basic land onto the battlefield tapped (one landfall)",
+    "fixtures": [
+     "LF-rampant"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-rampant"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cultivate": {
+  "oracle_hash": "cc00a7c62f0fcaef",
+  "clauses": [
+   {
+    "text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: one basic onto the battlefield tapped, the other into hand",
+    "fixtures": [
+     "LF-cultivate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-cultivate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Kodama's Reach": {
+  "oracle_hash": "c965f205484d0907",
+  "clauses": [
+   {
+    "text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: one basic onto the battlefield tapped, the other into hand",
+    "fixtures": [
+     "LF-cultivate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-cultivate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Three Visits": {
+  "oracle_hash": "8390605280a0a27a",
+  "clauses": [
+   {
+    "text": "Search your library for a Forest card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve: a Forest card onto the battlefield untapped",
+    "fixtures": [
+     "LF-three-visits"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-three-visits"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Search for Tomorrow": {
+  "oracle_hash": "0d617f12b889c600",
+  "clauses": [
+   {
+    "text": "Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: a basic land onto the battlefield untapped",
+    "fixtures": [
+     "LF-search-tomorrow"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Suspend 2—{G}",
+    "status": "INAPPLICABLE",
+    "note": "suspend 2 for {G}: the pilot always hard-casts it (legal choice; understates it on turn 1) - reopen if suspend is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-search-tomorrow"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Caravan Vigil": {
+  "oracle_hash": "e87db235ebfbe755",
+  "clauses": [
+   {
+    "text": "Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: a basic land into hand",
+    "fixtures": [
+     "LF-vigil"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Morbid — You may put that card onto the battlefield instead of putting it into your hand if a creature died this turn.",
+    "status": "HANDLED",
+    "where": "base.resolve: onto the battlefield instead if a creature died this turn (core.died_T)",
+    "fixtures": [
+     "LF-vigil"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-vigil"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Harrow": {
+  "oracle_hash": "5c9ae4fdbdae7ff1",
+  "clauses": [
+   {
+    "text": "As an additional cost to cast this spell, sacrifice a land.",
+    "status": "HANDLED",
+    "where": "base.resolve: a land is sacrificed first (a tapped one, the least useful)",
+    "fixtures": [
+     "LF-harrow"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Search your library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: two basics onto the battlefield untapped (two landfalls)",
+    "fixtures": [
+     "LF-harrow"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-harrow"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Roiling Regrowth": {
+  "oracle_hash": "460a191f2fda2be5",
+  "clauses": [
+   {
+    "text": "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: sacrifice a land, then two basics onto the battlefield tapped",
+    "fixtures": [
+     "LF-regrowth"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-regrowth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Entish Restoration": {
+  "oracle_hash": "337fd01c1e128d23",
+  "clauses": [
+   {
+    "text": "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. If you control a creature with power 4 or greater, instead search your library for up to three basic land cards, put them onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.resolve: sacrifice a land, two basics tapped - three if we control a creature with power 4+",
+    "fixtures": [
+     "LF-entish"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-entish"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Growth Spiral": {
+  "oracle_hash": "66644442d97398b0",
+  "clauses": [
+   {
+    "text": "Draw a card. You may put a land card from your hand onto the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_landfall.resolve: draw a card, then a land from hand onto the battlefield",
+    "fixtures": [
+     "LF-growth-spiral"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall",
+    "draw"
+   ],
+   "pilot": "cast in our main phase (legal for an instant)",
+   "fixtures": [
+    "LF-growth-spiral"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sakura-Tribe Elder": {
+  "oracle_hash": "22688f4711a6c385",
+  "clauses": [
+   {
+    "text": "Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: sacrificed at once for a basic land, tapped (legal; it never chump-blocks first - understates it)",
+    "fixtures": [
+     "LF-ste"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-ste"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sol Ring": {
+  "oracle_hash": "1d1ab505d0ad7444",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "core.producer: {C}{C}",
+    "fixtures": [
+     "LF-rocks"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Arcane Signet": {
+  "oracle_hash": "7a07ff931e816b6d",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color in your commander's color identity.",
+    "status": "HANDLED",
+    "where": "core.producer: any colour of the commander's identity (G, U)",
+    "fixtures": [
+     "LF-rocks"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Simic Signet": {
+  "oracle_hash": "c8be4f83ea233148",
+  "clauses": [
+   {
+    "text": "{1}, {T}: Add {G}{U}.",
+    "status": "HANDLED",
+    "where": "core.producer / core.sources: {1}, {T}: {G}{U} - needs mana from another source, one net mana",
+    "fixtures": [
+     "LF-rocks"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Birds of Paradise": {
+  "oracle_hash": "3ace50b1436c4c25",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "base.evasive: flying",
+    "fixtures": [
+     "LF-birds"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.producer: any colour (here G or U), not while summoning sick",
+    "fixtures": [
+     "LF-birds"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-birds"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Yavimaya, Cradle of Growth": {
+  "oracle_hash": "6bb64625758971f0",
+  "clauses": [
+   {
+    "text": "Each land is a Forest in addition to its other land types.",
+    "status": "HANDLED",
+    "where": "core.ltype / core.land_colours: every land is also a Forest - check lands see it, every land can tap for {G}",
+    "fixtures": [
+     "LF-yavimaya"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-yavimaya"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Legendary Land: as a Forest itself it taps for {G}",
+   "fixtures": [
+    "LF-yavimaya",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Coiling Oracle": {
+  "oracle_hash": "7fe21ea1923a0ca6",
+  "clauses": [
+   {
+    "text": "When this creature enters, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_enter: reveal the top card - a land onto the battlefield (landfall), anything else into hand",
+    "fixtures": [
+     "LF-coiling"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "value",
+    "landfall"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-coiling"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "1/1 Snake Elf Druid body",
+   "fixtures": [
+    "LF-coiling",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
  }
 }

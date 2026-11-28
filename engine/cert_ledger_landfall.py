@@ -62,6 +62,29 @@ C('Boseiju, Who Endures', [H('core.land_colours: G', ['LF-channel-declined']),
 C('Otawara, Soaring City', [H('core.land_colours: U', ['LF-channel-declined']),
    IN('channel: the pilot always plays it as a land (legal choice) - reopen if bounce of an opponent piece is modelled for this deck')], LAND, PILOT, ['LF-channel-declined'])
 
+# ================================================================== round 1 (28 Nov): ramp spells, rocks, mana creatures
+RAMP = ['ramp', 'landfall']; RP = 'base.priority: ramp early; the cost is paid by the casting loop'
+C('Rampant Growth', [H('base.resolve: a basic land onto the battlefield tapped (one landfall)', ['LF-rampant'])], RAMP, RP, ['LF-rampant'])
+C('Cultivate', [H('base.resolve: one basic onto the battlefield tapped, the other into hand', ['LF-cultivate'])], RAMP, RP, ['LF-cultivate'])
+C("Kodama's Reach", [H('base.resolve: one basic onto the battlefield tapped, the other into hand', ['LF-cultivate'])], RAMP, RP, ['LF-cultivate'])
+C('Three Visits', [H('sim_landfall.resolve: a Forest card onto the battlefield untapped', ['LF-three-visits'])], RAMP, RP, ['LF-three-visits'])
+C('Search for Tomorrow', [H('base.resolve: a basic land onto the battlefield untapped', ['LF-search-tomorrow']),
+   IN('suspend 2 for {G}: the pilot always hard-casts it (legal choice; understates it on turn 1) - reopen if suspend is modelled')], RAMP, RP, ['LF-search-tomorrow'])
+C('Caravan Vigil', [H('base.resolve: a basic land into hand', ['LF-vigil']), H('base.resolve: onto the battlefield instead if a creature died this turn (core.died_T)', ['LF-vigil'])], RAMP, RP, ['LF-vigil'])
+C('Harrow', [H('base.resolve: a land is sacrificed first (a tapped one, the least useful)', ['LF-harrow']), H('base.resolve: two basics onto the battlefield untapped (two landfalls)', ['LF-harrow'])], RAMP, RP, ['LF-harrow'])
+C('Roiling Regrowth', [H('base.resolve: sacrifice a land, then two basics onto the battlefield tapped', ['LF-regrowth'])], RAMP, RP, ['LF-regrowth'])
+C('Entish Restoration', [H('base.resolve: sacrifice a land, two basics tapped - three if we control a creature with power 4+', ['LF-entish'])], RAMP, RP, ['LF-entish'])
+C('Growth Spiral', [H('sim_landfall.resolve: draw a card, then a land from hand onto the battlefield', ['LF-growth-spiral'])], RAMP + ['draw'], 'cast in our main phase (legal for an instant)', ['LF-growth-spiral'])
+C('Sakura-Tribe Elder', [H('sim_landfall.on_enter: sacrificed at once for a basic land, tapped (legal; it never chump-blocks first - understates it)', ['LF-ste'])], RAMP, RP, ['LF-ste'])
+C('Sol Ring', [H('core.producer: {C}{C}', ['LF-rocks'])], ['mana'], RP, ['LF-rocks'])
+C('Arcane Signet', [H("core.producer: any colour of the commander's identity (G, U)", ['LF-rocks'])], ['mana'], RP, ['LF-rocks'])
+C('Simic Signet', [H('core.producer / core.sources: {1}, {T}: {G}{U} - needs mana from another source, one net mana', ['LF-rocks'])], ['mana'], RP, ['LF-rocks'])
+C('Birds of Paradise', [H('base.evasive: flying', ['LF-birds']), H('core.producer: any colour (here G or U), not while summoning sick', ['LF-birds'])], ['mana'], RP, ['LF-birds'])
+C('Yavimaya, Cradle of Growth', [H('core.ltype / core.land_colours: every land is also a Forest - check lands see it, every land can tap for {G}', ['LF-yavimaya'])], LAND, PILOT, ['LF-yavimaya'],
+  inherent={'note': 'Legendary Land: as a Forest itself it taps for {G}', 'fixtures': ['LF-yavimaya'] + INH})
+C('Coiling Oracle', [H('sim_landfall.on_enter: reveal the top card - a land onto the battlefield (landfall), anything else into hand', ['LF-coiling'])], ['value', 'landfall'], RP, ['LF-coiling'],
+  inherent={'note': '1/1 Snake Elf Druid body', 'fixtures': ['LF-coiling'] + INH})
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

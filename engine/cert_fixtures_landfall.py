@@ -124,3 +124,67 @@ def _():   # Aesi: an additional land each turn; whenever a land enters under ou
     MO().land_drops(g); two = g.n_lands() == 2 and len(g.hand) == h0 - 2 + 2
     g2 = LG(hand=['Misty Rainforest'], lib=['Sol Ring', 'Island', 'Sol Ring', 'Sol Ring']); g2.enter('Aesi, Tyrant of Gyre Strait', sick=False); MO().land_drops(g2)
     return two and g2.stats['landfall'] == 2 and g2.hand.count('Sol Ring') == 2
+# ================================================================== round 1 (28 Nov): ramp spells, rocks, mana creatures
+def cast(g, c):
+    """Resolve c as if cast (its mana is paid by the casting loop; INH covers payment)."""
+    if c in g.hand: g.hand.remove(c)
+    MO().resolve(g, c)
+def basics(n=6): return ['Forest', 'Island'] * (n // 2)
+@fx('LF-rampant')
+def _():   # Rampant Growth: a basic land onto the battlefield TAPPED; one landfall; nonbasic not taken
+    g = LG(lib=['Breeding Pool', 'Island']); cast(g, 'Rampant Growth'); p = on(g, 'Island')
+    return p is not None and p.tapped and not on(g, 'Breeding Pool') and g.stats['landfall'] == 1 and 'Rampant Growth' in g.gy
+@fx('LF-cultivate')
+def _():   # Cultivate / Kodama's Reach: one basic onto the battlefield tapped, the other into hand (was: both onto the battlefield)
+    out = []
+    for c in ('Cultivate', "Kodama's Reach"):
+        g = LG(lib=['Forest', 'Island', 'Sol Ring']); cast(g, c)
+        out.append(g.n_lands() == 1 and all(p.tapped for p in g.bf if 'land' in p.tags) and sum(1 for x in g.hand if g.is_land(x)) == 1 and g.stats['landfall'] == 1)
+    return all(out)
+@fx('LF-three-visits')
+def _():   # Three Visits: a Forest card onto the battlefield UNTAPPED
+    g = LG(lib=['Island', 'Forest']); cast(g, 'Three Visits'); p = on(g, 'Forest'); return p is not None and not p.tapped and not on(g, 'Island')
+@fx('LF-search-tomorrow')
+def _():   # Search for Tomorrow (hard-cast for {2}{G}): a basic land onto the battlefield untapped
+    g = LG(lib=['Breeding Pool', 'Forest']); cast(g, 'Search for Tomorrow'); p = on(g, 'Forest'); return p is not None and not p.tapped and not on(g, 'Breeding Pool')
+@fx('LF-vigil')
+def _():   # Caravan Vigil: basic to HAND; onto the battlefield instead if a creature died this turn (morbid)
+    g = LG(lib=['Forest']); cast(g, 'Caravan Vigil'); a = 'Forest' in g.hand and g.n_lands() == 0
+    g2 = LG(lib=['Forest']); g2.died_T = g2.T; cast(g2, 'Caravan Vigil'); return a and on(g2, 'Forest') is not None
+@fx('LF-harrow')
+def _():   # Harrow: sacrifice a land (additional cost), two basics onto the battlefield UNTAPPED: net +1 land, two landfalls
+    g = LG(lib=['Forest', 'Island']); land(g, 'Forest', tapped=True); land(g, 'Island'); cast(g, 'Harrow')
+    return g.n_lands() == 3 and g.stats['landfall'] == 2 and sum(1 for p in g.bf if 'land' in p.tags and not p.tapped) == 3 and 'Forest' in g.gy
+@fx('LF-regrowth')
+def _():   # Roiling Regrowth: sacrifice a land, two basics TAPPED
+    g = LG(lib=['Forest', 'Island']); land(g, 'Forest', tapped=True); cast(g, 'Roiling Regrowth')
+    return g.n_lands() == 2 and all(p.tapped for p in g.bf if 'land' in p.tags) and 'Forest' in g.gy and g.stats['landfall'] == 2
+@fx('LF-entish')
+def _():   # Entish Restoration: sacrifice a land, two basics tapped - three with a power-4 creature
+    g = LG(lib=basics()); land(g, 'Forest'); cast(g, 'Entish Restoration'); a = g.n_lands() == 2
+    g2 = LG(lib=basics()); land(g2, 'Forest'); b = g2.enter('Aesi, Tyrant of Gyre Strait', sick=False); cast(g2, 'Entish Restoration'); return a and g2.n_lands() == 3
+@fx('LF-growth-spiral')
+def _():   # Growth Spiral: draw a card, then a land from hand onto the battlefield (one landfall)
+    g = LG(hand=['Forest'], lib=['Sol Ring']); cast(g, 'Growth Spiral'); return 'Sol Ring' in g.hand and on(g, 'Forest') is not None and g.stats['landfall'] == 1
+@fx('LF-ste')
+def _():   # Sakura-Tribe Elder: sacrificed for a basic land, tapped (one landfall)
+    g = LG(lib=['Forest']); g.enter('Sakura-Tribe Elder'); p = on(g, 'Forest')
+    return p is not None and p.tapped and not on(g, 'Sakura-Tribe Elder') and 'Sakura-Tribe Elder' in g.gy and g.stats['landfall'] == 1
+@fx('LF-rocks')
+def _():   # Sol Ring {C}{C}; Arcane Signet G or U; Simic Signet needs another source ({1}, {T}): alone nothing, with an Island two
+    g = LG(); g.enter('Sol Ring', sick=False); a = g.avail() == 2 and not g.can_pay('{G}')
+    g2 = LG(); g2.enter('Arcane Signet', sick=False); b = g2.can_pay('{G}') and g2.can_pay('{U}') and not g2.can_pay('{R}')
+    g3 = LG(); g3.enter('Simic Signet', sick=False); c0 = g3.avail() == 0; land(g3, 'Island'); return a and b and c0 and g3.can_pay('{G}{U}') and not g3.can_pay('{G}{U}{U}')
+@fx('LF-birds')
+def _():   # Birds of Paradise: any colour (G or U here), not while summoning sick; flying
+    g = LG(); p = g.enter('Birds of Paradise'); a = g.avail() == 0; p.sick = False
+    q = g.enter('Coiling Oracle'); return a and g.can_pay('{U}') and g.can_pay('{G}') and MO().evasive(g, p) and not MO().evasive(g, q)   # flying: evades the table's ground blockers
+@fx('LF-yavimaya')
+def _():   # Yavimaya: each land is a Forest - check lands see it (Castle Garenbrig untapped), every land also taps for {G}
+    g = LG(); land(g, 'Yavimaya, Cradle of Growth'); land(g, 'Island'); drop(g, 'Castle Garenbrig'); a = not on(g, 'Castle Garenbrig').tapped
+    b = g.land_colours('Reliquary Tower') == {'C', 'G'} and g.land_colours('Island') == {'G', 'U'}
+    g2 = LG(); land(g2, 'Island'); drop(g2, 'Castle Garenbrig'); return a and b and on(g2, 'Castle Garenbrig').tapped and g2.land_colours('Reliquary Tower') == {'C'}
+@fx('LF-coiling')
+def _():   # Coiling Oracle: reveal the top card - a land onto the battlefield (landfall), anything else into hand
+    g = LG(lib=['Forest', 'Sol Ring']); g.enter('Coiling Oracle'); a = on(g, 'Forest') is not None and g.stats['landfall'] == 1 and 'Forest' not in g.hand
+    g2 = LG(lib=['Sol Ring', 'Forest']); g2.enter('Coiling Oracle'); return a and 'Sol Ring' in g2.hand and g2.n_lands() == 0

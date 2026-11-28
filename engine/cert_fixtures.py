@@ -158,7 +158,7 @@ def _(): g = W(); perm(g, 'Thran Dynamo'); return g.avail() == 3 and not g.can_p
 def _(): g = W(); perm(g, 'Arcane Signet'); return g.can_pay('{G}') and g.can_pay('{W}') and g.avail() == 1
 @fx('R-selesnya')
 def _():   # {1},{T}: {G}{W} - one net mana, needs another source
-    g = W(); perm(g, 'Selesnya Signet'); a0 = g.avail(); land(g, 'Plains'); return a0 == 1 and g.can_pay('{G}{W}') and not g.can_pay('{G}{W}{W}')
+    g = W(); perm(g, 'Selesnya Signet'); a0 = g.avail(); land(g, 'Plains'); return a0 == 0 and g.can_pay('{G}{W}') and not g.can_pay('{G}{W}{W}')
 @fx('R-fellwar')
 def _():   # only colours an opponent's land could make: the pod makes W (Y'shtola), never G
     g = W(); perm(g, 'Fellwar Stone'); return g.can_pay('{W}') and not g.can_pay('{G}')

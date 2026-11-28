@@ -45,6 +45,10 @@ class Landfall(Base):
         need = sum(g.life[k] for k in g.alive())
         k = g.blockers()   # blockers die to trample; lose only their toughness (~2 each)
         return dmg - 2 * k >= need, X
+    def colour(s, g, p):
+        """A permanent's colours: a token's from its tags (Plants, Insects, Beasts are green), a card's from its identity."""
+        if p.token: return {'G'} if p.tags & {'plant', 'scute', 'Insect', 'Beast'} else set()      # Plants, Insects, Scute copies, Beasts are green; Zombies black
+        return set(card(p.name).get('colors') or card(p.name)['ci'])
     def pw(s, p):
         if 'plant' in p.tags: return p.p + p.ctr + p.tmp
         if p.name == 'Lumra, Bellow of the Woods' and not p.token: return p.p + p.tmp
@@ -53,6 +57,8 @@ class Landfall(Base):
         if c == 'Craterhoof Behemoth':
             ok, X = s.hoof_lethal(g)
             return 200 if ok or X >= 8 else None
+        if c == 'Natural Order' and not any(g.is_cre_perm(p) and 'G' in s.colour(g, p) for p in g.bf): return None   # its additional cost: a green creature to sacrifice
+        if c == 'Genesis Wave' and g.avail() < 7: return None                   # X of 4 or more
         if c in TUTOR:
             ok, X = s.hoof_lethal(g)
             if 'Craterhoof Behemoth' in g.lib and (ok or X >= 8): return 190
@@ -66,6 +72,8 @@ class Landfall(Base):
     def cost(s, g, c):
         if c in ('Green Sun\'s Zenith', 'Finale of Devastation'):
             return card(c)['cost'], 8 if 'Craterhoof Behemoth' in g.lib and s.hoof_lethal(g)[0] else 7
+        if c == 'Genesis Wave':                                                  # {X}{G}{G}{G}: X is paid (28 Nov: X was taken from mana left over, unpaid)
+            g.gw_X = max(0, g.avail() - 3); return card(c)['cost'], g.gw_X
         return super().cost(g, c)
     def resolve(s, g, c):
         if c in TUTOR:
@@ -73,24 +81,23 @@ class Landfall(Base):
             if c == 'Eldritch Evolution':
                 fod = next((p for p in g.bf if p.token and g.is_cre_perm(p)), None)
                 if fod: g.sacrifice(fod)
+            if c == 'Natural Order':                                             # additional cost: sacrifice a green creature (28 Nov: was free) - the least useful one
+                fod = min((p for p in g.bf if g.is_cre_perm(p) and 'G' in s.colour(g, p)), key=lambda p: (not p.token, p.name == g.cmd, s.pw(p)), default=None)
+                if fod: g.sacrifice(fod); g.stats['natural_order_sac'] += 1
             if tgt in g.lib: g.lib.remove(tgt); g.enter(tgt)
             g.gy.append(c); return
         if c == 'Growth Spiral': g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.gy.append(c); return
-        if c == 'Harrow':
-            l = next((p for p in g.bf if 'land' in p.tags and p.tapped), None)
-            if l: g.sacrifice(l)
-            g.put_lands(2, tapped=False); g.gy.append(c); return
-        if c == 'Three Visits': g.put_lands(1, tapped=False); g.gy.append(c); return
+        if c == 'Three Visits': g.put_lands(1, tapped=False, types=('Forest',)); g.gy.append(c); return   # a Forest card only (28 Nov: took any basic)
         if c == 'Splendid Reclamation' or c == 'World Shaper' and False:
             for x in [x for x in g.gy if g.is_land(x)]:
                 g.gy.remove(x); p = g.enter(x, sick=False, tags=('land',)); p.tapped = True; g.landfall(p)
             g.gy.append(c); return
         if c == 'Genesis Wave':
-            for _ in range(min(6, g.avail())):
+            for _ in range(getattr(g, 'gw_X', 0)):
                 if not g.lib: break
                 x = g.lib.pop(0)
                 if g.is_land(x): p = g.enter(x, sick=False, tags=('land',)); g.landfall(p)
-                elif card(x)['mv'] <= 6 and 'Instant' not in card(x)['type'] and 'Sorcery' not in card(x)['type']: g.enter(x)
+                elif card(x)['mv'] <= g.gw_X and 'Instant' not in card(x)['type'] and 'Sorcery' not in card(x)['type']: g.enter(x)
                 else: g.gy.append(x)
             g.gy.append(c); return
         super().resolve(g, c)
@@ -117,23 +124,29 @@ class Landfall(Base):
             for x in [x for x in g.gy if g.is_land(x)]:
                 g.gy.remove(x); q = g.enter(x, sick=False, tags=('land',)); q.tapped = True; g.landfall(q)
         elif n == 'Uro, Titan of Nature\'s Wrath':
-            g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.sacrifice(p)
+            g.gain_life(3); g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.sacrifice(p)
         elif n == 'Wood Elves': g.put_lands(1, tapped=False)
         elif n == 'Tireless Tracker': pass
-        elif n in ('Eternal Witness', 'Coiling Oracle'): g.draw(1)
+        elif n == 'Eternal Witness': g.draw(1)
+        elif n == 'Coiling Oracle' and g.lib:                                    # reveal the top card: a land goes onto the battlefield (landfall), anything else to hand (28 Nov: was a plain draw)
+            x = g.lib.pop(0)
+            if g.is_land(x): q = g.enter(x, sick=False, tags=('land',)); q.tapped = g.enters_tapped(x); g.land_etb(q); g.landfall(q); g.stats['oracle_land'] += 1
+            else: g.hand.append(x)
         if 'Creature' in card(n)['type'] and n == 'Lumra, Bellow of the Woods': p.p = g.n_lands()
     def on_land(s, g, land):
         names = [p.name for p in list(g.bf)]
         nl = g.n_lands()
         if 'Aesi, Tyrant of Gyre Strait' in names: g.draw(1)
-        if 'Tatyova, Benthic Druid' in names: g.draw(1)
+        if 'Tatyova, Benthic Druid' in names: g.gain_life(1); g.draw(1)
         if 'Tireless Tracker' in names: g.make('clue')
         if g.T != getattr(g, 'lf_T', -1): g.lf_T = g.T; g.lf_n = 0
         g.lf_n += 1
         for p in list(g.bf):
             if p.name == 'Nissa, Resurgent Animist':
                 g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
-                if g.lf_n <= 2: g.draw(1); g.stats['nissa_draw'] += 1
+                if g.lf_n == 2:                                                  # only the second resolution this turn: reveal until an Elf or Elemental, to hand, rest on the bottom (28 Nov: drew on the 1st and 2nd)
+                    i = next((i for i, x in enumerate(g.lib) if re.search(r'\b(Elf|Elemental)\b', card(x)['type'])), None)
+                    if i is not None: x = g.lib.pop(i); rest = g.lib[:i]; del g.lib[:i]; g.lib.extend(rest); g.hand.append(x); g.stats['nissa_hit'] += 1
             elif p.name == 'Stone-Seeder Hierophant' and not p.sick and g.lf_n <= 3:
                 g.enter('Treasure', token=True, sick=False, tags=('artifact', 'treasure', 'temp'))
         nsc = sum(1 for q in g.bf if q.name == 'Scute Swarm' or 'scute' in q.tags)   # running count (was recounted per Scute: quadratic)
@@ -162,7 +175,7 @@ class Landfall(Base):
         if not land: return
         g.pay('{2}'); r.tapped = True; g.sacrifice(land); g.put_lands(1, tapped=True); g.stats['reclaimer'] += 1
     def upkeep(s, g):
-        if g.on('Sylvan Library') and g.T <= 8: g.draw(1); g.stats['library'] += 1   # pay 4 life for one extra card while life is high
+        if g.on('Sylvan Library') and g.T <= 8 and g.mylife > 20: g.draw(1); g.lose_life(4, 'library'); g.stats['library'] += 1   # pay 4 life for one extra card while life is high (28 Nov: was free)
     def on_token(s, g, p): pass
     def end_step(s, g):
         for p in [p for p in g.bf if 'temp' in p.tags]: g.leave(p)

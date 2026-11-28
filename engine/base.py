@@ -194,11 +194,21 @@ class Base:
         if any(x in t for x in ('Creature', 'Artifact', 'Enchantment', 'Planeswalker', 'Battle')) and 'Instant' not in t and 'Sorcery' not in t:
             g.enter(c); return
         txt = g.text(c); g.control_shot(c)
+        if re.search(r'(^|\n)(As an additional cost to cast this spell, sacrifice a land|Sacrifice a land)\.', txt):   # Harrow / Roiling Regrowth / Entish Restoration (28 Nov: was free)
+            l = min((p for p in g.bf if 'land' in p.tags and not p.token), key=lambda p: (not p.tapped, len(g.land_colours(p.name)), 'Basic' not in card(p.name)['type']), default=None)
+            if l: g.sacrifice(l); g.stats['ramp_sac_land'] += 1
         m = re.search(r'search your library for (up to )?(a|one|two|three)? ?(basic )?land cards?', txt, re.I)
         if m and 'onto the battlefield' in txt:
             n = WORD.get((m.group(2) or 'a').lower(), 1)
-            g.put_lands(n, tapped='tapped' in txt)
-            if 'into your hand' in txt and n == 1 and re.search('two basic', txt): g.put_lands(0)
+            if re.search(r'If you control a creature with power 4 or greater, instead search your library for up to three', txt) and any(g.is_cre_perm(p) and (s.pw(p) if hasattr(s, 'pw') else p.p + p.ctr + p.tmp) >= 4 for p in g.bf): n = 3   # Entish Restoration
+            if re.search(r'put one onto the battlefield tapped and the other into your hand', txt):   # Cultivate / Kodama's Reach (28 Nov: both went onto the battlefield)
+                g.put_lands(1, tapped=True)
+                hb = [x for x in g.lib if g.is_land(x) and 'Basic' in card(x)['type']]
+                if hb: x = max(hb, key=lambda x: len(g.land_colours(x))); g.lib.remove(x); g.hand.append(x)
+            elif re.search(r'Morbid', txt) and getattr(g, 'died_T', -1) != g.T:   # Caravan Vigil without morbid: to hand
+                hb = [x for x in g.lib if g.is_land(x) and 'Basic' in card(x)['type']]
+                if hb: x = max(hb, key=lambda x: len(g.land_colours(x))); g.lib.remove(x); g.hand.append(x)
+            else: g.put_lands(n, tapped=bool(re.search(r'onto the battlefield tapped', txt)))
         n = s.draw_n(g, c)
         if n: g.draw(n)
         if not m: s.do_tutor(g, c)
