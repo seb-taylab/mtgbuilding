@@ -197,10 +197,22 @@ class Game:
             pf = getattr(s, 'paying_for', None); ty = getattr(s.mod, 'CAVERN_TYPE', None)
             return (set(s.ci) | {'C'}) if pf and ty and 'Creature' in card(pf)['type'] and ty in card(pf)['type'] else {'C'}
         if c == 'Gemstone Caverns': return (set(s.ci) | {'C'}) if getattr(s, 'luck', False) else {'C'}   # any colour only with its luck counter
+        fm = re.search(r'\{T\}: Add \{C\}\.\n\{(\w)/(\w)\}, \{T\}: Add \{\1\}\{\1\}', s.text(c))   # filter lands (Flooded Grove; 28 Nov: was coloured alone)
+        if fm:                                           # {C} alone; with another untapped source of either colour the pair makes two coloured mana
+            cols = {fm.group(1), fm.group(2)}
+            other = any(not q.tapped and 'land' in q.tags and q.name != c and (s.land_colours_plain(q.name) & cols) for q in s.bf)
+            return ({'C'} | cols) if other else {'C'}
         if re.search(r"any color in your commander's color identity", s.text(c)): return set(s.ci) or {'C'}     # Command Tower
         if re.search(r'any color that a land an opponent controls could produce', s.text(c)): return set(s.ci) & OPP_COLOURS or {'C'}   # Exotic Orchard
         if 'any' in prod or not prod and re.search(r'search your library for a', s.text(c), re.I): return set(s.ci) | {'C'}
         return {x for x in prod if x in WUBRG or x == 'C'} or {'C'}
+    def mod_haste(s, p):
+        """Haste for a land creature (a module may grant it; none does yet)."""
+        return bool(getattr(s.mod, 'land_haste', lambda g, q: False)(s, p))
+    def land_colours_plain(s, c):
+        """A land's colours without the filter-land rule (to avoid two filter lands vouching for each other)."""
+        if re.search(r'\{T\}: Add \{C\}\.\n\{(\w)/(\w)\}, \{T\}: Add', s.text(c)): return {'C'}
+        return s.land_colours(c)
     def producer(s, c):
         """(colours, amount) if a nonland permanent taps for mana. Depends only on the card's Oracle text, so it is memoised."""
         if c in _PROD: return _PROD[c]
@@ -237,7 +249,9 @@ class Game:
                 if not p.token and 'Land' not in card(p.name)['type'] and s.is_cre(p.name):
                     if p.sick: continue                      # creature-land (Ashaya Forest) still summoning sick
                     pr = s.producer(p.name); out.append([p, {'G'} | (pr[0] if pr else set()), max(1, pr[1] if pr else 1)])
-                else: out.append([p, s.land_colours(p.name), 2 if p.name in ('Ancient Tomb', 'City of Traitors') else 1])
+                else:
+                    if not p.token and 'Creature' in card(p.name)['type'] and getattr(p, 'born', -1) == s.T and not s.mod_haste(p): continue   # Dryad Arbor: a land creature is summoning sick the turn it enters (28 Nov)
+                    out.append([p, s.land_colours(p.name), 2 if p.name in ('Ancient Tomb', 'City of Traitors') else 1])
             elif 'treasure' in p.tags:
                 if not s.no_art: out.append([p, set(s.ci), 1])
             elif 'src' in p.tags:                           # module-made mana sources (Vibranium tokens, land auras): colourless unless tagged 'any' or a colour
@@ -321,6 +335,7 @@ class Game:
         if perm.token: return
         if perm.name == s.cmd: s.cmd_zone = True; s.tax += 2; return
         if to == 'gy': s.gy.append(perm.name)
+        if to == 'hand': s.hand.append(perm.name)                       # bounced to its owner's hand (karoo)
     def sacrifice(s, perm):
         s.leave(perm); s.mod.on_sac(s, perm)
     def tokx(s):
@@ -346,6 +361,8 @@ class Game:
         if m:
             if s.T >= 2 and s.mylife > 10: s.lose_life(int(m.group(1)), 'shock'); return bool(forced)
             return True
+        m = re.search(r'you may reveal an? (\w+) or (?:an? )?(\w+) card from your hand\. If you don\'t, this land enters tapped', t)   # snarls (28 Nov: entered untapped always)
+        if m: return bool(forced) or not any(h != c and (m.group(1) in card(h)['type'] or m.group(2) in card(h)['type']) for h in s.hand)
         m = re.search(r'enters tapped unless you control an? (\w+) or an? (\w+)', t)
         if m: return bool(forced) or not any('land' in p.tags and not p.token and (m.group(1) in card(p.name)['type'] or m.group(2) in card(p.name)['type']) for p in s.bf)
         m = re.search(r'enters tapped unless you control an? ([A-Z]\w+)\.', t)                      # Arena of Glory: unless you control a Mountain
@@ -358,6 +375,10 @@ class Game:
     def land_etb(s, perm):
         t = s.text(perm.name)
         if re.search(r'When this land enters, surveil 1', t): s.surveil(1)
+        if re.search(r'When this land enters, return a land you control to its owner\'s hand', t):      # karoo (28 Nov: was free): a tapped land back if we have one, else itself
+            ls = [q for q in s.bf if 'land' in q.tags and not q.token]
+            back = min(ls, key=lambda q: (q is perm, not q.tapped, len(s.land_colours(q.name)), 'Basic' not in card(q.name)['type']), default=None)
+            if back: s.leave(back, 'hand'); s.stats['karoo_bounce'] += 1
     def surveil(s, n):
         for _ in range(n):
             if not s.lib: return
@@ -385,7 +406,8 @@ class Game:
         have = set().union(*[s.land_colours(p.name) for p in s.bf if 'land' in p.tags and not p.token]) if s.bf else set()
         tgt = max(pool, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c), len(s.land_colours(c))), default=None)
         if tgt:
-            s.lib.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = s.enters_tapped(tgt) and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)
+            tap = bool(re.search(r'put it onto the battlefield tapped', t))             # Evolving Wilds / Terramorphic Expanse (28 Nov: entered untapped)
+            s.lib.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = (tap or s.enters_tapped(tgt)) and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)
     def enters_tapped_peek(s, c):
         t = s.text(c)
         return bool(re.search(r'enters tapped', t)) and not re.search(r'unless|you may pay', t)

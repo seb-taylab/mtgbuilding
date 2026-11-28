@@ -1,0 +1,1010 @@
+{
+ "Forest": {
+  "oracle_hash": "f5bb13bf19071af4",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-basic"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "basic Forest: {T}: Add {G}; one landfall",
+   "fixtures": [
+    "LF-basic",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Island": {
+  "oracle_hash": "7a259ae63e1a38ca",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-basic"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "basic Island: {T}: Add {U}; one landfall",
+   "fixtures": [
+    "LF-basic",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Tropical Island": {
+  "oracle_hash": "7f73c0730f560fd5",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-dual-types"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Forest Island type line: {G} or {U}; fetchable by either type",
+   "fixtures": [
+    "LF-dual-types",
+    "LF-fetch",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Breeding Pool": {
+  "oracle_hash": "b4edfea831f0fc19",
+  "clauses": [
+   {
+    "text": "As this land enters, you may pay 2 life. If you don't, it enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: pay 2 life from turn 2 with 11+ life, else tapped",
+    "fixtures": [
+     "LF-shock"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-shock"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Forest Island type line",
+   "fixtures": [
+    "LF-shock",
+    "LF-dual-types"
+   ]
+  }
+ },
+ "Command Tower": {
+  "oracle_hash": "66c16441c3cc0bda",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color in your commander's color identity.",
+    "status": "HANDLED",
+    "where": "core.land_colours: the commander's identity (G, U)",
+    "fixtures": [
+     "LF-tower"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-tower"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Reliquary Tower": {
+  "oracle_hash": "9e9514dc5ae56966",
+  "clauses": [
+   {
+    "text": "You have no maximum hand size.",
+    "status": "HANDLED",
+    "where": "core.cleanup: no discard to hand size while it is on the battlefield",
+    "fixtures": [
+     "LF-reliquary"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "LF-colourless"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall",
+    "hand size"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-reliquary"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Ash Barrens": {
+  "oracle_hash": "f839ad609530790b",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "LF-colourless"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Basic landcycling {1}",
+    "status": "INAPPLICABLE",
+    "note": "basic landcycling {1}: the pilot always plays it as a land (legal choice; understates it slightly) - reopen if cycling is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-colourless"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Botanical Sanctum": {
+  "oracle_hash": "3be503eee5c296c8",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control two or fewer other lands.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped with two or fewer other lands",
+    "fixtures": [
+     "LF-fast"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G or U",
+    "fixtures": [
+     "LF-fast"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fast"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Dreamroot Cascade": {
+  "oracle_hash": "3a470eac418fbcc6",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control two or more other lands.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped with two or more other lands",
+    "fixtures": [
+     "LF-slow"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G or U",
+    "fixtures": [
+     "LF-slow"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-slow"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hinterland Harbor": {
+  "oracle_hash": "08616962daa7987c",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Forest or an Island.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped if we control a land with the Forest or Island type",
+    "fixtures": [
+     "LF-check"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G or U",
+    "fixtures": [
+     "LF-check"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-check"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Rejuvenating Springs": {
+  "oracle_hash": "ab2783b6c47e895c",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you have two or more opponents.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: three opponents here - always untapped",
+    "fixtures": [
+     "LF-opponents"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G or U",
+    "fixtures": [
+     "LF-opponents"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-opponents"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Vineglimmer Snarl": {
+  "oracle_hash": "7ad3b604230c637f",
+  "clauses": [
+   {
+    "text": "As this land enters, you may reveal a Forest or Island card from your hand. If you don't, this land enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped if a Forest or Island card is in hand to reveal",
+    "fixtures": [
+     "LF-snarl"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G or U",
+    "fixtures": [
+     "LF-snarl"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-snarl"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Castle Garenbrig": {
+  "oracle_hash": "13a0b73fa3b71284",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Forest.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped with a Forest",
+    "fixtures": [
+     "LF-check-single"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G",
+    "fixtures": [
+     "LF-check-single"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature spells or activate abilities of creatures.",
+    "status": "INAPPLICABLE",
+    "note": "{2}{G}{G}, {T}: six {G} for creature spells / creature abilities: the pilot never activates it (understates it) - reopen if creature-only mana is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-check-single"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shifting Woodland": {
+  "oracle_hash": "ccedd092da84c064",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Forest.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped with a Forest",
+    "fixtures": [
+     "LF-check-single"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G",
+    "fixtures": [
+     "LF-check-single"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Delirium — {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard.",
+    "status": "INAPPLICABLE",
+    "note": "delirium copy ability: the pilot never activates it (understates it) - reopen if graveyard card types are tracked"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-check-single"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mistrise Village": {
+  "oracle_hash": "1791d960201620c4",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you control a Mountain or a Forest.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped with a Mountain or a Forest",
+    "fixtures": [
+     "LF-check"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: U",
+    "fixtures": [
+     "LF-check"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{U}, {T}: The next spell you cast this turn can't be countered.",
+    "status": "INAPPLICABLE",
+    "note": "{U}, {T}: the next spell can't be countered: the pilot never activates it (understates it against Y'shtola's counters) - reopen if the pilot learns to protect key spells"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-check"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Field of the Dead": {
+  "oracle_hash": "58c8d246b6529912",
+  "clauses": [
+   {
+    "text": "This land enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: always tapped",
+    "fixtures": [
+     "LF-tapped"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "LF-colourless"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this land or another land you control enters, if you control seven or more lands with different names, create a 2/2 black Zombie creature token.",
+    "status": "HANDLED",
+    "where": "sim_landfall.on_land: a 2/2 Zombie per land entering once we control seven or more lands with different names",
+    "fixtures": [
+     "LF-field-zombies"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall",
+    "bodies"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-field-zombies"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Simic Growth Chamber": {
+  "oracle_hash": "3bee49605cab8140",
+  "clauses": [
+   {
+    "text": "This land enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: always tapped",
+    "fixtures": [
+     "LF-karoo"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this land enters, return a land you control to its owner's hand.",
+    "status": "HANDLED",
+    "where": "core.land_etb: returns a land we control to hand - a tapped one first, else itself",
+    "fixtures": [
+     "LF-karoo"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G}{U}.",
+    "status": "HANDLED",
+    "where": "core.sources: {G}{U} (two mana)",
+    "fixtures": [
+     "LF-karoo"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall",
+    "replay landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-karoo"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flooded Grove": {
+  "oracle_hash": "794a451f25678a50",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "LF-colourless"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{G/U}, {T}: Add {G}{G}, {G}{U}, or {U}{U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: with another untapped G/U source the filter turns that mana into two coloured (counted as G or U from the Grove)",
+    "fixtures": [
+     "LF-filter"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-filter"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flooded Strand": {
+  "oracle_hash": "93e35fbd43e99f6f",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls",
+    "fixtures": [
+     "LF-fetch",
+     "LF-fetch-types"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Misty Rainforest": {
+  "oracle_hash": "1a63d70c075bd0ff",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls",
+    "fixtures": [
+     "LF-fetch",
+     "LF-fetch-types"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Polluted Delta": {
+  "oracle_hash": "243340f1841055e7",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls",
+    "fixtures": [
+     "LF-fetch",
+     "LF-fetch-types"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Scalding Tarn": {
+  "oracle_hash": "f6a79cd9348213d6",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls",
+    "fixtures": [
+     "LF-fetch",
+     "LF-fetch-types"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Verdant Catacombs": {
+  "oracle_hash": "4430fe0ce8aba998",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls",
+    "fixtures": [
+     "LF-fetch",
+     "LF-fetch-types"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Windswept Heath": {
+  "oracle_hash": "f5ee0bb80ce6a242",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls",
+    "fixtures": [
+     "LF-fetch",
+     "LF-fetch-types"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Wooded Foothills": {
+  "oracle_hash": "aa7dc94eaaf58be4",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls",
+    "fixtures": [
+     "LF-fetch",
+     "LF-fetch-types"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Prismatic Vista": {
+  "oracle_hash": "49b369dde643f581",
+  "clauses": [
+   {
+    "text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: pay 1 life, a basic land untapped; two landfalls",
+    "fixtures": [
+     "LF-vista"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-vista"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Evolving Wilds": {
+  "oracle_hash": "bef173026b06ca20",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: a basic land onto the battlefield tapped, no life; two landfalls",
+    "fixtures": [
+     "LF-fetch-basic-tapped"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch-basic-tapped"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Terramorphic Expanse": {
+  "oracle_hash": "d75a05cea5debc41",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: a basic land onto the battlefield tapped, no life; two landfalls",
+    "fixtures": [
+     "LF-fetch-basic-tapped"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fetch-basic-tapped"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Dryad Arbor": {
+  "oracle_hash": "46e943200e4aabd5",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall",
+    "creature"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-arbor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Land Creature - Forest Dryad (1/1, green): one landfall; summoning sick for mana the turn it enters",
+   "fixtures": [
+    "LF-arbor",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Boseiju, Who Endures": {
+  "oracle_hash": "8077584b58b9dc53",
+  "clauses": [
+   {
+    "text": "{T}: Add {G}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: G",
+    "fixtures": [
+     "LF-channel-declined"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Channel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "INAPPLICABLE",
+    "note": "channel: the pilot always plays it as a land (legal choice) - reopen: the pod model now has opponent artifacts / enchantments / nonbasic lands to target"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-channel-declined"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Otawara, Soaring City": {
+  "oracle_hash": "0241bb1192582a56",
+  "clauses": [
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: U",
+    "fixtures": [
+     "LF-channel-declined"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Channel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "INAPPLICABLE",
+    "note": "channel: the pilot always plays it as a land (legal choice) - reopen if bounce of an opponent piece is modelled for this deck"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-channel-declined"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ }
+}

@@ -1,0 +1,126 @@
+"""Certification fixtures for the landfall deck (Aesi, Tyrant of Gyre Strait) - lands first (28 Nov: 'advance the system further';
+the landfall deck had 0/92 cards certified). Every fixture plays the card in a landfall game (sim_landfall) and checks the Oracle text's result.
+Policy: no model limits for this deck (cert/owner_policy.json) - a clause is HANDLED or INAPPLICABLE (pilot never uses it, with a reopen rule)."""
+import random
+import core
+from cert_fixtures import fx
+_L = None
+def LG(T=4, lib=None, hand=None, seed=1):
+    """A landfall game with an empty board on turn T. lib: exact library (top first)."""
+    global _L
+    import sim_landfall
+    if _L is None: _L = core.load('../decks/aesi_landfall_v9')
+    D, C = _L
+    g = core.Game(D, C, sim_landfall.MOD, random.Random(seed), 'pod')
+    g.bf = []; g.gy = []; g.hand = list(hand or []); g.T = T; g.att = {}; g.mylife = 40; g.stats.clear()
+    g.life = [40, 40, 40]; g.cdmg = [0, 0, 0]; g.poison = [0, 0, 0]; g.cmd_zone = True; g.tax = 0; g.drops_used = 0; g.bonus_drops = 0; g.casts = 0
+    g.pod = None; g.prof = dict(g.prof, block=0)
+    if lib is not None: g.lib = list(lib)
+    return g
+def MO(): import sim_landfall; return sim_landfall.MOD
+def land(g, n, tapped=False):
+    p = g.enter(n, sick=False, tags=('land',)); p.tapped = tapped; return p
+def on(g, n): return next((p for p in g.bf if p.name == n), None)
+def drop(g, c):
+    """Our land drop for the turn, from hand."""
+    g.hand.append(c) if c not in g.hand else None; g.drops_used = 0; MO().land_drops(g)
+# ------------------------------------------------------------------ basics and plain duals
+@fx('LF-basic')
+def _():   # a basic land: one landfall, taps for its colour
+    g = LG(); drop(g, 'Forest'); a = g.stats['landfall'] == 1 and on(g, 'Forest') and not on(g, 'Forest').tapped
+    g2 = LG(); drop(g2, 'Island'); return a and g2.land_colours('Island') == {'U'} and g.land_colours('Forest') == {'G'}
+@fx('LF-dual-types')
+def _():   # Tropical Island (Forest Island): untapped, G or U
+    g = LG(); drop(g, 'Tropical Island'); p = on(g, 'Tropical Island'); return p and not p.tapped and g.land_colours('Tropical Island') == {'G', 'U'}
+@fx('LF-shock')
+def _():   # Breeding Pool: pay 2 life (turn 2+, 11+ life) or tapped
+    g = LG(T=3); drop(g, 'Breeding Pool'); a = not on(g, 'Breeding Pool').tapped and g.mylife == 38
+    g2 = LG(T=1); drop(g2, 'Breeding Pool'); return a and on(g2, 'Breeding Pool').tapped and g2.mylife == 40
+@fx('LF-tower')
+def _():   # Command Tower: any colour of Aesi's identity (G, U)
+    g = LG(); return g.land_colours('Command Tower') == {'G', 'U'}
+@fx('LF-colourless')
+def _():   # Reliquary Tower / Ash Barrens: {T}: Add {C}
+    g = LG(); return g.land_colours('Reliquary Tower') == {'C'} and g.land_colours('Ash Barrens') == {'C'}
+@fx('LF-reliquary')
+def _():   # 'You have no maximum hand size': nine cards stay at cleanup with it, seven without
+    g = LG(hand=['Island'] * 9); land(g, 'Reliquary Tower'); g.cleanup(); a = len(g.hand) == 9
+    g2 = LG(hand=['Island'] * 9); g2.cleanup(); return a and len(g2.hand) == 7
+# ------------------------------------------------------------------ conditional untapped lands
+@fx('LF-fast')
+def _():   # Botanical Sanctum: untapped with two or fewer other lands, tapped with three
+    g = LG(); land(g, 'Forest'); land(g, 'Island'); drop(g, 'Botanical Sanctum'); a = not on(g, 'Botanical Sanctum').tapped
+    g2 = LG(); [land(g2, 'Forest') for _ in range(3)]; drop(g2, 'Botanical Sanctum'); return a and on(g2, 'Botanical Sanctum').tapped and g.land_colours('Botanical Sanctum') == {'G', 'U'}
+@fx('LF-slow')
+def _():   # Dreamroot Cascade: tapped with fewer than two other lands, untapped with two
+    g = LG(); land(g, 'Forest'); drop(g, 'Dreamroot Cascade'); a = on(g, 'Dreamroot Cascade').tapped
+    g2 = LG(); land(g2, 'Forest'); land(g2, 'Island'); drop(g2, 'Dreamroot Cascade'); return a and not on(g2, 'Dreamroot Cascade').tapped
+@fx('LF-check')
+def _():   # Hinterland Harbor: untapped with a Forest or an Island (any land with the type); Mistrise Village: with a Mountain or a Forest
+    g = LG(); land(g, 'Tropical Island'); drop(g, 'Hinterland Harbor'); a = not on(g, 'Hinterland Harbor').tapped
+    g2 = LG(); land(g2, 'Reliquary Tower'); drop(g2, 'Hinterland Harbor'); b = on(g2, 'Hinterland Harbor').tapped
+    g3 = LG(); land(g3, 'Forest'); drop(g3, 'Mistrise Village'); c = not on(g3, 'Mistrise Village').tapped and g3.land_colours('Mistrise Village') == {'U'}
+    return a and b and c
+@fx('LF-check-single')
+def _():   # Castle Garenbrig / Shifting Woodland: untapped only with a Forest; tap for G
+    g = LG(); land(g, 'Forest'); drop(g, 'Castle Garenbrig'); a = not on(g, 'Castle Garenbrig').tapped
+    g2 = LG(); land(g2, 'Island'); drop(g2, 'Shifting Woodland'); return a and on(g2, 'Shifting Woodland').tapped and g.land_colours('Castle Garenbrig') == {'G'}
+@fx('LF-opponents')
+def _():   # Rejuvenating Springs: 'unless you have two or more opponents' - three opponents here: untapped
+    g = LG(); drop(g, 'Rejuvenating Springs'); return not on(g, 'Rejuvenating Springs').tapped and g.land_colours('Rejuvenating Springs') == {'G', 'U'}
+@fx('LF-snarl')
+def _():   # Vineglimmer Snarl: untapped if we can reveal a Forest or Island card from hand, else tapped
+    g = LG(hand=['Forest', 'Vineglimmer Snarl']); g.play_land('Vineglimmer Snarl'); a = on(g, 'Vineglimmer Snarl') is not None and not on(g, 'Vineglimmer Snarl').tapped
+    g2 = LG(hand=['Sol Ring', 'Vineglimmer Snarl']); g2.play_land('Vineglimmer Snarl'); return a and on(g2, 'Vineglimmer Snarl').tapped and g.land_colours('Vineglimmer Snarl') == {'G', 'U'}
+@fx('LF-tapped')
+def _():   # Field of the Dead / Simic Growth Chamber: 'This land enters tapped.'
+    g = LG(); drop(g, 'Field of the Dead'); return on(g, 'Field of the Dead').tapped
+# ------------------------------------------------------------------ fetches: two landfalls each
+@fx('LF-fetch')
+def _():   # Misty Rainforest: pay 1, sacrifice, a Forest or Island card untapped (a dual with the type counts): two landfalls
+    g = LG(lib=['Sol Ring', 'Tropical Island', 'Island']); drop(g, 'Misty Rainforest')
+    return g.stats['landfall'] == 2 and g.mylife == 39 and 'Misty Rainforest' in g.gy and on(g, 'Tropical Island') and not on(g, 'Tropical Island').tapped
+@fx('LF-fetch-types')
+def _():   # each fetch finds only its two types: Scalding Tarn (Island or Mountain) takes the Island, never a Forest
+    g = LG(lib=['Forest', 'Island']); drop(g, 'Scalding Tarn'); a = on(g, 'Island') and not on(g, 'Forest')
+    g2 = LG(lib=['Forest']); drop(g2, 'Polluted Delta'); return a and g2.n_lands() == 0 and g2.stats['landfall'] == 1   # nothing to find: one landfall
+@fx('LF-fetch-basic-tapped')
+def _():   # Evolving Wilds / Terramorphic Expanse: a basic land, onto the battlefield TAPPED, no life
+    g = LG(lib=['Tropical Island', 'Island']); drop(g, 'Evolving Wilds'); a = on(g, 'Island') and on(g, 'Island').tapped and not on(g, 'Tropical Island') and g.mylife == 40
+    g2 = LG(lib=['Forest']); drop(g2, 'Terramorphic Expanse'); return a and on(g2, 'Forest').tapped and g.stats['landfall'] == 2
+@fx('LF-vista')
+def _():   # Prismatic Vista: pay 1, a basic land untapped
+    g = LG(lib=['Tropical Island', 'Forest']); drop(g, 'Prismatic Vista'); return on(g, 'Forest') and not on(g, 'Forest').tapped and g.mylife == 39 and not on(g, 'Tropical Island')
+# ------------------------------------------------------------------ karoo, filter, land creature
+@fx('LF-karoo')
+def _():   # Simic Growth Chamber: enters tapped, returns a land we control to hand (a tapped one first, else itself); taps for {G}{U}
+    g = LG(); f = land(g, 'Forest', tapped=True); drop(g, 'Simic Growth Chamber')
+    a = on(g, 'Simic Growth Chamber') and on(g, 'Simic Growth Chamber').tapped and 'Forest' in g.hand and not on(g, 'Forest')
+    g2 = LG(); g2.hand.append('Simic Growth Chamber'); g2.drops_used = 0; MO().land_drops(g2)
+    b = 'Simic Growth Chamber' in g2.hand and g2.n_lands() == 0                                         # alone: bounces itself
+    return a and b and core.card('Simic Growth Chamber')['prod'] and g.stats['landfall'] == 1
+@fx('LF-filter')
+def _():   # Flooded Grove: {C} alone; with another untapped G/U source, G or U (its filter turns that mana into two coloured)
+    g = LG(); land(g, 'Flooded Grove'); a = g.land_colours('Flooded Grove') == {'C'}
+    f = land(g, 'Forest'); b = g.land_colours('Flooded Grove') == {'C', 'G', 'U'}; f.tapped = True
+    return a and b and g.land_colours('Flooded Grove') == {'C'}
+@fx('LF-arbor')
+def _():   # Dryad Arbor: a land (Forest) that is also a creature - one landfall; summoning sick, it cannot tap the turn it enters
+    g = LG(); drop(g, 'Dryad Arbor'); p = on(g, 'Dryad Arbor'); a = p is not None and g.stats['landfall'] == 1 and g.is_land('Dryad Arbor') and g.avail() == 0
+    g.T += 1; g.untap_step(); return a and g.avail() == 1 and g.land_colours('Dryad Arbor') == {'G'}
+@fx('LF-channel-declined')
+def _():   # Boseiju / Otawara: always played as lands (channel declined); tap for G / U
+    g = LG(); drop(g, 'Boseiju, Who Endures'); g.drops_used = 0; g.hand.append('Otawara, Soaring City'); MO().land_drops(g)
+    return on(g, 'Boseiju, Who Endures') and on(g, 'Otawara, Soaring City') and g.land_colours('Otawara, Soaring City') == {'U'} and g.land_colours('Boseiju, Who Endures') == {'G'}
+@fx('LF-field-zombies')
+def _():   # Field of the Dead: a 2/2 Zombie per land entering once we control seven or more lands with different names
+    g = LG(T=6); [land(g, n) for n in ('Forest', 'Island', 'Tropical Island', 'Breeding Pool', 'Reliquary Tower', 'Command Tower')]; land(g, 'Field of the Dead')
+    drop(g, 'Hinterland Harbor'); z = [p for p in g.bf if p.token and 'Zombie' in p.tags]
+    g2 = LG(T=6); [land(g2, 'Forest') for _ in range(7)]; land(g2, 'Field of the Dead'); drop(g2, 'Island'); z2 = [p for p in g2.bf if p.token]
+    return len(z) == 1 and (z[0].p, z[0].t) == (2, 2) and not z2
+@fx('LF-aesi')
+def _():   # Aesi: an additional land each turn; whenever a land enters under our control, draw a card (fetch: two cards)
+    g = LG(hand=['Forest', 'Island'], lib=['Sol Ring'] * 5); a = g.enter('Aesi, Tyrant of Gyre Strait', sick=False); h0 = len(g.hand)
+    MO().land_drops(g); two = g.n_lands() == 2 and len(g.hand) == h0 - 2 + 2
+    g2 = LG(hand=['Misty Rainforest'], lib=['Sol Ring', 'Island', 'Sol Ring', 'Sol Ring']); g2.enter('Aesi, Tyrant of Gyre Strait', sick=False); MO().land_drops(g2)
+    return two and g2.stats['landfall'] == 2 and g2.hand.count('Sol Ring') == 2

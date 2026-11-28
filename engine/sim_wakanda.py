@@ -604,7 +604,7 @@ class Wakanda(Base):
         back = next((p for p in g.bf if not p.token and p.name in ('Stoneforge Mystic', 'Cloud, Midgar Mercenary', 'Birds of Paradise') and p.name != g.cmd), None)
         e = s.aura_or_eq(g)
         if not back or not e: return
-        s.spend(g, '{3}{W}', art=False); g.gy.remove('Federation Resupply'); g.leave(back, to='hand'); g.hand.append(back.name)
+        s.spend(g, '{3}{W}', art=False); g.gy.remove('Federation Resupply'); g.leave(back, to='hand')                     # leave() puts it in hand
         g.lib.remove(e); g.hand.append(e); g.casts += 1; g.stats['beam'] += 1                     # exiled after
     def tez_untap(s, g):
         if not g.on('Tezzeret, Cruel Captain') or g.tez_used == g.T: return
