@@ -23,6 +23,7 @@ from core import card, FLOOR, POLICY
 
 POD2 = os.environ.get('POD2', '1') == '1'
 DMGUS = float(os.environ.get('DMGUS', '1'))        # (27 Nov) the pod's damage / life loss at us, scaled: 2.5 = the pressure Forge's AIs put on us (gate situation 15)
+CTRTHR = os.environ.get('CTRTHR', '1') == '1'      # 29 Nov: our held counterspells may counter an opponent's key spell / commander as it is cast (0 = old: protection only)
 YCARDS = os.environ.get('YCARDS', '1') == '1'      # 1 (27 Nov): Y'shtola's real card flow - end-step draw, magecraft, Alphinaud, auras, Black Market, her draw spells, Wizard tokens
 XDMG = os.environ.get('XDMG', '1') == '1'          # 1: opponents' damage also hits the other opponents (they fight each other too)
 SHIFT = float(os.environ.get('DSHIFT', '0'))       # world: the pod develops one turn faster (-1) / slower (+1)
@@ -100,8 +101,10 @@ class Opp:
             if n in s.lib: s.lib.remove(n); s.hand.append(n)
         if not s.cmd_on and m >= s.cmd_cost() and s.want_cmd() and not (s.pod.archon() and s.pod.cast_n[s.k] >= 1) and not s.g.on('Drannith Magistrate'):
             s.pod.cast_n[s.k] += 1
-            m -= s.cmd_cost(); s.cmd_on = True; s.cmd_sick = True; cast.append(s.CMD); s.enters(s.CMD)
-            if POL == 'seb' and s.k == 0 and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
+            m -= s.cmd_cost(); cast.append(s.CMD)
+            if CTRTHR and s.pod.counter_threat(s, s.CMD): s.tax += 2                 # we countered their commander: back to the command zone, the next cast costs 2 more
+            else: s.cmd_on = True; s.cmd_sick = True; s.enters(s.CMD)
+            if s.cmd_on and POL == 'seb' and s.k == 0 and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
                 s.handicapped = True; s.cmd_on = False; s.tax += 2; s.g.stats['krenko_handicap'] += 1     # the table answers Krenko on sight
         for c in sorted([c for c in s.hand if c != '_answer' and not is_land(c)], key=s.cast_order):
             if getattr(s.g, 'hope_k', -1) == s.k and getattr(s.g, 'hope_T', -9) == s.g.T and 'Creature' not in card(c)['type']: continue   # Hope of Ghirapur
@@ -110,7 +113,8 @@ class Opp:
             if s.pod.archon() and s.pod.cast_n[s.k] >= 1: break                 # Archon of Emeria / Eidolon: one spell each turn
             nc = ('Creature' not in card(c)['type']) if s.g.on('Deafening Silence') else ('Artifact' not in card(c)['type']) if s.g.on('Ethersworn Canonist') else False
             if nc and s.pod.noncre_n[s.k] >= 1: continue                         # Deafening Silence (noncreature) / Canonist (nonartifact): one a turn
-            s.hand.remove(c); m -= mv; cast.append(c); s.pod.cast_n[s.k] += 1; s.resolve(c)
+            s.hand.remove(c); m -= mv; cast.append(c); s.pod.cast_n[s.k] += 1
+            if not (CTRTHR and c in s.KEY and s.pod.counter_threat(s, c)): s.resolve(c)
             if nc or 'Creature' not in card(c)['type']: s.pod.noncre_n[s.k] += 1
             if 'Creature' not in card(c)['type'] and s.pod.noncre_n[s.k] == 1: s.pod.sentinel(s.k)
         return cast

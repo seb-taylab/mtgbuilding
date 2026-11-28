@@ -408,3 +408,30 @@ def _():   # Inspired Idea: draw three; cast normally, our maximum hand size dro
 @fx('LF-lorien')
 def _():   # Lórien Revealed: draw three (hard-cast; its islandcycling is not counted as cards)
     g = LG(lib=['Sol Ring'] * 4); cast(g, 'Lórien Revealed'); return len(g.hand) == 3 and MO().draw_n(g, 'Lórien Revealed') == 3
+# ================================================================== round 5 (29 Nov): counters on the opponents' key spells
+def opp_casts(c, k, held_, pool=3, their=True, extra=(), cmd_out=True):
+    g = held(held_, pool=pool, their=their, extra=extra, cmd_out=cmd_out); o = g.pod.opp[k]; o.hand = [c]; o.lands = 9; o.spent = 0; o.cmd_on = True   # their commander already out
+    cast = o.develop(); return g, o, cast
+@fx('LF-ctr-threat-negate')
+def _():   # Negate counters Coat of Arms (a noncreature KEY piece of Krenko's) as it is cast; Purphoros is an enchantment CREATURE - Negate can't
+    g, o, cast = opp_casts('Coat of Arms', 0, 'Negate', pool=2)
+    a = 'Coat of Arms' in cast and o.bf['Coat of Arms'] == 0 and 'Negate' in g.gy and g.stats['countered_threat'] == 1
+    g2, o2, _ = opp_casts('Purphoros, God of the Forge', 0, 'Negate', pool=2); return a and o2.bf['Purphoros, God of the Forge'] == 1 and 'Negate' in g2.hand
+@fx('LF-ctr-threat-creature')
+def _():   # Negate cannot counter a creature spell (Zulaport Cutthroat); Hurl into History can, and discovers
+    g, o, cast = opp_casts('Zulaport Cutthroat', 1, 'Negate', pool=2); a = o.bf['Zulaport Cutthroat'] == 1 and 'Negate' in g.hand
+    g2, o2, _ = opp_casts('Zulaport Cutthroat', 1, 'Hurl into History', pool=5); g2.lib = ['Sol Ring'] + g2.lib
+    return a and o2.bf['Zulaport Cutthroat'] == 0 and 'Hurl into History' in g2.gy
+@fx('LF-ctr-threat-cmd')
+def _():   # their commander countered (Pact of Negation - any spell): back to the command zone, next cast costs 2 more; Pact charged
+    g = held('Pact of Negation', pool=0); o = g.pod.opp[1]; o.hand = []; o.lands = 9; o.cmd_on = False; t0 = o.tax
+    o.develop(); return not o.cmd_on and o.tax == t0 + 2 and len(g.pact_due) == 1
+@fx('LF-ctr-threat-threshold')
+def _():   # a low-value piece (score below the answer threshold: Curiosity 1) is let through
+    g, o, cast = opp_casts('Curiosity', 2, 'Negate', pool=2); return 'Negate' in g.hand and g.stats['countered_threat'] == 0
+@fx('LF-ctr-threat-mana')
+def _():   # no mana open and no free cost: no counter
+    g, o, cast = opp_casts('Coat of Arms', 0, 'Negate', pool=0); return o.bf['Coat of Arms'] == 1 and 'Negate' in g.hand
+@fx('LF-ctr-threat-fierce')
+def _():   # Fierce Guardianship is free with our commander out: counters Coat of Arms with no mana open
+    g, o, cast = opp_casts('Coat of Arms', 0, 'Fierce Guardianship', pool=0); return o.bf['Coat of Arms'] == 0

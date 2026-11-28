@@ -207,6 +207,44 @@ class Pod:
         if re.search(r'Return target spell to its owner', g.text(c)): g.draw(1)
         if re.search(r'(^|\n)Rebound', g.text(c)) and c in g.gy: g.gy.remove(c); g.rebound_q.append(c)
         g.stats['protected'] += 1; return res
+    CTR_ANY = re.compile(r'(^|\n|\. )Counter target spell\.')
+    def counter_threat(s, o, c):
+        """29 Nov: our held counterspell on an opponent's key spell as they cast it (was: counters only protected our board).
+        c: the card they cast (their commander or a KEY piece scoring at least the answer threshold). True if we countered it."""
+        g = s.g
+        if s.teferi(): return False
+        sc = o.cmd_score() if c == o.CMD else o.KEY.get(c, 0)
+        if sc < s.THR: return False
+        ty = card(c)['type']; cre = 'Creature' in ty; art = 'Artifact' in ty
+        best = None
+        for h in list(g.hand):
+            u = card(h); t = g.text(h); tn = re.sub(r'\([^)]*\)', '', t)
+            if 'Instant' not in u['type'] or g.is_land(h): continue
+            fits = (bool(s.CTR_ANY.search(tn)) or (not cre and 'Counter target noncreature spell' in tn) or
+                    ((cre or art) and 'Counter target artifact or creature spell' in tn) or
+                    (re.search(r'Counter target enchantment, instant, or sorcery spell', tn) and re.search(r'Enchantment|Instant|Sorcery', ty)))
+            if not fits: continue
+            free = 'without paying its mana cost' in tn and not g.cmd_zone
+            pitch = None
+            if not free and re.search(r'exile an? blue card from your hand', tn):
+                pitch = next((x for x in g.hand if x != h and not g.is_land(x) and 'U' in card(x)['ci'] and x not in getattr(g.mod, 'KEY', [])), None)
+            if re.search(r'pay \{3\}\{U\}\{U\}', tn) and not g.pact_ok(h): continue
+            pact = bool(re.search(r'At the beginning of your next upkeep, pay', tn))
+            if not (free or pitch or pact or g.pool_left >= u['mv']): continue
+            cost = 0 if (free or pitch or pact) else u['mv']
+            if best is None or cost < best[1]: best = (h, cost, pitch)
+        if not best: return False
+        h, cost, pitch = best
+        g.hand.remove(h); g.gy.append(h); g.pool_left -= cost
+        if pitch: g.hand.remove(pitch); g.stats['pitched'] += 1
+        g.charge_pact(h); t = g.text(h)
+        if 'Its controller creates two Treasure tokens' in t: o.treasure = getattr(o, 'treasure', 0) + 2; g.stats['gift_treasure'] += 2
+        if 'Its controller creates a 2/2 blue Bird' in t: o.tok += 1; o.fly_tok += 1; g.stats['gift_bird'] += 1
+        if 'Discover X' in t:                                                    # Hurl into History: discover X - the first nonland card with mana value <= X to hand
+            X = int(card(c)['mv']); i = next((i for i, x in enumerate(g.lib) if not g.is_land(x) and card(x)['mv'] <= X), None)
+            if i is not None: x = g.lib.pop(i); g.hand.append(x); g.stats['discover'] += 1
+        g.stats['countered_threat'] += 1; g.stats['countered_' + 'KSY'[o.k]] += 1
+        return True
     def remove_perm(s, p, exile=False):
         g = s.g
         if p not in g.bf: return
