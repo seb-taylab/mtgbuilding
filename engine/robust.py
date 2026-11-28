@@ -10,19 +10,19 @@ if not os.environ.get('_CHILD'):
     import cert; cert.require(a, 'robust baseline'); cert.require(b, 'robust challenger')     # v16 A0.0 fail closed
 if os.environ.get('_CHILD'):
     import math, importlib, core
-    mod = importlib.import_module(m); A, cmd = core.load(a); B, _ = core.load(b); n = int(N)
+    mod = importlib.import_module(m); A, cmd = core.load(a); B, cmdB = core.load(b); n = int(N)   # 29 Nov: B plays with ITS commander (was A's - a commander swap compared A with itself)
     import fastrun                                         # cached chunks: the incumbent's games in each world are reused by every later challenger
     os.environ['JOBS'] = '1'; fastrun.JOBS = 1             # the worlds already run in parallel
-    def g(d):
-        r = fastrun.rows(mod, d, cmd, 60606, n); return [x[0] for x in r], (round(100 * sum(1 for x in r if x[0] >= 100) / len(r), 1), round(sum(x[1] for x in r) / len(r), 1))
+    def g(d, c=None):
+        r = fastrun.rows(mod, d, c or cmd, 60606, n); return [x[0] for x in r], (round(100 * sum(1 for x in r if x[0] >= 100) / len(r), 1), round(sum(x[1] for x in r) / len(r), 1))
     if os.environ.get('_ROWS'):                            # grandchild: B's rows under its pilot settings
-        print(json.dumps(g(B))); sys.exit()
+        print(json.dumps(g(B, cmdB))); sys.exit()
     x, KA = g(A)
     if os.environ.get('BENV'):
         extra = dict(kv.split('=', 1) for kv in os.environ['BENV'].split(','))
         env = dict(os.environ, _ROWS='1', **extra); env.pop('BENV')
         y, KB = json.loads(subprocess.run([sys.executable, __file__, a, b, m, N], env=env, capture_output=True, text=True).stdout.strip().split('\n')[-1])
-    else: y, KB = g(B)
+    else: y, KB = g(B, cmdB)
     n = min(len(x), len(y)); d = [q - p for p, q in zip(x, y)]; mu = sum(d) / n; se = math.sqrt(sum((v - mu) ** 2 for v in d) / (n - 1) / n)
     print(json.dumps(dict(gain=round(mu, 2), lo=round(mu - 1.96 * se, 2), hi=round(mu + 1.96 * se, 2), A=KA, B=KB))); sys.exit()
 W = [('base', {}), ('answers worth less', {'IVAL': '0.2'}), ('answers worth more', {'IVAL': '0.6'}), ('locks worth less', {'LOCK': '0.25'}), ('locks worth more', {'LOCK': '1.0'}),
