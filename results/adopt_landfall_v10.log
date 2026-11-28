@@ -1,0 +1,29 @@
+CUT: ['Hurl into History', 'Fierce Guardianship', 'Force of Negation', 'Pact of Negation', 'Forceful Denial', 'Negate', "An Offer You Can't Refuse", 'Swan Song']
+ADD: ['Forest', 'Forest', 'Forest', 'Forest', 'Island', 'Island', 'Island', 'Island']
+  Forest | None | Basic Land — Forest | ({T}: Add {G}.)
+  Forest | None | Basic Land — Forest | ({T}: Add {G}.)
+  Forest | None | Basic Land — Forest | ({T}: Add {G}.)
+  Forest | None | Basic Land — Forest | ({T}: Add {G}.)
+  Island | None | Basic Land — Island | ({T}: Add {U}.)
+  Island | None | Basic Land — Island | ({T}: Add {U}.)
+  Island | None | Basic Land — Island | ({T}: Add {U}.)
+  Island | None | Basic Land — Island | ({T}: Add {U}.)
+ANSWERS (removal, counters, locks): 13 -> 5   (fewer: the 15-situation test has to carry it)
+LEGALITY / GC / COMBOS: PASS
+base                                   gain  20.34 [ 18.36, 22.32]  A T8/pw [28.8, 63.4]  B T8/pw [43.8, 74.2]
+Krenko answered early less often       gain  19.69 [ 17.70, 21.69]  A T8/pw [28.2, 61.0]  B T8/pw [42.5, 71.8]
+Krenko never answered early            gain  19.34 [ 17.34, 21.34]  A T8/pw [27.6, 58.4]  B T8/pw [41.5, 69.3]
+Sephiroth answered from turn 6         gain  20.55 [ 18.57, 22.53]  A T8/pw [28.9, 63.6]  B T8/pw [43.9, 75.0]
+open politics (all answer all)         gain  18.09 [ 16.14, 20.04]  A T8/pw [28.1, 61.4]  B T8/pw [40.9, 71.9]
+attacks come at us more                gain  20.13 [ 18.13, 22.13]  A T8/pw [26.1, 56.5]  B T8/pw [40.1, 68.8]
+attacks come at us less                gain  19.05 [ 17.10, 21.00]  A T8/pw [32.1, 70.0]  B T8/pw [46.6, 79.0]
+opponents never hit each other         gain  20.06 [ 18.08, 22.04]  A T8/pw [27.2, 60.8]  B T8/pw [41.5, 72.4]
+removed pieces come back fast          gain  20.09 [ 18.11, 22.08]  A T8/pw [28.8, 63.0]  B T8/pw [43.5, 73.9]
+fast pod (they develop a turn sooner)  gain  17.25 [ 15.25, 19.25]  A T8/pw [24.2, 46.0]  B T8/pw [36.2, 56.6]
+slow pod (a turn later)                gain  19.78 [ 17.83, 21.73]  A T8/pw [31.1, 69.4]  B T8/pw [45.8, 79.6]
+table always focuses us                gain  17.75 [ 15.72, 19.78]  A T8/pw [23.4, 48.1]  B T8/pw [35.0, 60.5]
+table ignores us                       gain  17.45 [ 15.49, 19.41]  A T8/pw [36.9, 78.8]  B T8/pw [50.8, 86.0]
+our answers fire freely                gain  21.16 [ 19.17, 23.14]  A T8/pw [29.0, 63.9]  B T8/pw [44.4, 75.4]
+pod hits us 2.5x harder (Forge pressure) gain  17.63 [ 15.58, 19.68]  A T8/pw [24.1, 41.6]  B T8/pw [36.6, 52.0]
+ROBUST ../decks/aesi_landfall_v9 -> ../decks/aesi_landfall_v10
+VERDICT: ADOPT ../decks/aesi_landfall_v9 -> ../decks/aesi_landfall_v10
