@@ -145,3 +145,24 @@ def _():   # SHERA=1 puts her interaction (Swords, Counterspell, Capsize ...) in
         threats.SHERA = False; b = pod.seat_of(pod.CARDS['Swords to Plowshares#H']) is None and pod.seat_of(pod.CARDS['Abrade']) == 0
     finally: threats.SHERA = old
     return a and b
+# ------------------------------------------------------------------ 29 Nov audit: opponents' cards that were cast for nothing
+@fx('OPP-ritual')
+def _():   # Dark Ritual: +2 mana this turn (BBB for B); Brightstone Ritual: R per Goblin
+    g = NG(); s = g.pod.opp[1]; s.lands = 3; s.spent = 0; s.resolve('Dark Ritual'); a = s.mana() - s.spent == 5
+    k = g.pod.opp[0]; k.lands = 3; k.spent = 0; k.tok = 4; k.resolve('Brightstone Ritual'); return a and k.mana() - k.spent == 6
+@fx('OPP-sac-draw')
+def _():   # Village Rites: sacrifice a creature (a death - Sephiroth's drain triggers), draw two; no creature: nothing
+    g = NG(); s = g.pod.opp[1]; s.cmd_on = True; s.tok = 1; s.lib = ['Swamp'] * 4; h = len(s.hand); s.resolve('Village Rites')
+    a = s.tok == 0 and len(s.hand) == h + 2 and g.life[0] < 40 and g.life[1] > 40     # Sephiroth's trigger: an opponent loses 1, he gains 1
+    s2 = g.pod.opp[1]; s2.tok = 0; s2.fod = 0; h2 = len(s2.hand); s2.resolve('Village Rites'); return a and len(s2.hand) == h2
+@fx('OPP-tribe-tutor')
+def _():   # Goblin Matron: a Goblin key piece from the library to hand
+    g = NG(); k = g.pod.opp[0]; k.lib = ['Mountain', 'Goblin Bombardment', 'Skirk Prospector']; k.KEY = dict(k.KEY, **{'Skirk Prospector': 3})
+    k.resolve('Goblin Matron'); return 'Skirk Prospector' in k.hand
+@fx('OPP-bowmasters')
+def _():   # Orcish Bowmasters (She-Ra's list): 1 damage kills our weakest X/1 creature; an Army token for her
+    g, s = SH(); g.enter('Birds of Paradise', sick=False); t = s.tok; s.resolve('Orcish Bowmasters'); return not g.on('Birds of Paradise') and s.tok == t + 1
+@fx('OPP-new-removal')
+def _():   # Chaos Warp (Krenko), Blasphemous Edict (Sephiroth), Observed Stasis (Y'shtola) are now in their interaction
+    import pod
+    return pod.CARDS['Chaos Warp'][1] == 'kill' and pod.CARDS['Blasphemous Edict'][1] == 'edict' and pod.CARDS['Observed Stasis'][1] == 'kill'

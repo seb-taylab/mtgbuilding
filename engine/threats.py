@@ -71,8 +71,27 @@ class Opp:
         m = s.lands + sum(ROCK.get(n, 0) * q for n, q in s.bf.items()) + getattr(s, 'treasure', 0)
         rt = getattr(s, 'rock_T', None)                                 # Manglehorn: 'Artifacts your opponents control enter tapped' - a rock gives no mana the turn it enters
         return m - rt[1] if rt and rt[0] == (s.g.T, s.k) else m
+    def generic(s, c):
+        """Effects every opponent's card gets regardless of deck (29 Nov audit: these were drawn and cast for nothing):
+        rituals (extra mana this turn), sacrifice-for-cards (a death: drain triggers), tribal tutors, Orcish Bowmasters."""
+        g = s.g
+        if c in RITUAL: s.spent -= max(0, RITUAL[c](s)); g.stats['opp_ritual'] += 1
+        if c in SAC_DRAW and (s.tok or getattr(s, 'fod', 0)):
+            if s.tok: s.tok -= 1
+            else: s.fod -= 1
+            if hasattr(s, 'died'): s.died(1)
+            s.draw(SAC_DRAW[c]); g.stats['opp_sac_draw'] += 1
+            if c == 'Deadly Dispute': s.treasure = getattr(s, 'treasure', 0) + 1
+        if c in TRIBE_TUTOR:
+            ty = TRIBE_TUTOR[c]; pool = sorted((x for x in s.lib if ty in card(x)['type'] and x in s.KEY), key=lambda x: -s.KEY[x])
+            if pool: s.lib.remove(pool[0]); s.hand.append(pool[0]); g.stats['opp_tribe_tutor'] += 1
+        if c == 'Orcish Bowmasters':                                     # 1 damage to our weakest X/1 creature; an Army token
+            x1 = [p for p in g.bf if g.is_cre_perm(p) and p.t + p.ctr <= 1 and 'indestructible' not in p.tags and not (g.pod and g.pod.shielded(p, 'B'))]
+            if x1: g.leave(min(x1, key=lambda p: (p.name == g.cmd, p.p))); g.stats['bowmasters_killed'] += 1
+            s.tok += 1
     def resolve(s, c):
         ty = card(c)['type']
+        s.generic(c)
         if 'Instant' in ty or 'Sorcery' in ty: s.spell(c); return
         if 'Artifact' in ty and ROCK.get(c) and s.g.on('Manglehorn'):
             rt = getattr(s, 'rock_T', None); s.rock_T = ((s.g.T, s.k), (rt[1] if rt and rt[0] == (s.g.T, s.k) else 0) + ROCK[c]); s.g.stats['manglehorn_tapped'] += 1
@@ -593,6 +612,10 @@ class Shera(Opp):
             if g.T >= 6 and not g.dead():
                 g.stats['shera_lock_win'] += 1; g.mylife = 0                    # her combo wins: counted as the table's loss
 
+RITUAL = {'Dark Ritual': lambda o: 2, 'Culling the Weak': lambda o: 3 if (o.tok or getattr(o, 'fod', 0)) else 0, 'Brightstone Ritual': lambda o: o.creatures() - 1,
+          "Jeska's Will": lambda o: min(len(o.hand), 6) - 3}
+SAC_DRAW = {'Village Rites': 2, 'Deadly Dispute': 2}
+TRIBE_TUTOR = {'Goblin Matron': 'Goblin', 'Goblin Recruiter': 'Goblin'}
 ENGINES = [Shera if SHERA else Krenko, Sephiroth, Yshtola]
 
 # ===================================================================== our side

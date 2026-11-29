@@ -49,6 +49,8 @@ CARDS = {
 }
 # She-Ra (the Krenko player's alternate deck, SHERA=1): her interaction - ASSUMED list (owner index 3, sits in seat 0)
 H = 3
+CARDS.update({'Chaos Warp': (K, 'kill', {'how': 'exile', 'nonland': 1}, 3, 'i', 'R'),         # 29 Nov audit: in the opponents' lists, never cast at us
+              'Blasphemous Edict': (S, 'edict', {'n': 1}, 5, 's', 'B'), 'Observed Stasis': (Y, 'kill', {'how': 'exile'}, 4, 'i', 'U')})
 CARDS.update({'Force of Will#H': (H, 'counter', {'any': 1}, 1, 'i', 'U'), 'Fierce Guardianship#H': (H, 'counter', {}, 1, 'i', 'U'), 'Swan Song#H': (H, 'counter', {}, 1, 'i', 'U'),
               "An Offer You Can't Refuse#H": (H, 'counter', {}, 1, 'i', 'U'), 'Flusterstorm#H': (H, 'counter', {}, 1, 'i', 'U'), 'Pact of Negation#H': (H, 'counter', {'any': 1}, 1, 'i', 'U'),
               'Mental Misstep#H': (H, 'counter', {}, 1, 'i', 'U'), 'Mindbreak Trap#H': (H, 'counter', {'any': 1}, 4, 'i', 'U'),
