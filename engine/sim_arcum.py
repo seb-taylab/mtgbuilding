@@ -134,7 +134,7 @@ class Arcum(Base):
         if c == 'Everflowing Chalice': return 70 if g.avail() >= 2 else None
         if c == 'Mind Over Matter': return 46
         if c == 'Raise the Palisade':                                     # a mass bounce naming Construct: only when an opponent has gone wide (Krenko)
-            return 75 if g.pod and g.pod.v2 and g.pod.opp and max(o.creatures() for o in g.pod.opp if not o.dead) >= 7 else None
+            return 75 if g.pod and g.pod.v2 and g.pod.opp and max((o.creatures() for o in g.pod.opp if not o.dead), default=0) >= 7 else None
         if c == 'Blightsteel Colossus': return 99
         if c in (MEM, "God-Pharaoh's Statue", 'Portal to Phyrexia') and g.T < 4: return None
         if c in (SYNTH, MARVIN): return 88

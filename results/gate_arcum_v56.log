@@ -1,0 +1,8 @@
+CUT: ['Mind Over Matter']
+ADD: ['Raise the Palisade']
+  Raise the Palisade | {4}{U} | Sorcery | Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands.
+ANSWERS (removal, counters, locks): 10 -> 10
+LEGALITY / GC / COMBOS: PASS
+
+VERDICT: REJECT: gain not above zero in every situation ../decks/arcum_v55 -> ../decks/arcum_v56
+Gate v5.6 (Raise the Palisade for Mind Over Matter) - first run crashed in one world (max() of no living opponents; fixed). Paired 300-game check over all 15 worlds: gain -1.2 to +0.2, never clearly positive - REJECT. Palisade bounces our own non-Construct creatures (Arcum to the command zone) and Krenko is simply recast.
