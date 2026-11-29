@@ -87,7 +87,7 @@ class Opp:
         if l:
             s.hand.remove(l); s.lands += 1
             if (s.g.on('Archon of Emeria') or s.g.on('Thalia, Heretic Cathar')) and 'Basic' not in card(l)['type']: s.spent += 1; s.g.stats['archon_tapped_land'] += 1   # enters tapped: not usable this turn
-    def cmd_cost(s): return int(card(s.CMD)['mv']) + s.tax
+    def cmd_cost(s): return int(card(s.CMD)['mv']) + s.tax + statue_tax(s.g)
     def cast_order(s, c):
         """Cheaper ramp first, then the key pieces, then the rest by mana value (biggest that fits)."""
         if c in ROCK and ROCK[c]: return (0, card(c)['mv'])
@@ -108,7 +108,7 @@ class Opp:
                 s.handicapped = True; s.cmd_on = False; s.tax += 2; s.g.stats['krenko_handicap'] += 1     # the table answers Krenko on sight
         for c in sorted([c for c in s.hand if c != '_answer' and not is_land(c)], key=s.cast_order):
             if getattr(s.g, 'hope_k', -1) == s.k and getattr(s.g, 'hope_T', -9) == s.g.T and 'Creature' not in card(c)['type']: continue   # Hope of Ghirapur
-            mv = int(card(c)['mv']) + (1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c)['type'] else 0)    # Thalia's tax
+            mv = int(card(c)['mv']) + (1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c)['type'] else 0) + statue_tax(s.g)    # Thalia's / God-Pharaoh's Statue's tax
             if mv > m or c not in s.hand: continue
             if s.pod.archon() and s.pod.cast_n[s.k] >= 1: break                 # Archon of Emeria / Eidolon: one spell each turn
             nc = ('Creature' not in card(c)['type']) if s.g.on('Deafening Silence') else ('Artifact' not in card(c)['type']) if s.g.on('Ethersworn Canonist') else False
@@ -211,6 +211,7 @@ class Opp:
         ground = [p for p in ours if p not in used][:n_atk - n_fly]
         blocked = len(used) + len(ground); g.stats['opp_atk_blocked'] += blocked
         for p in used + ground:
+            if hasattr(g.mod, 'on_block'): g.mod.on_block(g, p)
             if a >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd and not (kw(p) & {'first strike', 'double strike'} and mp(p) >= a):
                 g.leave(p); g.stats['opp_atk_blocker_dead'] += 1
         through = int(round((n_atk - blocked) * a)); s.hit_us(through); return through
@@ -332,6 +333,7 @@ class Krenko(Opp):
                 bpow = lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)
                 killed = 0
                 for p in sorted([p for p in g.bf if cb(p)], key=bpow)[:min(blk, atk)]:
+                    if hasattr(g.mod, 'on_block'): g.mod.on_block(g, p)
                     kw = g.mod.kws(g, p) if hasattr(g.mod, 'kws') else set()
                     gt = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (max(0, s.goblins() - 1) if s.on('Coat of Arms') else 0)   # a Goblin's toughness
                     if bpow(p) >= gt: killed += 1                                  # our blocker kills the Goblin it blocks (damage is simultaneous)
@@ -498,6 +500,9 @@ ENGINES = [Krenko, Sephiroth, Yshtola]
 
 # ===================================================================== our side
 TYPE_RX = {'creature': r'creature', 'artifact': r'artifact', 'enchantment': r'enchantment', 'planeswalker': r'planeswalker'}
+def statue_tax(g):
+    """God-Pharaoh's Statue (ours, or a copy of it): spells our opponents cast cost {2} more, each."""
+    return 2 * sum(1 for p in g.bf if p.name == "God-Pharaoh's Statue" or "as:God-Pharaoh's Statue" in p.tags)
 def kinds_of(text):
     """Which permanent kinds a removal text can target (the words after 'target', up to the end of that sentence)."""
     t = re.sub(r'\([^)]*\)', '', text.lower())

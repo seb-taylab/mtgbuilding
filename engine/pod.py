@@ -103,7 +103,8 @@ class Pod:
     FREE = ('Fierce Guardianship', 'Deflecting Swat', 'Deadly Rollick', 'Deadly Rollick#Y', 'Snuff Out', 'Flare of Malice', 'Force of Will', 'Force of Negation', 'Mental Misstep')
     def tax(s, c):
         """Thalia, Guardian of Thraben: noncreature spells cost {1} more (all their answers are noncreature)."""
-        return 1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c.split('#')[0])['type'] else 0
+        import threats
+        return (1 if s.g.on('Thalia, Guardian of Thraben') and 'Creature' not in card(c.split('#')[0])['type'] else 0) + threats.statue_tax(s.g)
     def archon(s): return s.g.on('Archon of Emeria') or s.g.on('Eidolon of Rhetoric')        # each player can't cast more than one spell each turn
     def noncre_cap(s): return s.g.on('Deafening Silence') or s.g.on('Ethersworn Canonist')  # one noncreature (Deafening) / one nonartifact (Canonist) spell each turn - their answers are both
     def can_cast(s, k, c):
@@ -128,6 +129,15 @@ class Pod:
         if s.opp and k == Y: s.opp[Y].trigger(c.split('#')[0])        # Y'shtola: their answers of mana value 3+ ping us too
     def kws(s, p): return s.g.mod.kws(s.g, p) if hasattr(s.g.mod, 'kws') else set()
     def indestructible(s, p): return 'indestructible' in p.tags or 'indestructible' in s.kws(p)
+    def skite(s, p):
+        """Spellskite: {U/P} - change the target of the removal to Spellskite (it dies instead). We pay {U} if open, else 2 life."""
+        g = s.g
+        sk = next((q for q in g.bf if q.name == 'Spellskite' and q is not p), None)
+        if not sk: return False
+        if g.pool_left >= 1: g.pool_left -= 1
+        elif g.mylife > 6: g.lose_life(2, 'phyrexian')
+        else: return False
+        s.remove_perm(sk); g.stats['spellskite_redirect'] += 1; return True
     def shielded(s, p, cols):
         """Static: hexproof / shroud on the creature, or protection from one of the spell's colours."""
         g = s.g; k = s.kws(p)
@@ -148,7 +158,8 @@ class Pod:
            any(q.name == 'Mother of Runes' and not q.sick and not q.tapped for q in g.bf if q is p):
             for q in g.bf:
                 if q.name in ('Mother of Runes', 'Giver of Runes', 'Skrelv, Defector Mite') and not q.sick and not q.tapped and (q is not p or q.name == 'Mother of Runes'): q.tapped = True; g.stats['runes_saved'] += 1; return True
-        return bool(prot & set(cols))
+        if prot & set(cols): return True
+        return s.skite(p)
     def respond(s, how, cols, target_kind, uncounterable=False):
         """Our held answer from hand: 'all' (stopped), 'one' (only the carrier saved from a wipe) or False. Uses core.try_protect's card rules
         but with the right protection per effect: indestructible never stops exile, -X/-X or edicts; hexproof never stops wipes or edicts."""
@@ -314,6 +325,8 @@ class Pod:
         g = s.g; s._caster = k; p = s.best_noncreature()
         if p is None or (art_only and 'Artifact' not in card(p.name)['type']): return False
         if 'indestructible' in p.tags or re.search(r'(^|\n)Indestructible', g.text(p.name)): return False
+        if s.kws(p) & {'hexproof', 'shroud'}: g.stats['pod_shielded'] += 1; return True          # Padeem: our artifacts have hexproof
+        if s.skite(p): return True
         r = s.respond('destroy', cols, 'art', uncounterable)
         if r: return True
         s.remove_perm(p); g.stats['pod_killed_' + ('aura' if 'Aura' in card(p.name)['type'] else 'artifact')] += 1; return True

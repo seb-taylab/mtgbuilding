@@ -2054,5 +2054,1165 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Akroma's Memorial": {
+  "oracle_hash": "46e84800c51f106a",
+  "clauses": [
+   {
+    "text": "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws / hasty, pod.shielded: our creatures have flying, first strike, vigilance, trample, haste and protection from black and red",
+    "fixtures": [
+     "AR-memorial"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff"
+   ],
+   "pilot": "sim_arcum.fetch_order / base.priority; fetched once three creatures are out",
+   "fixtures": [
+    "AR-memorial"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Blightsteel Colossus": {
+  "oracle_hash": "6d007a24a5953bba",
+  "clauses": [
+   {
+    "text": "Trample, infect, indestructible",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws / combat / poison: trample (blocked: past ~2 toughness), infect (poison counters, ten kill), indestructible (pod.indestructible)",
+    "fixtures": [
+     "AR-blightsteel",
+     "AR-poison-floor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.",
+    "status": "HANDLED",
+    "where": "core.leave: to a graveyard from anywhere - shuffled into the library instead",
+    "fixtures": [
+     "AR-blightsteel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff"
+   ],
+   "pilot": "sim_arcum.priority 99 (hard cast); Transmute / Nexus / Metamorph lines",
+   "fixtures": [
+    "AR-blightsteel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-blightsteel",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Colossal Whale": {
+  "oracle_hash": "e97a2e117b8cd73f",
+  "clauses": [
+   {
+    "text": "Islandwalk",
+    "status": "INAPPLICABLE",
+    "note": "islandwalk: not counted - the Whale is blocked like any ground creature (understates it against Y'shtola, the one opponent with Islands) - reopen when our attacks choose a defending player"
+   },
+   {
+    "text": "Whenever this creature attacks, you may exile target creature defending player controls until this creature leaves the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat: attacking, exile the pod's best creature (it would return when the Whale leaves - not tracked: overstates that rare case)",
+    "fixtures": [
+     "AR-whale"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-whale"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-whale",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Crashing Drawbridge": {
+  "oracle_hash": "14d4b04b31330297",
+  "clauses": [
+   {
+    "text": "Defender",
+    "status": "HANDLED",
+    "where": "base.attackers / sim_arcum.combat: defender - never attacks",
+    "fixtures": [
+     "AR-drawbridge",
+     "AR-bodies"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Creatures you control gain haste until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_arcum.hasty / combat: {T}: our creatures gain haste (it taps)",
+    "fixtures": [
+     "AR-drawbridge"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "haste",
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-drawbridge"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-drawbridge",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Crystalline Entity": {
+  "oracle_hash": "8743d82c524df7d6",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws: flying",
+    "fixtures": [
+     "AR-entity"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, if you cast it, destroy all nonartifact creatures.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb / pod.our_wipe: cast - destroy all nonartifact creatures, ours (Arcum unless Mycosynth) and the pod's",
+    "fixtures": [
+     "AR-entity"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "wipe"
+   ],
+   "pilot": "sim_arcum.priority: only with Mycosynth out or Arcum gone, and 4+ creatures on the pod's boards",
+   "fixtures": [
+    "AR-entity"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-entity",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Cybernetic Specialist": {
+  "oracle_hash": "0d9729b625efeee5",
+  "clauses": [
+   {
+    "text": "When this creature enters, surveil 1.",
+    "status": "HANDLED",
+    "where": "core.surveil: surveil 1 on entry (an uncastable top card binned)",
+    "fixtures": [
+     "AR-specialist"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}: Put target card from your graveyard on the bottom of your library.",
+    "status": "INAPPLICABLE",
+    "note": "{1},{T}: a graveyard card to the bottom - never used (no graveyard hate is modelled) - reopen if the pod recurs from graveyards we care about"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-specialist"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-specialist",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Etherium Sculptor": {
+  "oracle_hash": "fd85c61b1c878625",
+  "clauses": [
+   {
+    "text": "Artifact spells you cast cost {1} less to cast.",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost: artifact spells cost {1} less (generic only)",
+    "fixtures": [
+     "AR-sculptor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "cost reduction",
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-sculptor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-sculptor",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Faerie Mastermind": {
+  "oracle_hash": "ead0435f8a13f552",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: cast in our main phase (legal; it never ambushes) - reopen if instant-speed creatures are modelled"
+   },
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws: flying",
+    "fixtures": [
+     "AR-mastermind"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever an opponent draws their second card each turn, you draw a card.",
+    "status": "HANDLED",
+    "where": "sim_arcum.opp_end: an opponent drew a second card in their turn - we draw (draws on other players' turns not counted: understates it)",
+    "fixtures": [
+     "AR-mastermind"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{3}{U}: Each player draws a card.",
+    "status": "INAPPLICABLE",
+    "note": "{3}{U}: each player draws - never used (it feeds three opponents) - reopen if a symmetric-draw line is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-mastermind"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-mastermind",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "God-Pharaoh's Statue": {
+  "oracle_hash": "ec6fd9ea4d9b55f6",
+  "clauses": [
+   {
+    "text": "Spells your opponents cast cost {2} more to cast.",
+    "status": "HANDLED",
+    "where": "pod.tax / threats.statue_tax: the opponents' spells (answers, threats, commanders) cost {2} more",
+    "fixtures": [
+     "AR-statue"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your end step, each opponent loses 1 life.",
+    "status": "HANDLED",
+    "where": "sim_arcum.end_step: each opponent loses 1; HOLD_LIFE keeps combat from leaving anyone at 1 before the floor",
+    "fixtures": [
+     "AR-statue"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "stax"
+   ],
+   "pilot": "sim_arcum.fetch_order / base.priority",
+   "fixtures": [
+    "AR-statue"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hangarback Walker": {
+  "oracle_hash": "c29e733cfbe31612",
+  "clauses": [
+   {
+    "text": "This creature enters with X +1/+1 counters on it.",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost / etb: X +1/+1 counters, paid {X}{X} with spare mana",
+    "fixtures": [
+     "AR-hangarback"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature dies, create a 1/1 colorless Thopter artifact creature token with flying for each +1/+1 counter on this creature.",
+    "status": "HANDLED",
+    "where": "sim_arcum.on_die (core.leave): dies from any cause - a 1/1 flying Thopter per counter",
+    "fixtures": [
+     "AR-hangarback"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}: Put a +1/+1 counter on this creature.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: {1},{T}: another counter with spare mana",
+    "fixtures": [
+     "AR-hangarback"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "fodder",
+    "mana sink"
+   ],
+   "pilot": "sim_arcum.priority 20 (4+ spare mana)",
+   "fixtures": [
+    "AR-hangarback"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-hangarback",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Invasion Submersible": {
+  "oracle_hash": "4346ebad90249d53",
+  "clauses": [
+   {
+    "text": "When this Vehicle enters, return up to one other target nonland permanent to its owner's hand.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb / pod.answer: return the pod's best nonland threat to its owner's hand",
+    "fixtures": [
+     "AR-submersible"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Exhaust — Waterbend {3}: This Vehicle becomes an artifact creature. Put three +1/+1 counters on it.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: exhaust - waterbend {3} (idle artifacts help pay): becomes an artifact creature with three +1/+1 counters, once",
+    "fixtures": [
+     "AR-submersible"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tempo",
+    "fodder"
+   ],
+   "pilot": "sim_arcum.fetch_order / base.priority",
+   "fixtures": [
+    "AR-submersible"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Liberator, Urza's Battlethopter": {
+  "oracle_hash": "cf59f533fcecfeff",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: cast in our main phase - reopen if instant-speed creatures are modelled"
+   },
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws: flying",
+    "fixtures": [
+     "AR-liberator"
+    ],
+    "note": ""
+   },
+   {
+    "text": "You may cast colorless spells and artifact spells as though they had flash.",
+    "status": "INAPPLICABLE",
+    "note": "artifact / colourless spells as though they had flash - never used (the pilot casts at sorcery speed) - reopen if instant-speed casting is modelled"
+   },
+   {
+    "text": "Whenever you cast a spell, if the amount of mana spent to cast that spell is greater than Liberator's power, put a +1/+1 counter on Liberator.",
+    "status": "HANDLED",
+    "where": "sim_arcum.resolve: a spell with more mana spent than its power - a +1/+1 counter",
+    "fixtures": [
+     "AR-liberator"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "flier"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-liberator"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-liberator",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Memnite": {
+  "oracle_hash": "1c393b61c42f1366",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "fodder"
+   ],
+   "pilot": "base.priority (free); first fodder",
+   "fixtures": [
+    "AR-bodies",
+    "AR-arcum-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-bodies",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Phyrexian Walker": {
+  "oracle_hash": "2e62305a6b7ef684",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "fodder"
+   ],
+   "pilot": "base.priority (free); first fodder; 0 power - never attacks",
+   "fixtures": [
+    "AR-bodies"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-bodies",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Ornithopter": {
+  "oracle_hash": "702e75e747760229",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws: flying",
+    "fixtures": [
+     "AR-bodies"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "fodder"
+   ],
+   "pilot": "base.priority (free)",
+   "fixtures": [
+    "AR-bodies"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-bodies",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Tomb Trawler": {
+  "oracle_hash": "d1f34bb8b7028478",
+  "clauses": [
+   {
+    "text": "{2}: Put target card from your graveyard on the bottom of your library.",
+    "status": "INAPPLICABLE",
+    "note": "{2}: a graveyard card to the bottom - never used (no graveyard hate is modelled) - reopen if needed"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-bodies"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-bodies",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Barkform Harvester": {
+  "oracle_hash": "cb4a823fd4117885",
+  "clauses": [
+   {
+    "text": "Changeling",
+    "status": "INAPPLICABLE",
+    "note": "changeling: every creature type - no Myr / Construct count in the model uses it (Battlesphere taps Myr tokens and Myr cards) - reopen if a type-count card is added"
+   },
+   {
+    "text": "Reach",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws: reach (blocks fliers in the pod model)",
+    "fixtures": [
+     "AR-bodies"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{2}: Put target card from your graveyard on the bottom of your library.",
+    "status": "INAPPLICABLE",
+    "note": "{2}: a graveyard card to the bottom - never used - reopen if needed"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-bodies"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-bodies",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Metalwork Colossus": {
+  "oracle_hash": "ef43fcce1799ae72",
+  "clauses": [
+   {
+    "text": "This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost: costs X less, X = total mana value of our noncreature artifacts",
+    "fixtures": [
+     "AR-affinity"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Sacrifice two artifacts: Return this card from your graveyard to your hand.",
+    "status": "HANDLED",
+    "where": "sim_arcum.colossus_back: sacrifice two spare artifacts - from the graveyard to hand",
+    "fixtures": [
+     "AR-colossus-back"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-affinity",
+    "AR-colossus-back"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-affinity",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Myr Battlesphere": {
+  "oracle_hash": "e5ab641d3cf4e132",
+  "clauses": [
+   {
+    "text": "When this creature enters, create four 1/1 colorless Myr artifact creature tokens.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb: four 1/1 Myr artifact creature tokens",
+    "fixtures": [
+     "AR-battlesphere",
+     "AR-metamorph-steel"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat: attacking, tap X untapped Myr - +X/+0 and X damage to the player",
+    "fixtures": [
+     "AR-battlesphere"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-battlesphere"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-battlesphere",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Nettlecyst": {
+  "oracle_hash": "4d131a27e11ce1fa",
+  "clauses": [
+   {
+    "text": "Living weapon",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb: living weapon - a 0/0 Germ, equipped",
+    "fixtures": [
+     "AR-nettlecyst"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equipped creature gets +1/+1 for each artifact and/or enchantment you control.",
+    "status": "HANDLED",
+    "where": "sim_arcum.token_power / pw: +1/+1 per artifact and enchantment we control",
+    "fixtures": [
+     "AR-nettlecyst"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {2}",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat: equip {2} onto our best evasive creature when the Germ is gone",
+    "fixtures": [
+     "AR-nettlecyst"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "fodder"
+   ],
+   "pilot": "sim_arcum.fetch_order / base.priority; fetched when fodder runs short",
+   "fixtures": [
+    "AR-nettlecyst"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Nexus of Becoming": {
+  "oracle_hash": "6904d90e66aa6da9",
+  "clauses": [
+   {
+    "text": "At the beginning of combat on your turn, draw a card. Then you may exile an artifact or creature card from your hand. If you do, create a token that's a copy of the exiled card, except it's a 3/3 Golem artifact creature in addition to its other types.",
+    "status": "HANDLED",
+    "where": "sim_arcum.nexus: beginning of combat - draw, then exile our best artifact / creature card from hand: a 3/3 Golem artifact token copy (its ETB fires)",
+    "fixtures": [
+     "AR-nexus"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff",
+    "card draw"
+   ],
+   "pilot": "sim_arcum.fetch_order / base.priority",
+   "fixtures": [
+    "AR-nexus"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Padeem, Consul of Innovation": {
+  "oracle_hash": "8eb92f20cccfb7f1",
+  "clauses": [
+   {
+    "text": "Artifacts you control have hexproof.",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws / pod.kill_noncreature: our artifacts have hexproof - the pod's artifact removal fails",
+    "fixtures": [
+     "AR-padeem"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the greatest mana value, draw a card.",
+    "status": "HANDLED",
+    "where": "sim_arcum.upkeep: draw if our greatest-mana-value artifact is at least the pod's",
+    "fixtures": [
+     "AR-padeem"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-padeem"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-padeem",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Panther Robot": {
+  "oracle_hash": "ea3153a64308859e",
+  "clauses": [
+   {
+    "text": "Affinity for artifacts",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost: affinity for artifacts",
+    "fixtures": [
+     "AR-affinity"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Reach, trample",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws: reach, trample",
+    "fixtures": [
+     "AR-bodies",
+     "AR-affinity"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-affinity"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-affinity",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Phyrexian Metamorph": {
+  "oracle_hash": "b5295af9374064c2",
+  "clauses": [
+   {
+    "text": "You may have this creature enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+    "status": "HANDLED",
+    "where": "sim_arcum.on_enter: a copy of our best artifact or creature (Blightsteel, Battlesphere, Thought Monitor, Synthesizer...), an artifact; its ETB fires",
+    "fixtures": [
+     "AR-metamorph-steel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "copy"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-metamorph-steel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-metamorph-steel",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Sculpting Steel": {
+  "oracle_hash": "ce3ab252cf12a462",
+  "clauses": [
+   {
+    "text": "You may have this artifact enter as a copy of any artifact on the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_arcum.on_enter: a copy of our best artifact (a second Synthesizer: two Constructs per trigger)",
+    "fixtures": [
+     "AR-metamorph-steel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "copy"
+   ],
+   "pilot": "sim_arcum.fetch_order / base.priority",
+   "fixtures": [
+    "AR-metamorph-steel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Portal to Phyrexia": {
+  "oracle_hash": "0bd54c5f9be28058",
+  "clauses": [
+   {
+    "text": "When this artifact enters, each opponent sacrifices three creatures of their choice.",
+    "status": "HANDLED",
+    "where": "core.control_shot / pod.our_edict: each opponent sacrifices three creatures (once; a Nexus copy too)",
+    "fixtures": [
+     "AR-portal"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control. It's a Phyrexian in addition to its other types.",
+    "status": "HANDLED",
+    "where": "sim_arcum.upkeep: our biggest creature card from our graveyard onto the battlefield (the pod's graveyards hold no creatures in the model)",
+    "fixtures": [
+     "AR-portal"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "payoff"
+   ],
+   "pilot": "sim_arcum.fetch_order / base.priority",
+   "fixtures": [
+    "AR-portal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Shield Sphere": {
+  "oracle_hash": "e34264ee5dd47f9c",
+  "clauses": [
+   {
+    "text": "Defender",
+    "status": "HANDLED",
+    "where": "base.attackers: defender - never attacks",
+    "fixtures": [
+     "AR-sphere"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever this creature blocks, put a -0/-1 counter on it.",
+    "status": "HANDLED",
+    "where": "sim_arcum.on_block (threats block loops): each block - a -0/-1 counter",
+    "fixtures": [
+     "AR-sphere"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "blocker",
+    "fodder"
+   ],
+   "pilot": "base.priority (free)",
+   "fixtures": [
+    "AR-sphere"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-sphere",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Spellskite": {
+  "oracle_hash": "6c6633d5bfc80b76",
+  "clauses": [
+   {
+    "text": "{U/P}: Change a target of target spell or ability to this creature.",
+    "status": "HANDLED",
+    "where": "pod.skite: the pod's spot removal (creature or artifact) is redirected to Spellskite - {U} if open, else 2 life",
+    "fixtures": [
+     "AR-spellskite"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-spellskite"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-spellskite",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Thopter Spy Network": {
+  "oracle_hash": "017648add712ca48",
+  "clauses": [
+   {
+    "text": "At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.",
+    "status": "HANDLED",
+    "where": "sim_arcum.upkeep: with an artifact - a 1/1 flying Thopter",
+    "fixtures": [
+     "AR-spy-network"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever one or more artifact creatures you control deal combat damage to a player, draw a card.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat: our artifact creatures connect - draw a card",
+    "fixtures": [
+     "AR-spy-network"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "fodder",
+    "card draw"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-spy-network"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thought Monitor": {
+  "oracle_hash": "eea0907e9b7a78b6",
+  "clauses": [
+   {
+    "text": "Affinity for artifacts",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost: affinity for artifacts",
+    "fixtures": [
+     "AR-affinity"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws: flying",
+    "fixtures": [
+     "AR-thought-monitor"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When this creature enters, draw two cards.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb: draw two",
+    "fixtures": [
+     "AR-thought-monitor"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw",
+    "flier"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-thought-monitor"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-thought-monitor",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Whirler Rogue": {
+  "oracle_hash": "b99abb7cbf59e9f3",
+  "clauses": [
+   {
+    "text": "When this creature enters, create two 1/1 colorless Thopter artifact creature tokens with flying.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb: two 1/1 flying Thopter artifact tokens",
+    "fixtures": [
+     "AR-whirler"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Tap two untapped artifacts you control: Target creature can't be blocked this turn.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat: tap two idle artifacts - our biggest ground attacker can't be blocked",
+    "fixtures": [
+     "AR-whirler"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "fodder",
+    "evasion"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-whirler"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-whirler",
+    "AR-dork-sick"
+   ]
+  }
  }
 }

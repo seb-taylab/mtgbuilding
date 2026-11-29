@@ -121,6 +121,56 @@ C('Sai, Master Thopterist', [H('sim_arcum.resolve: an artifact spell cast - a 1/
    IN('{1}{U}, sacrifice two artifacts: draw - never used (artifacts are the engine and the Constructs\' power) - reopen if a draw-for-fodder line is modelled')], ENG + ['fodder'], 'base.priority', ['AR-sai'], inherent=BODYS(['AR-sai']))
 C('Encroaching Mycosynth', [H('sim_arcum.is_art / fetchable: our nonland permanents are artifacts - every creature is fodder, Arcum fetches any noncreature permanent card', ['AR-mycosynth'])], ENG, 'sim_arcum.fetch_order', ['AR-mycosynth'])
 
+# ================================================================== round 7 (29 Nov): payoffs and bodies
+PAY = ['payoff']; PP = 'sim_arcum.fetch_order / base.priority'
+CB = lambda fx: {'note': 'creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact', 'fixtures': fx + ['AR-dork-sick']}
+C("Akroma's Memorial", [H('sim_arcum.kws / hasty, pod.shielded: our creatures have flying, first strike, vigilance, trample, haste and protection from black and red', ['AR-memorial'])], PAY, PP + "; fetched once three creatures are out", ['AR-memorial'])
+C('Blightsteel Colossus', [H('sim_arcum.kws / combat / poison: trample (blocked: past ~2 toughness), infect (poison counters, ten kill), indestructible (pod.indestructible)', ['AR-blightsteel', 'AR-poison-floor']),
+   H('core.leave: to a graveyard from anywhere - shuffled into the library instead', ['AR-blightsteel'])], PAY, 'sim_arcum.priority 99 (hard cast); Transmute / Nexus / Metamorph lines', ['AR-blightsteel'], inherent=CB(['AR-blightsteel']))
+C('Colossal Whale', [IN("islandwalk: not counted - the Whale is blocked like any ground creature (understates it against Y'shtola, the one opponent with Islands) - reopen when our attacks choose a defending player"),
+   H("sim_arcum.combat: attacking, exile the pod's best creature (it would return when the Whale leaves - not tracked: overstates that rare case)", ['AR-whale'])], PAY, 'base.priority', ['AR-whale'], inherent=CB(['AR-whale']))
+C('Crashing Drawbridge', [H('base.attackers / sim_arcum.combat: defender - never attacks', ['AR-drawbridge', 'AR-bodies']), H('sim_arcum.hasty / combat: {T}: our creatures gain haste (it taps)', ['AR-drawbridge'])], ['haste', 'fodder'], 'base.priority', ['AR-drawbridge'], inherent=CB(['AR-drawbridge']))
+C('Crystalline Entity', [H('sim_arcum.kws: flying', ['AR-entity']), H("sim_arcum.etb / pod.our_wipe: cast - destroy all nonartifact creatures, ours (Arcum unless Mycosynth) and the pod's", ['AR-entity'])],
+  PAY + ['wipe'], "sim_arcum.priority: only with Mycosynth out or Arcum gone, and 4+ creatures on the pod's boards", ['AR-entity'], inherent=CB(['AR-entity']))
+C('Cybernetic Specialist', [H('core.surveil: surveil 1 on entry (an uncastable top card binned)', ['AR-specialist']), IN('{1},{T}: a graveyard card to the bottom - never used (no graveyard hate is modelled) - reopen if the pod recurs from graveyards we care about')],
+  ['fodder'], 'base.priority', ['AR-specialist'], inherent=CB(['AR-specialist']))
+C('Etherium Sculptor', [H('sim_arcum.cost: artifact spells cost {1} less (generic only)', ['AR-sculptor'])], ['cost reduction', 'fodder'], 'base.priority', ['AR-sculptor'], inherent=CB(['AR-sculptor']))
+C('Faerie Mastermind', [IN('flash: cast in our main phase (legal; it never ambushes) - reopen if instant-speed creatures are modelled'), H('sim_arcum.kws: flying', ['AR-mastermind']),
+   H("sim_arcum.opp_end: an opponent drew a second card in their turn - we draw (draws on other players' turns not counted: understates it)", ['AR-mastermind']),
+   IN('{3}{U}: each player draws - never used (it feeds three opponents) - reopen if a symmetric-draw line is modelled')], ['card draw'], 'base.priority', ['AR-mastermind'], inherent=CB(['AR-mastermind']))
+C("God-Pharaoh's Statue", [H("pod.tax / threats.statue_tax: the opponents' spells (answers, threats, commanders) cost {2} more", ['AR-statue']), H("sim_arcum.end_step: each opponent loses 1; HOLD_LIFE keeps combat from leaving anyone at 1 before the floor", ['AR-statue'])], PAY + ['stax'], PP, ['AR-statue'])
+C('Hangarback Walker', [H('sim_arcum.cost / etb: X +1/+1 counters, paid {X}{X} with spare mana', ['AR-hangarback']), H('sim_arcum.on_die (core.leave): dies from any cause - a 1/1 flying Thopter per counter', ['AR-hangarback']),
+   H('sim_arcum.sinks: {1},{T}: another counter with spare mana', ['AR-hangarback'])], ['fodder', 'mana sink'], 'sim_arcum.priority 20 (4+ spare mana)', ['AR-hangarback'], inherent=CB(['AR-hangarback']))
+C('Invasion Submersible', [H("sim_arcum.etb / pod.answer: return the pod's best nonland threat to its owner's hand", ['AR-submersible']),
+   H('sim_arcum.sinks: exhaust - waterbend {3} (idle artifacts help pay): becomes an artifact creature with three +1/+1 counters, once', ['AR-submersible'])], ['tempo', 'fodder'], PP, ['AR-submersible'])
+C("Liberator, Urza's Battlethopter", [IN('flash: cast in our main phase - reopen if instant-speed creatures are modelled'), H('sim_arcum.kws: flying', ['AR-liberator']),
+   IN('artifact / colourless spells as though they had flash - never used (the pilot casts at sorcery speed) - reopen if instant-speed casting is modelled'),
+   H('sim_arcum.resolve: a spell with more mana spent than its power - a +1/+1 counter', ['AR-liberator'])], ['flier'], 'base.priority', ['AR-liberator'], inherent=CB(['AR-liberator']))
+C('Memnite', [], ['fodder'], 'base.priority (free); first fodder', ['AR-bodies', 'AR-arcum-fetch'], inherent=CB(['AR-bodies']))
+C('Phyrexian Walker', [], ['fodder'], 'base.priority (free); first fodder; 0 power - never attacks', ['AR-bodies'], inherent=CB(['AR-bodies']))
+C('Ornithopter', [H('sim_arcum.kws: flying', ['AR-bodies'])], ['fodder'], 'base.priority (free)', ['AR-bodies'], inherent=CB(['AR-bodies']))
+C('Tomb Trawler', [IN('{2}: a graveyard card to the bottom - never used (no graveyard hate is modelled) - reopen if needed')], ['fodder'], 'base.priority', ['AR-bodies'], inherent=CB(['AR-bodies']))
+C('Barkform Harvester', [IN('changeling: every creature type - no Myr / Construct count in the model uses it (Battlesphere taps Myr tokens and Myr cards) - reopen if a type-count card is added'),
+   H('sim_arcum.kws: reach (blocks fliers in the pod model)', ['AR-bodies']), IN('{2}: a graveyard card to the bottom - never used - reopen if needed')], ['fodder'], 'base.priority', ['AR-bodies'], inherent=CB(['AR-bodies']))
+C('Metalwork Colossus', [H('sim_arcum.cost: costs X less, X = total mana value of our noncreature artifacts', ['AR-affinity']), H('sim_arcum.colossus_back: sacrifice two spare artifacts - from the graveyard to hand', ['AR-colossus-back'])],
+  PAY, 'base.priority', ['AR-affinity', 'AR-colossus-back'], inherent=CB(['AR-affinity']))
+C('Myr Battlesphere', [H('sim_arcum.etb: four 1/1 Myr artifact creature tokens', ['AR-battlesphere', 'AR-metamorph-steel']), H('sim_arcum.combat: attacking, tap X untapped Myr - +X/+0 and X damage to the player', ['AR-battlesphere'])], PAY, 'base.priority', ['AR-battlesphere'], inherent=CB(['AR-battlesphere']))
+C('Nettlecyst', [H('sim_arcum.etb: living weapon - a 0/0 Germ, equipped', ['AR-nettlecyst']), H('sim_arcum.token_power / pw: +1/+1 per artifact and enchantment we control', ['AR-nettlecyst']),
+   H('sim_arcum.combat: equip {2} onto our best evasive creature when the Germ is gone', ['AR-nettlecyst'])], PAY + ['fodder'], PP + '; fetched when fodder runs short', ['AR-nettlecyst'])
+C('Nexus of Becoming', [H('sim_arcum.nexus: beginning of combat - draw, then exile our best artifact / creature card from hand: a 3/3 Golem artifact token copy (its ETB fires)', ['AR-nexus'])], PAY + ['card draw'], PP, ['AR-nexus'])
+C('Padeem, Consul of Innovation', [H("sim_arcum.kws / pod.kill_noncreature: our artifacts have hexproof - the pod's artifact removal fails", ['AR-padeem']),
+   H("sim_arcum.upkeep: draw if our greatest-mana-value artifact is at least the pod's", ['AR-padeem'])], ['protection', 'card draw'], 'base.priority', ['AR-padeem'], inherent=CB(['AR-padeem']))
+C('Panther Robot', [H('sim_arcum.cost: affinity for artifacts', ['AR-affinity']), H('sim_arcum.kws: reach, trample', ['AR-bodies', 'AR-affinity'])], PAY, 'base.priority', ['AR-affinity'], inherent=CB(['AR-affinity']))
+C('Phyrexian Metamorph', [H('sim_arcum.on_enter: a copy of our best artifact or creature (Blightsteel, Battlesphere, Thought Monitor, Synthesizer...), an artifact; its ETB fires', ['AR-metamorph-steel'])], ['copy'], 'base.priority', ['AR-metamorph-steel'], inherent=CB(['AR-metamorph-steel']))
+C('Sculpting Steel', [H('sim_arcum.on_enter: a copy of our best artifact (a second Synthesizer: two Constructs per trigger)', ['AR-metamorph-steel'])], ['copy'], PP, ['AR-metamorph-steel'])
+C('Portal to Phyrexia', [H('core.control_shot / pod.our_edict: each opponent sacrifices three creatures (once; a Nexus copy too)', ['AR-portal']),
+   H("sim_arcum.upkeep: our biggest creature card from our graveyard onto the battlefield (the pod's graveyards hold no creatures in the model)", ['AR-portal'])], PAY, PP, ['AR-portal'])
+C('Shield Sphere', [H('base.attackers: defender - never attacks', ['AR-sphere']), H('sim_arcum.on_block (threats block loops): each block - a -0/-1 counter', ['AR-sphere'])], ['blocker', 'fodder'], 'base.priority (free)', ['AR-sphere'], inherent=CB(['AR-sphere']))
+C('Spellskite', [H("pod.skite: the pod's spot removal (creature or artifact) is redirected to Spellskite - {U} if open, else 2 life", ['AR-spellskite'])], ['protection'], 'base.priority', ['AR-spellskite'], inherent=CB(['AR-spellskite']))
+C('Thopter Spy Network', [H('sim_arcum.upkeep: with an artifact - a 1/1 flying Thopter', ['AR-spy-network']), H('sim_arcum.combat: our artifact creatures connect - draw a card', ['AR-spy-network'])], ['fodder', 'card draw'], 'base.priority', ['AR-spy-network'])
+C('Thought Monitor', [H('sim_arcum.cost: affinity for artifacts', ['AR-affinity']), H('sim_arcum.kws: flying', ['AR-thought-monitor']), H('sim_arcum.etb: draw two', ['AR-thought-monitor'])], ['card draw', 'flier'], 'base.priority', ['AR-thought-monitor'], inherent=CB(['AR-thought-monitor']))
+C('Whirler Rogue', [H('sim_arcum.etb: two 1/1 flying Thopter artifact tokens', ['AR-whirler']), H("sim_arcum.combat: tap two idle artifacts - our biggest ground attacker can't be blocked", ['AR-whirler'])], ['fodder', 'evasion'], 'base.priority', ['AR-whirler'], inherent=CB(['AR-whirler']))
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

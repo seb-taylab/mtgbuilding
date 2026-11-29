@@ -306,3 +306,121 @@ def _():   # Trickbind (split second): counters Krenko's activation; he can't ac
 def _():   # Lightning Greaves (equip {0}, always on Arcum): haste and shroud - the pod's spot removal fails
     g = AP(); a = arcum(g, sick=True); perm(g, 'Lightning Greaves'); ok = MO().hasty(g, a) and 'shroud' in MO().kws(g, a)
     r = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return ok and r and on(g, 'Arcum Dagsson') is not None
+# ================================================================== round 7 (29 Nov): payoffs and bodies
+def swing(g): MO().combat(g); return 120 - sum(g.life)
+@fx('AR-memorial')
+def _():   # Akroma's Memorial: our creatures have flying, first strike, vigilance, trample, haste, protection from black and red
+    g = AG(T=7); perm(g, "Akroma's Memorial"); c = perm(g, 'Memnite', sick=True); k = MO().kws(g, c)
+    dmg = swing(g); ap = AP(); perm(ap, "Akroma's Memorial"); a = arcum(ap)
+    return {'flying', 'first strike', 'vigilance', 'trample', 'haste'} <= k and dmg == 1 and not c.tapped and ap.pod.shielded(a, 'B') and not ap.pod.shielded(a, 'W')
+@fx('AR-blightsteel')
+def _():   # Blightsteel: trample, infect (poison), indestructible; to a graveyard from anywhere - shuffled into the library instead
+    g = AG(T=8, lib=['Island']); b = perm(g, 'Blightsteel Colossus'); k = MO().kws(g, b); swing(g)
+    ok = {'trample', 'infect', 'indestructible'} <= k and sorted(g.poison) == [0, 1, 10] and len(g.alive()) == 2 and g.life.count(40) == 2   # 11 poison: 10 to one, 1 to the next; no life lost
+    g.sacrifice(b); return ok and 'Blightsteel Colossus' in g.lib and 'Blightsteel Colossus' not in g.gy
+@fx('AR-poison-floor')
+def _():   # before every player has had turn 6, infect leaves everyone at 9 poison at most
+    g = AG(T=3); g.seat = 1; perm(g, 'Blightsteel Colossus'); swing(g); return max(g.poison) <= 9 and len(g.alive()) == 3
+@fx('AR-whale')
+def _():   # Colossal Whale attacks: exile the defending player's best creature; islandwalk is not counted (blocked like any ground creature)
+    g = AP(T=7); w = perm(g, 'Colossal Whale'); k = g.pod.opp[0]; k.cmd_on = True; swing(g); return not k.cmd_on and g.stats['whale_exile'] == 1 and not MO().evasive(g, w)
+@fx('AR-drawbridge')
+def _():   # Crashing Drawbridge: defender (never attacks); {T}: our creatures gain haste - it taps when a fresh creature attacks with it
+    g = AG(T=7); d = perm(g, 'Crashing Drawbridge'); perm(g, 'Phyrexian Walker'); perm(g, 'Memnite', sick=True); dmg = swing(g)
+    return dmg == 1 and d.tapped
+@fx('AR-entity')
+def _():   # Crystalline Entity: flying; if cast, destroy all nonartifact creatures (ours too: Arcum, Sai; theirs: the pod's boards); not if put onto the battlefield
+    g = AP(T=7); arcum(g); perm(g, 'Memnite'); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 5; g.cast_entity = True; e = perm(g, 'Crystalline Entity')
+    a = not on(g, 'Arcum Dagsson') and on(g, 'Memnite') and k.tok == 0 and not k.cmd_on and 'flying' in MO().kws(g, e)
+    g2 = AP(T=7); arcum(g2); g2.cast_entity = False; perm(g2, 'Crystalline Entity'); return a and on(g2, 'Arcum Dagsson') is not None
+@fx('AR-specialist')
+def _():   # Cybernetic Specialist: surveil 1 on entry
+    g = AG(lib=['Blightsteel Colossus', 'Memnite']); perm(g, 'Cybernetic Specialist'); a = g.lib == ['Memnite'] and 'Blightsteel Colossus' in g.gy   # core.surveil bins an uncastable top card
+    g2 = AG(lib=['Memnite', 'Island']); perm(g2, 'Cybernetic Specialist'); return a and g2.lib[0] == 'Memnite'
+@fx('AR-sculptor')
+def _():   # Etherium Sculptor: artifact spells cost {1} less (not other spells, not below their coloured pips)
+    g = AG(); perm(g, 'Etherium Sculptor'); a = MO().cost(g, 'Thran Dynamo') == ('{4}', -1); b = MO().cost(g, 'Twiddle')[1] == 0
+    return a and b and MO().cost(g, 'Memnite')[1] == 0
+@fx('AR-affinity')
+def _():   # Thought Monitor / Panther Robot: affinity for artifacts; Metalwork Colossus: X less = total mana value of our noncreature artifacts
+    g = AG(); [perm(g, x) for x in ('Sol Ring', 'Thran Dynamo', 'Memnite')]
+    a = MO().cost(g, 'Thought Monitor')[1] == -3 and MO().cost(g, 'Panther Robot')[1] == -3 and MO().cost(g, 'Metalwork Colossus')[1] == -5
+    return a
+@fx('AR-thought-monitor')
+def _():   # Thought Monitor: flying, draw two on entry
+    g = AG(lib=['Island', 'Island']); t = perm(g, 'Thought Monitor'); return len(g.hand) == 2 and 'flying' in MO().kws(g, t)
+@fx('AR-colossus-back')
+def _():   # Metalwork Colossus: sacrifice two artifacts (spare tokens / 0-drops): from the graveyard back to hand
+    g = AG(); g.gy = ['Metalwork Colossus']; MO().thopter(g, 2); MO().colossus_back(g); return 'Metalwork Colossus' in g.hand and not any(p.name == 'Thopter' for p in g.bf)
+@fx('AR-mastermind')
+def _():   # Faerie Mastermind: flying; an opponent draws their second card in a turn - we draw
+    g = AP(); f = perm(g, 'Faerie Mastermind'); g.lib = ['Island']; o = g.pod.opp[2]; o.lib = ['Island'] * 3; o.draw(1); o.draw(1); MO().opp_end(g, 2)
+    a = len(g.hand) == 1; g2 = AP(); perm(g2, 'Faerie Mastermind'); g2.lib = ['Island']; o2 = g2.pod.opp[2]; o2.lib = ['Island'] * 3; o2.draw(1); MO().opp_end(g2, 2)
+    return a and not g2.hand and 'flying' in MO().kws(g, f)
+@fx('AR-statue')
+def _():   # God-Pharaoh's Statue: our end step - each opponent loses 1; their spells cost {2} more (answers and threats)
+    import threats
+    g = AP(); perm(g, "God-Pharaoh's Statue"); MO().end_step(g); a = g.life == [39, 39, 39]
+    return a and g.pod.tax('Swords to Plowshares') == 2 and threats.statue_tax(g) == 2 and g.pod.opp[0].cmd_cost() == card(g.pod.opp[0].CMD)['mv'] + 2
+@fx('AR-hangarback')
+def _():   # Hangarback Walker: X counters (paid {X}{X}); {1},{T}: another counter; dies - a 1/1 flying Thopter per counter (from any cause)
+    g = AG(); isl(g, 4); c, x = MO().cost(g, 'Hangarback Walker'); g.pay(c, x); h = perm(g, 'Hangarback Walker'); a = h.ctr == 2
+    isl(g, 1); MO().sinks(g); b = h.ctr == 3; g.leave(h); return a and b and sum(1 for p in g.bf if p.name == 'Thopter') == 3
+@fx('AR-submersible')
+def _():   # Invasion Submersible: on entry, their best threat to its owner's hand; exhaust - waterbend {3} (idle artifacts help): an artifact creature with three +1/+1 counters, once
+    g = AP(); k = g.pod.opp[0]; k.cmd_on = True; s_ = perm(g, 'Invasion Submersible'); a = not k.cmd_on
+    isl(g, 3); MO().sinks(g); b = g.is_cre_perm(s_) and s_.ctr == 3; MO().sinks(g); return a and b and s_.ctr == 3
+@fx('AR-liberator')
+def _():   # Liberator: flying; a spell with more mana spent than its power - a +1/+1 counter
+    g = AG(); l = perm(g, "Liberator, Urza's Battlethopter"); MO().resolve(g, 'Thran Dynamo'); a = l.ctr == 1; MO().resolve(g, 'Memnite')
+    return a and l.ctr == 1 and 'flying' in MO().kws(g, l)
+@fx('AR-battlesphere')
+def _():   # Myr Battlesphere: four 1/1 Myr on entry; attacking, tap X untapped Myr: +X/+0 and X damage to the player
+    g = AG(T=7); b = perm(g, 'Myr Battlesphere'); a = sum(1 for p in g.bf if 'myr' in p.tags) == 4
+    for p in g.bf: p.sick = False
+    dmg = swing(g); return a and dmg == (4 + 4) + 4
+@fx('AR-nettlecyst')
+def _():   # Nettlecyst: living weapon - a 0/0 Germ, +1/+1 per artifact and enchantment we control; equip {2} onto our best evasive creature once the Germ is gone
+    g = AG(T=7); n = perm(g, 'Nettlecyst'); germ = g.cyst; [perm(g, x) for x in ('Sol Ring', 'Mind Stone')]
+    a = germ is not None and MO().token_power(g, germ) == 4       # Nettlecyst, the Germ itself, Sol Ring, Mind Stone
+    g.sacrifice(germ); o = perm(g, 'Ornithopter'); isl(g, 2); dmg = swing(g); return a and g.cyst is o and dmg == 0 + 4 + 0
+@fx('AR-nexus')
+def _():   # Nexus of Becoming, beginning of combat: draw, exile an artifact / creature card from hand - a 3/3 Golem token copy (its ETB fires, it is an artifact)
+    g = AG(T=7, lib=['Island'], hand=['Myr Battlesphere']); perm(g, 'Nexus of Becoming'); MO().nexus(g)
+    t = next((p for p in g.bf if 'as:Myr Battlesphere' in p.tags), None)
+    return t is not None and t.p == 3 and sum(1 for p in g.bf if 'myr' in p.tags) == 4 and 'Island' in g.hand and MO().is_art(g, t)
+@fx('AR-padeem')
+def _():   # Padeem: our artifacts have hexproof (the pod's artifact removal fails); upkeep: draw if we control the greatest-mana-value artifact
+    g = AP(); perm(g, 'Padeem, Consul of Innovation'); perm(g, 'Simulacrum Synthesizer'); r = g.pod.kill_noncreature(2, 'Vindicate', 'WB')
+    g.lib = ['Island']; MO().upkeep(g); return r and on(g, 'Simulacrum Synthesizer') is not None and g.hand == ['Island']
+@fx('AR-metamorph-steel')
+def _():   # Phyrexian Metamorph copies our best artifact or creature (Battlesphere: four more Myr); Sculpting Steel copies an artifact (a second Synthesizer: two Constructs per trigger)
+    g = AG(); perm(g, 'Myr Battlesphere'); m = perm(g, 'Phyrexian Metamorph'); a = 'as:Myr Battlesphere' in m.tags and sum(1 for p in g.bf if 'myr' in p.tags) == 8
+    g2 = AG(); perm(g2, 'Simulacrum Synthesizer'); st = perm(g2, 'Sculpting Steel'); b = 'as:Simulacrum Synthesizer' in st.tags and ncons(g2) == 1
+    perm(g2, 'Thran Dynamo'); return a and b and ncons(g2) == 3
+@fx('AR-portal')
+def _():   # Portal to Phyrexia: each opponent sacrifices three creatures (once); our upkeep - a creature card from our graveyard onto the battlefield
+    g = AP(); k = g.pod.opp[0]; k.tok = 5; perm(g, 'Portal to Phyrexia'); a = k.tok == 2 and g.stats['our_edict'] == 1
+    g.gy = ['Thought Monitor']; g.lib = ['Island'] * 3; MO().upkeep(g); return a and on(g, 'Thought Monitor') is not None
+@fx('AR-sphere')
+def _():   # Shield Sphere: defender (never attacks); each block - a -0/-1 counter (toughness 6, 5, ...)
+    g = AG(T=7); s_ = perm(g, 'Shield Sphere'); dmg = swing(g); MO().on_block(g, s_); return dmg == 0 and s_.t == 5
+@fx('AR-spellskite')
+def _():   # Spellskite: {U/P} - the pod's spot removal at Arcum is redirected to it (it dies); paid {U} if open, else 2 life
+    g = AP(); a = arcum(g); sk = perm(g, 'Spellskite'); g.pool_left = 0; r = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W')
+    return r and on(g, 'Arcum Dagsson') is not None and not on(g, 'Spellskite') and g.mylife == 38
+@fx('AR-spy-network')
+def _():   # Thopter Spy Network: upkeep with an artifact - a 1/1 flying Thopter; our artifact creatures connect - draw a card
+    g = AG(T=7, lib=['Island']); perm(g, 'Thopter Spy Network'); perm(g, 'Sol Ring'); MO().upkeep(g); a = sum(1 for p in g.bf if p.name == 'Thopter') == 1
+    perm(g, 'Memnite'); swing(g); g2 = AG(); perm(g2, 'Thopter Spy Network'); MO().upkeep(g2)
+    return a and g.hand == ['Island'] and not any(p.name == 'Thopter' for p in g2.bf)
+@fx('AR-whirler')
+def _():   # Whirler Rogue: two 1/1 flying Thopters on entry; tap two idle artifacts - a ground creature can't be blocked
+    g = AP(T=7); perm(g, 'Whirler Rogue'); a = sum(1 for p in g.bf if p.name == 'Thopter') == 2
+    for p in g.bf: p.sick = False
+    k = g.pod.opp[0]; k.tok = 10; [perm(g, x) for x in ('Lightning Greaves', 'Repurposing Bay')]; dmg = swing(g); return a and dmg == 2 + 2 and g.stats['whirler'] == 1
+@fx('AR-bodies')
+def _():   # Memnite 1/1, Phyrexian Walker 0/3 (no attack: 0 power), Ornithopter 0/2 flying, Tomb Trawler 0/4, Barkform Harvester 2/3 changeling reach: bodies and fodder
+    g = AG(T=7); [perm(g, x) for x in ('Memnite', 'Phyrexian Walker', 'Ornithopter', 'Tomb Trawler', 'Barkform Harvester')]
+    k = {p.name: MO().kws(g, p) for p in g.bf}; dmg = swing(g)
+    return dmg == 1 + 2 and 'flying' in k['Ornithopter'] and 'reach' in k['Barkform Harvester'] and all(MO().art_cre(g, p) for p in g.bf)

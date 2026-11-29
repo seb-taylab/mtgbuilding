@@ -309,7 +309,10 @@ class Arcum(Base):
         elif n == 'Nettlecyst':
             germ = g.enter('Germ', token=True, p=0, t=0, tags=('creature', 'artifact', 'germ')); g.cyst = germ
         elif n in ('Corridor Monitor', 'Sewer-veillance Cam'): s.untap_engine(g, n)
-        elif n == 'Portal to Phyrexia' and g.pod and g.pod.v2 and g.pod.opp: g.pod.our_edict(3); g.stats['portal_edict'] += 1
+        elif n == 'Portal to Phyrexia' and p.token and g.pod and g.pod.v2 and g.pod.opp: g.pod.our_edict(3); g.stats['portal_edict'] += 1   # a card's edict comes from core.control_shot (29 Nov: it ran twice - six creatures); a Nexus token copy's here
+        elif n == 'Invasion Submersible' and g.pod and g.pod.v2 and g.pod.opp:   # return up to one other target nonland permanent: their best threat (any kind) to hand
+            if g.pod.answer('Invasion Submersible'): g.stats['submersible_bounce'] += 1
+        elif n == 'Cybernetic Specialist': g.surveil(1)
         elif n == 'Crystalline Entity' and getattr(g, 'cast_entity', False):
             for q in [q for q in g.bf if g.is_cre_perm(q) and not s.is_art(g, q)]: g.leave(q)
             if g.pod and g.pod.v2 and g.pod.opp: g.pod.our_wipe('Crystalline Entity')
@@ -326,10 +329,13 @@ class Arcum(Base):
         b = next((q for q in g.bf if s.nm(q) == 'Basalt Monolith' and ('spent' in q.tags or q.tapped)), None)
         if b and src == 'Corridor Monitor': b.tags.discard('spent'); b.tapped = False
     def on_sac(s, g, p):
-        if p.name == 'Hangarback Walker' and p.ctr: s.thopter(g, p.ctr)
         if p.name == 'Sewer-veillance Cam': s.untap_engine(g, 'Sewer-veillance Cam')
         if getattr(g, 'cyst', None) is p: g.cyst = None
-        if g.is_cre_perm(p) and (s.is_art(g, p) or p.token and 'artifact' in p.tags):
+    def on_die(s, g, p):
+        """A creature of ours dies (sacrificed, destroyed, wiped): Hangarback's Thopters, Dross Scorpion's untap."""
+        if p.name == 'Hangarback Walker' and p.ctr: s.thopter(g, p.ctr)
+        if getattr(g, 'cyst', None) is p: g.cyst = None
+        if s.is_art(g, p) or p.token and 'artifact' in p.tags:
             for q in [q for q in g.bf if q.name == 'Dross Scorpion'] + ([p] if p.name == 'Dross Scorpion' else []):
                 m = next((x for x in g.bf if x.name == MARVIN and x.tapped), None)       # untap target artifact: Marvin first, else a spent Monolith
                 if m: m.tapped = False; g.stats['untap_scorpion'] += 1; continue
@@ -404,8 +410,15 @@ class Arcum(Base):
             if tg or L < 5:
                 for x in tg: x.tags.discard('spent'); x.tapped = False
                 g.tzs_loy = L + 1; g.untap_used.add('tzs+'); g.stats['tzs_plus'] += 1
+    def colossus_back(s, g):
+        """Metalwork Colossus in the graveyard: sacrifice two spare artifacts (Thopter / Myr / Germ tokens, Memnite, Walker, Ornithopter) - back to hand."""
+        if 'Metalwork Colossus' not in g.gy: return
+        spare = [p for p in g.bf if s.is_art(g, p) and (p.token and 'construct' not in p.tags or p.name in ('Memnite', 'Phyrexian Walker', 'Ornithopter', 'Shield Sphere'))]
+        if len(spare) < 2: return
+        for p in spare[:2]: g.sacrifice(p)
+        g.gy.remove('Metalwork Colossus'); g.hand.append('Metalwork Colossus'); g.stats['colossus_back'] += 1
     def main(s, g, second=False):
-        if not second: s.urza(g); s.saga(g); s.skerry(g); s.hall_arcum(g); s.seeker(g)
+        if not second: s.urza(g); s.saga(g); s.skerry(g); s.hall_arcum(g); s.seeker(g); s.colossus_back(g)
         s.engine(g)
         super().main(g, second)
         s.urza(g); s.engine(g)
@@ -436,6 +449,13 @@ class Arcum(Base):
                 else: g.stats['urza_wasted'] += 1                      # a land with no drop left: stays exiled
             elif 'Instant' in card(x)['type'] and g.PROTECT.search(g.text(x)): g.stats['urza_wasted'] += 1      # a counterspell with nothing to counter now: stays exiled
             else: s.resolve(g, x)
+        sub = next((p for p in g.bf if p.name == 'Invasion Submersible' and 'exhausted' not in p.tags), None)   # exhaust - waterbend {3}: an artifact creature with three +1/+1 counters (idle artifacts help pay)
+        if sub:
+            idle = [q for q in s.improvisers(g) if q is not sub][:3]; need = 3 - len(idle)
+            if g.avail() - g.reserve() >= need and g.can_pay('{%d}' % need) if need else True:
+                if need: g.pay('{%d}' % need)
+                for q in idle: q.tapped = True
+                sub.tags |= {'exhausted', 'creature'}; sub.ctr += 3 * g.ctrx(); g.stats['submersible_crewed'] += 1
         ms = next((p for p in g.bf if p.name == 'Mind Stone' and not p.tapped), None)       # {1},{T}, sacrifice: draw - once the mana is no longer needed
         if ms and g.n_lands() >= 6:
             ms.tapped = True
@@ -454,6 +474,8 @@ class Arcum(Base):
         for p in [p for p in g.bf if p.name == 'Voltaic Servant']:          # untap target artifact: Marvin (one more activation)
             m = next((x for x in g.bf if x.name == MARVIN and x.tapped), None)
             if m: m.tapped = False; g.stats['untap_voltaic'] += 1; s.engine(g)
+    def on_block(s, g, p):
+        if p.name == 'Shield Sphere': p.t -= 1; g.stats['sphere_block'] += 1        # whenever it blocks: a -0/-1 counter
     def opp_end(s, g, k):
         if not (g.pod and g.pod.v2): return
         for p in [p for p in g.bf if p.name == 'Mystic Remora']:          # an opponent's noncreature spell: we draw unless they pay {4}
@@ -461,11 +483,13 @@ class Arcum(Base):
             o = g.pod.opp[k] if g.pod.opp else None
             if n and o is not None and o.mana() - o.spent >= 4: g.stats['remora_paid'] += 1; continue      # they pay {4} when they can spare it
             if n: g.draw(1); g.stats['remora_draw'] += 1
-        if k == 2 and g.on('Faerie Mastermind') and g.pod.opp and not g.pod.opp[2].dead and g.pod.opp[2].cmd_on: g.draw(1); g.stats['mastermind_draw'] += 1   # Y'shtola draws her second card each turn
+        o = g.pod.opp[k] if g.pod.opp else None
+        if o is not None and not o.dead and getattr(o, 'drawn_T', (-1, 0))[0] == g.T and o.drawn_T[1] >= 2:     # an opponent drew a second card this turn (their draw step + one more)
+            for _ in range(sum(1 for p in g.bf if p.name == 'Faerie Mastermind')): g.draw(1); g.stats['mastermind_draw'] += 1
     # ---------------------------------------------------------------- combat
     def evasive(s, g, p):
         k = s.kws(g, p)
-        return bool(k & {'flying', 'trample'}) or 'unblockable' in p.tags or (s.nm(p) == 'Colossal Whale')
+        return bool(k & {'flying', 'trample'}) or 'unblockable' in p.tags
     def nexus(s, g):
         """Nexus of Becoming, beginning of combat: draw, then exile an artifact or creature card from hand - a 3/3 Golem token copy of it."""
         for p in [p for p in g.bf if p.name == 'Nexus of Becoming']:
@@ -503,6 +527,11 @@ class Arcum(Base):
         if g.on('Whirler Rogue'):                                          # tap two untapped artifacts: target creature can't be blocked
             idle = [p for p in g.bf if s.is_art(g, p) and not p.tapped and p not in atk and not g.is_cre_perm(p) and not s.mana_of(g, p)]
             for p in sorted([p for p in atk if not s.evasive(g, p)], key=lambda p: -s.pw(g, p))[:len(idle) // 2]: p.tags.add('unblockable'); g.stats['whirler'] += 1
+        db = next((q for q in g.bf if q.name == 'Crashing Drawbridge' and not q.sick and not q.tapped), None)
+        if db and any(p.sick and 'haste' not in s.kws(g, p) and p not in anim for p in atk): db.tapped = True; g.stats['drawbridge_haste'] += 1   # {T}: creatures gain haste
+        for p in [p for p in atk if s.nm(p) == 'Colossal Whale']:           # attacks: exile a creature of the defending player (theirs comes back if the Whale leaves - not tracked)
+            b = g.pod.best_threat({'creature'}) if g.pod and g.pod.v2 and g.pod.opp else None
+            if b: b[1].remove(b[2], exile=True); g.stats['whale_exile'] += 1
         sphere = [p for p in atk if s.nm(p) == 'Myr Battlesphere']
         bonus = 0
         if sphere:

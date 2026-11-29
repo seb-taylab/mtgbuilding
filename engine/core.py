@@ -344,6 +344,7 @@ class Game:
         return perm
     def leave(s, perm, to='gy'):
         if perm in s.bf: s.bf.remove(perm)
+        if to == 'gy' and s.is_cre_perm(perm) and hasattr(s.mod, 'on_die'): s.mod.on_die(s, perm)     # dies triggers (Hangarback Walker, Dross Scorpion) - from any cause
         if getattr(perm, 'ctr', 0) > 0 and s.is_cre_perm(perm) and any(q.name == 'The Ozolith' and not q.token for q in s.bf):   # its counters go onto The Ozolith
             s.ozo = getattr(s, 'ozo', 0) + perm.ctr; s.stats['ozolith_kept'] += perm.ctr
         if perm.name == 'The Ozolith' and not perm.token: s.ozo = 0
