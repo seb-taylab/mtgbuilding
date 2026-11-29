@@ -92,3 +92,56 @@ def _():   # Alseid: sacrifice - protection from a colour; Skrelv: {T}: another 
     sk = g.enter('Skrelv, Defector Mite', sick=False); ok2 = g.pod.shielded(c, 'W') and sk.tapped
     sk.tapped = False; ok3 = not g.pod.shielded(sk, 'W')
     return ok1 and ok2 and ok3
+# ------------------------------------------------------------------ 29 Nov: She-Ra (the Krenko player's alternate deck) - ASSUMED combo
+def SH(T=6, arcum=False):
+    """A pod game with She-Ra in seat 0 (Krenko's seat) and empty boards."""
+    import threats, pod
+    old = threats.SHERA; threats.SHERA = True
+    try:
+        if arcum:
+            import cert_fixtures_arcum as A; g = A.AG(T=T)
+        else:
+            import cert_fixtures_landfall as L; g = L.LG(T=T)
+        g.pod = pod.Pod(g); s = threats.Shera(g.pod, 0, set()); g.pod.opp[0] = s
+        for o in g.pod.opp: o.hand = []; o.lib = []; o.bf.clear(); o.tok = 0; o.cmd_on = False; o.lands = 0; o.spent = 0
+    finally: threats.SHERA = old
+    return g, s
+@fx('SH-lock-pieces')
+def _():   # the lock: Drana and Linvala + Living Plane / Nature's Revolt; or Life and Limb / Living Lands + Yavimaya; or Kormus Bell + Urborg
+    g, s = SH(); s.bf['Drana and Linvala'] = 1; a = not s.live_lock(); s.bf['Kormus Bell'] = 1; b = not s.live_lock(); s.bf['Urborg, Tomb of Yawgmoth'] = 1; c = s.live_lock()
+    s.bf.clear(); s.bf['Living Plane'] = 1; d = not s.live_lock(); s.bf['Drana and Linvala'] = 1
+    return a and b and c and d and s.live_lock()
+@fx('SH-lock-wins-from-6')
+def _():   # live lock on her turn: counted as her win (our life 0) from turn 6 - not before (house rule)
+    g, s = SH(T=5); s.bf['Drana and Linvala'] = 1; s.bf['Living Plane'] = 1; s.engines(); a = g.mylife > 0
+    g2, s2 = SH(T=6); s2.bf['Drana and Linvala'] = 1; s2.bf['Living Plane'] = 1; s2.engines(); return a and g2.mylife <= 0
+@fx('SH-fetch')
+def _():   # She-Ra: {W}{U}{B}{R}{G} - a legendary permanent with mana value less than her power (2 + colours among her other legendaries)
+    g, s = SH(); s.cmd_on = True; s.lands = 6; s.lib = ['Drana and Linvala', 'Forest']; s.engines(); a = not s.on('Drana and Linvala')   # power 2: Drana (4) out of reach
+    s.bf["Shanna, Sisay's Legacy"] = 1; s.bf['Tahngarth, First Mate'] = 1; s.bf['Jhoira, Weatherlight Captain'] = 1      # G W / R G / U R: colours W U R G -> power 6
+    b = s.power() == 6; s.spent = 0; s.engines(); return a and b and s.on('Drana and Linvala') and g.stats['shera_fetch'] == 1
+@fx('SH-tutor')
+def _():   # her tutors fetch the missing lock piece: Demonic Tutor -> hand; Enlightened Tutor -> top of the library
+    g, s = SH(); s.bf['Drana and Linvala'] = 1; s.lib = ['Forest', 'Living Plane']; s.spell('Demonic Tutor'); a = 'Living Plane' in s.hand
+    g2, s2 = SH(); s2.bf['Drana and Linvala'] = 1; s2.lib = ['Forest', 'Living Plane']; s2.spell('Enlightened Tutor'); return a and s2.lib[0] == 'Living Plane'
+@fx('SH-counter-piece')
+def _():   # our Negate counters Living Plane (an enchantment) as she casts it; the lock is not live
+    import cert_fixtures_landfall as L
+    g, s = SH(); g.hand = ['Negate']; g.pool_left = 2; [L.land(g, 'Island') for _ in range(2)]; g.cmd_zone = False; g.enter(g.cmd, sick=False)
+    s.bf['Drana and Linvala'] = 1; s.hand = ['Living Plane']; s.lands = 9; s.develop()
+    return not s.on('Living Plane') and 'Negate' in g.gy and not s.live_lock()
+@fx('SH-drana-locks-arcum')
+def _():   # Drana and Linvala out: our creatures' activated abilities can't be activated - Arcum fetches nothing, Silver Myr makes no mana
+    import cert_fixtures_arcum as A
+    g, s = SH(arcum=True); g.lib = ['Simulacrum Synthesizer']; a = A.arcum(g); A.perm(g, 'Memnite'); A.perm(g, 'Silver Myr')
+    s.bf['Drana and Linvala'] = 1; A.MO().engine(g); ok = g.stats['arcum_act'] == 0 and g.avail() == 0
+    s.bf['Drana and Linvala'] = 0; A.MO().engine(g); return ok and g.stats['arcum_act'] == 1 and g.avail() == 1
+@fx('SH-seat-swap')
+def _():   # SHERA=1 puts her interaction (Swords, Counterspell, Capsize ...) in seat 0 and takes Krenko's out; SHERA=0 the reverse
+    import threats, pod
+    old = threats.SHERA
+    try:
+        threats.SHERA = True; a = pod.seat_of(pod.CARDS['Swords to Plowshares#H']) == 0 and pod.seat_of(pod.CARDS['Abrade']) is None
+        threats.SHERA = False; b = pod.seat_of(pod.CARDS['Swords to Plowshares#H']) is None and pod.seat_of(pod.CARDS['Abrade']) == 0
+    finally: threats.SHERA = old
+    return a and b

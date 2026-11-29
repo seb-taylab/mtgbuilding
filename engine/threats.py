@@ -34,15 +34,18 @@ POL = os.environ.get('POL', 'seb')                 # seb = owner's account of re
 KHANDI = float(os.environ.get('KHANDI', '0.7'))    # POL=seb: chance the table answers Krenko the first time he lands on turn 6 or earlier
 SEPH_FREE_T = int(os.environ.get('SEPHFREE', '9')) # POL=seb: nobody touches Sephiroth's pieces before this turn unless his loop is live
 DECKS = '/root/.forge/decks/commander/'
-LISTS = ['B3_krenko_mob_boss', 'B3_sephiroth_fabled_soldier', 'B3_yshtola_nights_blessed']
+SHERA_GUAR = float(os.environ.get('SHERAGUAR', '0'))   # world: chance her (unknown, tuned) list has both lock pieces in the opening hand - 1 = 'guaranteed by turn 6' as the owner says
+SHERA = os.environ.get('SHERA', '0') == '1'        # 29 Nov (owner): the Krenko player's alternate deck - She-Ra (Sisay, Weatherlight Captain), a turn-6 combo. ASSUMED list until the real one arrives
+LISTS = ['B3_shera_assumed' if SHERA else 'B3_krenko_mob_boss', 'B3_sephiroth_fabled_soldier', 'B3_yshtola_nights_blessed']
 ROCK = {'Sol Ring': 2, 'Arcane Signet': 1, 'Ruby Medallion': 1, 'Jet Medallion': 1, 'Fellwar Stone': 1, 'Talisman of Dominance': 1, 'Talisman of Hierarchy': 1,
         'Talisman of Progress': 1, 'Thought Vessel': 1, 'Bontu\'s Monument': 1, 'Relic of Legends': 1, 'Patriar\'s Seal': 1, 'Skirk Prospector': 0,
+        'Birds of Paradise': 1, 'Noble Hierarch': 1, 'Bloom Tender': 1, 'Chromatic Lantern': 1, 'Talisman of Unity': 1, 'Talisman of Hierarchy': 1,   # She-Ra's mana (29 Nov)
         'Crypt Ghast': 2, 'Archaeomancer\'s Map': 0, 'Decanter of Endless Water': 1, 'Bender\'s Waterskin': 1, 'Black Market Connections': 1}
 _LIST = {}
 def deck_list(i):
     if i not in _LIST:
         out = []
-        for line in open(DECKS + LISTS[i] + '.dck'):
+        for line in open(DECKS + (LISTS[i] if isinstance(i, int) else i) + '.dck'):
             m = re.match(r'(\d+) (.+)', line.strip())
             if m: out += [m.group(2)] * int(m.group(1))
         _LIST[i] = out
@@ -55,7 +58,7 @@ class Opp:
     CMD = None; KEY = {}; FODDER = ()
     def __init__(s, pod, k, interaction):
         s.pod, s.g, s.k = pod, pod.g, k; s.rng = random.Random(pod.rng.random())
-        lst = [c if c not in interaction else '_answer' for c in deck_list(k) if c != s.CMD]     # answer slots are drawn from pod.py's own library: here they are blanks
+        lst = [c if c not in interaction else '_answer' for c in deck_list(getattr(s, 'LIST', None) or k) if c != s.CMD]     # answer slots are drawn from pod.py's own library: here they are blanks
         s.lib = list(lst); s.rng.shuffle(s.lib)
         s.hand = s.lib[:7]; s.lib = s.lib[7:]
         s.lands = 0; s.bf = collections.Counter(); s.tok = 0; s.sick_tok = 0; s.cmd_on = False; s.cmd_sick = False; s.tax = 0
@@ -104,7 +107,7 @@ class Opp:
             m -= s.cmd_cost(); cast.append(s.CMD)
             if CTRTHR and s.pod.counter_threat(s, s.CMD): s.tax += 2                 # we countered their commander: back to the command zone, the next cast costs 2 more
             else: s.cmd_on = True; s.cmd_sick = True; s.enters(s.CMD)
-            if s.cmd_on and POL == 'seb' and s.k == 0 and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
+            if s.cmd_on and POL == 'seb' and getattr(s, 'HANDI', False) and s.g.T <= 6 and not getattr(s, 'handicapped', False) and s.rng.random() < KHANDI:
                 s.handicapped = True; s.cmd_on = False; s.tax += 2; s.g.stats['krenko_handicap'] += 1     # the table answers Krenko on sight
         for c in sorted([c for c in s.hand if c != '_answer' and not is_land(c)], key=s.cast_order):
             if getattr(s.g, 'hope_k', -1) == s.k and getattr(s.g, 'hope_T', -9) == s.g.T and 'Creature' not in card(c)['type']: continue   # Hope of Ghirapur
@@ -264,6 +267,7 @@ HASTE_K = ('Lightning Greaves', 'Swiftfoot Boots', 'Goblin Warchief', 'Goblin Ch
 TOKENS_K = {'Siege-Gang Commander': 3, 'Mogg War Marshal': 1, 'Goblin Instigator': 1, 'Dragon Fodder': 2, 'Hordeling Outburst': 3, "Krenko's Command": 2,
             'Muxus, Goblin Grandee': 2, 'Goblin War Strike': 0}
 class Krenko(Opp):
+    HANDI = True                                       # POL=seb: the table answers Krenko on sight
     CMD = 'Krenko, Mob Boss'
     KEY = {'Purphoros, God of the Forge': 7, 'Impact Tremors': 5, 'Coat of Arms': 6, 'Thousand-Year Elixir': 4, 'Kiki-Jiki, Mirror Breaker': 5,
            'Krenko, Tin Street Kingpin': 5, 'Goblin Bombardment': 4, 'Shared Animosity': 3, 'General Kreat, the Boltbringer': 4, 'Pashalik Mons': 2,
@@ -370,7 +374,7 @@ class Sephiroth(Opp):
     def drains_each(s): return sum(s.bf[n] for n in DRAIN_EACH)
     def mult(s): return 2 if s.on('Drivnod, Carnage Dominus') else 1
     def outlet(s):
-        lin = s.g.on('Linvala, Keeper of Silence')                   # Linvala shuts off creature sac outlets (Viscera Seer, Carrion Feeder, Yawgmoth...); Altars still work
+        lin = s.g.on('Linvala, Keeper of Silence') or (SHERA and s.pod.opp and s.pod.opp[0].on('Drana and Linvala'))   # Linvala (ours) / She-Ra's Drana and Linvala shut off creature sac outlets (Viscera Seer, Carrion Feeder, Yawgmoth...); Altars still work
         return any(s.on(n) for n in OUTLET_S if not (lin and is_cre(n)))
     def cmd_score(s): return 6.0 + 2 * s.outlet()
     def live(s, n):
@@ -496,7 +500,93 @@ class Yshtola(Opp):
             if YCARDS and got:                                           # Curiosity / Ophidian Eye / Helm of the Ghastlord: the enchanted creature connected
                 s.ydraw(sum(s.bf[a] for a in ('Curiosity', 'Ophidian Eye', 'Helm of the Ghastlord')), 'aura')
 
-ENGINES = [Krenko, Sephiroth, Yshtola]
+
+# ===================================================================== She-Ra (Sisay, Weatherlight Captain) - ASSUMED list and combo
+LOCK_ALL = ('Living Plane', "Nature's Revolt")                    # every land becomes a creature
+LOCK_PAIR = {'Life and Limb': 'Yavimaya, Cradle of Growth', 'Living Lands': 'Yavimaya, Cradle of Growth', 'Kormus Bell': 'Urborg, Tomb of Yawgmoth'}
+DRANA = 'Drana and Linvala'
+TUT_HAND = {'Demonic Tutor': 'any', 'Diabolic Intent': 'any', 'Idyllic Tutor': 'enchantment', "Eladamri's Call": 'creature', 'Plea for Guidance': 'enchantment', 'Fabricate': 'artifact'}
+TUT_TOP = {'Enlightened Tutor': 'artenc', 'Worldly Tutor': 'creature', 'Sterling Grove': 'enchantment', 'Congregation at Dawn': 'creature'}
+TUT_HAND2 = {'Plea for Guidance': 'enchantment', 'Fabricate': 'artifact'}
+RAMP_H = {'Farseek': 1, "Nature's Lore": 1, 'Rampant Growth': 1, 'Cultivate': 1, "Kodama's Reach": 1, 'Three Visits': 1}
+class Shera(Opp):
+    """She-Ra, Princess of Power (Oracle: Sisay, Weatherlight Captain). ASSUMED combo (owner, 29 Nov: 'a guaranteed win combo by turn 6';
+    list not yet shared): Drana and Linvala ('activated abilities of creatures your opponents control can't be activated') with every land a
+    creature - Living Plane / Nature's Revolt, or Life and Limb / Living Lands + Yavimaya (all lands Forests), or Kormus Bell + Urborg (all
+    lands Swamps). The table's lands stop tapping for mana: a lock, counted as her win on her turn once it is live (turn 6 or later - house rule).
+    She-Ra: {W}{U}{B}{R}{G} - a legendary permanent with mana value less than her power (2 + colours among her other legendaries) onto the battlefield."""
+    CMD = 'Sisay, Weatherlight Captain'; LIST = 'B3_shera_assumed'
+    KEY = {DRANA: 10, 'Living Plane': 9, "Nature's Revolt": 9, 'Life and Limb': 7, 'Living Lands': 7, 'Kormus Bell': 7,
+           'Teferi, Time Raveler': 5, 'Propaganda': 3, 'Mystic Remora': 2}
+    def cmd_score(s): return 7.0 + (3.0 if s.missing() and len(s.missing()) <= 1 else 0.0)
+    def __init__(s, *a):
+        super().__init__(*a)
+        if s.rng.random() < SHERA_GUAR:                                   # world 'as the owner says': her tuned list finds Drana + Living Plane early (they start in her opening hand)
+            for n in (DRANA, 'Living Plane'):
+                if n in s.lib: s.lib.remove(n); s.lib.append(s.hand.pop(next(i for i, c in enumerate(s.hand) if not is_land(c)) if any(not is_land(c) for c in s.hand) else 0)); s.hand.append(n)
+            s.g.stats['shera_guaranteed'] += 1
+    def hold(s): return 0                                                  # a combo deck taps out for its pieces (holding counter mana slowed her by turns)
+    def legends_colours(s):
+        cols = set()
+        for n, q in s.bf.items():
+            if q > 0 and 'Legendary' in card(n)['type'] and not is_land(n): cols |= set(card(n)['ci'])
+        return cols
+    def power(s): return 2 + len(s.legends_colours())
+    def animator(s):
+        if any(s.on(n) for n in LOCK_ALL): return True
+        return any(s.on(a) and s.on(l) for a, l in LOCK_PAIR.items())
+    def live_lock(s): return s.on(DRANA) and s.animator()
+    def missing(s):
+        """What the lock still needs (her best line by cards on hand / battlefield)."""
+        need = [] if s.on(DRANA) else [DRANA]
+        if s.animator(): return need
+        have = lambda n: s.on(n) or n in s.hand
+        for n in LOCK_ALL:
+            if have(n): return need + ([] if s.on(n) else [n])
+        for a, l in LOCK_PAIR.items():
+            if have(a) or have(l): return need + [x for x in (a, l) if not s.on(x)]
+        return need + ['Living Plane']
+    def spell(s, c):
+        if c in RAMP_H: s.lands += RAMP_H[c]; s.spent += 1                 # a basic onto the battlefield tapped
+        if c in TUT_HAND or c in TUT_TOP: s.tutor(c)
+    def fits(s, n, kind):
+        ty = card(n)['type']
+        return kind == 'any' or (kind == 'artifact' and 'Artifact' in ty) or (kind == 'creature' and 'Creature' in ty) or (kind == 'enchantment' and 'Enchantment' in ty) or (kind == 'artenc' and ('Artifact' in ty or 'Enchantment' in ty))
+    def tutor(s, c):
+        kind = TUT_HAND.get(c) or TUT_TOP.get(c)
+        pick = next((n for n in s.missing() if n in s.lib and s.fits(n, kind)), None)
+        if not pick: return
+        s.lib.remove(pick)
+        if c in TUT_TOP: s.lib.insert(0, pick)
+        else: s.hand.append(pick)
+        s.g.stats['shera_tutor'] += 1
+    def resolve(s, c):
+        if is_land(c): s.lands += 1; s.bf[c] += 1; return                 # Yavimaya / Urborg put onto the battlefield
+        super().resolve(c)
+    def land_drop(s):
+        for l in ('Yavimaya, Cradle of Growth', 'Urborg, Tomb of Yawgmoth'):   # the legendary combo lands first when the line needs them
+            if l in s.hand and l in s.missing(): s.hand.remove(l); s.lands += 1; s.bf[l] += 1; return
+        super().land_drop()
+    def cast_order(s, c):
+        if c in s.missing(): return (-1, -card(c)['mv'])
+        if c in TUT_HAND or c in TUT_TOP: return (-1, 0)
+        return super().cast_order(c)
+    def engines(s):
+        g = s.g
+        # She-Ra's ability with five spare mana (her deck makes all five colours)
+        m = s.mana() - s.spent
+        if s.cmd_on and not s.cmd_sick and m >= 5 and not g.on('Linvala, Keeper of Silence'):
+            pick = next((n for n in s.missing() if n in s.lib and 'Legendary' in card(n)['type'] and card(n)['mv'] < s.power()), None)
+            if pick:
+                s.spent += 5; s.lib.remove(pick); g.stats['shera_fetch'] += 1
+                if CTRTHR and pick in s.KEY and s.pod.counter_threat(s, pick): pass   # (put onto the battlefield: not a spell - never countered)
+                s.resolve(pick)
+        if s.live_lock():
+            g.stats['shera_lock_live'] += 1
+            if g.T >= 6 and not g.dead():
+                g.stats['shera_lock_win'] += 1; g.mylife = 0                   # the table is locked out of its lands: counted as her win
+
+ENGINES = [Shera if SHERA else Krenko, Sephiroth, Yshtola]
 
 # ===================================================================== our side
 TYPE_RX = {'creature': r'creature', 'artifact': r'artifact', 'enchantment': r'enchantment', 'planeswalker': r'planeswalker'}

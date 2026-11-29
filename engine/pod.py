@@ -47,13 +47,26 @@ CARDS = {
  'Counterspell': (Y, 'counter', {'any': 1}, 2, 'i', 'U'), 'Fierce Guardianship': (Y, 'counter', {}, 1, 'i', 'U'),
  'Rewind': (Y, 'counter', {'any': 1}, 4, 'i', 'U'), 'Unwind': (Y, 'counter', {}, 3, 'i', 'U'),
 }
+# She-Ra (the Krenko player's alternate deck, SHERA=1): her interaction - ASSUMED list (owner index 3, sits in seat 0)
+H = 3
+CARDS.update({'Counterspell#H': (H, 'counter', {'any': 1}, 2, 'i', 'U'), 'Swan Song#H': (H, 'counter', {}, 1, 'i', 'U'), "Dovin's Veto#H": (H, 'counter', {}, 2, 'i', 'WU'),
+              'Swords to Plowshares#H': (H, 'kill', {'how': 'exile'}, 1, 'i', 'W'), 'Path to Exile#H': (H, 'kill', {'how': 'exile'}, 1, 'i', 'W'),
+              'Vindicate#H': (H, 'kill', {'how': 'destroy', 'nonland': 1}, 3, 's', 'WB'), 'Beast Within#H': (H, 'kill', {'how': 'destroy', 'nonland': 1}, 3, 'i', 'G'),
+              'Capsize#H': (H, 'kill', {'how': 'bounce', 'nonland': 1}, 3, 'i', 'U')})
+def seat_of(v):
+    import threats
+    if v[0] == H: return 0 if threats.SHERA else None
+    if v[0] == 0 and threats.SHERA: return None
+    return v[0]
 KEY_SPELLS = ('Super State', 'Genji Glove', 'Cosmic Cube', "Akroma's Memorial", 'The One Ring', 'Colossus Hammer', 'Hulkbuster Armor', 'Vibranium Strike Gauntlets')
 
 class Pod:
     def __init__(s, g):
         s.g = g; s.rng = random.Random(g.rng.random())
         s.lib = [[], [], []]
-        for n, v in CARDS.items(): s.lib[v[0]].append(n)
+        for n, v in CARDS.items():
+            st = seat_of(v)
+            if st is not None: s.lib[st].append(n)
         for k in range(3):
             s.lib[k] += [None] * (99 - len(s.lib[k])); s.rng.shuffle(s.lib[k])
         s.hand = [[c for c in s.lib[k][:7] if c] for k in range(3)]
@@ -62,7 +75,7 @@ class Pod:
         s.arch = (g.mode == 'arch'); s.cast_n = [0, 0, 0]; s.noncre_n = [0, 0, 0]; s.gy = [[], [], []]; s._caster = None
         import threats; s.v2 = threats.POD2; s.opp = None
         if s.v2:
-            inter = [set(n.split('#')[0] for n, v in CARDS.items() if v[0] == k) for k in range(3)]
+            inter = [set(n.split('#')[0] for n, v in CARDS.items() if seat_of(v) == k) for k in range(3)]
             s.opp = [E(s, k, inter[k]) for k, E in enumerate(threats.ENGINES)]
     # ---------------------------------------------------------------- helpers
     def at_us(s):
@@ -154,7 +167,8 @@ class Pod:
         bg = next((q for q in g.bf if q.name in ('Benevolent Bodyguard', "Alseid of Life's Bounty") and q is not p), None)   # sacrifice: protection from a colour (Alseid: {1}, no tap)
         if bg and cols:                                                  # 'Sacrifice this creature: target creature you control gains protection from the colour of your choice' (no tap: works the turn it lands)
             g.leave(bg); g.stats['bodyguard_saved'] += 1; return True
-        if any(q.name in ('Mother of Runes', 'Giver of Runes', 'Skrelv, Defector Mite') and not q.sick and not q.tapped and q is not p for q in g.bf) or \
+        if g.cre_locked(): pass                                          # Drana and Linvala: our creatures' activated abilities can't be activated
+        elif any(q.name in ('Mother of Runes', 'Giver of Runes', 'Skrelv, Defector Mite') and not q.sick and not q.tapped and q is not p for q in g.bf) or \
            any(q.name == 'Mother of Runes' and not q.sick and not q.tapped for q in g.bf if q is p):
             for q in g.bf:
                 if q.name in ('Mother of Runes', 'Giver of Runes', 'Skrelv, Defector Mite') and not q.sick and not q.tapped and (q is not p or q.name == 'Mother of Runes'): q.tapped = True; g.stats['runes_saved'] += 1; return True
@@ -307,7 +321,9 @@ class Pod:
         r = s.respond('destroy' if how in ('destroy', 'dmg') else how, cols, 'target', prm.get('uncounterable'))
         if r: return True
         if how in ('destroy', 'dmg') and s.indestructible(tgt): g.stats['pod_indestructible'] += 1; return True
-        s.remove_perm(tgt, exile=(how == 'exile')); g.stats['pod_killed_carrier'] += 1
+        if how == 'bounce': g.leave(tgt, to='hand'); g.stats['pod_bounced'] += 1
+        else: s.remove_perm(tgt, exile=(how == 'exile'))
+        g.stats['pod_killed_carrier'] += 1
         if tgt.name == g.cmd: g.stats['cmd_removed'] += 1; g.stats['cmd_by:%s %s (%s)' % ('KSY'[k] if isinstance(k, int) else '?', c, how)] += 1
         return True
     def best_noncreature(s):
@@ -583,16 +599,17 @@ class Pod:
         if g.on('Chimil, the Inner Sun') or getattr(g, 'veil_T', -1) == g.T: return False
         if re.search(r"(this spell|it) can't be countered", g.text(c), re.I): g.stats['uncounterable'] += 1; return False
         if s.our_lock(): g.stats['pod_locked_out'] += 1; return False
-        for cc in list(s.hand[Y]):
+        import threats
+        for kk, cc in [(Y, c) for c in list(s.hand[Y])] + ([(0, c) for c in list(s.hand[0])] if threats.SHERA else []):   # She-Ra holds counters too
             _, kind, prm, mv, sp, cols = CARDS[cc]
             if kind != 'counter': continue
             if not prm.get('any') and 'Creature' in card(c)['type']: continue
             if mv + s.tax(cc) > s.mana() and cc != 'Fierce Guardianship': continue
-            if s.archon() and s.cast_n[Y] >= 1: continue
+            if s.archon() and s.cast_n[kk] >= 1: continue
             if not (s.arch or s.threat() or s.rng.random() < FOCUS_POD): return False
             if s.rng.random() < 0.5: return False                         # tapped out this time
             free = cc in s.FREE                                             # these are cast for their free alternative when they can be
-            s.spend(Y, cc)
+            s.spend(kk, cc)
             if free and g.on('Boromir, Warden of the Tower'): g.stats['boromir_countered'] += 1; return False     # cast with no mana: Boromir counters it
             g.stats['pod_countered'] += 1; return True
         return False

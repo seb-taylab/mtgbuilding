@@ -193,6 +193,7 @@ class Arcum(Base):
     # ---------------------------------------------------------------- the engine
     def activators(s, g):
         out = []
+        if g.cre_locked(): g.stats['drana_locked_arcum'] += 1; return out      # Drana and Linvala: Arcum's {T} ability can't be activated
         a = next((p for p in g.bf if p.name == ARCUM), None)
         if a and not a.tapped and (not a.sick or s.hasty(g, a)): out.append(a)
         if a:                                                            # Marvin has Arcum's activated ability while Arcum is ours
