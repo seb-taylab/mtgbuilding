@@ -69,11 +69,23 @@ class Arcum(Base):
         if not p.token or n != p.name: k |= {x.lower() for x in (card(n).get('kw') or [])}
         if s.has(g, MEM) and g.is_cre_perm(p): k |= {'flying', 'first strike', 'vigilance', 'trample', 'haste'}
         if p.name == g.cmd and g.on('Lightning Greaves'): k |= {'shroud', 'haste'}
+        if getattr(g, 'boots_att', None) is p and p in g.bf and g.on('Swiftfoot Boots'): k |= {'hexproof', 'haste'}
         if g.on('Padeem, Consul of Innovation') and s.is_art(g, p): k.add('hexproof')
         return k
     def hasty(s, g, p):
         if 'haste' in s.kws(g, p): return True
         return any(q.name == 'Crashing Drawbridge' and not q.sick for q in g.bf)     # {T}: creatures you control gain haste
+    def on_carrier(s, g, p):
+        """Equipment on p (pod.shielded reads it): Lightning Greaves is always on Arcum (equip {0}); Swiftfoot Boots once equipped ({1}); Nettlecyst on its carrier."""
+        out = []
+        if p.name == g.cmd: out += [e for e in g.bf if e.name == 'Lightning Greaves']
+        if getattr(g, 'boots_att', None) is p: out += [e for e in g.bf if e.name == 'Swiftfoot Boots']
+        if getattr(g, 'cyst', None) is p: out += [e for e in g.bf if e.name == 'Nettlecyst']
+        return out
+    def equip_boots(s, g):
+        """Swiftfoot Boots: equip {1} (sorcery speed, our main phase) onto Arcum when he is out and not wearing them."""
+        a = next((p for p in g.bf if p.name == ARCUM), None)
+        if a and g.on('Swiftfoot Boots') and getattr(g, 'boots_att', None) is not a and g.can_pay('{1}'): g.pay('{1}'); g.boots_att = a; g.stats['boots_equip'] += 1
     def mana_of(s, g, p):
         """Dynamic mana: Command Chair X = Arcum's mana value (4) while he is out; Metalworker reveals artifacts in hand; copies of rocks."""
         n = s.nm(p)
@@ -421,7 +433,7 @@ class Arcum(Base):
         if not second: s.urza(g); s.saga(g); s.skerry(g); s.hall_arcum(g); s.seeker(g); s.colossus_back(g)
         s.engine(g)
         super().main(g, second)
-        s.urza(g); s.engine(g)
+        s.equip_boots(g); s.urza(g); s.engine(g)
         if second: s.sinks(g)
     def sinks(s, g):
         """Spare mana after combat: Repurposing Bay, Inventors' Fair, Hangarback counters, Sewer-veillance Cam draws."""

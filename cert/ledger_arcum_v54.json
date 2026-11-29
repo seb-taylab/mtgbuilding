@@ -3214,5 +3214,41 @@
     "AR-dork-sick"
    ]
   }
+ },
+ "Swiftfoot Boots": {
+  "oracle_hash": "f16ef31df4b03b62",
+  "clauses": [
+   {
+    "text": "Equipped creature has hexproof and haste.",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws / on_carrier, pod.shielded: equipped Arcum has hexproof and haste - the pod's spot removal fails, he activates at once",
+    "fixtures": [
+     "AR-boots",
+     "AR-boots-unequipped"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {1}",
+    "status": "HANDLED",
+    "where": "sim_arcum.equip_boots: equip {1} onto Arcum in our main phase when he is out",
+    "fixtures": [
+     "AR-boots"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "haste"
+   ],
+   "pilot": "base.priority; equip_boots each main phase",
+   "fixtures": [
+    "AR-boots"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

@@ -424,3 +424,14 @@ def _():   # Memnite 1/1, Phyrexian Walker 0/3 (no attack: 0 power), Ornithopter
     g = AG(T=7); [perm(g, x) for x in ('Memnite', 'Phyrexian Walker', 'Ornithopter', 'Tomb Trawler', 'Barkform Harvester')]
     k = {p.name: MO().kws(g, p) for p in g.bf}; dmg = swing(g)
     return dmg == 1 + 2 and 'flying' in k['Ornithopter'] and 'reach' in k['Barkform Harvester'] and all(MO().art_cre(g, p) for p in g.bf)
+
+# ================================================================== round 9 (29 Nov): Swiftfoot Boots (owned) for the gate
+@fx('AR-boots')
+def _():   # Swiftfoot Boots: equip {1} onto Arcum (our main phase); then hexproof and haste - the pod's spot removal fails, he activates at once
+    g = AP(); a = arcum(g, sick=True); perm(g, 'Swiftfoot Boots'); ok0 = not MO().hasty(g, a); isl(g, 1); MO().equip_boots(g)
+    ok = MO().hasty(g, a) and 'hexproof' in MO().kws(g, a) and g.avail() == 0
+    r = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return ok0 and ok and r and on(g, 'Arcum Dagsson') is not None
+@fx('AR-boots-unequipped')
+def _():   # no mana for the equip: Boots on the battlefield but not on Arcum - no protection
+    g = AP(); a = arcum(g); perm(g, 'Swiftfoot Boots'); MO().equip_boots(g)
+    r = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return r and on(g, 'Arcum Dagsson') is None

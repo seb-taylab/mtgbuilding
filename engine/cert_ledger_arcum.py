@@ -171,6 +171,10 @@ C('Thopter Spy Network', [H('sim_arcum.upkeep: with an artifact - a 1/1 flying T
 C('Thought Monitor', [H('sim_arcum.cost: affinity for artifacts', ['AR-affinity']), H('sim_arcum.kws: flying', ['AR-thought-monitor']), H('sim_arcum.etb: draw two', ['AR-thought-monitor'])], ['card draw', 'flier'], 'base.priority', ['AR-thought-monitor'], inherent=CB(['AR-thought-monitor']))
 C('Whirler Rogue', [H('sim_arcum.etb: two 1/1 flying Thopter artifact tokens', ['AR-whirler']), H("sim_arcum.combat: tap two idle artifacts - our biggest ground attacker can't be blocked", ['AR-whirler'])], ['fodder', 'evasion'], 'base.priority', ['AR-whirler'], inherent=CB(['AR-whirler']))
 
+# ================================================================== round 9 (29 Nov): Swiftfoot Boots (owned; candidate for the gate)
+C('Swiftfoot Boots', [H("sim_arcum.kws / on_carrier, pod.shielded: equipped Arcum has hexproof and haste - the pod's spot removal fails, he activates at once", ['AR-boots', 'AR-boots-unequipped']),
+   H('sim_arcum.equip_boots: equip {1} onto Arcum in our main phase when he is out', ['AR-boots'])], ['protection', 'haste'], 'base.priority; equip_boots each main phase', ['AR-boots'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))
