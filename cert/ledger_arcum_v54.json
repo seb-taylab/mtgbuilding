@@ -651,5 +651,746 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sol Ring": {
+  "oracle_hash": "1d1ab505d0ad7444",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}{C}",
+    "fixtures": [
+     "AR-rocks"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Thran Dynamo": {
+  "oracle_hash": "48eaf126999780d7",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}{C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}{C}{C}",
+    "fixtures": [
+     "AR-rocks"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Arcane Signet": {
+  "oracle_hash": "7a07ff931e816b6d",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color in your commander's color identity.",
+    "status": "HANDLED",
+    "where": "core.producer: one mana of the commander's identity ({U})",
+    "fixtures": [
+     "AR-rocks"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mind Stone": {
+  "oracle_hash": "7740b0ecab401b3b",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-rocks"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}, Sacrifice this artifact: Draw a card.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: {1},{T}, sacrifice: draw - once six lands are out",
+    "fixtures": [
+     "AR-mindstone-draw"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count",
+    "card draw"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-rocks",
+    "AR-mindstone-draw"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Basalt Monolith": {
+  "oracle_hash": "e887deec6ad5eb2f",
+  "clauses": [
+   {
+    "text": "This artifact doesn't untap during your untap step.",
+    "status": "HANDLED",
+    "where": "core.pay: stays tapped once used ('spent'); untapped only by Dross Scorpion / Corridor Monitor",
+    "fixtures": [
+     "AR-basalt"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}{C}{C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}{C}{C}",
+    "fixtures": [
+     "AR-basalt"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{3}: Untap this artifact.",
+    "status": "INAPPLICABLE",
+    "note": "{3}: untap - never paid (three in, three out: no gain alone) - reopen if a mana sink needs the untap"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-basalt"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Command Chair": {
+  "oracle_hash": "0bde23a5ea49f923",
+  "clauses": [
+   {
+    "text": "This artifact enters tapped.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb: enters tapped",
+    "fixtures": [
+     "AR-chair"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add three mana of any one color.",
+    "status": "HANDLED",
+    "where": "core.producer: three mana of one colour (several pips from one source)",
+    "fixtures": [
+     "AR-chair"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add X mana of any one color, where X is the greatest mana value among commanders you control.",
+    "status": "HANDLED",
+    "where": "sim_arcum.mana_of: X = Arcum's mana value (4) while he is ours",
+    "fixtures": [
+     "AR-chair"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-chair"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Everflowing Chalice": {
+  "oracle_hash": "4597f85e77084b39",
+  "clauses": [
+   {
+    "text": "Multikicker {2}",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost: multikicker {2} - once with 2-3 spare mana, twice with 4+",
+    "fixtures": [
+     "AR-chalice"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This artifact enters with a charge counter on it for each time it was kicked.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb: that many charge counters",
+    "fixtures": [
+     "AR-chalice"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C} for each charge counter on this artifact.",
+    "status": "HANDLED",
+    "where": "sim_arcum.mana_of: {C} per charge counter (none: no mana)",
+    "fixtures": [
+     "AR-chalice"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "sim_arcum.priority 70 with 2+ mana; never fetched into play with no counters (Saga skips it)",
+   "fixtures": [
+    "AR-chalice"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mox Opal": {
+  "oracle_hash": "d1c28e346ae5c84c",
+  "clauses": [
+   {
+    "text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.",
+    "status": "HANDLED",
+    "where": "core.sources: metalcraft - any colour only with three or more artifacts",
+    "fixtures": [
+     "AR-opal"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-opal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lotus Petal": {
+  "oracle_hash": "aaf522dacc76dfb6",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.pay: {T}, sacrifice: one mana of any colour, once",
+    "fixtures": [
+     "AR-petal"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-petal"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Machine God's Effigy": {
+  "oracle_hash": "90230dee5f892629",
+  "clauses": [
+   {
+    "text": "You may have this artifact enter as a copy of any creature on the battlefield, except it's an artifact and it has \"{T}: Add {U}.\"",
+    "status": "HANDLED",
+    "where": "sim_arcum.on_enter: a copy of our best non-legendary creature (Battlesphere, Thought Monitor, ...), an artifact; its ETB fires",
+    "fixtures": [
+     "AR-effigy"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "sim_arcum.mana_of: {T}: {U}",
+    "fixtures": [
+     "AR-effigy"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count",
+    "copy"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-effigy"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Manakin": {
+  "oracle_hash": "4eee2403d2b7ac6b",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C} once not summoning sick",
+    "fixtures": [
+     "AR-rocks",
+     "AR-dork-sick"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count",
+    "fodder"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value); sacrificed to Arcum once mana is plentiful",
+   "fixtures": [
+    "AR-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-rocks",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Silver Myr": {
+  "oracle_hash": "3f560ea3b13c25d8",
+  "clauses": [
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.sources: {U} once not summoning sick",
+    "fixtures": [
+     "AR-rocks",
+     "AR-dork-sick"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count",
+    "fodder"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-rocks",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Ornithopter of Paradise": {
+  "oracle_hash": "eae25fb7f7a9ec26",
+  "clauses": [
+   {
+    "text": "Flying",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws / base.evasive: flying",
+    "fixtures": [
+     "AR-rocks"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.sources: any colour ({U}) once not summoning sick",
+    "fixtures": [
+     "AR-rocks",
+     "AR-dork-sick"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count",
+    "fodder"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-rocks"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-rocks",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Myr Convert": {
+  "oracle_hash": "2d73527fc451d102",
+  "clauses": [
+   {
+    "text": "Toxic 1",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat: toxic 1 - a poison counter when it connects, besides its damage",
+    "fixtures": [
+     "AR-convert"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}, Pay 2 life: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.sources / pain: {T}, pay 2 life: any colour",
+    "fixtures": [
+     "AR-convert"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count",
+    "fodder"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-convert"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-convert",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Metalworker": {
+  "oracle_hash": "ad05144ab0da2e55",
+  "clauses": [
+   {
+    "text": "{T}: Reveal any number of artifact cards in your hand. Add {C}{C} for each card revealed this way.",
+    "status": "HANDLED",
+    "where": "sim_arcum.mana_of: {C}{C} per artifact card in hand",
+    "fixtures": [
+     "AR-metalworker"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "ramp",
+    "artifact count",
+    "fodder"
+   ],
+   "pilot": "base.priority: ramp first (90 - mana value)",
+   "fixtures": [
+    "AR-metalworker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-metalworker",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Counterspell": {
+  "oracle_hash": "935fa80b9a948cae",
+  "clauses": [
+   {
+    "text": "Counter target spell.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal spell aimed at our board; pod.counter_threat: or an opponent's commander / key spell as it is cast",
+    "fixtures": [
+     "AR-ctr-counterspell",
+     "AR-ctr-threat",
+     "LF-ctr-threat-cmd"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells",
+   "fixtures": [
+    "AR-ctr-counterspell"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Force of Will": {
+  "oracle_hash": "11cbc41405dee86b",
+  "clauses": [
+   {
+    "text": "You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.",
+    "status": "HANDLED",
+    "where": "pod.respond: free by paying 1 life and exiling a blue card that is not a key piece; else its 5 mana",
+    "fixtures": [
+     "AR-ctr-fow"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Counter target spell.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal spell aimed at our board; pod.counter_threat: or an opponent's commander / key spell as it is cast",
+    "fixtures": [
+     "AR-ctr-fow",
+     "AR-ctr-threat"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells",
+   "fixtures": [
+    "AR-ctr-fow"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Force of Negation": {
+  "oracle_hash": "66aeee033ffcc40d",
+  "clauses": [
+   {
+    "text": "If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.",
+    "status": "HANDLED",
+    "where": "pod.respond: free only on an opponent's turn (exile a blue card); else 3 mana",
+    "fixtures": [
+     "AR-ctr-fon",
+     "LF-ctr-fon"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal spell aimed at our board; pod.counter_threat: or an opponent's commander / key spell as it is cast - noncreature spells; the countered spell is exiled",
+    "fixtures": [
+     "AR-ctr-fon"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells",
+   "fixtures": [
+    "AR-ctr-fon"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "An Offer You Can't Refuse": {
+  "oracle_hash": "245d7a3e8611a4ab",
+  "clauses": [
+   {
+    "text": "Counter target noncreature spell. Its controller creates two Treasure tokens.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal spell aimed at our board; pod.counter_threat: or an opponent's commander / key spell as it is cast - noncreature spells; its controller gets two Treasures",
+    "fixtures": [
+     "AR-ctr-swan-offer",
+     "LF-ctr-offer"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells",
+   "fixtures": [
+    "AR-ctr-swan-offer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Swan Song": {
+  "oracle_hash": "91188d78c024199e",
+  "clauses": [
+   {
+    "text": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal spell aimed at our board; pod.counter_threat: or an opponent's commander / key spell as it is cast - enchantment / instant / sorcery; its controller gets a 2/2 flying Bird",
+    "fixtures": [
+     "AR-ctr-swan-offer",
+     "LF-ctr-swan"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells",
+   "fixtures": [
+    "AR-ctr-swan-offer"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Flusterstorm": {
+  "oracle_hash": "db0d01d0ff691e4e",
+  "clauses": [
+   {
+    "text": "Counter target instant or sorcery spell unless its controller pays {1}.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters an instant or sorcery aimed at us unless its controller pays {1} - cast only when they cannot",
+    "fixtures": [
+     "AR-ctr-fluster"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Storm",
+    "status": "INAPPLICABLE",
+    "note": "storm: the copies are not made - each would be another {1} tax on the same spell; the pilot casts it only when the caster is tapped out, so one copy already counters (understates it against a caster with spare mana) - reopen if the pod pays taxes per copy"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells",
+   "fixtures": [
+    "AR-ctr-fluster"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mystic Remora": {
+  "oracle_hash": "c7d708ce8439f0c0",
+  "clauses": [
+   {
+    "text": "Cumulative upkeep {1}",
+    "status": "HANDLED",
+    "where": "sim_arcum.upkeep: cumulative upkeep {1} - paid for three turns ({1}, {2}, {3}), then sacrificed",
+    "fixtures": [
+     "AR-remora"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}.",
+    "status": "HANDLED",
+    "where": "sim_arcum.opp_end: an opponent cast a noncreature spell on their turn - we draw unless they have {4} to spare (then they pay)",
+    "fixtures": [
+     "AR-remora"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "card draw"
+   ],
+   "pilot": "base.priority: cast early",
+   "fixtures": [
+    "AR-remora"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

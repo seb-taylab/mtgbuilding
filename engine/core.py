@@ -301,16 +301,17 @@ class Game:
     def pay(s, cost, extra_generic=0, dry=False):
         need = pips(cost); gen = need.pop('G#', 0) + extra_generic + need.pop('C', 0)
         src = sorted(s.sources(), key=lambda x: (len(x[1]), s.pain(x[0], True) > 0, 'treasure' in x[0].tags))
-        used = []; coloured = set()
+        used = []; coloured = set(); left = {id(x[0]): x[2] for x in src}
         for col, k in need.items():
             for _ in range(k):
-                hit = next((x for x in src if col in x[1] and x not in used), None)
+                hit = next((x for x in used if col in x[1] and left[id(x[0])] > 0), None) or next((x for x in src if col in x[1] and x not in used), None)   # a multi-mana source pays several pips of its colour (Command Chair {U}{U}{U}; 29 Nov: one pip per source)
                 if not hit: return False
-                used.append(hit)
+                if hit not in used: used.append(hit)
+                left[id(hit[0])] -= 1
                 if col != 'C': coloured.add(id(hit[0]))
         rest = [x for x in src if x not in used]
         rest.sort(key=lambda x: ('treasure' in x[0].tags, s.pain(x[0], False) > 0, -x[2]))
-        g = gen - sum(x[2] - 1 for x in used)   # multi-mana producers used for a pip pay extra generic
+        g = gen - sum(left[id(x[0])] for x in used)   # multi-mana producers used for a pip pay extra generic with the rest
         for x in rest:
             if g <= 0: break
             used.append(x); g -= x[2]

@@ -20,7 +20,7 @@ BIG_FODDER = ['Construct', 'Metalwork Colossus', "Liberator, Urza's Battlethopte
 NEVER = {ARCUM, MARVIN, 'Blightsteel Colossus', 'Myr Battlesphere', 'Crystalline Entity'}
 MANA_DORK = {'Myr Convert', 'Manakin', 'Silver Myr', 'Ornithopter of Paradise', 'Metalworker'}
 PAYOFF = {SYNTH, MEM, 'Portal to Phyrexia', "God-Pharaoh's Statue"}
-SAGA_PICK = ['Sol Ring', 'Mox Opal', 'Lotus Petal', 'Memnite', 'Ornithopter', 'Phyrexian Walker', 'Shield Sphere', 'Everflowing Chalice']
+SAGA_PICK = ['Sol Ring', 'Mox Opal', 'Lotus Petal', 'Memnite', 'Ornithopter', 'Phyrexian Walker', 'Shield Sphere']   # not Everflowing Chalice: put onto the battlefield it has no counters
 MANLAND = {'Inkmoth Nexus': (1, 1, ('flying', 'infect')), 'Blinkmoth Nexus': (1, 1, ('flying',)), "Mishra's Factory": (2, 2, ())}
 INFECT = {'Blightsteel Colossus', 'Inkmoth Nexus'}
 COPY_CRE = ['Blightsteel Colossus', 'Myr Battlesphere', 'Thought Monitor', SYNTH, 'Crystalline Entity', 'Panther Robot', 'Metalwork Colossus', 'Thran Dynamo']
@@ -79,7 +79,7 @@ class Arcum(Base):
         n = s.nm(p)
         if n == 'Command Chair': return ({'U'}, 4 if g.on(ARCUM) else 3)
         if n == 'Metalworker':
-            k = min(3, sum(1 for c in g.hand if 'Artifact' in card(c)['type']))
+            k = sum(1 for c in g.hand if 'Artifact' in card(c)['type'])
             return ({'C'}, 2 * k) if k else None
         if n == "Machine God's Effigy" or 'effigy' in p.tags: return ({'U'}, 1)
         if 'urzaU' in p.tags: return ({'U'}, 1)                      # Urza: tap an untapped artifact you control: add {U}
@@ -124,7 +124,6 @@ class Arcum(Base):
         if c == 'Blightsteel Colossus': return 99
         if c in (MEM, "God-Pharaoh's Statue", 'Portal to Phyrexia') and g.T < 4: return None
         if c in (SYNTH, MARVIN): return 88
-        if c == 'Lotus Petal': return None if g.T > 1 or g.avail() >= 2 else 92
         return super().priority(g, c)
     def resolve(s, g, c):
         if 'Artifact' in card(c)['type'] or (s.myco(g) and 'Instant' not in card(c)['type'] and 'Sorcery' not in card(c)['type']):
@@ -408,6 +407,11 @@ class Arcum(Base):
             else: fair.tapped = False
         for p in [p for p in g.bf if p.name == 'Hangarback Walker' and not p.tapped and not p.sick]:
             if g.avail() - g.reserve() >= 1 and g.can_pay('{1}'): g.pay('{1}'); p.tapped = True; p.ctr += g.ctrx()
+        ms = next((p for p in g.bf if p.name == 'Mind Stone' and not p.tapped), None)       # {1},{T}, sacrifice: draw - once the mana is no longer needed
+        if ms and g.n_lands() >= 6:
+            ms.tapped = True
+            if g.avail() - g.reserve() >= 1 and g.can_pay('{1}'): g.pay('{1}'); g.sacrifice(ms); g.draw(1); g.stats['mindstone_draw'] += 1
+            else: ms.tapped = False
         cam = next((p for p in g.bf if p.name == 'Sewer-veillance Cam'), None)
         if cam and g.avail() - g.reserve() >= 4 and g.can_pay('{3}{U}'): g.pay('{3}{U}'); g.sacrifice(cam); g.draw(2); g.stats['cam_draw'] += 1
     def end_step(s, g):
@@ -425,6 +429,8 @@ class Arcum(Base):
         if not (g.pod and g.pod.v2): return
         for p in [p for p in g.bf if p.name == 'Mystic Remora']:          # an opponent's noncreature spell: we draw unless they pay {4}
             n = g.pod.noncre_n[k] if hasattr(g.pod, 'noncre_n') else 0
+            o = g.pod.opp[k] if g.pod.opp else None
+            if n and o is not None and o.mana() - o.spent >= 4: g.stats['remora_paid'] += 1; continue      # they pay {4} when they can spare it
             if n: g.draw(1); g.stats['remora_draw'] += 1
         if k == 2 and g.on('Faerie Mastermind') and g.pod.opp and not g.pod.opp[2].dead and g.pod.opp[2].cmd_on: g.draw(1); g.stats['mastermind_draw'] += 1   # Y'shtola draws her second card each turn
     # ---------------------------------------------------------------- combat
@@ -485,7 +491,8 @@ class Arcum(Base):
                 if s.infect(g, p): inf += max(0, power(p) - 2)
                 else: dmg += max(0, power(p) - 2)
         if bonus: dmg += bonus * len(sphere)                               # Battlesphere: X damage to the player it attacks
-        g.damage(dmg); s.poison(g, inf)
+        tox = sum(1 for p in hit if not p.token and re.search(r'(^|\n)Toxic 1', g.text(p.name)) and not s.infect(g, p))   # Myr Convert: toxic 1 - a poison counter as well as its damage
+        g.damage(dmg); s.poison(g, inf + tox)
         if any(s.art_cre(g, p) for p in hit):
             for _ in range(sum(1 for p in g.bf if p.name == 'Thopter Spy Network')): g.draw(1); g.stats['spy_draw'] += 1
         for p in atk:

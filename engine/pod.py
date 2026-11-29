@@ -188,6 +188,10 @@ class Pod:
                     if theirs or not re.search(r"If it's not your turn", t):
                         alt = next((h for h in g.hand if h != c and not g.is_land(h) and col in card(h)['ci'] and h not in getattr(g.mod, 'KEY', [])), None)
             if not (free or alt or g.pool_left >= u['mv'] or g.can_pay(u['cost'])): continue
+            mu = re.search(r'unless its controller pays \{(\d+)\}', t)               # Flusterstorm: a tax counter - only when the caster cannot pay it (29 Nov: was a hard counter)
+            if mu and s.opp and getattr(s, '_caster', None) is not None:
+                o = s.opp[s._caster]
+                if o.mana() - o.spent >= int(mu.group(1)): continue
             if hasattr(g, 'pact_ok') and not g.pact_ok(c): continue      # a Pact only when next upkeep's {3}{U}{U} can be paid
             single = bool(re.search(r'(^|\. )Target (artifact or creature|creature|permanent|artifact)\b|target (creature|permanent|artifact)[^.]*you control', t)) and not (ctr or ret)
             mn = re.search(r'[Uu]p to (two|three|four|five) target permanents you control', t)
@@ -214,6 +218,7 @@ class Pod:
                 col = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}[m.group(1).lower()]
                 x = next((h for h in g.hand if not g.is_land(h) and col in card(h)['ci'] and h not in getattr(g.mod, 'KEY', [])), None)
                 if x: g.hand.remove(x); g.stats['pitched'] += 1
+                if re.search(r'pay 1 life and exile', t, re.I): g.lose_life(1, 'pitch')     # Force of Will: 1 life too (29 Nov: was free)
         if hasattr(g, 'charge_pact'): g.charge_pact(c)                   # Pact of Negation: {3}{U}{U} next upkeep or we lose (28 Nov: was never charged)
         cst = s.opp[s._caster] if (s.opp and getattr(s, '_caster', None) is not None) else None
         if cst is not None and re.search(r'Its controller creates two Treasure tokens', t): cst.treasure = getattr(cst, 'treasure', 0) + 2; g.stats['gift_treasure'] += 2   # An Offer You Can't Refuse

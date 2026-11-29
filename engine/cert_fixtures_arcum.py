@@ -116,3 +116,89 @@ def _():   # I: {T}: {C}. II (next turn): {2},{T}: a Construct. III: an artifact
     g.T = 3; isl(g, 2); g.untap_step(); MO().saga(g); b = sum(1 for p in g.bf if 'construct' in p.tags) == 1
     g.T = 4; g.untap_step(); MO().saga(g)
     return a and b and on(g, 'Sol Ring') is not None and not on(g, "Urza's Saga")
+# ================================================================== round 5 (29 Nov): mana rocks, mana creatures, counters
+@fx('AR-rocks')
+def _():   # Sol Ring {C}{C}; Thran Dynamo {C}{C}{C}; Mind Stone {C}; Arcane Signet {U}; Manakin {C}; Silver Myr / Ornithopter of Paradise {U}
+    ok = True
+    for n, k, u in (('Sol Ring', 2, False), ('Thran Dynamo', 3, False), ('Mind Stone', 1, False), ('Arcane Signet', 1, True), ('Manakin', 1, False),
+                    ('Silver Myr', 1, True), ('Ornithopter of Paradise', 1, True)):
+        g = AG(); perm(g, n); ok &= g.avail() == k and g.can_pay('{U}') == u
+    return ok
+@fx('AR-dork-sick')
+def _():   # a mana creature taps only once it has been under our control since the turn began
+    g = AG(); perm(g, 'Silver Myr', sick=True); return g.avail() == 0
+@fx('AR-basalt')
+def _():   # Basalt Monolith: {C}{C}{C}, then it stays tapped (it doesn't untap in our untap step)
+    g = AG(); p = perm(g, 'Basalt Monolith'); a = g.avail() == 3; g.pay('{3}'); g.untap_step(); return a and g.avail() == 0 and 'spent' in p.tags
+@fx('AR-chair')
+def _():   # Command Chair enters tapped; {T}: three mana of one colour - four (Arcum's mana value) while Arcum is ours
+    g = AG(); p = g.enter('Command Chair'); a = p.tapped; p.tapped = False; b = g.avail() == 3 and g.can_pay('{U}{U}{U}')
+    perm(g, 'Arcum Dagsson'); return a and b and g.avail() == 4
+@fx('AR-chalice')
+def _():   # Everflowing Chalice: multikicker {2} - kicked once with 2-3 mana, twice with 4+; taps for {C} per charge counter; none: no mana
+    g = AG(); isl(g, 2); c, x = MO().cost(g, 'Everflowing Chalice'); a = x == 2
+    g2 = AG(); isl(g2, 5); c2, x2 = MO().cost(g2, 'Everflowing Chalice'); g2.pay(c2, x2); p = g2.enter('Everflowing Chalice'); p.sick = False
+    g3 = AG(); q = g3.enter('Everflowing Chalice'); return a and x2 == 4 and p.ctr == 2 and g2.avail() == 1 + 2 and g3.avail() == 0
+@fx('AR-opal')
+def _():   # Mox Opal: metalcraft - any colour only with three or more artifacts
+    g = AG(); perm(g, 'Mox Opal'); a = g.avail() == 0; perm(g, 'Memnite'); perm(g, 'Ornithopter'); return a and g.avail() == 1
+@fx('AR-petal')
+def _():   # Lotus Petal: {T}, sacrifice: one mana of any colour - once
+    g = AG(); perm(g, 'Lotus Petal'); a = g.can_pay('{U}'); g.pay('{U}'); return a and not on(g, 'Lotus Petal')
+@fx('AR-convert')
+def _():   # Myr Convert: {T}, pay 2 life: any colour; toxic 1: a poison counter when it connects
+    g = AG(); perm(g, 'Myr Convert'); g.pay('{U}'); a = g.mylife == 38
+    g2 = AG(T=7); perm(g2, 'Myr Convert'); MO().combat(g2); return a and sum(g2.poison) == 1 and sum(g2.life) == 118     # a 2/1: 2 damage and a poison counter
+@fx('AR-metalworker')
+def _():   # Metalworker: {T}: reveal artifact cards in hand - {C}{C} each
+    g = AG(hand=['Sol Ring', 'Memnite', 'Island']); perm(g, 'Metalworker'); a = g.avail() == 4
+    g2 = AG(hand=['Island']); perm(g2, 'Metalworker'); return a and g2.avail() == 0
+@fx('AR-effigy')
+def _():   # Machine God's Effigy: enters as a copy of a creature (an artifact), and taps for {U}
+    g = AG(lib=['Island'] * 5); perm(g, 'Thought Monitor'); e = perm(g, "Machine God's Effigy")
+    return 'as:Thought Monitor' in e.tags and g.is_cre_perm(e) and len(g.hand) == 4 and MO().mana_of(g, e) == ({'U'}, 1)   # the copy's ETB draws two as well
+@fx('AR-mindstone-draw')
+def _():   # Mind Stone: {1},{T}, sacrifice: draw a card - once six lands are out
+    g = AG(lib=['Memnite']); perm(g, 'Mind Stone'); isl(g, 6); MO().sinks(g); return 'Memnite' in g.hand and not on(g, 'Mind Stone')
+def AP(T=6):
+    import pod as PODM
+    g = AG(T=T); g.pod = PODM.Pod(g)
+    for o in g.pod.opp: o.hand = []; o.lib = []; o.bf.clear(); o.tok = 0; o.sick_tok = 0; o.cmd_on = False; o.tax = 0; o.lands = 0; o.spent = 0
+    return g
+def heldA(c, pool=5, their=True, extra=(), opp_mana=0):
+    g = AP(); g.hand = [c] + list(extra); g.pool_left = pool; g.pod.cur_k = 0 if their else -1; g.pod._caster = 1
+    [land(g, 'Island', tapped=i >= pool) for i in range(6)]; g.cmd_zone = False; g.enter('Arcum Dagsson', sick=False)
+    o = g.pod.opp[1]; o.lands = opp_mana; o.spent = 0; return g
+@fx('AR-ctr-counterspell')
+def _():   # Counterspell ({U}{U}): stops the removal aimed at Arcum; not with one mana open
+    g = heldA('Counterspell', pool=2); a = g.pod.respond('exile', 'W', 'target') == 'all' and 'Counterspell' in g.gy
+    g2 = heldA('Counterspell', pool=1); return a and g2.pod.respond('exile', 'W', 'target') is False
+@fx('AR-ctr-fow')
+def _():   # Force of Will: free by paying 1 life and exiling a blue card (not a key piece); else 5 mana
+    g = heldA('Force of Will', pool=0, extra=['Twiddle']); a = g.pod.respond('exile', 'W', 'target') == 'all' and 'Twiddle' not in g.hand and g.mylife == 39
+    g2 = heldA('Force of Will', pool=0, extra=['Simulacrum Synthesizer']); return a and g2.pod.respond('exile', 'W', 'target') is False
+@fx('AR-ctr-fon')
+def _():   # Force of Negation: noncreature spells; free (pitch a blue card) only on an opponent's turn
+    g = heldA('Force of Negation', pool=0, extra=['Twiddle']); a = g.pod.respond('destroy', 'B', 'wipe') == 'all'
+    g2 = heldA('Force of Negation', pool=0, their=False, extra=['Twiddle']); return a and g2.pod.respond('destroy', 'B', 'wipe') is False
+@fx('AR-ctr-swan-offer')
+def _():   # Swan Song (a Bird for them) / An Offer You Can't Refuse (two Treasures for them): counter the removal spell
+    g = heldA('Swan Song', pool=1); a = g.pod.respond('destroy', 'B', 'wipe') == 'all' and g.pod.opp[1].tok == 1
+    g2 = heldA("An Offer You Can't Refuse", pool=1); return a and g2.pod.respond('exile', 'W', 'target') == 'all' and g2.pod.opp[1].treasure == 2
+@fx('AR-ctr-fluster')
+def _():   # Flusterstorm: counter an instant or sorcery unless its controller pays {1} - cast only when the caster is tapped out
+    g = heldA('Flusterstorm', pool=1, opp_mana=0); a = g.pod.respond('exile', 'W', 'target') == 'all'
+    g2 = heldA('Flusterstorm', pool=1, opp_mana=3); return a and g2.pod.respond('exile', 'W', 'target') is False and 'Flusterstorm' in g2.hand
+@fx('AR-ctr-threat')
+def _():   # our counters also stop an opponent's key spell as it is cast (pod.counter_threat): Counterspell on Coat of Arms
+    g = heldA('Counterspell', pool=2); o = g.pod.opp[0]; o.hand = ['Coat of Arms']; o.lands = 9; o.cmd_on = True; o.develop()
+    return o.bf['Coat of Arms'] == 0 and 'Counterspell' in g.gy
+@fx('AR-remora')
+def _():   # Mystic Remora: cumulative upkeep {1} (paid 1, 2, 3 then let go); we draw when an opponent casts a noncreature spell
+    g = AP(); isl(g, 4); r = perm(g, 'Mystic Remora'); g.lib = ['Memnite'] * 5
+    for _ in range(3): g.untap_step(); MO().upkeep(g)
+    a = r in g.bf and r.ctr == 3; g.untap_step(); MO().upkeep(g); b = r not in g.bf
+    g2 = AP(); perm(g2, 'Mystic Remora'); g2.lib = ['Memnite']; g2.pod.noncre_n = [1, 0, 0]; MO().opp_end(g2, 0); c = len(g2.hand) == 1
+    g2.pod.noncre_n = [0, 0, 0]; MO().opp_end(g2, 1); d = len(g2.hand) == 1
+    g3 = AP(); perm(g3, 'Mystic Remora'); g3.lib = ['Memnite']; g3.pod.noncre_n = [1, 0, 0]; g3.pod.opp[0].lands = 6; MO().opp_end(g3, 0)   # 4 spare: they pay
+    return a and b and c and d and not g3.hand

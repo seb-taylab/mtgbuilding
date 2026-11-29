@@ -49,6 +49,40 @@ C("Mishra's Factory", [TAP_C, H('sim_arcum.combat (MANLAND): {1}: a 2/2 artifact
 C("Urza's Saga", [H('core.land_colours: chapter I - {T}: {C}', ['AR-saga']), H('sim_arcum.saga: chapter II from the next turn - {2},{T}: a 0/0 Construct (+1/+1 per artifact)', ['AR-saga']),
    H('sim_arcum.saga: chapter III - an artifact with mana cost {0}/{1} onto the battlefield (Sol Ring first while lands are short), the Saga sacrificed', ['AR-saga'])], LAND + ['Constructs', 'tutor'], PILOT, ['AR-saga'])
 
+# ================================================================== round 5 (29 Nov): mana rocks, mana creatures, counters, Remora
+RAMP = ['ramp', 'artifact count']; RP = 'base.priority: ramp first (90 - mana value)'
+BODY0 = lambda fx: {'note': 'artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder', 'fixtures': fx + ['AR-dork-sick']}
+C('Sol Ring', [H('core.sources: {C}{C}', ['AR-rocks'])], RAMP, RP, ['AR-rocks'])
+C('Thran Dynamo', [H('core.sources: {C}{C}{C}', ['AR-rocks'])], RAMP, RP, ['AR-rocks'])
+C('Arcane Signet', [H("core.producer: one mana of the commander's identity ({U})", ['AR-rocks'])], RAMP, RP, ['AR-rocks'])
+C('Mind Stone', [H('core.sources: {C}', ['AR-rocks']), H('sim_arcum.sinks: {1},{T}, sacrifice: draw - once six lands are out', ['AR-mindstone-draw'])], RAMP + ['card draw'], RP, ['AR-rocks', 'AR-mindstone-draw'])
+C('Basalt Monolith', [H("core.pay: stays tapped once used ('spent'); untapped only by Dross Scorpion / Corridor Monitor", ['AR-basalt']), H('core.sources: {C}{C}{C}', ['AR-basalt']),
+   IN('{3}: untap - never paid (three in, three out: no gain alone) - reopen if a mana sink needs the untap')], RAMP, RP, ['AR-basalt'])
+C('Command Chair', [H('sim_arcum.etb: enters tapped', ['AR-chair']), H('core.producer: three mana of one colour (several pips from one source)', ['AR-chair']),
+   H("sim_arcum.mana_of: X = Arcum's mana value (4) while he is ours", ['AR-chair'])], RAMP, RP, ['AR-chair'])
+C('Everflowing Chalice', [H('sim_arcum.cost: multikicker {2} - once with 2-3 spare mana, twice with 4+', ['AR-chalice']), H('sim_arcum.etb: that many charge counters', ['AR-chalice']),
+   H('sim_arcum.mana_of: {C} per charge counter (none: no mana)', ['AR-chalice'])], RAMP, 'sim_arcum.priority 70 with 2+ mana; never fetched into play with no counters (Saga skips it)', ['AR-chalice'])
+C('Mox Opal', [H('core.sources: metalcraft - any colour only with three or more artifacts', ['AR-opal'])], RAMP, RP, ['AR-opal'])
+C('Lotus Petal', [H('core.pay: {T}, sacrifice: one mana of any colour, once', ['AR-petal'])], RAMP, RP, ['AR-petal'])
+C("Machine God's Effigy", [H('sim_arcum.on_enter: a copy of our best non-legendary creature (Battlesphere, Thought Monitor, ...), an artifact; its ETB fires', ['AR-effigy']),
+   H('sim_arcum.mana_of: {T}: {U}', ['AR-effigy'])], RAMP + ['copy'], RP, ['AR-effigy'])
+C('Manakin', [H('core.sources: {C} once not summoning sick', ['AR-rocks', 'AR-dork-sick'])], RAMP + ['fodder'], RP + '; sacrificed to Arcum once mana is plentiful', ['AR-rocks'], inherent=BODY0(['AR-rocks']))
+C('Silver Myr', [H('core.sources: {U} once not summoning sick', ['AR-rocks', 'AR-dork-sick'])], RAMP + ['fodder'], RP, ['AR-rocks'], inherent=BODY0(['AR-rocks']))
+C('Ornithopter of Paradise', [H('sim_arcum.kws / base.evasive: flying', ['AR-rocks']), H('core.sources: any colour ({U}) once not summoning sick', ['AR-rocks', 'AR-dork-sick'])], RAMP + ['fodder'], RP, ['AR-rocks'], inherent=BODY0(['AR-rocks']))
+C('Myr Convert', [H('sim_arcum.combat: toxic 1 - a poison counter when it connects, besides its damage', ['AR-convert']), H('core.sources / pain: {T}, pay 2 life: any colour', ['AR-convert'])], RAMP + ['fodder'], RP, ['AR-convert'], inherent=BODY0(['AR-convert']))
+C('Metalworker', [H('sim_arcum.mana_of: {C}{C} per artifact card in hand', ['AR-metalworker'])], RAMP + ['fodder'], RP, ['AR-metalworker'], inherent=BODY0(['AR-metalworker']))
+HELD = ['protection', 'interaction']; HP = 'held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells'
+CNT = 'pod.respond: counters a removal spell aimed at our board; pod.counter_threat: or an opponent\'s commander / key spell as it is cast'
+C('Counterspell', [H(CNT, ['AR-ctr-counterspell', 'AR-ctr-threat', 'LF-ctr-threat-cmd'])], HELD, HP, ['AR-ctr-counterspell'])
+C('Force of Will', [H('pod.respond: free by paying 1 life and exiling a blue card that is not a key piece; else its 5 mana', ['AR-ctr-fow']), H(CNT, ['AR-ctr-fow', 'AR-ctr-threat'])], HELD, HP, ['AR-ctr-fow'])
+C('Force of Negation', [H("pod.respond: free only on an opponent's turn (exile a blue card); else 3 mana", ['AR-ctr-fon', 'LF-ctr-fon']), H(CNT + ' - noncreature spells; the countered spell is exiled', ['AR-ctr-fon'])], HELD, HP, ['AR-ctr-fon'])
+C("An Offer You Can't Refuse", [H(CNT + ' - noncreature spells; its controller gets two Treasures', ['AR-ctr-swan-offer', 'LF-ctr-offer'])], HELD, HP, ['AR-ctr-swan-offer'])
+C('Swan Song', [H(CNT + ' - enchantment / instant / sorcery; its controller gets a 2/2 flying Bird', ['AR-ctr-swan-offer', 'LF-ctr-swan'])], HELD, HP, ['AR-ctr-swan-offer'])
+C('Flusterstorm', [H('pod.respond: counters an instant or sorcery aimed at us unless its controller pays {1} - cast only when they cannot', ['AR-ctr-fluster']),
+   IN('storm: the copies are not made - each would be another {1} tax on the same spell; the pilot casts it only when the caster is tapped out, so one copy already counters (understates it against a caster with spare mana) - reopen if the pod pays taxes per copy')], HELD, HP, ['AR-ctr-fluster'])
+C('Mystic Remora', [H('sim_arcum.upkeep: cumulative upkeep {1} - paid for three turns ({1}, {2}, {3}), then sacrificed', ['AR-remora']),
+   H("sim_arcum.opp_end: an opponent cast a noncreature spell on their turn - we draw unless they have {4} to spare (then they pay)", ['AR-remora'])], ['card draw'], 'base.priority: cast early', ['AR-remora'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))
