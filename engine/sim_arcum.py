@@ -188,7 +188,7 @@ class Arcum(Base):
             if n in MANA_DORK and g.avail() < 6: return 50
             if n == 'Construct' and s.has(g, SYNTH) and mv(pick) >= 3: return 40      # it comes straight back (the fetched MV 3+ artifact makes a new one) and every Construct grows by one
             if n in FODDER: return FODDER.index(n)
-            if n in BIG_FODDER: return 100 + BIG_FODDER.index(n) if pick in PAYOFF or pick == 'Nettlecyst' else None
+            if n in BIG_FODDER: return 100 + BIG_FODDER.index(n) if pick in PAYOFF else None     # 29 Nov: not for Nettlecyst - a Construct traded for a 0/0 Germ
             return 60
         r = [(rank(p), i, p) for i, p in enumerate(cand)]
         r = [x for x in r if x[0] is not None]
@@ -199,8 +199,8 @@ class Arcum(Base):
         cre = sum(1 for p in g.bf if g.is_cre_perm(p))
         if not s.has(g, SYNTH): o.append(SYNTH)
         fod = sum(1 for p in g.bf if s.art_cre(g, p) and p.name not in NEVER)
-        if fod <= 1 and not g.on('Nettlecyst'): o.append('Nettlecyst')
         if g.avail() < 6: o += ['Thran Dynamo', 'Command Chair', 'Basalt Monolith', 'Sol Ring']
+        if fod <= 1 and not g.on('Nettlecyst'): o.append('Nettlecyst')                  # 29 Nov: after the mana (was ahead of Thran Dynamo)
         if cre >= 3 and not s.has(g, MEM): o.append(MEM)
         o += ['Portal to Phyrexia', "God-Pharaoh's Statue", 'Nexus of Becoming', MYCO, 'Sculpting Steel', "Machine God's Effigy", 'Thran Dynamo', 'Command Chair',
               MEM, 'Repurposing Bay', 'Invasion Submersible', 'Basalt Monolith', 'Nettlecyst', 'Sewer-veillance Cam', 'Lightning Greaves', 'Mind Stone',
