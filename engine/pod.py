@@ -49,10 +49,10 @@ CARDS = {
 }
 # She-Ra (the Krenko player's alternate deck, SHERA=1): her interaction - ASSUMED list (owner index 3, sits in seat 0)
 H = 3
-CARDS.update({'Counterspell#H': (H, 'counter', {'any': 1}, 2, 'i', 'U'), 'Swan Song#H': (H, 'counter', {}, 1, 'i', 'U'), "Dovin's Veto#H": (H, 'counter', {}, 2, 'i', 'WU'),
-              'Swords to Plowshares#H': (H, 'kill', {'how': 'exile'}, 1, 'i', 'W'), 'Path to Exile#H': (H, 'kill', {'how': 'exile'}, 1, 'i', 'W'),
-              'Vindicate#H': (H, 'kill', {'how': 'destroy', 'nonland': 1}, 3, 's', 'WB'), 'Beast Within#H': (H, 'kill', {'how': 'destroy', 'nonland': 1}, 3, 'i', 'G'),
-              'Capsize#H': (H, 'kill', {'how': 'bounce', 'nonland': 1}, 3, 'i', 'U')})
+CARDS.update({'Force of Will#H': (H, 'counter', {'any': 1}, 1, 'i', 'U'), 'Fierce Guardianship#H': (H, 'counter', {}, 1, 'i', 'U'), 'Swan Song#H': (H, 'counter', {}, 1, 'i', 'U'),
+              "An Offer You Can't Refuse#H": (H, 'counter', {}, 1, 'i', 'U'), 'Flusterstorm#H': (H, 'counter', {}, 1, 'i', 'U'), 'Pact of Negation#H': (H, 'counter', {'any': 1}, 1, 'i', 'U'),
+              'Mental Misstep#H': (H, 'counter', {}, 1, 'i', 'U'), 'Mindbreak Trap#H': (H, 'counter', {'any': 1}, 4, 'i', 'U'),
+              'Swords to Plowshares#H': (H, 'kill', {'how': 'exile'}, 1, 'i', 'W'), 'Abrupt Decay#H': (H, 'kill', {'how': 'destroy', 'nonland': 1, 'uncounterable': 1}, 2, 'i', 'BG')})
 def seat_of(v):
     import threats
     if v[0] == H: return 0 if threats.SHERA else None
@@ -113,7 +113,7 @@ class Pod:
         """A creature's power for the pod's choices (deck modules differ: Wakanda computes per permanent; others use the printed / token power)."""
         g = s.g; return g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)
     # ---------------------------------------------------------------- our hate pieces acting on the pod
-    FREE = ('Fierce Guardianship', 'Deflecting Swat', 'Deadly Rollick', 'Deadly Rollick#Y', 'Snuff Out', 'Flare of Malice', 'Force of Will', 'Force of Negation', 'Mental Misstep')
+    FREE = ('Fierce Guardianship', 'Deflecting Swat', 'Deadly Rollick', 'Deadly Rollick#Y', 'Snuff Out', 'Flare of Malice', 'Force of Will', 'Force of Negation', 'Mental Misstep', 'Force of Will#H', 'Fierce Guardianship#H', 'Pact of Negation#H', 'Mental Misstep#H')
     def tax(s, c):
         """Thalia, Guardian of Thraben: noncreature spells cost {1} more (all their answers are noncreature)."""
         import threats

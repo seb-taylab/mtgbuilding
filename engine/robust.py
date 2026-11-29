@@ -41,8 +41,8 @@ if os.environ.get('POD') == '1' and os.environ.get('POD2', '1') == '1':
          ('table always focuses us', {'MODE': 'arch'}), ('table ignores us', {'MODE': 'pod'}),
          ('our answers fire freely', {'ANSTHR': '2'}),
          ('pod hits us 2.5x harder (Forge pressure)', {'DMGUS': '2.5'}),
-         ('She-Ra in Krenko\'s seat (assumed list)', {'SHERA': '1', 'SHERAGUAR': '0'}),             # owner, 29 Nov: the Krenko player's alternate deck
-         ('She-Ra, turn-6 lock as the owner says', {'SHERA': '1', 'SHERAGUAR': '1'})]     # owner, 27 Nov: a change must also hold if Forge is right about the pressure
+         ('She-Ra in Krenko\'s seat (EDHREC combo sample)', {'SHERA': '1', 'SHERAGUAR': '0'}),             # owner, 29 Nov: the Krenko player's alternate deck
+         ('She-Ra with a line in her opening hand', {'SHERA': '1', 'SHERAGUAR': '1'})]     # owner, 27 Nov: a change must also hold if Forge is right about the pressure
 from concurrent.futures import ThreadPoolExecutor
 def one(item):
     name, env = item
