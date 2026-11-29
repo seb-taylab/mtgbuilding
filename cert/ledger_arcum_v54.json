@@ -1392,5 +1392,667 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Arcum Dagsson": {
+  "oracle_hash": "ba361b3752f19770",
+  "clauses": [
+   {
+    "text": "{T}: Target artifact creature's controller sacrifices it. That player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_arcum.engine / activators / fodder / fetch_order: {T} (not while summoning sick unless hasty): sacrifice our cheapest artifact creature, a noncreature artifact from the library onto the battlefield, shuffle. We only ever target our own artifact creatures (legal; the pod rarely has any)",
+    "fixtures": [
+     "AR-arcum-fetch",
+     "AR-arcum-sick",
+     "AR-arcum-noncreature-only",
+     "AR-fodder-order"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "commander",
+    "engine"
+   ],
+   "pilot": "base.main casts him first (CMD_EARLY); hall_arcum with Hall of the Bandit Lord",
+   "fixtures": [
+    "AR-arcum-fetch",
+    "AR-hall-haste"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power",
+   "fixtures": [
+    "AR-arcum-sick",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Marvin, Murderous Mimic": {
+  "oracle_hash": "ef76a6bd25351d49",
+  "clauses": [
+   {
+    "text": "Marvin has all activated abilities of creatures you control that don't have the same name as this creature.",
+    "status": "HANDLED",
+    "where": "sim_arcum.activators: has Arcum's activated ability while Arcum is ours - a second activation each turn (the copied mana / other abilities are never used: Marvin's tap goes to Arcum's ability, its best use)",
+    "fixtures": [
+     "AR-marvin",
+     "AR-scorpion",
+     "AR-voltaic"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine"
+   ],
+   "pilot": "sim_arcum.priority 88; never sacrificed",
+   "fixtures": [
+    "AR-marvin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power",
+   "fixtures": [
+    "AR-marvin",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Simulacrum Synthesizer": {
+  "oracle_hash": "9295ae27309f0122",
+  "clauses": [
+   {
+    "text": "When this artifact enters, scry 2.",
+    "status": "HANDLED",
+    "where": "core.scry: scry 2 on entry",
+    "fixtures": [
+     "AR-synth"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"",
+    "status": "HANDLED",
+    "where": "sim_arcum.artifact_entered: another artifact with mana value 3+ entering - a 0/0 Construct (+1/+1 per artifact we control)",
+    "fixtures": [
+     "AR-synth",
+     "AR-fodder-order"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "Constructs"
+   ],
+   "pilot": "sim_arcum.fetch_order: first fetch; priority 88",
+   "fixtures": [
+    "AR-synth",
+    "AR-arcum-fetch"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Urza, Lord High Artificer": {
+  "oracle_hash": "d56462ac2a6ce596",
+  "clauses": [
+   {
+    "text": "When Urza enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb: a 0/0 Construct (+1/+1 per artifact)",
+    "fixtures": [
+     "AR-urza"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Tap an untapped artifact you control: Add {U}.",
+    "status": "HANDLED",
+    "where": "sim_arcum.urza / mana_of: tap an untapped idle noncreature artifact: {U}",
+    "fixtures": [
+     "AR-urza"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: {5} with spare mana - shuffle, exile the top card, play it free (a land only with a land drop left; a counterspell is wasted)",
+    "fixtures": [
+     "AR-urza"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "mana",
+    "Constructs"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-urza"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power",
+   "fixtures": [
+    "AR-urza",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Twiddle": {
+  "oracle_hash": "1b77213331e36499",
+  "clauses": [
+   {
+    "text": "You may tap or untap target artifact, creature, or land.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_one: {U} - untap a tapped Arcum / Marvin for another activation",
+    "fixtures": [
+     "AR-untaps"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "untap"
+   ],
+   "pilot": "HOLD: kept for the engine; cast by untap_one when fodder and a fetch are waiting",
+   "fixtures": [
+    "AR-untaps"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mind Over Matter": {
+  "oracle_hash": "4035bf809d97ee07",
+  "clauses": [
+   {
+    "text": "Discard a card: You may tap or untap target artifact, creature, or land.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_one / discardable: discard a spare land (or the cheapest non-key card): untap Arcum / Marvin",
+    "fixtures": [
+     "AR-untaps"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "untap"
+   ],
+   "pilot": "sim_arcum.priority 46",
+   "fixtures": [
+    "AR-untaps"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tezzeret the Seeker": {
+  "oracle_hash": "232f95c849854fa7",
+  "clauses": [
+   {
+    "text": "+1: Untap up to two target artifacts.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_one / seeker: +1 - untap Marvin (with a spent Monolith); otherwise two spent mana artifacts",
+    "fixtures": [
+     "AR-seeker",
+     "AR-untaps"
+    ],
+    "note": ""
+   },
+   {
+    "text": "−X: Search your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_arcum.etb / seeker: -X - Simulacrum Synthesizer on entry (X=3); Akroma's Memorial at 7+",
+    "fixtures": [
+     "AR-seeker"
+    ],
+    "note": ""
+   },
+   {
+    "text": "−5: Artifacts you control become artifact creatures with base power and toughness 5/5 until end of turn.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat: -5 - our artifacts become 5/5 artifact creatures when that adds 10+ damage",
+    "fixtures": [
+     "AR-seeker"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "tutor",
+    "finisher"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-seeker"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Tezzeret, Cruel Captain": {
+  "oracle_hash": "4503b92aa6b135ab",
+  "clauses": [
+   {
+    "text": "Whenever an artifact you control enters, put a loyalty counter on Tezzeret.",
+    "status": "HANDLED",
+    "where": "sim_arcum.artifact_entered / on_token: a loyalty counter for each artifact that enters (starting loyalty 4)",
+    "fixtures": [
+     "AR-tcc"
+    ],
+    "note": ""
+   },
+   {
+    "text": "0: Untap target artifact or creature. If it's an artifact creature, put a +1/+1 counter on it.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_one: 0 - untap Arcum / Marvin; an artifact creature also gets a +1/+1 counter; once a turn",
+    "fixtures": [
+     "AR-untaps"
+    ],
+    "note": ""
+   },
+   {
+    "text": "−3: Search your library for an artifact card with mana value 1 or less, reveal it, put it into your hand, then shuffle.",
+    "status": "INAPPLICABLE",
+    "note": "-3: an artifact with mana value 1 or less to hand - never used (the 0 untap every turn and the -7 emblem are worth more) - reopen if the pilot plans loyalty"
+   },
+   {
+    "text": "−7: You get an emblem with \"At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature.\"",
+    "status": "HANDLED",
+    "where": "sim_arcum.upkeep / combat: -7 at 7 loyalty - the emblem: each combat three +1/+1 counters on our best Construct",
+    "fixtures": [
+     "AR-tcc"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-tcc",
+    "AR-untaps"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Corridor Monitor": {
+  "oracle_hash": "de0193fae19f3a16",
+  "clauses": [
+   {
+    "text": "When this creature enters, untap target artifact or creature you control.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_engine: entering untaps a tapped Arcum / Marvin (else a spent Monolith)",
+    "fixtures": [
+     "AR-monitor-cam"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-monitor-cam"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-monitor-cam",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Sewer-veillance Cam": {
+  "oracle_hash": "9e1709d331026c53",
+  "clauses": [
+   {
+    "text": "Flash",
+    "status": "INAPPLICABLE",
+    "note": "flash: it is fetched or cast in our main phase (legal; flash never needed) - reopen if instant-speed fetches are modelled"
+   },
+   {
+    "text": "When this artifact enters or leaves the battlefield, you may tap or untap target creature.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_engine / on_sac: entering or leaving untaps a tapped Arcum / Marvin",
+    "fixtures": [
+     "AR-monitor-cam"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{3}{U}, Sacrifice this artifact: Draw two cards.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: {3}{U}, sacrifice: draw two with spare mana",
+    "fixtures": [
+     "AR-monitor-cam"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "card draw"
+   ],
+   "pilot": "sim_arcum.fetch_order",
+   "fixtures": [
+    "AR-monitor-cam"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Dross Scorpion": {
+  "oracle_hash": "625bbfdae0e9376d",
+  "clauses": [
+   {
+    "text": "Whenever this creature or another artifact creature dies, you may untap target artifact.",
+    "status": "HANDLED",
+    "where": "sim_arcum.on_sac: an artifact creature of ours dies (sacrificed) - untap Marvin, else a spent Monolith",
+    "fixtures": [
+     "AR-scorpion"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine"
+   ],
+   "pilot": "base.priority; not fodder while Marvin is out",
+   "fixtures": [
+    "AR-scorpion"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-scorpion",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Voltaic Servant": {
+  "oracle_hash": "29d39306e3458bef",
+  "clauses": [
+   {
+    "text": "At the beginning of your end step, untap target artifact.",
+    "status": "HANDLED",
+    "where": "sim_arcum.end_step: untap a tapped Marvin - one more activation",
+    "fixtures": [
+     "AR-voltaic"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-voltaic"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "artifact creature body: summoning sick, attacks with its power, Arcum / Marvin fodder",
+   "fixtures": [
+    "AR-voltaic",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Whir of Invention": {
+  "oracle_hash": "987d38e6d046e084",
+  "clauses": [
+   {
+    "text": "Improvise",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost / improvisers: improvise - idle untapped noncreature artifacts pay generic",
+    "fixtures": [
+     "AR-whir"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Search your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_arcum.resolve: X = the chosen artifact's mana value; onto the battlefield (target fixed when cast)",
+    "fixtures": [
+     "AR-whir"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "sim_arcum.priority 85 when fetch_order has an affordable target",
+   "fixtures": [
+    "AR-whir"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Transmute Artifact": {
+  "oracle_hash": "d9d3f62ba36f1b17",
+  "clauses": [
+   {
+    "text": "Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_arcum.transmute_plan / resolve: sacrifice our least useful artifact, search the best affordable artifact (Blightsteel first), pay the mana value difference",
+    "fixtures": [
+     "AR-transmute"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "sim_arcum.priority 80 when a plan exists",
+   "fixtures": [
+    "AR-transmute"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Repurposing Bay": {
+  "oracle_hash": "52d852b5413f4b1d",
+  "clauses": [
+   {
+    "text": "{2}, {T}, Sacrifice another artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks (our 2nd main: sorcery speed): {2},{T}, sacrifice another artifact - one with mana value +1 onto the battlefield",
+    "fixtures": [
+     "AR-bay"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "sim_arcum.fetch_order",
+   "fixtures": [
+    "AR-bay"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Lightning Greaves": {
+  "oracle_hash": "3706fa26babb0893",
+  "clauses": [
+   {
+    "text": "Equipped creature has haste and shroud.",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws / hasty, pod.carried: haste and shroud on Arcum - he activates at once; the pod's spot removal fails",
+    "fixtures": [
+     "AR-greaves",
+     "AR-arcum-sick",
+     "POD-nocarrier-greaves"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Equip {0}",
+    "status": "HANDLED",
+    "where": "equip {0}: always on Arcum (moved to him for free whenever he is out)",
+    "fixtures": [
+     "AR-greaves"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "haste"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-greaves"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Trickbind": {
+  "oracle_hash": "3b7d6508cb77f8f0",
+  "clauses": [
+   {
+    "text": "Split second",
+    "status": "HANDLED",
+    "where": "pod.stifle: split second - nothing responds",
+    "fixtures": [
+     "AR-trickbind"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Counter target activated or triggered ability. If a permanent's ability is countered this way, activated abilities of that permanent can't be activated this turn.",
+    "status": "HANDLED",
+    "where": "pod.stifle / threats.Krenko.engines: counters Krenko's activation (4+ Goblins) with its 2 mana open; he can't activate again that turn",
+    "fixtures": [
+     "AR-trickbind"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.stifle on Krenko",
+   "fixtures": [
+    "AR-trickbind"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Sai, Master Thopterist": {
+  "oracle_hash": "0cb9d602b98cb188",
+  "clauses": [
+   {
+    "text": "Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.",
+    "status": "HANDLED",
+    "where": "sim_arcum.resolve: an artifact spell cast - a 1/1 flying Thopter (not for artifacts put onto the battlefield)",
+    "fixtures": [
+     "AR-sai"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}{U}, Sacrifice two artifacts: Draw a card.",
+    "status": "INAPPLICABLE",
+    "note": "{1}{U}, sacrifice two artifacts: draw - never used (artifacts are the engine and the Constructs' power) - reopen if a draw-for-fodder line is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "fodder"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "AR-sai"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power",
+   "fixtures": [
+    "AR-sai",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Encroaching Mycosynth": {
+  "oracle_hash": "17fc1aca2ab34551",
+  "clauses": [
+   {
+    "text": "Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield.",
+    "status": "HANDLED",
+    "where": "sim_arcum.is_art / fetchable: our nonland permanents are artifacts - every creature is fodder, Arcum fetches any noncreature permanent card",
+    "fixtures": [
+     "AR-mycosynth"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine"
+   ],
+   "pilot": "sim_arcum.fetch_order",
+   "fixtures": [
+    "AR-mycosynth"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

@@ -229,6 +229,15 @@ class Pod:
         if re.search(r'Return target spell to its owner', g.text(c)): g.draw(1)
         if re.search(r'(^|\n)Rebound', g.text(c)) and c in g.gy: g.gy.remove(c); g.rebound_q.append(c)
         g.stats['protected'] += 1; return res
+    def stifle(s, o, worth):
+        """Our held 'Counter target activated or triggered ability' (Trickbind) on an opponent's engine activation (Krenko). Its mana must be open;
+        split second - they cannot respond. Used only when the activation is worth it (worth). True if we stopped it."""
+        g = s.g
+        if not worth or s.teferi(): return False
+        for c in list(g.hand):
+            if 'Instant' in card(c)['type'] and re.search(r'(^|\n)Counter target activated or triggered ability', g.text(c)) and g.pool_left >= card(c)['mv']:
+                g.hand.remove(c); g.gy.append(c); g.pool_left -= int(card(c)['mv']); g.stats['stifled_' + 'KSY'[o.k]] += 1; return True
+        return False
     CTR_ANY = re.compile(r'(^|\n|\. )Counter target spell\.')
     def counter_threat(s, o, c):
         """29 Nov: our held counterspell on an opponent's key spell as they cast it (was: counters only protected our board).

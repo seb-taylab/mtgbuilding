@@ -83,6 +83,44 @@ C('Flusterstorm', [H('pod.respond: counters an instant or sorcery aimed at us un
 C('Mystic Remora', [H('sim_arcum.upkeep: cumulative upkeep {1} - paid for three turns ({1}, {2}, {3}), then sacrificed', ['AR-remora']),
    H("sim_arcum.opp_end: an opponent cast a noncreature spell on their turn - we draw unless they have {4} to spare (then they pay)", ['AR-remora'])], ['card draw'], 'base.priority: cast early', ['AR-remora'])
 
+# ================================================================== round 6 (29 Nov): the engine
+ENG = ['engine']; EP = 'sim_arcum.engine: runs at each main phase and after every spell - sacrifice the cheapest artifact creature, fetch the next artifact (fetch_order)'
+BODYS = lambda fx: {'note': 'creature body: summoning sick, attacks with its power', 'fixtures': fx + ['AR-dork-sick']}
+C('Arcum Dagsson', [H("sim_arcum.engine / activators / fodder / fetch_order: {T} (not while summoning sick unless hasty): sacrifice our cheapest artifact creature, a noncreature artifact from the library onto the battlefield, shuffle. "
+   "We only ever target our own artifact creatures (legal; the pod rarely has any)", ['AR-arcum-fetch', 'AR-arcum-sick', 'AR-arcum-noncreature-only', 'AR-fodder-order'])],
+  ['commander', 'engine'], 'base.main casts him first (CMD_EARLY); hall_arcum with Hall of the Bandit Lord', ['AR-arcum-fetch', 'AR-hall-haste'], inherent=BODYS(['AR-arcum-sick']))
+C('Marvin, Murderous Mimic', [H("sim_arcum.activators: has Arcum's activated ability while Arcum is ours - a second activation each turn (the copied mana / other abilities are never used: Marvin's tap goes to Arcum's ability, its best use)", ['AR-marvin', 'AR-scorpion', 'AR-voltaic'])],
+  ENG, 'sim_arcum.priority 88; never sacrificed', ['AR-marvin'], inherent=BODYS(['AR-marvin']))
+C('Simulacrum Synthesizer', [H('core.scry: scry 2 on entry', ['AR-synth']), H('sim_arcum.artifact_entered: another artifact with mana value 3+ entering - a 0/0 Construct (+1/+1 per artifact we control)', ['AR-synth', 'AR-fodder-order'])],
+  ENG + ['Constructs'], 'sim_arcum.fetch_order: first fetch; priority 88', ['AR-synth', 'AR-arcum-fetch'])
+C('Urza, Lord High Artificer', [H('sim_arcum.etb: a 0/0 Construct (+1/+1 per artifact)', ['AR-urza']), H('sim_arcum.urza / mana_of: tap an untapped idle noncreature artifact: {U}', ['AR-urza']),
+   H('sim_arcum.sinks: {5} with spare mana - shuffle, exile the top card, play it free (a land only with a land drop left; a counterspell is wasted)', ['AR-urza'])], ENG + ['mana', 'Constructs'], 'base.priority', ['AR-urza'], inherent=BODYS(['AR-urza']))
+C('Twiddle', [H('sim_arcum.untap_one: {U} - untap a tapped Arcum / Marvin for another activation', ['AR-untaps'])], ['untap'], 'HOLD: kept for the engine; cast by untap_one when fodder and a fetch are waiting', ['AR-untaps'])
+C('Mind Over Matter', [H('sim_arcum.untap_one / discardable: discard a spare land (or the cheapest non-key card): untap Arcum / Marvin', ['AR-untaps'])], ['untap'], 'sim_arcum.priority 46', ['AR-untaps'])
+C('Tezzeret the Seeker', [H('sim_arcum.untap_one / seeker: +1 - untap Marvin (with a spent Monolith); otherwise two spent mana artifacts', ['AR-seeker', 'AR-untaps']),
+   H("sim_arcum.etb / seeker: -X - Simulacrum Synthesizer on entry (X=3); Akroma's Memorial at 7+", ['AR-seeker']),
+   H('sim_arcum.combat: -5 - our artifacts become 5/5 artifact creatures when that adds 10+ damage', ['AR-seeker'])], ENG + ['tutor', 'finisher'], 'base.priority', ['AR-seeker'])
+C('Tezzeret, Cruel Captain', [H('sim_arcum.artifact_entered / on_token: a loyalty counter for each artifact that enters (starting loyalty 4)', ['AR-tcc']),
+   H('sim_arcum.untap_one: 0 - untap Arcum / Marvin; an artifact creature also gets a +1/+1 counter; once a turn', ['AR-untaps']),
+   IN('-3: an artifact with mana value 1 or less to hand - never used (the 0 untap every turn and the -7 emblem are worth more) - reopen if the pilot plans loyalty'),
+   H('sim_arcum.upkeep / combat: -7 at 7 loyalty - the emblem: each combat three +1/+1 counters on our best Construct', ['AR-tcc'])], ENG, 'base.priority', ['AR-tcc', 'AR-untaps'])
+C('Corridor Monitor', [H('sim_arcum.untap_engine: entering untaps a tapped Arcum / Marvin (else a spent Monolith)', ['AR-monitor-cam'])], ENG + ['fodder'], 'base.priority', ['AR-monitor-cam'], inherent=BODY0(['AR-monitor-cam']))
+C('Sewer-veillance Cam', [IN('flash: it is fetched or cast in our main phase (legal; flash never needed) - reopen if instant-speed fetches are modelled'),
+   H('sim_arcum.untap_engine / on_sac: entering or leaving untaps a tapped Arcum / Marvin', ['AR-monitor-cam']), H('sim_arcum.sinks: {3}{U}, sacrifice: draw two with spare mana', ['AR-monitor-cam'])], ENG + ['card draw'], 'sim_arcum.fetch_order', ['AR-monitor-cam'])
+C('Dross Scorpion', [H('sim_arcum.on_sac: an artifact creature of ours dies (sacrificed) - untap Marvin, else a spent Monolith', ['AR-scorpion'])], ENG, 'base.priority; not fodder while Marvin is out', ['AR-scorpion'], inherent=BODY0(['AR-scorpion']))
+C('Voltaic Servant', [H('sim_arcum.end_step: untap a tapped Marvin - one more activation', ['AR-voltaic'])], ENG + ['fodder'], 'base.priority', ['AR-voltaic'], inherent=BODY0(['AR-voltaic']))
+C('Whir of Invention', [H('sim_arcum.cost / improvisers: improvise - idle untapped noncreature artifacts pay generic', ['AR-whir']), H('sim_arcum.resolve: X = the chosen artifact\'s mana value; onto the battlefield (target fixed when cast)', ['AR-whir'])],
+  ['tutor'], 'sim_arcum.priority 85 when fetch_order has an affordable target', ['AR-whir'])
+C('Transmute Artifact', [H('sim_arcum.transmute_plan / resolve: sacrifice our least useful artifact, search the best affordable artifact (Blightsteel first), pay the mana value difference', ['AR-transmute'])], ['tutor'], 'sim_arcum.priority 80 when a plan exists', ['AR-transmute'])
+C('Repurposing Bay', [H('sim_arcum.sinks (our 2nd main: sorcery speed): {2},{T}, sacrifice another artifact - one with mana value +1 onto the battlefield', ['AR-bay'])], ['tutor'], 'sim_arcum.fetch_order', ['AR-bay'])
+C('Lightning Greaves', [H('sim_arcum.kws / hasty, pod.carried: haste and shroud on Arcum - he activates at once; the pod\'s spot removal fails', ['AR-greaves', 'AR-arcum-sick', 'POD-nocarrier-greaves']),
+   H('equip {0}: always on Arcum (moved to him for free whenever he is out)', ['AR-greaves'])], ['protection', 'haste'], 'base.priority', ['AR-greaves'])
+C('Trickbind', [H('pod.stifle: split second - nothing responds', ['AR-trickbind']), H("pod.stifle / threats.Krenko.engines: counters Krenko's activation (4+ Goblins) with its 2 mana open; he can't activate again that turn", ['AR-trickbind'])],
+  HELD, 'held in hand: pod.stifle on Krenko', ['AR-trickbind'])
+C('Sai, Master Thopterist', [H('sim_arcum.resolve: an artifact spell cast - a 1/1 flying Thopter (not for artifacts put onto the battlefield)', ['AR-sai']),
+   IN('{1}{U}, sacrifice two artifacts: draw - never used (artifacts are the engine and the Constructs\' power) - reopen if a draw-for-fodder line is modelled')], ENG + ['fodder'], 'base.priority', ['AR-sai'], inherent=BODYS(['AR-sai']))
+C('Encroaching Mycosynth', [H('sim_arcum.is_art / fetchable: our nonland permanents are artifacts - every creature is fodder, Arcum fetches any noncreature permanent card', ['AR-mycosynth'])], ENG, 'sim_arcum.fetch_order', ['AR-mycosynth'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

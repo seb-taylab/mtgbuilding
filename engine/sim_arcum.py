@@ -99,10 +99,10 @@ class Arcum(Base):
         if c == 'Everflowing Chalice':
             k = max(1, min(2, (g.avail() - g.reserve()) // 2)); g.chalice_k = k; return '', 2 * k
         if c == 'Whir of Invention':
-            t = s.whir_target(g); X = mv(t) if t else 0
+            t = s.whir_target(g); X = mv(t) if t else 0; g.whir_t = t          # chosen as it is cast (paid for X = its mana value)
             imp = s.improvisers(g); g.whir_imp = min(X, len(imp)); return '{U}{U}{U}', X - g.whir_imp
         if c == 'Transmute Artifact':
-            pl = s.transmute_plan(g); return base, max(0, pl[2]) if pl else 0
+            pl = s.transmute_plan(g); g.tm_plan = pl; return base, max(0, pl[2]) if pl else 0
         art = 'Artifact' in u['type'] or (s.myco(g) and not g.is_land(c))
         red = 0
         if art: red += sum(1 for p in g.bf if s.nm(p) == 'Etherium Sculptor')
@@ -131,12 +131,12 @@ class Arcum(Base):
         for p in [p for p in g.bf if p.name == "Liberator, Urza's Battlethopter"]:
             if mv(c) > s.pw(g, p): p.ctr += 1                                                            # mana spent greater than its power
         if c == 'Whir of Invention':
-            t = s.whir_target(g); imp = s.improvisers(g)
+            t = getattr(g, 'whir_t', None); imp = s.improvisers(g); g.whir_t = None    # 29 Nov: re-chosen after paying, it found nothing affordable
             for p in imp[:getattr(g, 'whir_imp', 0)]: p.tapped = True
             if t: g.lib.remove(t); g.rng.shuffle(g.lib); g.enter(t); g.stats['whir:' + t] += 1
             g.gy.append(c); s.engine(g); return
         if c == 'Transmute Artifact':
-            pl = s.transmute_plan(g)
+            pl = getattr(g, 'tm_plan', None) or s.transmute_plan(g); g.tm_plan = None
             if pl:
                 sac, tgt, _ = pl; g.sacrifice(sac); g.lib.remove(tgt); g.rng.shuffle(g.lib); g.enter(tgt); g.stats['transmute:' + tgt] += 1
             g.gy.append(c); s.engine(g); return
@@ -214,9 +214,16 @@ class Arcum(Base):
         if not tapped: return False
         tgt = tapped[0]; used = g.untap_used
         tz = next((p for p in g.bf if p.name == 'Tezzeret, Cruel Captain' and 'tcc0' not in used), None)
-        if tz: used.add('tcc0'); tgt.tapped = False; g.stats['untap_tcc'] += 1; return True
+        if tz:
+            used.add('tcc0'); tgt.tapped = False; g.stats['untap_tcc'] += 1
+            if s.art_cre(g, tgt): tgt.ctr += g.ctrx()                        # an artifact creature also gets a +1/+1 counter
+            return True
         ts = next((p for p in g.bf if p.name == 'Tezzeret the Seeker' and 'tzs+' not in used and s.is_art(g, tgt)), None)
-        if ts: used.add('tzs+'); g.tzs_loy = getattr(g, 'tzs_loy', 4) + 1; tgt.tapped = False; g.stats['untap_tzs'] += 1; return True
+        if ts:
+            used.add('tzs+'); g.tzs_loy = getattr(g, 'tzs_loy', 4) + 1; tgt.tapped = False; g.stats['untap_tzs'] += 1
+            b = next((x for x in g.bf if s.nm(x) == 'Basalt Monolith' and ('spent' in x.tags or x.tapped)), None)   # the second target: a spent Monolith
+            if b: b.tags.discard('spent'); b.tapped = False
+            return True
         m = next((p for p in g.bf if p.name == "Minamo, School at Water's Edge" and not p.tapped), None)
         if m:
             m.tapped = True
@@ -286,8 +293,9 @@ class Arcum(Base):
         if s.pmv(p) >= 3:                                                    # Simulacrum Synthesizer: another artifact with mana value 3+ enters
             k = sum(1 for q in g.bf if s.nm(q) == SYNTH and q is not p)
             if k: s.construct(g, k)
-        for q in g.bf:
-            if q.name == 'Tezzeret, Cruel Captain' and q is not p: g.tcc_loy = getattr(g, 'tcc_loy', 4) + 1
+        if not p.token:                                                   # tokens are counted in on_token
+            for q in g.bf:
+                if q.name == 'Tezzeret, Cruel Captain' and q is not p: g.tcc_loy = getattr(g, 'tcc_loy', 4) + 1
     def etb(s, g, p, n):
         if n == SYNTH: g.scry(2)
         elif n == 'Urza, Lord High Artificer': s.construct(g)
@@ -383,8 +391,21 @@ class Arcum(Base):
             p.tapped = True; p.ctr -= 1
             for _ in range(2): g.enter('Skerry mana', token=True, sick=False, tags=('treasure', 'temp'))
             if p.ctr <= 0: g.sacrifice(p)
+    def seeker(s, g):
+        """Tezzeret the Seeker, once a turn when the engine did not use him: -X for Akroma's Memorial (loyalty 7+, three creatures), else +1 untapping
+        two spent mana artifacts (Basalt Monolith, Command Chair)."""
+        if getattr(g, 'untap_T', -1) != g.T: g.untap_T = g.T; g.untap_used = set()
+        for p in [p for p in g.bf if p.name == 'Tezzeret the Seeker']:
+            if 'tzs+' in g.untap_used: continue
+            L = getattr(g, 'tzs_loy', 4)
+            if L >= 7 and MEM in g.lib and not s.has(g, MEM) and sum(1 for q in g.bf if g.is_cre_perm(q)) >= 3:
+                g.tzs_loy = L - 7; g.lib.remove(MEM); g.rng.shuffle(g.lib); g.enter(MEM); g.stats['tzs_memorial'] += 1; g.untap_used.add('tzs+'); continue
+            tg = [x for x in g.bf if s.is_art(g, x) and ('spent' in x.tags or x.tapped) and s.mana_of(g, x) and not g.is_cre_perm(x)][:2]
+            if tg or L < 5:
+                for x in tg: x.tags.discard('spent'); x.tapped = False
+                g.tzs_loy = L + 1; g.untap_used.add('tzs+'); g.stats['tzs_plus'] += 1
     def main(s, g, second=False):
-        if not second: s.urza(g); s.saga(g); s.skerry(g); s.hall_arcum(g)
+        if not second: s.urza(g); s.saga(g); s.skerry(g); s.hall_arcum(g); s.seeker(g)
         s.engine(g)
         super().main(g, second)
         s.urza(g); s.engine(g)
@@ -407,6 +428,14 @@ class Arcum(Base):
             else: fair.tapped = False
         for p in [p for p in g.bf if p.name == 'Hangarback Walker' and not p.tapped and not p.sick]:
             if g.avail() - g.reserve() >= 1 and g.can_pay('{1}'): g.pay('{1}'); p.tapped = True; p.ctr += g.ctrx()
+        u = next((p for p in g.bf if p.name == 'Urza, Lord High Artificer'), None)       # {5}: shuffle, exile the top card, play it free this turn
+        if u and g.avail() - g.reserve() >= 5 and g.can_pay('{5}') and g.lib:
+            g.pay('{5}'); g.rng.shuffle(g.lib); x = g.lib.pop(0); g.stats['urza_free'] += 1
+            if g.is_land(x):
+                if g.drops_used < 1 + s.extra_drops(g): g.drops_used += 1; g.hand.append(x); g.play_land(x)
+                else: g.stats['urza_wasted'] += 1                      # a land with no drop left: stays exiled
+            elif 'Instant' in card(x)['type'] and g.PROTECT.search(g.text(x)): g.stats['urza_wasted'] += 1      # a counterspell with nothing to counter now: stays exiled
+            else: s.resolve(g, x)
         ms = next((p for p in g.bf if p.name == 'Mind Stone' and not p.tapped), None)       # {1},{T}, sacrifice: draw - once the mana is no longer needed
         if ms and g.n_lands() >= 6:
             ms.tapped = True

@@ -309,7 +309,8 @@ class Krenko(Opp):
         elif s.on('Kiki-Jiki, Mirror Breaker') and s.on('Siege-Gang Commander'): s.make(4)            # a hasty Siege-Gang copy: itself + 3 tokens
         elif s.on('Kiki-Jiki, Mirror Breaker'): s.make(1)
         # Krenko activations
-        if s.cmd_on and (not s.cmd_sick or s.haste()) and not lin:
+        if s.cmd_on and (not s.cmd_sick or s.haste()) and not lin and s.pod.stifle(s, s.goblins() >= 4): pass   # our Trickbind: the activation is countered, Krenko can't activate again this turn
+        elif s.cmd_on and (not s.cmd_sick or s.haste()) and not lin:
             acts = 1 + (1 if s.on('Thousand-Year Elixir') and m >= 1 else 0)
             for _ in range(acts): s.make(s.goblins()); s.g.stats['krenko_acts'] += 1
         # attack: last turn's Goblins (+ haste)

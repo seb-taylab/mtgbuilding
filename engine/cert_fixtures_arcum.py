@@ -202,3 +202,107 @@ def _():   # Mystic Remora: cumulative upkeep {1} (paid 1, 2, 3 then let go); we
     g2.pod.noncre_n = [0, 0, 0]; MO().opp_end(g2, 1); d = len(g2.hand) == 1
     g3 = AP(); perm(g3, 'Mystic Remora'); g3.lib = ['Memnite']; g3.pod.noncre_n = [1, 0, 0]; g3.pod.opp[0].lands = 6; MO().opp_end(g3, 0)   # 4 spare: they pay
     return a and b and c and d and not g3.hand
+# ================================================================== round 6 (29 Nov): the engine
+def arcum(g, sick=False): g.cmd_zone = False; return perm(g, 'Arcum Dagsson', sick=sick)
+def ncons(g): return sum(1 for p in g.bf if 'construct' in p.tags)
+@fx('AR-arcum-fetch')
+def _():   # Arcum: {T}: sacrifice our artifact creature (Memnite), put a noncreature artifact from the library onto the battlefield, shuffle
+    g = AG(lib=['Island', 'Simulacrum Synthesizer', 'Island']); a = arcum(g); m = perm(g, 'Memnite'); MO().engine(g)
+    return a.tapped and not on(g, 'Memnite') and on(g, 'Simulacrum Synthesizer') is not None and 'Memnite' in g.gy and g.stats['arcum_act'] == 1
+@fx('AR-arcum-sick')
+def _():   # summoning sick Arcum ({T} ability) does nothing; Lightning Greaves (haste) lets him
+    g = AG(lib=['Simulacrum Synthesizer']); arcum(g, sick=True); perm(g, 'Memnite'); MO().engine(g); a = g.stats['arcum_act'] == 0
+    g2 = AG(lib=['Simulacrum Synthesizer']); arcum(g2, sick=True); perm(g2, 'Memnite'); perm(g2, 'Lightning Greaves'); MO().engine(g2); return a and g2.stats['arcum_act'] == 1
+@fx('AR-arcum-noncreature-only')
+def _():   # only a NONcreature artifact can be fetched; no artifact creature to sacrifice - no activation
+    g = AG(lib=['Blightsteel Colossus', 'Island']); arcum(g); perm(g, 'Memnite'); MO().engine(g); a = g.stats['arcum_act'] == 0 and on(g, 'Memnite')
+    g2 = AG(lib=['Simulacrum Synthesizer']); arcum(g2); perm(g2, 'Sol Ring'); MO().engine(g2); return a and g2.stats['arcum_act'] == 0
+@fx('AR-fodder-order')
+def _():   # fodder: a Thopter token before Memnite before a mana creature; Marvin, Blightsteel never; a Construct only for a fetch that makes one back
+    g = AG(lib=['Mind Stone', 'Island']); arcum(g); m = perm(g, 'Memnite'); perm(g, 'Silver Myr'); MO().thopter(g); MO().engine(g)
+    a = on(g, 'Memnite') is not None and not any(p.name == 'Thopter' for p in g.bf)
+    g2 = AG(lib=['Mind Stone']); arcum(g2); perm(g2, MO().__class__.__module__ and 'Marvin, Murderous Mimic'); MO().engine(g2); b = g2.stats['arcum_act'] == 0
+    g3 = AG(lib=['Thran Dynamo', 'Island']); arcum(g3); perm(g3, 'Simulacrum Synthesizer'); MO().construct(g3); MO().engine(g3)
+    g4 = AG(lib=['Mind Stone', 'Island']); arcum(g4); perm(g4, 'Simulacrum Synthesizer'); MO().construct(g4); MO().engine(g4)
+    return a and b and ncons(g3) == 1 and on(g3, 'Thran Dynamo') and ncons(g4) == 1 and not on(g4, 'Mind Stone')
+@fx('AR-synth')
+def _():   # Simulacrum Synthesizer: scry 2 on entry; another artifact with mana value 3+ entering makes a 0/0 Construct (+1/+1 per artifact); a 2-drop does not
+    g = AG(lib=['Island', 'Island', 'Sol Ring']); perm(g, 'Simulacrum Synthesizer'); perm(g, 'Thran Dynamo'); a = ncons(g) == 1; perm(g, 'Mind Stone')
+    c = next(p for p in g.bf if 'construct' in p.tags)
+    return a and ncons(g) == 1 and MO().token_power(g, c) == MO().n_art(g) == 4
+@fx('AR-marvin')
+def _():   # Marvin has Arcum's activated ability (Arcum ours): two activations a turn; without Arcum, none
+    g = AG(lib=['Simulacrum Synthesizer', 'Thran Dynamo', 'Island']); arcum(g); perm(g, 'Marvin, Murderous Mimic'); perm(g, 'Memnite'); perm(g, 'Ornithopter'); MO().engine(g)
+    a = g.stats['arcum_act'] == 2 and g.stats['marvin_act'] == 1
+    g2 = AG(lib=['Simulacrum Synthesizer']); perm(g2, 'Marvin, Murderous Mimic'); perm(g2, 'Memnite'); MO().engine(g2); return a and g2.stats['arcum_act'] == 0
+@fx('AR-scorpion')
+def _():   # Dross Scorpion: an artifact creature dies - untap target artifact: Marvin (activates again); else a spent Basalt Monolith
+    g = AG(lib=['Mind Stone', 'Arcane Signet', 'Sol Ring', 'Island']); arcum(g); perm(g, 'Marvin, Murderous Mimic'); perm(g, 'Dross Scorpion')
+    for n in ('Memnite', 'Ornithopter', 'Phyrexian Walker'): perm(g, n)
+    MO().engine(g); a = g.stats['arcum_act'] == 3 and g.stats['untap_scorpion'] == 2 and g.stats['marvin_act'] == 2   # three fodder: Arcum once, Marvin twice (untapped by the Scorpion)
+    g2 = AG(); b = perm(g2, 'Basalt Monolith'); b.tags.add('spent'); b.tapped = True; perm(g2, 'Dross Scorpion'); m = perm(g2, 'Memnite'); g2.sacrifice(m)
+    return a and not b.tapped and 'spent' not in b.tags
+@fx('AR-untaps')
+def _():   # Twiddle ({U}), Mind Over Matter (discard a spare land), Tezzeret Cruel Captain 0 (and a +1/+1 counter on an artifact creature): each untaps Arcum / Marvin once
+    g = AG(hand=['Twiddle']); isl(g, 1); a = arcum(g); a.tapped = True; ok1 = MO().untap_one(g) and not a.tapped and 'Twiddle' in g.gy
+    g2 = AG(hand=['Island', 'Island']); isl(g2, 4); perm(g2, 'Mind Over Matter'); a2 = arcum(g2); a2.tapped = True; ok2 = MO().untap_one(g2) and not a2.tapped and len(g2.hand) == 1
+    g3 = AG(); arcum(g3); m = perm(g3, 'Marvin, Murderous Mimic'); m.tapped = True; perm(g3, 'Tezzeret, Cruel Captain'); ok3 = MO().untap_one(g3) and not m.tapped and m.ctr == 1
+    m.tapped = True; ok4 = not MO().untap_one(g3)                                       # its 0 once a turn
+    return ok1 and ok2 and ok3 and ok4
+@fx('AR-monitor-cam')
+def _():   # Corridor Monitor / Sewer-veillance Cam entering untap a tapped Arcum; the Cam leaving untaps again; {3}{U}, sacrifice the Cam: draw two
+    g = AG(); a = arcum(g); a.tapped = True; perm(g, 'Corridor Monitor'); ok1 = not a.tapped
+    a.tapped = True; c = perm(g, 'Sewer-veillance Cam'); ok2 = not a.tapped; a.tapped = True; g.sacrifice(c); ok3 = not a.tapped
+    g2 = AG(lib=['Island', 'Island', 'Memnite']); perm(g2, 'Sewer-veillance Cam'); isl(g2, 4); MO().sinks(g2)
+    return ok1 and ok2 and ok3 and len(g2.hand) == 2 and not on(g2, 'Sewer-veillance Cam')
+@fx('AR-voltaic')
+def _():   # Voltaic Servant, our end step: untap target artifact - a tapped Marvin activates once more
+    g = AG(lib=['Simulacrum Synthesizer', 'Island']); arcum(g).tapped = True; m = perm(g, 'Marvin, Murderous Mimic'); m.tapped = True; perm(g, 'Voltaic Servant'); perm(g, 'Memnite')
+    MO().end_step(g); return g.stats['untap_voltaic'] == 1 and g.stats['marvin_act'] == 1 and on(g, 'Simulacrum Synthesizer')
+@fx('AR-seeker')
+def _():   # Tezzeret the Seeker: enters with 4; -X: Synthesizer onto the battlefield (loyalty 1); +1: untap two spent mana artifacts; -5: artifacts become 5/5
+    g = AG(lib=['Island', 'Simulacrum Synthesizer']); perm(g, 'Tezzeret the Seeker'); ok1 = on(g, 'Simulacrum Synthesizer') is not None and g.tzs_loy == 1
+    g.T += 1; b = perm(g, 'Basalt Monolith'); b.tags.add('spent'); b.tapped = True; MO().seeker(g); ok2 = not b.tapped and g.tzs_loy == 2
+    g2 = AG(T=7, lib=['Island']); perm(g2, 'Tezzeret the Seeker'); g2.tzs_loy = 5; [perm(g2, x) for x in ('Sol Ring', 'Mind Stone', 'Arcane Signet', 'Thran Dynamo')]
+    MO().combat(g2); return ok1 and ok2 and 120 - sum(g2.life) == 20 and g2.tzs_loy == 0
+@fx('AR-tcc')
+def _():   # Tezzeret, Cruel Captain: enters with 4; an artifact entering adds loyalty; at 7, -7: emblem - combat: three +1/+1 counters on an artifact
+    g = AG(); perm(g, 'Tezzeret, Cruel Captain'); a = g.tcc_loy == 4; perm(g, 'Sol Ring'); MO().thopter(g); b = g.tcc_loy == 6
+    perm(g, 'Mind Stone'); MO().construct(g); MO().upkeep(g); c = g.tcc_emblem and g.tcc_loy == 1
+    con = next(p for p in g.bf if 'construct' in p.tags); MO().combat(g); return a and b and c and con.ctr == 3
+@fx('AR-whir')
+def _():   # Whir of Invention: {X}{U}{U}{U}, improvise (untapped idle artifacts pay generic): fetch an artifact with mana value X onto the battlefield
+    g = AG(lib=['Island', 'Simulacrum Synthesizer']); isl(g, 5); perm(g, 'Lightning Greaves')
+    c, x = MO().cost(g, 'Whir of Invention'); idle = len(MO().improvisers(g))
+    ok = c == '{U}{U}{U}' and x == 3 - idle and idle == 1; g.hand = ['Whir of Invention']; g.pay(c, x); g.hand.remove('Whir of Invention'); MO().resolve(g, 'Whir of Invention')
+    return ok and on(g, 'Simulacrum Synthesizer') is not None and on(g, 'Lightning Greaves').tapped
+@fx('AR-transmute')
+def _():   # Transmute Artifact: sacrifice an artifact (spent Monolith, MV 3), search an artifact: pay the difference (Synthesizer 3: free)
+    g = AG(lib=['Island', 'Simulacrum Synthesizer']); b = perm(g, 'Basalt Monolith'); b.tags.add('spent'); isl(g, 2)
+    pl = MO().transmute_plan(g); ok = pl and pl[1] == 'Simulacrum Synthesizer' and pl[2] == 0
+    MO().resolve(g, 'Transmute Artifact'); return ok and on(g, 'Simulacrum Synthesizer') and not on(g, 'Basalt Monolith')
+@fx('AR-bay')
+def _():   # Repurposing Bay: {2},{T}, sacrifice another artifact: an artifact with mana value one more onto the battlefield (sorcery speed: our 2nd main)
+    g = AG(lib=['Island', 'Thran Dynamo']); perm(g, 'Repurposing Bay'); b = perm(g, 'Basalt Monolith'); b.tags.add('spent'); isl(g, 2); MO().sinks(g)
+    return on(g, 'Thran Dynamo') is not None and not on(g, 'Basalt Monolith')
+@fx('AR-urza')
+def _():   # Urza: a 0/0 Construct on entry; tap an untapped idle artifact: {U}; {5}: the top card of a shuffled library, played free
+    g = AG(lib=['Island']); perm(g, 'Urza, Lord High Artificer'); ok1 = ncons(g) == 1; perm(g, 'Lightning Greaves'); MO().urza(g); ok2 = g.avail() == 1 and g.can_pay('{U}')
+    g2 = AG(lib=['Thran Dynamo']); perm(g2, 'Urza, Lord High Artificer'); isl(g2, 5); MO().sinks(g2); return ok1 and ok2 and on(g2, 'Thran Dynamo') is not None and g2.stats['urza_free'] == 1
+@fx('AR-sai')
+def _():   # Sai: whenever we cast an artifact spell, a 1/1 flying Thopter; not for an artifact put onto the battlefield
+    g = AG(); perm(g, 'Sai, Master Thopterist'); MO().resolve(g, 'Sol Ring'); a = sum(1 for p in g.bf if p.name == 'Thopter') == 1
+    g.lib = ['Mind Stone']; arcum(g); perm(g, 'Memnite'); MO().engine(g); return a and sum(1 for p in g.bf if p.name == 'Thopter') <= 1
+@fx('AR-mycosynth')
+def _():   # Encroaching Mycosynth: nonland permanents we control are artifacts (Sai is fodder); Arcum can fetch any noncreature permanent card
+    g = AG(lib=['Thopter Spy Network']); arcum(g); s = perm(g, 'Sai, Master Thopterist'); a = not MO().is_art(g, s); perm(g, 'Encroaching Mycosynth')
+    b = MO().is_art(g, s) and not MO().is_art(g, land(g, 'Island')); MO().engine(g); return a and b and on(g, 'Thopter Spy Network') is not None and not on(g, 'Sai, Master Thopterist')
+@fx('AR-trickbind')
+def _():   # Trickbind (split second): counters Krenko's activation; he can't activate again that turn. Needs its 2 mana open
+    g = AP(); g.hand = ['Trickbind']; g.pool_left = 2; k = g.pod.opp[0]; k.cmd_on = True; k.tok = 6; k.engines()
+    a = k.tok == 6 and 'Trickbind' in g.gy and g.stats['stifled_K'] == 1
+    g2 = AP(); g2.hand = ['Trickbind']; g2.pool_left = 1; k2 = g2.pod.opp[0]; k2.cmd_on = True; k2.tok = 6; k2.engines(); return a and k2.tok > 6
+@fx('AR-greaves')
+def _():   # Lightning Greaves (equip {0}, always on Arcum): haste and shroud - the pod's spot removal fails
+    g = AP(); a = arcum(g, sick=True); perm(g, 'Lightning Greaves'); ok = MO().hasty(g, a) and 'shroud' in MO().kws(g, a)
+    r = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return ok and r and on(g, 'Arcum Dagsson') is not None
