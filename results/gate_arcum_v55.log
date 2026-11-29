@@ -1,0 +1,22 @@
+CUT: ['Nettlecyst']
+ADD: ['Swiftfoot Boots']
+  Swiftfoot Boots | {2} | Artifact — Equipment | Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.) / Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.
+ANSWERS (removal, counters, locks): 10 -> 10
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   1.96 [  1.24,  2.68]  A T8/pw [8.6, 29.9]  B T8/pw [9.7, 31.8]
+Krenko answered early less often       gain   1.76 [  1.04,  2.47]  A T8/pw [8.7, 28.5]  B T8/pw [9.5, 30.4]
+Krenko never answered early            gain   2.21 [  1.49,  2.93]  A T8/pw [8.4, 27.1]  B T8/pw [9.4, 29.5]
+Sephiroth answered from turn 6         gain   2.10 [  1.37,  2.83]  A T8/pw [8.7, 30.7]  B T8/pw [9.7, 33.0]
+open politics (all answer all)         gain   2.13 [  1.39,  2.88]  A T8/pw [9.3, 30.5]  B T8/pw [10.4, 32.5]
+attacks come at us more                gain   2.39 [  1.70,  3.08]  A T8/pw [7.1, 24.4]  B T8/pw [8.3, 26.8]
+attacks come at us less                gain   1.53 [  0.80,  2.26]  A T8/pw [10.6, 37.0]  B T8/pw [11.4, 38.5]
+opponents never hit each other         gain   1.93 [  1.24,  2.62]  A T8/pw [7.6, 27.7]  B T8/pw [8.6, 29.5]
+removed pieces come back fast          gain   1.93 [  1.21,  2.64]  A T8/pw [8.7, 29.2]  B T8/pw [9.7, 31.2]
+fast pod (they develop a turn sooner)  gain   2.75 [  2.02,  3.48]  A T8/pw [6.3, 19.0]  B T8/pw [7.7, 21.8]
+slow pod (a turn later)                gain   2.64 [  1.93,  3.36]  A T8/pw [9.0, 34.3]  B T8/pw [10.5, 36.7]
+table always focuses us                gain   2.51 [  1.88,  3.13]  A T8/pw [6.3, 19.9]  B T8/pw [7.3, 22.8]
+table ignores us                       gain   3.03 [  2.25,  3.82]  A T8/pw [10.8, 38.4]  B T8/pw [12.3, 41.5]
+our answers fire freely                gain   1.84 [  1.14,  2.55]  A T8/pw [8.7, 30.2]  B T8/pw [9.7, 31.9]
+pod hits us 2.5x harder (Forge pressure) gain   1.79 [  1.10,  2.49]  A T8/pw [7.4, 16.7]  B T8/pw [8.3, 18.4]
+ROBUST ../decks/arcum_v54 -> ../decks/arcum_v55
+VERDICT: ADOPT ../decks/arcum_v54 -> ../decks/arcum_v55
