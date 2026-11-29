@@ -242,6 +242,8 @@ class Game:
             else: cs = set(re.findall(r'\{([WUBRGC])\}', add)) or {'C'}
             if 'for each' in add and 'counter' in add: continue      # empty at cost zero (Everflowing Chalice)
             a = max(1, len(re.findall(r'\{[WUBRGC]\}', add)))
+            wm = re.match(r'(two|three|four|five) mana of any', add)          # Command Chair: 'Add three mana of any one color' (29 Nov: counted as one)
+            if wm: a = {'two': 2, 'three': 3, 'four': 4, 'five': 5}[wm.group(1)]
             if re.search(r'Add \{[WUBRGC]\} or \{', add) or ' or ' in add: a = 1
             a -= paid
             if a <= 0: continue
@@ -278,8 +280,8 @@ class Game:
                     continue
                 if 'spent' in p.tags: continue                 # Mana Vault and the Monoliths do not untap by themselves: one burst
                 if p.name == 'Springleaf Drum' and not any(q is not p and s.is_cre_perm(q) and not q.tapped for q in s.bf): continue   # needs a creature to tap
-                pr = s.producer(p.name) if not p.token else None
-                if pr and not (p.sick and s.is_cre(p.name)): out.append([p, pr[0], pr[1]])
+                pr = s.mod.mana_of(s, p) if hasattr(s.mod, 'mana_of') else (s.producer(p.name) if not p.token else None)   # a deck module may size dynamic mana (Command Chair X, Metalworker, copies)
+                if pr and not (p.sick and (s.is_cre(p.name) or 'creature' in p.tags)): out.append([p, pr[0], pr[1]])
         if out and all(not p.token and 'land' not in p.tags and s.needs_mana(p.name) for p, _, _ in out): return []   # Signets: '{1}, {T}' needs mana from something else (28 Nov: made mana alone)
         return out
     def needs_mana(s, c):
