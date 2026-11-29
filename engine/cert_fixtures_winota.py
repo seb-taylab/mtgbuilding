@@ -638,3 +638,7 @@ def _():   # 'for as long as you control Yuffie': Yuffie leaves - Coat of Arms g
 def _():   # a Human Winota puts in tapped and attacking is still summoning sick: untapped by Karlach / Celebrant it cannot attack in the extra combat (no haste)
     g = WN(lib=['Plains', 'Thalia, Guardian of Thraben', 'Plains']); winota(g); cre(g, 'Memnite'); atk = WM().attackers(g)
     h = WM().winota_trigger(g, atk); h.tapped = False; return h in atk and h not in WM().attackers(g)
+@fx('WN-khan-floor')
+def _():   # house rule: before the floor Khan (1 to each opponent on entry) is held when an opponent is at 1; from turn 7 it is cast
+    g = WN(T=5); g.life = [1, 30, 30]; a = WM().priority(g, 'Khan, Despot by Design') is None
+    g2 = WN(T=7); g2.life = [1, 30, 30]; return a and WM().priority(g2, 'Khan, Despot by Design') is not None

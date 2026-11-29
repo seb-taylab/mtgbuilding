@@ -487,3 +487,10 @@ def _():   # Buried Ruin: taps for {C}; {2},{T}, sacrifice: an artifact card fro
 def _():   # a manland played this turn is not animated to attack (summoning sick): no poison; one from an earlier turn attacks: 1 poison
     g = AG(T=5); m = land(g, 'Inkmoth Nexus'); m.born = 5; isl(g, 2); g.life = [40, 40, 40]; MO().combat(g); a = sum(g.poison) == 0
     g2 = AG(T=5); m2 = land(g2, 'Inkmoth Nexus'); isl(g2, 2); g2.life = [40, 40, 40]; MO().combat(g2); return a and sum(g2.poison) == 1
+@fx('AR-tezzeret-five-sick')
+def _():   # Tezzeret the Seeker -5: artifacts become 5/5 - one that entered this turn is summoning sick and does not attack
+    g = AG(T=7); g.life = [40, 40, 40]; perm(g, 'Tezzeret the Seeker'); g.tzs_loy = 6
+    olds = [perm(g, n) for n in ('Sol Ring', 'Mind Stone', 'Thran Dynamo')]
+    for p in olds: p.born = 6; p.sick = False
+    new = perm(g, 'Basalt Monolith', sick=True); MO().combat(g)
+    return g.stats['tzs_five'] == 1 and not new.tapped and all(p.tapped for p in olds)

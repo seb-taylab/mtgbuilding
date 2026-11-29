@@ -32,6 +32,7 @@ class Winota(Base):
         if c == g.cmd: return None
         if c in ('Reinforcements', 'Great Train Heist'): return None        # held: Reinforcements before combat, the Heist after a combat's damage
         u = card(c)
+        if 'Creature' in u['type'] and g.early() and s.ping_cost(g, c) >= min((g.life[k] for k in g.alive()), default=99): return None   # house rule: a mandatory entry ping (Khan, Kreat) must not eliminate anyone before the floor (29 Nov audit: Khan was cast from hand at 1 life)
         if 'Creature' in u['type']:
             if not human(c): return 85 - u['mv']          # non-Humans first: they are Winota's triggers
             return 60 + u['mv']
@@ -368,12 +369,15 @@ class Winota(Base):
         if not g.on('Professional Face-Breaker'): return
         for t in [p for p in g.bf if 'treasure' in p.tags]:
             if not g.lib: return
-            x = g.lib[0]
-            if g.is_land(x) and g.drops_used < 1 + g.bonus_drops: g.leave(t); g.lib.pop(0); g.hand.append(x); s.land_drops(g); g.stats['facebreaker_card'] += 1; continue
-            if not g.is_land(x):
-                g.leave(t)
-                if g.can_pay(card(x)['cost'] or '{0}'): g.lib.pop(0); g.pay(card(x)['cost'] or '{0}'); s.resolve(g, x); g.stats['facebreaker_card'] += 1
-                else: g.lib.pop(0); g.stats['facebreaker_miss'] += 1
+            drop = g.drops_used < 1 + g.bonus_drops
+            if not drop and g.avail() - 1 < 2: return                    # decided BEFORE seeing the card (29 Nov audit: it peeked first and kept the Treasure on a land)
+            g.leave(t); x = g.lib.pop(0)
+            if g.is_land(x):
+                if drop: g.hand.append(x); s.land_drops(g); g.stats['facebreaker_card'] += 1; continue
+                g.stats['facebreaker_miss'] += 1; return                  # a land with no drop left: lost
+            hold = 'Creature' in card(x)['type'] and g.early() and s.ping_cost(g, x) >= min((g.life[k] for k in g.alive()), default=99)   # 'may play': not a ping that eliminates before the floor
+            if g.can_pay(card(x)['cost'] or '{0}') and not hold: g.pay(card(x)['cost'] or '{0}'); s.resolve(g, x); g.stats['facebreaker_card'] += 1
+            else: g.stats['facebreaker_miss'] += 1
             return
     def main(s, g, second=False):
         if second: s.facebreaker(g); s.bomat(g); s.headliner(g)

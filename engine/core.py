@@ -284,7 +284,7 @@ class Game:
                 if 'spent' in p.tags: continue                 # Mana Vault and the Monoliths do not untap by themselves: one burst
                 if p.name == 'Springleaf Drum' and not any(q is not p and s.is_cre_perm(q) and not q.tapped for q in s.bf): continue   # needs a creature to tap
                 pr = s.mod.mana_of(s, p) if hasattr(s.mod, 'mana_of') else (s.producer(p.name) if not p.token else None)   # a deck module may size dynamic mana (Command Chair X, Metalworker, copies)
-                if pr and not ((p.sick or s.cre_locked()) and (s.is_cre(p.name) or 'creature' in p.tags)): out.append([p, pr[0], pr[1]])   # Drana and Linvala: no creature mana abilities
+                if pr and not ((p.sick or s.cre_locked()) and s.is_cre_perm(p)): out.append([p, pr[0], pr[1]])   # is a creature NOW (an animated rock entered this turn is sick too - 29 Nov audit)   # Drana and Linvala: no creature mana abilities
         if out and all(not p.token and 'land' not in p.tags and s.needs_mana(p.name) for p, _, _ in out): return []   # Signets: '{1}, {T}' needs mana from something else (28 Nov: made mana alone)
         return out
     def needs_mana(s, c):

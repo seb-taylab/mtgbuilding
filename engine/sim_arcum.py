@@ -568,7 +568,7 @@ class Arcum(Base):
         atk = [p for p in g.bf if g.is_cre_perm(p) and not p.tapped and (not p.sick or s.hasty(g, p) or p in anim)
                and p.name not in (ARCUM, MARVIN) and not (not p.token and re.search(r'(^|\n)Defender', g.text(p.name))) and s.pw(g, p) > 0]
         if g.on('Tezzeret the Seeker') and getattr(g, 'tzs_loy', 0) >= 5:     # -5: artifacts become 5/5 artifact creatures (old model: when it adds 10+)
-            arts = [p for p in g.bf if s.is_art(g, p) and not s.isl(g, p) and not p.tapped and (not p.sick or s.hasty(g, p) or not g.is_cre_perm(p))]
+            arts = [p for p in g.bf if s.is_art(g, p) and not s.isl(g, p) and not p.tapped and (not p.sick or s.hasty(g, p))]   # an artifact that entered this turn is summoning sick once animated (29 Nov audit)
             if sum(5 for _ in arts) > sum(s.pw(g, p) for p in atk) + 10:
                 for p in arts: p.tags |= {'creature', 'five'}
                 g.tzs_loy -= 5; g.stats['tzs_five'] += 1; atk = arts
