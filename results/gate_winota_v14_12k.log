@@ -1,0 +1,24 @@
+CUT: ['Ornithopter of Paradise']
+ADD: ['Ethersworn Canonist']
+  Ethersworn Canonist | {1}{W} | Artifact Creature — Human Cleric | Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.
+ANSWERS (removal, counters, locks): 8 -> 9
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   0.96 [  0.44,  1.48]  A T8/pw [49.5, 73.3]  B T8/pw [50.2, 73.7]
+Krenko answered early less often       gain   0.86 [  0.34,  1.38]  A T8/pw [49.1, 72.0]  B T8/pw [49.8, 72.4]
+Krenko never answered early            gain   0.91 [  0.39,  1.43]  A T8/pw [48.7, 70.8]  B T8/pw [49.4, 71.3]
+Sephiroth answered from turn 6         gain   0.87 [  0.35,  1.39]  A T8/pw [49.7, 73.9]  B T8/pw [50.4, 74.3]
+open politics (all answer all)         gain   0.57 [  0.05,  1.08]  A T8/pw [49.9, 72.8]  B T8/pw [50.3, 73.2]
+attacks come at us more                gain   0.97 [  0.45,  1.48]  A T8/pw [46.5, 68.2]  B T8/pw [47.3, 68.6]
+attacks come at us less                gain   1.02 [  0.51,  1.54]  A T8/pw [52.4, 78.6]  B T8/pw [53.2, 79.1]
+opponents never hit each other         gain   1.04 [  0.51,  1.56]  A T8/pw [48.0, 70.1]  B T8/pw [48.8, 70.5]
+removed pieces come back fast          gain   0.98 [  0.46,  1.50]  A T8/pw [49.5, 73.3]  B T8/pw [50.3, 73.7]
+fast pod (they develop a turn sooner)  gain   1.20 [  0.66,  1.73]  A T8/pw [44.5, 61.4]  B T8/pw [45.5, 62.0]
+slow pod (a turn later)                gain   0.22 [ -0.28,  0.72]  A T8/pw [50.6, 76.8]  B T8/pw [50.8, 76.8]
+table always focuses us                gain   0.97 [  0.44,  1.50]  A T8/pw [38.1, 58.8]  B T8/pw [38.8, 59.4]
+table ignores us                       gain   0.65 [  0.13,  1.16]  A T8/pw [59.7, 86.1]  B T8/pw [60.2, 86.2]
+our answers fire freely                gain   0.89 [  0.37,  1.41]  A T8/pw [50.1, 74.0]  B T8/pw [50.8, 74.4]
+pod hits us 2.5x harder (Forge pressure) gain   1.29 [  0.74,  1.84]  A T8/pw [45.6, 58.1]  B T8/pw [46.6, 58.6]
+She-Ra in Krenko's seat (assumed list) gain   0.87 [  0.35,  1.39]  A T8/pw [55.8, 78.9]  B T8/pw [56.5, 79.2]
+She-Ra, turn-6 lock as the owner says  gain   0.69 [  0.16,  1.22]  A T8/pw [51.9, 69.9]  B T8/pw [52.5, 70.2]
+NOT ROBUST in every world ../decks/winota_v13 -> ../decks/winota_v14
+VERDICT: REJECT: gain not above zero in every situation ../decks/winota_v13 -> ../decks/winota_v14
