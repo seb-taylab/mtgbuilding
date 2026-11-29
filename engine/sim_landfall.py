@@ -5,6 +5,9 @@ Payoffs modelled: Aesi / Tatyova Benthic Druid draws, Lotus Cobra mana, Tireless
 Scute Swarm (copies at 6+ lands), Avenger plants, Rampaging Baloths, Field of the Dead, Tatyova Steward land creatures,
 Craterhoof (cast only when it kills or the board is wide). Tutors (Natural Order, GSZ, Finale) fetch Craterhoof or Avenger.
 Not modelled: Retreat to Coralhelm scry/untap, opponents' life gain, our own life total."""
+DECK_GUARD = int(__import__('os').environ.get('DECK_GUARD', '10'))   # Aesi's optional draws stop with this many cards left
+TATY_GUARD = int(__import__('os').environ.get('TATY_GUARD', '15'))  # with Tatyova (mandatory draw per land) out and this few cards left, no optional land entries
+PUTS_LAND = __import__('re').compile(r'land cards?[^.]*onto the battlefield|onto the battlefield[^.]*\bland\b', __import__('re').I)
 import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
@@ -25,7 +28,11 @@ class Landfall(Base):
             e += {'Aesi, Tyrant of Gyre Strait': 1, 'Exploration': 1, 'Azusa, Lost but Seeking': 2, 'Dryad of the Ilysian Grove': 1,
                   'Oracle of Mul Daya': 1, 'Mina and Denn, Wildborn': 1, 'Tatyova, Benthic Druid': 0}.get(p.name, 0)
         return e
+    def low(s, g):
+        """29 Nov audit: decking now loses. Tatyova's draw is mandatory - near the bottom of the library the pilot stops optional land entries."""
+        return g.on('Tatyova, Benthic Druid') and len(g.lib) <= TATY_GUARD
     def land_drops(s, g):
+        if s.low(g): g.stats['deck_guard_drop'] += 1; return
         allowed = 1 + s.extra_drops(g) + g.bonus_drops
         while g.drops_used < allowed:
             if any(p.name in ('Oracle of Mul Daya', 'Augur of Autumn') for p in g.bf) and g.lib and g.is_land(g.lib[0]):
@@ -73,6 +80,16 @@ class Landfall(Base):
         if g.on('Craterhoof Behemoth') and getattr(g, 'hoof_T', -1) == g.T and g.is_cre_perm(p): k.add('trample')
         return k
     def priority(s, g, c):
+        if s.low(g) and PUTS_LAND.search(g.text(c)): return None           # a ramp spell would draw us out (Tatyova)
+        t = g.text(c); taty = sum(1 for p in g.bf if p.name == 'Tatyova, Benthic Druid')
+        if taty and re.search(r'land cards? from your graveyard (on)?to the battlefield', t, re.I):     # mass land return: one mandatory draw per land per Tatyova
+            if len(g.lib) <= taty * sum(1 for x in g.gy if g.is_land(x)) + DECK_GUARD: g.stats['deck_guard_recur'] += 1; return None
+        if re.search(r'(^|\n|\. )Draw (two|three|a) cards?', t) and len(g.lib) <= DECK_GUARD + 3 * max(1, taty): return None   # no draw spell into an empty library
+        if taty:                                                           # other land entries that draw through Tatyova
+            lgy = sum(1 for x in g.gy if g.is_land(x))
+            if c == 'Lumra, Bellow of the Woods' and len(g.lib) <= 4 + taty * (lgy + 2) + DECK_GUARD: return None
+            if c == 'Genesis Wave' and len(g.lib) <= 2 * g.avail() + DECK_GUARD: return None
+            if g.on('Ashaya, Soul of the Wild') and 'Creature' in card(c)['type'] and len(g.lib) <= taty + DECK_GUARD: return None
         if c == 'Craterhoof Behemoth':
             ok, X = s.hoof_lethal(g)
             return 200 if ok or X >= 8 else None
@@ -180,7 +197,7 @@ class Landfall(Base):
         s.refresh(g)
         names = [p.name for p in list(g.bf)]
         nl = g.n_lands()
-        if 'Aesi, Tyrant of Gyre Strait' in names: g.draw(1)
+        if 'Aesi, Tyrant of Gyre Strait' in names and len(g.lib) > DECK_GUARD: g.draw(1)       # 'you may draw': not into an empty library (29 Nov audit)
         if 'Tatyova, Benthic Druid' in names: g.gain_life(1); g.draw(1)
         if 'Tireless Tracker' in names: g.make('clue')
         if g.T != getattr(g, 'lf_T', -1): g.lf_T = g.T; g.lf_n = 0

@@ -180,3 +180,11 @@ def _():   # Inventors' Fair is a land with a paid ability ({4}, {T}, sacrifice:
 def _():   # an eliminated player casts nothing: Krenko at 0 life holding Swords and Counterspell can neither cast them nor answer our attack
     g = NG(); p = g.pod; p.hand[0] = ['Swords to Plowshares', 'Counterspell']; g.life[0] = 0; p.opp[0].dead = True
     return not p.can_cast(0, 'Swords to Plowshares') and not p.can_cast(0, 'Counterspell')
+@fx('CORE-pay-scarce-colour-first')
+def _():   # {G}{U} from Island (also a Forest under Yavimaya: G or U) + Field of the Dead (C or G): pay U from the Island, G from Field
+    import cert_fixtures_landfall as L
+    g = L.LG(T=5); g.bf = []
+    for n in ('Island', 'Field of the Dead', 'Yavimaya, Cradle of Growth'):
+        p = g.enter(n, sick=False, tags=('land',)); p.born = 1
+    next(p for p in g.bf if p.name.startswith('Yavimaya')).tapped = True
+    return g.can_pay('{G}{U}') and g.pay('{G}{U}') and all(p.tapped for p in g.bf)

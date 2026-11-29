@@ -120,9 +120,9 @@ def _():   # Field of the Dead: a 2/2 Zombie per land entering once we control s
     return len(z) == 1 and (z[0].p, z[0].t) == (2, 2) and not z2
 @fx('LF-aesi')
 def _():   # Aesi: an additional land each turn; whenever a land enters under our control, draw a card (fetch: two cards)
-    g = LG(hand=['Forest', 'Island'], lib=['Sol Ring'] * 5); a = g.enter('Aesi, Tyrant of Gyre Strait', sick=False); h0 = len(g.hand)
+    g = LG(hand=['Forest', 'Island'], lib=['Sol Ring'] * 40); a = g.enter('Aesi, Tyrant of Gyre Strait', sick=False); h0 = len(g.hand)   # a full library (the decking guard stops draws near the bottom)
     MO().land_drops(g); two = g.n_lands() == 2 and len(g.hand) == h0 - 2 + 2
-    g2 = LG(hand=['Misty Rainforest'], lib=['Sol Ring', 'Island', 'Sol Ring', 'Sol Ring']); g2.enter('Aesi, Tyrant of Gyre Strait', sick=False); MO().land_drops(g2)
+    g2 = LG(hand=['Misty Rainforest'], lib=['Sol Ring', 'Island', 'Sol Ring', 'Sol Ring'] + ['Sol Ring'] * 30); g2.enter('Aesi, Tyrant of Gyre Strait', sick=False); MO().land_drops(g2)
     return two and g2.stats['landfall'] == 2 and g2.hand.count('Sol Ring') == 2
 # ================================================================== round 1 (28 Nov): ramp spells, rocks, mana creatures
 def cast(g, c):
@@ -237,7 +237,7 @@ def _():   # Nissa: each landfall one mana; the SECOND landfall this turn also r
     land(g, 'Forest'); g.landfall(g.bf[-1]); return a and b and g.stats['nissa_hit'] == 1
 @fx('LF-tatyova')
 def _():   # Tatyova, Benthic Druid: each landfall gain 1 life and draw a card
-    g = LG(lib=['Sol Ring'] * 3); g.enter('Tatyova, Benthic Druid', sick=False); drop(g, 'Forest'); return g.mylife == 41 and g.hand.count('Sol Ring') == 1
+    g = LG(lib=['Sol Ring'] * 30); g.enter('Tatyova, Benthic Druid', sick=False); drop(g, 'Forest'); return g.mylife == 41 and g.hand.count('Sol Ring') == 1
 @fx('LF-provisioner')
 def _():   # Tireless Provisioner: each landfall a Food or Treasure (we take Treasure: it stays)
     g = LG(); g.enter('Tireless Provisioner', sick=False); drop(g, 'Forest'); MO().end_step(g); return sum(1 for p in g.bf if 'treasure' in p.tags) == 1
@@ -250,7 +250,7 @@ def _():   # Crucible / Ramunap / Conduit: play lands from the graveyard - with 
     g = LG(hand=[], lib=['Forest']); g.gy = ['Misty Rainforest']; MO().land_drops(g); return all(out) and g.stats['landfall'] == 0
 @fx('LF-urban')
 def _():   # Urban Evolution: draw three, one additional land this turn
-    g = LG(lib=['Sol Ring'] * 4); g.hand = ['Urban Evolution', 'Forest', 'Island']; [land(g, n) for n in ('Forest', 'Island', 'Forest', 'Island', 'Forest')]; g.drops_used = 0
+    g = LG(lib=['Sol Ring'] * 30); g.hand = ['Urban Evolution', 'Forest', 'Island']; [land(g, n) for n in ('Forest', 'Island', 'Forest', 'Island', 'Forest')]; g.drops_used = 0
     g.cmd_zone = False; MO().main(g)                                                   # (Aesi kept out of it)
     return g.stats['drawn'] == 3 and g.bonus_drops == 1 and g.n_lands() == 7 and 'Urban Evolution' in g.gy     # (the drawn Sol Rings get cast)
 @fx('LF-splendid')
@@ -448,3 +448,14 @@ def _():   # our 9 ground attackers split 3/3/3 over three opponents: Krenko (20
 def _():   # Dryad Arbor is a land creature: played this turn it is summoning sick - no attack, no mana; next turn both
     g = LG(T=3); drop(g, 'Dryad Arbor'); p = on(g, 'Dryad Arbor'); a = p is not None and p.sick and 'Dryad Arbor' not in [q.name for q, _, _ in g.sources()]
     return a
+@fx('LF-decking-loses')
+def _():   # drawing from an empty library loses the game (29 Nov audit: the flag was set and ignored - Landfall decked itself in 37% of games for free)
+    import core
+    src = __import__('inspect').getsource(core.Game._run); return "decked_loss" in src and src.count("getattr(s, 'decked', False)") >= 3
+@fx('LF-tatyova-guard')
+def _():   # Tatyova out and few cards left: no optional land drop, no ramp spell, no mass land return; Aesi's optional draw also stops
+    g = LG(T=8, hand=['Forest', 'Island']); g.enter('Tatyova, Benthic Druid', sick=False); g.lib = ['Sol Ring'] * 6; n0 = g.n_lands()
+    MO().land_drops(g); a = g.n_lands() == n0
+    b = MO().priority(g, 'Splendid Reclamation') is None and MO().priority(g, "Kodama's Reach") is None
+    g2 = LG(T=8, hand=['Forest']); g2.lib = ['Sol Ring'] * 40; g2.enter('Tatyova, Benthic Druid', sick=False); n2 = g2.n_lands(); MO().land_drops(g2)
+    return a and b and g2.n_lands() == n2 + 1

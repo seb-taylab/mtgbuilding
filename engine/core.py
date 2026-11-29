@@ -340,7 +340,7 @@ class Game:
         need = pips(cost); gen = need.pop('G#', 0) + extra_generic + need.pop('C', 0)
         src = sorted(s.sources(), key=lambda x: (len(x[1]), s.pain(x[0], True) > 0, 'treasure' in x[0].tags))
         used = []; coloured = set(); left = {id(x[0]): x[2] for x in src}
-        for col, k in need.items():
+        for col, k in sorted(need.items(), key=lambda ck: sum(x[2] for x in src if ck[0] in x[1])):   # scarcest colour first (29 Nov audit: {G}{U} with Island-that-is-also-a-Forest + Field of the Dead failed)
             for _ in range(k):
                 hit = next((x for x in used if col in x[1] and left[id(x[0])] > 0), None) or next((x for x in src if col in x[1] and x not in used), None)   # a multi-mana source pays several pips of its colour (Command Chair {U}{U}{U}; 29 Nov: one pip per source)
                 if not hit: return False
@@ -625,14 +625,17 @@ class Game:
             if s.dead(): return s.T
             if s.T > 1: s.draw(1)
             if hasattr(s.mod, 'draw_step_extra'): s.mod.draw_step_extra(s)
+            if getattr(s, 'decked', False): s.stats['decked_loss'] += 1; return 99
             if s.pod and s.pod.v2: s.pod.our_main()
             s.mod.main(s)
             if getattr(s.mod, 'COMBOS', False): __import__('combo').go(s)
             if __import__('combo2').go(s): return s.T                    # Spellbook lines (29 Nov)
             if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
+            if getattr(s, 'decked', False): s.stats['decked_loss'] += 1; return 99   # drew from an empty library: we lose (29 Nov audit: the flag was set and ignored)
             if s.dead(): return s.T
             before = [l for l in s.life]
             s.mod.combat(s)
+            if getattr(s, 'decked', False): s.stats['decked_loss'] += 1; return 99
             if s.dead():
                 sp = s.stop_p * (2 / 3 if any(HOPE.search(s.text(p.name)) and getattr(p, 'hit_T', 0) == s.T for p in s.bf if not p.token) else 1)
                 if not s.pod and s.rng.random() < sp and s.stop_used < s.prof.get('stops', 1) and not s.silence() and not s.try_protect('stop'):
