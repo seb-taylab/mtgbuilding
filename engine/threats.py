@@ -83,7 +83,7 @@ class Opp:
             s.draw(SAC_DRAW[c]); g.stats['opp_sac_draw'] += 1
             if c == 'Deadly Dispute': s.treasure = getattr(s, 'treasure', 0) + 1
         if c in TRIBE_TUTOR:
-            ty = TRIBE_TUTOR[c]; pool = sorted((x for x in s.lib if ty in card(x)['type'] and x in s.KEY), key=lambda x: -s.KEY[x])
+            ty = TRIBE_TUTOR[c]; pool = sorted((x for x in s.lib if x in s.KEY and ty in card(x)['type']), key=lambda x: -s.KEY[x])
             if pool: s.lib.remove(pool[0]); s.hand.append(pool[0]); g.stats['opp_tribe_tutor'] += 1
         if c == 'Orcish Bowmasters':                                     # 1 damage to our weakest X/1 creature; an Army token
             x1 = [p for p in g.bf if g.is_cre_perm(p) and p.t + p.ctr <= 1 and 'indestructible' not in p.tags and not (g.pod and g.pod.shielded(p, 'B'))]
