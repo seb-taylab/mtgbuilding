@@ -45,3 +45,11 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 - Lifecycle: `tools/decklist.py` (import/export/proxies), `tools/check_all.py` (Gates 7–8 incl. commander pairs, Spellbook 2-card infinites), `decks/`, `owned/`, `pods/`, `logs/games.csv`. Card data now records pull date, price and per-card text hash (errata trigger re-parse). Big data files are regenerated, not committed.
 - Skill: three tiers (Quick/Tune/Full), pace offsets for every turn number, calibration statuses with ≥20 games, winner's-curse re-tests + holdout, fun descriptors until validated, commander pair/companion/bracket checks, 5-line layman summary first.
 - Open: push to GitHub (repo must be created by Seb); record official bracket definitions with verified date in pods/seb_pod.yaml; beneficiary field (parser 1.7); real opponent lists.
+
+## Adoption log - owner-delegated decisions
+- 29 Nov 2026 - **winota_v14 ADOPTED** (Ornithopter of Paradise -> Ethersworn Canonist). Owner: "You decide". Strict gate: REJECT on one world only
+  ("table ignores us" +0.71 [-0.01, 1.42]; earlier run: slow pod). SECOND OPINION: PASS - base +1.15 [+0.43, +1.87], positive point estimate in
+  all 17 worlds, worst +0.47. Canonist owned (printed proxy). Log: results/adopt_winota_v14.log. The strict rule stays the default for future
+  candidates; second-opinion adoption only when the owner hands over the call.
+- 29 Nov 2026 - **arcum_v58 ADOPTED** by the strict gate (God-Pharaoh's Statue -> Buried Ruin): base +2.14 [+1.51, +2.77], positive in all 17 worlds,
+  worst 'table always focuses us' +1.09. Log: results/adopt_arcum_v58.log.

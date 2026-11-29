@@ -1,0 +1,25 @@
+CUT: ['Ornithopter of Paradise']
+ADD: ['Ethersworn Canonist']
+  Ethersworn Canonist | {1}{W} | Artifact Creature — Human Cleric | Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.
+ANSWERS (removal, counters, locks): 8 -> 9
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   1.15 [  0.43,  1.87]  A T8/pw [50.3, 74.5]  B T8/pw [51.2, 75.1]
+Krenko answered early less often       gain   0.98 [  0.25,  1.72]  A T8/pw [50.0, 73.3]  B T8/pw [50.7, 73.9]
+Krenko never answered early            gain   1.18 [  0.43,  1.92]  A T8/pw [49.5, 72.1]  B T8/pw [50.3, 72.7]
+Sephiroth answered from turn 6         gain   1.15 [  0.43,  1.87]  A T8/pw [50.4, 75.0]  B T8/pw [51.2, 75.5]
+open politics (all answer all)         gain   0.95 [  0.21,  1.69]  A T8/pw [51.0, 74.1]  B T8/pw [51.7, 74.5]
+attacks come at us more                gain   1.32 [  0.57,  2.06]  A T8/pw [47.9, 69.9]  B T8/pw [48.8, 70.7]
+attacks come at us less                gain   1.23 [  0.51,  1.95]  A T8/pw [52.5, 78.9]  B T8/pw [53.4, 79.5]
+opponents never hit each other         gain   1.19 [  0.44,  1.94]  A T8/pw [48.5, 70.7]  B T8/pw [49.4, 71.3]
+removed pieces come back fast          gain   1.23 [  0.50,  1.95]  A T8/pw [50.3, 74.5]  B T8/pw [51.2, 75.0]
+fast pod (they develop a turn sooner)  gain   1.58 [  0.80,  2.37]  A T8/pw [45.4, 62.3]  B T8/pw [46.7, 62.9]
+slow pod (a turn later)                gain   0.47 [ -0.24,  1.17]  A T8/pw [51.7, 77.1]  B T8/pw [52.0, 77.5]
+table always focuses us                gain   0.81 [  0.06,  1.56]  A T8/pw [39.0, 60.8]  B T8/pw [39.7, 61.0]
+table ignores us                       gain   0.71 [ -0.01,  1.42]  A T8/pw [60.4, 87.2]  B T8/pw [60.9, 87.5]
+our answers fire freely                gain   1.06 [  0.34,  1.78]  A T8/pw [51.2, 75.5]  B T8/pw [52.0, 76.0]
+pod hits us 2.5x harder (Forge pressure) gain   1.75 [  0.99,  2.51]  A T8/pw [46.4, 59.2]  B T8/pw [47.6, 60.1]
+She-Ra in Krenko's seat (EDHREC combo sample) gain   1.23 [  0.45,  2.02]  A T8/pw [51.4, 71.1]  B T8/pw [52.4, 71.6]
+She-Ra with a line in her opening hand gain   1.23 [  0.46,  2.01]  A T8/pw [50.7, 69.0]  B T8/pw [51.6, 69.5]
+SECOND OPINION: PASS (base +1.15 [+0.43], worst slow pod (a turn later) +0.47, clearly negative: none)
+NOT ROBUST in every world ../decks/winota_v13 -> ../decks/winota_v14
+VERDICT: REJECT: gain not above zero in every situation ../decks/winota_v13 -> ../decks/winota_v14
