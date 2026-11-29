@@ -1,0 +1,25 @@
+CUT: ['Mind Over Matter', 'Mystic Remora']
+ADD: ['The Peregrine Dynamo', 'Fierce Guardianship']
+  The Peregrine Dynamo | {3} | Legendary Artifact Creature — Construct | Haste / {1}, {T}: Copy target activated or triggered ability you control from another legendary source that's not a commander. You may choose new targets for the copy. (Mana abilities can't be targeted.)
+  Fierce Guardianship | {2}{U} | Instant | If you control a commander, you may cast this spell without paying its mana cost. / Counter target noncreature spell.
+ANSWERS (removal, counters, locks): 10 -> 11
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   1.65 [  1.19,  2.11]  A T8/pw [9.7, 31.8]  B T8/pw [10.4, 33.6]
+Krenko answered early less often       gain   1.70 [  1.24,  2.16]  A T8/pw [9.5, 30.4]  B T8/pw [10.3, 32.2]
+Krenko never answered early            gain   1.52 [  1.06,  1.97]  A T8/pw [9.4, 29.5]  B T8/pw [10.2, 31.1]
+Sephiroth answered from turn 6         gain   1.68 [  1.21,  2.14]  A T8/pw [9.7, 33.0]  B T8/pw [10.5, 34.7]
+open politics (all answer all)         gain   1.52 [  1.07,  1.98]  A T8/pw [10.4, 32.5]  B T8/pw [11.2, 34.0]
+attacks come at us more                gain   1.44 [  1.02,  1.87]  A T8/pw [8.3, 26.8]  B T8/pw [8.9, 28.5]
+attacks come at us less                gain   1.70 [  1.21,  2.19]  A T8/pw [11.4, 38.5]  B T8/pw [12.2, 40.2]
+opponents never hit each other         gain   1.82 [  1.38,  2.25]  A T8/pw [8.6, 29.5]  B T8/pw [9.3, 31.6]
+removed pieces come back fast          gain   1.52 [  1.07,  1.97]  A T8/pw [9.7, 31.2]  B T8/pw [10.3, 33.0]
+fast pod (they develop a turn sooner)  gain   1.10 [  0.64,  1.56]  A T8/pw [7.7, 21.8]  B T8/pw [8.2, 23.0]
+slow pod (a turn later)                gain   1.53 [  1.05,  2.01]  A T8/pw [10.5, 36.7]  B T8/pw [11.2, 38.5]
+table always focuses us                gain   1.45 [  1.07,  1.83]  A T8/pw [7.3, 22.8]  B T8/pw [7.9, 24.6]
+table ignores us                       gain   1.87 [  1.37,  2.36]  A T8/pw [12.3, 41.5]  B T8/pw [13.1, 43.7]
+our answers fire freely                gain   1.62 [  1.17,  2.08]  A T8/pw [9.7, 31.9]  B T8/pw [10.5, 33.6]
+pod hits us 2.5x harder (Forge pressure) gain   1.30 [  0.89,  1.71]  A T8/pw [8.3, 18.4]  B T8/pw [9.0, 19.7]
+She-Ra in Krenko's seat (assumed list) gain   1.07 [  0.59,  1.54]  A T8/pw [10.9, 35.0]  B T8/pw [11.4, 36.1]
+She-Ra, turn-6 lock as the owner says  gain   1.11 [  0.72,  1.50]  A T8/pw [6.4, 24.8]  B T8/pw [6.9, 26.1]
+ROBUST ../decks/arcum_v55 -> ../decks/arcum_v57
+VERDICT: ADOPT ../decks/arcum_v55 -> ../decks/arcum_v57
