@@ -50,6 +50,16 @@ def one(item):
 ok = True
 if os.environ.get('WORLDS'): W = [w for w in W if any(x in w[0] for x in os.environ['WORLDS'].split('|'))]   # a subset, for checks (the gate always runs all)
 with ThreadPoolExecutor(int(os.environ.get('JOBS', os.cpu_count() or 2))) as ex:    # the worlds run in parallel, printed in order
+    res = []
     for name, r in ex.map(one, W):
+        res.append((name, r))
         ok &= r['lo'] > 0; print(f"{name:38s} gain {r['gain']:6.2f} [{r['lo']:6.2f},{r['hi']:6.2f}]  A T8/pw {r['A']}  B T8/pw {r['B']}", flush=True)
+# Second opinion (29 Nov audit, reported only - adoption still needs the strict rule above): the 17 situations share seeds and decks, so 17
+# separate 'clearly above zero' tests reject sound changes by chance (Winota v14: three runs, one borderline world each time). This reading
+# asks instead: clearly positive in the base situation, positive in every situation, and clearly negative in none.
+if res:
+    base = res[0][1]; neg = [n for n, r in res if r['hi'] < 0]; low = [n for n, r in res if r['gain'] <= 0]
+    so = base['lo'] > 0 and not neg and not low
+    print('SECOND OPINION:', 'PASS' if so else 'FAIL', '(base %+.2f [%+.2f], worst %s %+.2f, clearly negative: %s)' % (
+        base['gain'], base['lo'], min(res, key=lambda x: x[1]['gain'])[0].strip(), min(r['gain'] for _, r in res), ', '.join(neg) or 'none'))
 print('ROBUST' if ok else 'NOT ROBUST in every world', a, '->', b, ('played with ' + os.environ['BENV']) if os.environ.get('BENV') else '')
