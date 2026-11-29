@@ -5,6 +5,7 @@ Modelled: haste/0-drop non-Humans, Rabblemaster / Warboss / Howlsquad goblins, L
 Blade Historian double strike, Angrath's Marauders double damage, Combat Celebrant / Raph & Leo extra combat,
 Quicksilver starting on the battlefield, Ragavan dash. Grand Abolisher / Myrel stop the lethal-turn answer.
 Not modelled: Aether Vial, hate pieces' effect on opponents, Mentor/first strike details."""
+KILL_BLOCK = __import__('os').environ.get('KILL_BLOCK', '1') == '1'   # opponents block to kill our attackers (0 = old: chump only)
 import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
@@ -294,12 +295,15 @@ class Winota(Base):
             if p.name == 'Port Razer' and not p.token:
                 rz = g.razer[1] if getattr(g, 'razer', (None,))[0] == g.T else set(); live = [x for x in live if x not in rz]
                 if not live: continue
+            if KILL_BLOCK and not ('indestructible' in p.tags):                 # 30 Nov: send it where no blocker kills it for free (if there is such a player)
+                safe = [x for x in live if not g.pod.opp[x].kill_block(dmg, s.kws(g, p, battalion), p, dry=True)]
+                if safe: live = safe
             k = min(live, key=lambda x: g.life[x] - plan[x])
             if p.name == 'Port Razer' and not p.token: g.razer = (g.T, (g.razer[1] if getattr(g, 'razer', (None,))[0] == g.T else set()) | {k})
             o = g.pod.opp[k]; kk = s.kws(g, p, battalion)
             if 'no_token_block' in kk:                                      # Legion Loyalist: creature tokens can't block
                 saved = o.tok; o.tok = 0; thru = o.block(dmg, kk, g.life[k] - plan[k]); o.tok = saved
-            else: thru = o.block(dmg, kk, g.life[k] - plan[k])
+            else: thru = 0 if (KILL_BLOCK and o.kill_block(dmg, kk, p)) else o.block(dmg, kk, g.life[k] - plan[k])   # 30 Nov: their creature may block to kill
             plan[k] += thru * mult
             if thru > 0: p.hit_T = g.T                                        # connected (Ocelot Pride's lifelink check, Ragavan)
             if thru > 0 and p.name == 'Port Razer' and not p.token: g.razer_hit = (g.T, g.kz_n)

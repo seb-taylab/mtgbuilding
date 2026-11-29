@@ -202,3 +202,9 @@ def _():   # 30 Nov: She-Ra's live line on turn 6+ gives us a window: instant re
         g.hand = list(hand); g.pool_left = pool; g.mylife = 40; sh.engines(); return g
     a = mk(['Swords to Plowshares'], 1); b = mk(['Trickbind'], 2); c = mk([], 3)
     return a.mylife > 0 and a.stats['combo_piece_answered'] == 1 and b.mylife > 0 and b.stats['combo_stifled'] == 1 and c.mylife <= 0
+@fx('OPP-reanimate')
+def _():   # 30 Nov: a creature our removal kills goes to its owner's graveyard; Reanimate returns their best one (they lose life = its mana value)
+    g = NG(); s = g.pod.opp[1]; n = next(x for x in s.KEY if 'Creature' in __import__('core').card(x)['type'] and __import__('core').card(x)['mv'] >= 2)
+    s.bf[n] = 1; import threats; old = threats.ANSW; threats.ANSW = 1.0; s.rng.random = lambda: 0.99
+    s.remove(n); threats.ANSW = old; a = n in getattr(s, 'gyc', []) and s.bf[n] == 0
+    l0 = g.life[1]; s.resolve('Reanimate'); return a and s.bf[n] == 1 and g.life[1] == l0 - int(__import__('core').card(n)['mv'])

@@ -85,6 +85,18 @@ class Opp:
             s.draw(SAC_DRAW[c]); g.stats['opp_sac_draw'] += 1
             if c == 'Deadly Dispute': s.treasure = getattr(s, 'treasure', 0) + 1
         if c in DRAWS: s.draw(DRAWS[c]); g.stats['opp_draw_spell'] += 1
+        gy = getattr(s, 'gyc', [])
+        if c in ('Reanimate', 'Unearth', 'Victimize') and gy:            # 30 Nov audit: reanimation was cast for nothing
+            pool = sorted((x for x in gy if c != 'Unearth' or card(x)['mv'] <= 3), key=lambda x: -s.KEY.get(x, 0))
+            sac_ok = c != 'Victimize' or s.tok > 0
+            if pool and sac_ok:
+                if c == 'Victimize': s.tok -= 1; s.died(1)
+                for x in pool[:2 if c == 'Victimize' else 1]:
+                    gy.remove(x); s.bf[x] += 1; g.stats['opp_reanimate'] += 1
+                    if c == 'Reanimate': g.life[s.k] -= int(card(x)['mv'])
+        if c == 'Diabolic Intent' and s.tok > 0:                          # sacrifice a creature: any card to hand (their best threat)
+            s.tok -= 1; s.died(1); pool = sorted((x for x in s.lib if x in s.KEY), key=lambda x: -s.KEY[x])
+            if pool: s.lib.remove(pool[0]); s.hand.append(pool[0]); g.stats['opp_tutor'] += 1
         if c in TRIBE_TUTOR:
             ty = TRIBE_TUTOR[c]; pool = sorted((x for x in s.lib if x in s.KEY and ty in card(x)['type']), key=lambda x: -s.KEY[x])
             if pool: s.lib.remove(pool[0]); s.hand.append(pool[0]); g.stats['opp_tribe_tutor'] += 1
@@ -207,6 +219,7 @@ class Opp:
         if is_cre(n): s.died(1, own=True)
         if s.rng.random() > min(1.0, ANSW): s.hand.append(n)             # 'answers worth less': a copy / tutor puts it straight back
         elif s.rng.random() < 0.25 * MUSTP: s.replace_q.append(n)        # it may come back later
+        elif is_cre(n) and not exile: s.gyc = getattr(s, 'gyc', []) + [n]  # 30 Nov: their graveyard of creatures (reanimation targets)
         return True
     def wipe_creatures(s, survive=()):
         g = s.g; n = s.tok + (1 if s.cmd_on else 0) + sum(q for c, q in s.bf.items() if is_cre(c) and c not in survive)
@@ -246,6 +259,28 @@ class Opp:
         """Untapped creatures able to block a flier: flying / reach cards on the board, plus flying tokens (Bitterblossom Faeries)."""
         n = sum(q for c, q in s.bf.items() if is_cre(c) and re.search(r'\b(Flying|Reach)\b', ' '.join(card(c).get('kw') or [])))
         return n + min(s.fly_tok, s.tok)
+    def kill_block(s, pw, kws, att, dry=False):
+        """30 Nov: block to KILL our attacker (att, a Perm) with a nontoken creature whose power is at least its toughness, if that blocker
+        survives or our attacker is not a token. First strike that kills the blocker first saves ours; indestructible attackers are never
+        killed. Returns True if it blocked (no damage through)."""
+        g = s.g
+        if att is None or 'indestructible' in att.tags or {'flying', 'unblockable'} & set(kws) or 'menace' in kws: return False
+        if max(0, s.creatures() - s.tapped_n - getattr(s, 'blocked_n', 0)) < 1: return False
+        tough = att.t + att.ctr
+        def num(x):
+            try: return int(x)
+            except (TypeError, ValueError): return 0
+        cands = [(s.KEY.get(n, 0), n) for n, q in s.bf.items() if q > 0 and is_cre(n) and num(card(n)['p']) >= tough > 0
+                 and (pw < num(card(n)['t']) or (s.KEY.get(n, 0) < 5 and not att.token))]   # a key piece (combo, engine) only blocks if it survives
+        if not cands: return False
+        if dry: return True
+        _, n = min(cands); bt = num(card(n)['t'])
+        s.blocked_n = getattr(s, 'blocked_n', 0) + 1; g.stats['kill_block'] += 1
+        fs = bool({'first strike', 'double strike'} & set(kws))
+        if fs and pw >= bt: s.bf[n] -= 1; s.died(1, own=True); g.stats['kill_block_fs_saved'] += 1; return True
+        if pw >= bt: s.bf[n] -= 1; s.died(1, own=True)
+        if att in g.bf: g.leave(att); g.stats['kill_block_killed'] += 1
+        return True
     def block(s, pw, kws, life):
         """Our attacker (power pw, keywords kws) comes at this opponent (at life). Real blockers: untapped creatures that did not attack last turn.
         A big hit is chumped with the cheapest body (a token first). Returns damage that gets through; a chump blocker dies (dies-triggers fire)."""

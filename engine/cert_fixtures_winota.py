@@ -642,3 +642,10 @@ def _():   # a Human Winota puts in tapped and attacking is still summoning sick
 def _():   # house rule: before the floor Khan (1 to each opponent on entry) is held when an opponent is at 1; from turn 7 it is cast
     g = WN(T=5); g.life = [1, 30, 30]; a = WM().priority(g, 'Khan, Despot by Design') is None
     g2 = WN(T=7); g2.life = [1, 30, 30]; return a and WM().priority(g2, 'Khan, Despot by Design') is not None
+@fx('WN-kill-block')
+def _():   # 30 Nov: an opponent's untapped Craw Wurm (6/4) blocks and kills our 2/2 Human (it survives); an indestructible attacker is never killed;
+           # a token attacker is not blocked by a blocker that would die
+    g = WP(T=7); o = g.pod.opp[1]; o.bf['Craw Wurm'] = 1; p = cre(g, 'Thalia, Guardian of Thraben'); a = o.kill_block(2, set(), p) and not g.on('Thalia, Guardian of Thraben') and o.bf['Craw Wurm'] == 1
+    q = cre(g, 'Mother of Runes'); q.tags.add('indestructible'); o.blocked_n = 0; b = not o.kill_block(1, set(), q)
+    o.bf['Craw Wurm'] = 0; o.bf['Grizzly Bears'] = 1; o.blocked_n = 0; t = g.enter('Soldier', token=True, p=2, t=2, tags=('creature',)); c = not o.kill_block(2, set(), t)
+    return a and b and c

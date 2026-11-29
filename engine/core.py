@@ -881,9 +881,12 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
 GIFT = re.compile(r"its controller (creates|may cast|may search|reveals|draws|gains|puts)|that player (creates|may cast|may search|draws|puts [^.]* onto the battlefield)"
                   r"|(each|target|an) opponent (draws|creates|may (draw|search|put|cast|return))|each player (draws|may draw|may put|creates|returns)"
                   r"|an opponent gains control|at the beginning of your next upkeep, pay|opponents? (may )?(scry|investigate)", re.I)
+CHARGED = re.compile(r'Its controller creates a \d+/\d+ [A-Za-z ]+ creature token')   # 30 Nov: pod.answer gives the opponent this token (GIFT_TOKEN)
 def gift(n):
     """The drawback phrase in card n's text the sim does not charge, or None."""
-    m = GIFT.search(re.sub(r'\([^)]*\)', '', card(n)['text'] or '')); return m.group(0) if m else None
+    t = re.sub(r'\([^)]*\)', '', card(n)['text'] or ''); m = GIFT.search(t)
+    if m and m.group(0).startswith('Its controller creates') and CHARGED.search(t): return None
+    return m.group(0) if m else None
 
 NONGW_SHARE = float(os.environ.get('NONGWSHARE', str((1 + 1 + 2 / 3) / 3)))   # share of the pod's targeted removal that is blue, black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)
 BR_SHARE = float(os.environ.get('BRSHARE', str((1 + 1 + 1 / 3) / 3)))   # share of targeted removal that is black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)
