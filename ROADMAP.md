@@ -53,3 +53,7 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
   candidates; second-opinion adoption only when the owner hands over the call.
 - 29 Nov 2026 - **arcum_v58 ADOPTED** by the strict gate (God-Pharaoh's Statue -> Buried Ruin): base +2.14 [+1.51, +2.77], positive in all 17 worlds,
   worst 'table always focuses us' +1.09. Log: results/adopt_arcum_v58.log.
+- 30 Nov 2026 - wakanda_v17 (Shuri for a Plains) REJECTED, strict gate (worst world +0.06; second opinion PASS). arcum_v59 (Trickbind -> Walking
+  Ballista) REJECTED (+0.38, -0.03 when focused). Both stay as candidates if the table changes.
+- Known simplification kept: opponents only chump-block, never block to kill our attacker (fixture LIM-attack-no-fs-step); small bias in our
+  favour for Wakanda / Winota. Sephiroth's reanimation spells are not modelled (opponents keep no graveyard).
