@@ -258,7 +258,7 @@ def _():   # enters: attaches to a legendary creature (T'Challa) - not to a non-
     h = W(); b = perm(h, 'Stonehewer Giant'); M().resolve(h, 'Mithril Coat'); c2 = next(p for p in h.bf if p.name == 'Mithril Coat')
     p = PG(T=6); tchalla(p); perm(p, 'Mithril Coat'); p.pod.art_wipe()
     from sim_wakanda import eqinfo
-    return g.att.get(id(c)) is t and 'indestructible' in M().kws(g, t) and h.att.get(id(c2)) is not b and p.on('Mithril Coat') and eqinfo('Mithril Coat')['cost'] == 3
+    return g.att.get(c) is t and 'indestructible' in M().kws(g, t) and h.att.get(c2) is not b and p.on('Mithril Coat') and eqinfo('Mithril Coat')['cost'] == 3
 @fx('SY-plate')
 def _():   # equipped creature indestructible: a destroy effect misses; exile still works; the Plate survives an artifact wipe
     g = PG(T=6); t = tchalla(g); eqon(g, 'Darksteel Plate', t); g.pod.kill_creature(2, 'Withering Torment', {'how': 'destroy'}, 'B'); a = g.on(g.cmd)
@@ -310,7 +310,7 @@ def _():   # it is also a colourless land
 def _():   # enters: attaches to our creature; +2/+2 and flying; equip {2}{W}{W} (4)
     g = W(); t = tchalla(g); M().resolve(g, 'Maul of the Skyclaves'); m = next(p for p in g.bf if p.name == 'Maul of the Skyclaves')
     from sim_wakanda import eqinfo
-    return g.att.get(id(m)) is t and 'flying' in M().kws(g, t) and M().power(g, t) == t.p + 2 and eqinfo('Maul of the Skyclaves')['cost'] == 4
+    return g.att.get(m) is t and 'flying' in M().kws(g, t) and M().power(g, t) == t.p + 2 and eqinfo('Maul of the Skyclaves')['cost'] == 4
 @fx('SY-wkabi')
 def _():   # attacking with our commander while we control an artifact of mana value 4+: a 4/4 trampling Rhino; no big artifact: nothing
     g = W(T=8); t = tchalla(g); perm(g, "W'Kabi, Shield of the Nation"); perm(g, 'Sol Ring'); g.lib = ['Wastes'] * 5; M().one_combat(g, t, True); a = sum(1 for p in g.bf if 'Rhino' in p.tags)

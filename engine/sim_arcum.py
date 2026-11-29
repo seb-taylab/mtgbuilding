@@ -385,7 +385,7 @@ class Arcum(Base):
     # ---------------------------------------------------------------- turn structure
     def setup(s, g): g.saga = {}; g.cyst = None; g.untap_used = set(); g.untap_T = -1
     def on_land(s, g, land):
-        if land.name == "Urza's Saga": g.saga[id(land)] = g.T
+        if land.name == "Urza's Saga": g.saga[land] = g.T
         if land.name == 'Saprazzan Skerry': land.tapped = True; land.ctr = 2
     def urza(s, g):
         on = g.on('Urza, Lord High Artificer')
@@ -394,7 +394,7 @@ class Arcum(Base):
             elif not on: p.tags.discard('urzaU')
     def saga(s, g):
         for p in [p for p in g.bf if p.name == "Urza's Saga"]:
-            age = g.T - g.saga.get(id(p), g.T)
+            age = g.T - g.saga.get(p, g.T)
             if age >= 2:
                 pick = next((n for n in (['Sol Ring'] if g.n_lands() < 5 else []) + SAGA_PICK if n in g.lib and re.fullmatch(r'(\{[01]\})?', card(n)['cost'] or '')), None)
                 g.leave(p); g.stats['saga_sac'] += 1

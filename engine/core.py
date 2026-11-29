@@ -270,7 +270,7 @@ class Game:
                 if not s.no_art: out.append([p, set(s.ci), 1])
             elif 'src' in p.tags:                           # module-made mana sources (Vibranium tokens, land auras): colourless unless tagged 'any' or a colour
                 if 'aura' in p.tags:                         # Utopia Sprawl: only while its Forest is still here, only the chosen colour
-                    if getattr(s, 'sprawl_host', {}).get(id(p)) not in s.bf: continue
+                    if getattr(s, 'sprawl_host', {}).get(p) not in s.bf: continue
                     out.append([p, {x for x in p.tags if x in WUBRG}, 1]); continue
                 if not (s.no_art and 'artifact' in p.tags): out.append([p, set(s.ci) if 'any' in p.tags else {'C'}, 1])
             else:

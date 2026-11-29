@@ -94,7 +94,7 @@ def _():   # played as a normal land it has no luck counter: {C} only
     g = WN(); land(g, 'Gemstone Caverns'); return g.can_pay('{1}') and not g.can_pay('{R}')
 @fx('WN-L-saga')
 def _():   # Urza's Saga: II - {2},{T}: a Construct (+1/+1 per artifact); III - an artifact with mana cost {0}/{1} onto the battlefield, Saga sacrificed
-    g = WN(T=3, lib=['Plains', 'Sol Ring', 'Memnite']); [land(g, 'Plains') for _ in range(2)]; sg = land(g, "Urza's Saga"); g.saga[id(sg)] = 2
+    g = WN(T=3, lib=['Plains', 'Sol Ring', 'Memnite']); [land(g, 'Plains') for _ in range(2)]; sg = land(g, "Urza's Saga"); g.saga[sg] = 2
     WM().saga(g); con = [p for p in g.bf if p.name == 'Construct']; pw1 = WM().token_power(g, con[0]) if con else -1
     g.T = 4; [setattr(p, 'tapped', False) for p in g.bf]; WM().saga(g)
     return len(con) == 1 and pw1 == 1 and not g.on("Urza's Saga") and g.on('Sol Ring') and WM().token_power(g, con[0]) == 2   # the Construct is an artifact itself: 1/1, then 2/2 with Sol Ring

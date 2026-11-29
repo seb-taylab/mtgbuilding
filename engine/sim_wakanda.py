@@ -88,12 +88,12 @@ class Wakanda(Base):
                 if t: t.ctr += g.ctrx(); g.stats['dissident_ctr'] += 1
     def n_art(s, g): return sum(1 for p in g.bf if 'artifact' in p.tags or (not p.token and is_art(p.name)))
     def trig_n(s, g, car): return 2 if car is not None and car.name == 'Cloud, Midgar Mercenary' and s.on_carrier(g, car) else 1
-    def on_cmd(s, g, e): a = g.att.get(id(e)); return a is not None and a in g.bf and a.name == g.cmd
-    def aura_on(s, g, p, name): return any(a.name == name and g.aura.get(id(a)) is p for a in g.bf if not a.token)
-    def auras_on(s, g, p): return [a for a in g.bf if not a.token and g.aura.get(id(a)) is p]
+    def on_cmd(s, g, e): a = g.att.get(e); return a is not None and a in g.bf and a.name == g.cmd
+    def aura_on(s, g, p, name): return any(a.name == name and g.aura.get(a) is p for a in g.bf if not a.token)
+    def auras_on(s, g, p): return [a for a in g.bf if not a.token and g.aura.get(a) is p]
     def n_ench(s, g): return sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'])
     def put_aura(s, g, a_name, target):
-        a = g.enter(a_name, sick=False); g.aura[id(a)] = target; g.stats['aura_' + a_name] += 1
+        a = g.enter(a_name, sick=False); g.aura[a] = target; g.stats['aura_' + a_name] += 1
         if g.on('Sram, Senior Edificer') and False: pass
         return a
     def aura_target(s, g):
@@ -101,9 +101,9 @@ class Wakanda(Base):
             o = max([p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS and p.name != g.cmd], key=lambda p: s.power(g, p), default=None)
             if o: return o
         return s.carrier(g) or max([p for p in g.bf if g.is_cre_perm(p) and p.name not in DORKS], key=lambda p: s.power(g, p), default=None)
-    def attached(s, g, e): return g.att.get(id(e)) in g.bf
+    def attached(s, g, e): return g.att.get(e) in g.bf
     def equips(s, g): return [p for p in g.bf if not p.token and is_eq(p.name)]
-    def on_carrier(s, g, car): return [e for e in s.equips(g) if g.att.get(id(e)) is car and car in g.bf]
+    def on_carrier(s, g, car): return [e for e in s.equips(g) if g.att.get(e) is car and car in g.bf]
     def carrier(s, g):
         c = next((p for p in g.bf if p.name == g.cmd), None)
         if c: return c
@@ -126,7 +126,7 @@ class Wakanda(Base):
                 if w != when: continue
                 if w == 'attack':
                     if m.group(3) == 'this creature' and p not in atk: continue
-                    if m.group(3) == 'equipped creature' and g.att.get(id(p)) not in atk: continue
+                    if m.group(3) == 'equipped creature' and g.att.get(p) not in atk: continue
                 n = core.NUM.get(m.group(4)) or int(m.group(4)); kw = tuple(re.split(r', and |, | and ', m.group(9))) if m.group(9) else ()
                 b0 = len(g.bf); g.make((int(m.group(5)), int(m.group(6)), (m.group(8).split()[-1],) + kw), n); g.stats['tok_trig'] += n
                 if m.group(10) and w == 'attack' and isinstance(atk, list):        # 'that are tapped and attacking': they join this attack
@@ -187,7 +187,7 @@ class Wakanda(Base):
                 v += i['sc'][0] * n
         return max(0, v)
     def attach(s, g, e, car):
-        old = g.att.get(id(e)); g.att[id(e)] = car
+        old = g.att.get(e); g.att[e] = car
         if e.name == 'Grafted Exoskeleton' and old is not None and old is not car and old in g.bf: g.sacrifice(old); g.stats['exo_sac'] += 1
         if old is not None and old is not car and old in g.bf and 'germ' in old.tags: g.bf.remove(old)     # a bare 0/0 Germ dies
         if 'indestructible' in eqinfo(e.name)['kw']: car.tags.add('indestructible')
@@ -442,10 +442,10 @@ class Wakanda(Base):
                 else: g.hand.append(x)
             g.gy.append(c); return
         if c in ('Utopia Sprawl', 'Wild Growth'):                     # enchant Forest: when that Forest is tapped for mana, one more of the chosen colour
-            f = next((q for q in g.bf if 'land' in q.tags and not q.token and 'Forest' in card(q.name)['type'] and id(q) not in g.sprawl), None)
+            f = next((q for q in g.bf if 'land' in q.tags and not q.token and 'Forest' in card(q.name)['type'] and q not in g.sprawl), None)
             if not f: g.hand.append(c); return
             col = min(('G', 'W'), key=lambda x: sum(1 for q in g.bf if 'land' in q.tags and not q.token and x in g.land_colours(q.name)))
-            sp = g.enter('Sprawl', token=True, sick=False, tags=('src', 'aura', col)); g.sprawl[id(f)] = sp; g.sprawl_host[id(sp)] = f; return
+            sp = g.enter('Sprawl', token=True, sick=False, tags=('src', 'aura', col)); g.sprawl[f] = sp; g.sprawl_host[sp] = f; return
         if c == 'Vanquish the Horde':                                  # destroy all creatures - ours too (indestructible survives)
             for q in [q for q in g.bf if g.is_cre_perm(q) and 'indestructible' not in q.tags]: g.leave(q)
             s.after_wipe(g); g.control_shot(c); g.gy.append(c); g.stats['vanquish'] += 1; return
@@ -489,7 +489,7 @@ class Wakanda(Base):
         if n == 'Tezzeret, Cruel Captain':
             g.tez_loy = 4; e = s.small_pick(g)
             if e: g.lib.remove(e); g.hand.append(e); g.tez_loy -= 3; g.tez_used = g.T; g.stats['tez_minus3'] += 1
-        if n == "Urza's Saga": g.saga[id(p)] = g.T
+        if n == "Urza's Saga": g.saga[p] = g.T
         if n == 'Weapons Vendor': g.draw(1)
         if n == 'Captain America, Liberator':                                   # an Equipment of mana value 3 or less onto the battlefield
             e = s.eq_pick(g, limit=3)
@@ -500,7 +500,7 @@ class Wakanda(Base):
             if eq:
                 best = max(eq, key=lambda c: card(c)['mv']); g.gy.remove(best); g.enter(best, sick=False); g.stats['forge_anew'] += 1
         if n == 'Kor Outfitter':
-            car = s.carrier(g); loose = [e for e in s.equips(g) if car and g.att.get(id(e)) is not car]
+            car = s.carrier(g); loose = [e for e in s.equips(g) if car and g.att.get(e) is not car]
             if loose: s.attach(g, max(loose, key=lambda e: s.equip_cost(g, e, car)), car)
         if is_art(n) and g.on('Tezzeret, Cruel Captain') and n != 'Tezzeret, Cruel Captain': g.tez_loy += 1
         if is_art(n) and not g.is_land(n): s.artifact_entered(g)
@@ -520,7 +520,7 @@ class Wakanda(Base):
             car = s.carrier(g)
             if car and (i['auto'] or g.on('Hammer of Nazahn') or g.on("Sigarda's Aid")) and not (i['germ'] and car.name != g.cmd) and not (re.search(r'attach it to target legendary creature', g.text(n)) and not s.legendary(car)): s.attach(g, p, car)
     def on_land(s, g, p):
-        if p.name == "Urza's Saga": g.saga[id(p)] = g.T
+        if p.name == "Urza's Saga": g.saga[p] = g.T
     # ---------------- activated abilities, equipping, spare mana ----------------
     def abilities(s, g):
         if g.on('Shalai, Voice of Plenty') and s.can(g, '{4}{G}{G}'):           # {4}{G}{G}: a +1/+1 counter on each creature we control (spare mana, after casting)
@@ -549,7 +549,7 @@ class Wakanda(Base):
             if len(fod) == 3 and tgt:
                 for p in fod: g.leave(p)
                 fm.tapped = True; g.lib.remove(tgt); g.enter(tgt); g.stats['forgemaster'] += 1
-        for p in [p for p in g.bf if p.name == "Urza's Saga" and g.T - g.saga.get(id(p), g.T) >= 2]:
+        for p in [p for p in g.bf if p.name == "Urza's Saga" and g.T - g.saga.get(p, g.T) >= 2]:
             e = s.small_pick(g); g.leave(p)
             if e: g.lib.remove(e); g.enter(e); g.stats['saga'] += 1
     def second(s, g, car):
@@ -561,7 +561,7 @@ class Wakanda(Base):
         k = s.kws(g, car); return s.power(g, car) >= SPLIT and bool(k & {'flying', 'unblockable', 'trample'})
     def split_pass(s, g, car, sc):
         """Loose Equipment: protection - the first piece to T'Challa, the next to the second body; damage pieces to T'Challa until he is 'enough', then to the second body."""
-        loose = [e for e in s.equips(g) if g.att.get(id(e)) not in g.bf and e.name != 'Grafted Exoskeleton']
+        loose = [e for e in s.equips(g) if g.att.get(e) not in g.bf and e.name != 'Grafted Exoskeleton']
         prot = lambda e: bool(eqinfo(e.name)['kw'] & {'hexproof', 'shroud', 'indestructible'})
         for e in sorted(loose, key=lambda e: -eqinfo(e.name)['p']):
             to_sc = (prot(e) and (s.kws(g, car) & {'hexproof', 'shroud'})) or (not prot(e) and s.enough(g, car))
@@ -580,7 +580,7 @@ class Wakanda(Base):
         sc = s.second(g, car)
         if sc is not None:                                                    # two carriers: what T'Challa doesn't need goes on the second body
             done = s.split_pass(g, car, sc)
-        todo = [e for e in s.equips(g) if g.att.get(id(e)) is not car and not (sc is not None and g.att.get(id(e)) is sc) and not (e.name == 'Grafted Exoskeleton' and g.att.get(id(e)) in g.bf) and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and car.name != g.cmd and False)]
+        todo = [e for e in s.equips(g) if g.att.get(e) is not car and not (sc is not None and g.att.get(e) is sc) and not (e.name == 'Grafted Exoskeleton' and g.att.get(e) in g.bf) and not (eqinfo(e.name)['germ'] and g.att.get(e) in g.bf and car.name != g.cmd and False)]
         have = s.kws(g, car)
         need_haste = car.sick and not ('haste' in have)
         def gives_haste(e): return 'haste' in eqinfo(e.name)['kw'] and not (e.name == "Hero's Heirloom" and not s.legendary(car))
@@ -592,10 +592,10 @@ class Wakanda(Base):
         for e in sorted(todo, key=rank):
             c = s.equip_cost(g, e, car)
             if 'power 3 or greater' in (card(e.name)['text'] or '') and s.power(g, car) < 3: continue      # O-Naginata
-            if movers and c > 0 and not (eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf): movers.pop().tapped = True; s.attach(g, e, car); g.stats['equips'] += 1; continue
+            if movers and c > 0 and not (eqinfo(e.name)['germ'] and g.att.get(e) in g.bf): movers.pop().tapped = True; s.attach(g, e, car); g.stats['equips'] += 1; continue
             if vendor and c > 1 and s.can(g, '{1}'): vendor = False; s.spend(g, '{1}'); s.attach(g, e, car); g.stats['equips'] += 1; continue
-            if eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and c > 3: continue        # the Germ keeps swinging on its own
-            if FODDER and eqinfo(e.name)['germ'] and g.att.get(id(e)) in g.bf and sum(1 for q in g.bf if g.is_cre_perm(q) and q is not car) <= 1:
+            if eqinfo(e.name)['germ'] and g.att.get(e) in g.bf and c > 3: continue        # the Germ keeps swinging on its own
+            if FODDER and eqinfo(e.name)['germ'] and g.att.get(e) in g.bf and sum(1 for q in g.bf if g.is_cre_perm(q) and q is not car) <= 1:
                 g.stats['fodder_kept'] += 1; continue                                           # pilot: the Germ is T'Challa's only edict fodder - keep it
             if s.can(g, s.gen(c)):
                 if g.on('Forge Anew') and getattr(g, 'anew_T', -1) != g.T: g.anew_T = g.T
@@ -613,7 +613,7 @@ class Wakanda(Base):
         if r:
             best = max(r, key=lambda p: g.producer(p.name)[1]); best.tapped = False; g.tez_used = g.T; g.stats['tez_untap'] += 1
     def saga_construct(s, g):
-        for p in [p for p in g.bf if p.name == "Urza's Saga" and not p.tapped and g.T - g.saga.get(id(p), g.T) >= 1]:   # chapter II onward
+        for p in [p for p in g.bf if p.name == "Urza's Saga" and not p.tapped and g.T - g.saga.get(p, g.T) >= 1]:   # chapter II onward
             if s.can(g, '{2}'):
                 s.spend(g, '{2}'); p.tapped = True; g.enter('Construct', token=True, p=0, t=0, tags=('creature', 'artifact', 'construct')); g.stats['construct'] += 1
     def fabricate(s, g):
@@ -705,8 +705,8 @@ class Wakanda(Base):
         rest = sorted([p for p in g.bf if g.is_cre_perm(p) and p is not car], key=lambda p: s.power(g, p), reverse=True)
         return ([car] if car else []) + rest[:max(0, n - (1 if car else 0))]
     def drop_auras(s, g):
-        for a in [a for a in g.bf if not a.token and id(a) in g.aura and g.aura[id(a)] not in g.bf]:
-            g.bf.remove(a); g.aura.pop(id(a), None)
+        for a in [a for a in g.bf if not a.token and a in g.aura and g.aura[a] not in g.bf]:
+            g.bf.remove(a); g.aura.pop(a, None)
             if a.name == 'Rancor': g.hand.append(a.name); g.stats['rancor_back'] += 1
             else: g.gy.append(a.name)
     def after_wipe(s, g): g.att = {k: v for k, v in g.att.items() if v in g.bf}; s.drop_auras(g)

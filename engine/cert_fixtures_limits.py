@@ -160,7 +160,7 @@ def _():   # control: T'Challa alone dies to the edict (and the removal is recor
 @fx('FD-husk-germ')
 def _():   # Flayer Husk: living weapon - a 0/0 Germ enters with it attached (1/1)
     g = PV(T=5); g.enter('Flayer Husk', sick=False); ge = [p for p in g.bf if p.name == 'Germ']
-    return len(ge) == 1 and g.att.get(id(next(p for p in g.bf if p.name == 'Flayer Husk'))) is ge[0] and M().power(g, ge[0]) == 1
+    return len(ge) == 1 and g.att.get(next(p for p in g.bf if p.name == 'Flayer Husk')) is ge[0] and M().power(g, ge[0]) == 1
 @fx('FD-bodyguard')
 def _():   # Benevolent Bodyguard: sacrificed, T'Challa gains protection from the removal's colour - the removal fizzles, Bodyguard is gone
     g = PV(T=5); t = tchalla(g); perm(g, 'Benevolent Bodyguard'); ok = g.pod.shielded(t, {'B'})

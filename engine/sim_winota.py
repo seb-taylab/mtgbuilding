@@ -61,7 +61,7 @@ class Winota(Base):
                 if k == 'haste': q.sick = False                              # summoning-sick creatures can attack this combat
         g.stats['odric_share'] += len(have)
     def on_enter(s, g, p):
-        if p.name == "Urza's Saga": g.saga[id(p)] = g.T                  # chapter I on entry; II next turn; III the turn after (then it is sacrificed)
+        if p.name == "Urza's Saga": g.saga[p] = g.T                  # chapter I on entry; II next turn; III the turn after (then it is sacrificed)
         if g.on('Kira Nerys, Firebrand') and p.name != 'Kira Nerys, Firebrand' and g.is_cre(p.name): p.tmp += 1     # +1/+1 until end of turn
         if g.is_cre(p.name): s.goldnight(g, p)
         if g.is_cre(p.name) and human(p.name) and g.on('Théoden, King of Rohan'):    # Théoden or another Human enters: target creature gains double strike until end of turn
@@ -331,7 +331,7 @@ class Winota(Base):
         """Urza's Saga, precombat main: chapter II from its second turn - {2},{T}: a 0/0 Construct (+1/+1 per artifact we control, a non-Human attacker);
         chapter III on its third turn - search for an artifact with mana cost {0} or {1}, put it onto the battlefield, sacrifice the Saga."""
         for p in [p for p in g.bf if p.name == "Urza's Saga"]:
-            age = g.T - g.saga.get(id(p), g.T)
+            age = g.T - g.saga.get(p, g.T)
             if age >= 2:
                 pick = next((n for n in (['Sol Ring', 'Mana Vault'] if g.n_lands() < 4 else []) + SAGA_PICK if n in g.lib and re.fullmatch(r'(\{[01]\})?', card(n)['cost'] or '')), None)
                 g.leave(p); g.stats['saga_sac'] += 1
