@@ -1,0 +1,29 @@
+CUT: ['Forest', 'Forest', 'Island', 'Island']
+ADD: ['Negate', 'Swan Song', 'Force of Negation', 'Fierce Guardianship']
+  Negate | {1}{U} | Instant | Counter target noncreature spell.
+  Swan Song | {U} | Instant | Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.
+  Force of Negation | {1}{U}{U} | Instant | If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost. / Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+  Fierce Guardianship | {2}{U} | Instant | If you control a commander, you may cast this spell without paying its mana cost. / Counter target noncreature spell.
+FLAG Swan Song: 'Its controller creates' is not charged by the sim (NOT READ)
+ANSWERS (removal, counters, locks): 5 -> 9
+LEGALITY / GC / COMBOS: PASS
+base                                   gain  -2.87 [ -4.72, -1.01]  A T8/pw [24.9, 63.9]  B T8/pw [23.1, 61.8]
+Krenko answered early less often       gain  -3.15 [ -5.01, -1.29]  A T8/pw [24.4, 62.1]  B T8/pw [22.5, 59.6]
+Krenko never answered early            gain  -3.23 [ -5.08, -1.37]  A T8/pw [23.7, 59.7]  B T8/pw [21.7, 57.2]
+Sephiroth answered from turn 6         gain  -2.95 [ -4.80, -1.10]  A T8/pw [25.1, 64.9]  B T8/pw [23.2, 62.9]
+open politics (all answer all)         gain  -3.38 [ -5.27, -1.48]  A T8/pw [25.3, 63.5]  B T8/pw [23.5, 60.3]
+attacks come at us more                gain  -3.42 [ -5.26, -1.59]  A T8/pw [22.8, 58.2]  B T8/pw [20.7, 55.5]
+attacks come at us less                gain  -2.31 [ -4.16, -0.45]  A T8/pw [27.6, 70.8]  B T8/pw [26.0, 69.4]
+opponents never hit each other         gain  -2.92 [ -4.77, -1.08]  A T8/pw [23.9, 61.6]  B T8/pw [21.9, 59.8]
+removed pieces come back fast          gain  -2.96 [ -4.82, -1.10]  A T8/pw [24.9, 63.4]  B T8/pw [23.0, 61.2]
+fast pod (they develop a turn sooner)  gain  -4.51 [ -6.36, -2.65]  A T8/pw [20.2, 44.9]  B T8/pw [18.1, 40.1]
+slow pod (a turn later)                gain  -1.64 [ -3.51,  0.22]  A T8/pw [26.2, 69.6]  B T8/pw [25.2, 68.2]
+table always focuses us                gain  -3.27 [ -5.05, -1.49]  A T8/pw [19.7, 52.5]  B T8/pw [17.7, 50.0]
+table ignores us                       gain  -2.45 [ -4.38, -0.52]  A T8/pw [28.9, 72.7]  B T8/pw [27.5, 70.7]
+our answers fire freely                gain  -3.41 [ -5.27, -1.55]  A T8/pw [25.6, 65.4]  B T8/pw [23.5, 62.8]
+pod hits us 2.5x harder (Forge pressure) gain  -3.27 [ -5.14, -1.41]  A T8/pw [20.4, 37.7]  B T8/pw [18.5, 35.0]
+She-Ra in Krenko's seat (assumed list) gain   0.10 [ -1.82,  2.02]  A T8/pw [26.1, 61.1]  B T8/pw [25.1, 63.3]
+She-Ra, turn-6 lock as the owner says  gain   5.66 [  3.85,  7.47]  A T8/pw [16.5, 40.6]  B T8/pw [18.4, 48.1]
+NOT ROBUST in every world ../decks/aesi_landfall_v10 -> ../decks/aesi_landfall_v11
+VERDICT: REJECT: gain not above zero in every situation ../decks/aesi_landfall_v10 -> ../decks/aesi_landfall_v11
+Reading: a trade-off, not a winner. +5.7 [3.9, 7.5] when the Krenko player brings She-Ra as described (pod win 40.6 -> 48.1); about -3 in every Krenko-table situation. Kept as the 'She-Ra night' list, not adopted as the default.
