@@ -126,7 +126,7 @@ class Winota(Base):
         if not hum: g.lib += top; return None
         best = min(hum, key=lambda c: HIT_RANK.index(c) if c in HIT_RANK else 99)
         top.remove(best); g.rng.shuffle(top); g.lib += top
-        p = g.enter(best, sick=False); p.tapped = True; p.tags.add('indestructible'); p.tags.add('ind_t'); atk.append(p); g.stats['winota_hits'] += 1
+        p = g.enter(best, sick='Haste' not in (card(best).get('kw') or [])); p.tapped = True; p.tags.add('indestructible'); p.tags.add('ind_t'); atk.append(p); g.stats['winota_hits'] += 1   # tapped and attacking - still summoning sick: no extra-combat attack (29 Nov audit)
         return p
     def power(s, g, atk, dec=None):
         anthem = 1 if g.on('Captain Jean-Luc Picard') else 0
@@ -161,7 +161,7 @@ class Winota(Base):
         for p in dec: p.tapped = not ('od_vigilance' in p.tags or (not p.token and 'Vigilance' in (card(p.name).get('kw') or [])))   # vigilance: attacks without tapping (stays a blocker)
         atk = list(dec); names = [p.name for p in dec]
         if g.on('General Kreat, the Boltbringer') and any('goblin' in p.tags or (not p.token and 'Goblin' in card(p.name)['type']) for p in dec):   # one or more Goblins attack: a 1/1 Goblin tapped and attacking
-            t = g.enter('Goblin', token=True, p=1, t=1, tags=('creature', 'goblin')); t.sick = False; t.tapped = True; atk.append(t); g.stats['kreat_goblin'] += 1
+            t = g.enter('Goblin', token=True, p=1, t=1, tags=('creature', 'goblin')); t.tapped = True; atk.append(t); g.stats['kreat_goblin'] += 1   # no haste: not in an extra combat
         if g.on('Karlach, Fury of Avernus') and first:                            # whenever we attack, first combat: attackers untap, first strike, one more combat
             for p in dec: p.tags.add('fs_t')
         trig = [p for p in dec if p.token or not human(p.name)]
@@ -173,14 +173,14 @@ class Winota(Base):
                 for _ in range(max(0, kp)): g.enter('Goblin', token=True, p=1, t=1, tags=('creature', 'goblin'))
                 g.stats['tsk_goblins'] += kp
             if p.name == 'Stadium Headliner':                                # mobilize 1: a tapped and attacking Warrior (sacrificed at end of turn)
-                w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.sick = False; w.tapped = True; atk.append(w)
+                w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.tapped = True; atk.append(w)   # mobilize: no haste
             if p.name == 'Scourge of the Throne' and getattr(g, 'scourge_T', -1) != g.T:   # sent at the player with the most life: dethrone counter; first attack this turn: untap attackers, one more combat
                 g.scourge_T = g.T; p.ctr += 1; g.scourge_extra = True; g.stats['scourge'] += 1
             elif p.name == 'Scourge of the Throne': p.ctr += 1
         if len(dec) == 1:                                                   # exalted: attacks alone
             dec[0].tmp += sum(1 for q in g.bf if q.name == 'Goblin Champion'); g.stats['exalted'] += sum(1 for q in g.bf if q.name == 'Goblin Champion')
         if 'Voice of Victory' in names:                                     # mobilize 2: tapped and attacking (no Winota trigger)
-            for _ in range(2): w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.sick = False; w.tapped = True; atk.append(w)
+            for _ in range(2): w = g.enter('Warrior', token=True, p=1, t=1, tags=('creature', 'warrior')); w.tapped = True; atk.append(w)   # mobilize: no haste
         if 'Myrel, Shield of Argive' in names:                              # X 1/1 Soldier artifact tokens, X = Soldiers we control (not attacking)
             x = sum(1 for q in g.bf if 'soldier' in q.tags or (not q.token and 'Soldier' in card(q.name)['type']))
             for _ in range(x):

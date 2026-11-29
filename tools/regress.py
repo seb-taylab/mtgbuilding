@@ -17,7 +17,7 @@ def run():
     out = {}
     for tname, env in TABLES.items():
         for mod, deck in DECKS:
-            e = dict(os.environ, POD='1', **env)
+            e = dict(os.environ, POD='1', PYTHONHASHSEED='0', **env)       # results must not depend on set order (29 Nov audit: She-Ra's set iteration did)
             r = subprocess.run([sys.executable, '-c', code, mod, deck, str(N)], cwd=os.path.join(ROOT, 'engine'), env=e, capture_output=True, text=True)
             out['%s/%s' % (tname, deck)] = json.loads(r.stdout.strip().splitlines()[-1])
     return out

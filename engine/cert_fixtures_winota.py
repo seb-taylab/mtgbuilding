@@ -634,3 +634,7 @@ def _():   # 'for as long as you control Yuffie': Yuffie leaves - Coat of Arms g
     g.leave(y); b = k.bf['Coat of Arms'] == 1 and not g.on('Coat of Arms')
     k.bf['Coat of Arms'] = 1; y = cre(g, 'Yuffie, Materia Hunter'); c = next(p for p in g.bf if p.name == 'Coat of Arms'); g.leave(c)
     return a and b and 'Coat of Arms' not in g.gy and k.bf['Coat of Arms'] == 0
+@fx('WN-winota-human-sick')
+def _():   # a Human Winota puts in tapped and attacking is still summoning sick: untapped by Karlach / Celebrant it cannot attack in the extra combat (no haste)
+    g = WN(lib=['Plains', 'Thalia, Guardian of Thraben', 'Plains']); winota(g); cre(g, 'Memnite'); atk = WM().attackers(g)
+    h = WM().winota_trigger(g, atk); h.tapped = False; return h in atk and h not in WM().attackers(g)

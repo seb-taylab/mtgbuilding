@@ -557,7 +557,7 @@ class Shera(Opp):
         super().__init__(*a)
         if s.rng.random() < SHERA_GUAR:                                   # world: her real list finds a line early (its pieces start in her opening hand)
             line = sorted(LINES, key=lambda l: (l[1] != 'mana', len(l[0])))[s.rng.randrange(5)][0]
-            for n in line:
+            for n in sorted(line):                                        # sorted: set order changes with Python's hash seed (29 Nov audit)
                 if n in s.lib:
                     s.lib.remove(n); j = next((i for i, c in enumerate(s.hand) if not is_land(c) and c not in PIECES), None)
                     if j is not None: s.lib.append(s.hand.pop(j))
@@ -576,7 +576,7 @@ class Shera(Opp):
         """(missing pieces, result) for each line, closest first."""
         out = []
         for p, r in LINES:
-            m = [n for n in p if not s.have(n)]
+            m = [n for n in sorted(p) if not s.have(n)]
             out.append((len(m) + (0.5 if r == 'mana' and not s.cmd_on else 0), m, r))
         return sorted(out, key=lambda x: x[0])
     def missing(s):
@@ -585,7 +585,7 @@ class Shera(Opp):
         return (held or st)[0][1]
     def combo_live(s):
         for p, r in LINES:
-            if all(s.on(n) for n in p) and (r == 'win' or s.cmd_on): return True
+            if all(s.on(n) for n in sorted(p)) and (r == 'win' or s.cmd_on): return True
         return False
     def live_lock(s): return s.combo_live()
     def spell(s, c):
