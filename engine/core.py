@@ -127,10 +127,11 @@ def pips(cost):
     return c
 
 class Perm:
-    __slots__ = ('name', 'sick', 'tapped', 'p', 't', 'ctr', 'token', 'tags', 'tmp', 'hit_T', 'born')
+    __slots__ = ('name', 'sick', 'tapped', 'p', 't', 'ctr', 'token', 'tags', 'tmp', 'hit_T', 'born', 'owner', 'held_by')   # owner: opponent seat for a card we took / cast from them
     def __init__(s, name, sick=True, token=False, p=0, t=0, tags=()):
         s.name, s.sick, s.tapped, s.token = name, sick, False, token
         s.p, s.t, s.ctr, s.tags, s.tmp, s.hit_T, s.born = p, t, 0, set(tags), 0, 0, -1
+        s.owner = s.held_by = None
 
 class Game:
     def __init__(s, deck, cmd, mod, rng, mode='gold', maxT=14):
@@ -353,6 +354,13 @@ class Game:
             s.lib.insert(int(s.rng.random() * (len(s.lib) + 1)), perm.name); s.stats['colossus_shuffled'] += 1; return   # Darksteel Colossus
         if to == 'gy' and s.is_cre_perm(perm): s.died_T = s.T          # morbid (Caravan Vigil)
         if perm.token: return
+        for q in [q for q in list(s.bf) if getattr(q, 'held_by', None) is perm]:   # 29 Nov audit: control 'for as long as you control X' ends with X (Yuffie)
+            s.bf.remove(q); o = s.pod.opp[q.owner] if (s.pod and getattr(s.pod, 'opp', None)) else None
+            if o is not None and not o.dead: o.bf[q.name] += 1
+            s.stats['steal_returned'] += 1
+        if getattr(perm, 'owner', None) is not None:                    # an opponent's card under our control: it goes to ITS owner's graveyard, not ours
+            if to == 'hand' and s.pod and getattr(s.pod, 'opp', None) and not s.pod.opp[perm.owner].dead: s.pod.opp[perm.owner].hand.append(perm.name)
+            return
         if perm.name == s.cmd: s.cmd_zone = True; s.tax += 2; return
         if to == 'gy': s.gy.append(perm.name)
         if to == 'hand': s.hand.append(perm.name)                       # bounced to its owner's hand (karoo)

@@ -176,3 +176,7 @@ def _():   # Inventors' Fair is a land with a paid ability ({4}, {T}, sacrifice:
     import core, random, sim_arcum as A
     D, C = core.load('../decks/arcum_v57'); g = core.Game(D, C, A.MOD, random.Random(1), 'gold'); g.bf = []; g.hand = ["Inventors' Fair", 'Evolving Wilds']; g.lib = ['Island'] * 5
     g.play_land("Inventors' Fair"); a = g.on("Inventors' Fair"); g.play_land('Evolving Wilds'); return a and not g.on('Evolving Wilds') and g.on('Island')
+@fx('POD-dead-seat-silent')
+def _():   # an eliminated player casts nothing: Krenko at 0 life holding Swords and Counterspell can neither cast them nor answer our attack
+    g = NG(); p = g.pod; p.hand[0] = ['Swords to Plowshares', 'Counterspell']; g.life[0] = 0; p.opp[0].dead = True
+    return not p.can_cast(0, 'Swords to Plowshares') and not p.can_cast(0, 'Counterspell')

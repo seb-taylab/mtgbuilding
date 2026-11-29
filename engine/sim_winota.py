@@ -93,7 +93,7 @@ class Winota(Base):
                         v = o.KEY.get(n, 0) * 2 + threats.ROCK.get(n, 0)
                         if best is None or v > best[0]: best = (v, o, n)
             if best:
-                best[1].bf[best[2]] -= 1; g.enter(best[2], sick=False); g.stats['yuffie_steal'] += 1
+                best[1].bf[best[2]] -= 1; q = g.enter(best[2], sick=False); q.owner = best[1].k; q.held_by = p; g.stats['yuffie_steal'] += 1   # theirs, while we control Yuffie
     def on_token(s, g, p):
         if g.on('Kira Nerys, Firebrand') and 'creature' in p.tags: p.tmp += 1
         if 'creature' in p.tags: s.kreat(g)
@@ -256,7 +256,7 @@ class Winota(Base):
         if not o.lib: return
         x = o.lib.pop(0); g.stats['ragavan_exiled'] += 1
         if threats.is_land(x) or not set(card(x)['ci']) <= set(g.ci) or not g.can_pay(card(x)['cost'] or '{0}'): return
-        if g.is_cre(x): g.pay(card(x)['cost'] or '{0}'); g.enter(x); g.stats['ragavan_cast'] += 1
+        if g.is_cre(x): g.pay(card(x)['cost'] or '{0}'); q = g.enter(x); q.owner = o.k; g.stats['ragavan_cast'] += 1     # their card: dies into their graveyard
         elif g.REMOVAL.search(g.text(x)) and g.pod.answer(x): g.pay(card(x)['cost'] or '{0}'); g.stats['ragavan_cast'] += 1
     def kws(s, g, p, battalion=False):
         k = set()

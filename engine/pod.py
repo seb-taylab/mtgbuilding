@@ -124,6 +124,7 @@ class Pod:
     def noncre_cap(s): return s.g.on('Deafening Silence') or s.g.on('Ethersworn Canonist')  # one noncreature (Deafening) / one nonartifact (Canonist) spell each turn - their answers are both
     def can_cast(s, k, c):
         """Opponent k can afford c now (Thalia's tax) and has not used its one spell this turn under Archon of Emeria."""
+        if s.g.life[k] <= 0 or (s.opp and s.opp[k].dead): return False       # 29 Nov audit: an eliminated player casts nothing
         if s.archon() and s.cast_n[k] >= 1: return False
         if s.noncre_cap() and s.noncre_n[k] >= 1: return False
         if getattr(s.g, 'hope_k', -1) == k and getattr(s.g, 'hope_T', -9) == s.g.T: return False        # Hope of Ghirapur: no noncreature spells (all their answers are)
@@ -419,6 +420,7 @@ class Pod:
                 s.opp[Y].end_draw([b - a for b, a in zip(before, list(g.life) + [g.mylife])])   # ... and at the end of each of their turns
                 s.cur_k = -1
                 if g.mylife <= 0: return
+                if g.life[k] <= 0: s.opp[k].dead = True; continue           # died on its own turn (paid life, a drain): no draw, no answers
             s.draw(k)
             if s.opp and k == Y and s.opp[Y].on('Emet-Selch of the Third Seat') and not g.on('Soulless Jailer') and not g.on('Drannith Magistrate') and getattr(s, 'emet_T', -1) != g.T:
                 back = next((c for c in s.gy[Y] if CARDS[c][1] in ('kill', 'counter', 'wipe') and CARDS[c][4] in ('i', 's')), None)   # once a turn: an instant/sorcery from her graveyard (then exiled)
@@ -581,6 +583,7 @@ class Pod:
         if not s.threat(): return
         if s.our_lock(): g.stats['pod_locked_out'] += 1; return
         for k in range(3):
+            if g.life[k] <= 0 or (s.opp and s.opp[k].dead): continue      # 29 Nov audit: eliminated players answered our attacks
             for c in list(s.hand[k]):
                 _, kind, prm, mv, sp, cols = CARDS[c]
                 if sp != 'i' or mv + s.tax(c) > s.mana() + (2 if c in ('Deadly Rollick', 'Deadly Rollick#Y', 'Fierce Guardianship', 'Snuff Out', 'Flare of Malice') else 0): continue
@@ -606,6 +609,7 @@ class Pod:
         import threats
         for kk, cc in [(Y, c) for c in list(s.hand[Y])] + ([(0, c) for c in list(s.hand[0])] if threats.SHERA else []):   # She-Ra holds counters too
             _, kind, prm, mv, sp, cols = CARDS[cc]
+            if g.life[kk] <= 0 or (s.opp and s.opp[kk].dead): continue    # 29 Nov audit: an eliminated player's counterspell
             if kind != 'counter': continue
             if not prm.get('any') and 'Creature' in card(c)['type']: continue
             if mv + s.tax(cc) > s.mana() and cc != 'Fierce Guardianship': continue

@@ -628,3 +628,9 @@ def _():   # haste; exalted: a creature attacking alone gets +1/+1
 def _():   # flying; attacks the player with the most life: +1/+1 counter; the first time this turn: untap attackers, one more combat
     g = WP(T=8); g.lib = ['Plains'] * 20; g.life = [20, 40, 30]; s = cre(g, 'Scourge of the Throne'); r1 = WM().one_combat(g, True)
     return r1 and s.ctr == 1 and g.life[1] < 40 and g.life[0] == 20 and 'flying' in WM().kws(g, s) and not s.tapped
+@fx('WN-yuffie-returns')
+def _():   # 'for as long as you control Yuffie': Yuffie leaves - Coat of Arms goes back to Krenko; a stolen card that dies goes to ITS owner's graveyard, not ours
+    g = WP(T=7); k = g.pod.opp[0]; k.bf['Coat of Arms'] = 1; y = cre(g, 'Yuffie, Materia Hunter'); a = g.on('Coat of Arms')
+    g.leave(y); b = k.bf['Coat of Arms'] == 1 and not g.on('Coat of Arms')
+    k.bf['Coat of Arms'] = 1; y = cre(g, 'Yuffie, Materia Hunter'); c = next(p for p in g.bf if p.name == 'Coat of Arms'); g.leave(c)
+    return a and b and 'Coat of Arms' not in g.gy and k.bf['Coat of Arms'] == 0
