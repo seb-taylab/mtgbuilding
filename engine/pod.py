@@ -310,7 +310,8 @@ class Pod:
     def kill_creature(s, k, c, prm, cols):
         g = s.g; s._caster = k; car = s.target_cre()
         import combo
-        tgt = combo.target(g, 'creature') or car or next((p for p in g.bf if p.name == g.cmd), None)
+        import combo2
+        tgt = combo.target(g, 'creature') or combo2.target(g, 'creature') or car or next((p for p in g.bf if p.name == g.cmd), None)
         sc = g.mod.second(g, car) if hasattr(g.mod, 'second') else None
         if sc is not None and tgt is car and s.ppow(sc) + 3 * len(g.mod.on_carrier(g, sc)) > s.ppow(car) + 3 * len(g.mod.on_carrier(g, car)): tgt = sc   # the bigger threat
         if tgt is None: return False
@@ -330,7 +331,8 @@ class Pod:
         """What an artifact / nonland answer hits: Cosmic Cube, Super State, Akroma's Memorial, Genji Glove, then the best Equipment."""
         g = s.g
         import combo
-        ct = combo.target(g, 'noncreature')
+        import combo2
+        ct = combo.target(g, 'noncreature') or combo2.target(g, 'noncreature')
         if ct is not None: return ct
         for n in ('Super State', 'Cosmic Cube', "Akroma's Memorial", 'Genji Glove', 'The Ten Rings'):
             p = next((q for q in g.bf if q.name == n and not q.token), None)

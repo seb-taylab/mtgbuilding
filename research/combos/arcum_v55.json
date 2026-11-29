@@ -1,0 +1,2757 @@
+{
+ "included": [],
+ "includedByChangingCommanders": [],
+ "almostIncluded": [
+  {
+   "id": "513-5034--46",
+   "cards": [
+    "Hullbreaker Horror",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 373178,
+   "steps": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be cast using {C} by paying its mana cost.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}. \nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.\nIf the permanent can be cast by paying {0}, this combo nets infinite colorless mana.",
+   "prereq": ""
+  },
+  {
+   "id": "4131-4547",
+   "cards": [
+    "Basalt Monolith",
+    "Forsaken Monument"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 68400,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "4131-4235",
+   "cards": [
+    "Rings of Brighthearth",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 54924,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {3}.\nRings of Brighthearth triggers, causing you to pay {2} to copy Basalt Monolith's last ability.\nResolve the copy of Basalt Monolith's last ability, untapping it.\nActivate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nResolve the Basalt Monolith ability from step 2, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "542-5034",
+   "cards": [
+    "Tidespout Tyrant",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 38408,
+   "steps": "Cast Sol Ring by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using {C} from the battlefield to your hand.\nActivate Sol Ring by tapping it, adding {C}{C}.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Sol Ring from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control a nontoken permanent that can be cast using {C}."
+  },
+  {
+   "id": "4131-5390",
+   "cards": [
+    "Basalt Monolith",
+    "Forensic Gadgeteer"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 26893,
+   "steps": "Activate Basalt Monolith's first activated ability by tapping it, adding {C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {2}, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1432-5963",
+   "cards": [
+    "Marvin, Murderous Mimic",
+    "Ioreth of the Healing House"
+   ],
+   "produces": [
+    "Infinite untap of legendary creatures you control",
+    "Infinite mana legendary creatures you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 26121,
+   "steps": "Activate Marvin using Ioreth's second ability by tapping it, untapping Ioreth and another legendary creature.\nActivate Ioreth's second ability by tapping it, untapping Marvin and another legendary creature.\nRepeat.",
+   "prereq": "There is at least one other legendary creature on the battlefield.\nMarvin and Ioreth do not have summoning sickness."
+  },
+  {
+   "id": "181-1571",
+   "cards": [
+    "Cybermen Squadron",
+    "Blightsteel Colossus"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 19332,
+   "steps": "Declare Blightsteel Colossus as an attacker.\nBlightsteel Colossus' myriad ability triggers, creating a token copy of it attacking each other opponent.\nDeal combat damage using Blightsteel Colossus and the Blightsteel Colossus tokens.\nEach opponent loses the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "Blightsteel Colossus does not have summoning sickness. Opponents are unable to block creatures you control."
+  },
+  {
+   "id": "578-2645",
+   "cards": [
+    "Staff of Domination",
+    "Metalworker"
+   ],
+   "produces": [
+    "Tap all creatures opponents control",
+    "Infinite card draw",
+    "Infinite colorless mana",
+    "Infinite draw triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 12290,
+   "steps": "Activate Metalworker by tapping it, adding at least six {C}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Metalworker.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+   "prereq": "Metalworker does not have summoning sickness. You have at least three artifact cards in hand."
+  },
+  {
+   "id": "542-4009",
+   "cards": [
+    "Tidespout Tyrant",
+    "Mox Opal"
+   ],
+   "produces": [
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 12087,
+   "steps": "Cast Mox Opal by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using one colored mana from the battlefield to your hand.\nActivate Mox Opal by tapping it, adding one mana of any color.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Mox Opal from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control at least three artifacts.\nYou control a nontoken permanent that can be cast using one colored mana."
+  },
+  {
+   "id": "4131-5149",
+   "cards": [
+    "Power Artifact",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 11235,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {1}, untapping it.\nRepeat.",
+   "prereq": "Power Artifact attached to Basalt Monolith."
+  },
+  {
+   "id": "4131-4684",
+   "cards": [
+    "Basalt Monolith",
+    "Mesmeric Orb"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 10208,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {3}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nMesmeric Orb triggers, causing you to mill a card.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1167-1384",
+   "cards": [
+    "Mindslaver",
+    "Academy Ruins"
+   ],
+   "produces": [
+    "You control one opponent on each of their turns",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 7515,
+   "steps": "Use Mindslaver's ability targeting an opponent.\nActivate Academy Ruins's ability targeting Mindslaver in graveyard.\nPass to opponent's turn.\nPass to your turn and draw Mindslaver.\nPlay Mindslaver, use it, and target it with Academy Ruins.",
+   "prereq": ""
+  },
+  {
+   "id": "3363-4067",
+   "cards": [
+    "Mind Over Matter",
+    "The One Ring"
+   ],
+   "produces": [
+    "Near-infinite card draw",
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 7328,
+   "steps": "Activate The One Ring by tapping it, putting a burden counter on it and then causing you to draw a card for each burden counter on it.\nActivate Mind Over Matter by discarding a card, untapping The One Ring.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "457-4331-4947--44",
+   "cards": [
+    "Drafna, Founder of Lat-Nam",
+    "Urza, Lord High Artificer",
+    "Sai, Master Thopterist"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite creature ETB",
+    "Infinite storm count",
+    "Infinite tapped creature tokens"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 5162,
+   "steps": "Cast the artifact by paying {0}.\nSai triggers, creating a 1/1 Thopter artifact creature token.\nActivate Urza's first ability twice by tapping the nontoken artifact and the Thopter, adding {U}{U}.\nActivate Drafna's first ability by paying {1}{U}, returning the nontoken artifact to your hand from the battlefield.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "513-1778-3652",
+   "cards": [
+    "Hullbreaker Horror",
+    "Memnite",
+    "Ornithopter"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 4958,
+   "steps": "Cast the creature with mana cost {0} from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other creature with mana cost {0} from the battlefield to your hand.\nResolve the spell cast in step 1.\nRepeat.",
+   "prereq": "One of the creatures with mana cost {0} must be in your hand with the other being on the battlefield."
+  },
+  {
+   "id": "1571-3851",
+   "cards": [
+    "Blightsteel Colossus",
+    "Blade of Selves"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 4760,
+   "steps": "Declare Blightsteel Colossus as an attacker.\nBlightsteel Colossus' myriad ability triggers, creating a token copy of itself attacking each other opponent.\nDeal combat damage with each Blightsteel Colossus, giving each opponent eleven poison counters.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Blade of Selves attached to Blightsteel Colossus.\nBlightsteel Colossus does not have summoning sickness.\nOpponents are unable to block and kill your creatures."
+  },
+  {
+   "id": "513-1003-3652",
+   "cards": [
+    "Hullbreaker Horror",
+    "Phyrexian Walker",
+    "Ornithopter"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 4682,
+   "steps": "Cast the creature with mana cost {0} from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other creature with mana cost {0} from the battlefield to your hand.\nResolve the spell cast in step 1.\nRepeat.",
+   "prereq": "One of the creatures with mana cost {0} must be in your hand with the other being on the battlefield."
+  },
+  {
+   "id": "876-4944",
+   "cards": [
+    "Crackdown Construct",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinitely large creature until end of turn"
+   ],
+   "identity": "C",
+   "bracket": "O",
+   "popularity": 4079,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting any creature you control except the creature that has Lightning Greaves attached.\nCrackdown Construct triggers, giving it +1/+1 until end of turn.\nResolve Lightning Greaves's equip ability.\nRepeat.",
+   "prereq": "You control another creature."
+  },
+  {
+   "id": "578-1978",
+   "cards": [
+    "Metalworker",
+    "Voltaic Construct"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite untap of artifact creatures you control"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 4039,
+   "steps": "Activate Metalworker by tapping it, revealing at least two artifact cards from your hand, and adding at least {C}{C}{C}{C}.\nActivate Voltaic Construct by paying {2}, untapping Metalworker.\nRepeat.",
+   "prereq": "You have at least two artifact cards in hand.\nMetalworker does not have summoning sickness."
+  },
+  {
+   "id": "703-1562",
+   "cards": [
+    "Astral Dragon",
+    "Machine God's Effigy"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite creature token copies of all noncreature permanents",
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite noncreature artifact token copies of all creatures"
+   ],
+   "identity": "U",
+   "bracket": "P",
+   "popularity": 3879,
+   "steps": "Cast Astral Dragon by paying {6}{U}{U}.\nAstral Dragon enters the battlefield, targeting Machine God's Effigy.\nUse Machine God's Effigy's ability to have both tokens instead enter as noncreature artifact token copies of Astral Dragon with \"{T}: Add {U}\".\nBoth Astral Dragon copies trigger.\nRepeat from step 2 any number of times, creating an additional Astral Dragon trigger on the stack each loop.\nOnce you have infinite Astral Dragon triggers, resolve them all, creating infinite copies of all noncreature permanents that are 3/3 Dragon creatures in addition to their other types.\nYou may also targe",
+   "prereq": ""
+  },
+  {
+   "id": "1792-7340",
+   "cards": [
+    "Sewer-veillance Cam",
+    "Retraction Helix"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3422,
+   "steps": "Activate the mana-producing creature by tapping it, adding at least {U}.\nCast Retraction Helix by paying {U}, targeting the mana-producing creature.\nCast Sewer-veillance Cam by paying {U}.\nWhen Sewer-veillance Cam enters, it triggers, untapping the creature targeted by Retraction Helix.\nActivate the creature targeted by Retraction Helix by tapping it, returning Sewer-veillance Cam from the battlefield to your hand.\nWhen Sewer-veillance Cam leaves the battlefield, it triggers, untapping the creature targeted by Retraction Helix.\nActivate the mana-producing creature by tapping it, adding at leas",
+   "prereq": "You control a creature that doesn't have summoning sickness and that can tap to produce at least {U}."
+  },
+  {
+   "id": "578-7282",
+   "cards": [
+    "Chrome Dome",
+    "Metalworker"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite colorless mana",
+    "Infinite copies of artifacts you control with haste",
+    "Infinite creature tokens with haste",
+    "Infinite death triggers",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "C",
+   "bracket": "O",
+   "popularity": 3039,
+   "steps": "Activate Chrome Dome by paying {5}, creating a token copy of Metalworker with haste.\nActivate the Metalworker token by tapping it, revealing three artifact cards from your hand and adding six {C}.\nRepeat.",
+   "prereq": "You have three or more artifact cards in hand."
+  },
+  {
+   "id": "4067-4857",
+   "cards": [
+    "Mind Over Matter",
+    "Temple Bell"
+   ],
+   "produces": [
+    "Infinite looting",
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Near-infinite card draw for each opponent",
+    "Near-infinite draw triggers for each opponent"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 3027,
+   "steps": "Activate Temple Bell by tapping it, causing each player to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Temple Bell.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "513-3652-3661",
+   "cards": [
+    "Hullbreaker Horror",
+    "Ornithopter",
+    "Shield Sphere"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 2789,
+   "steps": "Cast the creature with mana cost {0} from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other creature with mana cost {0} from the battlefield to your hand.\nResolve the spell cast in step 1.\nRepeat.",
+   "prereq": "One of the creatures with mana cost {0} must be in your hand with the other being on the battlefield."
+  },
+  {
+   "id": "1458-7340",
+   "cards": [
+    "Sewer-veillance Cam",
+    "Banishing Knack"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 2786,
+   "steps": "Activate the mana-producing creature by tapping it, adding at least {U}.\nCast Banishing Knack by paying {U}, targeting the mana-producing creature.\nCast Sewer-veillance Cam by paying {U}.\nWhen Sewer-veillance Cam enters, it triggers, untapping the creature targeted by Banishing Knack.\nActivate the creature targeted by Banishing Knack by tapping it, returning Sewer-veillance Cam from the battlefield to your hand.\nWhen Sewer-veillance Cam leaves the battlefield, it triggers, untapping the creature targeted by Banishing Knack.\nActivate the mana-producing creature by tapping it, adding at least {U",
+   "prereq": "You control a creature that doesn't have summoning sickness and that can tap to produce at least {U}."
+  },
+  {
+   "id": "2627-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Azami, Lady of Scrolls"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 2699,
+   "steps": "Activate Azami by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Azami.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "74-4131",
+   "cards": [
+    "The Enigma Jewel // Locus of Enlightenment",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 2668,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}\r\nActivate Basalt Monolith's second ability by paying {3}\r\nLocus of Enlightenment triggers, untapping Basalt Monolith\r\nHolding priority, activate Basalt Monolith by tapping it, adding {C}{C}{C}\r\nResolve Basalt Monolith's ability from step 2, untapping it.\r\nRepeat",
+   "prereq": ""
+  },
+  {
+   "id": "513-1003-3661",
+   "cards": [
+    "Hullbreaker Horror",
+    "Phyrexian Walker",
+    "Shield Sphere"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 2648,
+   "steps": "Cast the creature with mana cost {0} from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other creature with mana cost {0} from the battlefield to your hand.\nResolve the spell cast in step 1.\nRepeat.",
+   "prereq": "One of the creatures with mana cost {0} must be in your hand with the other being on the battlefield."
+  },
+  {
+   "id": "3141-4067",
+   "cards": [
+    "Jace's Archivist",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite draw triggers for all players",
+    "Infinite rummaging for all players",
+    "Infinite self-discard triggers for all players",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 2638,
+   "steps": "Activate any mana-producing permanent you control by tapping it, adding {U}.\nActivate Jace's Archivist by paying {U} and tapping it, causing each player to discard their hand and draw cards equal to the greatest number of cards discarded this way.\nActivate Mind over Matter twice by discarding two cards, untapping Jace's Archivist and the mana-producing permanent.\nRepeat.",
+   "prereq": "Jace's Archivist does not have summoning sickness.\nYou control a permanent that can tap to produce at least {U}.\nA player has at least three cards in hand."
+  },
+  {
+   "id": "513-1003-1778",
+   "cards": [
+    "Hullbreaker Horror",
+    "Phyrexian Walker",
+    "Memnite"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 2540,
+   "steps": "Cast the creature with mana cost {0} from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other creature with mana cost {0} from the battlefield to your hand.\nResolve the spell cast in step 1.\nRepeat.",
+   "prereq": "One of the creatures with mana cost {0} must be in your hand with the other being on the battlefield."
+  },
+  {
+   "id": "1283-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Chromatic Orrery"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite colorless mana",
+    "Near-infinite colored mana",
+    "Near-infinite card draw",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 2470,
+   "steps": "Activate Chromatic Orrery's second ability by paying {5} and tapping it, causing you to draw a card for each color among permanents you control.\nActivate Mind Over Matter by discarding a card, untapping Chromatic Orrery.\nActivate Chromatic Orrery's first ability by tapping it, adding {5}.\nActivate Mind Over Matter by discarding a card, untapping Chromatic Orrery.\nRepeat.",
+   "prereq": "There are at least two colors among permanents you control."
+  },
+  {
+   "id": "4067-5028",
+   "cards": [
+    "Mind Over Matter",
+    "Arcanis the Omnipotent"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite self-discard triggers",
+    "Infinite looting",
+    "Near-infinite card draw",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 2326,
+   "steps": "Activate Arcanis by tapping it, causing you to draw three cards.\nActivate Mind Over Matter by discarding a card, untapping Arcanis.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "876-2904",
+   "cards": [
+    "Cephalid Illusionist",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 2278,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting Cephalid Illusionist.\nCephalid Illusionist triggers, causing you to mill three cards.\nResolve the Lightning Greaves ability, attaching it to Cephalid Illusionist.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "457-1792-7340",
+   "cards": [
+    "Urza, Lord High Artificer",
+    "Sewer-veillance Cam",
+    "Retraction Helix"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Cast all spells in your library",
+    "Exile your library",
+    "Infinite blue mana",
+    "Infinite mana creatures you control can produce",
+    "Infinite storm count",
+    "Infinite untap of creatures you control"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 1660,
+   "steps": "Cast Retraction Helix by paying {U}, targeting a creature you control that doesn't have summoning sickness.\nCast Sewer-veillance Cam by paying {U}.\nWhen Sewer-veillance Cam enters, it triggers, untapping a creature you control.\nActivate Urza's first ability by tapping Sewer-veillance Cam, adding {U}.\nActivate the creature targeted by Retraction Helix by tapping it, returning Sewer-veillance Cam from the battlefield to your hand.\nWhen Sewer-veillance Cam leaves the battlefield, it triggers, untapping the creature tapped in step 5.\nRepeat from step 2.",
+   "prereq": "You control a creature that doesn't have summoning sickness."
+  },
+  {
+   "id": "4131-4944",
+   "cards": [
+    "Crackdown Construct",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinitely large creature until end of turn"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 1573,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nCrackdown Construct triggers, gaining +1/+1 until end of turn.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "578-2816",
+   "cards": [
+    "Umbral Mantle",
+    "Metalworker"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinitely large creature until end of turn",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 1529,
+   "steps": "Activate Metalworker by tapping it, revealing at least two artifact cards from your hand and adding at least {C}{C}{C}{C}.\nActivate Metalworker by paying {3} and untapping it, giving it +2/+2 until end of turn.\nRepeat.",
+   "prereq": "Umbral Mantle attached to Metalworker."
+  },
+  {
+   "id": "457-1458-7340",
+   "cards": [
+    "Urza, Lord High Artificer",
+    "Sewer-veillance Cam",
+    "Banishing Knack"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Cast all spells in your library",
+    "Exile your library",
+    "Infinite blue mana",
+    "Infinite mana creatures you control can produce",
+    "Infinite storm count",
+    "Infinite untap of creatures you control"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 1452,
+   "steps": "Cast Banishing Knack by paying {U}, targeting a creature you control that doesn't have summoning sickness.\nCast Sewer-veillance Cam by paying {U}.\nWhen Sewer-veillance Cam enters, it triggers, untapping a creature you control.\nActivate Urza's first ability by tapping Sewer-veillance Cam, adding {U}.\nActivate the creature targeted by Banishing Knack by tapping it, returning Sewer-veillance Cam from the battlefield to your hand.\nWhen Sewer-veillance Cam leaves the battlefield, it triggers, untapping the creature tapped in step 5.\nRepeat from step 2",
+   "prereq": "You control a creature that doesn't have summoning sickness."
+  },
+  {
+   "id": "578-1247-5963",
+   "cards": [
+    "Marvin, Murderous Mimic",
+    "Pili-Pala",
+    "Metalworker"
+   ],
+   "produces": [
+    "Infinite colored mana",
+    "Infinite colorless mana"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 1349,
+   "steps": "Activate Marvin using Metalworker's ability by tapping it, revealing an artifact card from your hand and adding {C}{C}.\nActivate Marvin using Pili-Pala's ability by paying {2} and untapping it, adding one mana of any color.\nRepeat.",
+   "prereq": "You have at least one artifact card in hand.\nMarvin does not have summoning sickness."
+  },
+  {
+   "id": "513-1778-3661",
+   "cards": [
+    "Hullbreaker Horror",
+    "Memnite",
+    "Shield Sphere"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 1315,
+   "steps": "Cast the creature with mana cost {0} from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other creature with mana cost {0} from the battlefield to your hand.\nResolve the spell cast in step 1.\nRepeat.",
+   "prereq": "One of the creatures with mana cost {0} must be in your hand with the other being on the battlefield."
+  },
+  {
+   "id": "1766-2495-3094",
+   "cards": [
+    "Lithoform Engine",
+    "Tezzeret the Seeker",
+    "Thran Dynamo"
+   ],
+   "produces": [
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control",
+    "Infinite colorless mana"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 1190,
+   "steps": "Activate Tezzeret the Seeker's first ability by putting a loyalty counter on it.\nHolding priority, activate Thran Dynamo by tapping it, adding {C}{C}{C}.\nActivate Lithoform Engine's first ability by paying {2} and tapping it, copying Tezzeret the Seeker's ability, targeting Lithoform Engine and Thran Dynamo.\nResolve the copy of Tezzeret the Seeker's ability, untapping Thran Dynamo and Lithoform Engine.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "1623-2293",
+   "cards": [
+    "Guile",
+    "Flusterstorm"
+   ],
+   "produces": [
+    "Infinite magecraft triggers",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 1040,
+   "steps": "Cast the additional instant or sorcery spell.\nHolding priority, cast Flusterstorm by paying {U}, targeting the instant or sorcery.\nFlusterstorm's storm ability triggers, creating a copy of Flusterstorm for each spell you've cast before it this turn, with each copy targeting the original Flusterstorm.\nResolve a copy of Flusterstorm, exiling Flusterstorm and allowing you to cast it from exile without paying its mana cost, targeting the instant or sorcery spell.\nRepeat from step 3.",
+   "prereq": "You have an additional instant or sorcery card in hand."
+  },
+  {
+   "id": "152-578",
+   "cards": [
+    "Metalworker",
+    "Cogwork Assembler"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite creature tokens with haste",
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 1031,
+   "steps": "Activate Metalworker by tapping it, causing you to reveal at least four artifact cards in your hand and add at least eight {C}.\nActivate Cogwork Assembler by paying {7}, creating a token copy of Metalworker with haste.\nRepeat.\nAt the beginning of your end step, Cogwork Assembler triggers, causing you to exile all Metalworker tokens.",
+   "prereq": "You have at least four artifact cards in hand.\nMetalworker does not have summoning sickness."
+  },
+  {
+   "id": "457-1409-4840",
+   "cards": [
+    "Urza, Lord High Artificer",
+    "Deadeye Navigator",
+    "Myr Battlesphere"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact tokens",
+    "Cast all spells in your library",
+    "Exile your library",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite blinking",
+    "Infinite blue mana",
+    "Infinite creature tokens"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 945,
+   "steps": "Activate Myr Battlesphere by paying {1}{U}, blinking it.\nWhen Myr Battlesphere enters the battlefield, it and Deadeye Navigator's soulbond ability trigger.\nResolve the Deadeye Navigator trigger, repairing it and Myr Battlesphere\nResolve the Myr Battlesphere trigger, creating four artifact tokens.\nActivate Urza's first ability twice by tapping Myr Battlesphere and another artifact, adding {U}{U}.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "2341-2495-5034",
+   "cards": [
+    "Tezzeret the Seeker",
+    "The Peregrine Dynamo",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 909,
+   "steps": "Activate Tezzeret's first loyalty ability by putting a loyalty counter on it, targeting Sol Ring and The Peregrine Dynamo.\nHolding priority, activate Sol Ring by tapping it, adding {C}{C}.\nActivate The Peregrine Dynamo by paying {1} and tapping it, copying Tezzeret's ability, targeting Sol Ring and The Peregrine Dynamo.\nResolve the copy of Tezzeret's ability, untapping Sol Ring and The Peregrine Dynamo.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "578-4038-5963",
+   "cards": [
+    "Marvin, Murderous Mimic",
+    "Farmstead Gleaner",
+    "Metalworker"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite +1/+1 counters on a creature"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 719,
+   "steps": "Activate Marvin using Metalworker's ability by tapping it, revealing at least one artifact card from your hand and adding at least {C}{C}.\nActivate Marvin using Farmstead Gleaner's ability by paying {2} and untapping it, putting a +1/+1 counter on Marvin.\nRepeat.",
+   "prereq": "You have an artifact card in hand."
+  },
+  {
+   "id": "457-1409-3635",
+   "cards": [
+    "Urza, Lord High Artificer",
+    "Deadeye Navigator",
+    "Whirler Rogue"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite tapped artifact tokens",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite tapped creature tokens"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 654,
+   "steps": "Activate Whirler Rogue by paying {1}{U}, blinking it.\nWhen Whirler Rogue enters the battlefield, it and Deadeye Navigator's soulbond ability trigger.\nResolve the Deadeye Navigator trigger, repairing it and Whirler Rogue\nResolve the Whirler Rogue trigger, creating two artifact tokens.\nActivate Urza's first ability twice by tapping two artifacts, adding {U}{U}.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "4067-6764",
+   "cards": [
+    "Insight Engine",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite card draw",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 592,
+   "steps": "Activate Insight Engine by paying {2} and tapping it, putting a charge counter on Insight Engine and then drawing a card for each charge counter on it.\nActivate Mind Over Matter by discarding a card, untapping a mana-producing permanent.\nActivate the permanent by tapping it, adding at least {1}.\nRepeat from step 2 one additional time.\nActivate Mind Over Matter by discarding a card, untapping Insight Engine.\nRepeat.",
+   "prereq": "You control a mana-producing permanent."
+  },
+  {
+   "id": "1183-4853-5034",
+   "cards": [
+    "Pentavus",
+    "Dross Scorpion",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite creature sacrifice triggers",
+    "Infinite death triggers"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 588,
+   "steps": "Activate Sol Ring by tapping it, adding {C}{C}.\nActivate Pentavus's first ability by paying {1} and removing a +1/+1 counter from it, creating a 1/1 Pentavite creature token.\nActivate Pentavus's second ability by paying {1} and sacrificing the Pentavite.\nWhen the Pentavite dies, Dross Scorpion triggers, untapping Sol Ring.\nResolve the Pentavus ability, putting a +1/+1 counter on it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "3302-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Otherworld Atlas"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite looting",
+    "Infinite draw triggers",
+    "Near-infinite card draw",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 459,
+   "steps": "Activate Otherworld Atlas by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Otherworld Atlas.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "2084-3734",
+   "cards": [
+    "Mirror-Mad Phantasm",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 431,
+   "steps": "Activate Phyrexian Metamorph by paying {1}{U}, shuffling Phyrexian Metamorph into your library and milling your entire library due to it not having a card named Mirror-Mad Phantasm in it.",
+   "prereq": "Phyrexian Metamorph is a copy of Mirror-Mad Phantasm."
+  },
+  {
+   "id": "1183-1766-4853",
+   "cards": [
+    "Pentavus",
+    "Dross Scorpion",
+    "Thran Dynamo"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers",
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 317,
+   "steps": "Activate Thran Dynamo by tapping it, adding {C}{C}{C}\nActivate Pentavus's first ability by paying {1} and removing a +1/+1 counter from it, creating a 1/1 Pentavite creature token.\nActivate Pentavus's second ability by paying {1} and sacrificing the Pentavite.\nWhen the Pentavite dies, Dross Scorpion triggers, untapping Thran Dynamo.\nResolve the Pentavus ability, putting a +1/+1 counter on it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "578-5200",
+   "cards": [
+    "Sword of the Paruns",
+    "Metalworker"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 302,
+   "steps": "Activate Metalworker by tapping it, revealing at least two artifact cards in your hand and adding at least {C}{C}{C}{C}.\nActivate Sword of the Paruns by paying {3}, untapping Metalworker\nRepeat.",
+   "prereq": "Metalworker does not have summoning sickness. You have at least two artifact cards in hand.\nSword of the Paruns attached to Metalworker"
+  },
+  {
+   "id": "473-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Archivist"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 289,
+   "steps": "Activate Archivist by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Archivist.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1183-4563-4853",
+   "cards": [
+    "Pentavus",
+    "Dross Scorpion",
+    "Everflowing Chalice"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite creature sacrifice triggers",
+    "Infinite death triggers",
+    "Infinite colorless mana",
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 274,
+   "steps": "Activate Everflowing Chalice by tapping it, adding at least {C}{C}.\nActivate Pentavus's first ability by paying {1} and removing a +1/+1 counter from it, creating a 1/1 Pentavite creature token.\nActivate Pentavus's second ability by paying {1} and sacrificing the Pentavite.\nWhen the Pentavite dies, Dross Scorpion triggers, untapping Everflowing Chalice.\nResolve the Pentavus ability, putting a +1/+1 counter on it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "712-4131",
+   "cards": [
+    "Wake Thrasher",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinitely large creature until end of turn"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 257,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {3}.\nActivate Basalt Monolith's second ability by paying {3}, untapping it.\nWake Thrasher triggers, giving it +1/+1 until end of turn.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "2341-2495-4563",
+   "cards": [
+    "Tezzeret the Seeker",
+    "The Peregrine Dynamo",
+    "Everflowing Chalice"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 247,
+   "steps": "Activate Tezzeret's first loyalty ability by putting a loyalty counter on it, targeting Everflowing Chalice and The Peregrine Dynamo.\nHolding priority, activate Everflowing Chalice by tapping it, adding at least {C}{C}.\nActivate The Peregrine Dynamo by paying {1} and tapping it, copying Tezzeret's ability, targeting Everflowing Chalice and The Peregrine Dynamo.\nResolve the copy of Tezzeret's ability, untapping Everflowing Chalice and The Peregrine Dynamo.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "1183-4131-4853",
+   "cards": [
+    "Pentavus",
+    "Dross Scorpion",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite creature sacrifice triggers",
+    "Infinite death triggers",
+    "Infinite colorless mana",
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 238,
+   "steps": "Activate Basalt Monolith by tapping it, adding {C}{C}{C}\nActivate Pentavus's first ability by paying {1} and removing a +1/+1 counter from it, creating a 1/1 Pentavite creature token.\nActivate Pentavus's second ability by paying {1} and sacrificing the Pentavite.\nWhen the Pentavite dies, Dross Scorpion triggers, untapping Basalt Monolith.\nResolve the Pentavus ability, putting a +1/+1 counter on it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "876-2796",
+   "cards": [
+    "Cephalid Aristocrat",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 209,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting Cephalid Aristocrat.\nCephalid Aristocrat triggers, causing you to mill two cards.\nResolve Lightning Greaves's ability, attaching it to Cephalid Aristrocrat.\nActivate Lightning Greaves's equip ability by paying {0}, attaching it to another creature you control.\nRepeat.",
+   "prereq": "You control an additional creature."
+  },
+  {
+   "id": "4067-5244",
+   "cards": [
+    "Mind Over Matter",
+    "Idol of Oblivion"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 178,
+   "steps": "Activate Idol of Oblivion by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Idol of Oblivion.\nRepeat.",
+   "prereq": "You've created a token this turn.\n"
+  },
+  {
+   "id": "1766-2341-2495",
+   "cards": [
+    "Tezzeret the Seeker",
+    "The Peregrine Dynamo",
+    "Thran Dynamo"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 170,
+   "steps": "Activate Tezzeret's first loyalty ability by putting a loyalty counter on it, targeting Thran Dynamo and The Peregrine Dynamo.\nHolding priority, activate Thran Dynamo by tapping it, adding {C}{C}{C}\nActivate The Peregrine Dynamo by paying {1} and tapping it, copying Tezzeret's ability, targeting Thran Dynamo and The Peregrine Dynamo.\nResolve the copy of Tezzeret's ability, untapping Thran Dynamo and The Peregrine Dynamo.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "2879-4067",
+   "cards": [
+    "Volo, Itinerant Scholar",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "O",
+   "popularity": 163,
+   "steps": "Activate Volo by paying {2} and tapping it, causing you to draw at least four cards.\nActivate Mind over Matter by discarding a card, untapping a mana-producing permanent.\nActivate the permanent by tapping it, adding at least {1}.\nRepeat from step 2 one additional time.\nActivate Mind over Matter by discarding a card, untapping Volo.\nRepeat.",
+   "prereq": "You control a permanent named Volo's Journal with at least three creature types noted.\nYou control a mana-producing permanent.\nVolo does not have summoning sickness."
+  },
+  {
+   "id": "2341-2495-4131",
+   "cards": [
+    "Tezzeret the Seeker",
+    "The Peregrine Dynamo",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite mana artifacts you control can produce",
+    "Infinite untap of artifacts you control"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 135,
+   "steps": "Activate Tezzeret's first loyalty ability by putting a loyalty counter on it, targeting Basalt Monolith and The Peregrine Dynamo.\nHolding priority, activate Basalt Monolith by tapping it, adding {C}{C}{C}\nActivate The Peregrine Dynamo by paying {1} and tapping it, copying Tezzeret's ability, targeting Basalt Monolith and The Peregrine Dynamo.\nResolve the copy of Tezzeret's ability, untapping Basalt Monolith and The Peregrine Dynamo.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "1766-2762-4853",
+   "cards": [
+    "Thopter Squadron",
+    "Dross Scorpion",
+    "Thran Dynamo"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 130,
+   "steps": "Activate Thran Dynamo by tapping it, adding {C}{C}{C}.\nActivate Thopter Squadron first ability by paying {1} and removing +1/+1 counter, creating a 1/1 Thopter token.\nActivate Thopter Squadron second ability by paying {1} and sacrificing a Thopter, putting a +1/+1 counter on itself.\nDross Scorpion triggers, untapping Thran Dynamo.\nRepeat.",
+   "prereq": "Thopter Squadron has at least two +1/+1 counters."
+  },
+  {
+   "id": "457-1025-5085",
+   "cards": [
+    "Stasis",
+    "Urza, Lord High Artificer",
+    "Thopter Spy Network"
+   ],
+   "produces": [
+    "Mass Land Denial",
+    "Players skip their untap steps",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 115,
+   "steps": "At the beginning of your upkeep, Stasis and Thopter Spy Network's first ability trigger.\nResolve the Thopter Spy Network trigger, creating a 1/1 Thopter artifact creature token.\nActivate Urza's first ability by tapping the Thopter, adding {U}.\nResolve the Stasis trigger, causing you to pay {U}.\nRepeat during each of your turns.\nAs long as Stasis is on the battlefield, players skip their untap steps.",
+   "prereq": ""
+  },
+  {
+   "id": "1562-2084",
+   "cards": [
+    "Mirror-Mad Phantasm",
+    "Machine God's Effigy"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 98,
+   "steps": "Cast Machine God's Effigy by paying {4}. Choose to have it enter the battlefield as a copy of Mirror-Mad Phantasm, except it is an artifact and not a creature.\nActivate Machine God's Effigy by tapping it, adding {U}.\nActivate Machine God's Effigy by paying {1}{U}, shuffling it into your library and then milling your entire library due to there not being a card named Mirror-Mad Phantasm in it.",
+   "prereq": ""
+  },
+  {
+   "id": "1929-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Oracle's Insight"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "O",
+   "popularity": 72,
+   "steps": "Activate the creature with Oracle's Insight attached by tapping it, causing you to scry 1 and draw a card.\nActivate Mind Over Matter by discarding a card, untapping the creature with Oracle's Insight attached.\nRepeat.",
+   "prereq": "Oracle's Insight attached to a creature you control that does not have summoning sickness."
+  },
+  {
+   "id": "457-1792-1976-4404",
+   "cards": [
+    "Urza, Lord High Artificer",
+    "Corridor Monitor",
+    "Retraction Helix",
+    "Etherium Sculptor"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 50,
+   "steps": "Cast Retraction Helix by paying {U}, targeting a creature you control that doesn't have summoning sickness.\nCast Corridor Monitor by paying {U} due to Etherium Sculptor.\nWhen Corridor Monitor enters, it triggers, untapping the creature targeted by Retraction Helix.\nActivate Urza's first ability by tapping Corridor Monitor, adding {U}.\nActivate the creature targeted by Retraction Helix by tapping it, returning Corridor Monitor from the battlefield to your hand.\nRepeat from step 2.",
+   "prereq": "You control a creature that doesn't have summoning sickness."
+  },
+  {
+   "id": "4067-5745",
+   "cards": [
+    "Mind Over Matter",
+    "Staff of Eden, Vault's Key"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite card draw",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 45,
+   "steps": "Activate Staff of Eden by tapping it, causing you to draw at least one card.\nActivate Mind Over Matter by discarding a card, untapping Staff of Eden.\nRepeat.",
+   "prereq": "You control a permanent that you don't own."
+  },
+  {
+   "id": "1329-1379-2363-4853",
+   "cards": [
+    "Emry, Lurker of the Loch",
+    "Dross Scorpion",
+    "Encroaching Mycosynth",
+    "Hangarback Walker"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 45,
+   "steps": "Activate Emry by tapping it, allowing you to cast Hangarback Walker from your graveyard this turn.\nCast Hangarback Walker by paying {0}.\nHangarback Walker enters the battlefield and dies as a state-based action due to having zero toughness.\nDross Scorpion triggers, untapping Emry.\nRepeat.",
+   "prereq": "Emry does not have summoning sickness."
+  },
+  {
+   "id": "2587-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Urza's Blueprints"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 44,
+   "steps": "Activate Urza's Blueprints by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Urza's Blueprints.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "4067-7801",
+   "cards": [
+    "Mind Over Matter",
+    "Spock, Logical Choice"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 39,
+   "steps": "Activate Spock, Logical Choice by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Spock, Logical Choice.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "457-1458-1976-4404",
+   "cards": [
+    "Urza, Lord High Artificer",
+    "Corridor Monitor",
+    "Banishing Knack",
+    "Etherium Sculptor"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 31,
+   "steps": "Cast Banishing Knack by paying {U}, targeting a creature you control that doesn't have summoning sickness.\nCast Corridor Monitor by paying {U} due to Etherium Sculptor.\nWhen Corridor Monitor enters, it triggers, untapping the creature targeted by Banishing Knack.\nActivate Urza's first ability by tapping Corridor Monitor, adding {U}.\nActivate the creature targeted by Banishing Knack by tapping it, returning Corridor Monitor from the battlefield to your hand.\nRepeat from step 2.",
+   "prereq": "You control a creature that doesn't have summoning sickness."
+  },
+  {
+   "id": "4067-4855",
+   "cards": [
+    "Mind Over Matter",
+    "Lu Su, Wu Advisor"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 28,
+   "steps": "Activate Lu Su by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Lu Su.\nRepeat.",
+   "prereq": "It is your precombat main phase."
+  },
+  {
+   "id": "3795-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Sea Gate Loremaster"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite card draw",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 22,
+   "steps": "Activate Sea Gate Loremaster by tapping it, causing you to draw at least one card.\nActivate Mind Over Matter by discarding a card, untapping Sea Gate Loremaster.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "876-1914-3652",
+   "cards": [
+    "Cowardice",
+    "Lightning Greaves",
+    "Ornithopter"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 22,
+   "steps": "Cast Ornithopter by paying its mana cost.\nActivate Lightning Greaves by paying {0}, targeting Ornithopter.\nCowardice triggers, returning Ornithopter from the battlefield to your hand.\nThe ability from step 2 fizzles due to having no valid target.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "3408-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Talas Researcher"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 20,
+   "steps": "Activate Talas Researcher by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Talas Researcher.\nRepeat.",
+   "prereq": "It is your precombat main phase."
+  },
+  {
+   "id": "4067-7421",
+   "cards": [
+    "Mind Over Matter",
+    "Diary of Dreams"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 13,
+   "steps": "Activate Diary of Dreams by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Diary of Dreams.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "3871-4067",
+   "cards": [
+    "Jodah's Codex",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "U",
+   "bracket": "O",
+   "popularity": 11,
+   "steps": "Activate Jodah's Codex by tapping it, causing you to draw a card.\nActivate Mind over Matter by discarding a card, untapping Jodah's Codex.\nRepeat.",
+   "prereq": "You are able to activate Jodah's Codex's ability by paying {0}."
+  },
+  {
+   "id": "876-1778-1914",
+   "cards": [
+    "Cowardice",
+    "Lightning Greaves",
+    "Memnite"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 9,
+   "steps": "Cast Memnite by paying its mana cost.\nActivate Lightning Greaves by paying {0}, targeting Memnite.\nCowardice triggers, returning Memnite from the battlefield to your hand.\nThe ability from step 2 fizzles due to having no valid target.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "876-1003-1914",
+   "cards": [
+    "Cowardice",
+    "Lightning Greaves",
+    "Phyrexian Walker"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 6,
+   "steps": "Cast Phyrexian Walker by paying its mana cost.\nActivate Lightning Greaves by paying {0}, targeting Phyrexian Walker.\nCowardice triggers, returning Phyrexian Walker from the battlefield to your hand.\nThe ability from step 2 fizzles due to having no valid target.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "876-1914-3661",
+   "cards": [
+    "Cowardice",
+    "Lightning Greaves",
+    "Shield Sphere"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 6,
+   "steps": "Cast Shield Sphere by paying its mana cost.\nActivate Lightning Greaves by paying {0}, targeting Shield Sphere.\nCowardice triggers, returning Shield Sphere from the battlefield to your hand.\nThe ability from step 2 fizzles due to having no valid target.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1766-4067-5074",
+   "cards": [
+    "Tower of Fortunes",
+    "Mind Over Matter",
+    "Thran Dynamo"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers",
+    "Near-infinite colorless mana"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 6,
+   "steps": "Activate Thran Dynamo by tapping it, adding {C}{C}{C}.\nActivate Tower of Fortunes by paying {8} and tapping it, causing you to draw four cards.\nActivate Mind over Matter by discarding a card, untapping Tower of Fortunes.\nActivate Mind over Matter by discarding a card, untapping Thran Dynamo.\nActivate Thran Dynamo by tapping it, adding {C}{C}{C}.\nRepeat from step 4 two additional times.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "578-7500",
+   "cards": [
+    "Metalworker",
+    "Ringing Strike Mastery"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 4,
+   "steps": "Activate Metalworker by tapping it, revealing at least three artifact cards from your hand and adding at least six {C}.\nActivate Ringing Strike Mastery by paying {5}, untapping Metalworker.\nRepeat.",
+   "prereq": "You have at least three artifact cards in hand."
+  },
+  {
+   "id": "4067-4131-5074",
+   "cards": [
+    "Tower of Fortunes",
+    "Mind Over Matter",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers",
+    "Near-infinite colorless mana"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "Activate Basalt Monolith by tapping it, adding {C}{C}{C}.\nActivate Tower of Fortunes by paying {8} and tapping it, causing you to draw four cards.\nActivate Mind over Matter by discarding a card, untapping Tower of Fortunes.\nActivate Mind over Matter by discarding a card, untapping Basalt Monolith.\nActivate Basalt Monolith by tapping it, adding {C}{C}{C}.\nRepeat from step 4 two additional times.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "1838-3652-3661-6516",
+   "cards": [
+    "Glen Elendra Pranksters",
+    "Liberator, Urza's Battlethopter",
+    "Ornithopter",
+    "Shield Sphere"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count",
+    "Infinite artifact ETB",
+    "Infinite artifact LTB"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "During an opponent's turn, cast the {0}-cost creature in your hand by paying {0}.\nGlen Elendra Pranksters triggers, returning the other {0}-cost creature from the battlefield to your hand.\nResolve the spell from step 1.\nRepeat.",
+   "prereq": "It is an opponent's turn.\nOne of the {0}-cost creatures must be in your hand, with the other being on the battlefield."
+  },
+  {
+   "id": "1003-1838-3652-6516",
+   "cards": [
+    "Glen Elendra Pranksters",
+    "Phyrexian Walker",
+    "Liberator, Urza's Battlethopter",
+    "Ornithopter"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count",
+    "Infinite artifact ETB",
+    "Infinite artifact LTB"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "During an opponent's turn, cast the {0}-cost creature in your hand by paying {0}.\nGlen Elendra Pranksters triggers, returning the other {0}-cost creature from the battlefield to your hand.\nResolve the spell from step 1.\nRepeat.",
+   "prereq": "It is an opponent's turn.\nOne of the {0}-cost creatures must be in your hand, with the other being on the battlefield."
+  },
+  {
+   "id": "1778-1838-3652-6516",
+   "cards": [
+    "Glen Elendra Pranksters",
+    "Memnite",
+    "Liberator, Urza's Battlethopter",
+    "Ornithopter"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count",
+    "Infinite artifact ETB",
+    "Infinite artifact LTB"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "During an opponent's turn, cast the {0}-cost creature in your hand by paying {0}.\nGlen Elendra Pranksters triggers, returning the other {0}-cost creature from the battlefield to your hand.\nResolve the spell from step 1.\nRepeat.",
+   "prereq": "It is an opponent's turn.\nOne of the {0}-cost creatures must be in your hand, with the other being on the battlefield."
+  },
+  {
+   "id": "1003-1838-3661-6516",
+   "cards": [
+    "Glen Elendra Pranksters",
+    "Phyrexian Walker",
+    "Liberator, Urza's Battlethopter",
+    "Shield Sphere"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite storm count",
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "During an opponent's turn, cast the {0}-cost creature in your hand by paying {0}.\nGlen Elendra Pranksters triggers, returning the other {0}-cost creature from the battlefield to your hand.\nResolve the spell from step 1.\nRepeat.",
+   "prereq": "It is an opponent's turn.\nOne of the {0}-cost creatures must be in your hand, with the other being on the battlefield."
+  },
+  {
+   "id": "1778-1838-3661-6516",
+   "cards": [
+    "Glen Elendra Pranksters",
+    "Memnite",
+    "Liberator, Urza's Battlethopter",
+    "Shield Sphere"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "During an opponent's turn, cast the {0}-cost creature in your hand by paying {0}.\nGlen Elendra Pranksters triggers, returning the other {0}-cost creature from the battlefield to your hand.\nResolve the spell from step 1.\nRepeat.",
+   "prereq": "It is an opponent's turn.\nOne of the {0}-cost creatures must be in your hand, with the other being on the battlefield."
+  },
+  {
+   "id": "1003-1778-1838-6516",
+   "cards": [
+    "Glen Elendra Pranksters",
+    "Phyrexian Walker",
+    "Memnite",
+    "Liberator, Urza's Battlethopter"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "During an opponent's turn, cast the {0}-cost creature in your hand by paying {0}.\nGlen Elendra Pranksters triggers, returning the other {0}-cost creature from the battlefield to your hand.\nResolve the spell from step 1.\nRepeat.",
+   "prereq": "It is an opponent's turn.\nOne of the {0}-cost creatures must be in your hand, with the other being on the battlefield."
+  },
+  {
+   "id": "1261-6717",
+   "cards": [
+    "Time Vault",
+    "Tezzeret, Cruel Captain"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "C",
+   "bracket": "B",
+   "popularity": 0,
+   "steps": "Activate Time Vault by tapping it, causing you to take an extra turn after this one.\nActivate Tezzeret's first ability by putting zero loyalty counters on it, untapping Time Vault.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "347-1261",
+   "cards": [
+    "Time Vault",
+    "Voltaic Servant"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "C",
+   "bracket": "B",
+   "popularity": 0,
+   "steps": "At the beginning of your end step, Voltaic Servant triggers, untapping Time Vault.\nActivate Time Vault by tapping it, causing you to take an extra turn after this one.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "1261-4067",
+   "cards": [
+    "Time Vault",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "B",
+   "popularity": 0,
+   "steps": "Activate Mind Over Matter by discarding a card, untap Time Vault.\nActivate Time Vault by tapping it, causing you to take an extra turn after this one.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "1261-2495",
+   "cards": [
+    "Time Vault",
+    "Tezzeret the Seeker"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "B",
+   "popularity": 0,
+   "steps": "Activate Tezzeret the Seeker's first loyalty ability by putting a loyalty counter on it, untap Time Vault.\nActivate Time Vault by tapping it, causing you to take an extra turn after this one.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "513--62",
+   "cards": [
+    "Hullbreaker Horror"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Cast one of the permanents from your hand by paying {0}.\nHullbreaker Horror triggers; choose to return nothing.\nThat permanent enters the battlefield.\nCast one of the permanents from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other permanent from the battlefield to your hand.\nThe permanent you cast enters the battlefield.\nRepeat from step 4.",
+   "prereq": ""
+  }
+ ],
+ "almostIncludedByAddingColors": [
+  {
+   "id": "129-4131",
+   "cards": [
+    "Kinnan, Bonder Prodigy",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 47064,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {4}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "3430-4131",
+   "cards": [
+    "Basalt Monolith",
+    "Nyxbloom Ancient"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "G",
+   "bracket": "R",
+   "popularity": 15345,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {9}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1562-4762",
+   "cards": [
+    "Machine God's Effigy",
+    "Devoted Druid"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite green mana"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 12930,
+   "steps": "Activate Machine God's Effigy by tapping it, adding {G} or {U}.\nActivate Machine God's Effigy by putting a -1/-1 counter on it, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "2781-3734",
+   "cards": [
+    "Felidar Guardian",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 10471,
+   "steps": "Cast Phyrexian Metamorph by paying its mana cost, choosing to have it enter the battlefield as a copy of Felidar Guardian\nWhen Phyrexian Metamorph enters the battlefield, it triggers, blinking Felidar Guardian.\nWhen Felidar Guardian enters the battlefield, it triggers, blinking Phyrexian Metamorph. Choose to have Phyrexian Metamorph enter the battlefield as a copy of Felidar Guardian.\nRepeat from step 2.",
+   "prereq": "You have enough mana to cast Phyrexian Metamorph."
+  },
+  {
+   "id": "2713-4131",
+   "cards": [
+    "Zirda, the Dawnwaker",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "RW",
+   "bracket": "R",
+   "popularity": 10366,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {1}, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "876-7070--141",
+   "cards": [
+    "Monk Gyatso",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite storm count"
+   ],
+   "identity": "W",
+   "bracket": "E",
+   "popularity": 9425,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting the affinity creature.\nMonk Gyatso triggers, airbending the targeted creature.\nThe Lightning Greaves ability fizzles due to no longer having a legal target.\nCast the creature from exile by paying {0} due to its affinity ability.\nRepeat.",
+   "prereq": "You are able to reduce the affinity creature's cost by {2} or more."
+  },
+  {
+   "id": "3734-4112",
+   "cards": [
+    "Sharuum the Hegemon",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "WUB",
+   "bracket": "E",
+   "popularity": 7698,
+   "steps": "Cast Phyrexian Metamorph by paying {3}{U/P}.\nPhyrexian Metamorph enters as a copy of Sharuum.\nPut Sharuum into the graveyard due to the legend rule.\nPhyrexian Metamorph triggers, returning Sharuum from your graveyard to the battlefield.\nPut Sharuum into the graveyard due to the legend rule.\nSharuum enters the battlefield triggers, returning itself from your graveyard to the battlefield.\nRepeat from step 5.",
+   "prereq": ""
+  },
+  {
+   "id": "1571-2560",
+   "cards": [
+    "Blightsteel Colossus",
+    "Chandra's Ignition"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "R",
+   "bracket": "R",
+   "popularity": 6706,
+   "steps": "Cast Chandra's Ignition by paying {3}{R}{R}, causing Blightsteel Colossus to deal damage equal to its power to each other creature and each opponent.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": ""
+  },
+  {
+   "id": "661-4112",
+   "cards": [
+    "Sharuum the Hegemon",
+    "Sculpting Steel"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "WUB",
+   "bracket": "E",
+   "popularity": 5366,
+   "steps": "Cast Sculpting Steel by paying {3}.\nSculpting Steel enters as a copy of Sharuum.\nPut Sharuum into the graveyard due to the legend rule.\nSculpting Steel triggers, returning Sharuum from your graveyard to the battlefield.\nPut Sharuum into the graveyard due to the legend rule.\nSharuum enters the battlefield triggers, returning itself from your graveyard to the battlefield.\nRepeat from step 5.",
+   "prereq": ""
+  },
+  {
+   "id": "579-4131",
+   "cards": [
+    "Basalt Monolith",
+    "Mana Reflection"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "G",
+   "bracket": "R",
+   "popularity": 3547,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {6}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "4096-7340",
+   "cards": [
+    "Goblin Welder",
+    "Sewer-veillance Cam"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite death triggers",
+    "Infinite recursion of artifact creatures you control",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "UR",
+   "bracket": "S",
+   "popularity": 2696,
+   "steps": "Activate Goblin Welder by tapping it, causing you to sacrifice Sewer-veillance Cam and return another artifact from your graveyard to the battlefield.\nSewer-veillance Cam triggers, untapping Goblin Welder.\nActivate Goblin Welder by tapping it, causing you to sacrifice the artifact returned in step 1 and return Sewer-veillance Cam from your graveyard to the battlefield.\nWhen Sewer-veillance Cam enters, it triggers, untapping Goblin Welder.\nRepeat.",
+   "prereq": "There is an artifact card in your graveyard."
+  },
+  {
+   "id": "4067-5162",
+   "cards": [
+    "Mind Over Matter",
+    "Kwain, Itinerant Meddler"
+   ],
+   "produces": [
+    "Infinite looting",
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Near-infinite card draw for each opponent",
+    "Near-infinite draw triggers for each opponent",
+    "Near-infinite lifegain",
+    "Near-infinite lifegain triggers",
+    "Near-infinite draw triggers for target opponent",
+    "Near-infinite lifegain triggers for opponents",
+    "Near-infinite lifegain for opponents"
+   ],
+   "identity": "WU",
+   "bracket": "R",
+   "popularity": 2159,
+   "steps": "Activate Kwain by tapping it, allowing each player to draw a card and gain 1 life if they draw a card.\nActivate Mind Over Matter by discarding a card, untapping Kwain.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1668-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Loran of the Third Path"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite card draw for target opponent",
+    "Near-infinite draw triggers for target opponent",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "WU",
+   "bracket": "R",
+   "popularity": 1866,
+   "steps": "Activate Loran of the Third Path by tapping it, causing you and an opponent to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Loran of the Third Path.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "618-4404",
+   "cards": [
+    "Kiki-Jiki, Mirror Breaker",
+    "Corridor Monitor"
+   ],
+   "produces": [
+    "Infinite creature tokens with haste",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers",
+    "Infinite death triggers"
+   ],
+   "identity": "UR",
+   "bracket": "R",
+   "popularity": 1591,
+   "steps": "Activate Kiki-Jiki by tapping it, creating a token copy of Corridor Monitor with haste.\nWhen the Corridor Monitor token enters, it triggers, untapping Kiki-Jiki\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1562-4112",
+   "cards": [
+    "Sharuum the Hegemon",
+    "Machine God's Effigy"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "WUB",
+   "bracket": "E",
+   "popularity": 952,
+   "steps": "Cast Machine God's Effigy by paying {4}, choosing to have it enter the battlefield as a copy of Sharuum.\nPut Sharuum into your graveyard due to the legend rule.\nMachine God's Effigy's enters-the-battlefield ability triggers, returning Sharuum from your graveyard to the battlefield.\nPut Sharuum into your graveyard due to the legend rule.\nSharuum's enters-the-battlefield ability triggers, returning itself from your graveyard to the battlefield.\nRepeat from step 4.",
+   "prereq": ""
+  },
+  {
+   "id": "4702-5963",
+   "cards": [
+    "Marvin, Murderous Mimic",
+    "Splinter Twin"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite death triggers"
+   ],
+   "identity": "R",
+   "bracket": "E",
+   "popularity": 933,
+   "steps": "Activate Marvin using the creature with Splinter Twin attached's ability by tapping Marvin, causing you to create a token copy of Marvin with haste.\nPut the tapped Marvin into your graveyard due to the legend rule.\nRepeat.",
+   "prereq": "Marvin does not have summoning sickness.\nSplinter Twin attached to a creature you control not named Marvin, Murderous Mimic."
+  },
+  {
+   "id": "1562-2781",
+   "cards": [
+    "Felidar Guardian",
+    "Machine God's Effigy"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "WU",
+   "bracket": "R",
+   "popularity": 707,
+   "steps": "Cast Machine God's Effigy by paying {4}.\nChoose to have Machine God's Effigy enter the battlefield as a copy of Felidar Guardian, except it's an artifact.\nWhen Machine God's Effigy enters the battlefield, it triggers, blinking Felidar Guardian.\nWhen Felidar Guardian enters the battlefield, it triggers.\nHolding priority, activate Machine God's Effigy by tapping it, adding {U}.\nResolve the Felidar Guardian trigger, blinking Machine God's Effigy.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "661-2723",
+   "cards": [
+    "Blazing Sunsteel",
+    "Sculpting Steel"
+   ],
+   "produces": [
+    "Infinite damage"
+   ],
+   "identity": "R",
+   "bracket": "S",
+   "popularity": 552,
+   "steps": "Deal damage to the indestructible creature.\nBlazing Sunsteel and Sculpting Steel trigger.\nResolve the Blazing Sunsteel trigger, dealing damage equal to the damage dealt to any target.\nResolve the Sculpting Steel trigger, dealing damage equal to the damage dealt to the indestructible creature.\nRepeat from step 2.",
+   "prereq": "Blazing Sunsteel and Sculpting Steel attached to an indestructible creature you control.\nYou have a way to deal damage to the indestructible creature."
+  },
+  {
+   "id": "1571-4711",
+   "cards": [
+    "Blightsteel Colossus",
+    "Legion Loyalty"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 550,
+   "steps": "Declare Blightsteel Colossus as an attacker.\nBlightsteel Colossus' myriad ability triggers, creating a token copy of itself attacking each other opponent.\nDeal combat damage with each Blightsteel Colossus, giving each opponent eleven poison counters.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Blightsteel Colossus does not have summoning sickness.\nOpponents are unable to block and kill your creatures."
+  },
+  {
+   "id": "514-2723",
+   "cards": [
+    "Blazing Sunsteel",
+    "The Mycosynth Gardens"
+   ],
+   "produces": [
+    "Infinite damage"
+   ],
+   "identity": "R",
+   "bracket": "S",
+   "popularity": 467,
+   "steps": "Activate The Mycosynth Gardens' third ability by paying {2} and tapping it, causing it to become a copy of Blazing Sunsteel.\nActivate The Mycosynth Gardens' equip ability by paying {4}, attaching it to the creature that has Blazing Sunsteel attached.\nDeal damage to the creature with Blazing Sunsteel and The Mycosynth Gardens attached.\nBlazing Sunsteel and The Mycosynth Gardens trigger.\nResolve the Blazing Sunsteel trigger, dealing damage to any target.\nResolve the Mycosynth Gardens trigger, dealing damage to the creature.\nRepeat from step 4.",
+   "prereq": "You have a way to deal damage to the indestructible creature."
+  },
+  {
+   "id": "4067-4971",
+   "cards": [
+    "Mind Over Matter",
+    "Niv-Mizzet, the Firemind"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers",
+    "Near-infinite damage"
+   ],
+   "identity": "UR",
+   "bracket": "R",
+   "popularity": 449,
+   "steps": "Activate Niv-Mizzet by tapping it, causing you to draw a card.\nNiv-Mizzet triggers, dealing 1 damage to any target.\nActivate Mind Over Matter by discarding a card, untapping Niv-Mizzet.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "411-5963",
+   "cards": [
+    "Marvin, Murderous Mimic",
+    "Grinning Ignus"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite storm count"
+   ],
+   "identity": "R",
+   "bracket": "E",
+   "popularity": 422,
+   "steps": "Cast Marvin by paying {2}.\nActivate Marvin using Grinning Ignus's ability by paying {R} and returning Marvin from the battlefield to your hand, adding {C}{C}{R}.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1571-4989",
+   "cards": [
+    "Duke Ulder Ravengard",
+    "Blightsteel Colossus"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "RW",
+   "bracket": "S",
+   "popularity": 332,
+   "steps": "At the beginning of your combat phase, Duke triggers, giving Blightsteel Colossus haste and myriad until end of turn.\nDeclare Blightsteel Colossus as an attacker.\nBlightsteel Colossus' myriad ability triggers, creating a token copy of itself attacking each other opponent.\nDeal combat damage with each Blightsteel Colossus, giving each opponent eleven poison counters.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Opponents are unable to block and kill your creatures."
+  },
+  {
+   "id": "3362-3734",
+   "cards": [
+    "Bladewing the Risen",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite death triggers"
+   ],
+   "identity": "UBR",
+   "bracket": "E",
+   "popularity": 297,
+   "steps": "Cast Phyrexian Metamorph by paying its mana cost, choosing to have it enter the battlefield as a copy of Bladewing.\nPut Bladewing into your graveyard due to the legend rule.\nPhyrexian Metamorph's enter-the-battlefield ability triggers, returning Bladewing from your graveyard to the battlefield.\nPut Bladewing into your graveyard due to the legend rule.\nBladewing's enter-the-battlefield ability triggers, returning it from your graveyard to the battlefield.\nRepeat from step 4.",
+   "prereq": "You have enough mana to cast Phyrexian Metamorph"
+  },
+  {
+   "id": "2711-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Selvala, Explorer Returned"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite card draw for each opponent",
+    "Near-infinite draw triggers for each opponent",
+    "Near-infinite lifegain",
+    "Near-infinite lifegain triggers",
+    "Near-infinite green mana"
+   ],
+   "identity": "GWU",
+   "bracket": "R",
+   "popularity": 293,
+   "steps": "Activate Selvala by tapping it, causing each player to reveal the top card of their library, and then causing you to add {G} and gain 1 life for each nonland card revealed, and then causing each player to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Selvala.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "4404-4702",
+   "cards": [
+    "Splinter Twin",
+    "Corridor Monitor"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens with haste"
+   ],
+   "identity": "UR",
+   "bracket": "R",
+   "popularity": 290,
+   "steps": "Activate Corridor Monitor by tapping it, creating a token copy of itself with haste.\nWhen the token Corridor Monitor enters the battlefield, it triggers, untapping the nontoken Corridor Monitor.\nRepeat.",
+   "prereq": "Splinter Twin attached to Corridor Monitor."
+  },
+  {
+   "id": "2723-3734",
+   "cards": [
+    "Blazing Sunsteel",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Infinite damage"
+   ],
+   "identity": "UR",
+   "bracket": "S",
+   "popularity": 237,
+   "steps": "Deal damage to the indestructible creature.\nBlazing Sunsteel and Phyrexian Metamorph trigger.\nResolve the Blazing Sunsteel trigger, dealing damage equal to the damage dealt to any target.\nResolve the Phyrexian Metamorph trigger, dealing damage equal to the damage dealt to the indestructible creature.\nRepeat from step 2.",
+   "prereq": "Blazing Sunsteel and Phyrexian Metamorph attached to an indestructible creature you control.\nYou have a way to deal damage to the indestructible creature."
+  },
+  {
+   "id": "3734-5276",
+   "cards": [
+    "Leonin Relic-Warder",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 228,
+   "steps": "Have Metamorph enter the battlefield, choosing to have it enter as Relic-Warder.\nTarget Metamorph with the copied Relic-Warder Trigger.\nThe Metamorph Relic-Warder exiles itself, then the second trigger returns it to the battlefield.\nRepeat steps 1-3.",
+   "prereq": ""
+  },
+  {
+   "id": "678-2363",
+   "cards": [
+    "Hangarback Walker",
+    "Enduring Renewal"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "W",
+   "bracket": "E",
+   "popularity": 211,
+   "steps": "Cast Hangarback Walker by paying {0}.\nHangarback Walker enters the battlefield and dies as a state-based action due to having zero or less toughness.\nEnduring Renewal triggers, returning Hangarback Walker from your graveyard to your hand.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "578-876-2043",
+   "cards": [
+    "Urza, Prince of Kroog",
+    "Metalworker",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite copies of artifacts you control",
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite creature copies of artifacts you control"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 182,
+   "steps": "Activate Lightning Greaves' equip ability by paying {0}, attaching it to Metalworker.\nActivate Metalworker by tapping it and revealing at least three artifact cards from your hand, adding at least six {C}.\nActivate Lightning Greaves' equip ability by paying {0}, attaching it to Urza.\nActivate Urza by paying {6}, creating a token copy of Metalworker that is a 1/1 Soldier.\nActivate Lightning Greaves' equip ability by paying {0}, attaching it to the Metalworker token.\nActivate the Metalworker token by tapping it and revealing at least three artifact cards from your hand, adding at least six {C}.\n",
+   "prereq": "You have at least three artifact cards in hand."
+  },
+  {
+   "id": "1621-3734",
+   "cards": [
+    "Wispweaver Angel",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 181,
+   "steps": "Cast Phyrexian Metamorph by paying its mana cost, choosing to have it enter the battlefield as a copy of Wispweaver Angel\nWhen Phyrexian Metamorph enters the battlefield, it triggers, blinking Wispweaver Angel.\nWhen Wispweaver Angel enters the battlefield, it triggers, blinking Phyrexian Metamorph. Choose to have Phyrexian Metamorph enter the battlefield as a copy of Wispweaver Angel.\nRepeat from step 2.",
+   "prereq": "You have enough mana to cast Phyrexian Metamorph."
+  },
+  {
+   "id": "578-2043-3989",
+   "cards": [
+    "Urza, Prince of Kroog",
+    "Metalworker",
+    "Swiftfoot Boots"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite copies of artifacts you control",
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite creature copies of artifacts you control"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 154,
+   "steps": "If needed, activate Swiftfoot Boots' equip ability by paying {1}, attaching it to Metalworker.\nActivate Metalworker by tapping it and revealing at least four artifact cards from your hand, adding at least eight {C}.\nActivate Urza by paying {6}, creating a token copy of Metalworker that is a 1/1 Soldier.\nActivate Swiftfoot Boots' equip ability by paying {1}, attaching it to the Metalworker token.\nRepeat from step 2 using the Metalworker token instead.\nOnce you have infinite colorless mana, you may target any artifact you control to get infinite copies of them.",
+   "prereq": "You have at least three artifact cards in hand."
+  },
+  {
+   "id": "4067-6969",
+   "cards": [
+    "Atreus, Impulsive Son",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite card draw",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "UR",
+   "bracket": "S",
+   "popularity": 131,
+   "steps": "Activate Atreus by paying {3} and tapping it, causing you to draw a card for each experience counter you have, discard a card, and deal 2 damage to each opponent.\nActivate Mind Over Matter by discarding a card, untapping a mana-producing permanent.\nActivate the permanent by tapping it, adding at least {1}.\nRepeat from step 2 until you have {3} or more available.\nActivate Mind Over Matter by discarding a card, untapping Atreus.\nRepeat.",
+   "prereq": "You control a mana-producing permanent."
+  },
+  {
+   "id": "1062-4067",
+   "cards": [
+    "Slogurk, the Overslime",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite self-discard triggers",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 80,
+   "steps": "Activate Mind over Matter by discarding a land card.\nSlogurk's first ability triggers, putting a +1/+1 counter on itself.\nResolve the Mind over Matter ability, untapping an applicable permanent that can produce at least {U} and/or {G}.\nActivate the mana producing permanent by tapping it, adding at least {U} and/or {G}.\nRepeat from step 1 two additional times.\nActivate Slogurk's second ability by removing three +1/+1 counters from it, returning it from the battlefield to your hand.\nSlogurk leaves the battlefield, returning three land cards from your graveyard to your hand.\nCast Slogurk by payin",
+   "prereq": "You have at least three land cards in hand.\nYou control an artifact, creature and/or land that can produce at least {U}, and one that can produce at least {G}."
+  },
+  {
+   "id": "578-2043-3499",
+   "cards": [
+    "Urza, Prince of Kroog",
+    "Metalworker",
+    "Akroma's Memorial"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite copies of artifacts you control",
+    "Infinite creature tokens with haste",
+    "Infinite creature ETB",
+    "Infinite creature copies of artifacts you control"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 75,
+   "steps": "Activate Metalworker by tapping it and revealing at least three artifact cards from your hand, adding at least six {C}.\nActivate Urza by paying {6}, creating a token copy of Metalworker that is a 1/1 Soldier.\nRepeat using the Metalworker token instead.\nIf you have four or more artifact cards in hand, this combo nets infinite colorless mana, and you may target any artifact you control to get infinite copies of them.",
+   "prereq": "You have at least three artifact cards in hand."
+  },
+  {
+   "id": "1379-4096-4853",
+   "cards": [
+    "Goblin Welder",
+    "Dross Scorpion",
+    "Encroaching Mycosynth"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "UR",
+   "bracket": "E",
+   "popularity": 67,
+   "steps": "Activate Goblin Welder by tapping it, sacrificing any artifact creature you control and returning any other artifact creature from your graveyard to the battlefield.\nThe sacrificed creature dies, triggering Dross Scorpion, untapping Goblin Welder.\nRepeat.",
+   "prereq": "Goblin Welder does not have summoning sickness.\nYou control at least one other nontoken artifact creature.\nYou have at least one artifact creature card in your graveyard."
+  },
+  {
+   "id": "578-876-7070",
+   "cards": [
+    "Monk Gyatso",
+    "Lightning Greaves",
+    "Metalworker"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "W",
+   "bracket": "E",
+   "popularity": 61,
+   "steps": "Activate Lightning Greaves' equip ability by paying {0}, targeting Metalworker.\nMonk Gyatso triggers. Choose not to airbend Metalworker.\nResolve Lightning Greaves' ability, attaching it to Metalworker.\nActivate Metalworker by tapping it, revealing at least one artifact card from your hand and adding at least {C}{C}.\nActivate Lightning Greaves' equip ability by paying {0}, attaching it to Monk Gyatso.\nActivate Lightning Greaves' equip ability by paying {0}, targeting Metalworker.\nMonk Gyatso triggers, airbending Metalworker.\nThe Lightning Greaves ability fizzles due to no longer having a legal ",
+   "prereq": "You have an artifact card in hand."
+  },
+  {
+   "id": "351-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Quicksilver Dagger"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers",
+    "Near-infinite damage"
+   ],
+   "identity": "UR",
+   "bracket": "S",
+   "popularity": 58,
+   "steps": "Activate the creature with Quicksilver Dagger attached by tapping it, dealing 1 damage to an opponent and causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping the creature with Quicksilver Dagger attached.\nRepeat.",
+   "prereq": "Quicksilver Dagger attached to a creature you control that does not have summoning sickness."
+  },
+  {
+   "id": "4067-7713",
+   "cards": [
+    "Misty Knight, Hero for Hire",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite self-discard triggers",
+    "Near-infinite card draw",
+    "Near-infinite mana permanents you control can produce",
+    "Near-infinite untap of permanents you control"
+   ],
+   "identity": "UR",
+   "bracket": "S",
+   "popularity": 57,
+   "steps": "Activate Misty by paying {2}, tapping it and discarding a card, causing you to draw a card for each card you've discarded this turn.\nActivate Mind Over Matter by discarding a card, untapping Misty.\nActivate Mind Over Matter by discarding a card, untapping a mana-producing permanent.\nActivate the permanent by tapping it, adding at least {1}.\nRepeat from step 3 one additional time if you don't have {2} or more in your mana pool.\nRepeat from step 1.",
+   "prereq": "You have a card in hand."
+  },
+  {
+   "id": "1242-1562",
+   "cards": [
+    "Machine God's Effigy",
+    "Cinderhaze Wretch"
+   ],
+   "produces": [
+    "Infinite blue mana"
+   ],
+   "identity": "UB",
+   "bracket": "R",
+   "popularity": 29,
+   "steps": "Activate Machine God's Effigy by tapping it, adding {U}.\nActivate Machine God's Effigy by putting a -1/-1 counter on it, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "4067-8192",
+   "cards": [
+    "Niv-Mizzet, Ghost Counsel",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers",
+    "Near-infinite lifegain triggers",
+    "Near-infinite lifeloss"
+   ],
+   "identity": "WUB",
+   "bracket": "R",
+   "popularity": 28,
+   "steps": "Activate Niv-Mizzet by tapping it, causing each opponent to lose 1 life and you to gain 1 life.\nNiv-Mizzet triggers, causing you to pay 1 life to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Niv-Mizzet.\nRepeat.",
+   "prereq": "Niv-Mizzet doesn't have summoning sickness.\nYour library isn't empty."
+  },
+  {
+   "id": "1562-2335",
+   "cards": [
+    "Machine God's Effigy",
+    "Barrenton Medic"
+   ],
+   "produces": [
+    "Infinite blue mana"
+   ],
+   "identity": "WU",
+   "bracket": "R",
+   "popularity": 25,
+   "steps": "Activate Machine God's Effigy by tapping it, adding {U}.\nActivate Machine God's Effigy by putting a -1/-1 counter on it, untapping it.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1379-5276",
+   "cards": [
+    "Leonin Relic-Warder",
+    "Encroaching Mycosynth"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 20,
+   "steps": "Cast Leonin Relic-Warder by paying {W}{W}.\nWhen Leonin Relic-Warder enters, its first ability triggers, allowing you to exile Leonin Relic-Warder due to Encroaching Mycosynth.\nWhen Leonin Relic-Warder leaves the battlefield, its last ability triggers, returning itself from exile to the battlefield.\nRepeat from step 2 any number of times.",
+   "prereq": ""
+  },
+  {
+   "id": "418-4067",
+   "cards": [
+    "Mind Over Matter",
+    "Ocular Halo"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "WU",
+   "bracket": "O",
+   "popularity": 16,
+   "steps": "Activate the creature with Ocular Halo attached by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping the creature with Ocular Halo attached.\nRepeat.",
+   "prereq": "Ocular Halo attached to a creature you control that does not have summoning sickness."
+  },
+  {
+   "id": "1379-4170-4853",
+   "cards": [
+    "Fain, the Broker",
+    "Dross Scorpion",
+    "Encroaching Mycosynth"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "UB",
+   "bracket": "E",
+   "popularity": 13,
+   "steps": "Activate Fain's third ability by tapping it and sacrificing an creature, which is an artifact due to Encroaching Mycosynth.\nWhen the creature dies,  Dross Scorpion triggers, untapping Fain.\nResolve the Fain ability from step 1, creating a 2/1 Inkling creature token that is an artifact due to Encroaching Mycosynth.\nRepeat.",
+   "prereq": "Fain does not have summoning sickness.\nYou control at least one additional creature."
+  },
+  {
+   "id": "1571-3734-4042",
+   "cards": [
+    "Wire Surgeons",
+    "Blightsteel Colossus",
+    "Phyrexian Metamorph"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "UB",
+   "bracket": "E",
+   "popularity": 11,
+   "steps": "Activate Phyrexian Metamorph's encore ability by paying {3}{U/P} and exiling it, causing you to create a token copy with haste for each opponent you have.\nChoose to have each Phyrexian Metamorph token enter the battlefield as a copy of Blightsteel Colossus.\nDeal combat damage to each opponent using a Phyrexian Metamorph token, causing each opponent to get eleven poison counters.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Opponents are unable to block creatures you control."
+  },
+  {
+   "id": "4067-5666",
+   "cards": [
+    "Mind Over Matter",
+    "Izzet Generatorium"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "UR",
+   "bracket": "O",
+   "popularity": 9,
+   "steps": "Activate Izzet Generatorium by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Izzet Generatorium.\nRepeat.",
+   "prereq": "You've paid or lost four or more {E} this turn\n"
+  },
+  {
+   "id": "578-2043-4404",
+   "cards": [
+    "Urza, Prince of Kroog",
+    "Corridor Monitor",
+    "Metalworker"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite creature copies of artifacts you control",
+    "Infinite creature tokens",
+    "Infinite creature ETB"
+   ],
+   "identity": "WU",
+   "bracket": "E",
+   "popularity": 9,
+   "steps": "Activate Metalworker by tapping it and revealing at least three artifact cards from your hand, adding at least six {C}.\nActivate Urza by paying {6}, creating a token copy of Corridor Monitor that is a 1/1 Soldier in addition to its other types.\nWhen the Corridor Monitor token enters the battlefield, it triggers, untapping Metalworker.\nRepeat.\nIf you have four or more artifact cards in hand, this combo nets infinite colorless mana, and you may target any other artifact(s) you control.",
+   "prereq": "You have at least three artifact cards in hand.\nMetalworker does not have summoning sickness."
+  },
+  {
+   "id": "4067-5837",
+   "cards": [
+    "Mind Over Matter",
+    "Magus of the Library"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting"
+   ],
+   "identity": "GU",
+   "bracket": "O",
+   "popularity": 7,
+   "steps": "Activate Magus of the Library by tapping it, causing you to draw a card.\nActivate Mind Over Matter by discarding a card, untapping Magus of the Library.\nRepeat.",
+   "prereq": "You have exactly seven cards in hand."
+  },
+  {
+   "id": "4067-6007",
+   "cards": [
+    "Shaman of the Great Hunt",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Near-infinite card draw"
+   ],
+   "identity": "GUR",
+   "bracket": "S",
+   "popularity": 4,
+   "steps": "Activate a permanent by tapping it, adding at least {G/U}.\nActivate Shaman of the Great Hunt by paying {2}{G/U}{G/U}, causing you to draw a card for each creature you control with power 4 or greater.\nActivate Mind Over Matter by discarding a card, untapping the permanent tapped in step 1.\nActivate a permanent by tapping it, adding at least {G/U}.\nRepeat from step 3 until you have at least {2}{G/U}{G/U} available.\nRepeat from step 2.",
+   "prereq": "You control at least four creatures that have power 4 or greater.\nYou control a permanent that can tap to produce at least {G/U}."
+  },
+  {
+   "id": "1379-5522-5747",
+   "cards": [
+    "Essence of the Wild",
+    "Simulacrum Synthesizer",
+    "Encroaching Mycosynth"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Draw the game"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "Cast Encroaching Mycosynth by paying {3}{U}.\nWhen Encroaching Mycosynth enters the battlefield, Simulacrum Synthesizer's second ability triggers, creating a 0/0 Contruct artifact creature token that enters the battlefield as a copy of Essence of the Wild.\nWhen the Essence of the Wild token enters the battlefield as an artifact due to Encroaching Mycosynth, Simulacrum Synthesizer's second ability triggers, creating a 0/0 Contruct artifact creature token that enters the battlefield as a copy of Essence of the Wild.\nRepeat step 3.",
+   "prereq": ""
+  },
+  {
+   "id": "1913-4067-4559",
+   "cards": [
+    "Imotekh the Stormlord",
+    "Metalwork Colossus",
+    "Mind Over Matter"
+   ],
+   "produces": [
+    "Infinite untap of permanents you control",
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite mana permanents you control can produce",
+    "Infinite creature sacrifice triggers",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "UB",
+   "bracket": "E",
+   "popularity": 3,
+   "steps": "Activate Metalwork Colossus by sacrificing two artifacts, returning it from your graveyard to your hand.\nImotekh triggers, creating two 2/2 Necron Warrior artifact creature tokens.\nActivate Mind Over Matter by discarding Metalwork Colossus, untapping an applicable permanent.\nRepeat.",
+   "prereq": "You control at least two other artifacts."
+  },
+  {
+   "id": "4404-5470",
+   "cards": [
+    "Ghired, Mirror of the Wilds",
+    "Corridor Monitor"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens"
+   ],
+   "identity": "RGWU",
+   "bracket": "S",
+   "popularity": 1,
+   "steps": "Create a token copy of Corridor Monitor.\nActivate Ghired by tapping it, creating a token copy of the Corridor Monitor copy.\nWhen the Corridor Monitor token enters the battlefield, it triggers, untapping Ghired.\nRepeat from step 2.",
+   "prereq": "You have a way to create a token copy of Corridor Monitor."
+  },
+  {
+   "id": "5534--28",
+   "cards": [
+    "Stella Lee, Wild Card"
+   ],
+   "produces": [
+    "Infinite copies of one instant or sorcery",
+    "Infinite magecraft triggers"
+   ],
+   "identity": "UR",
+   "bracket": "S",
+   "popularity": 0,
+   "steps": "Cast the instant or sorcery by paying its mana cost.\nHolding priority, activate Stella Lee by tapping it, copying the instant or sorcery.\nResolve the copy of the instant or sorcery, untapping Stella Lee.\nRepeat from step 2.",
+   "prereq": "You have cast at least two spells this turn.\nStella Lee does not have summoning sickness.\nYou have enough mana to cast the instant or sorcery card.\nYou have additional legal target(s) for the instant or sorcery card, if applicable."
+  },
+  {
+   "id": "1766-3325-4067",
+   "cards": [
+    "Xantcha, Sleeper Agent",
+    "Mind Over Matter",
+    "Thran Dynamo"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite lifeloss for target opponent",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "UBR",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Thran Dynamo by tapping it, adding {C}{C}{C}.\nActivate Xantcha by paying {3}, causing its controller to lose 2 life and you to draw a card.\nActivate Mind over Matter by discarding a card, untapping Thran Dynamo.\nRepeat.",
+   "prereq": "Xantcha on the battlefield under an opponent's control."
+  },
+  {
+   "id": "3325-4067-4131",
+   "cards": [
+    "Xantcha, Sleeper Agent",
+    "Mind Over Matter",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite draw triggers",
+    "Infinite lifeloss for target opponent",
+    "Infinite looting",
+    "Infinite self-discard triggers"
+   ],
+   "identity": "UBR",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nActivate Xantcha by paying {3}, causing its controller to lose 2 life and you to draw a card.\nActivate Mind over Matter by discarding a card, untapping Basalt Monolith.\nRepeat.",
+   "prereq": "Xantcha on the battlefield under an opponent's control."
+  }
+ ],
+ "with_commander": [
+  {
+   "id": "893-1014-1636-4694",
+   "cards": [
+    "Arcum Dagsson",
+    "March of the Machines",
+    "Myr Turbine",
+    "Intruder Alarm"
+   ],
+   "produces": [
+    "Put all noncreature artifact cards from your library onto the battlefield"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 25,
+   "steps": "Activate Arcum Dagsson, sacrificing the extra artifact creature to tutor any noncreature artifact to play.\nThe tutored card ETBs as a creature due to March of the Machines, triggering Intruder Alarm.\nUntap Arcum Dagsson and Myr Turbine (also a creature due to March of the Machines) with Intruder Alarm.\nActivate Myr Turbine to create a 1/1 Myr artifact creature token.\nRepeat the loop, sacrificing the newly generated Myr, to tutor all noncreature artifacts from your library to play.",
+   "prereq": "At least one other artifact creature on the battlefield."
+  },
+  {
+   "id": "1014-1636-3169-4694",
+   "cards": [
+    "Arcum Dagsson",
+    "March of the Machines",
+    "Intruder Alarm",
+    "Genesis Chamber"
+   ],
+   "produces": [
+    "Infinite untap of creatures you control",
+    "Put all noncreature artifact cards from your library onto the battlefield",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 16,
+   "steps": "Activate Arcum Dagsson's Ability, sacrificing any other artifact creature.\nWhen the card you search for enters the battlefield, it is an artifact creature due to March of the Machines, and thus triggers Intruder Alarm and Genesis Chamber.\nUntap Arcum Dagsson with Intruder Alarm.\nGenerate a 1/1 Myr artifact creature token with Genesis Chamber.\nRepeat the combo from the top by sacrificing the Myr token.",
+   "prereq": "Arcum Dagsson does not have summoning sickness."
+  }
+ ]
+}

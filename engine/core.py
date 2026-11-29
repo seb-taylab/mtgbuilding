@@ -580,6 +580,7 @@ class Game:
             if s.pod and s.pod.v2: s.pod.our_main()
             s.mod.main(s)
             if getattr(s.mod, 'COMBOS', False): __import__('combo').go(s)
+            if __import__('combo2').go(s): return s.T                    # Spellbook lines (29 Nov)
             if s.mylife <= 0: s.stats['self_dead'] += 1; return 99
             if s.dead(): return s.T
             before = [l for l in s.life]
@@ -591,6 +592,7 @@ class Game:
                 else: return s.T
             s.mod.main(s, second=True)
             if getattr(s.mod, 'COMBOS', False) and __import__('combo').go(s): return s.T
+            if __import__('combo2').go(s): return s.T
             s.mod.end_step(s)
             s.bf = [p for p in s.bf if 'temp' not in p.tags]      # mana that lasts only this turn (Howlsquad's max speed)
             s.generic_end_step()

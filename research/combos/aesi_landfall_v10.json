@@ -1,0 +1,1751 @@
+{
+ "included": [],
+ "includedByChangingCommanders": [],
+ "almostIncluded": [
+  {
+   "id": "513-5034--46",
+   "cards": [
+    "Hullbreaker Horror",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 373178,
+   "steps": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be cast using {C} by paying its mana cost.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}. \nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.\nIf the permanent can be cast by paying {0}, this combo nets infinite colorless mana.",
+   "prereq": ""
+  },
+  {
+   "id": "542-5034",
+   "cards": [
+    "Tidespout Tyrant",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 38408,
+   "steps": "Cast Sol Ring by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using {C} from the battlefield to your hand.\nActivate Sol Ring by tapping it, adding {C}{C}.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Sol Ring from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control a nontoken permanent that can be cast using {C}."
+  },
+  {
+   "id": "539-2900",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Quirion Ranger"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 29021,
+   "steps": "Activate any nontoken creature you control except Quirion Ranger by tapping it, adding {G}.\nActivate Quirion Ranger by returning itself from the battlefield to your hand, untapping the creature tapped for mana.\nCast Quirion Ranger by paying {G}.\nRepeat.",
+   "prereq": "You control a nontoken creature other than Quirion Ranger that does not have summoning sickness."
+  },
+  {
+   "id": "3946-4011-4426",
+   "cards": [
+    "Glacial Chasm",
+    "Azusa, Lost but Seeking",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 23738,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "2573-3946-4011",
+   "cards": [
+    "Glacial Chasm",
+    "Crucible of Worlds",
+    "Azusa, Lost but Seeking"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 21297,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "3946-4426-5155",
+   "cards": [
+    "Glacial Chasm",
+    "Ramunap Excavator",
+    "Exploration"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 21034,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1479-1671-2907",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Scute Swarm"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite creature ETB"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 20713,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Scute Swarm, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Scute Swarm trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Scute Swarm trigger.\nRepeat from step ",
+   "prereq": "You are able to play a land this turn."
+  },
+  {
+   "id": "2573-3946-5155",
+   "cards": [
+    "Glacial Chasm",
+    "Crucible of Worlds",
+    "Exploration"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 20102,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1479-1671-3875",
+   "cards": [
+    "Kodama of the East Tree",
+    "Tireless Provisioner",
+    "Simic Growth Chamber"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens",
+    "Infinite colored mana",
+    "Infinite Food tokens",
+    "Infinite landfall triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite Treasure tokens"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 19697,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Tireless Provisioner, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Tireless Provisioner trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Tireless Provisioner",
+   "prereq": "You are able to play a land this turn."
+  },
+  {
+   "id": "3946-4426-5449",
+   "cards": [
+    "Glacial Chasm",
+    "Ramunap Excavator",
+    "Oracle of Mul Daya"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 17609,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "3946-4011-4935",
+   "cards": [
+    "Glacial Chasm",
+    "Azusa, Lost but Seeking",
+    "Conduit of Worlds"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 16899,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "2573-3946-5449",
+   "cards": [
+    "Glacial Chasm",
+    "Crucible of Worlds",
+    "Oracle of Mul Daya"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 15552,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "2366-3470-3875-5702",
+   "cards": [
+    "Springheart Nantuko",
+    "Dryad Arbor",
+    "Tireless Provisioner",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite Forest tokens",
+    "Infinite landfall triggers",
+    "Infinite green mana"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 15257,
+   "steps": "Play any land from your hand.\nWhen the land enters the battlefield, Springheart Nantuko, Tireless Provisioner and Lotus Cobra trigger.\nResolve the Lotus Cobra trigger, adding {1}.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nHolding priority, activate the Treasure by tapping and sacrificing it, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of Dryad Arbor.\nWhen the Dryad Arbor token enters the battlefield, Springheart Nantuko, Tireless Provisioner and Lotus Cobra trigger.\nRepeat from step 3.",
+   "prereq": "Springheart Nantuko attached to Dryad Arbor."
+  },
+  {
+   "id": "3946-4935-5155",
+   "cards": [
+    "Glacial Chasm",
+    "Conduit of Worlds",
+    "Exploration"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 14686,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "3946-4935-5449",
+   "cards": [
+    "Glacial Chasm",
+    "Conduit of Worlds",
+    "Oracle of Mul Daya"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 12911,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "2366-2653-3470-5702",
+   "cards": [
+    "Nissa, Resurgent Animist",
+    "Dryad Arbor",
+    "Lotus Cobra",
+    "Springheart Nantuko"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite Forest tokens",
+    "Infinite landfall triggers",
+    "Infinite green mana"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 10540,
+   "steps": "Play any land from your hand.\nWhen the land enters the battlefield, Springheart Nantuko, Lotus Cobra and Nissa trigger.\nResolve the Lotus Cobra and Nissa triggers, adding {1}{G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of Dryad Arbor.\nWhen the Dryad Arbor token enters the battlefield, Springheart Nantuko, Lotus Cobra and Nissa trigger.\nRepeat from step 3.",
+   "prereq": "Springheart Nantuko attached to Dryad Arbor."
+  },
+  {
+   "id": "539-2098-5531",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Lumra, Bellow of the Woods",
+    "Vesuva"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite death triggers",
+    "Infinite self-mill",
+    "Infinite landfall triggers",
+    "Put all lands from your library and graveyard onto the battlefield tapped"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 9841,
+   "steps": "Play Vesuva, and choose to have it enter the battlefield as a copy of Lumra.\nPut Vesuva into your graveyard due to the legend rule.\nVesuva's ETB ability triggers, causing you to mill four cards and return all land cards from your graveyard to the battlefield tapped.\nAs Vesuva enters the battlefield, choose to have it become a copy of Lumra.\nRepeat from step 2.",
+   "prereq": "You are able to play a land this turn."
+  },
+  {
+   "id": "2366-2653-3875-5702",
+   "cards": [
+    "Nissa, Resurgent Animist",
+    "Dryad Arbor",
+    "Tireless Provisioner",
+    "Springheart Nantuko"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite Forest tokens",
+    "Infinite landfall triggers",
+    "Infinite green mana"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 8971,
+   "steps": "Play any land from your hand.\nWhen the land enters the battlefield, Springheart Nantuko, Tireless Provisioner and Nissa trigger.\nResolve the Nissa trigger, adding {1}.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nHolding priority, activate the Treasure by tapping and sacrificing it, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of Dryad Arbor.\nWhen the Dryad Arbor token enters the battlefield, Springheart Nantuko, Tireless Provisioner and Nissa trigger.\nRepeat from step 3.",
+   "prereq": "Springheart Nantuko attached to Dryad Arbor."
+  },
+  {
+   "id": "1479-1671-3534",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Field of the Dead"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "P",
+   "popularity": 8699,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Field of the Dead, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Field of the Dead trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Field of the Dead trigger.",
+   "prereq": "You control seven or more lands with different names.\nYou are able to play a land this turn."
+  },
+  {
+   "id": "539-3814",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Argothian Elder"
+   ],
+   "produces": [
+    "Infinite mana lands you control can produce",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce",
+    "Infinite untap of nontoken creatures you control",
+    "Infinite mana nontoken creatures you control can produce",
+    "Infinite untap of lands you control"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 6014,
+   "steps": "Activate Argothian Elder by tapping it, untapping itself and any other land.\nActivate the land by tapping it, adding one mana of any color that land can produce.\nRepeat.",
+   "prereq": "Argothian Elder does not have summoning sickness."
+  },
+  {
+   "id": "1637-3946-4426",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4639,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "880-2907-3470",
+   "cards": [
+    "Perilous Forays",
+    "Scute Swarm",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Near-infinite creature tokens",
+    "Near-infinite creature ETB",
+    "Put all lands with a basic land type from your library onto the battlefield tapped"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 4521,
+   "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Lotus Cobra and each Scute Swarm you control trigger.\nResolve the Lotus Cobra trigger, adding {1}.\nResolve the Scute Swarm trigger(s), creating that many creature tokens.\nRepeat.",
+   "prereq": "You control an additional creature."
+  },
+  {
+   "id": "880-2907-3875",
+   "cards": [
+    "Perilous Forays",
+    "Scute Swarm",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Put all lands with a basic land type from your library onto the battlefield tapped",
+    "Near-infinite creature ETB",
+    "Near-infinite creature tokens"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 4303,
+   "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Tireless Provisioner and each Scute Swarm you control trigger.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nActivate the Treasure by tapping and sacrificing it, adding {1}.\nResolve the Scute Swarm trigger(s), creating that many creature token(s).\nRepeat.",
+   "prereq": "You control an additional creature."
+  },
+  {
+   "id": "4011-4377-4426",
+   "cards": [
+    "Walk the Aeons",
+    "Azusa, Lost but Seeking",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 4136,
+   "steps": "Play Islands from your graveyard until you control at least three Islands.\nCast Walk the Aeons for its buyback cost by paying {4}{U}{U} and sacrificing three Islands, taking an extra turn after this one.\nPass the turn.\nRepeat.",
+   "prereq": "You have at least three Islands between your hand, battlefield, and graveyard."
+  },
+  {
+   "id": "1637-2573-3946",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Crucible of Worlds"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3999,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1637-3946-4935",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Conduit of Worlds"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3364,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "539-1606",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Ley Weaver"
+   ],
+   "produces": [
+    "Infinite mana lands you control can produce",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce",
+    "Infinite untap of nontoken creatures you control",
+    "Infinite mana nontoken creatures you control can produce",
+    "Infinite untap of lands you control"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 2937,
+   "steps": "Activate Ley Weaver by tapping it, untapping itself and any other land.\nActivate the land by tapping it, adding one mana of any color that land can produce.\nRepeat.",
+   "prereq": "Ley Weaver does not have summoning sickness."
+  },
+  {
+   "id": "2573-4011-4377",
+   "cards": [
+    "Walk the Aeons",
+    "Azusa, Lost but Seeking",
+    "Crucible of Worlds"
+   ],
+   "produces": [
+    "Lock",
+    "Infinite turns"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 2672,
+   "steps": "Play Islands from your graveyard until you control at least three Islands.\nCast Walk the Aeons for its buyback cost by paying {4}{U}{U} and sacrificing three Islands, taking an extra turn after this one.\nPass the turn.\nRepeat.",
+   "prereq": "You have at least three Islands between your hand, battlefield, and graveyard."
+  },
+  {
+   "id": "774-1671-3470",
+   "cards": [
+    "Patron of the Moon",
+    "Simic Growth Chamber",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 2125,
+   "steps": "Activate Patron of the Moon by paying {1}, putting Simic Growth Chamber from your hand onto the battlefield tapped.\nWhen Simic Growth Chamber enters the battlefield, it and Lotus Cobra trigger.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Lotus Cobra trigger, adding {1}.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "539-3181",
+   "cards": [
+    "Krosan Restorer",
+    "Ashaya, Soul of the Wild"
+   ],
+   "produces": [
+    "Infinite colored mana",
+    "Infinite untap of creatures and lands you control"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 1696,
+   "steps": "Activate Krosan Restorer by tapping it, untapping itself at least one other nonsummoning sick land.\nActivate the land, adding {1}.\nRepeat.",
+   "prereq": "You have at least seven cards in your graveyard.\nKrosan Restorer does not have summoning sickness.\nYou control at least one additional land without summoning sickness."
+  },
+  {
+   "id": "880-3470-3534",
+   "cards": [
+    "Perilous Forays",
+    "Lotus Cobra",
+    "Field of the Dead"
+   ],
+   "produces": [
+    "Put all lands with a basic land type from your library onto the battlefield tapped"
+   ],
+   "identity": "G",
+   "bracket": "P",
+   "popularity": 1472,
+   "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Lotus Cobra and Field of the Dead trigger.\nResolve the Lotus Cobra trigger, adding {1}.\nResolve the Field of the Dead trigger, creating a creature token.\nRepeat.",
+   "prereq": "You control seven or more lands with different names.\nYou control an additional creature."
+  },
+  {
+   "id": "880-3534-3875",
+   "cards": [
+    "Perilous Forays",
+    "Field of the Dead",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Put all lands with a basic land type from your library onto the battlefield tapped"
+   ],
+   "identity": "G",
+   "bracket": "P",
+   "popularity": 1335,
+   "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Tireless Provisioner and Field of the Dead trigger.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nActivate the Treasure by tapping and sacrificing it, adding {1}.\nResolve the Field of the Dead trigger, creating a creature token.\nRepeat.",
+   "prereq": "You control seven or more lands with different names.\nYou control an additional creature."
+  },
+  {
+   "id": "774-1671-3875",
+   "cards": [
+    "Patron of the Moon",
+    "Simic Growth Chamber",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 1196,
+   "steps": "Activate Patron of the Moon by paying {1}, putting Simic Growth Chamber from your hand onto the battlefield tapped.\nWhen Simic Growth Chamber enters the battlefield, it and Tireless Provisioner trigger.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nActivate the Treasure by tapping and sacrificing it, adding {1}.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "880-2653-2907",
+   "cards": [
+    "Perilous Forays",
+    "Scute Swarm",
+    "Nissa, Resurgent Animist"
+   ],
+   "produces": [
+    "Near-infinite creature tokens",
+    "Near-infinite creature ETB",
+    "Put all lands with a basic land type from your library onto the battlefield tapped"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 1018,
+   "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Nissa and each Scute Swarm you control trigger.\nResolve the Nissa trigger, adding {1}.\nResolve the Scute Swarm trigger(s), creating that many creature token(s).\nRepeat.",
+   "prereq": "You control an additional creature."
+  },
+  {
+   "id": "539-7894",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Gandalf, Shadow's Foe"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite creature ETB",
+    "Near-infinite creature LTB",
+    "Near-infinite blinking",
+    "Near-infinite blinking of lands you control",
+    "Near-infinite landfall triggers",
+    "Near-infinite mana lands you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "C",
+   "popularity": 765,
+   "steps": "Cast Gandalf by paying {5}{U}{U}.\nWhen Gandalf enters, its first ability triggers, as well as its second ability since it's a land due to Ashaya.\nResolve the second trigger, drawing a card and putting a +1/+1 counter on Gandalf.\nResolve the first trigger, blinking Gandalf and up to two other lands you control.\nWhen Gandalf and the lands enter, Gandalf's first ability triggers once and Gandalf's second abilities trigger that many times.\nResolve all triggers from the second ability, drawing that many cards and putting that many +1/+1 counters on Gandalf.\nRepeat from step 4.",
+   "prereq": ""
+  },
+  {
+   "id": "880-2653-3534",
+   "cards": [
+    "Perilous Forays",
+    "Nissa, Resurgent Animist",
+    "Field of the Dead"
+   ],
+   "produces": [
+    "Put all lands with a basic land type from your library onto the battlefield tapped"
+   ],
+   "identity": "G",
+   "bracket": "P",
+   "popularity": 534,
+   "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Nissa and Field of the Dead trigger.\nResolve the Nissa trigger, adding {1}.\nResolve the Field of the Dead trigger, creating a creature token.\nRepeat.",
+   "prereq": "You control seven or more lands with different names.\nYou control an additional creature."
+  },
+  {
+   "id": "539-3470-4543",
+   "cards": [
+    "Trench Behemoth",
+    "Ashaya, Soul of the Wild",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 452,
+   "steps": "Cast the creature card by paying its mana cost.\nThe creature enters the battlefield, triggering Lotus Cobra, adding one mana of any color.\nActivate Trench Behemoth by returning the creature from the battlefield to your hand, untapping Trench Behemoth.\nRepeat.",
+   "prereq": "You have a creature card in hand that can be cast using no more than one colored mana.\nYou have enough mana to cast the creature card in hand."
+  },
+  {
+   "id": "539-3875-4543",
+   "cards": [
+    "Trench Behemoth",
+    "Ashaya, Soul of the Wild",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 367,
+   "steps": "Cast the creature card by paying its mana cost.\nThe creature enters the battlefield, triggering Tireless Provisioner, creating a Treasure token.\nActivate the Treasure token by tapping and sacrificing it, adding one mana of any color.\nActivate Trench Behemoth by returning the creature from the battlefield to your hand, untapping Trench Behemoth.\nRepeat.",
+   "prereq": "You have a creature card in hand that can be cast using no more than one colored mana.\nYou have enough mana to cast the creature card in hand."
+  },
+  {
+   "id": "774-1671-2653",
+   "cards": [
+    "Patron of the Moon",
+    "Simic Growth Chamber",
+    "Nissa, Resurgent Animist"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 300,
+   "steps": "Activate Patron of the Moon by paying {1}, putting Simic Growth Chamber from your hand onto the battlefield tapped.\nWhen Simic Growth Chamber enters the battlefield, it and Nissa trigger.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Nissa trigger, adding {1}.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "2907-3080",
+   "cards": [
+    "Exchange of Words",
+    "Scute Swarm"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Draw the game",
+    "Infinite creature ETB",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 154,
+   "steps": "Cause a land you control to become a creature.\nCast Exchange of Words by paying {1}{U}{U}, exchanging the text boxes of the land creature and Scute Swarm.\nPlay a land.\nThe land enters the battlefield, triggering the land creature's Scute Swarm ability, creating a copy of itself with its original text.\nStep 4 repeats in a mandatory loop unless interrupted, drawing the game.",
+   "prereq": "You have a way to cause a land to become a creature.\nYou have a land card in hand.\nYou control at least five lands."
+  },
+  {
+   "id": "539-2653-4543",
+   "cards": [
+    "Trench Behemoth",
+    "Ashaya, Soul of the Wild",
+    "Nissa, Resurgent Animist"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 95,
+   "steps": "Cast the creature card by paying its mana cost.\nThe creature enters the battlefield, triggering Nissa, adding one mana of any color.\nActivate Trench Behemoth by returning the creature from the battlefield to your hand, untapping Trench Behemoth.\nRepeat.",
+   "prereq": "You have a creature card in hand that can be cast using no more than one colored mana.\nYou have enough mana to cast the creature card in hand."
+  },
+  {
+   "id": "1530-4935",
+   "cards": [
+    "Conduit of Worlds",
+    "Second Chance"
+   ],
+   "produces": [
+    "Infinite turns",
+    "You can't cast spells",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 55,
+   "steps": "At the beginning of your upkeep, Second Chance triggers, causing you to sacrifice it and take an extra turn after this one.\nActivate Conduit of Worlds by tapping it, allowing you to cast Second Chance from your graveyard this turn.\nCast Second Chance by paying {2}{U}.\nRepeat each turn.",
+   "prereq": "Your life total is five or less."
+  },
+  {
+   "id": "539-5282",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Wormfang Newt"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 38,
+   "steps": "Cast Wormfang Newt by paying {1}{U}.\nWhen Wormfang Newt enters the battlefield, its first ability triggers, exiling Wormfang Newt.\nWhen Wormfang Newt leaves the battlefield, its second ability triggers, returning itself from exile to the battlefield.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "539-4004",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Wormfang Turtle"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 28,
+   "steps": "Cast Wormfang Turtle by paying {2}{U}.\nWhen Wormfang Turtle enters the battlefield, its first ability triggers, exiling Wormfang Turtle.\nWhen Wormfang Turtle leaves the battlefield, its second ability triggers, returning itself from exile to the battlefield.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "1261-5720",
+   "cards": [
+    "Shifting Woodland",
+    "Time Vault"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "B",
+   "popularity": 0,
+   "steps": "Activate Shifting Woodland by paying {2}{G}{G}, causing it to become a copy of Time Vault until end of turn.\nActivate Shifting Woodland by tapping it, causing you to take an extra turn after this one.\nRepeat each turn.",
+   "prereq": "There are at least four card types among cards in your graveyard."
+  }
+ ],
+ "almostIncludedByAddingColors": [
+  {
+   "id": "539-7033",
+   "cards": [
+    "Bumi, Unleashed",
+    "Ashaya, Soul of the Wild"
+   ],
+   "produces": [
+    "Infinite combat phases",
+    "Infinite mana lands you control can produce",
+    "Infinite green mana",
+    "Infinite combat damage",
+    "Infinite untap of nontoken creatures you control",
+    "Infinite mana nontoken creatures you control can produce",
+    "Infinite untap of lands you control"
+   ],
+   "identity": "RG",
+   "bracket": "S",
+   "popularity": 20399,
+   "steps": "Deal combat damage to an opponent. Bumi triggers, untapping all lands and nontoken creatures you control, as they are Forest lands due to Ashaya, and causing you to get an additional combat phase after this one.\nRepeat each combat phase.",
+   "prereq": "An opponent cannot block Bumi."
+  },
+  {
+   "id": "1478-3293",
+   "cards": [
+    "Emeria Shepherd",
+    "Sakura-Tribe Elder"
+   ],
+   "produces": [
+    "Put all basic Plains from your library onto the battlefield"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 7550,
+   "steps": "Activate Sakura-Tribe Elder by sacrificing it, searching your library for a basic Plains and put it onto the battlefield tapped.\nThe Plains enters the battlefield, triggering Emeria Shepherd, returning Sakura-Tribe Elder from your graveyard to the battlefield.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1478-3875-5856",
+   "cards": [
+    "Hazel's Brewmaster",
+    "Tireless Provisioner",
+    "Sakura-Tribe Elder"
+   ],
+   "produces": [
+    "Near-infinite landfall triggers",
+    "Put all basic lands from your library onto the battlefield tapped"
+   ],
+   "identity": "BG",
+   "bracket": "E",
+   "popularity": 6320,
+   "steps": "Activate a Food using Sakura-Tribe Elder's ability by sacrificing it, searching your library for a basic land card and putting it onto the battlefield tapped.\nWhen the land enters, Tireless Provisioner triggers, creating a Food token\nRepeat.",
+   "prereq": "You control a Food."
+  },
+  {
+   "id": "539-3876",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Petravark"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB"
+   ],
+   "identity": "RG",
+   "bracket": "E",
+   "popularity": 234,
+   "steps": "Cast Petravark by paying {3}{R}.\nPetravark enters the battlefield, exiling itself.\nPetravark leves the battlefield, returning itself from exile to the battlefield.\nRepeat from step 2.",
+   "prereq": ""
+  },
+  {
+   "id": "539-1616",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Realm Razer"
+   ],
+   "produces": [
+    "Draw the game",
+    "Infinite blinking",
+    "Infinite creature ETB",
+    "Infinite landfall triggers for all players",
+    "Infinite creature LTB"
+   ],
+   "identity": "RGW",
+   "bracket": "R",
+   "popularity": 169,
+   "steps": "Cast Realm Razer by paying {3}{R}{G}{W}.\nWhen Realm Razer enters the battlefield, its first ability triggers.\nHolding priority, you may activate any number of lands you control by tapping them, adding at least {1}.\nResolve the Realm Razer trigger, exiling all lands.\nWhen Realm Razer leaves the battlefield, its second ability triggers, returning all cards exiled with it from your graveyard to the battlefield.\nRepeat from step 2.",
+   "prereq": ""
+  }
+ ],
+ "with_commander": [
+  {
+   "id": "1637-3946-4426",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4639,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1637-2573-3946",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Crucible of Worlds"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3999,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1637-3946-4935",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Conduit of Worlds"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3364,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1637-3946-5967",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk-In Closet // Forgotten Cellar"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 2110,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1637-4377-4423-4426",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 1913,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "1637-4377-4423-4482",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Ancient Greenwarden"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 1608,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers twice, allowing you to draw two cards.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers twice, allowing you to draw two car",
+   "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "1637-4423-5352",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Doppelgang",
+    "Mystic Sanctuary"
+   ],
+   "produces": [
+    "Infinite storm count",
+    "Infinite card draw",
+    "Infinite blue mana",
+    "Infinite draw triggers",
+    "Infinite magecraft triggers",
+    "Infinite landfall triggers",
+    "Infinite copies of all permanents",
+    "Infinite mana permanents you control can produce",
+    "Infinite Island tokens"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 1551,
+   "steps": "Cast Doppelgang by paying {12}{G}{U}, creating four token copies of Mystic Sanctuary and three other permanents that enter the battlefield untapped and can collectively tap to produce at least {2}{G}.\nWhen the tokens enter the battlefield untapped, each Mystic Sanctuary token triggers, and Aesi triggers for each land token that entered the battlefield.\nResolve all Mystic Sanctuary triggers, putting Doppelgang on top of your library from your graveyard.\nResolve all Aesi triggers, causing you to Doppelgang, and optionally allowing you to draw a card for each remaining trigger.\nActivate the four ",
+   "prereq": "You control at least two additional Islands.\nYou control at least three additional permanents that enter the battlefield untapped and can collectively tap to produce at least {2}{G}."
+  },
+  {
+   "id": "224-1525-1637-3177",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Abundance",
+    "Retreat to Coralhelm",
+    "Sakura-Tribe Scout"
+   ],
+   "produces": [
+    "Put all lands from your hand and library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 1270,
+   "steps": "Activate Sakura-Tribe Scout by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Sakura-Tribe Scout.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
+   "prereq": "Sakura-Tribe Scout does not have summoning sickness.\nYou have a land card in hand."
+  },
+  {
+   "id": "1637-2573-4377-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Crucible of Worlds"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 1267,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "1637-4377-4423-4935",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Conduit of Worlds"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 941,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "224-433-1525-1637",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Abundance",
+    "Retreat to Coralhelm",
+    "Llanowar Scout"
+   ],
+   "produces": [
+    "Put all lands from your hand and library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 764,
+   "steps": "Activate Llanowar Scout by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Llanowar Scout.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
+   "prereq": "Llanowar Scout does not have summoning sickness.\nYou have a land card in hand."
+  },
+  {
+   "id": "1637-3946-7705",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Mole Man, Moloid Master"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 693,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1637-4377-4423-6850",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Icetill Explorer"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 649,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "1637-4377-4423-5967",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Walk-In Closet // Forgotten Cellar"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 520,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "Walk-in Closet is unlocked.\nYou control at least four Islands."
+  },
+  {
+   "id": "224-872-1525-1637",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Abundance",
+    "Retreat to Coralhelm",
+    "Scaled Herbalist"
+   ],
+   "produces": [
+    "Put all lands from your hand and library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 504,
+   "steps": "Activate Scaled Herbalist by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Scaled Herbalist.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
+   "prereq": "Scaled Herbalist does not have summoning sickness.\nYou have a land card in hand."
+  },
+  {
+   "id": "224-1257-1525-1637",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Abundance",
+    "Retreat to Coralhelm",
+    "Walking Atlas"
+   ],
+   "produces": [
+    "Put all lands from your hand and library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 488,
+   "steps": "Activate Walking Atlas by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Walking Atlas.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
+   "prereq": "Walking Atlas does not have summoning sickness.\nYou have a land card in hand."
+  },
+  {
+   "id": "224-1525-1637-2248",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Abundance",
+    "Retreat to Coralhelm",
+    "Skyshroud Ranger"
+   ],
+   "produces": [
+    "Put all lands from your hand and library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 466,
+   "steps": "Activate Skyshroud Ranger by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Skyshroud Ranger.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
+   "prereq": "Skyshroud Ranger does not have summoning sickness.\nYou have a land card in hand."
+  },
+  {
+   "id": "983-1637-1987-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Ghostly Flicker",
+    "Mystic Sanctuary",
+    "Temple of the False God"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinite magecraft triggers",
+    "Near-infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 364,
+   "steps": "Activate Temple of the False God and Mystic Sanctuary by tapping them, adding {C}{C}{U}.\nCast Ghostly Flicker by paying {2}{U}, blinking Temple of the False God and Mystic Sanctuary.\nWhen Temple of the False God and Mystic Sanctuary enter the battlefield, Aesi triggers twice and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Ghostly Flicker on top of your library from your graveyard.\nResolve both Aesi triggers, causing you to draw two cards.\nRepeat.",
+   "prereq": "You control at least three other Islands."
+  },
+  {
+   "id": "1637-1863-3946",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Perennial Behemoth"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 242,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "1637-1987-2404-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Ghostly Flicker",
+    "Mystic Sanctuary",
+    "Gaea's Cradle"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite mana lands you control can produce",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "P",
+   "popularity": 220,
+   "steps": "Activate Gaea's Cradle and Mystic Sanctuary by tapping them, adding at least {G}{G}{G}{U}.\nCast Ghostly Flicker by paying {2}{U}, blinking Gaea's Cradle and Mystic Sanctuary.\nGaea's Cradle and Mystic Sanctuary enter the battlefield, triggering Aesi twice and Mystic Sanctuary.\nResolve the Mystic Sanctuary trigger, putting Ghostly Flicker on top of your library from your graveyard.\nResolve both Aesi triggers, causing you to draw a card.\nRepeat.",
+   "prereq": "You control at least three other Islands.\nYou control at least two additional creatures."
+  },
+  {
+   "id": "1401-1637-4543",
+   "cards": [
+    "Jadzi, Oracle of Arcavios // Journey to the Oracle",
+    "Aesi, Tyrant of Gyre Strait",
+    "Trench Behemoth"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana basic lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 210,
+   "steps": "Activate all basic lands you control by tapping them, adding at least {3}{G}{G}.\nActivate Trench Behemoth by returning a basic land from the battlefield to your hand, untapping it and giving it hexproof until end of turn.\nRepeat step 2 for each remaining basic land you control.\nCast Journey to the Oracle either from your hand or from the command zone by paying {2}{G}{G} and commander tax, if applicable.\nResolve Journey to the Oracle, putting all land cards from your hand onto the battlefield, and then discarding a card to return Journey to the Oracle to your hand.\nThe lands enter the battlefie",
+   "prereq": "You control at least eight lands.\nYou control at least five basic lands, two of which must be Forests.\nYou have at least one card in hand.\nYou have enough mana to pay for commander tax, if applicable."
+  },
+  {
+   "id": "1401-1637-5033",
+   "cards": [
+    "Jadzi, Oracle of Arcavios // Journey to the Oracle",
+    "Aesi, Tyrant of Gyre Strait",
+    "Storm Cauldron"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana basic lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 182,
+   "steps": "Activate all basic lands you control by tapping them, adding at least {3}{G}{G}.\nStorm Cauldron triggers, returning the basic lands from the battlefield to your hand.\nCast Journey to the Oracle either from your hand or from the command zone by paying {2}{G}{G} and commander tax, if applicable.\nResolve Journey to the Oracle, putting all land cards from your hand onto the battlefield, and then discarding a card to return Journey to the Oracle to your hand.\nThe lands enter the battlefield, triggering Aesi that many times, causing you to draw that many cards.\nRepeat.",
+   "prereq": "You control at least eight lands.\nYou control at least five basic lands, two of which must be Forests.\nYou have at least one card in hand.\nYou have enough mana to pay for commander tax, if applicable."
+  },
+  {
+   "id": "681-1315-1637-4423-4826",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Splendid Reclamation",
+    "Zuran Orb",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite magecraft triggers",
+    "Infinite mana lands you control can produce",
+    "Infinite storm count"
+   ],
+   "identity": "BGU",
+   "bracket": "E",
+   "popularity": 92,
+   "steps": "Activate Mystic Sanctuary, a Forest and three other lands by tapping them, adding at least {3}{G}{U}.\nActivate Zuran Orb by sacrificing Mystic Sanctuary, a Forest and three other lands, causing you to gain ten life.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nEach land enters the battlefield, triggering Aesi that many times, and Mystic Sanctuary.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nResolve the Aesi triggers, causing you to draw tha",
+   "prereq": "You control at least one Forest and three additional lands.\nArchelos is untapped."
+  },
+  {
+   "id": "681-1637-2167-4423-4826",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Splendid Reclamation",
+    "Squandered Resources",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite magecraft triggers",
+    "Infinite mana lands you control can produce",
+    "Infinite storm count"
+   ],
+   "identity": "BGU",
+   "bracket": "E",
+   "popularity": 68,
+   "steps": "Activate Squandered Resources by sacrificing Mystic Sanctuary, a Forest and two other lands, adding {2}{G}{U}.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nEach land enters the battlefield, triggering Aesi that many times, and Mystic Sanctuary.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nResolve the Aesi triggers, causing you to draw that many cards.\nActivate Mystic Sanctuary by tapping it, adding {U}.\n Repeat.",
+   "prereq": "You control at least one Forest and two additional lands.\nArchelos is untapped."
+  },
+  {
+   "id": "1637-1863-4377-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Perennial Behemoth"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 63,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "959-1637-3177-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Mystic Sanctuary",
+    "Tidal Bore",
+    "Sakura-Tribe Scout"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 53,
+   "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Sakura-Tribe Scout.\nActivate Sakura-Tribe Scout by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
+   "prereq": "Sakura-Tribe Scout does not have summoning sickness.\nYou control at least three other Islands."
+  },
+  {
+   "id": "1637-3946-6701",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Szarel, Genesis Shepherd"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "UBRG",
+   "bracket": "S",
+   "popularity": 39,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land."
+  },
+  {
+   "id": "959-1257-1637-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Mystic Sanctuary",
+    "Tidal Bore",
+    "Walking Atlas"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 25,
+   "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Walking Atlas.\nActivate Walking Atlas by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
+   "prereq": "Walking Atlas does not have summoning sickness.\nYou control at least three other Islands."
+  },
+  {
+   "id": "1401-1637-2051-4377",
+   "cards": [
+    "Jadzi, Oracle of Arcavios // Journey to the Oracle",
+    "Aesi, Tyrant of Gyre Strait",
+    "Life from the Loam",
+    "Walk the Aeons"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 24,
+   "steps": "Cast Walk the Aeons with buyback by paying {4}{U}{U} and sacrificing three Islands, causing you to take an extra turn after this one and return Walk the Aeons to your hand.\nCast Life from the Loam by paying {1}{G}, returning the three Islands from your graveyard to your hand.\nCast Journey to the Oracle either from your hand or from the command zone by paying {2}{G}{G} and commander tax, if applicable.\nResolve Journey to the Oracle, putting the three Islands from your hand onto the battlefield and returning Journey to the Oracle to your hand.\nThe Islands enter the battlefield, triggering Aesi t",
+   "prereq": "You control at least eight lands, three of which are Islands."
+  },
+  {
+   "id": "433-959-1637-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Mystic Sanctuary",
+    "Tidal Bore",
+    "Llanowar Scout"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 21,
+   "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Llanowar Scout.\nActivate Llanowar Scout by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nWhen Mystic Sanctuary enters the battlefield, it and Aesi trigger.\nResolve the Mystic Sanctuary trigger, putting Tidal Bore on top of your library from your graveyard.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
+   "prereq": "Llanowar Scout does not have summoning sickness.\nYou control at least four Islands."
+  },
+  {
+   "id": "872-959-1637-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Mystic Sanctuary",
+    "Tidal Bore",
+    "Scaled Herbalist"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 19,
+   "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Scaled Herbalist.\nActivate Scaled Herbalist by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
+   "prereq": "Scaled Herbalist does not have summoning sickness.\nYou control at least three other Islands."
+  },
+  {
+   "id": "959-1637-1993-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Mystic Sanctuary",
+    "Tidal Bore",
+    "Budoka Gardener // Dokai, Weaver of Life"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 6,
+   "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Budoka Gardener.\nActivate Budoka Gardener by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
+   "prereq": "Budoka Gardener does not have summoning sickness.\nYou control at least three other Islands.\nYou control less than ten lands."
+  },
+  {
+   "id": "681-1637-4423-4826-5142",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Splendid Reclamation",
+    "Spitting Spider",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite damage to some creatures",
+    "Near-infinite landfall triggers",
+    "Near-infinite lifegain",
+    "Near-infinite lifegain triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "BGU",
+   "bracket": "E",
+   "popularity": 2,
+   "steps": "Activate Mystic Sanctuary, a Forest and two other lands by tapping them, adding at least {3}{G}.\nActivate Spitting Spider four times by sacrificing Mystic Sanctuary, a Forest and two other lands, dealing 4 damage to each creature with flying.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nResolv",
+   "prereq": "You control at least one Forest and two additional lands.\nArchelos is untapped."
+  },
+  {
+   "id": "1637-4377-4423-8344",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Nog, Ambitious Cadet"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "BGU",
+   "bracket": "R",
+   "popularity": 0,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "Nog's second activated ability has been activated.\nYou control at least four Islands."
+  },
+  {
+   "id": "1637-4377-4423-6701",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Szarel, Genesis Shepherd"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "UBRG",
+   "bracket": "R",
+   "popularity": 0,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "1315-1637-3505-4423-4826",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Second Sunrise",
+    "Zuran Orb",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinite lifegain",
+    "Near-infinite lifegain triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "GWUB",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Mystic Sanctuary and two Plains by tapping them, adding at least {1}{W}{W}.\nActivate Zuran Orb three times by sacrificing Mystic Sanctuary and two Plains, causing you to gain 6 life.\nCast Second Sunrise by paying {1}{W}{W}, returning all land cards put into your graveyard this turn to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Second Sunrise on top of your library from your graveyard.\nResolve the Aesi triggers, causing you to draw that ",
+   "prereq": "You control at least two Plains.\nArchelos is untapped."
+  },
+  {
+   "id": "1637-1669-3505-4423-4826",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Second Sunrise",
+    "Thaumatog",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "GWUB",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Mystic Sanctuary and two Plains by tapping them, adding at least {1}{W}{W}.\nActivate Thaumatog's first ability three times by sacrificing Mystic Sanctuary and two Plains, giving Thaumatog +3/+3 until end of turn.\nCast Second Sunrise by paying {1}{W}{W}, returning all land cards put into your graveyard this turn to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Second Sunrise on top of your library from your graveyard.\nResolve the Aesi trigg",
+   "prereq": "You control at least two Plains.\nArchelos is untapped."
+  },
+  {
+   "id": "1637-3505-4423-4693-4826",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Second Sunrise",
+    "Overgrown Estate",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinite lifegain",
+    "Near-infinite lifegain triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "GWUB",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Mystic Sanctuary and two Plains by tapping them, adding at least {1}{W}{W}.\nActivate Overgrown Estate three times by sacrificing Mystic Sanctuary and two Plains, causing you to gain 9 life.\nCast Second Sunrise by paying {1}{W}{W}, returning all land cards put into your graveyard this turn to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Second Sunrise on top of your library from your graveyard.\nResolve the Aesi triggers, causing you to dra",
+   "prereq": "You control at least two Plains.\nArchelos is untapped."
+  },
+  {
+   "id": "681-1637-1669-4423-4826",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Splendid Reclamation",
+    "Thaumatog",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "GWUB",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Mystic Sanctuary, a Forest and two other lands by tapping them, adding at least {3}{G}.\nActivate Thaumatog's first ability four times by sacrificing Mystic Sanctuary, a Forest and two other lands, giving Thaumatog +4/+4 until end of turn.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nR",
+   "prereq": "You control at least one Forest and two additional lands.\nArchelos is untapped."
+  },
+  {
+   "id": "681-1637-4423-4693-4826",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Splendid Reclamation",
+    "Overgrown Estate",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinite lifegain",
+    "Near-infinite lifegain triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "GWUB",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Mystic Sanctuary, a Forest and two other lands by tapping them, adding at least {3}{G}.\nActivate Overgrown Estate four times by sacrificing Mystic Sanctuary, a Forest and two other lands, causing you to gain 12 life.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nResolve the Aesi trigge",
+   "prereq": "You control at least one Forest and two additional lands.\nArchelos is untapped."
+  },
+  {
+   "id": "681-1637-4423-4826-5226",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Splendid Reclamation",
+    "Lithatog",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "UBRG",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Mystic Sanctuary, a Forest and two other lands by tapping them, adding at least {3}{G}.\nActivate Lithatog's second ability four times by sacrificing Mystic Sanctuary, a Forest and two other lands, giving Lithatog +4/+4 until end of turn.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nRe",
+   "prereq": "You control at least one Forest and two additional lands.\nArchelos is untapped."
+  },
+  {
+   "id": "1637-3505-4423-4826-5226",
+   "cards": [
+    "Archelos, Lagoon Mystic",
+    "Mystic Sanctuary",
+    "Second Sunrise",
+    "Lithatog",
+    "Aesi, Tyrant of Gyre Strait"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite landfall triggers",
+    "Near-infinitely large creature until end of turn",
+    "Near-infinite magecraft triggers",
+    "Near-infinite mana lands you control can produce",
+    "Near-infinite storm count"
+   ],
+   "identity": "WUBRG",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Activate Mystic Sanctuary and two Plains by tapping them, adding at least {1}{W}{W}.\nActivate Lithatog's second ability three times by sacrificing Mystic Sanctuary and two Plains, giving Lithatog +3/+3 until end of turn.\nCast Second Sunrise by paying {1}{W}{W}, returning all land cards put into your graveyard this turn to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Second Sunrise on top of your library from your graveyard.\nResolve the Aesi trigge",
+   "prereq": "You control at least two Plains.\nArchelos is untapped."
+  }
+ ]
+}

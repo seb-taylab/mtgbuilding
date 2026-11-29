@@ -63,6 +63,8 @@ class Base:
         u = card(c); t = u['type']
         if c in s.HOLD: return None
         if SILENCE.search(g.text(c)): return None                       # held for the kill turn
+        import combo2
+        if combo2.advances(g, c) and not g.is_land(c): return 88       # a Spellbook combo piece that brings a line to one card short or live
         if g.T < 3 and 'Sorcery' in t and ctl(c)[0]: return None      # no target worth a removal spell yet
         if 'Instant' in t and g.PROTECT.search(g.text(c)): return None
         if s.is_ramp(g, c): return 90 - u['mv']
@@ -167,6 +169,9 @@ class Base:
             return True
         pool = [x for x in g.lib if fits(x)]
         if not pool: return None
+        import combo2
+        cp = combo2.missing_from(g, pool)
+        if cp: return cp
         for k in s.KEY:
             if k in pool: return k
         return max(pool, key=lambda x: card(x)['mv'])

@@ -1,0 +1,805 @@
+{
+ "included": [
+  {
+   "id": "3681-6714",
+   "cards": [
+    "Super State",
+    "Grafted Exoskeleton"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 3823,
+   "steps": "Deal combat damage using the creature that has Super State and Grafted Exoskeleton attached, causing the opponent it was attacking to get at least eleven poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least eleven poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "An opponent cannot block the creature that has Super State and Grafted Exoskeleton attached."
+  }
+ ],
+ "includedByChangingCommanders": [],
+ "almostIncluded": [
+  {
+   "id": "553-1891",
+   "cards": [
+    "Approach of the Second Sun",
+    "Reprieve"
+   ],
+   "produces": [
+    "Win the game"
+   ],
+   "identity": "W",
+   "bracket": "C",
+   "popularity": 23093,
+   "steps": "Cast Approach of the Second Sun by paying {6}{W}.\nHolding priority, cast Reprieve by paying {1}{W}, returning Approach of the Second Sun to your hand and causing you to draw a card.\nCast Approach of the Second Sun by paying {6}{W}, causing you to win the game.",
+   "prereq": ""
+  },
+  {
+   "id": "876-4944",
+   "cards": [
+    "Crackdown Construct",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinitely large creature until end of turn"
+   ],
+   "identity": "C",
+   "bracket": "O",
+   "popularity": 4079,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting any creature you control except the creature that has Lightning Greaves attached.\nCrackdown Construct triggers, giving it +1/+1 until end of turn.\nResolve Lightning Greaves's equip ability.\nRepeat.",
+   "prereq": "You control another creature."
+  },
+  {
+   "id": "1069-4944",
+   "cards": [
+    "Crackdown Construct",
+    "Puresteel Paladin"
+   ],
+   "produces": [
+    "Infinitely large creature until end of turn"
+   ],
+   "identity": "W",
+   "bracket": "O",
+   "popularity": 1381,
+   "steps": "Activate the Equipment by paying {0}, targeting Crackdown Construct.\nCrackdown Construct triggers, giving itself +1/+1 until end of turn.\nResolve the equip ability, attaching the Equipment to Crackdown Construct.\nRepeat.",
+   "prereq": "You control an Equipment.\nYou control at least three artifacts."
+  },
+  {
+   "id": "4179-6714",
+   "cards": [
+    "Super State",
+    "Triumph of the Hordes"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "G",
+   "bracket": "R",
+   "popularity": 1308,
+   "steps": "Cast Triumph of the Hordes by paying {2}{G}{G}, giving creatures you control +1/+1, trample and infect until end of turn.\nDeal combat damage using the creature that has Super State and Triumph of the Hordes attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "An opponent cannot block the creature that has Super State attached."
+  },
+  {
+   "id": "1350-3363",
+   "cards": [
+    "The One Ring",
+    "Meticulous Excavation"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 1094,
+   "steps": "Activate Meticulous Excavation by paying {2}{W}, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "2488-4546",
+   "cards": [
+    "Apex Altisaur",
+    "Hammer of Nazahn"
+   ],
+   "produces": [
+    "Infinite damage to most creatures"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 824,
+   "steps": "Deal damage to Apex Altisaur, triggering its enrage ability, causing it to fight an opponent's creature with power one or greater.\nApex Altisaur is dealt damage by the creature, triggering its enrage ability, causing it to fight an opponent's creature with power one or greater.\nRepeat step 2.",
+   "prereq": "Hammer of Nazahn attached to Apex Altisaur.\nYou have a way to deal damage to Apex Altisaur."
+  },
+  {
+   "id": "3681-5610",
+   "cards": [
+    "Hydra Omnivore",
+    "Grafted Exoskeleton"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 762,
+   "steps": "Deal combat damage to an opponent using Hydra Omnivore, causing them to get at least eight poison counters.\nThe opponent loses the game as a state-based action due to having ten or more poison counters.\nHydra Omnivore triggers, causing each other opponent to get at least eight poison counters.\nEach remaining opponent loses the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "Grafted Exoskeleton attached to Hydra Omnivore."
+  },
+  {
+   "id": "3363-8187",
+   "cards": [
+    "The One Ring",
+    "Essence Reliquary"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 338,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Essence Reliquary.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "131-3363",
+   "cards": [
+    "The One Ring",
+    "Umbilicus"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 319,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Umbilicus.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "3363-4933",
+   "cards": [
+    "The One Ring",
+    "Blood Clock"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 301,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Blood Clock.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "3363-5278",
+   "cards": [
+    "The One Ring",
+    "Obelisk of Undoing"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 36,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Obelisk of Undoing.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "1261-6717",
+   "cards": [
+    "Time Vault",
+    "Tezzeret, Cruel Captain"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "C",
+   "bracket": "B",
+   "popularity": 0,
+   "steps": "Activate Time Vault by tapping it, causing you to take an extra turn after this one.\nActivate Tezzeret's first ability by putting zero loyalty counters on it, untapping Time Vault.\nRepeat each turn.",
+   "prereq": ""
+  }
+ ],
+ "almostIncludedByAddingColors": [
+  {
+   "id": "513-5034--46",
+   "cards": [
+    "Hullbreaker Horror",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 373178,
+   "steps": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be cast using {C} by paying its mana cost.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}. \nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.\nIf the permanent can be cast by paying {0}, this combo nets infinite colorless mana.",
+   "prereq": ""
+  },
+  {
+   "id": "513-3682",
+   "cards": [
+    "Hullbreaker Horror",
+    "Mox Amber"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite colored mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 68845,
+   "steps": "Activate Mox Amber by tapping it, adding {1}.\nCast the permanent by paying at most one colored mana.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Mox Amber by paying {0}\nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control a legendary creature that has a color that matches the mana symbol in the other permanent's mana cost."
+  },
+  {
+   "id": "542-5034",
+   "cards": [
+    "Tidespout Tyrant",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 38408,
+   "steps": "Cast Sol Ring by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using {C} from the battlefield to your hand.\nActivate Sol Ring by tapping it, adding {C}{C}.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Sol Ring from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control a nontoken permanent that can be cast using {C}."
+  },
+  {
+   "id": "900-3750",
+   "cards": [
+    "Sword of Feast and Famine",
+    "Aggravated Assault"
+   ],
+   "produces": [
+    "Infinite combat phases"
+   ],
+   "identity": "R",
+   "bracket": "S",
+   "popularity": 38094,
+   "steps": "Deal combat damage to an opponent with the creature that has Sword of Feast and Famine attached.\nSword of Feast and Famine triggers, causing that opponent to discard a card, and you to untap all lands you control.\nProceed to your postcombat main phase.\nActivate all mana producing lands you control by tapping them, adding at least {3}{R}{R}.\nActivate Aggravated Assault by paying {3}{R}{R}, untapping all creatures you control and causing you to get an additional combat and main phase after this phase.\nRepeat.",
+   "prereq": "Sword of Feast and Famine attached to a creature that can attack this turn.\nAn opponent is unable to block and kill the creature with Sword of Feast and Famine attached.\nLands you control can tap to produce at least {3}{R}{R}."
+  },
+  {
+   "id": "542-3682",
+   "cards": [
+    "Tidespout Tyrant",
+    "Mox Amber"
+   ],
+   "produces": [
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 12772,
+   "steps": "Cast Mox Amber by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent from the battlefield to your hand.\nActivate Mox Amber by tapping it, adding one mana of any color among legendary creatures and planeswalkers you control.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Mox Amber from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control at least one colored legendary creature or planeswalker.\nYou control a nontoken permanent that can be cast using one mana that can be generated by Mox Amber."
+  },
+  {
+   "id": "542-4009",
+   "cards": [
+    "Tidespout Tyrant",
+    "Mox Opal"
+   ],
+   "produces": [
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 12087,
+   "steps": "Cast Mox Opal by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using one colored mana from the battlefield to your hand.\nActivate Mox Opal by tapping it, adding one mana of any color.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Mox Opal from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control at least three artifacts.\nYou control a nontoken permanent that can be cast using one colored mana."
+  },
+  {
+   "id": "1999-3363",
+   "cards": [
+    "The One Ring",
+    "Master Transmuter"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 10118,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Master Transmuter.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "3363-4067",
+   "cards": [
+    "Mind Over Matter",
+    "The One Ring"
+   ],
+   "produces": [
+    "Near-infinite card draw",
+    "Infinite self-discard triggers",
+    "Infinite draw triggers",
+    "Infinite looting",
+    "Near-infinite untap of permanents you control",
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 7328,
+   "steps": "Activate The One Ring by tapping it, putting a burden counter on it and then causing you to draw a card for each burden counter on it.\nActivate Mind Over Matter by discarding a card, untapping The One Ring.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "2822-3681",
+   "cards": [
+    "Kediss, Emberclaw Familiar",
+    "Grafted Exoskeleton"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "R",
+   "bracket": "S",
+   "popularity": 5279,
+   "steps": "Deal combat damage to an opponent using your commander, which will get at least ten poison counters due to its infect. This will cause the opponent to lose the game due to having ten or more poison counters.\nKediss triggers, causing your commander to give each other opponent at least ten poison counters due to its infect. This will cause each opponent to lose the game due to having ten or more poison counters.",
+   "prereq": "Your commander is on the battlefield and doesn't have summoning sickness.\nGrafted Exoskeleton is attached to your commander."
+  },
+  {
+   "id": "900-3398",
+   "cards": [
+    "Hellkite Charger",
+    "Sword of Feast and Famine"
+   ],
+   "produces": [
+    "Infinite combat damage",
+    "Infinite combat phases",
+    "Infinite damage",
+    "Opponents discard their hands",
+    "Infinite mana lands you control can produce",
+    "Infinite untap of lands you control"
+   ],
+   "identity": "R",
+   "bracket": "S",
+   "popularity": 4018,
+   "steps": "Declare Hellkite Charger as an attacker.\nHellkite Charger triggers.\nIn response, activate lands you control by tapping them, adding at least {5}{R}{R}.\nResolve Hellkite Charger's trigger, paying {5}{R}{R} to gain an extra combat phase and untap all attacking creatures you control.\nWhen Hellkite Charger deals combat damage, Sword of Feast and Famine triggers, untapping all lands you control and causing the defending player to discard a card.\nRepeat.",
+   "prereq": "Sword of Feast and Famine attached to Hellkite Charger.\nYou control lands that can produce at least {5}{R}{R}.\nOpponents cannot block Hellkite Charger."
+  },
+  {
+   "id": "3363-4331",
+   "cards": [
+    "The One Ring",
+    "Drafna, Founder of Lat-Nam"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 3338,
+   "steps": "Activate Drafna's first ability by paying {1}{U}, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "900-2011",
+   "cards": [
+    "Najeela, the Blade-Blossom",
+    "Sword of Feast and Famine"
+   ],
+   "produces": [
+    "Infinite creature tokens with haste",
+    "Infinite combat damage",
+    "Infinite combat phases",
+    "Infinite creature ETB",
+    "Infinite lifegain",
+    "Infinite lifegain triggers"
+   ],
+   "identity": "WUBRG",
+   "bracket": "S",
+   "popularity": 2799,
+   "steps": "Declare Najeela as an attacker, attacking an opponent unable to block and kill it.\nNajeela triggers, creating a 1/1 Warrior creature token that is tapped and attacking.\nDeal combat damage with Najeela.\nSword of Feast and Famine triggers, causing the defending player to discard a card and you to untap all lands you control.\nActivate all lands you control by tapping them, adding {W}{U}{B}{R}{G}.\nActivate Najeela by paying {W}{U}{B}{R}{G}, untapping all attacking creatures, giving them trample, lifelink and haste, and gaining an additional combat phase after this one.\nRepeat each combat phase.",
+   "prereq": "Sword of Feast and Famine attached to Najeela.\nNajeela does not have summoning sickness.\nAn opponent is unable to block and kill Najeela.\nLands you control can tap to produce at least {W}{U}{B}{R}{G}."
+  },
+  {
+   "id": "876-2904",
+   "cards": [
+    "Cephalid Illusionist",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 2278,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting Cephalid Illusionist.\nCephalid Illusionist triggers, causing you to mill three cards.\nResolve the Lightning Greaves ability, attaching it to Cephalid Illusionist.\nRepeat.",
+   "prereq": ""
+  },
+  {
+   "id": "1218-6714",
+   "cards": [
+    "Super State",
+    "Tainted Strike"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "B",
+   "bracket": "R",
+   "popularity": 1978,
+   "steps": "Cast Tainted Strike by paying {B}, giving the creature that has Super State attached +1/+0 and infect until end of turn.\nDeal combat damage using the creature that has Super State attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "An opponent cannot block the creature that has Super State attached."
+  },
+  {
+   "id": "335-6793",
+   "cards": [
+    "Ad Nauseam",
+    "Flare of Fortitude"
+   ],
+   "produces": [
+    "Infinite card draw"
+   ],
+   "identity": "WB",
+   "bracket": "R",
+   "popularity": 1782,
+   "steps": "Cast Flare of Fortitude by paying {2}{W}{W} or by sacrificing a nontoken white creature, causing your life total to be unable to change until end of turn.\nCast Ad Nauseam by paying {3}{B}{B}.\nResolve Ad Nauseam, revealing the top card of your library, putting that card into your hand and losing no life due to Flare of Fortitude\nRepeat the process in step 2 as many times as desired.",
+   "prereq": "You have an additional {2}{W}{W} available or control a nontoken white creature that can be sacrificed"
+  },
+  {
+   "id": "4651-6714",
+   "cards": [
+    "Super State",
+    "Phyresis"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "B",
+   "bracket": "R",
+   "popularity": 1743,
+   "steps": "Deal combat damage using the creature that has Super State and Phyresis attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "An opponent cannot block the creature that has Super State and Phyresis attached.\nThe creature with Super State and Phyresis attached has power 10 or greater, or each opponent has at least one poison counter"
+  },
+  {
+   "id": "3011-3681",
+   "cards": [
+    "Heartless Hidetsugu",
+    "Grafted Exoskeleton"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "R",
+   "bracket": "S",
+   "popularity": 1727,
+   "steps": "Activate Heartless Hidetsugu by tapping it, causing each player to get a number of poison counters equal to half their life total, rounded down.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Heartless Hidetsugu does not have summoning sickness.\nGrafted Exoskeleton attached to Heartless Hidetsugu.\nYour opponents have a life total of twenty or greater, minus two for each poison counter they have.\nYour life total is no greater than nineteen, minus two for each poison counter you have."
+  },
+  {
+   "id": "731-6714",
+   "cards": [
+    "Super State",
+    "Corrupted Conscience"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 1363,
+   "steps": "Deal combat damage using the creature that has Super State and Corrupted Conscience attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "An opponent cannot block the creature that has Super State and Corrupted Conscience attached. The creature with Super State and Corrupted Conscience attached has power 10 or greater, or each opponent has at least one poison counter."
+  },
+  {
+   "id": "386-6714",
+   "cards": [
+    "Super State",
+    "Glistening Oil"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "B",
+   "bracket": "R",
+   "popularity": 631,
+   "steps": "Deal combat damage using the creature that has Super State and Glistening Oil attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "An opponent cannot block the creature that has Super State and Glistening Oil attached.\nThe creature with Super State and Glistening Oil attached has power 10 or greater, or each opponent has at least one poison counter."
+  },
+  {
+   "id": "2529-3363",
+   "cards": [
+    "The One Ring",
+    "Vedalken Mastermind"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 377,
+   "steps": "Activate Vedalken Mastermind by paying {U} and tapping it, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": "Vedalken Mastermind does not have summoning sickness."
+  },
+  {
+   "id": "3363-5302",
+   "cards": [
+    "The One Ring",
+    "Keeper of the Nine Gales"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 303,
+   "steps": "Activate Keeper of the Nine Gales by tapping it and two other untapped Birds you control, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": "Keeper of the Nine Gales does not have summoning sickness.\nYou control at least two other untapped Birds."
+  },
+  {
+   "id": "264-3681",
+   "cards": [
+    "Lord of Tresserhorn",
+    "Grafted Exoskeleton"
+   ],
+   "produces": [
+    "Target opponent loses the game"
+   ],
+   "identity": "UBR",
+   "bracket": "S",
+   "popularity": 236,
+   "steps": "Deal combat damage with Lord of Tresserhorn, causing target opponent to get twelve poison counters.\nThe opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Grafted Exoskeleton attached to Lord of Tresserhorn.\nLord of Tresserhorn does not have summoning sickness.\nAn opponent is unable to block and kill Lord of Tresserhorn."
+  },
+  {
+   "id": "876-2796",
+   "cards": [
+    "Cephalid Aristocrat",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "U",
+   "bracket": "R",
+   "popularity": 209,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting Cephalid Aristocrat.\nCephalid Aristocrat triggers, causing you to mill two cards.\nResolve Lightning Greaves's ability, attaching it to Cephalid Aristrocrat.\nActivate Lightning Greaves's equip ability by paying {0}, attaching it to another creature you control.\nRepeat.",
+   "prereq": "You control an additional creature."
+  },
+  {
+   "id": "3363-4782",
+   "cards": [
+    "Heidar, Rimewind Master",
+    "The One Ring"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 114,
+   "steps": "Activate Heidar by paying {2} and tapping it, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": "Heidar does not have summoning sickness.\nYou control at least four snow permanents."
+  },
+  {
+   "id": "1363-3363",
+   "cards": [
+    "The One Ring",
+    "Tradewind Rider"
+   ],
+   "produces": [
+    "You have protection from everything",
+    "Lock",
+    "Prevent all damage that would be dealt to you"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 99,
+   "steps": "Activate Tradewind Rider by tapping it and two other untapped creatures you control, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": "Tradewind Rider does not have summoning sickness.\nYou control at least two other untapped creatures."
+  },
+  {
+   "id": "3363-8186",
+   "cards": [
+    "The One Ring",
+    "Esperzoa"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 97,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Esperzoa.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "1111-3363",
+   "cards": [
+    "The One Ring",
+    "Temporal Adept"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 83,
+   "steps": "Activate Temporal Adept by paying {U}{U}{U} and tapping it, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": "Temporal Adept does not have summoning sickness."
+  },
+  {
+   "id": "3363-4780",
+   "cards": [
+    "The One Ring",
+    "Tolarian Sentinel"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 36,
+   "steps": "Activate Tolarian Sentinel by paying {U}, discarding a card and tapping it, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": "Tolarian Sentinel does not have summoning sickness.\nYou have at least one card in hand."
+  },
+  {
+   "id": "3363-6248",
+   "cards": [
+    "The One Ring",
+    "Phenomenon Investigators"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "UB",
+   "bracket": "S",
+   "popularity": 35,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Phenomenon Investigators.\nRepeat each turn.",
+   "prereq": "Phenomenon Investigators has \"Doubt\" chosen."
+  },
+  {
+   "id": "3363-3823",
+   "cards": [
+    "The One Ring",
+    "Time Elemental"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 30,
+   "steps": "Activate Time Elemental by paying {2}{U}{U} and tapping it, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
+   "prereq": "Time Elemental does not have summoning sickness.\nThe One Ring does not have an Aura attached."
+  },
+  {
+   "id": "1069-2904",
+   "cards": [
+    "Cephalid Illusionist",
+    "Puresteel Paladin"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "WU",
+   "bracket": "S",
+   "popularity": 28,
+   "steps": "Activate an Equipment's equip ability by paying {0}, targeting Cephalid Illusionist.\nCephalid Illusionist triggers, causing you to mill three cards.\nResolve the Equipment's ability, attaching it to Cephalid Illusionist.\nRepeat.",
+   "prereq": "You control three or more artifacts including an Equipment."
+  },
+  {
+   "id": "3363-8189",
+   "cards": [
+    "The One Ring",
+    "Shi'ar Soldier"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 18,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Shi'ar Soldier.\nRepeat each turn.",
+   "prereq": "Shi'ar Soldier doesn't have summoning sickness."
+  },
+  {
+   "id": "306-3363",
+   "cards": [
+    "The One Ring",
+    "Cache Raiders"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 14,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Cache Raiders.\nRepeat each turn.",
+   "prereq": ""
+  },
+  {
+   "id": "3363-8188",
+   "cards": [
+    "The One Ring",
+    "Salvage Scuttler"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 9,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Salvage Scuttler.\nRepeat each turn.",
+   "prereq": "Salvage Scuttler doesn't have summoning sickness and cannot be blocked and killed by an opponent."
+  },
+  {
+   "id": "1069-2796",
+   "cards": [
+    "Cephalid Aristocrat",
+    "Puresteel Paladin"
+   ],
+   "produces": [
+    "Infinite self-mill"
+   ],
+   "identity": "WU",
+   "bracket": "S",
+   "popularity": 5,
+   "steps": "Activate an Equipment's equip ability by paying {0}, targeting Cephalid Aristocrat.\nCephalid Aristocrat triggers, causing you to mill two cards.\nResolve the Equipment's ability, attaching it to Cephalid Aristrocrat.\nRepeat.",
+   "prereq": "You control three or more artifacts including an Equipment."
+  },
+  {
+   "id": "513--62",
+   "cards": [
+    "Hullbreaker Horror"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 0,
+   "steps": "Cast one of the permanents from your hand by paying {0}.\nHullbreaker Horror triggers; choose to return nothing.\nThat permanent enters the battlefield.\nCast one of the permanents from your hand by paying {0}.\nHullbreaker Horror triggers, returning the other permanent from the battlefield to your hand.\nThe permanent you cast enters the battlefield.\nRepeat from step 4.",
+   "prereq": ""
+  }
+ ],
+ "with_commander": []
+}
