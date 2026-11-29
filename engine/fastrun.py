@@ -23,7 +23,7 @@ def fingerprint():
     The code hash is computed once; the settings part is read on every call, so a setting changed mid-run is never missed."""
     global _FP, _KEYS
     if _FP is None:
-        h = hashlib.sha256(); keys = set(ENVKEYS)
+        h = hashlib.sha256(); keys = set(ENVKEYS) | {'POLICY_VARIANT'}      # a pilot-policy A/B (tools/policy_ab.py) gets its own cache
         for f in sorted(glob.glob(os.path.join(HERE, '*.py'))):
             src = open(f, 'rb').read()
             if os.path.basename(f).startswith(('cert', 'tune', 'package', 'robust', 'adopt', 'fastrun', 'pair_search', 'pilot', 'p0_', 'ss_probe')): continue   # search scripts do not change game results

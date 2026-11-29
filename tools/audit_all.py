@@ -16,9 +16,10 @@ for mod, deck in DECKS:
     c = run(['cert.py', '../decks/' + deck], tool=False); print('  ' + c.splitlines()[0])
     if 'GATE: BLOCKED' in c or re.search(r'fixtures (\d+)/(\d+)', c) and len(set(re.search(r'fixtures (\d+)/(\d+)', c).groups())) > 1: issues += 1
     for t in ('0', '1'):
-        for tool in ('invariants.py', 'sick_check.py', 'turn6_check.py'):
+        for tool in ('invariants.py', 'sick_check.py', 'turn6_check.py', 'mana_check.py'):
             out = run([tool, deck, mod, N], {'SHERA': t})
-            bad = [l for l in out.splitlines()[1:] if l.strip() and not any(x in l for x in LEGAL) and ('BEFORE' in l if tool == 'turn6_check.py' else True) and 'turn 6+' not in l]
+            bad = [l for l in out.splitlines()[1:] if l.strip() and not any(x in l for x in LEGAL) and ('BEFORE' in l if tool == 'turn6_check.py' else True) and 'turn 6+' not in l
+                   and not (tool == 'mana_check.py' and (' checks' in l or 'e.g.' in l))]
             for l in bad: print('  [%s %s] %s' % ('shera' if t == '1' else 'krenko', tool, l.strip())); issues += 1
     a = run([sys.executable, '-c', "import sys;sys.path.insert(0,'.');import core,importlib;M=importlib.import_module('%s');D,C=core.load('../decks/%s');K,_=core.run(D,C,M.MOD,150,1,'pod');print(core.cum(K,8),K.pw)" % (mod, deck)], {'PYTHONHASHSEED': '0'}, tool=False)
     b = run([sys.executable, '-c', "import sys;sys.path.insert(0,'.');import core,importlib;M=importlib.import_module('%s');D,C=core.load('../decks/%s');K,_=core.run(D,C,M.MOD,150,1,'pod');print(core.cum(K,8),K.pw)" % (mod, deck)], {'PYTHONHASHSEED': '9'}, tool=False)
