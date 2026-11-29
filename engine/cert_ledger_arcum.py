@@ -186,6 +186,8 @@ C('The Peregrine Dynamo', [H('sim_arcum.kws / hasty: haste (it copies the turn i
   ENG + ['combo'], 'base.priority / combo2.advances; never sacrificed', ['AR-dynamo-marvin', 'AR-dynamo-combo'], inherent=BODYS(['AR-dynamo-marvin']))
 C('Fabricate', [H('base.do_tutor / tutor_pick: an artifact card to hand - a missing Spellbook piece first, then the deck KEY list (Synthesizer); the counters mode is never chosen (not in this printing)', ['AR-fabricate'])], ['tutor'], 'base.priority (draw/tutor spell)', ['AR-fabricate'])
 
+C('Buried Ruin', [TAP_C, H('sim_arcum.sinks: {2},{T}, sacrifice - an artifact card from our graveyard to hand: a missing Spellbook piece first, then a KEY payoff, else the biggest', ['AR-buried-ruin'])], LAND + ['recursion'], PILOT + '; recursion with spare mana after combat', ['AR-buried-ruin'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

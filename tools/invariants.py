@@ -26,6 +26,20 @@ def rs(o, c, *a, **k):
     if c != '_answer' and (o.dead or o.g.life[o.k] <= 0): F['DEADCAST opp at <=0 life casts'] += 1; EX.setdefault('DEADCAST opp at <=0 life casts', c)
     return orr(o, c, *a, **k)
 threats.Opp.resolve = rs
+opl = core.Game.play_land
+def pl(g, c, *a, **k):
+    lim = 1 + g.mod.extra_drops(g) + g.bonus_drops
+    if g.drops_used > lim and not any(f.name == 'opp_land' for f in traceback.extract_stack(limit=4)):   # Burgeoning PUTS lands (not a land play)
+        fr = ' < '.join(f.name for f in traceback.extract_stack(limit=5)[:-1][::-1][:3]); F['DROPS %d>%d ' % (g.drops_used, lim) + fr] += 1; EX.setdefault('DROPS %d>%d ' % (g.drops_used, lim) + fr, c)
+    return opl(g, c, *a, **k)
+core.Game.play_land = pl
+odv = threats.Opp.develop
+def dv(o, *a, **k):
+    m0 = o.mana() - o.spent - o.hold(); r = odv(o, *a, **k)
+    tot = sum(int(core.card(c)['mv']) for c in r if c != o.CMD) + (o.cmd_cost() - 0 if o.CMD in r else 0)
+    if tot > m0 + 12: F['OPPMANA spent %s > had' % ('far')] += 1; EX.setdefault('OPPMANA spent far > had', r)
+    return r
+threats.Opp.develop = dv
 osp = P.Pod.spend
 def sp(p, k, c, *a, **kw):
     if p.g.life[k] <= 0 or (p.opp and p.opp[k].dead):

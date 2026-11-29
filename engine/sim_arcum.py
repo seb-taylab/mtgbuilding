@@ -480,6 +480,15 @@ class Arcum(Base):
                 if t: g.pay('{4}'); g.sacrifice(fair); g.lib.remove(t); g.hand.append(t); g.stats['fair'] += 1
                 else: fair.tapped = False
             else: fair.tapped = False
+        ruin = next((p for p in g.bf if p.name == 'Buried Ruin' and not p.tapped), None)
+        if ruin:                                                          # {2}, {T}, sacrifice: an artifact card from our graveyard to hand - a payoff / missing combo piece first
+            arts = [x for x in g.gy if 'Artifact' in card(x)['type']]
+            import combo2
+            t = combo2.missing_from(g, arts) or next((x for x in s.KEY + [SYNTH, MEM, 'Portal to Phyrexia', 'Blightsteel Colossus'] if x in arts), None) or max(arts, key=mv, default=None)
+            if t:
+                ruin.tapped = True
+                if g.can_pay('{2}'): g.pay('{2}'); g.sacrifice(ruin); g.gy.remove(t); g.hand.append(t); g.stats['ruin:' + t] += 1
+                else: ruin.tapped = False
         for p in [p for p in g.bf if p.name == 'Hangarback Walker' and not p.tapped and not p.sick]:
             if g.avail() - g.reserve() >= 1 and g.can_pay('{1}'): g.pay('{1}'); p.tapped = True; p.ctr += g.ctrx()
         u = next((p for p in g.bf if p.name == 'Urza, Lord High Artificer'), None)       # {5}: shuffle, exile the top card, play it free this turn

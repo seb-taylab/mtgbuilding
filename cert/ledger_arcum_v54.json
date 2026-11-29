@@ -3381,5 +3381,41 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Buried Ruin": {
+  "oracle_hash": "2c89f5d77a0c8c5c",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-colourless-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: {2},{T}, sacrifice - an artifact card from our graveyard to hand: a missing Spellbook piece first, then a KEY payoff, else the biggest",
+    "fixtures": [
+     "AR-buried-ruin"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "recursion"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn; recursion with spare mana after combat",
+   "fixtures": [
+    "AR-buried-ruin"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

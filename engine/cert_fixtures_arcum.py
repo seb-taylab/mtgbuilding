@@ -478,3 +478,8 @@ def _():   # Chrome Mox imprints a nonartifact nonland card (no card: it stays, 
     g2 = AG(hand=['Memnite']); m2 = g2.enter('Chrome Mox'); m2.sick = False; b = on(g2, 'Chrome Mox') is not None and g2.avail() == 0
     g3 = AG(hand=['Island', 'Island']); isl(g3, 1); g3.enter('Mox Diamond'); c = on(g3, 'Mox Diamond') and len(g3.hand) == 1
     g4 = AG(hand=['Memnite']); g4.enter('Mox Diamond'); return a and b and c and not on(g4, 'Mox Diamond')
+@fx('AR-buried-ruin')
+def _():   # Buried Ruin: taps for {C}; {2},{T}, sacrifice: an artifact card from our graveyard to hand (a payoff first); without {2} spare it stays
+    g = AG(lib=['Island'] * 3); land(g, 'Buried Ruin'); g.gy = ['Memnite', 'Simulacrum Synthesizer']; a = ('C' in g.land_colours('Buried Ruin'))
+    MO().sinks(g); b = g.on('Buried Ruin') and 'Simulacrum Synthesizer' in g.gy          # no other mana: nothing happens
+    isl(g, 2); MO().sinks(g); return a and b and not g.on('Buried Ruin') and 'Simulacrum Synthesizer' in g.hand and 'Memnite' in g.gy
