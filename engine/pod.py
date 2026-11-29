@@ -69,9 +69,26 @@ class Pod:
         """Is this answer pointed at us? The table goes after the biggest threat; when it focuses us, always."""
         if s.arch: return True
         return s.threat() and s.rng.random() < FOCUS_POD
+    def target_cre(s):
+        """The creature of ours the table's spot removal aims at. A voltron deck names it (carrier); for every other deck
+        (29 Nov: Winota, landfall and Arcum had none, so the pod's creature removal never touched them) it is the commander
+        when on the battlefield - an engine commander is the table's first target - else a creature with power 6 or more."""
+        g = s.g
+        if hasattr(g.mod, 'carrier'): return g.mod.carrier(g)
+        if hasattr(g.mod, 'threat_creature'): return g.mod.threat_creature(g)
+        c = next((p for p in g.bf if p.name == g.cmd), None)
+        if c: return c
+        big = [p for p in g.bf if g.is_cre_perm(p) and s.ppow(p) >= 6]
+        return max(big, key=s.ppow) if big else None
+    def carried(s, p):
+        """Equipment on p: the deck's own attachment map, or (no map) Boots / Greaves on the commander - equip {0}/{1}, always moved onto it."""
+        g = s.g
+        if hasattr(g.mod, 'on_carrier'): return g.mod.on_carrier(g, p)
+        return [e for e in g.bf if e.name in ('Swiftfoot Boots', 'Lightning Greaves') and not e.token] if p.name == g.cmd else []
     def threat(s):
-        g = s.g; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
+        g = s.g; car = s.target_cre()
         if car is None: return False
+        if not hasattr(g.mod, 'carrier'): return True                 # an engine commander (or a 6-power body) is worth a removal spell on sight
         pw = s.ppow(car)
         return pw >= 6 or (hasattr(g.mod, 'aura_on') and g.mod.aura_on(g, car, 'Super State')) or len(g.mod.on_carrier(g, car)) >= 2
     def draw(s, k):
@@ -114,23 +131,23 @@ class Pod:
     def shielded(s, p, cols):
         """Static: hexproof / shroud on the creature, or protection from one of the spell's colours."""
         g = s.g; k = s.kws(p)
-        if p.name == g.cmd and any(e.name in ('Swiftfoot Boots', 'Lightning Greaves') for e in g.mod.on_carrier(g, p)): return True
+        if p.name == g.cmd and any(e.name in ('Swiftfoot Boots', 'Lightning Greaves') for e in s.carried(p)): return True
         if 'hexproof' in k or 'shroud' in k:
-            if not any(e.name == "Bilbo's Ring" for e in g.mod.on_carrier(g, p)) or g.T != getattr(g, 'our_turn_T', -1): return True
+            if not any(e.name == "Bilbo's Ring" for e in s.carried(p)) or g.T != getattr(g, 'our_turn_T', -1): return True
         prot = set()
-        if p.name == g.cmd and any(e.name == "Commander's Plate" for e in g.mod.on_carrier(g, p)): prot |= {'U', 'B', 'R'}
+        if p.name == g.cmd and any(e.name == "Commander's Plate" for e in s.carried(p)): prot |= {'U', 'B', 'R'}
         if g.on("Akroma's Memorial"): prot |= {'B', 'R'}
         CM = {'white': 'W', 'blue': 'U', 'black': 'B', 'red': 'R', 'green': 'G'}
-        for e in g.mod.on_carrier(g, p):                                # Equipment granting protection from colours (the Swords)
+        for e in s.carried(p):                                # Equipment granting protection from colours (the Swords)
             m = re.search(r'has protection from (white|blue|black|red|green)(?: and from (white|blue|black|red|green))?', g.text(e.name))
             if m: prot |= {CM[x] for x in m.groups() if x}
-        bg = next((q for q in g.bf if q.name == 'Benevolent Bodyguard' and q is not p), None)
+        bg = next((q for q in g.bf if q.name in ('Benevolent Bodyguard', "Alseid of Life's Bounty") and q is not p), None)   # sacrifice: protection from a colour (Alseid: {1}, no tap)
         if bg and cols:                                                  # 'Sacrifice this creature: target creature you control gains protection from the colour of your choice' (no tap: works the turn it lands)
             g.leave(bg); g.stats['bodyguard_saved'] += 1; return True
-        if any(q.name in ('Mother of Runes', 'Giver of Runes') and not q.sick and not q.tapped and q is not p for q in g.bf) or \
+        if any(q.name in ('Mother of Runes', 'Giver of Runes', 'Skrelv, Defector Mite') and not q.sick and not q.tapped and q is not p for q in g.bf) or \
            any(q.name == 'Mother of Runes' and not q.sick and not q.tapped for q in g.bf if q is p):
             for q in g.bf:
-                if q.name in ('Mother of Runes', 'Giver of Runes') and not q.sick and not q.tapped: q.tapped = True; g.stats['runes_saved'] += 1; return True
+                if q.name in ('Mother of Runes', 'Giver of Runes', 'Skrelv, Defector Mite') and not q.sick and not q.tapped and (q is not p or q.name == 'Mother of Runes'): q.tapped = True; g.stats['runes_saved'] += 1; return True
         return bool(prot & set(cols))
     def respond(s, how, cols, target_kind, uncounterable=False):
         """Our held answer from hand: 'all' (stopped), 'one' (only the carrier saved from a wipe) or False. Uses core.try_protect's card rules
@@ -252,7 +269,7 @@ class Pod:
         if hasattr(g.mod, 'after_wipe'): g.mod.after_wipe(g)
     # ---------------------------------------------------------------- effects
     def kill_creature(s, k, c, prm, cols):
-        g = s.g; s._caster = k; car = g.mod.carrier(g) if hasattr(g.mod, 'carrier') else None
+        g = s.g; s._caster = k; car = s.target_cre()
         import combo
         tgt = combo.target(g, 'creature') or car or next((p for p in g.bf if p.name == g.cmd), None)
         sc = g.mod.second(g, car) if hasattr(g.mod, 'second') else None

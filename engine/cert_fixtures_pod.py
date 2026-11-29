@@ -61,3 +61,34 @@ def _():   # gate situation 15: DMGUS scales the pod's damage at us; fractions c
 @fx('DMG-scale-off')
 def _():   # default: unchanged
     g = PV(T=9); my = g.mylife; g.pod.opp[0].hit_us(3); return g.mylife == my - 3
+# ------------------------------------------------------------------ 29 Nov: spot removal at decks with no carrier (Winota, landfall, Arcum)
+def NG(T=6):
+    """A landfall game with the pod model v2 and empty opponent boards (the deck defines no carrier())."""
+    import cert_fixtures_landfall as L, pod
+    g = L.LG(T=T); g.pod = pod.Pod(g)
+    for o in g.pod.opp: o.hand = []; o.lib = []; o.bf.clear(); o.tok = 0; o.cmd_on = False; o.lands = 0; o.spent = 0
+    return g
+@fx('POD-nocarrier-target-cmd')
+def _():   # no carrier: the commander on the battlefield is the table's spot-removal target, and a threat on sight
+    g = NG(); a = g.pod.target_cre() is None and not g.pod.threat()
+    c = g.enter(g.cmd, sick=False); return a and g.pod.target_cre() is c and g.pod.threat()
+@fx('POD-nocarrier-big-body')
+def _():   # commander not out: a creature with power 6+ is the target; a 2-power one is not
+    g = NG(); g.enter('Wood Elves', sick=False); a = g.pod.target_cre() is None
+    b = g.enter('Craterhoof Behemoth', sick=False); return a and g.pod.target_cre() is b
+@fx('POD-nocarrier-kill')
+def _():   # Swords at the commander removes it: back to the command zone, tax +2
+    g = NG(); g.enter(g.cmd, sick=False); g.cmd_zone = False; g.hand = []
+    ok = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W')
+    return ok and not g.on(g.cmd) and g.cmd_zone and g.tax == 2
+@fx('POD-nocarrier-greaves')
+def _():   # Lightning Greaves on the battlefield (equip {0}): the commander has shroud - the removal fails, no carrier map needed
+    g = NG(); g.enter(g.cmd, sick=False); g.enter('Lightning Greaves', sick=False)
+    ok = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return ok and g.on(g.cmd) and g.stats['pod_shielded'] == 1
+@fx('POD-alseid-skrelv')
+def _():   # Alseid: sacrifice - protection from a colour; Skrelv: {T}: another creature gains hexproof (not itself)
+    g = NG(); c = g.enter(g.cmd, sick=False); a = g.enter("Alseid of Life's Bounty", sick=False)
+    ok1 = g.pod.shielded(c, 'W') and not g.on("Alseid of Life's Bounty")
+    sk = g.enter('Skrelv, Defector Mite', sick=False); ok2 = g.pod.shielded(c, 'W') and sk.tapped
+    sk.tapped = False; ok3 = not g.pod.shielded(sk, 'W')
+    return ok1 and ok2 and ok3
