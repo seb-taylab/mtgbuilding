@@ -61,7 +61,7 @@ def _():   # Spectator Seating: untapped (we always have three opponents)
     g = WN(); p = play(g, 'Spectator Seating'); return not p.tapped and g.can_pay('{R}') and g.can_pay('{W}') is not None
 @fx('WN-L-foundry')
 def _():   # Sacred Foundry: pay 2 life (from turn 2 with 11+ life) or it enters tapped; Mountain Plains types
-    g = WN(T=3); p = play(g, 'Sacred Foundry'); g2 = WN(T=1); p2 = play(g2, 'Sacred Foundry'); return not p.tapped and g.mylife == 38 and p2.tapped and g2.mylife == 40
+    g = WN(T=3); g.hand.append('Mother of Runes'); p = play(g, 'Sacred Foundry'); g2 = WN(T=1); p2 = play(g2, 'Sacred Foundry'); return not p.tapped and g.mylife == 38 and p2.tapped and g2.mylife == 40
 @fx('WN-L-plateau')
 def _():   # Plateau: Mountain Plains, {R} or {W}
     g = WN(); land(g, 'Plateau'); return g.can_pay('{R}') and g.can_pay('{W}') and g.avail() == 1

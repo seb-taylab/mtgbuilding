@@ -93,7 +93,7 @@ def _():   # {1}, T, sacrifice: draw - used late (7+ lands)
 @fx('L-shock-early-tapped')
 def _(): g = W(T=1, hand=['Temple Garden']); M().land_drops(g); return g.bf[0].tapped and g.mylife == 40
 @fx('L-shock-paid')
-def _(): g = W(T=3, hand=['Temple Garden']); M().land_drops(g); return not g.bf[0].tapped and g.mylife == 38
+def _(): g = W(T=3, hand=['Temple Garden', 'Llanowar Elves']); M().land_drops(g); return not g.bf[0].tapped and g.mylife == 38   # a 1-drop to cast: pay (29 Nov)
 @fx('L-check-tapped')
 def _(): g = W(hand=['Sunpetal Grove']); M().land_drops(g); return g.bf[0].tapped
 @fx('L-check-untapped')
@@ -113,7 +113,7 @@ def _():   # 1 life; a Forest or Plains card (any land with the type); not other
     return names == ['Savannah'] and not g.bf[0].tapped and g.mylife == 39 and 'Ancient Tomb' in g.lib and 'Windswept Heath' in g.gy
 @fx('L-fetch-shock')
 def _():   # a fetched Temple Garden still asks for 2 life
-    g = W(T=3, hand=['Windswept Heath'], lib=['Temple Garden']); M().land_drops(g)
+    g = W(T=3, hand=['Windswept Heath', 'Llanowar Elves'], lib=['Temple Garden']); M().land_drops(g)
     return [p.name for p in g.bf] == ['Temple Garden'] and g.mylife == 37 and not g.bf[0].tapped
 @fx('L-fetch-no-wrong-type')
 def _(): g = W(hand=['Windswept Heath'], lib=['Ancient Tomb', 'Rogue\'s Passage']); M().land_drops(g); return g.bf == [] and g.lib == ['Ancient Tomb', "Rogue's Passage"]

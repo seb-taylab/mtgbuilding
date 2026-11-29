@@ -374,6 +374,8 @@ class Game:
                 s.enter(tags[0] if tags else 'Token', token=True, p=p, t=t, tags=('creature',) + tuple(tags))
 
     # ---------------- lands ----------------
+    # 29 Nov audit: tried paying shock life only when the extra mana is usable this turn - measured worse (Landfall -1.3 to -1.6 T8: it cannot
+    # see cards drawn later in the turn, e.g. Aesi's landfall draws). Kept: pay from turn 2 with 11+ life.
     def enters_tapped(s, c, forced=None):
         """Whether land c enters tapped, paying a shock land's life when that is worth it (from turn 2 with 11+ life)."""
         t = s.text(c)
@@ -427,7 +429,7 @@ class Game:
         tgt = max(pool, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c), len(s.land_colours(c))), default=None)
         if tgt:
             tap = bool(re.search(r'put it onto the battlefield tapped', t))             # Evolving Wilds / Terramorphic Expanse (28 Nov: entered untapped)
-            s.lib.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = (tap or s.enters_tapped(tgt)) and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)
+            s.lib.remove(tgt); tp = tap or s.enters_tapped(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = tp and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)   # tapped decided before it enters (29 Nov)
     def enters_tapped_peek(s, c):
         t = s.text(c)
         return bool(re.search(r'enters tapped', t)) and not re.search(r'unless|you may pay', t)
@@ -442,7 +444,7 @@ class Game:
             if not cand: return
             have = set().union(*[s.land_colours(p.name) for p in s.bf if 'land' in p.tags and not p.token]) if s.bf else set()
             tgt = max(cand, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c)))
-            pool.remove(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = (tapped or s.enters_tapped(tgt)) and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)
+            pool.remove(tgt); tp = tapped or s.enters_tapped(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = tp and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)
     def landfall(s, perm):
         s.stats['landfall'] += 1; s.mod.on_land(s, perm)
     def n_lands(s): return s.count(lambda p: 'land' in p.tags)

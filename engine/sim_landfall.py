@@ -173,7 +173,7 @@ class Landfall(Base):
         elif n == 'Eternal Witness': g.draw(1)
         elif n == 'Coiling Oracle' and g.lib:                                    # reveal the top card: a land goes onto the battlefield (landfall), anything else to hand (28 Nov: was a plain draw)
             x = g.lib.pop(0)
-            if g.is_land(x): q = g.enter(x, sick=False, tags=('land',)); q.tapped = g.enters_tapped(x); g.land_etb(q); g.landfall(q); g.stats['oracle_land'] += 1
+            if g.is_land(x): tp = g.enters_tapped(x); q = g.enter(x, sick=False, tags=('land',)); q.tapped = tp; g.land_etb(q); g.landfall(q); g.stats['oracle_land'] += 1
             else: g.hand.append(x)
         s.refresh(g)
     def on_land(s, g, land):

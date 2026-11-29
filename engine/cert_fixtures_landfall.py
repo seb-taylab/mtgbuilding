@@ -34,7 +34,7 @@ def _():   # Tropical Island (Forest Island): untapped, G or U
     g = LG(); drop(g, 'Tropical Island'); p = on(g, 'Tropical Island'); return p and not p.tapped and g.land_colours('Tropical Island') == {'G', 'U'}
 @fx('LF-shock')
 def _():   # Breeding Pool: pay 2 life (turn 2+, 11+ life) or tapped
-    g = LG(T=3); drop(g, 'Breeding Pool'); a = not on(g, 'Breeding Pool').tapped and g.mylife == 38
+    g = LG(T=3); g.hand.append('Llanowar Elves'); drop(g, 'Breeding Pool'); a = not on(g, 'Breeding Pool').tapped and g.mylife == 38   # a 1-drop to cast: pay
     g2 = LG(T=1); drop(g2, 'Breeding Pool'); return a and on(g2, 'Breeding Pool').tapped and g2.mylife == 40
 @fx('LF-tower')
 def _():   # Command Tower: any colour of Aesi's identity (G, U)
@@ -384,7 +384,7 @@ def _():   # Scourge of Fleets: their creatures with toughness <= Islands we con
 @fx('LF-sink')
 def _():   # Sink into Stupor // Soporific Springs: always played as its land face - pay 3 life (turn 2+, 11+ life) or tapped; taps for {U}; never held as protection
     n = 'Sink into Stupor // Soporific Springs'
-    g = LG(T=3); drop(g, n); p = on(g, n); a = p is not None and not p.tapped and g.mylife == 37 and g.land_colours(n) == {'U'}
+    g = LG(T=3); g.hand.append('Llanowar Elves'); drop(g, n); p = on(g, n); a = p is not None and not p.tapped and g.mylife == 37 and g.land_colours(n) == {'U'}
     g2 = held(n, pool=3); return a and g2.pod.respond('destroy', 'B', 'target') is False
 @fx('LF-ctr-not-abilities')
 def _():   # counterspells stop spells only: Goblin Trashmaster's ability and Gempalm Incinerator's cycling trigger go through Negate
