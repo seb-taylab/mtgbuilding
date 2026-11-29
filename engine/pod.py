@@ -54,7 +54,7 @@ CARDS.update({'Chaos Warp': (K, 'kill', {'how': 'exile', 'nonland': 1}, 3, 'i', 
 CARDS.update({'Force of Will#H': (H, 'counter', {'any': 1}, 1, 'i', 'U'), 'Fierce Guardianship#H': (H, 'counter', {}, 1, 'i', 'U'), 'Swan Song#H': (H, 'counter', {}, 1, 'i', 'U'),
               "An Offer You Can't Refuse#H": (H, 'counter', {}, 1, 'i', 'U'), 'Flusterstorm#H': (H, 'counter', {}, 1, 'i', 'U'), 'Pact of Negation#H': (H, 'counter', {'any': 1}, 1, 'i', 'U'),
               'Mental Misstep#H': (H, 'counter', {}, 1, 'i', 'U'), 'Mindbreak Trap#H': (H, 'counter', {'any': 1}, 4, 'i', 'U'),
-              'Swords to Plowshares#H': (H, 'kill', {'how': 'exile'}, 1, 'i', 'W'), 'Abrupt Decay#H': (H, 'kill', {'how': 'destroy', 'nonland': 1, 'uncounterable': 1}, 2, 'i', 'BG')})
+              'Swords to Plowshares#H': (H, 'kill', {'how': 'exile'}, 1, 'i', 'W'), 'Ertai Resurrected#H': (H, 'kill', {'how': 'destroy'}, 4, 'i', 'UB'), 'Touch the Spirit Realm#H': (H, 'kill', {'how': 'exile'}, 3, 's', 'W'), 'Abrupt Decay#H': (H, 'kill', {'how': 'destroy', 'nonland': 1, 'uncounterable': 1}, 2, 'i', 'BG')})
 def seat_of(v):
     import threats
     if v[0] == H: return 0 if threats.SHERA else None

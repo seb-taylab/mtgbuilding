@@ -41,7 +41,8 @@ LISTS = ['B3_shera_sample' if SHERA else 'B3_krenko_mob_boss', 'B3_sephiroth_fab
 ROCK = {'Sol Ring': 2, 'Arcane Signet': 1, 'Ruby Medallion': 1, 'Jet Medallion': 1, 'Fellwar Stone': 1, 'Talisman of Dominance': 1, 'Talisman of Hierarchy': 1,
         'Talisman of Progress': 1, 'Thought Vessel': 1, 'Bontu\'s Monument': 1, 'Relic of Legends': 1, 'Patriar\'s Seal': 1, 'Skirk Prospector': 0,
         'Birds of Paradise': 1, 'Noble Hierarch': 1, 'Bloom Tender': 1, 'Ignoble Hierarch': 1, 'Delighted Halfling': 1, 'Faeburrow Elder': 2, 'Mana Vault': 3, 'Chrome Mox': 1, 'Mox Diamond': 1, 'Mox Amber': 1, 'Lotus Petal': 0, 'Deathrite Shaman': 1, 'Chromatic Lantern': 1, 'Talisman of Unity': 1, 'Talisman of Hierarchy': 1,   # She-Ra's mana (29 Nov)
-        'Crypt Ghast': 2, 'Archaeomancer\'s Map': 0, 'Decanter of Endless Water': 1, 'Bender\'s Waterskin': 1, 'Black Market Connections': 1}
+        'Crypt Ghast': 2, 'Archaeomancer\'s Map': 0, 'Decanter of Endless Water': 1, 'Bender\'s Waterskin': 1, 'Black Market Connections': 1,
+        'Esika, God of the Tree': 1, 'Kinnan, Bonder Prodigy': 1, 'Enduring Vitality': 1}   # She-Ra's other mana (30 Nov audit): Esika taps for one; Kinnan / Vitality ~ one more a turn
 _LIST = {}
 def deck_list(i):
     if i not in _LIST:
@@ -83,6 +84,7 @@ class Opp:
             if hasattr(s, 'died'): s.died(1)
             s.draw(SAC_DRAW[c]); g.stats['opp_sac_draw'] += 1
             if c == 'Deadly Dispute': s.treasure = getattr(s, 'treasure', 0) + 1
+        if c in DRAWS: s.draw(DRAWS[c]); g.stats['opp_draw_spell'] += 1
         if c in TRIBE_TUTOR:
             ty = TRIBE_TUTOR[c]; pool = sorted((x for x in s.lib if x in s.KEY and ty in card(x)['type']), key=lambda x: -s.KEY[x])
             if pool: s.lib.remove(pool[0]); s.hand.append(pool[0]); g.stats['opp_tribe_tutor'] += 1
@@ -546,7 +548,7 @@ LINES = [  # (pieces, result) - result 'win': kills / exiles the table; 'mana': 
 PIECES = set().union(*[p for p, _ in LINES])
 TUT_HAND = {'Demonic Tutor': 'any', "Green Sun's Zenith": 'creature'}
 TUT_TOP = {'Enlightened Tutor': 'artenc', 'Vampiric Tutor': 'any'}
-TUT_FIELD = {'Chord of Calling': 'creature', 'Finale of Devastation': 'creature'}      # put onto the battlefield
+TUT_FIELD = {'Chord of Calling': 'creature', 'Finale of Devastation': 'creature', "Nature's Rhythm": 'creature'}   # Nature's Rhythm: a creature card onto the battlefield (30 Nov audit)      # put onto the battlefield
 class Shera(Opp):
     """She-Ra, Princess of Power (Oracle: Sisay, Weatherlight Captain): {W}{U}{B}{R}{G} - a legendary permanent with mana value less than her power
     (2 + colours among her other legendaries) onto the battlefield. She assembles one of the Spellbook lines above (draws, tutors, her own fetch);
@@ -622,9 +624,10 @@ class Shera(Opp):
             if g.T >= 6 and not g.dead():
                 g.stats['shera_lock_win'] += 1; g.mylife = 0                    # her combo wins: counted as the table's loss
 
-RITUAL = {'Dark Ritual': lambda o: 2, 'Culling the Weak': lambda o: 3 if (o.tok or getattr(o, 'fod', 0)) else 0, 'Brightstone Ritual': lambda o: o.creatures() - 1,
+RITUAL = {'Elvish Spirit Guide': lambda o: 1, 'Dark Ritual': lambda o: 2, 'Culling the Weak': lambda o: 3 if (o.tok or getattr(o, 'fod', 0)) else 0, 'Brightstone Ritual': lambda o: o.creatures() - 1,
           "Jeska's Will": lambda o: min(len(o.hand), 6) - 3}
 SAC_DRAW = {'Village Rites': 2, 'Deadly Dispute': 2}
+DRAWS = {'Thrill of Possibility': 1, 'Dig Through Time': 2}   # net cards (Thrill discards one; Dig keeps two of seven) - 30 Nov audit: cast for nothing
 TRIBE_TUTOR = {'Goblin Matron': 'Goblin', 'Goblin Recruiter': 'Goblin'}
 ENGINES = [Shera if SHERA else Krenko, Sephiroth, Yshtola]
 

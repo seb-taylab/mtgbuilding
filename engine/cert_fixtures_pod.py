@@ -188,3 +188,7 @@ def _():   # {G}{U} from Island (also a Forest under Yavimaya: G or U) + Field o
         p = g.enter(n, sick=False, tags=('land',)); p.born = 1
     next(p for p in g.bf if p.name.startswith('Yavimaya')).tapped = True
     return g.can_pay('{G}{U}') and g.pay('{G}{U}') and all(p.tapped for p in g.bf)
+@fx('OPP-draw-guide-rhythm')
+def _():   # 30 Nov audit: Thrill of Possibility nets a card, Dig Through Time two; Elvish Spirit Guide one mana this turn
+    g = NG(); s = g.pod.opp[1]; s.lib = ['Swamp'] * 10; h = len(s.hand); s.resolve('Dig Through Time'); a = len(s.hand) == h + 2
+    s.lands = 2; s.spent = 0; s.resolve('Elvish Spirit Guide'); return a and s.mana() - s.spent == 3

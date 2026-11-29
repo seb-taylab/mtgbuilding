@@ -1,0 +1,25 @@
+CUT: ['Trickbind']
+ADD: ['Walking Ballista']
+  Walking Ballista | {X}{X} | Artifact Creature — Construct | This creature enters with X +1/+1 counters on it. / {4}: Put a +1/+1 counter on this creature. / Remove a +1/+1 counter from this creature: It deals 1 damage to any target.
+ANSWERS (removal, counters, locks): 10 -> 9   (fewer: the 15-situation test has to carry it)
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   0.38 [  0.16,  0.61]  A T8/pw [12.2, 36.4]  B T8/pw [12.4, 36.7]
+Krenko answered early less often       gain   0.36 [  0.14,  0.58]  A T8/pw [12.1, 35.1]  B T8/pw [12.3, 35.5]
+Krenko never answered early            gain   0.34 [  0.12,  0.56]  A T8/pw [11.9, 34.0]  B T8/pw [12.1, 34.2]
+Sephiroth answered from turn 6         gain   0.33 [  0.10,  0.55]  A T8/pw [12.4, 37.7]  B T8/pw [12.6, 37.9]
+open politics (all answer all)         gain   0.14 [ -0.05,  0.33]  A T8/pw [13.3, 37.3]  B T8/pw [13.4, 37.4]
+attacks come at us more                gain   0.44 [  0.22,  0.66]  A T8/pw [10.8, 31.3]  B T8/pw [11.0, 31.7]
+attacks come at us less                gain   0.26 [  0.04,  0.47]  A T8/pw [13.7, 42.6]  B T8/pw [13.8, 42.9]
+opponents never hit each other         gain   0.32 [  0.11,  0.52]  A T8/pw [11.0, 34.1]  B T8/pw [11.2, 34.4]
+removed pieces come back fast          gain   0.37 [  0.14,  0.59]  A T8/pw [12.3, 35.7]  B T8/pw [12.5, 36.0]
+fast pod (they develop a turn sooner)  gain   0.35 [  0.15,  0.55]  A T8/pw [10.1, 24.1]  B T8/pw [10.2, 24.4]
+slow pod (a turn later)                gain   0.29 [  0.11,  0.47]  A T8/pw [13.1, 40.2]  B T8/pw [13.2, 40.6]
+table always focuses us                gain  -0.03 [ -0.23,  0.17]  A T8/pw [9.3, 26.2]  B T8/pw [9.3, 26.1]
+table ignores us                       gain   0.41 [  0.17,  0.65]  A T8/pw [15.0, 46.6]  B T8/pw [15.3, 46.8]
+our answers fire freely                gain   0.38 [  0.15,  0.60]  A T8/pw [12.1, 36.2]  B T8/pw [12.3, 36.5]
+pod hits us 2.5x harder (Forge pressure) gain   0.23 [  0.03,  0.42]  A T8/pw [10.3, 21.3]  B T8/pw [10.5, 21.4]
+She-Ra in Krenko's seat (EDHREC combo sample) gain   0.27 [  0.03,  0.50]  A T8/pw [12.1, 31.4]  B T8/pw [12.3, 31.4]
+She-Ra with a line in her opening hand gain   0.19 [ -0.03,  0.41]  A T8/pw [12.6, 31.9]  B T8/pw [12.8, 31.9]
+SECOND OPINION: FAIL (base +0.38 [+0.16], worst table always focuses us -0.03, clearly negative: none)
+NOT ROBUST in every world ../decks/arcum_v58 -> ../decks/arcum_v59
+VERDICT: REJECT: gain not above zero in every situation ../decks/arcum_v58 -> ../decks/arcum_v59
