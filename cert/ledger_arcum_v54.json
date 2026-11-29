@@ -1,0 +1,655 @@
+{
+ "Island": {
+  "oracle_hash": "7a259ae63e1a38ca",
+  "clauses": [],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-island"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "basic Island: {T}: Add {U}",
+   "fixtures": [
+    "AR-island",
+    "INH-landdrop",
+    "INH-sick",
+    "INH-pool-empties"
+   ]
+  }
+ },
+ "Ancient Tomb": {
+  "oracle_hash": "bd9289b79c10a32b",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}{C}. This land deals 2 damage to you.",
+    "status": "HANDLED",
+    "where": "core.sources / pain: {C}{C}, 2 damage to us",
+    "fixtures": [
+     "AR-tomb"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-tomb"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "City of Traitors": {
+  "oracle_hash": "442ff947cfc9988f",
+  "clauses": [
+   {
+    "text": "When you play another land, sacrifice this land.",
+    "status": "HANDLED",
+    "where": "core.play_land: sacrificed when we play another land",
+    "fixtures": [
+     "AR-traitors"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}{C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}{C}",
+    "fixtures": [
+     "AR-traitors"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-traitors"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Crystal Vein": {
+  "oracle_hash": "3ee5c2ca06f1ba88",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-colourless-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}, Sacrifice this land: Add {C}{C}.",
+    "status": "INAPPLICABLE",
+    "note": "{T}, sacrifice: {C}{C} - the pilot never sacrifices it (legal; understates one burst of mana) - reopen if a one-turn mana burst is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-colourless-lands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Seat of the Synod": {
+  "oracle_hash": "9a323085ec1f6c05",
+  "clauses": [
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.sources: {U}",
+    "fixtures": [
+     "AR-blue-lands"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "artifact count"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-blue-lands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "Artifact Land: counts as an artifact (Constructs, metalcraft, affinity)",
+   "fixtures": [
+    "AR-blue-lands"
+   ]
+  }
+ },
+ "Otawara, Soaring City": {
+  "oracle_hash": "0241bb1192582a56",
+  "clauses": [
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.sources: {U}",
+    "fixtures": [
+     "AR-blue-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Channel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+    "status": "INAPPLICABLE",
+    "note": "channel bounce: the pilot always plays it as a land (legal; understates it) - reopen if channel is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-blue-lands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Minamo, School at Water's Edge": {
+  "oracle_hash": "7da254ced7127b51",
+  "clauses": [
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.sources: {U}",
+    "fixtures": [
+     "AR-blue-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{U}, {T}: Untap target legendary permanent.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_one: {U},{T}: untap a tapped Arcum or Marvin (both legendary) for another activation",
+    "fixtures": [
+     "AR-minamo"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "untap"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn; Minamo spent on an untap when the engine has fodder and a fetch",
+   "fixtures": [
+    "AR-minamo"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Cavern of Souls": {
+  "oracle_hash": "b968f93d729e698e",
+  "clauses": [
+   {
+    "text": "As this land enters, choose a creature type.",
+    "status": "HANDLED",
+    "where": "sim_arcum.CAVERN_TYPE: always names Construct (the deck's main creature type)",
+    "fixtures": [
+     "AR-cavern"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.land_colours: {C}",
+    "fixtures": [
+     "AR-cavern"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
+    "status": "HANDLED",
+    "where": "core.land_colours / base.countered: any colour for a Construct creature spell, and the pod cannot counter it",
+    "fixtures": [
+     "AR-cavern",
+     "AR-cavern-uncounterable"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-cavern"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Gemstone Caverns": {
+  "oracle_hash": "e4a0428b5ff2c573",
+  "clauses": [
+   {
+    "text": "If this card is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.",
+    "status": "HANDLED",
+    "where": "core.Game: in the opening hand of seat 2-4: starts on the battlefield with a luck counter, one card exiled from hand",
+    "fixtures": [
+     "AR-gemstone-opening"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.land_colours: {C}; with the luck counter any colour",
+    "fixtures": [
+     "AR-gemstone"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "core.Game start; base.land_drops otherwise",
+   "fixtures": [
+    "AR-gemstone-opening"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Hall of the Bandit Lord": {
+  "oracle_hash": "021bd15607af49dd",
+  "clauses": [
+   {
+    "text": "Hall of the Bandit Lord enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped",
+    "fixtures": [
+     "AR-hall-tapped"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",
+    "status": "HANDLED",
+    "where": "core.pain: 3 life per {C}; sim_arcum.hall_arcum: Arcum is cast with its mana and gains haste (activates at once)",
+    "fixtures": [
+     "AR-hall-tapped",
+     "AR-hall-haste",
+     "AR-hall-no-haste-without"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "haste"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn; sim_arcum.hall_arcum casts Arcum through it when it is untapped and we have more than 3 life",
+   "fixtures": [
+    "AR-hall-haste"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Saprazzan Skerry": {
+  "oracle_hash": "86a9b62b0a5daaec",
+  "clauses": [
+   {
+    "text": "This land enters tapped with two depletion counters on it.",
+    "status": "HANDLED",
+    "where": "sim_arcum.on_land: enters tapped with two depletion counters",
+    "fixtures": [
+     "AR-skerry"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}, Remove a depletion counter from this land: Add {U}{U}. If there are no depletion counters on this land, sacrifice it.",
+    "status": "HANDLED",
+    "where": "sim_arcum.skerry: {T}, remove a counter: {U}{U} this turn; sacrificed with none left",
+    "fixtures": [
+     "AR-skerry"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn; tapped for {U}{U} at the start of each main phase 1",
+   "fixtures": [
+    "AR-skerry"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "The Mycosynth Gardens": {
+  "oracle_hash": "ebcf5bf30bd356ec",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-gardens"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}: Add one mana of any color.",
+    "status": "HANDLED",
+    "where": "core.land_colours: {1},{T}: one mana of any colour nets no extra mana - played as {C} (mono-blue: rarely matters; understates a colour fix)",
+    "fixtures": [
+     "AR-gardens"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{X}, {T}: This land becomes a copy of target nontoken artifact you control with mana value X.",
+    "status": "INAPPLICABLE",
+    "note": "{X},{T}: become a copy of an artifact - never used (legal; understates it) - reopen if land-copy lines are modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-gardens"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Academy Ruins": {
+  "oracle_hash": "82595a78f201654f",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-colourless-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}{U}, {T}: Put target artifact card from your graveyard on top of your library.",
+    "status": "HANDLED",
+    "where": "sim_arcum.end_step: {1}{U},{T}: Synthesizer / Memorial / Portal / Marvin / Dynamo / Nettlecyst from our graveyard to the top of the library",
+    "fixtures": [
+     "AR-ruins"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "recursion"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn; recursion at our end step with spare mana",
+   "fixtures": [
+    "AR-ruins"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Inventors' Fair": {
+  "oracle_hash": "3d63ae94f519c7f7",
+  "clauses": [
+   {
+    "text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.",
+    "status": "HANDLED",
+    "where": "sim_arcum.upkeep: 3+ artifacts - gain 1 life",
+    "fixtures": [
+     "AR-fair"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-colourless-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: {4},{T}, sacrifice, 3+ artifacts: Synthesizer / Memorial / Blightsteel to hand",
+    "fixtures": [
+     "AR-fair"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "tutor"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn; tutor with spare mana after combat",
+   "fixtures": [
+    "AR-fair"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Inkmoth Nexus": {
+  "oracle_hash": "a4422458c2091d93",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-colourless-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat (MANLAND): {1}: a 1/1 flying infect artifact creature until end of turn - attacks; its damage is poison",
+    "fixtures": [
+     "AR-manlands"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "infect attacker"
+   ],
+   "pilot": "sim_arcum.combat: animated with spare mana before attacks",
+   "fixtures": [
+    "AR-manlands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Blinkmoth Nexus": {
+  "oracle_hash": "8498760d491a80ff",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-colourless-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat (MANLAND): {1}: a 1/1 flying artifact creature until end of turn - attacks",
+    "fixtures": [
+     "AR-manlands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}: Target Blinkmoth creature gets +1/+1 until end of turn.",
+    "status": "INAPPLICABLE",
+    "note": "{1},{T}: target Blinkmoth +1/+1 - never used (it would tap a Nexus that could attack) - reopen if two Blinkmoths are played"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "sim_arcum.combat: animated with spare mana",
+   "fixtures": [
+    "AR-manlands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Mishra's Factory": {
+  "oracle_hash": "3df92b9d931618c2",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "AR-colourless-lands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land.",
+    "status": "HANDLED",
+    "where": "sim_arcum.combat (MANLAND): {1}: a 2/2 artifact creature until end of turn - attacks",
+    "fixtures": [
+     "AR-manlands"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Target Assembly-Worker creature gets +1/+1 until end of turn.",
+    "status": "INAPPLICABLE",
+    "note": "{T}: target Assembly-Worker +1/+1 - never used (it attacks instead) - reopen if blocking with it is modelled"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "sim_arcum.combat: animated with spare mana",
+   "fixtures": [
+    "AR-manlands"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Urza's Saga": {
+  "oracle_hash": "59639232e2c63a6b",
+  "clauses": [
+   {
+    "text": "I — This Saga gains \"{T}: Add {C}.\"",
+    "status": "HANDLED",
+    "where": "core.land_colours: chapter I - {T}: {C}",
+    "fixtures": [
+     "AR-saga"
+    ],
+    "note": ""
+   },
+   {
+    "text": "II — This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+    "status": "HANDLED",
+    "where": "sim_arcum.saga: chapter II from the next turn - {2},{T}: a 0/0 Construct (+1/+1 per artifact)",
+    "fixtures": [
+     "AR-saga"
+    ],
+    "note": ""
+   },
+   {
+    "text": "III — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+    "status": "HANDLED",
+    "where": "sim_arcum.saga: chapter III - an artifact with mana cost {0}/{1} onto the battlefield (Sol Ring first while lands are short), the Saga sacrificed",
+    "fixtures": [
+     "AR-saga"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "Constructs",
+    "tutor"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-saga"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ }
+}

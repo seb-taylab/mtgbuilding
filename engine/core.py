@@ -206,6 +206,7 @@ class Game:
             cols = {fm.group(1), fm.group(2)}
             other = any(not q.tapped and 'land' in q.tags and q.name != c and (s.land_colours_plain(q.name) & cols) for q in s.bf)
             return ({'C'} | cols) if other else {'C'}
+        if re.search(r'(^|\n)\{T\}: Add \{C\}\.\n\{1\}, \{T\}: Add one mana of any color', s.text(c)): return {'C'}   # The Mycosynth Gardens: its coloured mana costs {1} more - net, only {C} (29 Nov: was any colour free)
         if re.search(r"any color in your commander's color identity", s.text(c)): return set(s.ci) or {'C'}     # Command Tower
         if re.search(r'any color that a land an opponent controls could produce', s.text(c)): return set(s.ci) & OPP_COLOURS or {'C'}   # Exotic Orchard
         if 'any' in prod or not prod and re.search(r'search your library for a', s.text(c), re.I): return set(s.ci) | {'C'}

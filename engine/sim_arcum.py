@@ -33,6 +33,7 @@ class Arcum(Base):
     KEY = [SYNTH, MEM, 'Blightsteel Colossus', 'Portal to Phyrexia', 'Myr Battlesphere']
     HOLD = {'Twiddle'}             # an untap for Arcum / Marvin, used by the engine
     HOLD_LIFE = 1
+    CAVERN_TYPE = 'Construct'      # Cavern of Souls names Construct: the deck's most common creature type (Memnite, Manakin, Metalworker, Thought Monitor, ...)
     # ---------------------------------------------------------------- facts
     def nm(s, p):
         """The name a permanent acts as: a copy (Metamorph, Sculpting Steel, Effigy, a Nexus Golem) acts as what it copied."""
@@ -311,9 +312,6 @@ class Arcum(Base):
             if not s.has(g, SYNTH) and SYNTH in g.lib:                     # -3: Simulacrum Synthesizer onto the battlefield
                 g.tzs_loy = 1; g.lib.remove(SYNTH); g.rng.shuffle(g.lib); g.enter(SYNTH); g.stats['tzs_fetch'] += 1
         elif n == 'Tezzeret, Cruel Captain': g.tcc_loy = 4
-        elif n == ARCUM:
-            hall = next((q for q in g.bf if q.name == 'Hall of the Bandit Lord' and q.tapped and q.born < g.T), None)
-            if hall: p.sick = False; g.stats['hall_haste'] += 1                # the Hall's mana went into Arcum: haste
     def untap_engine(s, g, src):
         """Corridor Monitor / Sewer-veillance Cam: untap a tapped Arcum or Marvin (else a spent Basalt Monolith)."""
         t = next((q for q in g.bf if q.tapped and q.name in (ARCUM, MARVIN)), None)
@@ -334,7 +332,7 @@ class Arcum(Base):
     def setup(s, g): g.saga = {}; g.cyst = None; g.untap_used = set(); g.untap_T = -1
     def on_land(s, g, land):
         if land.name == "Urza's Saga": g.saga[id(land)] = g.T
-        if land.name == 'Saprazzan Skerry': land.tapped = True
+        if land.name == 'Saprazzan Skerry': land.tapped = True; land.ctr = 2
     def urza(s, g):
         on = g.on('Urza, Lord High Artificer')
         for p in g.bf:
@@ -352,6 +350,8 @@ class Arcum(Base):
                 if g.can_pay('{2}'): g.pay('{2}'); s.construct(g); g.stats['saga_construct'] += 1
                 else: p.tapped = False
     def upkeep(s, g):
+        for p in [p for p in g.bf if p.name == "Inventors' Fair"]:
+            if s.n_art(g) >= 3: g.gain_life(1)
         if g.on('Thopter Spy Network') and s.n_art(g):
             for _ in range(sum(1 for p in g.bf if p.name == 'Thopter Spy Network')): s.thopter(g)
         if g.on('Padeem, Consul of Innovation'):
@@ -367,8 +367,25 @@ class Arcum(Base):
             if c: g.gy.remove(c); g.enter(c); g.stats['portal_reanimate'] += 1
         if g.on('Tezzeret, Cruel Captain') and getattr(g, 'tcc_loy', 0) >= 7 and not getattr(g, 'tcc_emblem', False):
             g.tcc_emblem = True; g.tcc_loy -= 7; g.stats['tcc_emblem'] += 1
+    def hall_arcum(s, g):
+        """Hall of the Bandit Lord: cast Arcum with the Hall's {C} (pay 3 life) - he gains haste and activates this turn."""
+        if not g.cmd_zone or g.one_spell and g.casts: return
+        h = next((q for q in g.bf if q.name == 'Hall of the Bandit Lord' and not q.tapped), None)
+        if not h or g.mylife <= 3: return
+        h.tapped = True
+        if not g.can_pay(card(ARCUM)['cost'], g.tax - 1): h.tapped = False; return
+        g.pay(card(ARCUM)['cost'], g.tax - 1); g.lose_life(3, 'mana'); g.casts += 1
+        if s.countered(g, ARCUM): g.tax += 2; g.stats['cmd_countered'] += 1; return
+        g.cmd_zone = False; a = g.enter(ARCUM); a.sick = False; g.stats['cmd_cast'] += 1; g.stats['hall_haste'] += 1
+    def skerry(s, g):
+        """Saprazzan Skerry: {T}, remove a depletion counter: {U}{U} (this turn's mana, as two temporary sources); no counters left: sacrifice it."""
+        for p in [p for p in g.bf if p.name == 'Saprazzan Skerry' and not p.tapped]:
+            if p.ctr <= 0: g.sacrifice(p); continue
+            p.tapped = True; p.ctr -= 1
+            for _ in range(2): g.enter('Skerry mana', token=True, sick=False, tags=('treasure', 'temp'))
+            if p.ctr <= 0: g.sacrifice(p)
     def main(s, g, second=False):
-        if not second: s.urza(g); s.saga(g)
+        if not second: s.urza(g); s.saga(g); s.skerry(g); s.hall_arcum(g)
         s.engine(g)
         super().main(g, second)
         s.urza(g); s.engine(g)
@@ -394,6 +411,12 @@ class Arcum(Base):
         cam = next((p for p in g.bf if p.name == 'Sewer-veillance Cam'), None)
         if cam and g.avail() - g.reserve() >= 4 and g.can_pay('{3}{U}'): g.pay('{3}{U}'); g.sacrifice(cam); g.draw(2); g.stats['cam_draw'] += 1
     def end_step(s, g):
+        r = next((p for p in g.bf if p.name == 'Academy Ruins' and not p.tapped), None)       # {1}{U},{T}: a key artifact from the graveyard back on top
+        if r:
+            x = next((c for c in (SYNTH, MEM, 'Portal to Phyrexia', MARVIN, 'Thran Dynamo', 'Nettlecyst') if c in g.gy), None)
+            r.tapped = True
+            if x and g.can_pay('{1}{U}'): g.pay('{1}{U}'); g.gy.remove(x); g.lib.insert(0, x); g.stats['ruins'] += 1
+            else: r.tapped = False
         for p in [p for p in g.bf if p.name == "God-Pharaoh's Statue" or 'as:God-Pharaoh\'s Statue' in p.tags]: g.drain(1); g.stats['statue_drain'] += 1
         for p in [p for p in g.bf if p.name == 'Voltaic Servant']:          # untap target artifact: Marvin (one more activation)
             m = next((x for x in g.bf if x.name == MARVIN and x.tapped), None)
@@ -424,12 +447,12 @@ class Arcum(Base):
             tg = max((p for p in g.bf if 'construct' in p.tags or s.nm(p) in ('Blightsteel Colossus',)), key=lambda p: s.pw(g, p), default=None)
             if tg: tg.ctr += 3 * g.ctrx()
         anim = []
-        for p in g.bf:
-            if p.name in MANLAND and not p.tapped and 'animated' not in p.tags:
-                p.tapped = True; ok = g.can_pay('{1}'); p.tapped = False
-                if ok:
-                    p.tapped = True; g.pay('{1}'); p.tapped = False
-                    a, b, kw = MANLAND[p.name]; p.p, p.t = a, b; p.tags |= {'animated', 'creature', 'artifact'} | set(kw); anim.append(p)
+        mls = [p for p in g.bf if p.name in MANLAND and not p.tapped and 'animated' not in p.tags]
+        for p in mls: p.tapped = True                                      # {1} each from our other mana, not from the manlands themselves
+        for p in sorted(mls, key=lambda p: p.name != 'Inkmoth Nexus'):
+            if g.can_pay('{1}'):
+                g.pay('{1}'); a, b, kw = MANLAND[p.name]; p.p, p.t = a, b; p.tags |= {'animated', 'creature', 'artifact'} | set(kw); anim.append(p)
+        for p in mls: p.tapped = False
         if g.cyst is None and g.on('Nettlecyst') and g.can_pay('{2}'):
             best = max((p for p in g.bf if g.is_cre_perm(p) and not p.tapped and s.evasive(g, p) and p.name not in (ARCUM, MARVIN)), key=lambda p: s.pw(g, p), default=None)
             if best: g.pay('{2}'); g.cyst = best
@@ -471,7 +494,7 @@ class Arcum(Base):
         for p in g.bf: p.tags.discard('five')
         s.unanimate(g, anim)
     def unanimate(s, g, anim):
-        for p in anim: p.tags -= {'animated', 'creature', 'flying', 'infect'}
+        for p in anim: p.tags -= {'animated', 'creature', 'flying', 'infect'} | ({'artifact'} if 'Artifact' not in card(p.name)['type'] else set())
     def infect(s, g, p): return s.nm(p) in INFECT or 'infect' in p.tags
     def poison(s, g, n):
         """Infect damage to a player is poison counters; ten kills. Before the floor the pilot keeps everyone below ten."""

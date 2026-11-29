@@ -14,6 +14,7 @@ def run_all():
     import cert_fixtures_limits                       # model-limit probes and the combat keywords that replaced stale limits
     import cert_fixtures_pod                          # the pod model's Y'shtola card flow (Forge calibration)
     import cert_fixtures_landfall                     # the landfall deck (Aesi): lands first
+    import cert_fixtures_arcum                        # the Arcum deck (29 Nov)
     import threats
     keep = (threats.DMGUS, threats.YCARDS); threats.DMGUS, threats.YCARDS = 1.0, True   # fixtures check the rules at default settings, whatever world a search runs in
     out = {}
