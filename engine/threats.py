@@ -622,6 +622,8 @@ class Shera(Opp):
         if s.combo_live():
             g.stats['shera_lock_live'] += 1
             if g.T >= 6 and not g.dead():
+                line = next(p for p, r in LINES if all(s.on(n) for n in sorted(p)) and (r == 'win' or s.cmd_on))
+                if s.pod.answer_combo(s, sorted(line)): return                  # we answered in the window (a piece removed, or the activation stifled)
                 g.stats['shera_lock_win'] += 1; g.mylife = 0                    # her combo wins: counted as the table's loss
 
 RITUAL = {'Elvish Spirit Guide': lambda o: 1, 'Dark Ritual': lambda o: 2, 'Culling the Weak': lambda o: 3 if (o.tok or getattr(o, 'fod', 0)) else 0, 'Brightstone Ritual': lambda o: o.creatures() - 1,

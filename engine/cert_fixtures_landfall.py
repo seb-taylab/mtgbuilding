@@ -459,3 +459,12 @@ def _():   # Tatyova out and few cards left: no optional land drop, no ramp spel
     b = MO().priority(g, 'Splendid Reclamation') is None and MO().priority(g, "Kodama's Reach") is None
     g2 = LG(T=8, hand=['Forest']); g2.lib = ['Sol Ring'] * 40; g2.enter('Tatyova, Benthic Druid', sick=False); n2 = g2.n_lands(); MO().land_drops(g2)
     return a and b and g2.n_lands() == n2 + 1
+@fx('LF-pongify')
+def _():   # Pongify: destroy target creature (no regeneration); its controller gets a 3/3 Ape. At instant speed on their best creature threat
+           # (pod.answer), and in the window of She-Ra's activation combo it breaks the line by destroying a creature piece
+    g = LPG(T=6); o = g.pod.opp[1]; o.cmd_on = True; a = g.pod.answer('Pongify') and not o.cmd_on and o.tok == 1
+    import cert_fixtures_pod as P
+    g2, sh = P.SH(T=7); sh.cmd_on = True; sh.cmd_sick = False
+    for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'): sh.bf[n] = 1
+    g2.hand = ['Pongify']; g2.pool_left = 1; g2.mylife = 40; sh.engines()
+    return a and g2.mylife > 0 and g2.stats['combo_piece_answered'] == 1

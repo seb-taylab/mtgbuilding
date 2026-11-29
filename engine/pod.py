@@ -14,6 +14,8 @@ Politics: when the table focuses us (mode arch) every answer comes at us; otherw
 (and only once we are the biggest threat). Instants are held for our attack; sorceries and creatures come on their turns.
 POD=0 restores the old model."""
 import os, re, random
+GIFT_TOKEN = re.compile(r'Its controller creates a \d+/\d+ [A-Za-z ]+ creature token')
+ANSWER_COMBO = os.environ.get('ANSWER_COMBO', '1') == '1'   # 30 Nov: our window against an activation combo (0 = old: no window)
 from core import card
 def threats_is_cre(c):
     import threats; return threats.is_cre(c)
@@ -266,6 +268,28 @@ class Pod:
             if 'Instant' in card(c)['type'] and re.search(r'(^|\n)Counter target activated or triggered ability', g.text(c)) and g.pool_left >= card(c)['mv']:
                 g.hand.remove(c); g.gy.append(c); g.pool_left -= int(card(c)['mv']); g.stats['stifled_' + 'KSY'[o.k]] += 1; return True
         return False
+    def answer_combo(s, o, pieces):
+        """30 Nov: a combo that wins with activations (She-Ra's lines) gives us a window. With its mana open: instant removal on a piece that
+        has no copy breaks the line (best answer); else a Trickbind-type card counters the activation - she tries again next turn.
+        Returns 'broken', 'stalled' or None."""
+        g = s.g
+        if s.teferi() or not ANSWER_COMBO: return None
+        import threats
+        for c in list(g.hand):
+            u = card(c)
+            if 'Instant' not in u['type'] and not re.search(r'(^|\n)Flash', g.text(c)): continue
+            t = g.text(c)
+            if not g.REMOVAL.search(t) or re.match(r'.{0,40}counter target', t, re.I | re.S): continue
+            if g.pool_left < u['mv']: continue
+            ks = threats.kinds_of(t)
+            for n in sorted(pieces, key=lambda n: -card(n)['mv']):
+                if o.bf.get(n, 0) != 1 or 'Land' in card(n)['type']: continue
+                if not any(k.capitalize() in card(n)['type'] for k in ks): continue
+                g.hand.remove(c); g.gy.append(c); g.pool_left -= int(u['mv']); o.bf[n] -= 1; g.stats['combo_piece_answered'] += 1
+                if GIFT_TOKEN.search(t): o.tok += 1
+                return 'broken'
+        if s.stifle(o, True): g.stats['combo_stifled'] += 1; return 'stalled'
+        return None
     CTR_ANY = re.compile(r'(^|\n|\. )Counter target spell\.')
     def counter_threat(s, o, c):
         """29 Nov: our held counterspell on an opponent's key spell as they cast it (was: counters only protected our board).
@@ -496,7 +520,7 @@ class Pod:
         if c == 'Skyclave Apparition': g.sky = getattr(g, 'sky', []) + [(o.k, card(o.CMD if n == o.CMD else n)['mv'] if n != 'token' else 0)]
         if re.search(r'controller gains life equal to its power', t): o.gain(int(card(n)['p'] or 1) if n not in ('token',) and card(n)['p'] and str(card(n)['p']).isdigit() else 1)
         if re.search(r'search their library for a basic land', t): o.lands += 1; o.spent += 1; g.stats['path_land'] += 1      # Path: they ramp a (tapped) basic
-        if re.search(r'Its controller creates a 3/3 green Beast creature token', t): o.tok += 1; g.stats['gift_beast'] += 1     # Beast Within (28 Nov: they got nothing)
+        if GIFT_TOKEN.search(t): o.tok += 1; g.stats['gift_beast'] += 1     # Beast Within / Pongify / Rapid Hybridization / Generous Gift: they get a 3/3 (30 Nov: only the 'Beast' wording counted)
         if re.search(r'up to two target', t, re.I):                     # Force of Vigor: a second target
             b = s.best_threat(kinds)
             if b: b[1].remove(b[2], exile=s._exile); g.stats['ans_hit'] += 1

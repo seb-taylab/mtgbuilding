@@ -192,3 +192,13 @@ def _():   # {G}{U} from Island (also a Forest under Yavimaya: G or U) + Field o
 def _():   # 30 Nov audit: Thrill of Possibility nets a card, Dig Through Time two; Elvish Spirit Guide one mana this turn
     g = NG(); s = g.pod.opp[1]; s.lib = ['Swamp'] * 10; h = len(s.hand); s.resolve('Dig Through Time'); a = len(s.hand) == h + 2
     s.lands = 2; s.spent = 0; s.resolve('Elvish Spirit Guide'); return a and s.mana() - s.spent == 3
+@fx('SH-answer-window')
+def _():   # 30 Nov: She-Ra's live line on turn 6+ gives us a window: instant removal (mana open) on a single-copy creature piece breaks it - no loss;
+           # with no removal but a Trickbind, the activation is stopped this turn (stalled); with neither she wins
+    import threats
+    def mk(hand, pool):
+        g, sh = SH(T=7); sh.cmd_on = True; sh.cmd_sick = False
+        for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'): sh.bf[n] = 1
+        g.hand = list(hand); g.pool_left = pool; g.mylife = 40; sh.engines(); return g
+    a = mk(['Swords to Plowshares'], 1); b = mk(['Trickbind'], 2); c = mk([], 3)
+    return a.mylife > 0 and a.stats['combo_piece_answered'] == 1 and b.mylife > 0 and b.stats['combo_stifled'] == 1 and c.mylife <= 0

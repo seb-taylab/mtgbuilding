@@ -2743,6 +2743,31 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Pongify": {
+  "oracle_hash": "f945dd2e872f4c8e",
+  "clauses": [
+   {
+    "text": "Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.",
+    "status": "HANDLED",
+    "where": "pod.answer / window: destroys the opponents' best creature threat (it can't be regenerated); its controller gets a 3/3 Ape; pod.answer_combo: destroys a creature piece of She-Ra's activation combo",
+    "fixtures": [
+     "LF-pongify"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "removal"
+   ],
+   "pilot": "pod.window / answer_combo: instant speed on their turn",
+   "fixtures": [
+    "LF-pongify"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Manglehorn": {
   "oracle_hash": "b8eb38c8784f112d",
   "clauses": [
