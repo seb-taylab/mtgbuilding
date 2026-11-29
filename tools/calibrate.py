@@ -13,8 +13,17 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 os.environ['AUDIT'] = '1'; os.environ.setdefault('POD', '1')
 import core
 LOG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'games', 'game_log.csv'); N = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
-DECKS = {'wakanda': ('wakanda_v15', 'sim_wakanda'), 'winota': ('winota_v13', 'sim_winota')}
+# 29 Nov audit: current adopted lists, all four decks, and which deck the Krenko player brought ('opponent' column: krenko / shera)
+DECKS = {'wakanda': ('wakanda_v16', 'sim_wakanda'), 'winota': ('winota_v13', 'sim_winota'), 'landfall': ('aesi_landfall_v10', 'sim_landfall'), 'arcum': ('arcum_v57', 'sim_arcum')}
+TABLE = os.environ.get('CAL_TABLE')
 rows = [r for r in csv.DictReader(open(LOG)) if r.get('deck', '').strip()] if os.path.exists(LOG) else []
+tables = sorted({(r.get('opponent') or 'krenko').strip().lower() for r in rows})
+if rows and TABLE is None:                                           # one pass per table: the pod model reads SHERA at import
+    import subprocess
+    for t in tables: subprocess.run([sys.executable] + sys.argv, env=dict(os.environ, CAL_TABLE=t, SHERA='1' if t == 'shera' else '0'))
+    sys.exit()
+rows = [r for r in rows if (r.get('opponent') or 'krenko').strip().lower() == TABLE]
+if rows: print('\n=== table: Krenko player on %s ===' % TABLE)
 if not rows: print('No real games logged yet in', LOG, '- fill in one line per game (template: tools/real_games_template.csv).'); sys.exit()
 def rng(p, n):
     """The 95% range of a share the model says is p, seen over n real games."""
@@ -24,7 +33,7 @@ for r in rows: by[r['deck'].strip().lower()].append(r)
 for dk, games in by.items():
     if dk not in DECKS: print('unknown deck %r (known: %s)' % (dk, ', '.join(DECKS))); continue
     name, modn = DECKS[dk]; mod = importlib.import_module(modn); D, C = core.load(os.path.join(HERE, '..', 'decks', name))
-    R, _ = mod.run(D, C, N, 777, 'mix'); A = R.audit; n = len(games)
+    R, _ = core.run(D, C, mod.MOD, N, 777, 'pod'); A = R.audit; n = len(games)
     yes = lambda r, k: r.get(k, '').strip().lower() in ('y', 'yes', '1', 'won', 'w')
     real, model = collections.OrderedDict(), collections.OrderedDict()
     real['won the game'] = sum(yes(r, 'won') for r in games) / n; model['won the game'] = sum(a['w'] for a in A) / N
