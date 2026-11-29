@@ -166,3 +166,8 @@ def _():   # Orcish Bowmasters (She-Ra's list): 1 damage kills our weakest X/1 c
 def _():   # Chaos Warp (Krenko), Blasphemous Edict (Sephiroth), Observed Stasis (Y'shtola) are now in their interaction
     import pod
     return pod.CARDS['Chaos Warp'][1] == 'kill' and pod.CARDS['Blasphemous Edict'][1] == 'edict' and pod.CARDS['Observed Stasis'][1] == 'kill'
+@fx('OPP-treasure-one-shot')
+def _():   # Treasure is spent once: 4 lands + 2 Treasure (no answer held), Rabblemaster (3) uses lands only - both kept; then Siege-Gang (5) uses 1 (1 left)
+    g = NG(); k = g.pod.opp[0]; g.pod.hand[0] = []; k.cmd_on = True; k.lands = 4; k.spent = 0; k.treasure = 2; k.lib = []; k.land_drop = lambda: None
+    k.hand = ['Goblin Rabblemaster']; k.develop(); a = k.treasure == 2
+    k.spent = 0; k.hand = ['Siege-Gang Commander']; k.develop(); return a and k.treasure == 1 and 'Siege-Gang Commander' not in k.hand

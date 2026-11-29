@@ -1,7 +1,7 @@
 {
  "krenko/wakanda_v16": [
-  27.1,
-  70.6
+  27.0,
+  70.5
  ],
  "krenko/winota_v13": [
   57.9,
@@ -13,22 +13,22 @@
  ],
  "krenko/arcum_v57": [
   12.9,
-  43.9
+  44.2
  ],
  "shera/wakanda_v16": [
-  18.3,
+  18.2,
   51.5
  ],
  "shera/winota_v13": [
-  54.9,
-  77.0
+  55.4,
+  78.6
  ],
  "shera/aesi_landfall_v10": [
   22.1,
   53.4
  ],
  "shera/arcum_v57": [
-  13.8,
-  41.5
+  13.9,
+  41.7
  ]
 }

@@ -117,7 +117,7 @@ class Opp:
     def develop(s):
         """Main phase: land, commander, then spells that fit (one pass, biggest key first). Returns the cast cards."""
         s.spent += getattr(s, 'tapped_next', 0); s.tapped_next = 0
-        s.land_drop(); m = s.mana() - s.spent - s.hold(); cast = []; s.spent = 0
+        s.land_drop(); m = s.mana() - s.spent - s.hold(); cast = []; m0 = m; tr0 = getattr(s, 'treasure', 0); s.spent = 0
         if s.replace_q and s.rng.random() < (0.2 if s.g.on('Aven Mindcensor') else 0.5):   # a removed piece comes back (tutor / recursion); Mindcensor: their searches see only the top four
             n = s.replace_q.pop(0)
             if n in s.lib: s.lib.remove(n); s.hand.append(n)
@@ -139,6 +139,8 @@ class Opp:
             if not (CTRTHR and c in s.KEY and s.pod.counter_threat(s, c)): s.resolve(c)
             if nc or 'Creature' not in card(c)['type']: s.pod.noncre_n[s.k] += 1
             if 'Creature' not in card(c)['type'] and s.pod.noncre_n[s.k] == 1: s.pod.sentinel(s.k)
+        if tr0:                                                           # Treasure is one-shot: sacrificed only for mana actually spent beyond lands and rocks (29 Nov audit: it was counted every turn, never used up)
+            s.treasure = max(0, getattr(s, 'treasure', 0) - max(0, min(tr0, (m0 - m) - (m0 - tr0))))
         return cast
     def want_cmd(s): return True
     def hold(s):
