@@ -17,7 +17,7 @@ from core import card
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ON = os.environ.get('COMBO2', '1') == '1'
-DIRECT = ('Infinite damage', 'loses the game', 'Win the game', 'Infinite combat phases', 'tokens with haste', 'Infinite lifeloss', 'Infinite life loss', 'Infinite combat damage')
+DIRECT = ('Infinite turns', 'Infinite damage', 'loses the game', 'Win the game', 'Infinite combat phases', 'tokens with haste', 'Infinite lifeloss', 'Infinite life loss', 'Infinite combat damage')
 MANA = ('Infinite colorless mana', 'Infinite colored mana', 'Infinite green mana', 'Infinite blue mana', 'Infinite red mana', 'Infinite white mana', 'Infinite black mana', 'Infinite mana')
 ARMY = ('Infinite landfall triggers', 'Infinite creature tokens', 'Infinite artifact ETB', 'Infinite creature ETB', 'Infinite Forest tokens')
 MANA_SINK_BF = ('Walking Ballista', 'Urza, Lord High Artificer')
@@ -60,6 +60,13 @@ def prereq_ok(g, v):
     if re.search(r"opponent's turn", t, re.I): return False                       # we only run loops on our own turn
     if re.search(r'able to play a land', t, re.I) and g.drops_used >= 1 + g.mod.extra_drops(g) + g.bonus_drops:
         if not any(p.born == g.T and not p.token and p.name in v['cards'] and g.is_land(p.name) for p in g.bf): return False    # the loop starts with this turn's land drop (that land entered this turn)
+    m = re.search(r'at least (three|four|five) Islands between your hand, battlefield, and graveyard', t)
+    if m:
+        n = {'three': 3, 'four': 4, 'five': 5}[m.group(1)]
+        isl = sum(1 for p in g.bf if 'land' in p.tags and not p.token and 'Island' in g.ltype(p)) + sum(1 for c in g.hand + g.gy if 'Island' in card(c)['type'])
+        if isl < n: return False
+    for c in v['cards']:                                                   # a spell piece must be castable now (its own cost; extra costs such as buyback are not charged)
+        if not is_perm(c) and not g.can_pay(card(c)['cost']): return False
     for m in re.finditer(r'([A-Z][^.]*?) does not have summoning sickness', t):
         nm = m.group(1).strip()
         p = next((p for p in g.bf if p.name.startswith(nm.split(' ')[0])), None)

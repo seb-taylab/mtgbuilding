@@ -1,0 +1,482 @@
+[
+ [
+  "Selesnya Signet",
+  [
+   -0.25,
+   -1.9,
+   1.4
+  ]
+ ],
+ [
+  "All That Glitters",
+  [
+   -0.15,
+   -1.51,
+   1.21
+  ]
+ ],
+ [
+  "Idyllic Tutor",
+  [
+   0.15,
+   -0.87,
+   1.17
+  ]
+ ],
+ [
+  "Sigarda's Aid",
+  [
+   0.15,
+   -0.69,
+   0.99
+  ]
+ ],
+ [
+  "Tyvar's Stand",
+  [
+   0.25,
+   -0.28,
+   0.78
+  ]
+ ],
+ [
+  "Caravan Vigil",
+  [
+   0.3,
+   -0.61,
+   1.21
+  ]
+ ],
+ [
+  "Three Dreams",
+  [
+   0.35,
+   -0.78,
+   1.48
+  ]
+ ],
+ [
+  "Nettlecyst",
+  [
+   0.4,
+   -0.94,
+   1.74
+  ]
+ ],
+ [
+  "Sylvan Tutor",
+  [
+   0.4,
+   -0.61,
+   1.41
+  ]
+ ],
+ [
+  "Invisible Force Field",
+  [
+   0.4,
+   -0.25,
+   1.05
+  ]
+ ],
+ [
+  "Akroma's Will",
+  [
+   0.4,
+   -0.06,
+   0.86
+  ]
+ ],
+ [
+  "Swiftfoot Boots",
+  [
+   0.45,
+   -0.7,
+   1.6
+  ]
+ ],
+ [
+  "Flawless Maneuver",
+  [
+   0.45,
+   -0.15,
+   1.05
+  ]
+ ],
+ [
+  "Heroic Intervention",
+  [
+   0.45,
+   -0.1,
+   1.0
+  ]
+ ],
+ [
+  "Sword of Feast and Famine",
+  [
+   0.6,
+   -0.59,
+   1.79
+  ]
+ ],
+ [
+  "Hammer of Nazahn",
+  [
+   0.6,
+   -0.5,
+   1.7
+  ]
+ ],
+ [
+  "Machinist's Arsenal",
+  [
+   0.65,
+   -0.5,
+   1.8
+  ]
+ ],
+ [
+  "Flare of Fortitude",
+  [
+   0.65,
+   -0.06,
+   1.36
+  ]
+ ],
+ [
+  "Grafted Exoskeleton",
+  [
+   0.7,
+   -0.43,
+   1.83
+  ]
+ ],
+ [
+  "Fellwar Stone",
+  [
+   0.75,
+   -0.84,
+   2.34
+  ]
+ ],
+ [
+  "Federation Resupply",
+  [
+   0.8,
+   -0.16,
+   1.76
+  ]
+ ],
+ [
+  "Chord of Calling",
+  [
+   0.85,
+   0.14,
+   1.56
+  ]
+ ],
+ [
+  "The One Ring",
+  [
+   0.9,
+   -0.38,
+   2.18
+  ]
+ ],
+ [
+  "Sram, Senior Edificer",
+  [
+   0.9,
+   -0.21,
+   2.01
+  ]
+ ],
+ [
+  "Tamiyo's Safekeeping",
+  [
+   0.9,
+   0.11,
+   1.69
+  ]
+ ],
+ [
+  "Loran's Escape",
+  [
+   0.9,
+   0.2,
+   1.6
+  ]
+ ],
+ [
+  "Stonehewer Giant",
+  [
+   0.95,
+   -0.0,
+   1.9
+  ]
+ ],
+ [
+  "Brightglass Gearhulk",
+  [
+   0.95,
+   0.11,
+   1.79
+  ]
+ ],
+ [
+  "Hero's Heirloom",
+  [
+   1.0,
+   -0.29,
+   2.29
+  ]
+ ],
+ [
+  "W'Kabi, Shield of the Nation",
+  [
+   1.0,
+   0.05,
+   1.95
+  ]
+ ],
+ [
+  "Mox Amber",
+  [
+   1.05,
+   -0.3,
+   2.4
+  ]
+ ],
+ [
+  "Sword of Light and Shadow",
+  [
+   1.05,
+   -0.14,
+   2.24
+  ]
+ ],
+ [
+  "Harmonize",
+  [
+   1.05,
+   -0.04,
+   2.14
+  ]
+ ],
+ [
+  "Reprieve",
+  [
+   1.05,
+   0.29,
+   1.81
+  ]
+ ],
+ [
+  "Steelshaper's Gift",
+  [
+   1.1,
+   -0.25,
+   2.45
+  ]
+ ],
+ [
+  "Conqueror's Flail",
+  [
+   1.15,
+   -0.15,
+   2.45
+  ]
+ ],
+ [
+  "Nature's Lore",
+  [
+   1.25,
+   0.15,
+   2.35
+  ]
+ ],
+ [
+  "Arcane Signet",
+  [
+   1.3,
+   0.16,
+   2.44
+  ]
+ ],
+ [
+  "Tezzeret, Cruel Captain",
+  [
+   1.3,
+   0.23,
+   2.37
+  ]
+ ],
+ [
+  "Reverent Mantra",
+  [
+   1.35,
+   0.6,
+   2.1
+  ]
+ ],
+ [
+  "Mox Opal",
+  [
+   1.4,
+   0.07,
+   2.73
+  ]
+ ],
+ [
+  "Lightning Greaves",
+  [
+   1.45,
+   0.22,
+   2.68
+  ]
+ ],
+ [
+  "Cloud, Midgar Mercenary",
+  [
+   1.45,
+   0.69,
+   2.21
+  ]
+ ],
+ [
+  "Swordsman's Steel",
+  [
+   1.55,
+   0.33,
+   2.77
+  ]
+ ],
+ [
+  "Nature's Rhythm",
+  [
+   1.55,
+   0.59,
+   2.51
+  ]
+ ],
+ [
+  "Eladamri's Call",
+  [
+   1.6,
+   0.55,
+   2.65
+  ]
+ ],
+ [
+  "Talisman of Unity",
+  [
+   1.7,
+   0.22,
+   3.18
+  ]
+ ],
+ [
+  "Thran Dynamo",
+  [
+   1.85,
+   0.46,
+   3.24
+  ]
+ ],
+ [
+  "Sol Ring",
+  [
+   1.95,
+   0.35,
+   3.55
+  ]
+ ],
+ [
+  "Adaptive Omnitool",
+  [
+   2.05,
+   0.62,
+   3.48
+  ]
+ ],
+ [
+  "Chimil, the Inner Sun",
+  [
+   2.05,
+   0.77,
+   3.33
+  ]
+ ],
+ [
+  "Open the Armory",
+  [
+   2.05,
+   0.8,
+   3.3
+  ]
+ ],
+ [
+  "Shadowspear",
+  [
+   2.2,
+   0.07,
+   4.33
+  ]
+ ],
+ [
+  "Rocket-Powered Goblin Glider",
+  [
+   2.25,
+   0.95,
+   3.55
+  ]
+ ],
+ [
+  "Kutzil, Malamet Exemplar",
+  [
+   2.45,
+   1.37,
+   3.53
+  ]
+ ],
+ [
+  "Cosmic Cube",
+  [
+   2.5,
+   1.16,
+   3.84
+  ]
+ ],
+ [
+  "Puresteel Paladin",
+  [
+   2.9,
+   1.57,
+   4.23
+  ]
+ ],
+ [
+  "Stoneforge Mystic",
+  [
+   6.15,
+   3.98,
+   8.32
+  ]
+ ],
+ [
+  "Super State",
+  [
+   6.75,
+   4.8,
+   8.7
+  ]
+ ],
+ [
+  "Genji Glove",
+  [
+   12.95,
+   10.05,
+   15.85
+  ]
+ ]
+]
