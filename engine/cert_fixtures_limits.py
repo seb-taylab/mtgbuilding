@@ -40,12 +40,12 @@ def _():   # 2/2 Goblins (Goblin King) attack us; Danitha (2/2 first strike) blo
     return g.on('Danitha Capashen, Paragon') and g.stats['fs_block_saved'] == 1
 @fx('FS-block-control')
 def _():   # control: a 2/2 without first strike blocking a 2/2 Goblin dies
-    g = PV(T=7); p = perm(g, 'Grizzly Bears')
+    g = PV(T=7); g.mylife = 3; p = perm(g, 'Grizzly Bears')      # at 3 life the block is forced (29 Nov: no chump / trade at high life)
     if p is None: return False
     k = krenko_swing(g, 1, ['Goblin King']); k.engines(); return not g.on('Grizzly Bears')
 @fx('FS-block-too-small')
 def _():   # first strike is not enough when our power is below the Goblin's toughness: 3/3 Goblins (King + Chieftain) kill a 2/2 first-striker
-    g = PV(T=7); perm(g, 'Danitha Capashen, Paragon'); k = krenko_swing(g, 1, ['Goblin King', 'Goblin Chieftain']); k.engines()
+    g = PV(T=7); g.mylife = 3; perm(g, 'Danitha Capashen, Paragon'); k = krenko_swing(g, 1, ['Goblin King', 'Goblin Chieftain']); k.engines()
     return not g.on('Danitha Capashen, Paragon')
 @fx('CT-uncounterable')
 def _():   # 'This spell can't be countered' (generic): Y'shtola's counterspell can't touch it, even when forced
@@ -144,7 +144,7 @@ def _():   # a 0-power blocker (Ornithopter) stops a Goblin but does not kill it
     g = PV(T=7); perm(g, 'Ornithopter'); k = krenko_swing(g, 1); k.engines(); return k.tok == 1 and g.stats['goblin_killed_by_block'] == 0
 @fx('BLK-trade')
 def _():   # 2/2 Goblins (Goblin King): a 2/2 blocker and the Goblin kill each other
-    g = PV(T=7); perm(g, 'Grizzly Bears'); k = krenko_swing(g, 1, ['Goblin King']); k.engines()
+    g = PV(T=7); g.mylife = 3; perm(g, 'Grizzly Bears'); k = krenko_swing(g, 1, ['Goblin King']); k.engines()
     return not g.on('Grizzly Bears') and k.tok == 0
 
 # ---- edict fodder (owner, 27 Nov: 51% of T'Challa's removals were edicts with him as our only creature) ----
@@ -209,3 +209,21 @@ def _():   # control: no Doubling Season, no doubling
 @fx('DS-opponents-tokens')
 def _():   # 'under your control' only: the pod's tokens are not doubled (the pod model never reads our doublers)
     import inspect, threats; return 'tokx' not in inspect.getsource(threats)
+
+# ---- 29 Nov audit: block decisions (we blocked with everything, every time) -----------------------------------------------------
+@fx('BLK-no-chump-high-life')
+def _():   # at 40 life two 2/2 Goblin tokens + Goblin King (3 attackers, power 2) swing: a 2/2 that would die does not block - we take 6
+    g = PV(T=7); g.mylife = 40; perm(g, 'Grizzly Bears'); k = krenko_swing(g, 2, ['Goblin King']); k.engines()
+    return g.on('Grizzly Bears') and g.mylife == 34 and k.tok == 2
+@fx('BLK-chump-under-pressure')
+def _():   # at 18 life ten 1/1 Goblins swing (10 would leave 8, under the floor of 15): the Bears trade for one - we take 9
+    g = PV(T=7); g.mylife = 18; perm(g, 'Grizzly Bears'); k = krenko_swing(g, 10); k.engines()
+    return g.on('Grizzly Bears') and g.mylife == 9            # 1/1 Goblins cannot kill a 2/2: a safe block, always made
+@fx('BLK-trade-under-pressure')
+def _():   # at 18 life five 2/2 tokens + Goblin King (6 attackers, 12 damage - under the floor): the Bears trade with a token, 5 through: 18 - 10 = 8
+    g = PV(T=7); g.mylife = 18; perm(g, 'Grizzly Bears'); k = krenko_swing(g, 5, ['Goblin King']); k.engines()
+    return not g.on('Grizzly Bears') and g.mylife == 8 and k.tok == 4
+@fx('BLK-commander-no-chump')
+def _():   # our commander never chumps: T'Challa (base) vs huge Goblins at low life stays home rather than dying (it used to block and never die)
+    g = PV(T=7); g.mylife = 10; t = tchalla(g); k = krenko_swing(g, 1, ['Goblin King', 'Goblin Chieftain', 'Hobgoblin Bandit Lord']); k.engines()
+    return g.on(g.cmd) and g.mylife == 10 - 16                 # token + 3 lords = 4 attackers of power 4, none blocked

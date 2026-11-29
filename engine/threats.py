@@ -35,6 +35,7 @@ KHANDI = float(os.environ.get('KHANDI', '0.7'))    # POL=seb: chance the table a
 SEPH_FREE_T = int(os.environ.get('SEPHFREE', '9')) # POL=seb: nobody touches Sephiroth's pieces before this turn unless his loop is live
 DECKS = '/root/.forge/decks/commander/'
 SHERA_GUAR = float(os.environ.get('SHERAGUAR', '0'))   # world: chance her (unknown, tuned) list has both lock pieces in the opening hand - 1 = 'guaranteed by turn 6' as the owner says
+BLOCK_FLOOR = int(__import__('os').environ.get('BLOCK_FLOOR', '15'))   # chump / trade only when unblocked damage would leave us at this life or less
 SHERA = os.environ.get('SHERA', '0') == '1'        # 29 Nov (owner): the Krenko player's alternate deck - She-Ra (Sisay, Weatherlight Captain), a turn-6 combo. ASSUMED list until the real one arrives
 LISTS = ['B3_shera_sample' if SHERA else 'B3_krenko_mob_boss', 'B3_sephiroth_fabled_soldier', 'B3_yshtola_nights_blessed']
 ROCK = {'Sol Ring': 2, 'Arcane Signet': 1, 'Ruby Medallion': 1, 'Jet Medallion': 1, 'Fellwar Stone': 1, 'Talisman of Dominance': 1, 'Talisman of Hierarchy': 1,
@@ -353,17 +354,24 @@ class Krenko(Opp):
             if s.on('Shared Animosity'): pw += max(0, atk - 1)
             if s.atk_us():
                 cb = lambda p: g.is_cre_perm(p) and not p.tapped and (p.token or "can't block" not in g.text(p.name))     # Skrelv can't block
-                blk = sum(1 for p in g.bf if cb(p))
-                through = max(0, atk - blk)
                 bpow = lambda p: g.mod.power(g, p) if getattr(g.mod, 'PERM_POWER', False) else g.mod.token_power(g, p)
-                killed = 0
-                for p in sorted([p for p in g.bf if cb(p)], key=bpow)[:min(blk, atk)]:
+                gt = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (max(0, s.goblins() - 1) if s.on('Coat of Arms') else 0)   # a Goblin's toughness
+                kwf = lambda p: g.mod.kws(g, p) if hasattr(g.mod, 'kws') else set()
+                fs_kill = lambda p: bool(kwf(p) & {'first strike', 'double strike'}) and bpow(p) >= gt
+                safe = lambda p: 'indestructible' in p.tags or pw < p.t + p.ctr or fs_kill(p)
+                # 29 Nov audit: we blocked with EVERY untapped creature, chumping at 38 life, and our commander blocked and never died.
+                # Now: blockers that survive always block; a block where ours dies (chump or trade) only while the unblocked Goblins would
+                # take us to BLOCK_FLOOR or below - tokens first, then trades, cheapest first. The commander never chumps.
+                cand = sorted([p for p in g.bf if cb(p)], key=bpow)
+                blockers = [p for p in cand if safe(p)][:atk]
+                rest = sorted([p for p in cand if not safe(p) and p.name != g.cmd], key=lambda p: (not p.token, bpow(p) < gt, bpow(p)))
+                while rest and len(blockers) < atk and (atk - len(blockers)) * pw >= g.mylife - BLOCK_FLOOR: blockers.append(rest.pop(0)); g.stats['pressure_block'] += 1
+                blk = len(blockers); through = max(0, atk - blk); killed = 0
+                for p in blockers:
                     if hasattr(g.mod, 'on_block'): g.mod.on_block(g, p)
-                    kw = g.mod.kws(g, p) if hasattr(g.mod, 'kws') else set()
-                    gt = 1 + s.bf['Goblin King'] + s.bf['Goblin Chieftain'] + s.bf['Hobgoblin Bandit Lord'] + (max(0, s.goblins() - 1) if s.on('Coat of Arms') else 0)   # a Goblin's toughness
                     if bpow(p) >= gt: killed += 1                                  # our blocker kills the Goblin it blocks (damage is simultaneous)
-                    if kw & {'first strike', 'double strike'} and bpow(p) >= gt: g.stats['fs_block_saved'] += 1; continue   # first strike: it kills the Goblin first
-                    if pw >= p.t + p.ctr and 'indestructible' not in p.tags and p.name != g.cmd: g.leave(p); g.stats['goblin_blocked_dead'] += 1
+                    if fs_kill(p): g.stats['fs_block_saved'] += 1; continue      # first strike: it kills the Goblin first
+                    if not safe(p): g.leave(p); g.stats['goblin_blocked_dead'] += 1
                 if killed: s.tok = max(0, s.tok - killed); s.tapped_n = max(0, s.tapped_n - killed); s.died(killed); g.stats['goblin_killed_by_block'] += killed
                 s.hit_us(through * pw); g.stats['k_combat_us'] += through * pw
             else:

@@ -171,3 +171,8 @@ def _():   # Treasure is spent once: 4 lands + 2 Treasure (no answer held), Rabb
     g = NG(); k = g.pod.opp[0]; g.pod.hand[0] = []; k.cmd_on = True; k.lands = 4; k.spent = 0; k.treasure = 2; k.lib = []; k.land_drop = lambda: None
     k.hand = ['Goblin Rabblemaster']; k.develop(); a = k.treasure == 2
     k.spent = 0; k.hand = ['Siege-Gang Commander']; k.develop(); return a and k.treasure == 1 and 'Siege-Gang Commander' not in k.hand
+@fx('CORE-fair-not-a-fetch')
+def _():   # Inventors' Fair is a land with a paid ability ({4}, {T}, sacrifice: an artifact to hand) - playing it keeps it; a real fetch still cracks
+    import core, random, sim_arcum as A
+    D, C = core.load('../decks/arcum_v57'); g = core.Game(D, C, A.MOD, random.Random(1), 'gold'); g.bf = []; g.hand = ["Inventors' Fair", 'Evolving Wilds']; g.lib = ['Island'] * 5
+    g.play_land("Inventors' Fair"); a = g.on("Inventors' Fair"); g.play_land('Evolving Wilds'); return a and not g.on('Evolving Wilds') and g.on('Island')

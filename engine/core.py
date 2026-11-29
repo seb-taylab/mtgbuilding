@@ -411,8 +411,8 @@ class Game:
         tapped = s.enters_tapped(c)
         perm = s.enter(c, sick=False, tags=('land',)); perm.tapped = tapped and not s.on('Amulet of Vigor')     # Amulet: a permanent entering tapped untaps
         s.land_etb(perm); s.landfall(perm)
-        if re.search(r'Sacrifice (this land|it|' + re.escape(c) + r'): Search your library for', t) or \
-           re.search(r'\{T\}, Sacrifice [^:]*: Search your library for', t):
+        if re.search(r'(^|\n)(\{T\}, )?(Pay \d+ life, )?Sacrifice (this land|it|' + re.escape(c) + r'): Search your library for [^.]*onto the battlefield', t) or \
+           re.search(r'(^|\n)\{T\}, (Pay \d+ life, )?Sacrifice [^:]*: Search your library for [^.]*onto the battlefield', t):   # a fetch: the ability starts at {T} and finds a land (29 Nov audit: Inventors' Fair's '{4}, {T}, Sacrifice' was cracked for free on play)
             s.fetch_crack(perm)
     def fetch_crack(s, perm):
         t = s.text(perm.name); s.sacrifice(perm)
