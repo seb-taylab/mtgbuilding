@@ -17,7 +17,7 @@ FODDER = ['Thopter', 'Myr', 'Germ', 'Golem', 'Memnite', 'Phyrexian Walker', 'Shi
           'Cybernetic Specialist', 'Corridor Monitor', 'Hangarback Walker', 'Crashing Drawbridge', 'Voltaic Servant', 'Spellskite', 'Myr Convert',
           'Manakin', 'Silver Myr', 'Ornithopter of Paradise', 'Etherium Sculptor', 'Metalworker', 'Dross Scorpion']
 BIG_FODDER = ['Construct', 'Metalwork Colossus', "Liberator, Urza's Battlethopter", 'Panther Robot', 'Thought Monitor']   # only to fetch a payoff
-NEVER = {ARCUM, MARVIN, 'Blightsteel Colossus', 'Myr Battlesphere', 'Crystalline Entity'}
+NEVER = {ARCUM, MARVIN, 'Blightsteel Colossus', 'Myr Battlesphere', 'Crystalline Entity', 'The Peregrine Dynamo'}
 MANA_DORK = {'Myr Convert', 'Manakin', 'Silver Myr', 'Ornithopter of Paradise', 'Metalworker'}
 PAYOFF = {SYNTH, MEM, 'Portal to Phyrexia', "God-Pharaoh's Statue"}
 SAGA_PICK = ['Sol Ring', 'Mox Opal', 'Lotus Petal', 'Memnite', 'Ornithopter', 'Phyrexian Walker', 'Shield Sphere']   # not Everflowing Chalice: put onto the battlefield it has no counters
@@ -297,7 +297,17 @@ class Arcum(Base):
                 g.sacrifice(f); g.stats['arcum_act'] += 1
                 if act[0].name == MARVIN: g.stats['marvin_act'] += 1
                 if pick in g.lib: g.lib.remove(pick); g.rng.shuffle(g.lib); g.enter(pick); g.stats['fetch:' + pick] += 1
+                if act[0].name == MARVIN: s.dynamo_copy(g)
         finally: g.in_engine = False
+    def dynamo_copy(s, g):
+        """The Peregrine Dynamo ({1},{T}, haste): copy Marvin's activation of Arcum's ability (Marvin is legendary and not a commander) - one more
+        sacrifice-and-fetch. Arcum's own activation can't be copied (he is the commander)."""
+        d = next((p for p in g.bf if p.name == 'The Peregrine Dynamo' and not p.tapped), None)
+        if not d or g.cre_locked() or not g.can_pay('{1}'): return
+        pick = s.fetch_pick(g); f = s.fodder(g, pick) if pick else None
+        if not f: return
+        g.pay('{1}'); d.tapped = True; g.sacrifice(f); g.stats['dynamo_copy'] += 1
+        if pick in g.lib: g.lib.remove(pick); g.rng.shuffle(g.lib); g.enter(pick); g.stats['fetch:' + pick] += 1
     # ---------------------------------------------------------------- permanents
     def thopter(s, g, n=1):
         for _ in range(n * g.tokx()): g.enter('Thopter', token=True, p=1, t=1, tags=('creature', 'artifact', 'flying', 'thopter'))

@@ -192,6 +192,14 @@ class Base:
         else: g.stats['tutor_miss'] += 1; g.stats['miss:' + c] += 1
         return True
     def generic_etb(s, g, p):
+        if not getattr(s, 'OWN_MOX', False) and p.name == 'Chrome Mox':     # imprint: exile our least useful nonartifact nonland card - no card, no mana (29 Nov: it tapped for free in Arcum / Winota / landfall)
+            x = next((h for h in sorted(g.hand, key=lambda h: card(h)['mv'], reverse=True) if not g.is_land(h) and 'Artifact' not in card(h)['type'] and h not in s.KEY and h != g.cmd), None)
+            if x: g.hand.remove(x); p.tags.add('imprinted'); g.stats['chrome_imprint'] += 1
+            else: g.stats['chrome_blank'] += 1          # nothing to imprint: it stays, an artifact that makes no mana
+        if not getattr(s, 'OWN_MOX', False) and p.name == 'Mox Diamond':    # discard a land card instead, or it goes to the graveyard
+            x = next((h for h in g.hand if g.is_land(h)), None)
+            if x and g.n_lands() + sum(1 for h in g.hand if g.is_land(h)) >= 3: g.hand.remove(x); g.gy.append(x); g.stats['diamond_discard'] += 1
+            else: g.leave(p); return
         if p.name == 'Aether Vial': g.vial_T = g.T
         if 'Creature' in card(p.name)['type'] or 'Artifact' in card(p.name)['type']:
             if re.search(r'When [^.]* enters[^.]*search your library', g.text(p.name)): s.do_tutor(g, p.name)

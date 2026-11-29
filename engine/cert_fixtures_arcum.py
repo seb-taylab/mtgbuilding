@@ -448,3 +448,33 @@ def _():   # naming Construct: their tokens vanish, creature cards and Krenko to
 def _():   # cast only once an opponent has gone wide (7+ creatures)
     g = AP(T=7); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 4; a = MO().priority(g, 'Raise the Palisade') is None
     k.tok = 8; return a and MO().priority(g, 'Raise the Palisade') == 75
+# ================================================================== third twenty (29 Nov): EDHREC / Spellbook candidates
+@fx('AR-fierce')
+def _():   # Fierce Guardianship: free while Arcum is ours (counter target noncreature spell); with Arcum gone, its 3 mana
+    g = heldA('Fierce Guardianship', pool=0); a = g.pod.respond('destroy', 'B', 'wipe') == 'all'
+    g2 = heldA('Fierce Guardianship', pool=0); g2.leave(on(g2, 'Arcum Dagsson')); return a and g2.pod.respond('destroy', 'B', 'wipe') is False
+@fx('AR-dynamo-marvin')
+def _():   # The Peregrine Dynamo ({1},{T}, haste): copies Marvin's activation of Arcum's ability - a second sacrifice and fetch
+    g = AG(lib=['Simulacrum Synthesizer', 'Thran Dynamo', 'Island']); arcum(g).tapped = True; perm(g, 'Marvin, Murderous Mimic'); perm(g, 'The Peregrine Dynamo', sick=True)
+    perm(g, 'Memnite'); perm(g, 'Ornithopter'); isl(g, 1); MO().engine(g)
+    return g.stats['dynamo_copy'] == 1 and on(g, 'Simulacrum Synthesizer') and on(g, 'Thran Dynamo') and not on(g, 'Memnite') and not on(g, 'Ornithopter')
+@fx('AR-dynamo-combo')
+def _():   # Spellbook: Tezzeret the Seeker + The Peregrine Dynamo + Sol Ring = infinite mana; with Urza (his {5} plays the library) it kills - from turn 6 only
+    import combo2
+    g = AG(T=7, lib=['Island'] * 5); g.seat = 4
+    for n in ('Tezzeret the Seeker', 'The Peregrine Dynamo', 'Sol Ring', 'Urza, Lord High Artificer'): perm(g, n)
+    ok = combo2.go(g) and g.dead()
+    g2 = AG(T=4, lib=['Island'] * 5)
+    for n in ('Tezzeret the Seeker', 'The Peregrine Dynamo', 'Sol Ring', 'Urza, Lord High Artificer'): perm(g2, n)
+    g3 = AG(T=7, lib=['Island'] * 5)
+    for n in ('Tezzeret the Seeker', 'The Peregrine Dynamo', 'Sol Ring'): perm(g3, n)                 # no mana sink: not a kill
+    return ok and not combo2.go(g2) and not g2.dead() and not combo2.go(g3) and not g3.dead()
+@fx('AR-fabricate')
+def _():   # Fabricate, first mode: an artifact card to hand (the Synthesizer first); the counters mode is never chosen
+    g = AG(lib=['Island', 'Memnite', 'Simulacrum Synthesizer']); MO().resolve(g, 'Fabricate'); return 'Simulacrum Synthesizer' in g.hand and 'Fabricate' in g.gy
+@fx('AR-chrome-diamond')
+def _():   # Chrome Mox imprints a nonartifact nonland card (no card: it stays, no mana); Mox Diamond discards a land (none: to the graveyard)
+    g = AG(hand=['Counterspell']); m = g.enter('Chrome Mox'); m.sick = False; a = 'Counterspell' not in g.hand and g.avail() >= 1
+    g2 = AG(hand=['Memnite']); m2 = g2.enter('Chrome Mox'); m2.sick = False; b = on(g2, 'Chrome Mox') is not None and g2.avail() == 0
+    g3 = AG(hand=['Island', 'Island']); isl(g3, 1); g3.enter('Mox Diamond'); c = on(g3, 'Mox Diamond') and len(g3.hand) == 1
+    g4 = AG(hand=['Memnite']); g4.enter('Mox Diamond'); return a and b and c and not on(g4, 'Mox Diamond')

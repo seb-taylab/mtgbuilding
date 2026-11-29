@@ -56,6 +56,7 @@ def is_eq(c): return 'Equipment' in card(c)['type']
 def is_art(c): return 'Artifact' in card(c)['type']
 
 class Wakanda(Base):
+    OWN_MOX = True                 # Chrome Mox / Mox Diamond handled in on_enter here
     PERM_POWER = True              # power(g, p) is per permanent here
     POD_READY = True
     HOLD = {"Akroma's Will", "Orim's Chant", 'Walking Ballista'}   # Ballista: the combo's kill outlet, cast with the infinite mana

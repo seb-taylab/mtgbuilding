@@ -274,6 +274,7 @@ class Game:
                 if not (s.no_art and 'artifact' in p.tags): out.append([p, set(s.ci) if 'any' in p.tags else {'C'}, 1])
             else:
                 if s.no_art and not p.token and 'Artifact' in card(p.name)['type']: continue      # our own Stony Silence shuts our rocks off
+                if p.name == 'Chrome Mox' and 'imprinted' not in p.tags and not getattr(s.mod, 'OWN_MOX', False): continue   # imprint nothing, no mana
                 if p.name == 'Mox Opal' and sum(1 for q in s.bf if 'Artifact' in (card(q.name)['type'] if not q.token else '') or 'artifact' in q.tags) < 3: continue
                 if p.name == 'Mox Amber':
                     cols = set().union(*[set(card(q.name)['ci']) for q in s.bf if not q.token and 'Legendary' in card(q.name)['type'] and ('Creature' in card(q.name)['type'] or 'Planeswalker' in card(q.name)['type'])] or [set()])

@@ -3276,5 +3276,110 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Fierce Guardianship": {
+  "oracle_hash": "fbdfe4b2a0e1b315",
+  "clauses": [
+   {
+    "text": "If you control a commander, you may cast this spell without paying its mana cost.",
+    "status": "HANDLED",
+    "where": "pod.respond / counter_threat: free while Arcum is ours, else its 3 mana",
+    "fixtures": [
+     "AR-fierce",
+     "LF-ctr-threat-fierce"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Counter target noncreature spell.",
+    "status": "HANDLED",
+    "where": "pod.respond: counters a removal spell aimed at our board; pod.counter_threat: or an opponent's commander / key spell as it is cast - noncreature spells",
+    "fixtures": [
+     "AR-fierce"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "protection",
+    "interaction"
+   ],
+   "pilot": "held in hand: pod.respond casts it when the pod aims removal or a wipe at our board and its mana (or free cost) is there; pod.counter_threat on their key spells",
+   "fixtures": [
+    "AR-fierce"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "The Peregrine Dynamo": {
+  "oracle_hash": "69efb438adb841bf",
+  "clauses": [
+   {
+    "text": "Haste",
+    "status": "HANDLED",
+    "where": "sim_arcum.kws / hasty: haste (it copies the turn it lands)",
+    "fixtures": [
+     "AR-dynamo-marvin"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}: Copy target activated or triggered ability you control from another legendary source that's not a commander. You may choose new targets for the copy.",
+    "status": "HANDLED",
+    "where": "sim_arcum.dynamo_copy: {1},{T} - copies Marvin's activation of Arcum's ability (one more fetch); combo2: Tezzeret the Seeker's +1 untap copied - infinite mana (Spellbook), a kill with Urza out",
+    "fixtures": [
+     "AR-dynamo-marvin",
+     "AR-dynamo-combo"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "engine",
+    "combo"
+   ],
+   "pilot": "base.priority / combo2.advances; never sacrificed",
+   "fixtures": [
+    "AR-dynamo-marvin",
+    "AR-dynamo-combo"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power",
+   "fixtures": [
+    "AR-dynamo-marvin",
+    "AR-dork-sick"
+   ]
+  }
+ },
+ "Fabricate": {
+  "oracle_hash": "3540f2d4bce4e802",
+  "clauses": [
+   {
+    "text": "Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
+    "status": "HANDLED",
+    "where": "base.do_tutor / tutor_pick: an artifact card to hand - a missing Spellbook piece first, then the deck KEY list (Synthesizer); the counters mode is never chosen (not in this printing)",
+    "fixtures": [
+     "AR-fabricate"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "tutor"
+   ],
+   "pilot": "base.priority (draw/tutor spell)",
+   "fixtures": [
+    "AR-fabricate"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

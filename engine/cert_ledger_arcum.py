@@ -179,6 +179,13 @@ C('Swiftfoot Boots', [H("sim_arcum.kws / on_carrier, pod.shielded: equipped Arcu
 C('Raise the Palisade', [H("sim_arcum.palisade: names Construct - every other creature to its owner's hand: the pod's tokens vanish, their creature cards and commanders to hand; our Constructs stay, our other creatures to hand (Arcum to the command zone)", ['AR-palisade'])],
   ['board reset', 'Krenko answer'], 'sim_arcum.priority 75 once an opponent has 7+ creatures', ['AR-palisade-when'])
 
+# ================================================================== third twenty (29 Nov): EDHREC / Spellbook candidates
+C('Fierce Guardianship', [H('pod.respond / counter_threat: free while Arcum is ours, else its 3 mana', ['AR-fierce', 'LF-ctr-threat-fierce']), H(CNT + ' - noncreature spells', ['AR-fierce'])], HELD, HP, ['AR-fierce'])
+C('The Peregrine Dynamo', [H('sim_arcum.kws / hasty: haste (it copies the turn it lands)', ['AR-dynamo-marvin']),
+   H("sim_arcum.dynamo_copy: {1},{T} - copies Marvin's activation of Arcum's ability (one more fetch); combo2: Tezzeret the Seeker's +1 untap copied - infinite mana (Spellbook), a kill with Urza out", ['AR-dynamo-marvin', 'AR-dynamo-combo'])],
+  ENG + ['combo'], 'base.priority / combo2.advances; never sacrificed', ['AR-dynamo-marvin', 'AR-dynamo-combo'], inherent=BODYS(['AR-dynamo-marvin']))
+C('Fabricate', [H('base.do_tutor / tutor_pick: an artifact card to hand - a missing Spellbook piece first, then the deck KEY list (Synthesizer); the counters mode is never chosen (not in this printing)', ['AR-fabricate'])], ['tutor'], 'base.priority (draw/tutor spell)', ['AR-fabricate'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))
