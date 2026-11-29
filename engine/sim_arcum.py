@@ -556,7 +556,7 @@ class Arcum(Base):
             tg = max((p for p in g.bf if 'construct' in p.tags or s.nm(p) in ('Blightsteel Colossus',)), key=lambda p: s.pw(g, p), default=None)
             if tg: tg.ctr += 3 * g.ctrx()
         anim = []
-        mls = [p for p in g.bf if p.name in MANLAND and not p.tapped and 'animated' not in p.tags]
+        mls = [p for p in g.bf if p.name in MANLAND and not p.tapped and 'animated' not in p.tags and (p.born < g.T or s.hasty(g, p))]   # a manland played this turn is summoning sick once animated (29 Nov audit)
         for p in mls: p.tapped = True                                      # {1} each from our other mana, not from the manlands themselves
         for p in sorted(mls, key=lambda p: p.name != 'Inkmoth Nexus'):
             if g.can_pay('{1}'):

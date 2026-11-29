@@ -333,6 +333,7 @@ class Game:
         pw = p if p is not None else _int(u['p']) if u else 0
         tg = t if t is not None else _int(u['t']) if u else 0
         perm = Perm(c, sick=sick, token=token, p=pw, t=tg, tags=tags); perm.born = s.T
+        if u and 'Land' in u['type'] and 'Creature' in u['type']: perm.sick = not s.mod_haste(perm)   # a land creature (Dryad Arbor) is summoning sick - lands are entered 'not sick' (29 Nov audit: Arbor attacked the turn it was played)
         if u and 'Haste' in (u.get('kw') or []): perm.sick = False
         s.bf.append(perm)
         if not token:

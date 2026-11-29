@@ -444,3 +444,7 @@ def _():   # our 9 ground attackers split 3/3/3 over three opponents: Krenko (20
     k.tapped_n = 21; hit2, _ = MO().swing(g, atk, lambda p: 2); b = len(hit2) == 9                    # their attackers are tapped: no blocks
     g3 = LPG(T=7); [o.__setattr__('tok', 5) for o in g3.pod.opp]; atk3 = [g3.make((2, 2, ('Insect',))) or g3.bf[-1] for _ in range(4)]
     hit3, _ = MO().swing(g3, atk3, lambda p: 2); return a and b and len(hit3) == 0
+@fx('LF-arbor-sick')
+def _():   # Dryad Arbor is a land creature: played this turn it is summoning sick - no attack, no mana; next turn both
+    g = LG(T=3); drop(g, 'Dryad Arbor'); p = on(g, 'Dryad Arbor'); a = p is not None and p.sick and 'Dryad Arbor' not in [q.name for q, _, _ in g.sources()]
+    return a

@@ -15,7 +15,11 @@ def setter(p, v):
     g = G['g']
     if v and g is not None and g.T == p.born and p.born >= 1 and not p.token and g.is_cre_perm(p) and p in g.bf and not getattr(g, '_opp_phase', False):
         hasty = False
-        try: hasty = bool(g.mod_haste(p)) if hasattr(g, 'mod_haste') else False
+        try:
+            hasty = bool(g.mod_haste(p)) if hasattr(g, 'mod_haste') else False
+            if hasattr(g.mod, 'hasty'): hasty = hasty or bool(g.mod.hasty(g, p))
+            if hasattr(g.mod, 'kws'): hasty = hasty or 'haste' in g.mod.kws(g, p)
+            hasty = hasty or 'Haste' in (core.card(p.name).get('kw') or [])
         except Exception: pass
         if not hasty and 'haste' not in p.tags:
             st = traceback.extract_stack(limit=6)[:-1][::-1]

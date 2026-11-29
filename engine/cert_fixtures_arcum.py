@@ -20,7 +20,7 @@ def AG(T=4, lib=None, hand=None, seed=1):
     return g
 def MO(): import sim_arcum; return sim_arcum.MOD
 def land(g, n, tapped=False):
-    p = g.enter(n, sick=False, tags=('land',)); p.tapped = tapped; return p
+    p = g.enter(n, sick=False, tags=('land',)); p.tapped = tapped; p.born = g.T - 1; return p      # a land already on the battlefield (from an earlier turn)
 def perm(g, n, sick=False): p = g.enter(n); p.sick = sick; return p
 def on(g, n): return next((p for p in g.bf if p.name == n), None)
 def drop(g, c):
@@ -483,3 +483,7 @@ def _():   # Buried Ruin: taps for {C}; {2},{T}, sacrifice: an artifact card fro
     g = AG(lib=['Island'] * 3); land(g, 'Buried Ruin'); g.gy = ['Memnite', 'Simulacrum Synthesizer']; a = ('C' in g.land_colours('Buried Ruin'))
     MO().sinks(g); b = g.on('Buried Ruin') and 'Simulacrum Synthesizer' in g.gy          # no other mana: nothing happens
     isl(g, 2); MO().sinks(g); return a and b and not g.on('Buried Ruin') and 'Simulacrum Synthesizer' in g.hand and 'Memnite' in g.gy
+@fx('AR-manland-sick')
+def _():   # a manland played this turn is not animated to attack (summoning sick): no poison; one from an earlier turn attacks: 1 poison
+    g = AG(T=5); m = land(g, 'Inkmoth Nexus'); m.born = 5; isl(g, 2); g.life = [40, 40, 40]; MO().combat(g); a = sum(g.poison) == 0
+    g2 = AG(T=5); m2 = land(g2, 'Inkmoth Nexus'); isl(g2, 2); g2.life = [40, 40, 40]; MO().combat(g2); return a and sum(g2.poison) == 1
