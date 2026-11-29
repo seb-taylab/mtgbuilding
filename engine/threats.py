@@ -554,11 +554,11 @@ class Shera(Opp):
         st = s.line_status()
         held = [x for x in st if all(n in s.hand or s.on(n) for n in x[1])]    # a line she can finish from hand
         return (held or st)[0][1]
-    def live(s):
+    def combo_live(s):
         for p, r in LINES:
             if all(s.on(n) for n in p) and (r == 'win' or s.cmd_on): return True
         return False
-    def live_lock(s): return s.live()
+    def live_lock(s): return s.combo_live()
     def spell(s, c):
         if c in TUT_HAND or c in TUT_TOP or c in TUT_FIELD: s.tutor(c)
     def fits(s, n, kind):
@@ -588,7 +588,7 @@ class Shera(Opp):
         if s.cmd_on and not s.cmd_sick and m >= 5 and not g.on('Linvala, Keeper of Silence'):
             pick = next((n for n in s.missing() if n in s.lib and 'Legendary' in card(n)['type'] and card(n)['mv'] < s.power()), None)
             if pick: s.spent += 5; s.lib.remove(pick); g.stats['shera_fetch'] += 1; s.resolve(pick)
-        if s.live():
+        if s.combo_live():
             g.stats['shera_lock_live'] += 1
             if g.T >= 6 and not g.dead():
                 g.stats['shera_lock_win'] += 1; g.mylife = 0                    # her combo wins: counted as the table's loss

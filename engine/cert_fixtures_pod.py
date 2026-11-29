@@ -108,9 +108,9 @@ def SH(T=6, arcum=False):
     return g, s
 @fx('SH-lines')
 def _():   # her Spellbook lines: Derevi + Emiel + Bloom Tender (infinite mana) is live only with She-Ra out; Aminatou + Nicol Bolas + Oath of Teferi wins alone
-    g, s = SH(); [s.bf.update({n: 1}) for n in ('Derevi, Empyrial Tactician', 'Emiel the Blessed', 'Bloom Tender')]; a = not s.live(); s.cmd_on = True; b = s.live()
-    g2, s2 = SH(); [s2.bf.update({n: 1}) for n in ('Aminatou, the Fateshifter', 'Nicol Bolas, Dragon-God')]; c = not s2.live(); s2.bf['Oath of Teferi'] = 1
-    return a and b and c and s2.live()
+    g, s = SH(); [s.bf.update({n: 1}) for n in ('Derevi, Empyrial Tactician', 'Emiel the Blessed', 'Bloom Tender')]; a = not s.combo_live(); s.cmd_on = True; b = s.combo_live()
+    g2, s2 = SH(); [s2.bf.update({n: 1}) for n in ('Aminatou, the Fateshifter', 'Nicol Bolas, Dragon-God')]; c = not s2.combo_live(); s2.bf['Oath of Teferi'] = 1
+    return a and b and c and s2.combo_live()
 @fx('SH-wins-from-6')
 def _():   # a live line on her turn wins (our life 0) from turn 6 - not before (house rule)
     g, s = SH(T=5); s.cmd_on = True; [s.bf.update({n: 1}) for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House')]; s.engines(); a = g.mylife > 0
@@ -129,7 +129,7 @@ def _():   # our Counterspell counters Emiel (a creature key piece) as she casts
     import cert_fixtures_landfall as L
     g, s = SH(); g.hand = ['Counterspell']; g.pool_left = 2; [L.land(g, 'Island') for _ in range(2)]; g.cmd_zone = False; g.enter(g.cmd, sick=False)
     s.cmd_on = True; s.bf['Derevi, Empyrial Tactician'] = 1; s.bf['Bloom Tender'] = 1; s.hand = ['Emiel the Blessed']; s.lands = 9; s.develop()
-    return not s.on('Emiel the Blessed') and 'Counterspell' in g.gy and not s.live()
+    return not s.on('Emiel the Blessed') and 'Counterspell' in g.gy and not s.combo_live()
 @fx('SH-drana-locks-arcum')
 def _():   # Drana and Linvala out: our creatures' activated abilities can't be activated - Arcum fetches nothing, Silver Myr makes no mana
     import cert_fixtures_arcum as A
