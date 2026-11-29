@@ -3250,5 +3250,31 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Raise the Palisade": {
+  "oracle_hash": "922f09439324b60c",
+  "clauses": [
+   {
+    "text": "Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands.",
+    "status": "HANDLED",
+    "where": "sim_arcum.palisade: names Construct - every other creature to its owner's hand: the pod's tokens vanish, their creature cards and commanders to hand; our Constructs stay, our other creatures to hand (Arcum to the command zone)",
+    "fixtures": [
+     "AR-palisade"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "board reset",
+    "Krenko answer"
+   ],
+   "pilot": "sim_arcum.priority 75 once an opponent has 7+ creatures",
+   "fixtures": [
+    "AR-palisade-when"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

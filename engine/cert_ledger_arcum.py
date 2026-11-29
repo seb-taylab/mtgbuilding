@@ -175,6 +175,10 @@ C('Whirler Rogue', [H('sim_arcum.etb: two 1/1 flying Thopter artifact tokens', [
 C('Swiftfoot Boots', [H("sim_arcum.kws / on_carrier, pod.shielded: equipped Arcum has hexproof and haste - the pod's spot removal fails, he activates at once", ['AR-boots', 'AR-boots-unequipped']),
    H('sim_arcum.equip_boots: equip {1} onto Arcum in our main phase when he is out', ['AR-boots'])], ['protection', 'haste'], 'base.priority; equip_boots each main phase', ['AR-boots'])
 
+# ================================================================== second ten, round 3 (29 Nov): Raise the Palisade (owned)
+C('Raise the Palisade', [H("sim_arcum.palisade: names Construct - every other creature to its owner's hand: the pod's tokens vanish, their creature cards and commanders to hand; our Constructs stay, our other creatures to hand (Arcum to the command zone)", ['AR-palisade'])],
+  ['board reset', 'Krenko answer'], 'sim_arcum.priority 75 once an opponent has 7+ creatures', ['AR-palisade-when'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

@@ -133,6 +133,8 @@ class Arcum(Base):
         if c == 'Hangarback Walker': return 20 if g.avail() - g.reserve() >= 4 else None
         if c == 'Everflowing Chalice': return 70 if g.avail() >= 2 else None
         if c == 'Mind Over Matter': return 46
+        if c == 'Raise the Palisade':                                     # a mass bounce naming Construct: only when an opponent has gone wide (Krenko)
+            return 75 if g.pod and g.pod.v2 and g.pod.opp and max(o.creatures() for o in g.pod.opp if not o.dead) >= 7 else None
         if c == 'Blightsteel Colossus': return 99
         if c in (MEM, "God-Pharaoh's Statue", 'Portal to Phyrexia') and g.T < 4: return None
         if c in (SYNTH, MARVIN): return 88
@@ -152,11 +154,27 @@ class Arcum(Base):
             if pl:
                 sac, tgt, _ = pl; g.sacrifice(sac); g.lib.remove(tgt); g.rng.shuffle(g.lib); g.enter(tgt); g.stats['transmute:' + tgt] += 1
             g.gy.append(c); s.engine(g); return
+        if c == 'Raise the Palisade':
+            s.palisade(g, 'Construct'); g.gy.append(c); s.engine(g); return
         if c == 'Crystalline Entity': g.cast_entity = True
         if c == 'Twiddle': g.gy.append(c); return
         super().resolve(g, c)
         g.cast_entity = False
         s.engine(g)
+    def palisade(s, g, ty):
+        """Raise the Palisade naming ty: every creature not of that type returns to its owner's hand - tokens cease to exist.
+        Theirs: tokens gone, creature cards and the commander to hand (recast later). Ours: the same for non-Constructs."""
+        from threats import is_cre
+        if g.pod and g.pod.v2 and g.pod.opp:
+            for o in g.pod.opp:
+                if o.dead: continue
+                g.stats['palisade_tokens'] += o.tok; o.tok = 0; o.fly_tok = 0; o.sick_tok = 0; o.tapped_n = 0
+                for c in [c for c in list(o.bf) if o.bf[c] > 0 and is_cre(c) and ty not in card(c)['type']]:
+                    o.hand += [c] * o.bf[c]; g.stats['palisade_bounced'] += o.bf[c]; o.bf[c] = 0
+                if o.cmd_on and ty not in card(o.CMD)['type']: o.cmd_on = False; g.stats['palisade_cmd'] += 1
+        for p in [p for p in g.bf if g.is_cre_perm(p) and not s.isl(g, p)]:
+            if 'construct' in p.tags or (not p.token and ty in card(s.nm(p))['type']) or (not p.token and 'Changeling' in g.text(p.name)): continue
+            g.leave(p, to='hand'); g.stats['palisade_ours'] += 1
     def whir_target(s, g):
         for t in s.fetch_order(g):
             if t in g.lib and g.can_pay('{U}{U}{U}', max(0, mv(t) - len(s.improvisers(g)))): return t

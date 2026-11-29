@@ -435,3 +435,16 @@ def _():   # Swiftfoot Boots: equip {1} onto Arcum (our main phase); then hexpro
 def _():   # no mana for the equip: Boots on the battlefield but not on Arcum - no protection
     g = AP(); a = arcum(g); perm(g, 'Swiftfoot Boots'); MO().equip_boots(g)
     r = g.pod.kill_creature(1, 'Swords to Plowshares', {'how': 'exile'}, 'W'); return r and on(g, 'Arcum Dagsson') is None
+# ================================================================== round 3 of the second ten (29 Nov): Raise the Palisade (owned) - a Krenko answer
+@fx('AR-palisade')
+def _():   # naming Construct: their tokens vanish, creature cards and Krenko to hand; our Constructs stay, our other creatures go to hand (tokens vanish)
+    g = AP(T=7); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 12; k.bf['Goblin King'] = 1
+    arcum(g); perm(g, 'Thought Monitor'); MO().construct(g); MO().thopter(g); perm(g, 'Silver Myr')
+    MO().resolve(g, 'Raise the Palisade')
+    ours = {p.name for p in g.bf}
+    return (k.tok == 0 and not k.cmd_on and k.bf['Goblin King'] == 0 and 'Goblin King' in k.hand and 'Thought Monitor' in ours and 'Construct' in ours
+            and 'Thopter' not in ours and 'Silver Myr' in g.hand and g.cmd_zone and 'Raise the Palisade' in g.gy)
+@fx('AR-palisade-when')
+def _():   # cast only once an opponent has gone wide (7+ creatures)
+    g = AP(T=7); k = g.pod.opp[0]; k.cmd_on = True; k.tok = 4; a = MO().priority(g, 'Raise the Palisade') is None
+    k.tok = 8; return a and MO().priority(g, 'Raise the Palisade') == 75
