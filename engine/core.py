@@ -13,6 +13,21 @@ Scope (stated, not hidden):
 - Results are for comparing versions of the same deck, not exact win turns. Calibration status: assumed (0 logged games).
 """
 import json, os, random, re, collections, sys
+import functools
+# 29 Nov speed-up: re.search / re.match on the same (pattern, text, flags) give the same Match - card texts never change, so the result is
+# cached. Strings that are not card text are cached too (bounded). Match objects are read-only. Results are identical (tools/bench.py).
+_re_search, _re_match = re.search, re.match
+@functools.lru_cache(maxsize=1 << 18)
+def _cs(p, t, f): return _re_search(p, t, f)
+@functools.lru_cache(maxsize=1 << 16)
+def _cm(p, t, f): return _re_match(p, t, f)
+def _search(p, t, flags=0):
+    try: return _cs(p, t, flags)
+    except TypeError: return _re_search(p, t, flags)
+def _match(p, t, flags=0):
+    try: return _cm(p, t, flags)
+    except TypeError: return _re_match(p, t, flags)
+if os.environ.get('RECACHE', '1') == '1': re.search, re.match = _search, _match
 HERE = os.path.dirname(os.path.abspath(__file__))
 IVAL = float(os.environ.get('IVAL', '0.4'))   # turns the fastest opponent is slowed per answer we spend on them (0 = old model)
 ICAP = 1.2; IQ = 0.5                           # ICAP: max delay from instant answers per game; IQ: chance per opp round a threat worth answering appears
@@ -90,8 +105,11 @@ NUM = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 's
 WUBRG = 'WUBRG'
 
 _PROD = {}   # producer() memo: card name -> (colours, amount) or None
+_CARD = {}; _LC = {}
 def card(n):
-    return U[IDX[n.lower()]]
+    try: return _CARD[n]                                                 # memo by exact name (29 Nov: card() was the top hot spot)
+    except KeyError:
+        v = _CARD[n] = U[IDX[n.lower()]]; return v
 
 PACT = re.compile(r"at the beginning of your next upkeep, pay (\{[^.]*?\})\. if you don't, you lose the game", re.I)
 HOPE = re.compile(r"target player who was dealt combat damage by [^.]* this turn can't cast noncreature spells", re.I)
@@ -189,36 +207,54 @@ class Game:
     def is_land(s, c): return 'Land' in card(c)['type'] and not card(c)['type'].startswith('Land Creature') or c == 'Dryad Arbor'
     def is_cre(s, c): return 'Creature' in card(c)['type']
     def text(s, c): return (card(c)['text'] or '')
-    def on(s, n): return any(p.name == n for p in s.bf)
+    def on(s, n):
+        for p in s.bf:
+            if p.name == n: return True
+        return False
     def count(s, pred): return sum(1 for p in s.bf if pred(p))
 
+    def has_yav(s):
+        """Is Yavimaya, Cradle of Growth in this deck at all (speed-up: skip the battlefield scan when it cannot be there)."""
+        y = getattr(s, '_yav', None)
+        if y is None: y = s._yav = 'Yavimaya, Cradle of Growth' in (set(s.lib) | set(s.hand) | set(s.gy) | {p.name for p in s.bf})
+        return y
     def land_colours(s, c):
         cols = s._land_colours(c)
-        if c != 'Yavimaya, Cradle of Growth' and any(q.name == 'Yavimaya, Cradle of Growth' and not q.token for q in s.bf): cols = cols | {'G'}   # a Forest also taps for {G}
+        if s.has_yav() and c != 'Yavimaya, Cradle of Growth' and any(q.name == 'Yavimaya, Cradle of Growth' and not q.token for q in s.bf): cols = cols | {'G'}   # a Forest also taps for {G}
         return cols
     def _land_colours(s, c):
-        u = card(c); prod = set(u.get('prod') or [])
-        if c == 'Cavern of Souls':                       # any colour only for a creature spell of the chosen type (the deck's main type, e.g. Human), else {C}
+        k = _LC.get(c)
+        if k is None:                                    # the card-text classification is static: computed once per card (29 Nov speed-up; same rules as before)
+            u = card(c); prod = set(u.get('prod') or []); t = u['text'] or ''
+            fm = re.search(r'\{T\}: Add \{C\}\.\n\{(\w)/(\w)\}, \{T\}: Add \{\1\}\{\1\}', t)
+            if c == 'Cavern of Souls': k = ('cavern', None)
+            elif c == 'Gemstone Caverns': k = ('gemstone', None)
+            elif fm: k = ('filter', {fm.group(1), fm.group(2)})        # filter lands (Flooded Grove)
+            elif re.search(r'(^|\n)\{T\}: Add \{C\}\.\n\{1\}, \{T\}: Add one mana of any color', t): k = ('fixed', {'C'})   # The Mycosynth Gardens: net {C}
+            elif re.search(r"any color in your commander's color identity", t): k = ('tower', None)
+            elif re.search(r'any color that a land an opponent controls could produce', t): k = ('orchard', None)
+            elif 'any' in prod or not prod and re.search(r'search your library for a', t, re.I): k = ('anyci', None)
+            else: k = ('fixed', {x for x in prod if x in WUBRG or x == 'C'} or {'C'})
+            _LC[c] = k
+        kind, d = k
+        if kind == 'fixed': return set(d)
+        if kind == 'cavern':                             # any colour only for a creature spell of the chosen type (the deck's main type, e.g. Human), else {C}
             pf = getattr(s, 'paying_for', None); ty = getattr(s.mod, 'CAVERN_TYPE', None)
             return (set(s.ci) | {'C'}) if pf and ty and 'Creature' in card(pf)['type'] and ty in card(pf)['type'] else {'C'}
-        if c == 'Gemstone Caverns': return (set(s.ci) | {'C'}) if getattr(s, 'luck', False) else {'C'}   # any colour only with its luck counter
-        fm = re.search(r'\{T\}: Add \{C\}\.\n\{(\w)/(\w)\}, \{T\}: Add \{\1\}\{\1\}', s.text(c))   # filter lands (Flooded Grove; 28 Nov: was coloured alone)
-        if fm:                                           # {C} alone; with another untapped source of either colour the pair makes two coloured mana
-            cols = {fm.group(1), fm.group(2)}
-            other = any(not q.tapped and 'land' in q.tags and q.name != c and (s.land_colours_plain(q.name) & cols) for q in s.bf)
-            return ({'C'} | cols) if other else {'C'}
-        if re.search(r'(^|\n)\{T\}: Add \{C\}\.\n\{1\}, \{T\}: Add one mana of any color', s.text(c)): return {'C'}   # The Mycosynth Gardens: its coloured mana costs {1} more - net, only {C} (29 Nov: was any colour free)
-        if re.search(r"any color in your commander's color identity", s.text(c)): return set(s.ci) or {'C'}     # Command Tower
-        if re.search(r'any color that a land an opponent controls could produce', s.text(c)): return set(s.ci) & OPP_COLOURS or {'C'}   # Exotic Orchard
-        if 'any' in prod or not prod and re.search(r'search your library for a', s.text(c), re.I): return set(s.ci) | {'C'}
-        return {x for x in prod if x in WUBRG or x == 'C'} or {'C'}
+        if kind == 'gemstone': return (set(s.ci) | {'C'}) if getattr(s, 'luck', False) else {'C'}   # any colour only with its luck counter
+        if kind == 'filter':                             # {C} alone; with another untapped source of either colour the pair makes two coloured mana
+            other = any(not q.tapped and 'land' in q.tags and q.name != c and (s.land_colours_plain(q.name) & d) for q in s.bf)
+            return ({'C'} | d) if other else {'C'}
+        if kind == 'tower': return set(s.ci) or {'C'}
+        if kind == 'orchard': return set(s.ci) & OPP_COLOURS or {'C'}
+        return set(s.ci) | {'C'}
     def mod_haste(s, p):
         """Haste for a land creature (a module may grant it; none does yet)."""
         return bool(getattr(s.mod, 'land_haste', lambda g, q: False)(s, p))
     def ltype(s, p):
         """A permanent's type line on the battlefield: with Yavimaya, Cradle of Growth out, every land is also a Forest."""
         t = card(p.name)['type'] if not p.token else ''
-        if 'land' in p.tags and any(q.name == 'Yavimaya, Cradle of Growth' and not q.token for q in s.bf): t += ' Forest'
+        if 'land' in p.tags and s.has_yav() and any(q.name == 'Yavimaya, Cradle of Growth' and not q.token for q in s.bf): t += ' Forest'
         return t
     def land_colours_plain(s, c):
         """A land's colours without the filter-land rule (to avoid two filter lands vouching for each other)."""
