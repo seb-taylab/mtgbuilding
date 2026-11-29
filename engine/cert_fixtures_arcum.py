@@ -494,3 +494,17 @@ def _():   # Tezzeret the Seeker -5: artifacts become 5/5 - one that entered thi
     for p in olds: p.born = 6; p.sick = False
     new = perm(g, 'Basalt Monolith', sick=True); MO().combat(g)
     return g.stats['tzs_five'] == 1 and not new.tapped and all(p.tapped for p in olds)
+@fx('AR-zero-toughness-dies')
+def _():   # state-based action: Hangarback Walker / Walking Ballista put onto the battlefield with X = 0 die at once (no Thopters); cast with X they live
+    g = AG(T=6); g.enter('Hangarback Walker'); a = not g.on('Hangarback Walker') and g.stats['sba_zero_toughness'] == 1
+    g.enter('Walking Ballista', ctr=2); return a and g.on('Walking Ballista')
+@fx('AR-ballista')
+def _():   # Walking Ballista: {X}{X} - cast for the largest X spare mana allows (enters with X counters); a 0-counter Ballista dies;
+           # held in hand while a Spellbook mana line is close (combo2's mana sink: infinite mana + Ballista = a kill)
+    g = AG(T=6); isl(g, 6); g.hand = ['Walking Ballista']; base, extra = MO().cost(g, 'Walking Ballista'); a = extra == 6 and g.ball_X == 3
+    p = g.enter('Walking Ballista'); b = g.on('Walking Ballista') and p.ctr == 3
+    import combo2; o = combo2.near; combo2.near = lambda g_: True; h = MO().priority(g, 'Walking Ballista') is None; combo2.near = o
+    g2 = AG(T=8); g2.life = [3, 40, 40]; isl(g2, 4); q = g2.enter('Walking Ballista', ctr=1); MO().sinks(g2)        # {4}: +1 counter (2), then 2 damage... not enough for 3
+    c = q.ctr == 2 and g2.life[0] == 3
+    g3 = AG(T=8); g3.life = [2, 40, 40]; q3 = g3.enter('Walking Ballista', ctr=3); MO().sinks(g3)                      # 3 counters: the opponent at 2 dies, one counter stays
+    return a and b and h and c and g3.life[0] == 0 and q3.ctr == 1

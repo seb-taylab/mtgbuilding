@@ -108,6 +108,8 @@ class Arcum(Base):
         u = card(c); txt = g.text(c)
         if c == 'Hangarback Walker':
             X = max(1, (g.avail() - g.reserve()) // 2); g.hang_X = X; return '', 2 * X
+        if c == 'Walking Ballista':                                            # {X}{X}: cast for the largest X the spare mana allows (at least 1)
+            X = max(1, (g.avail() - g.reserve()) // 2); g.ball_X = X; return '', 2 * X
         if c == 'Everflowing Chalice':
             k = max(1, min(2, (g.avail() - g.reserve()) // 2)); g.chalice_k = k; return '', 2 * k
         if c == 'Whir of Invention':
@@ -131,6 +133,10 @@ class Arcum(Base):
         if c == 'Whir of Invention': return 85 if s.whir_target(g) else None
         if c == 'Transmute Artifact': return 80 if s.transmute_plan(g) else None
         if c == 'Hangarback Walker': return 20 if g.avail() - g.reserve() >= 4 else None
+        if c == 'Walking Ballista':                                            # the combo's mana sink (combo2): kept in hand while a Spellbook mana line is close; else a body / fodder for X >= 2
+            import combo2
+            if combo2.near(g): return None
+            return 20 if g.avail() - g.reserve() >= 4 else None
         if c == 'Everflowing Chalice': return 70 if g.avail() >= 2 else None
         if c == 'Mind Over Matter': return 46
         if c == 'Raise the Palisade':                                     # a mass bounce naming Construct: only when an opponent has gone wide (Krenko)
@@ -345,7 +351,8 @@ class Arcum(Base):
         elif n == 'Whirler Rogue': s.thopter(g, 2)
         elif n == 'Thought Monitor': g.draw(2)
         elif n == 'Command Chair': p.tapped = True
-        elif n == 'Hangarback Walker': p.ctr = getattr(g, 'hang_X', 0) * g.ctrx(); g.hang_X = 0
+        elif n == 'Hangarback Walker': p.ctr = max(p.ctr, getattr(g, 'hang_X', 0) * g.ctrx()); g.hang_X = 0
+        elif n == 'Walking Ballista': p.ctr = max(p.ctr, getattr(g, 'ball_X', 0) * g.ctrx()); g.ball_X = 0
         elif n == 'Everflowing Chalice': p.ctr = getattr(g, 'chalice_k', 0); g.chalice_k = 0
         elif n == 'Nettlecyst':
             germ = g.enter('Germ', token=True, p=0, t=0, tags=('creature', 'artifact', 'germ')); g.cyst = germ
@@ -491,6 +498,13 @@ class Arcum(Base):
                 else: ruin.tapped = False
         for p in [p for p in g.bf if p.name == 'Hangarback Walker' and not p.tapped and not p.sick]:
             if g.avail() - g.reserve() >= 1 and g.can_pay('{1}'): g.pay('{1}'); p.tapped = True; p.ctr += g.ctrx()
+        for p in [p for p in g.bf if p.name == 'Walking Ballista']:
+            while g.avail() - g.reserve() >= 4 and g.can_pay('{4}'): g.pay('{4}'); p.ctr += g.ctrx(); g.stats['ballista_grow'] += 1   # {4}: a +1/+1 counter
+            if not g.early():                                              # remove a counter: 1 damage to any target - finish an opponent at or below its counters
+                for k in sorted(g.alive(), key=lambda k: g.life[k]):
+                    if p.ctr >= g.life[k] > 0:
+                        n = g.life[k]; p.ctr -= n; g.life[k] = 0; g.lost_turn[k] += n; g.stats['ballista_ping_kill'] += 1
+                if p.ctr <= 0 and p in g.bf: g.leave(p)                     # 0 toughness: it dies
         u = next((p for p in g.bf if p.name == 'Urza, Lord High Artificer'), None)       # {5}: shuffle, exile the top card, play it free this turn
         if u and g.avail() - g.reserve() >= 5 and g.can_pay('{5}') and g.lib:
             g.pay('{5}'); g.rng.shuffle(g.lib); x = g.lib.pop(0); g.stats['urza_free'] += 1

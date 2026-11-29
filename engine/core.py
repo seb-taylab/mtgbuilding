@@ -364,11 +364,11 @@ class Game:
     def can_pay(s, cost, extra=0): return s.pay(cost, extra, dry=True)
 
     # ---------------- permanents ----------------
-    def enter(s, c, token=False, sick=True, tags=(), p=None, t=None):
+    def enter(s, c, token=False, sick=True, tags=(), p=None, t=None, ctr=0):
         u = card(c) if not token else None
         pw = p if p is not None else _int(u['p']) if u else 0
         tg = t if t is not None else _int(u['t']) if u else 0
-        perm = Perm(c, sick=sick, token=token, p=pw, t=tg, tags=tags); perm.born = s.T
+        perm = Perm(c, sick=sick, token=token, p=pw, t=tg, tags=tags); perm.born = s.T; perm.ctr = ctr   # ctr: 'enters with N +1/+1 counters'
         if u and 'Land' in u['type'] and 'Creature' in u['type']: perm.sick = not s.mod_haste(perm)   # a land creature (Dryad Arbor) is summoning sick - lands are entered 'not sick' (29 Nov audit: Arbor attacked the turn it was played)
         if u and 'Haste' in (u.get('kw') or []): perm.sick = False
         s.bf.append(perm)
@@ -379,6 +379,9 @@ class Game:
             if re.search(r"activated abilities of artifacts can't be activated", Lc): s.no_art = True
             if re.search(r"can't cast more than one spell each turn|each player[^.]*can't cast additional", Lc): s.one_spell = True
             s.mod.on_enter(s, perm)
+            if 'Creature' in u['type'] and str(u.get('t')) == '0' and perm.t + perm.ctr <= 0 and perm in s.bf and not any(str(x).startswith('as:') for x in perm.tags) \
+               and 'construct' not in perm.tags:                                # state-based action: a 0-toughness creature dies at once (Hangarback / Ballista with X = 0; 29 Nov audit)
+                s.stats['sba_zero_toughness'] += 1; s.leave(perm)
         else: s.mod.on_token(s, perm)
         return perm
     def leave(s, perm, to='gy'):

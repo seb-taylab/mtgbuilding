@@ -139,7 +139,7 @@ def go(g):
             b = next(n for n in OUTLET if n in g.hand)
             g.hand.remove(b)
             if g.pod and g.pod.counters(b, force=True): g.gy.append(b); g.stats['combo_outlet_countered'] += 1; return False
-            g.enter(b)
+            g.enter(b, ctr=60)                                                # cast with the infinite mana: X is as large as needed
         for k in g.alive(): g.lost_turn[k] += g.life[k]; g.life[k] = 0
         g.stats['combo_kill'] += 1; g.stats['combo_kill_' + line] += 1
         return True

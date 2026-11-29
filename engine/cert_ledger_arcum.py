@@ -188,6 +188,11 @@ C('Fabricate', [H('base.do_tutor / tutor_pick: an artifact card to hand - a miss
 
 C('Buried Ruin', [TAP_C, H('sim_arcum.sinks: {2},{T}, sacrifice - an artifact card from our graveyard to hand: a missing Spellbook piece first, then a KEY payoff, else the biggest', ['AR-buried-ruin'])], LAND + ['recursion'], PILOT + '; recursion with spare mana after combat', ['AR-buried-ruin'])
 
+C('Walking Ballista', [H('sim_arcum.cost / etb: {X}{X} - X +1/+1 counters from spare mana (at least 1); core.enter: with 0 counters it dies (state-based action)', ['AR-ballista', 'AR-zero-toughness-dies']),
+   H('sim_arcum.sinks: {4} - another counter with spare mana after combat', ['AR-ballista']),
+   H('sim_arcum.sinks: remove counters - damage that finishes an opponent at or below its counters (never before the turn-6 floor); combo2.payoff: the mana sink of a Spellbook infinite-mana line - the table dies; held in hand while a line is close', ['AR-ballista'])],
+  ['mana sink', 'fodder', 'combo'], 'sim_arcum.priority 20 (4+ spare mana) unless combo2.near', ['AR-ballista'], inherent=CB(['AR-ballista']))
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

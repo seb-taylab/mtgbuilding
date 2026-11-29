@@ -12,7 +12,7 @@ def kci_board(T=8, seat=4, doubler='Roaming Throne', ballista='hand', blinker='E
     if doubler: perm(g, doubler)
     lands(g, mana)
     if ballista == 'hand': g.hand.append('Walking Ballista')
-    elif ballista == 'bf': perm(g, 'Walking Ballista')
+    elif ballista == 'bf': g.enter('Walking Ballista', ctr=1)              # it has a counter (an X = 0 Ballista dies at once)
     return g
 def table_dead(g): return all(l <= 0 for l in g.life)
 

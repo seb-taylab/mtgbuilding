@@ -3417,5 +3417,58 @@
   },
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Walking Ballista": {
+  "oracle_hash": "bce28bd529905597",
+  "clauses": [
+   {
+    "text": "This creature enters with X +1/+1 counters on it.",
+    "status": "HANDLED",
+    "where": "sim_arcum.cost / etb: {X}{X} - X +1/+1 counters from spare mana (at least 1); core.enter: with 0 counters it dies (state-based action)",
+    "fixtures": [
+     "AR-ballista",
+     "AR-zero-toughness-dies"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{4}: Put a +1/+1 counter on this creature.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: {4} - another counter with spare mana after combat",
+    "fixtures": [
+     "AR-ballista"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Remove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+    "status": "HANDLED",
+    "where": "sim_arcum.sinks: remove counters - damage that finishes an opponent at or below its counters (never before the turn-6 floor); combo2.payoff: the mana sink of a Spellbook infinite-mana line - the table dies; held in hand while a line is close",
+    "fixtures": [
+     "AR-ballista"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana sink",
+    "fodder",
+    "combo"
+   ],
+   "pilot": "sim_arcum.priority 20 (4+ spare mana) unless combo2.near",
+   "fixtures": [
+    "AR-ballista"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)",
+  "inherent": {
+   "note": "creature body: summoning sick, attacks with its power (sim_arcum.combat), blocks in the pod model; Arcum fodder when an artifact",
+   "fixtures": [
+    "AR-ballista",
+    "AR-dork-sick"
+   ]
+  }
  }
 }
