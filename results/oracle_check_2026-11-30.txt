@@ -1,0 +1,5 @@
+NOT IN LOCAL DB   Esika, God of the Tree ['pod_shera_assumed']
+DIFF Federation Resupply ['engine', 'wakanda_v16'] ['kw']
+   local : []
+   oracle: ['Beam me up']
+checked 745 cards (746 names); 2 with differences
