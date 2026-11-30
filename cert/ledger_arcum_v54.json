@@ -1579,6 +1579,41 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Thousand-Year Elixir": {
+  "oracle_hash": "67ba575249e02a1d",
+  "clauses": [
+   {
+    "text": "You may activate abilities of creatures you control as though those creatures had haste.",
+    "status": "HANDLED",
+    "where": "sim_arcum.act_hasty: creatures we control activate abilities as though they had haste (a fresh Arcum / Marvin activates at once; attacking is unchanged)",
+    "fixtures": [
+     "AR-elixir"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{1}, {T}: Untap target creature.",
+    "status": "HANDLED",
+    "where": "sim_arcum.untap_one: {1},{T}: untap target creature - a tapped Arcum / Marvin",
+    "fixtures": [
+     "AR-elixir"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "untap",
+    "haste"
+   ],
+   "pilot": "base.priority (cast as a 3-mana artifact; an Arcum fetch target)",
+   "fixtures": [
+    "AR-elixir"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Mind Over Matter": {
   "oracle_hash": "4035bf809d97ee07",
   "clauses": [

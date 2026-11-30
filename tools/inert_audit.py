@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 os.environ.setdefault('POD', '1')
 import core
 from core import card
-DECKS = {'wakanda_v16': 'sim_wakanda', 'winota_v14': 'sim_winota', 'aesi_landfall_v10': 'sim_landfall', 'arcum_v61': 'sim_arcum'}
+DECKS = {'wakanda_v16': 'sim_wakanda', 'winota_v14': 'sim_winota', 'aesi_landfall_v10': 'sim_landfall', 'arcum_v62': 'sim_arcum'}
 want = sys.argv[1:] or list(DECKS)
 def snap(g):
     s = {'bf': sorted((p.name, p.ctr, p.tapped, tuple(sorted(map(str, p.tags)))) for p in g.bf), 'hand': sorted(g.hand), 'lib': len(g.lib), 'gy': sorted(g.gy),

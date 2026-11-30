@@ -12,7 +12,8 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 | arcum_v58 | v5.8 | God-Pharaoh's Statue -> Buried Ruin | adopted (+2.1), then superseded by v5.11 |
 | arcum_v59 | v5.9 | Trickbind -> Walking Ballista | rejected (+0.4, negative when focused) |
 | arcum_v60 | v5.10 | Trickbind -> Rapid Hybridization | built, not gated (Revoker screened stronger) |
-| **arcum_v61** | **v5.11** | Trickbind -> Phyrexian Revoker | **adopted** (+0.84, all 17 situations) |
+| arcum_v61 | v5.11 | Trickbind -> Phyrexian Revoker | adopted (+0.84, all 17 situations), then superseded by v5.12 |
+| **arcum_v62** | **v5.12** | Lightning Greaves -> Thousand-Year Elixir (proxy - not owned) | **adopted** (+1.45, all 17 situations; owner delegated) |
 
 ## Winota
 | winota_v13 | v13 | previous list | superseded |

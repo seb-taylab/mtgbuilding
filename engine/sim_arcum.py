@@ -62,6 +62,14 @@ class Arcum(Base):
         v = p.p + p.ctr + p.tmp
         if getattr(g, 'cyst', None) is p: v += sum(1 for q in g.bf if s.is_art(g, q) or (not q.token and 'Enchantment' in card(q.name)['type']))
         return v
+    def greaves_on_arcum(s, g):
+        """Lightning Greaves (equip {0}) sits on Arcum - unless Swiftfoot Boots already give him haste and hexproof: then the pilot moves Greaves
+        to another creature (not Marvin - he is an untap target too), so Arcum stays a legal target for our own untaps (30 Nov)."""
+        if not g.on('Lightning Greaves'): return False
+        a = next((q for q in g.bf if q.name == g.cmd), None)
+        if a is not None and getattr(g, 'boots_att', None) is a and g.on('Swiftfoot Boots') and \
+           any(g.is_cre_perm(q) and q.name not in (g.cmd, MARVIN) for q in g.bf): return False
+        return True
     def our_target_ok(s, g, p):
         """Shroud (Lightning Greaves) stops OUR targeted spells and abilities too (Twiddle, Tezzeret, Corridor Monitor, Cam, Minamo); hexproof (Boots) does not."""
         return 'shroud' not in s.kws(g, p)
@@ -71,17 +79,20 @@ class Arcum(Base):
         n = s.nm(p)
         if not p.token or n != p.name: k |= {x.lower() for x in (card(n).get('kw') or [])}
         if s.has(g, MEM) and g.is_cre_perm(p): k |= {'flying', 'first strike', 'vigilance', 'trample', 'haste'}
-        if p.name == g.cmd and g.on('Lightning Greaves'): k |= {'shroud', 'haste'}
+        if p.name == g.cmd and s.greaves_on_arcum(g): k |= {'shroud', 'haste'}
         if getattr(g, 'boots_att', None) is p and p in g.bf and g.on('Swiftfoot Boots'): k |= {'hexproof', 'haste'}
         if g.on('Padeem, Consul of Innovation') and s.is_art(g, p): k.add('hexproof')
         return k
+    def act_hasty(s, g, p):
+        """Activating {T} abilities: haste, or Thousand-Year Elixir (creatures you control can activate abilities as though they had haste - not attack)."""
+        return s.hasty(g, p) or g.on('Thousand-Year Elixir')
     def hasty(s, g, p):
         if 'haste' in s.kws(g, p): return True
         return any(q.name == 'Crashing Drawbridge' and not q.sick for q in g.bf)     # {T}: creatures you control gain haste
     def on_carrier(s, g, p):
         """Equipment on p (pod.shielded reads it): Lightning Greaves is always on Arcum (equip {0}); Swiftfoot Boots once equipped ({1}); Nettlecyst on its carrier."""
         out = []
-        if p.name == g.cmd: out += [e for e in g.bf if e.name == 'Lightning Greaves']
+        if p.name == g.cmd and s.greaves_on_arcum(g): out += [e for e in g.bf if e.name == 'Lightning Greaves']
         if getattr(g, 'boots_att', None) is p: out += [e for e in g.bf if e.name == 'Swiftfoot Boots']
         if getattr(g, 'cyst', None) is p: out += [e for e in g.bf if e.name == 'Nettlecyst']
         return out
@@ -204,9 +215,9 @@ class Arcum(Base):
         out = []
         if g.cre_locked(): g.stats['drana_locked_arcum'] += 1; return out      # Drana and Linvala: Arcum's {T} ability can't be activated
         a = next((p for p in g.bf if p.name == ARCUM), None)
-        if a and not a.tapped and (not a.sick or s.hasty(g, a)): out.append(a)
+        if a and not a.tapped and (not a.sick or s.act_hasty(g, a)): out.append(a)
         if a:                                                            # Marvin has Arcum's activated ability while Arcum is ours
-            out += [p for p in g.bf if p.name == MARVIN and not p.tapped and (not p.sick or s.hasty(g, p))]
+            out += [p for p in g.bf if p.name == MARVIN and not p.tapped and (not p.sick or s.act_hasty(g, p))]
         return out
     def fodder(s, g, pick):
         cand = [p for p in g.bf if s.art_cre(g, p) and s.nm(p) not in NEVER and p.name not in NEVER]
@@ -254,7 +265,7 @@ class Arcum(Base):
         """Untap a tapped Arcum or Marvin with the cheapest resource left this turn. True if one was untapped."""
         a = next((p for p in g.bf if p.name == ARCUM), None)
         if not a: return False
-        tapped = [p for p in g.bf if p.tapped and (p is a or p.name == MARVIN) and (not p.sick or s.hasty(g, p)) and s.our_target_ok(g, p)]   # 30 Nov review: every untap here targets - not a shrouded (Greaves) Arcum
+        tapped = [p for p in g.bf if p.tapped and (p is a or p.name == MARVIN) and (not p.sick or s.act_hasty(g, p)) and s.our_target_ok(g, p)]   # 30 Nov review: every untap here targets - not a shrouded (Greaves) Arcum
         if not tapped: return False
         tgt = tapped[0]; used = g.untap_used
         tz = next((p for p in g.bf if p.name == 'Tezzeret, Cruel Captain' and 'tcc0' not in used), None)
@@ -268,6 +279,9 @@ class Arcum(Base):
             b = next((x for x in g.bf if s.nm(x) == 'Basalt Monolith' and ('spent' in x.tags or x.tapped)), None)   # the second target: a spent Monolith
             if b: b.tags.discard('spent'); b.tapped = False
             return True
+        el = next((p for p in g.bf if p.name == 'Thousand-Year Elixir' and not p.tapped), None)
+        if el and g.is_cre_perm(tgt) and g.can_pay('{1}'):      # {1}, {T}: untap target creature
+            g.pay('{1}'); el.tapped = True; tgt.tapped = False; g.stats['untap_elixir'] += 1; return True
         m = next((p for p in g.bf if p.name == "Minamo, School at Water's Edge" and not p.tapped), None)
         if m:
             m.tapped = True

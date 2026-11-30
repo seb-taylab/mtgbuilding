@@ -20,6 +20,8 @@ def setter(p, v):
             if hasattr(g.mod, 'hasty'): hasty = hasty or bool(g.mod.hasty(g, p))
             if hasattr(g.mod, 'kws'): hasty = hasty or 'haste' in g.mod.kws(g, p)
             hasty = hasty or 'Haste' in (core.card(p.name).get('kw') or [])
+            st0 = [f.name for f in traceback.extract_stack(limit=8)]
+            if hasattr(g.mod, 'act_hasty') and not any('combat' in n for n in st0): hasty = hasty or bool(g.mod.act_hasty(g, p))   # Thousand-Year Elixir: {T} abilities as though hasty (not attacks)
         except Exception: pass
         if not hasty and 'haste' not in p.tags:
             st = traceback.extract_stack(limit=6)[:-1][::-1]

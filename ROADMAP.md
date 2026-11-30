@@ -66,3 +66,6 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
 - 30 Nov 2026 - fresh sweeps: no clearly negative card in Arcum v5.11 or Wakanda v16. Screens of the modelled She-Ra answers (Rapid Hybridization,
   Pithing Needle) against Arcum's weakest (Colossal Whale, Crystalline Entity): nothing positive at both tables. The four decks are close to
   tuned against the owned pool; the remaining big unknown is She-Ra's real list.
+
+- 30 Nov 2026 - Semantic card review (Oracle text vs engine, 4 decks): 10 play errors fixed. Greaves' shroud now blocks our own targeted untaps on Arcum, which cut its worth to about +0.2.
+- 30 Nov 2026 - **arcum_v62 (v5.12) ADOPTED** by the strict gate (Lightning Greaves -> Thousand-Year Elixir, newly modelled): +1.45 [+0.95, +1.95], positive in all 17 worlds, worst 'table always focuses us' +0.94. Elixir is not owned - add to the next proxy print order.

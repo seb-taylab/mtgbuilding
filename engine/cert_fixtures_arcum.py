@@ -526,3 +526,14 @@ def _():   # Lightning Greaves gives Arcum SHROUD: our own Twiddle / Tezzeret / 
     m = perm(g, 'Marvin, Murderous Mimic'); m.tapped = True; ok2 = MO().untap_one(g) and not m.tapped and a.tapped
     h = AG(hand=['Twiddle']); isl(h, 2); b = arcum(h); perm(h, 'Swiftfoot Boots'); h.boots_att = b; b.tapped = True; ok3 = MO().untap_one(h) and not b.tapped   # hexproof: only opponents
     return ok1 and ok2 and ok3
+
+@fx('AR-greaves-moves-off-when-booted')
+def _():   # Boots on Arcum and another creature out: Greaves moves to that creature, so Twiddle can untap Arcum again
+    g = AG(hand=['Twiddle']); isl(g, 2); a = arcum(g); perm(g, 'Lightning Greaves'); perm(g, 'Swiftfoot Boots'); g.boots_att = a; perm(g, 'Thought Monitor'); a.tapped = True
+    k = MO().kws(g, a); return 'hexproof' in k and 'shroud' not in k and MO().untap_one(g) and not a.tapped
+@fx('AR-elixir')
+def _():   # Thousand-Year Elixir: a summoning-sick Arcum can activate at once (not attack); {1},{T}: untap target creature - a second activation
+    g = AG(); isl(g, 2); a = arcum(g, sick=True) if 'sick' in arcum.__code__.co_varnames else arcum(g); a.sick = True; perm(g, 'Thousand-Year Elixir')
+    ok1 = MO().act_hasty(g, a) and not MO().hasty(g, a)
+    a.tapped = True; ok2 = MO().untap_one(g) and not a.tapped and g.stats.get('untap_elixir', 0) == 1
+    return ok1 and ok2
