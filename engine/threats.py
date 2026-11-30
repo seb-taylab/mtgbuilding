@@ -367,7 +367,7 @@ class Krenko(Opp):
         if getattr(s, 'loot_fb', False) and m >= 3 and not g.on('Soulless Jailer'): s.loot_fb = False; s.loot(); g.stats['krenko_flashback'] += 1   # Jailer: no casting from the graveyard
         # combat-step token makers
         s.make(s.bf['Legion Warboss'] + s.bf['Howlsquad Heavy'])
-        lin = g.on('Linvala, Keeper of Silence')                   # Linvala: activated abilities of their creatures can't be activated
+        lin = g.on('Linvala, Keeper of Silence') or s.CMD in g.named()   # Linvala: activated abilities of their creatures can't be activated; our Needle / Revoker naming Krenko
         if lin: g.stats['linvala_stops'] += 1
         if lin: pass
         elif s.on('Kiki-Jiki, Mirror Breaker') and s.on('Siege-Gang Commander'): s.make(4)            # a hasty Siege-Gang copy: itself + 3 tokens
@@ -571,6 +571,21 @@ class Yshtola(Opp):
 DRANA = 'Drana and Linvala'
 # 29 Nov: the owner's friend's list is not shared; sample = EDHREC's She-Ra 'combo' average deck (837 decks; research/shera/) plus Drana and Linvala
 # (in the owner's photos). Its combos, from Commander Spellbook (find-my-combos on that list):
+ACTIVATORS = {'Emiel the Blessed', 'Ioreth of the Healing House', 'Marvin, Murderous Mimic', 'Aminatou, the Fateshifter', 'Nicol Bolas, Dragon-God'}   # pieces whose (non-mana) activated ability the line uses
+def name_choice(g):
+    """What our Needle / Revoker names (30 Nov): against She-Ra the activation piece that blocks the most of her lines, weighted by how close each
+    line is; else Krenko (his token ability); else None."""
+    if not g.pod or not getattr(g.pod, 'opp', None): return None
+    for o in g.pod.opp:
+        if isinstance(o, Shera) and not o.dead:
+            sc = {}
+            for p, r in LINES:
+                miss = sum(1 for n in p if not o.on(n))
+                for n in p & ACTIVATORS: sc[n] = sc.get(n, 0) + 1.0 / (1 + miss)
+            if sc: return max(sorted(sc), key=lambda n: sc[n])
+    for o in g.pod.opp:
+        if isinstance(o, Krenko) and not o.dead: return o.CMD
+    return None
 LINES = [  # (pieces, result) - result 'win': kills / exiles the table; 'mana': infinite mana - with She-Ra out she fetches every legendary: counted as the win
     ({'Derevi, Empyrial Tactician', 'Emiel the Blessed', 'Bloom Tender'}, 'mana'),
     ({'Derevi, Empyrial Tactician', 'Emiel the Blessed', 'Faeburrow Elder'}, 'mana'),
@@ -621,7 +636,9 @@ class Shera(Opp):
         held = [x for x in st if all(n in s.hand or s.on(n) for n in x[1])]    # a line she can finish from hand
         return (held or st)[0][1]
     def combo_live(s):
+        nm = s.g.named()
         for p, r in LINES:
+            if any(n in nm for n in p if n in ACTIVATORS): continue          # 30 Nov: our Pithing Needle / Phyrexian Revoker names a piece whose activation the loop needs
             if all(s.on(n) for n in sorted(p)) and (r == 'win' or s.cmd_on): return True
         return False
     def live_lock(s): return s.combo_live()

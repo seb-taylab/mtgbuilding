@@ -14,7 +14,7 @@ Politics: when the table focuses us (mode arch) every answer comes at us; otherw
 (and only once we are the biggest threat). Instants are held for our attack; sorceries and creatures come on their turns.
 POD=0 restores the old model."""
 import os, re, random
-GIFT_TOKEN = re.compile(r'Its controller creates a \d+/\d+ [A-Za-z ]+ creature token')
+GIFT_TOKEN = re.compile(r"(Its|That creature's|That permanent's) controller creates a \d+/\d+ [A-Za-z ]+ creature token")
 ANSWER_COMBO = os.environ.get('ANSWER_COMBO', '1') == '1'   # 30 Nov: our window against an activation combo (0 = old: no window)
 from core import card
 def threats_is_cre(c):
@@ -280,7 +280,7 @@ class Pod:
             if 'Instant' not in u['type'] and not re.search(r'(^|\n)Flash', g.text(c)): continue
             t = g.text(c)
             if not g.REMOVAL.search(t) or re.match(r'.{0,40}counter target', t, re.I | re.S): continue
-            if g.pool_left < u['mv']: continue
+            if g.pool_left < u['mv']: g.stats['combo_window_no_mana'] += 1; continue
             ks = threats.kinds_of(t)
             for n in sorted(pieces, key=lambda n: -card(n)['mv']):
                 if o.bf.get(n, 0) != 1 or 'Land' in card(n)['type']: continue

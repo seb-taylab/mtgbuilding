@@ -106,6 +106,7 @@ WUBRG = 'WUBRG'
 
 _PROD = {}   # producer() memo: card name -> (colours, amount) or None
 _CARD = {}; _LC = {}
+NAMERS = ('Pithing Needle', 'Phyrexian Revoker', 'Sorcerous Spyglass')   # choose a card name: its activated abilities can't be activated
 def card(n):
     try: return _CARD[n]                                                 # memo by exact name (29 Nov: card() was the top hot spot)
     except KeyError:
@@ -213,6 +214,9 @@ class Game:
         return False
     def count(s, pred): return sum(1 for p in s.bf if pred(p))
 
+    def named(s):
+        """Card names our Pithing Needle / Phyrexian Revoker / Sorcerous Spyglass named (30 Nov) - while they are on the battlefield."""
+        return {str(t)[6:] for p in s.bf for t in p.tags if str(t).startswith('names:')}
     def has_yav(s):
         """Is Yavimaya, Cradle of Growth in this deck at all (speed-up: skip the battlefield scan when it cannot be there)."""
         y = getattr(s, '_yav', None)
@@ -379,6 +383,9 @@ class Game:
             if re.search(r"activated abilities of artifacts can't be activated", Lc): s.no_art = True
             if re.search(r"can't cast more than one spell each turn|each player[^.]*can't cast additional", Lc): s.one_spell = True
             s.mod.on_enter(s, perm)
+            if c in NAMERS and s.pod is not None:                             # 'As this enters, choose a card name'
+                import threats; nm = threats.name_choice(s)
+                if nm: perm.tags.add('names:' + nm); s.stats['named:' + nm] += 1
             if 'Creature' in u['type'] and str(u.get('t')) == '0' and perm.t + perm.ctr <= 0 and perm in s.bf and not any(str(x).startswith('as:') for x in perm.tags) \
                and 'construct' not in perm.tags:                                # state-based action: a 0-toughness creature dies at once (Hangarback / Ballista with X = 0; 29 Nov audit)
                 s.stats['sba_zero_toughness'] += 1; s.leave(perm)
@@ -881,11 +888,11 @@ def run(deck, cmd, mod, N=4000, seed=1, mode='gold', maxT=14, trace=False):
 GIFT = re.compile(r"its controller (creates|may cast|may search|reveals|draws|gains|puts)|that player (creates|may cast|may search|draws|puts [^.]* onto the battlefield)"
                   r"|(each|target|an) opponent (draws|creates|may (draw|search|put|cast|return))|each player (draws|may draw|may put|creates|returns)"
                   r"|an opponent gains control|at the beginning of your next upkeep, pay|opponents? (may )?(scry|investigate)", re.I)
-CHARGED = re.compile(r'Its controller creates a \d+/\d+ [A-Za-z ]+ creature token')   # 30 Nov: pod.answer gives the opponent this token (GIFT_TOKEN)
+CHARGED = re.compile(r"(Its|That creature's|That permanent's) controller creates a \d+/\d+ [A-Za-z ]+ creature token")   # 30 Nov: pod.answer gives the opponent this token (GIFT_TOKEN)
 def gift(n):
     """The drawback phrase in card n's text the sim does not charge, or None."""
     t = re.sub(r'\([^)]*\)', '', card(n)['text'] or ''); m = GIFT.search(t)
-    if m and m.group(0).startswith('Its controller creates') and CHARGED.search(t): return None
+    if m and 'controller creates' in m.group(0) and CHARGED.search(t): return None
     return m.group(0) if m else None
 
 NONGW_SHARE = float(os.environ.get('NONGWSHARE', str((1 + 1 + 2 / 3) / 3)))   # share of the pod's targeted removal that is blue, black or red (Krenko R, Sephiroth B, Y'shtola W/U/B)

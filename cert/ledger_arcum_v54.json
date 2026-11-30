@@ -3470,5 +3470,65 @@
     "AR-dork-sick"
    ]
   }
+ },
+ "Rapid Hybridization": {
+  "oracle_hash": "963fc6c37e6655cf",
+  "clauses": [
+   {
+    "text": "Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token.",
+    "status": "HANDLED",
+    "where": "pod.answer / window: destroys the opponents' best creature threat (it can't be regenerated); its controller gets a 3/3; pod.answer_combo: destroys a creature piece of She-Ra's activation combo",
+    "fixtures": [
+     "AR-rapid-hybridization"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "removal"
+   ],
+   "pilot": "pod.window / answer_combo: instant speed on their turn",
+   "fixtures": [
+    "AR-rapid-hybridization"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Phyrexian Revoker": {
+  "oracle_hash": "13b93a4f8cef27d5",
+  "clauses": [
+   {
+    "text": "As this creature enters, choose a nonland card name.",
+    "status": "HANDLED",
+    "where": "core.enter / threats.name_choice: as it enters, names a nonland card - vs She-Ra the activation piece blocking the most of her lines (Emiel / Ioreth / Marvin / Aminatou), else Krenko",
+    "fixtures": [
+     "POD-needle-names"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Activated abilities of sources with the chosen name can't be activated.",
+    "status": "HANDLED",
+    "where": "threats.Shera.combo_live / Krenko.engines: activated abilities of the named card can't be activated - a line needing it is not live; Krenko makes no tokens",
+    "fixtures": [
+     "POD-needle-names"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "hate",
+    "fodder"
+   ],
+   "pilot": "a 2-mana artifact creature: cast on curve; Arcum fodder",
+   "fixtures": [
+    "POD-needle-names"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
  }
 }

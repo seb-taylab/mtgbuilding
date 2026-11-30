@@ -193,6 +193,12 @@ C('Walking Ballista', [H('sim_arcum.cost / etb: {X}{X} - X +1/+1 counters from s
    H('sim_arcum.sinks: remove counters - damage that finishes an opponent at or below its counters (never before the turn-6 floor); combo2.payoff: the mana sink of a Spellbook infinite-mana line - the table dies; held in hand while a line is close', ['AR-ballista'])],
   ['mana sink', 'fodder', 'combo'], 'sim_arcum.priority 20 (4+ spare mana) unless combo2.near', ['AR-ballista'], inherent=CB(['AR-ballista']))
 
+C('Rapid Hybridization', [H("pod.answer / window: destroys the opponents' best creature threat (it can't be regenerated); its controller gets a 3/3; pod.answer_combo: destroys a creature piece of She-Ra's activation combo", ['AR-rapid-hybridization'])], ['removal'], 'pod.window / answer_combo: instant speed on their turn', ['AR-rapid-hybridization'])
+
+C('Phyrexian Revoker', [H("core.enter / threats.name_choice: as it enters, names a nonland card - vs She-Ra the activation piece blocking the most of her lines (Emiel / Ioreth / Marvin / Aminatou), else Krenko", ['POD-needle-names']),
+   H("threats.Shera.combo_live / Krenko.engines: activated abilities of the named card can't be activated - a line needing it is not live; Krenko makes no tokens", ['POD-needle-names'])],
+  ['hate', 'fodder'], 'a 2-mana artifact creature: cast on curve; Arcum fodder', ['POD-needle-names'])
+
 if __name__ == '__main__':
     D, Cm = core.load(DECK); miss = [n for n in dict.fromkeys(D) if n not in L]
     print('adjudicated %d of %d distinct cards; not yet: %d' % (len(dict.fromkeys(D)) - len(miss), len(dict.fromkeys(D)), len(miss)))

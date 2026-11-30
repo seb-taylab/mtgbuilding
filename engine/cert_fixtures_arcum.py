@@ -508,3 +508,13 @@ def _():   # Walking Ballista: {X}{X} - cast for the largest X spare mana allows
     c = q.ctr == 2 and g2.life[0] == 3
     g3 = AG(T=8); g3.life = [2, 40, 40]; q3 = g3.enter('Walking Ballista', ctr=3); MO().sinks(g3)                      # 3 counters: the opponent at 2 dies, one counter stays
     return a and b and h and c and g3.life[0] == 0 and q3.ctr == 1
+@fx('AR-rapid-hybridization')
+def _():   # Rapid Hybridization: destroy target creature (no regeneration); its controller gets a 3/3 - on their best creature threat at instant speed,
+           # and in the window of She-Ra's activation combo it destroys a creature piece
+    import cert_fixtures_pod as P
+    g2, sh = P.SH(T=7, arcum=True); sh.cmd_on = True; sh.cmd_sick = False
+    for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'): sh.bf[n] = 1
+    g2.hand = ['Rapid Hybridization']; g2.pool_left = 1; g2.mylife = 40; sh.engines()
+    a = g2.mylife > 0 and g2.stats['combo_piece_answered'] == 1 and sh.tok == 1
+    g = AG(T=6); import pod; g.pod = pod.Pod(g); o = g.pod.opp[1]; o.cmd_on = True
+    return a and g.pod.answer('Rapid Hybridization') and not o.cmd_on and o.tok == 1

@@ -208,3 +208,12 @@ def _():   # 30 Nov: a creature our removal kills goes to its owner's graveyard;
     s.bf[n] = 1; import threats; old = threats.ANSW; threats.ANSW = 1.0; s.rng.random = lambda: 0.99
     s.remove(n); threats.ANSW = old; a = n in getattr(s, 'gyc', []) and s.bf[n] == 0
     l0 = g.life[1]; s.resolve('Reanimate'); return a and s.bf[n] == 1 and g.life[1] == l0 - int(__import__('core').card(n)['mv'])
+@fx('POD-needle-names')
+def _():   # 30 Nov: Pithing Needle / Phyrexian Revoker name a card. Vs She-Ra: the activation piece blocking most of her lines (Emiel: 5 lines) -
+           # a line needing it is not live; vs Krenko: Krenko (his token ability stops)
+    g, sh = SH(T=7); sh.cmd_on = True
+    for n in ('Derevi, Empyrial Tactician', 'Emiel the Blessed', 'Bloom Tender'): sh.bf[n] = 1
+    a = sh.combo_live(); p = g.enter('Pithing Needle'); b = 'names:Emiel the Blessed' in p.tags and not sh.combo_live()
+    g.leave(p); c = sh.combo_live()
+    g2 = NG(); k = g2.pod.opp[0]; q = g2.enter('Phyrexian Revoker'); d = ('names:' + k.CMD) in q.tags
+    return a and b and c and d
