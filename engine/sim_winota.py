@@ -83,8 +83,12 @@ class Winota(Base):
                 for o in g.pod.opp:
                     if not o.dead and o.tok: n = o.tok; o.tok = 0; o.fly_tok = 0; o.died(n); g.stats['khan_tokens'] += n
         if p.name == 'White Orchid Phantom' and g.pod and g.pod.v2:
-            o = max([o for o in g.pod.opp if not o.dead], key=lambda o: sum(sc for sc, _, _ in o.threats()), default=None)
-            if o: o.tapped_next = getattr(o, 'tapped_next', 0) + 1; g.stats['orchid_land'] += 1
+            cr = next((o for o in g.pod.opp if not o.dead and o.bf.get("Gaea's Cradle", 0) > 0), None)
+            if cr:                                                         # 30 Nov audit: a nonbasic that matters - She-Ra's Gaea's Cradle (a combo piece) is destroyed; she fetches a basic (tapped)
+                cr.bf["Gaea's Cradle"] -= 1; cr.tapped_next = getattr(cr, 'tapped_next', 0) + 1; g.stats['orchid_cradle'] += 1
+            else:
+                o = max([o for o in g.pod.opp if not o.dead], key=lambda o: sum(sc for sc, _, _ in o.threats()), default=None)
+                if o: o.tapped_next = getattr(o, 'tapped_next', 0) + 1; g.stats['orchid_land'] += 1
         if p.name == 'Yuffie, Materia Hunter' and g.pod and g.pod.v2:      # gain control of a noncreature artifact: their best one (Coat of Arms, an Altar, a rock)
             import threats
             best = None

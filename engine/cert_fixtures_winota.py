@@ -649,3 +649,7 @@ def _():   # 30 Nov: an opponent's untapped Craw Wurm (6/4) blocks and kills our
     q = cre(g, 'Mother of Runes'); q.tags.add('indestructible'); o.blocked_n = 0; b = not o.kill_block(1, set(), q)
     o.bf['Craw Wurm'] = 0; o.bf['Grizzly Bears'] = 1; o.blocked_n = 0; t = g.enter('Soldier', token=True, p=2, t=2, tags=('creature',)); c = not o.kill_block(2, set(), t)
     return a and b and c
+@fx('WN-orchid-cradle')
+def _():   # 30 Nov audit: White Orchid Phantom destroys She-Ra's Gaea's Cradle (a combo piece) when she has it; otherwise a land comes back tapped
+    import cert_fixtures_pod as P
+    g, sh = P.SH(T=6); g.mod = WM(); sh.bf["Gaea's Cradle"] = 1; g.enter('White Orchid Phantom'); return sh.bf["Gaea's Cradle"] == 0 and g.stats['orchid_cradle'] == 1
