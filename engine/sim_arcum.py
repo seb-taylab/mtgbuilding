@@ -231,6 +231,10 @@ class Arcum(Base):
               MEM, 'Repurposing Bay', 'Invasion Submersible', 'Basalt Monolith', 'Nettlecyst', 'Sewer-veillance Cam', 'Lightning Greaves', 'Mind Stone',
               'Arcane Signet', 'Sol Ring', 'Mox Opal', 'Everflowing Chalice', 'Lotus Petal']
         if s.myco(g): o += ['Thopter Spy Network', 'Mind Over Matter', 'Tezzeret the Seeker', 'Tezzeret, Cruel Captain', 'Mystic Remora']
+        sp = os.environ.get('STATUE_POS', '')                              # 30 Nov owner question: where God-Pharaoh's Statue belongs in Arcum's fetch order
+        if sp and "God-Pharaoh's Statue" in o:
+            o = [x for x in o if x != "God-Pharaoh's Statue"]
+            o = (["God-Pharaoh's Statue"] + o) if (sp == 'early' and g.T <= 5) or sp == 'first' else o + ["God-Pharaoh's Statue"]
         out = []
         for x in o:
             if x not in out and not (x in (SYNTH, MEM, 'Portal to Phyrexia', "God-Pharaoh's Statue", MYCO, 'Nexus of Becoming', 'Lightning Greaves') and s.has(g, x)): out.append(x)

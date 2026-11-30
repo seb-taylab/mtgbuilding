@@ -57,3 +57,8 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
   Ballista) REJECTED (+0.38, -0.03 when focused). Both stay as candidates if the table changes.
 - Known simplification kept: opponents only chump-block, never block to kill our attacker (fixture LIM-attack-no-fs-step); small bias in our
   favour for Wakanda / Winota. Sephiroth's reanimation spells are not modelled (opponents keep no graveyard).
+- 30 Nov 2026 - owner question: is God-Pharaoh's Statue (spells cost {2} more; 1 drain) better played early? Tested v5.7 with the Statue at three
+  places in Arcum's fetch order (2000 games, fixed seeds). Early (first through turn 5): pod win +0.6 (Krenko) / +1.5 (She-Ra) vs current, but turn-8
+  kills fall 13.0 -> 10.3 / 12.6 -> 10.0 (the early fetches go to the Statue, not the engine). v5.8 (Buried Ruin instead) beats every Statue
+  version on BOTH: T8 14.6 / 14.8, pod win 46.0 / 40.1 (best Statue version 45.1 / 39.6). v5.8 kept. STATUE_POS=early|late|first switch kept.
+- 30 Nov 2026 - aesi_landfall_v12 (Pongify for Kodama's Reach) REJECTED: -1.0 vs Krenko, +0.5 / +0.75 vs She-Ra (the screen's +2.0 was noise).

@@ -1,0 +1,26 @@
+CUT: ["Kodama's Reach"]
+ADD: ['Pongify']
+  Pongify | {U} | Instant | Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.
+FLAG Pongify: 'Its controller creates' is not charged by the sim (NOT READ)
+ANSWERS (removal, counters, locks): 5 -> 6
+LEGALITY / GC / COMBOS: PASS
+base                                   gain  -1.02 [ -1.75, -0.30]  A T8/pw [24.5, 61.6]  B T8/pw [23.8, 60.9]
+Krenko answered early less often       gain  -0.80 [ -1.53, -0.07]  A T8/pw [24.0, 59.8]  B T8/pw [23.5, 59.2]
+Krenko never answered early            gain  -0.93 [ -1.66, -0.19]  A T8/pw [23.7, 58.0]  B T8/pw [23.1, 57.4]
+Sephiroth answered from turn 6         gain  -1.17 [ -1.89, -0.44]  A T8/pw [24.7, 63.0]  B T8/pw [23.9, 62.2]
+open politics (all answer all)         gain  -1.21 [ -1.96, -0.46]  A T8/pw [25.4, 62.4]  B T8/pw [24.6, 61.6]
+attacks come at us more                gain  -1.15 [ -1.85, -0.45]  A T8/pw [22.9, 56.8]  B T8/pw [22.1, 55.9]
+attacks come at us less                gain  -0.89 [ -1.62, -0.17]  A T8/pw [26.3, 68.0]  B T8/pw [25.5, 67.7]
+opponents never hit each other         gain  -1.15 [ -1.86, -0.44]  A T8/pw [23.4, 59.4]  B T8/pw [22.7, 58.4]
+removed pieces come back fast          gain  -1.11 [ -1.84, -0.38]  A T8/pw [24.4, 61.3]  B T8/pw [23.8, 60.4]
+fast pod (they develop a turn sooner)  gain  -0.28 [ -0.98,  0.43]  A T8/pw [20.0, 42.9]  B T8/pw [19.8, 42.8]
+slow pod (a turn later)                gain  -0.73 [ -1.45, -0.02]  A T8/pw [25.9, 67.5]  B T8/pw [25.3, 67.4]
+table always focuses us                gain  -0.91 [ -1.56, -0.26]  A T8/pw [19.9, 51.1]  B T8/pw [19.0, 50.9]
+table ignores us                       gain  -0.72 [ -1.46,  0.01]  A T8/pw [28.9, 69.5]  B T8/pw [28.0, 69.9]
+our answers fire freely                gain  -1.13 [ -1.86, -0.41]  A T8/pw [25.2, 63.4]  B T8/pw [24.4, 62.7]
+pod hits us 2.5x harder (Forge pressure) gain  -0.04 [ -0.76,  0.67]  A T8/pw [19.7, 36.2]  B T8/pw [19.6, 36.5]
+She-Ra in Krenko's seat (EDHREC combo sample) gain   0.47 [ -0.25,  1.19]  A T8/pw [16.2, 42.0]  B T8/pw [16.1, 43.1]
+She-Ra with a line in her opening hand gain   0.75 [  0.07,  1.43]  A T8/pw [16.3, 40.6]  B T8/pw [16.2, 42.2]
+SECOND OPINION: FAIL (base -1.02 [-1.75], worst open politics (all answer all) -1.21, clearly negative: base, Krenko answered early less often, Krenko never answered early, Sephiroth answered from turn 6, open politics (all answer all), attacks come at us more, attacks come at us less, opponents never hit each other, removed pieces come back fast, slow pod (a turn later), table always focuses us, our answers fire freely)
+NOT ROBUST in every world ../decks/aesi_landfall_v10 -> ../decks/aesi_landfall_v12
+VERDICT: REJECT: gain not above zero in every situation ../decks/aesi_landfall_v10 -> ../decks/aesi_landfall_v12
