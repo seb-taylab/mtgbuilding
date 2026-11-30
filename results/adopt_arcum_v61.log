@@ -1,0 +1,25 @@
+CUT: ['Trickbind']
+ADD: ['Phyrexian Revoker']
+  Phyrexian Revoker | {2} | Artifact Creature — Phyrexian Horror | As this creature enters, choose a nonland card name. / Activated abilities of sources with the chosen name can't be activated.
+ANSWERS (removal, counters, locks): 10 -> 10
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   0.84 [  0.56,  1.12]  A T8/pw [12.2, 36.2]  B T8/pw [12.7, 36.9]
+Krenko answered early less often       gain   0.82 [  0.54,  1.10]  A T8/pw [12.1, 35.0]  B T8/pw [12.6, 35.6]
+Krenko never answered early            gain   0.82 [  0.53,  1.12]  A T8/pw [11.9, 33.9]  B T8/pw [12.4, 34.6]
+Sephiroth answered from turn 6         gain   0.88 [  0.60,  1.17]  A T8/pw [12.3, 37.5]  B T8/pw [12.8, 38.4]
+open politics (all answer all)         gain   0.62 [  0.33,  0.92]  A T8/pw [13.3, 37.2]  B T8/pw [13.7, 37.7]
+attacks come at us more                gain   0.78 [  0.51,  1.06]  A T8/pw [10.8, 31.1]  B T8/pw [11.2, 31.8]
+attacks come at us less                gain   0.78 [  0.52,  1.05]  A T8/pw [13.7, 42.5]  B T8/pw [14.1, 43.3]
+opponents never hit each other         gain   0.78 [  0.51,  1.04]  A T8/pw [11.0, 34.0]  B T8/pw [11.4, 34.7]
+removed pieces come back fast          gain   0.91 [  0.63,  1.19]  A T8/pw [12.3, 35.7]  B T8/pw [12.8, 36.5]
+fast pod (they develop a turn sooner)  gain   0.55 [  0.30,  0.80]  A T8/pw [10.1, 23.9]  B T8/pw [10.3, 24.4]
+slow pod (a turn later)                gain   0.72 [  0.45,  1.00]  A T8/pw [13.1, 40.1]  B T8/pw [13.6, 40.8]
+table always focuses us                gain   0.36 [  0.14,  0.57]  A T8/pw [9.3, 26.0]  B T8/pw [9.5, 26.4]
+table ignores us                       gain   0.72 [  0.43,  1.00]  A T8/pw [15.0, 46.5]  B T8/pw [15.4, 47.1]
+our answers fire freely                gain   0.82 [  0.55,  1.10]  A T8/pw [12.1, 36.1]  B T8/pw [12.5, 37.0]
+pod hits us 2.5x harder (Forge pressure) gain   0.73 [  0.44,  1.02]  A T8/pw [10.2, 21.1]  B T8/pw [10.7, 21.6]
+She-Ra in Krenko's seat (EDHREC combo sample) gain   0.56 [  0.27,  0.85]  A T8/pw [12.1, 31.7]  B T8/pw [12.6, 31.9]
+She-Ra with a line in her opening hand gain   0.52 [  0.22,  0.82]  A T8/pw [12.7, 32.2]  B T8/pw [13.1, 32.4]
+SECOND OPINION: PASS (base +0.84 [+0.56], worst table always focuses us +0.36, clearly negative: none)
+ROBUST ../decks/arcum_v58 -> ../decks/arcum_v61
+VERDICT: ADOPT ../decks/arcum_v58 -> ../decks/arcum_v61

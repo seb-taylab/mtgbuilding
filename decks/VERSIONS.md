@@ -9,10 +9,10 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 | arcum_v54 | v5.4 | starting list (16 Nov tune) | superseded |
 | arcum_v55, v56 | v5.5, v5.6 | earlier trials | superseded |
 | arcum_v57 | v5.7 | earlier tuning | superseded |
-| **arcum_v58** | **v5.8** | God-Pharaoh's Statue -> Buried Ruin | **adopted** (+2.1, all 17 situations) |
+| arcum_v58 | v5.8 | God-Pharaoh's Statue -> Buried Ruin | adopted (+2.1), then superseded by v5.11 |
 | arcum_v59 | v5.9 | Trickbind -> Walking Ballista | rejected (+0.4, negative when focused) |
 | arcum_v60 | v5.10 | Trickbind -> Rapid Hybridization | built, not gated (Revoker screened stronger) |
-| arcum_v61 | v5.11 | Trickbind -> Phyrexian Revoker | in test |
+| **arcum_v61** | **v5.11** | Trickbind -> Phyrexian Revoker | **adopted** (+0.84, all 17 situations) |
 
 ## Winota
 | winota_v13 | v13 | previous list | superseded |

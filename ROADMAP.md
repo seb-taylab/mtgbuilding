@@ -62,3 +62,4 @@ Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lan
   kills fall 13.0 -> 10.3 / 12.6 -> 10.0 (the early fetches go to the Statue, not the engine). v5.8 (Buried Ruin instead) beats every Statue
   version on BOTH: T8 14.6 / 14.8, pod win 46.0 / 40.1 (best Statue version 45.1 / 39.6). v5.8 kept. STATUE_POS=early|late|first switch kept.
 - 30 Nov 2026 - aesi_landfall_v12 (Pongify for Kodama's Reach) REJECTED: -1.0 vs Krenko, +0.5 / +0.75 vs She-Ra (the screen's +2.0 was noise).
+- 30 Nov 2026 - **arcum_v61 (v5.11) ADOPTED** by the strict gate (Trickbind -> Phyrexian Revoker): +0.84 [+0.56, +1.12], positive in all 17 worlds, worst 'table always focuses us' +0.36. Revoker names She-Ra's key activation piece / Krenko. Log: results/adopt_arcum_v61.log.
