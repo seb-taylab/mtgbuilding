@@ -227,3 +227,10 @@ def _():   # at 18 life five 2/2 tokens + Goblin King (6 attackers, 12 damage - 
 def _():   # our commander never chumps: T'Challa (base) vs huge Goblins at low life stays home rather than dying (it used to block and never die)
     g = PV(T=7); g.mylife = 10; t = tchalla(g); k = krenko_swing(g, 1, ['Goblin King', 'Goblin Chieftain', 'Hobgoblin Bandit Lord']); k.engines()
     return g.on(g.cmd) and g.mylife == 10 - 16                 # token + 3 lords = 4 attackers of power 4, none blocked
+@fx('WK-toughness-kill-block')
+def _():   # 30 Nov: Wakanda toughness counts Equipment (Swiftfoot Boots +1/+0, Shadowspear +1/+1): T'Challa with Shadowspear survives a 3-power blocker
+           # that would kill it bare; an opponent's 4/4 blocks and kills a bare 3-toughness T'Challa only if T'Challa's toughness is below 4
+    g = PV(T=7); t = tchalla(g); o = g.pod.opp[1]
+    sp = perm(g, 'Shadowspear'); M().attach(g, sp, t); base = t.t + t.ctr; a = M().toughness(g, t) == base + 1
+    o.bf['Craw Wurm'] = 1; o.blocked_n = 0; kill = o.kill_block(M().power(g, t), set(), t, dry=True, tough=M().toughness(g, t))
+    return a and kill == (M().toughness(g, t) <= 6)

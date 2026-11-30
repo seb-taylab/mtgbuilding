@@ -8,6 +8,7 @@ A carrier kills one opponent per combat (trample does not spill over), so three 
 Lifelink (Shadowspear, Batterskull) feeds Aetherflux Reservoir's 50-life shot; our life is hit by the pod model (Krenko's Goblins, drains).
 Vigilance and first strike are real keywords: a vigilant attacker stays a blocker, a first-strike blocker kills its Goblin first.
 Not modelled: opponents' edicts and artifact wipes, Vanquish the Horde (held)."""
+KILL_BLOCK = __import__('os').environ.get('KILL_BLOCK', '1') == '1'   # opponents block to kill our attackers (0 = old: chump only)
 import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
@@ -50,7 +51,8 @@ def eqinfo(n):
     auto = bool(re.search(r'when (this equipment|' + re.escape(n.lower()) + r') enters[^.]*attach it to target (legendary )?creature you control', L))
     sub = {}                                                                 # restricted equip costs: Equip legendary creature {3}, Equip commander {3}, Equip Hero {3}, Equip Halfling {1}
     for kind, x in re.findall(r'equip (legendary creature|commander|hero|halfling) \{(\d+)\}', L): sub[kind] = int(x)
-    _EQ[n] = dict(p=pw, sc=sc, kw=kw, cost=(min(ec) if ec else 2), leg=sub.get('legendary creature'), sub=sub, auto=auto, germ='living weapon' in L)
+    mt = re.search(r'equipped creature gets [+-]\d+/([+-]\d+)', L); tg = int(mt.group(1)) if mt else 0                 # toughness bonus (30 Nov: kill-blocks)
+    _EQ[n] = dict(p=pw, t=(0 if sc and sc[1] and n not in EQP else tg), sc=sc, kw=kw, cost=(min(ec) if ec else 2), leg=sub.get('legendary creature'), sub=sub, auto=auto, germ='living weapon' in L)
     return _EQ[n]
 def is_eq(c): return 'Equipment' in card(c)['type']
 def is_art(c): return 'Artifact' in card(c)['type']
@@ -184,6 +186,21 @@ class Wakanda(Base):
             if i['sc'] and i['sc'][1]:
                 n = {'artifact': s.n_art(g), 'artench': s.n_art(g) + sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'] and 'Artifact' not in card(q.name)['type']),
                      'land': g.n_lands(), 'equipment': len(s.on_carrier(g, p)), 'equipment_all': len(s.equips(g)), 'creature': g.count(g.is_cre_perm), 'color': 2}[i['sc'][1]]
+                v += i['sc'][0] * n
+        return max(0, v)
+    def toughness(s, g, p):
+        """30 Nov: our creature's toughness with Equipment / Auras (for opponents' kill-blocks). Scaled bonuses (+1/+1 for each ...) add to
+        toughness like power; Hulkbuster Armor / Super State make it 9."""
+        base = 9 if any(e.name == 'Hulkbuster Armor' for e in s.on_carrier(g, p)) or s.aura_on(g, p, 'Super State') else p.t
+        v = base + p.ctr + (s.n_art(g) if 'construct' in p.tags else 0)
+        for a in s.auras_on(g, p):
+            if a.name == 'All That Glitters': v += s.n_art(g)
+            elif a.name == 'Ethereal Armor': v += s.n_ench(g)
+        for e in s.on_carrier(g, p):
+            i = eqinfo(e.name); v += i.get('t', 0)
+            if i['sc'] and i['sc'][1]:
+                n = {'artifact': s.n_art(g), 'artench': s.n_art(g), 'land': g.n_lands(), 'equipment': len(s.on_carrier(g, p)), 'equipment_all': len(s.equips(g)),
+                     'creature': g.count(g.is_cre_perm), 'color': 2}[i['sc'][1]]
                 v += i['sc'][0] * n
         return max(0, v)
     def attach(s, g, e, car):
@@ -880,11 +897,16 @@ class Wakanda(Base):
                 if g.early():
                     okd = [x for x in al_h if min(g.life[x], (21 - g.cdmg[x]) if cmd else 99) > 1]
                     kd = min(okd, key=lambda x: g.life[x]) if okd else kd
+                if KILL_BLOCK and 'indestructible' not in lead.tags and g.pod.opp[kd].kill_block(pw * (2 if ds else 1), set(k), lead, dry=True, tough=s.toughness(g, lead)):
+                    safe = [x for x in al_h if not g.pod.opp[x].kill_block(pw * (2 if ds else 1), set(k), lead, dry=True, tough=s.toughness(g, lead))
+                            and (not g.early() or min(g.life[x], (21 - g.cdmg[x]) if cmd else 99) > 1)]
+                    if safe: kd = min(safe, key=lambda x: g.life[x]); g.stats['avoid_kill_block'] += 1   # 30 Nov: not into a blocker that kills it for free
                 g.force_k = kd; o = g.pod.opp[kd]
                 kk = set(k) | ({'menace'} if not lead.token and 'Menace' in (card(lead.name).get('kw') or []) else set())
                 if 'flying' in lead.tags: kk.add('flying')                 # Akroma's Will
                 if evasive and not (kk & {'flying', 'trample', 'unblockable'}): kk.add('unblockable')   # Rogue's Passage
-                thru = o.block(pw * (2 if ds else 1), kk, g.life[kd])
+                kb = KILL_BLOCK and o.kill_block(pw * (2 if ds else 1), kk | ({'first strike'} if ds else set()), lead, tough=s.toughness(g, lead))   # 30 Nov: a blocker that kills it
+                thru = 0 if kb else o.block(pw * (2 if ds else 1), kk, g.life[kd])
                 blocked = thru <= 0; v2dmg = thru
             else: blocked = True; v2dmg = 0
         else:
@@ -904,7 +926,8 @@ class Wakanda(Base):
         for p in others:
             if v2 and g.force_k is not None:
                 o = g.pod.opp[g.force_k]; pp = s.power(g, p) * (2 if 'double strike' in s.kws(g, p) else 1)
-                thru = o.block(pp, s.kws(g, p), g.life[g.force_k])
+                kb = KILL_BLOCK and o.kill_block(pp, s.kws(g, p), p, tough=s.toughness(g, p))
+                thru = 0 if kb else o.block(pp, s.kws(g, p), g.life[g.force_k])
                 if thru <= 0: continue
                 if s.hit(g, thru, p.name == g.cmd, 'infect' in s.kws(g, p), s.links(g, p), who=p) and s.on_carrier(g, p): s.damage_triggers(g, p)
                 continue

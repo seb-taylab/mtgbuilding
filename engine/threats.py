@@ -259,14 +259,14 @@ class Opp:
         """Untapped creatures able to block a flier: flying / reach cards on the board, plus flying tokens (Bitterblossom Faeries)."""
         n = sum(q for c, q in s.bf.items() if is_cre(c) and re.search(r'\b(Flying|Reach)\b', ' '.join(card(c).get('kw') or [])))
         return n + min(s.fly_tok, s.tok)
-    def kill_block(s, pw, kws, att, dry=False):
+    def kill_block(s, pw, kws, att, dry=False, tough=None):
         """30 Nov: block to KILL our attacker (att, a Perm) with a nontoken creature whose power is at least its toughness, if that blocker
         survives or our attacker is not a token. First strike that kills the blocker first saves ours; indestructible attackers are never
         killed. Returns True if it blocked (no damage through)."""
         g = s.g
         if att is None or 'indestructible' in att.tags or {'flying', 'unblockable'} & set(kws) or 'menace' in kws: return False
         if max(0, s.creatures() - s.tapped_n - getattr(s, 'blocked_n', 0)) < 1: return False
-        tough = att.t + att.ctr
+        tough = att.t + att.ctr if tough is None else tough               # the module may give the real toughness (Equipment, Auras)
         def num(x):
             try: return int(x)
             except (TypeError, ValueError): return 0
