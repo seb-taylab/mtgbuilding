@@ -1,0 +1,2130 @@
+{
+ "cuts": [
+  "Hero's Heirloom",
+  "Caravan Vigil",
+  "Flare of Fortitude",
+  "Swiftfoot Boots",
+  "Chord of Calling",
+  "Federation Resupply",
+  "Sword of Feast and Famine",
+  "Rocket-Powered Goblin Glider",
+  "W'Kabi, Shield of the Nation",
+  "Harmonize",
+  "Conqueror's Flail",
+  "Akroma's Will"
+ ],
+ "pre": {
+  "Aardvark Sloth": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Abbey Griffin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Accorder's Shield": [
+   -1.17,
+   -4.22,
+   1.88
+  ],
+  "Aerial Responder": [
+   -1.17,
+   -4.25,
+   1.92
+  ],
+  "Aeronaut's Wings": [
+   0.33,
+   -1.46,
+   2.13
+  ],
+  "Affa Protector": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Ajani's Sunstriker": [
+   -1.17,
+   -4.29,
+   1.95
+  ],
+  "Alabaster Host Sanctifier": [
+   -0.83,
+   -4.09,
+   2.42
+  ],
+  "Alabaster Kirin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Alaborn Grenadier": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Alaborn Musketeer": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Alert Shu Infantry": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Alpine Watchdog": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Ancient Spider": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Angel of Light": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Angel of Retribution": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Anvilwrought Raptor": [
+   -1.67,
+   -4.97,
+   1.63
+  ],
+  "Arachnoid": [
+   -2.17,
+   -5.14,
+   0.8
+  ],
+  "Archangel": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Archweaver": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Ardent Militia": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Argothian Swine": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Armored Griffin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Armored Pegasus": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Assault Griffin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Aven Sentry": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Aven Skirmisher": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Battlefield Raptor": [
+   -0.67,
+   -3.8,
+   2.47
+  ],
+  "Battle Hurda": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Behemoth Sledge": [
+   2.0,
+   -1.23,
+   5.23
+  ],
+  "Bishop's Soldier": [
+   -0.83,
+   -4.09,
+   2.42
+  ],
+  "Bitterbow Sharpshooters": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Bladed Pinions": [
+   -0.33,
+   -2.35,
+   1.68
+  ],
+  "Border Patrol": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Brambleweft Behemoth": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Brawler's Plate": [
+   -2.83,
+   -4.85,
+   -0.82
+  ],
+  "Brightblade Stoat": [
+   -0.83,
+   -4.09,
+   2.42
+  ],
+  "Brushstrider": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Canopy Spider": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Caravan Hurda": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Cathar's Shield": [
+   -1.17,
+   -4.22,
+   1.88
+  ],
+  "Champion of Arashin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Chapel Geist": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Chardalyn Dragon": [
+   -2.17,
+   -5.14,
+   0.8
+  ],
+  "Charging Badger": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Cloudcrown Oak": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Cloud Crusader": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Cobbled Wings": [
+   -0.67,
+   -2.79,
+   1.45
+  ],
+  "Coiled Tinviper": [
+   -1.5,
+   -4.55,
+   1.55
+  ],
+  "Colorful Feiyi Sparrow": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Colossadactyl": [
+   -1.5,
+   -4.48,
+   1.48
+  ],
+  "Colossal Dreadmaw": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Concordia Pegasus": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Courier Hawk": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Crash of Rhinos": [
+   -1.17,
+   -4.11,
+   1.78
+  ],
+  "Dancing Scimitar": [
+   -1.83,
+   -4.98,
+   1.32
+  ],
+  "Darksteel Gargoyle": [
+   -0.67,
+   -3.8,
+   2.47
+  ],
+  "Darksteel Myr": [
+   -1.83,
+   -4.95,
+   1.28
+  ],
+  "Darksteel Relic": [
+   -0.67,
+   -4.03,
+   2.7
+  ],
+  "Dawn Gryff": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Dawnstrike Paladin": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Daybreak Chaplain": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Defiant Elf": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Diving Griffin": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Duskdale Wurm": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Eagle of the Watch": [
+   -1.83,
+   -4.98,
+   1.32
+  ],
+  "Earthshaking Si": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Ebony Rhino": [
+   -0.67,
+   -3.8,
+   2.47
+  ],
+  "Ekundu Griffin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Eldrazi Devastator": [
+   -1.17,
+   -4.11,
+   1.78
+  ],
+  "Elfhame Wurm": [
+   -1.67,
+   -4.83,
+   1.5
+  ],
+  "Elvish Archers": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Enforcer Griffin": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Exultant Skymarcher": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Faithbearer Paladin": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Fangren Hunter": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Feiyi Snake": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Fencing Ace": [
+   -1.0,
+   -4.2,
+   2.2
+  ],
+  "Force of Savagery": [
+   -1.17,
+   -4.29,
+   1.95
+  ],
+  "Frog-Squirrels": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Garruk's Companion": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Geist of the Moors": [
+   -1.83,
+   -4.98,
+   1.32
+  ],
+  "Ghirapur Osprey": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Ghostly Sentinel": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Giant Mantis": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Giant Spider": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Giant Warthog": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Gnottvold Recluse": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Golden-Tail Disciple": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Gold-Forged Sentinel": [
+   -2.17,
+   -5.14,
+   0.8
+  ],
+  "Goliath Beetle": [
+   -1.83,
+   -4.98,
+   1.32
+  ],
+  "Goliath Spider": [
+   -1.17,
+   -4.11,
+   1.78
+  ],
+  "Gorn Captain": [
+   -1.5,
+   -4.48,
+   1.48
+  ],
+  "Grappler Spider": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Grazing Whiptail": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Greenwood Sentinel": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Griffin Sentinel": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Guardian Lions": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Hawkeye, Clint Barton": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Head of Security": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Healer's Flock": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Healer's Hawk": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Hippo-Cows": [
+   -1.67,
+   -4.83,
+   1.5
+  ],
+  "Hitchclaw Recluse": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Hornet Cobra": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Hovermyr": [
+   -0.83,
+   -4.05,
+   2.39
+  ],
+  "Huatli's Snubhorn": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Iron Giant": [
+   -0.67,
+   -3.8,
+   2.47
+  ],
+  "Iron Tusk Elephant": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Jhovall Queen": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Jhovall Rider": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Keen-Eyed Archers": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Kitesail": [
+   0.33,
+   -1.46,
+   2.13
+  ],
+  "Kitesail Scout": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Kithkin Billyrider": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Knight of Meadowgrain": [
+   -1.17,
+   -4.29,
+   1.95
+  ],
+  "Knight of the Tusk": [
+   -1.83,
+   -4.98,
+   1.32
+  ],
+  "Kor Halberd": [
+   -0.83,
+   -3.81,
+   2.15
+  ],
+  "Land Leeches": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Lantern Kami": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Leonin Skyhunter": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Longbow Archer": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Loxodon Warhammer": [
+   1.33,
+   -1.66,
+   4.33
+  ],
+  "Lucent Liminid": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Lumengrid Gargoyle": [
+   -2.17,
+   -5.14,
+   0.8
+  ],
+  "Magnigoth Sentry": [
+   -1.5,
+   -4.48,
+   1.48
+  ],
+  "Makindi Aeronaut": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Makindi Griffin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Mammoth Spider": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Maned Serval": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Mesa Unicorn": [
+   -0.83,
+   -4.09,
+   2.42
+  ],
+  "Millennial Gargoyle": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Mistral Charger": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Moon Sprite": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Moorish Cavalry": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Mosscoat Goriak": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Moss Kami": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Needleshot Gourna": [
+   -1.83,
+   -4.98,
+   1.32
+  ],
+  "Neurok Hoversail": [
+   -1.0,
+   -3.62,
+   1.62
+  ],
+  "Nightguard Patrol": [
+   -1.5,
+   -4.55,
+   1.55
+  ],
+  "No-Dachi": [
+   -0.83,
+   -3.07,
+   1.41
+  ],
+  "Norwood Archers": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Oakgnarl Warrior": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Ornithopter": [
+   -0.17,
+   -3.46,
+   3.12
+  ],
+  "Pardic Wanderer": [
+   -2.17,
+   -5.14,
+   0.8
+  ],
+  "Pegasus Charger": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Peregrine Griffin": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Pilgrim of the Fires": [
+   -0.67,
+   -3.8,
+   2.47
+  ],
+  "Plated Spider": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Plover Knights": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Porcelain Legionnaire": [
+   -1.0,
+   -4.2,
+   2.2
+  ],
+  "Prized Griffin": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Pygmy Razorback": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Razorfoot Griffin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Rib Cage Spider": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Risen Sanctuary": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Rootbreaker Wurm": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Royal Falcon": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Rustwing Falcon": [
+   -0.67,
+   -3.8,
+   2.47
+  ],
+  "Scion of Ugin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Scryb Sprites": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Segovian Angel": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Sentinel Spider": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Seraph of Dawn": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Seraph of the Suns": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Serra Angel": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Serra Zealot": [
+   -0.67,
+   -3.77,
+   2.44
+  ],
+  "Shadow Glider": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Shepherd of the Lost": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Shining Aerosaur": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Shrike Force": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Sickbay Orderly": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Silverbeak Griffin": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Silverclaw Griffin": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Skyblade of the Legion": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Skyhunter Patrol": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Skyhunter Prowler": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Skyhunter Skirmisher": [
+   -1.5,
+   -4.55,
+   1.55
+  ],
+  "Skyshroud Falcon": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Skysnare Spider": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Skyspear Cavalry": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Skyswirl Harrier": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Sokka, Wolf Cove's Protector": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Spiked Baloth": [
+   -1.5,
+   -4.48,
+   1.48
+  ],
+  "Sporecap Spider": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Spotted Griffin": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Stampeding Rhino": [
+   -1.17,
+   -4.18,
+   1.85
+  ],
+  "Standing Troops": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Starlit Angel": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Steadfast Guard": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Steadfast Paladin": [
+   -0.83,
+   -4.09,
+   2.42
+  ],
+  "Steeple Roc": [
+   -1.33,
+   -4.43,
+   1.77
+  ],
+  "Stomper Cub": [
+   -1.67,
+   -4.83,
+   1.5
+  ],
+  "Stormfront Pegasus": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Story Seeker": [
+   -0.83,
+   -4.09,
+   2.42
+  ],
+  "Sunblade Angel": [
+   -1.83,
+   -4.98,
+   1.32
+  ],
+  "Sungrace Pegasus": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Sun Sentinel": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Sunspire Griffin": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Suntail Hawk": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Swooping Lookout": [
+   -0.17,
+   -3.46,
+   3.12
+  ],
+  "Tajuru Pathwarden": [
+   -1.67,
+   -4.83,
+   1.5
+  ],
+  "Tajuru Snarecaster": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Talarian Hook Spider": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Tangle Mantis": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Territorial Roc": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "The Fabulous Frog-Man": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Thraben Valiant": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Thundering Tanadon": [
+   -1.67,
+   -4.8,
+   1.47
+  ],
+  "Thunder Spirit": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Tormented Angel": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Towering Indrik": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Trained Caracal": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Tree Monkey": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Tundra Wolves": [
+   -0.67,
+   -3.77,
+   2.44
+  ],
+  "Venerable Lammasu": [
+   -1.33,
+   -4.26,
+   1.59
+  ],
+  "Vernadi Shieldmate": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Veteran Cavalier": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Vigilant Baloth": [
+   -2.0,
+   -5.23,
+   1.23
+  ],
+  "Viridian Claw": [
+   -0.5,
+   -2.49,
+   1.49
+  ],
+  "Voiceless Spirit": [
+   -1.5,
+   -4.55,
+   1.55
+  ],
+  "Vulpine Goliath": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Warclamp Mastiff": [
+   -0.67,
+   -3.77,
+   2.44
+  ],
+  "War Mammoth": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Warriors of Wakanda": [
+   -1.5,
+   -4.48,
+   1.48
+  ],
+  "Wary Okapi": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Wild Elephant": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Wild Griffin": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Wildwood Patrol": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Willow Faerie": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Wilt-Leaf Cavaliers": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Woodland Patrol": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Worf, Chief Tactical Officer": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Yavimaya Wurm": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Yotian Medic": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Yotian Soldier": [
+   -1.5,
+   -4.55,
+   1.55
+  ],
+  "Youthful Knight": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Zetalpa, Primal Dawn": [
+   -1.17,
+   -4.11,
+   1.78
+  ]
+ },
+ "screen": {
+  "Behemoth Sledge @ Hero's Heirloom": [
+   1.3,
+   -0.71,
+   3.31
+  ],
+  "Behemoth Sledge @ Caravan Vigil": [
+   -0.3,
+   -1.81,
+   1.21
+  ],
+  "Behemoth Sledge @ Flare of Fortitude": [
+   0.3,
+   -0.76,
+   1.36
+  ],
+  "Loxodon Warhammer @ Hero's Heirloom": [
+   0.9,
+   -0.93,
+   2.73
+  ],
+  "Loxodon Warhammer @ Caravan Vigil": [
+   0.9,
+   -0.93,
+   2.73
+  ],
+  "Loxodon Warhammer @ Flare of Fortitude": [
+   1.0,
+   -0.33,
+   2.33
+  ],
+  "Aeronaut's Wings @ Hero's Heirloom": [
+   0.0,
+   -1.33,
+   1.33
+  ],
+  "Aeronaut's Wings @ Caravan Vigil": [
+   -0.1,
+   -1.45,
+   1.25
+  ],
+  "Aeronaut's Wings @ Flare of Fortitude": [
+   -0.9,
+   -1.8,
+   -0.0
+  ],
+  "Kitesail @ Hero's Heirloom": [
+   0.0,
+   -1.33,
+   1.33
+  ],
+  "Kitesail @ Caravan Vigil": [
+   -0.1,
+   -1.45,
+   1.25
+  ],
+  "Kitesail @ Flare of Fortitude": [
+   -0.9,
+   -1.8,
+   -0.0
+  ],
+  "Ornithopter @ Hero's Heirloom": [
+   -1.0,
+   -3.32,
+   1.32
+  ],
+  "Ornithopter @ Caravan Vigil": [
+   0.4,
+   -0.93,
+   1.73
+  ],
+  "Ornithopter @ Flare of Fortitude": [
+   0.0,
+   -0.55,
+   0.55
+  ],
+  "Swooping Lookout @ Hero's Heirloom": [
+   -0.9,
+   -3.18,
+   1.38
+  ],
+  "Swooping Lookout @ Caravan Vigil": [
+   0.3,
+   -1.02,
+   1.62
+  ],
+  "Swooping Lookout @ Flare of Fortitude": [
+   -0.4,
+   -1.23,
+   0.43
+  ],
+  "Bladed Pinions @ Hero's Heirloom": [
+   -0.3,
+   -1.75,
+   1.15
+  ],
+  "Bladed Pinions @ Caravan Vigil": [
+   -0.2,
+   -1.5,
+   1.1
+  ],
+  "Bladed Pinions @ Flare of Fortitude": [
+   -1.2,
+   -2.16,
+   -0.24
+  ],
+  "Viridian Claw @ Hero's Heirloom": [
+   -0.5,
+   -2.01,
+   1.01
+  ],
+  "Viridian Claw @ Caravan Vigil": [
+   -0.6,
+   -1.87,
+   0.67
+  ],
+  "Viridian Claw @ Flare of Fortitude": [
+   -1.2,
+   -2.3,
+   -0.1
+  ],
+  "Battlefield Raptor @ Hero's Heirloom": [
+   -0.9,
+   -3.13,
+   1.33
+  ],
+  "Battlefield Raptor @ Caravan Vigil": [
+   0.4,
+   -0.9,
+   1.7
+  ],
+  "Battlefield Raptor @ Flare of Fortitude": [
+   -0.3,
+   -1.11,
+   0.51
+  ],
+  "Cobbled Wings @ Hero's Heirloom": [
+   -0.6,
+   -2.09,
+   0.89
+  ],
+  "Cobbled Wings @ Caravan Vigil": [
+   -0.1,
+   -1.39,
+   1.19
+  ],
+  "Cobbled Wings @ Flare of Fortitude": [
+   -1.0,
+   -2.24,
+   0.24
+  ],
+  "Darksteel Gargoyle @ Hero's Heirloom": [
+   -1.6,
+   -3.9,
+   0.7
+  ],
+  "Darksteel Gargoyle @ Caravan Vigil": [
+   -1.1,
+   -2.19,
+   -0.01
+  ],
+  "Darksteel Gargoyle @ Flare of Fortitude": [
+   -0.2,
+   -0.88,
+   0.48
+  ],
+  "Darksteel Relic @ Hero's Heirloom": [
+   -1.3,
+   -3.66,
+   1.06
+  ],
+  "Darksteel Relic @ Caravan Vigil": [
+   -0.6,
+   -1.74,
+   0.54
+  ],
+  "Darksteel Relic @ Flare of Fortitude": [
+   -0.1,
+   -0.62,
+   0.42
+  ],
+  "Ebony Rhino @ Hero's Heirloom": [
+   -1.6,
+   -3.9,
+   0.7
+  ],
+  "Ebony Rhino @ Caravan Vigil": [
+   -0.8,
+   -1.94,
+   0.34
+  ],
+  "Ebony Rhino @ Flare of Fortitude": [
+   -0.1,
+   -0.81,
+   0.61
+  ],
+  "Iron Giant @ Hero's Heirloom": [
+   -1.4,
+   -3.62,
+   0.82
+  ],
+  "Iron Giant @ Caravan Vigil": [
+   -0.5,
+   -1.48,
+   0.48
+  ],
+  "Iron Giant @ Flare of Fortitude": [
+   0.0,
+   -0.55,
+   0.55
+  ],
+  "Pilgrim of the Fires @ Hero's Heirloom": [
+   -1.5,
+   -3.76,
+   0.76
+  ],
+  "Pilgrim of the Fires @ Caravan Vigil": [
+   -0.6,
+   -1.67,
+   0.47
+  ],
+  "Pilgrim of the Fires @ Flare of Fortitude": [
+   -0.2,
+   -0.88,
+   0.48
+  ],
+  "Rustwing Falcon @ Hero's Heirloom": [
+   -0.9,
+   -3.13,
+   1.33
+  ],
+  "Rustwing Falcon @ Caravan Vigil": [
+   0.4,
+   -0.9,
+   1.7
+  ],
+  "Rustwing Falcon @ Flare of Fortitude": [
+   -0.3,
+   -1.11,
+   0.51
+  ],
+  "Serra Zealot @ Hero's Heirloom": [
+   -1.0,
+   -3.25,
+   1.25
+  ],
+  "Serra Zealot @ Caravan Vigil": [
+   0.7,
+   -0.9,
+   2.3
+  ],
+  "Serra Zealot @ Flare of Fortitude": [
+   -0.4,
+   -1.18,
+   0.38
+  ],
+  "Tundra Wolves @ Hero's Heirloom": [
+   -1.3,
+   -3.53,
+   0.93
+  ],
+  "Tundra Wolves @ Caravan Vigil": [
+   0.7,
+   -0.9,
+   2.3
+  ],
+  "Tundra Wolves @ Flare of Fortitude": [
+   -0.4,
+   -1.18,
+   0.38
+  ],
+  "Warclamp Mastiff @ Hero's Heirloom": [
+   -1.3,
+   -3.53,
+   0.93
+  ],
+  "Warclamp Mastiff @ Caravan Vigil": [
+   0.7,
+   -0.9,
+   2.3
+  ],
+  "Warclamp Mastiff @ Flare of Fortitude": [
+   -0.4,
+   -1.18,
+   0.38
+  ],
+  "Alabaster Host Sanctifier @ Hero's Heirloom": [
+   -1.2,
+   -3.45,
+   1.05
+  ],
+  "Alabaster Host Sanctifier @ Caravan Vigil": [
+   1.3,
+   -0.23,
+   2.83
+  ],
+  "Alabaster Host Sanctifier @ Flare of Fortitude": [
+   -0.7,
+   -1.99,
+   0.59
+  ]
+ },
+ "full": {
+  "Behemoth Sledge @ Hero's Heirloom": [
+   1.37,
+   0.29,
+   2.44
+  ],
+  "Alabaster Host Sanctifier @ Caravan Vigil": [
+   0.0,
+   -0.81,
+   0.81
+  ],
+  "Loxodon Warhammer @ Flare of Fortitude": [
+   1.17,
+   0.07,
+   2.26
+  ],
+  "Serra Zealot @ Caravan Vigil": [
+   -0.17,
+   -0.98,
+   0.64
+  ],
+  "Tundra Wolves @ Caravan Vigil": [
+   -0.17,
+   -0.98,
+   0.64
+  ],
+  "Warclamp Mastiff @ Caravan Vigil": [
+   -0.17,
+   -0.98,
+   0.64
+  ],
+  "Ornithopter @ Caravan Vigil": [
+   -0.37,
+   -1.06,
+   0.33
+  ],
+  "Battlefield Raptor @ Caravan Vigil": [
+   -0.4,
+   -1.11,
+   0.31
+  ],
+  "Rustwing Falcon @ Caravan Vigil": [
+   -0.43,
+   -1.14,
+   0.27
+  ],
+  "Swooping Lookout @ Caravan Vigil": [
+   -0.5,
+   -1.21,
+   0.21
+  ]
+ },
+ "pairs": {
+  "Behemoth Sledge + Loxodon Warhammer": {
+   "gain": [
+    2.0,
+    0.65,
+    3.35
+   ],
+   "syn": [
+    -0.53,
+    -1.36,
+    0.3
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude"
+   ]
+  },
+  "Behemoth Sledge + Alabaster Host Sanctifier": {
+   "gain": [
+    0.87,
+    -0.4,
+    2.14
+   ],
+   "syn": [
+    -0.5,
+    -1.04,
+    0.04
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Alabaster Host Sanctifier"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Serra Zealot": {
+   "gain": [
+    0.97,
+    -0.33,
+    2.27
+   ],
+   "syn": [
+    -0.23,
+    -0.66,
+    0.2
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Serra Zealot"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Tundra Wolves": {
+   "gain": [
+    0.97,
+    -0.33,
+    2.27
+   ],
+   "syn": [
+    -0.23,
+    -0.66,
+    0.2
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Tundra Wolves"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Warclamp Mastiff": {
+   "gain": [
+    0.97,
+    -0.33,
+    2.27
+   ],
+   "syn": [
+    -0.23,
+    -0.66,
+    0.2
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Loxodon Warhammer + Alabaster Host Sanctifier": {
+   "gain": [
+    0.53,
+    -0.75,
+    1.82
+   ],
+   "syn": [
+    -0.63,
+    -1.14,
+    -0.12
+   ],
+   "cards": [
+    "Loxodon Warhammer",
+    "Alabaster Host Sanctifier"
+   ],
+   "slots": [
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Loxodon Warhammer + Serra Zealot": {
+   "gain": [
+    0.83,
+    -0.5,
+    2.16
+   ],
+   "syn": [
+    -0.17,
+    -0.56,
+    0.23
+   ],
+   "cards": [
+    "Loxodon Warhammer",
+    "Serra Zealot"
+   ],
+   "slots": [
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Loxodon Warhammer + Tundra Wolves": {
+   "gain": [
+    0.8,
+    -0.53,
+    2.13
+   ],
+   "syn": [
+    -0.2,
+    -0.58,
+    0.18
+   ],
+   "cards": [
+    "Loxodon Warhammer",
+    "Tundra Wolves"
+   ],
+   "slots": [
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Loxodon Warhammer + Warclamp Mastiff": {
+   "gain": [
+    0.8,
+    -0.53,
+    2.13
+   ],
+   "syn": [
+    -0.2,
+    -0.58,
+    0.18
+   ],
+   "cards": [
+    "Loxodon Warhammer",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Alabaster Host Sanctifier + Serra Zealot": {
+   "gain": [
+    -0.13,
+    -1.14,
+    0.87
+   ],
+   "syn": [
+    -0.07,
+    -0.29,
+    0.16
+   ],
+   "cards": [
+    "Alabaster Host Sanctifier",
+    "Serra Zealot"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Alabaster Host Sanctifier + Tundra Wolves": {
+   "gain": [
+    -0.17,
+    -1.17,
+    0.84
+   ],
+   "syn": [
+    -0.07,
+    -0.29,
+    0.16
+   ],
+   "cards": [
+    "Alabaster Host Sanctifier",
+    "Tundra Wolves"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Alabaster Host Sanctifier + Warclamp Mastiff": {
+   "gain": [
+    -0.17,
+    -1.17,
+    0.84
+   ],
+   "syn": [
+    -0.07,
+    -0.29,
+    0.16
+   ],
+   "cards": [
+    "Alabaster Host Sanctifier",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Serra Zealot + Tundra Wolves": {
+   "gain": [
+    -0.4,
+    -1.4,
+    0.6
+   ],
+   "syn": [
+    -0.13,
+    -0.36,
+    0.09
+   ],
+   "cards": [
+    "Serra Zealot",
+    "Tundra Wolves"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Serra Zealot + Warclamp Mastiff": {
+   "gain": [
+    -0.4,
+    -1.4,
+    0.6
+   ],
+   "syn": [
+    -0.13,
+    -0.36,
+    0.09
+   ],
+   "cards": [
+    "Serra Zealot",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Tundra Wolves + Warclamp Mastiff": {
+   "gain": [
+    -0.37,
+    -1.37,
+    0.64
+   ],
+   "syn": [
+    -0.1,
+    -0.32,
+    0.12
+   ],
+   "cards": [
+    "Tundra Wolves",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  }
+ },
+ "triples": {
+  "Alabaster Host Sanctifier + Behemoth Sledge + Loxodon Warhammer": {
+   "gain": [
+    1.53,
+    0.02,
+    3.04
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Alabaster Host Sanctifier"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Loxodon Warhammer + Serra Zealot": {
+   "gain": [
+    1.7,
+    0.16,
+    3.24
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Serra Zealot"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Loxodon Warhammer + Tundra Wolves": {
+   "gain": [
+    1.67,
+    0.13,
+    3.21
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Tundra Wolves"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Loxodon Warhammer + Warclamp Mastiff": {
+   "gain": [
+    1.67,
+    0.13,
+    3.21
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Alabaster Host Sanctifier + Behemoth Sledge + Serra Zealot": {
+   "gain": [
+    0.63,
+    -0.77,
+    2.04
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Serra Zealot",
+    "Alabaster Host Sanctifier"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Behemoth Sledge + Serra Zealot + Tundra Wolves": {
+   "gain": [
+    0.87,
+    -0.53,
+    2.27
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Serra Zealot",
+    "Tundra Wolves"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Behemoth Sledge + Serra Zealot + Warclamp Mastiff": {
+   "gain": [
+    0.87,
+    -0.53,
+    2.27
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Serra Zealot",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Alabaster Host Sanctifier + Behemoth Sledge + Tundra Wolves": {
+   "gain": [
+    0.63,
+    -0.77,
+    2.04
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Tundra Wolves",
+    "Alabaster Host Sanctifier"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Behemoth Sledge + Tundra Wolves + Warclamp Mastiff": {
+   "gain": [
+    0.87,
+    -0.53,
+    2.27
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Tundra Wolves",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  }
+ },
+ "confirm": {
+  "Behemoth Sledge + Loxodon Warhammer": {
+   "gain": [
+    0.32,
+    -0.71,
+    1.34
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude"
+   ]
+  },
+  "Behemoth Sledge + Loxodon Warhammer + Serra Zealot": {
+   "gain": [
+    -0.2,
+    -1.32,
+    0.92
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Serra Zealot"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Loxodon Warhammer + Tundra Wolves": {
+   "gain": [
+    -0.18,
+    -1.3,
+    0.94
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Tundra Wolves"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Loxodon Warhammer + Warclamp Mastiff": {
+   "gain": [
+    -0.18,
+    -1.3,
+    0.94
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Warclamp Mastiff"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge + Loxodon Warhammer + Alabaster Host Sanctifier": {
+   "gain": [
+    -0.22,
+    -1.33,
+    0.89
+   ],
+   "cards": [
+    "Behemoth Sledge",
+    "Loxodon Warhammer",
+    "Alabaster Host Sanctifier"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Behemoth Sledge": {
+   "gain": [
+    -0.03,
+    -0.81,
+    0.75
+   ],
+   "cards": [
+    "Behemoth Sledge"
+   ],
+   "slots": [
+    "Hero's Heirloom"
+   ]
+  },
+  "Loxodon Warhammer": {
+   "gain": [
+    0.5,
+    -0.33,
+    1.33
+   ],
+   "cards": [
+    "Loxodon Warhammer"
+   ],
+   "slots": [
+    "Flare of Fortitude"
+   ]
+  }
+ }
+}

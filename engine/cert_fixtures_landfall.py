@@ -468,3 +468,11 @@ def _():   # Pongify: destroy target creature (no regeneration); its controller 
     for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'): sh.bf[n] = 1
     g2.hand = ['Pongify']; g2.pool_left = 1; g2.mylife = 40; sh.engines()
     return a and g2.mylife > 0 and g2.stats['combo_piece_answered'] == 1
+@fx('LF-uro-escape')
+def _():   # 30 Nov card audit: Uro cast from hand is sacrificed; Escape ({G}{G}{U}{U}, exile five other graveyard cards - nonlands first) casts it
+           # from the graveyard and it stays; its enters / attacks trigger gains 3, draws 1, puts a land from hand
+    g = LG(T=8, lib=['Sol Ring'] * 40, hand=['Forest']); g.bf = [p for p in g.bf if 'land' not in p.tags]
+    for n in ('Forest', 'Forest', 'Island', 'Island'): g.enter(n, sick=False, tags=('land',)).born = 1
+    g.gy = ["Uro, Titan of Nature's Wrath", 'Sol Ring', 'Sol Ring', 'Predict', 'Ponder', 'Brainstorm', 'Forest']; l0 = g.mylife
+    MO().uro_escape(g)
+    return g.on("Uro, Titan of Nature's Wrath") and g.gy == ['Forest'] and g.mylife == l0 + 3 and g.stats['uro_escaped'] == 1

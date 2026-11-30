@@ -1,0 +1,238 @@
+{
+ "cuts": [
+  "Thran Dynamo",
+  "Sword of Feast and Famine",
+  "Shuri's Fabricator",
+  "Fellwar Stone",
+  "Bast, Panther Goddess",
+  "Umezawa's Jitte",
+  "Nettlecyst",
+  "Blackblade Reforged",
+  "Mox Amber",
+  "Inscription of Abundance",
+  "Nature's Lore",
+  "Akroma's Will"
+ ],
+ "screen": {
+  "Mother of Runes @ Thran Dynamo": [
+   -0.92,
+   -2.79,
+   0.95
+  ],
+  "Mother of Runes @ Sword of Feast and Famine": [
+   -0.58,
+   -1.75,
+   0.58
+  ],
+  "Mother of Runes @ Shuri's Fabricator": [
+   -1.17,
+   -2.39,
+   0.05
+  ],
+  "Giver of Runes @ Thran Dynamo": [
+   0.33,
+   -1.41,
+   2.08
+  ],
+  "Giver of Runes @ Sword of Feast and Famine": [
+   -0.5,
+   -1.77,
+   0.77
+  ],
+  "Giver of Runes @ Shuri's Fabricator": [
+   -0.92,
+   -2.17,
+   0.34
+  ],
+  "Ranger-Captain of Eos @ Thran Dynamo": [
+   -0.83,
+   -2.58,
+   0.91
+  ],
+  "Ranger-Captain of Eos @ Sword of Feast and Famine": [
+   -1.5,
+   -2.9,
+   -0.1
+  ],
+  "Ranger-Captain of Eos @ Shuri's Fabricator": [
+   -0.92,
+   -2.08,
+   0.25
+  ],
+  "Aetherflux Reservoir @ Thran Dynamo": [
+   -0.25,
+   -2.16,
+   1.66
+  ],
+  "Aetherflux Reservoir @ Sword of Feast and Famine": [
+   -1.08,
+   -2.62,
+   0.46
+  ],
+  "Aetherflux Reservoir @ Shuri's Fabricator": [
+   1.25,
+   0.26,
+   2.24
+  ]
+ },
+ "full": {
+  "Aetherflux Reservoir @ Shuri's Fabricator": [
+   0.4,
+   -0.17,
+   0.97
+  ],
+  "Giver of Runes @ Thran Dynamo": [
+   -0.28,
+   -1.11,
+   0.56
+  ],
+  "Mother of Runes @ Sword of Feast and Famine": [
+   -0.4,
+   -1.09,
+   0.29
+  ],
+  "Ranger-Captain of Eos @ Thran Dynamo": [
+   -1.52,
+   -2.4,
+   -0.65
+  ]
+ },
+ "pairs": {
+  "Aetherflux Reservoir + Giver of Runes": {
+   "gain": [
+    -0.23,
+    -1.22,
+    0.77
+   ],
+   "syn": [
+    -0.35,
+    -0.66,
+    -0.04
+   ],
+   "cards": [
+    "Aetherflux Reservoir",
+    "Giver of Runes"
+   ],
+   "slots": [
+    "Shuri's Fabricator",
+    "Thran Dynamo"
+   ]
+  },
+  "Aetherflux Reservoir + Mother of Runes": {
+   "gain": [
+    -0.07,
+    -0.96,
+    0.81
+   ],
+   "syn": [
+    -0.07,
+    -0.3,
+    0.15
+   ],
+   "cards": [
+    "Aetherflux Reservoir",
+    "Mother of Runes"
+   ],
+   "slots": [
+    "Shuri's Fabricator",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Aetherflux Reservoir + Ranger-Captain of Eos": {
+   "gain": [
+    -1.27,
+    -2.28,
+    -0.27
+   ],
+   "syn": [
+    -0.15,
+    -0.46,
+    0.16
+   ],
+   "cards": [
+    "Aetherflux Reservoir",
+    "Ranger-Captain of Eos"
+   ],
+   "slots": [
+    "Shuri's Fabricator",
+    "Thran Dynamo"
+   ]
+  },
+  "Giver of Runes + Mother of Runes": {
+   "gain": [
+    -0.62,
+    -1.69,
+    0.44
+   ],
+   "syn": [
+    0.05,
+    -0.24,
+    0.34
+   ],
+   "cards": [
+    "Giver of Runes",
+    "Mother of Runes"
+   ],
+   "slots": [
+    "Thran Dynamo",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Giver of Runes + Ranger-Captain of Eos": {
+   "gain": [
+    -1.0,
+    -2.03,
+    0.03
+   ],
+   "syn": [
+    -0.05,
+    -0.5,
+    0.4
+   ],
+   "cards": [
+    "Giver of Runes",
+    "Ranger-Captain of Eos"
+   ],
+   "slots": [
+    "Thran Dynamo",
+    "Shuri's Fabricator"
+   ]
+  },
+  "Mother of Runes + Ranger-Captain of Eos": {
+   "gain": [
+    -1.48,
+    -2.53,
+    -0.42
+   ],
+   "syn": [
+    0.45,
+    -0.0,
+    0.9
+   ],
+   "cards": [
+    "Mother of Runes",
+    "Ranger-Captain of Eos"
+   ],
+   "slots": [
+    "Sword of Feast and Famine",
+    "Thran Dynamo"
+   ]
+  }
+ },
+ "triples": {},
+ "confirm": {
+  "Aetherflux Reservoir": {
+   "gain": [
+    -0.2,
+    -2.15,
+    1.75
+   ],
+   "cards": [
+    "Aetherflux Reservoir"
+   ],
+   "slots": [
+    "Shuri's Fabricator"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1443 @@
+{
+ "cuts": [
+  "Utopia Sprawl",
+  "Sylvan Library",
+  "O-Naginata",
+  "Bilbo's Ring",
+  "Nature's Lore",
+  "The One Ring",
+  "Sigarda's Aid",
+  "Vibranium Strike Gauntlets",
+  "Rocket-Powered Goblin Glider",
+  "Stonehewer Giant",
+  "Grafted Exoskeleton",
+  "Tamiyo's Safekeeping"
+ ],
+ "pre": {
+  "Lotus Petal": [
+   -1.2,
+   -3.97,
+   1.57
+  ],
+  "Colossus Hammer": [
+   1.6,
+   -2.48,
+   5.68
+  ],
+  "Blackblade Reforged": [
+   -1.0,
+   -3.69,
+   1.69
+  ],
+  "Brightglass Gearhulk": [
+   -0.8,
+   -3.15,
+   1.55
+  ],
+  "Worldly Tutor": [
+   -1.2,
+   -3.55,
+   1.15
+  ],
+  "Veil of Summer": [
+   -0.4,
+   -2.55,
+   1.75
+  ],
+  "Silence": [
+   -1.4,
+   -3.36,
+   0.56
+  ],
+  "Orim's Chant": [
+   -1.8,
+   -3.9,
+   0.3
+  ],
+  "Swords to Plowshares": [
+   -1.4,
+   -3.19,
+   0.39
+  ],
+  "Generous Gift": [
+   -1.2,
+   -3.12,
+   0.72
+  ],
+  "Dispatch": [
+   -1.8,
+   -3.98,
+   0.38
+  ],
+  "Vanquish the Horde": [
+   -2.6,
+   -5.03,
+   -0.17
+  ],
+  "Kaldra Compleat": [
+   -1.6,
+   -5.15,
+   1.95
+  ],
+  "Batterskull": [
+   -0.6,
+   -3.46,
+   2.26
+  ],
+  "Shadowspear": [
+   1.4,
+   -2.81,
+   5.61
+  ],
+  "Leyline Axe": [
+   -1.4,
+   -5.14,
+   2.34
+  ],
+  "Fireshrieker": [
+   -1.4,
+   -3.85,
+   1.05
+  ],
+  "Holy Avenger": [
+   -2.0,
+   -4.34,
+   0.34
+  ],
+  "Sword of Fire and Ice": [
+   -0.4,
+   -2.82,
+   2.02
+  ],
+  "Umezawa's Jitte": [
+   -1.0,
+   -3.45,
+   1.45
+  ],
+  "Commander's Plate": [
+   -0.4,
+   -2.88,
+   2.08
+  ],
+  "Hulkbuster Armor": [
+   0.0,
+   -3.42,
+   3.42
+  ],
+  "Forge Anew": [
+   -1.2,
+   -3.86,
+   1.46
+  ],
+  "Armored Skyhunter": [
+   -1.8,
+   -4.24,
+   0.64
+  ],
+  "Captain America, Liberator": [
+   -1.8,
+   -4.48,
+   0.88
+  ],
+  "Shuri, the Black Panther": [
+   -0.8,
+   -3.09,
+   1.49
+  ],
+  "Ironsoul Enforcer": [
+   -0.2,
+   -2.52,
+   2.12
+  ],
+  "Storm, Queen of Wakanda": [
+   -2.2,
+   -4.3,
+   -0.1
+  ],
+  "Bast, Panther Goddess": [
+   -4.0,
+   -6.37,
+   -1.63
+  ],
+  "Sram, Senior Edificer": [
+   -0.4,
+   -3.18,
+   2.38
+  ],
+  "Ardenn, Intrepid Archaeologist": [
+   -2.2,
+   -4.88,
+   0.48
+  ],
+  "Mother of Runes": [
+   -2.4,
+   -4.99,
+   0.19
+  ],
+  "Giver of Runes": [
+   -0.8,
+   -3.09,
+   1.49
+  ],
+  "Kuldotha Forgemaster": [
+   0.2,
+   -2.82,
+   3.22
+  ],
+  "Shuri's Fabricator": [
+   -3.6,
+   -6.86,
+   -0.34
+  ],
+  "Chrome Mox": [
+   -3.2,
+   -6.6,
+   0.2
+  ],
+  "Three Visits": [
+   -1.0,
+   -3.11,
+   1.11
+  ],
+  "Path to Exile": [
+   -2.2,
+   -4.37,
+   -0.03
+  ],
+  "Beast Within": [
+   -1.2,
+   -3.12,
+   0.72
+  ],
+  "Force of Vigor": [
+   -0.6,
+   -2.71,
+   1.51
+  ],
+  "Search for Glory": [
+   -2.4,
+   -5.1,
+   0.3
+  ],
+  "Summoner's Pact": [
+   -2.4,
+   -4.74,
+   -0.06
+  ],
+  "Clever Concealment": [
+   -0.8,
+   -3.02,
+   1.42
+  ],
+  "Inscription of Abundance": [
+   -2.0,
+   -4.47,
+   0.47
+  ],
+  "Avacyn's Pilgrim": [
+   -0.8,
+   -3.58,
+   1.98
+  ],
+  "Ranger-Captain of Eos": [
+   -3.2,
+   -5.39,
+   -1.01
+  ],
+  "Aetherflux Reservoir": [
+   -2.2,
+   -4.76,
+   0.36
+  ],
+  "Hydra Omnivore": [
+   -2.2,
+   -3.98,
+   -0.42
+  ],
+  "Rancor": [
+   -2.0,
+   -4.82,
+   0.82
+  ],
+  "Ethereal Armor": [
+   -2.4,
+   -5.1,
+   0.3
+  ],
+  "Danitha Capashen, Paragon": [
+   -3.4,
+   -5.69,
+   -1.11
+  ],
+  "Kor Spiritdancer": [
+   -3.0,
+   -5.36,
+   -0.64
+  ],
+  "Sarinth Steelseeker": [
+   -1.4,
+   -3.85,
+   1.05
+  ],
+  "Yotian Dissident": [
+   -2.8,
+   -5.5,
+   -0.1
+  ],
+  "Sensei's Divining Top": [
+   -3.4,
+   -6.0,
+   -0.8
+  ],
+  "The Ten Rings": [
+   0.0,
+   -2.83,
+   2.83
+  ],
+  "Portal to Phyrexia": [
+   0.6,
+   -1.79,
+   2.99
+  ],
+  "Open the Vaults": [
+   -0.6,
+   -2.48,
+   1.28
+  ],
+  "Akroma's Memorial": [
+   -0.6,
+   -3.23,
+   2.03
+  ],
+  "Eldrazi Displacer": [
+   -2.4,
+   -4.6,
+   -0.2
+  ],
+  "Emiel the Blessed": [
+   -3.8,
+   -6.08,
+   -1.52
+  ],
+  "Krark-Clan Ironworks": [
+   -3.4,
+   -6.34,
+   -0.46
+  ],
+  "Ashnod's Altar": [
+   -2.4,
+   -4.53,
+   -0.27
+  ],
+  "Roaming Throne": [
+   -1.2,
+   -3.55,
+   1.15
+  ],
+  "Anointed Procession": [
+   -2.6,
+   -4.83,
+   -0.37
+  ],
+  "Myr Battlesphere": [
+   -0.8,
+   -3.34,
+   1.74
+  ],
+  "Kozilek's Predator": [
+   -4.2,
+   -6.6,
+   -1.8
+  ],
+  "Walking Ballista": [
+   -1.2,
+   -3.35,
+   0.95
+  ],
+  "The Ozolith": [
+   -1.4,
+   -3.72,
+   0.92
+  ],
+  "Inspiring Statuary": [
+   -2.4,
+   -4.67,
+   -0.13
+  ],
+  "Amulet of Vigor": [
+   -1.2,
+   -3.68,
+   1.28
+  ],
+  "Darksteel Colossus": [
+   -1.4,
+   -3.36,
+   0.56
+  ],
+  "Unwinding Clock": [
+   -2.6,
+   -5.33,
+   0.13
+  ],
+  "Akroma's Vengeance": [
+   -2.8,
+   -5.2,
+   -0.4
+  ],
+  "Bastion Protector": [
+   -0.8,
+   -2.72,
+   1.12
+  ],
+  "Champion's Helm": [
+   -0.2,
+   -3.06,
+   2.66
+  ],
+  "Mithril Coat": [
+   -1.6,
+   -3.43,
+   0.23
+  ],
+  "Darksteel Plate": [
+   -1.6,
+   -3.51,
+   0.31
+  ],
+  "Shalai, Voice of Plenty": [
+   -3.6,
+   -5.7,
+   -1.5
+  ],
+  "Sigarda, Heron's Grace": [
+   -3.4,
+   -5.47,
+   -1.33
+  ],
+  "Selfless Spirit": [
+   -1.8,
+   -3.98,
+   0.38
+  ],
+  "Sword of Feast and Famine": [
+   1.4,
+   -1.66,
+   4.46
+  ],
+  "Sword of Light and Shadow": [
+   -0.6,
+   -3.17,
+   1.97
+  ],
+  "Sword of War and Peace": [
+   0.4,
+   -2.02,
+   2.82
+  ],
+  "Maul of the Skyclaves": [
+   -0.8,
+   -3.4,
+   1.8
+  ],
+  "W'Kabi, Shield of the Nation": [
+   -0.6,
+   -3.11,
+   1.91
+  ],
+  "Steelshaper Apprentice": [
+   -3.2,
+   -5.59,
+   -0.81
+  ]
+ },
+ "screen": {
+  "Colossus Hammer @ Utopia Sprawl": [
+   -0.2,
+   -2.96,
+   2.56
+  ],
+  "Colossus Hammer @ Sylvan Library": [
+   2.1,
+   -0.46,
+   4.66
+  ],
+  "Colossus Hammer @ O-Naginata": [
+   0.8,
+   -1.68,
+   3.28
+  ],
+  "Shadowspear @ Utopia Sprawl": [
+   0.7,
+   -2.19,
+   3.59
+  ],
+  "Shadowspear @ Sylvan Library": [
+   2.0,
+   -0.7,
+   4.7
+  ],
+  "Shadowspear @ O-Naginata": [
+   3.0,
+   0.21,
+   5.79
+  ],
+  "Sword of Feast and Famine @ Utopia Sprawl": [
+   0.3,
+   -1.63,
+   2.23
+  ],
+  "Sword of Feast and Famine @ Sylvan Library": [
+   0.9,
+   -0.32,
+   2.12
+  ],
+  "Sword of Feast and Famine @ O-Naginata": [
+   1.6,
+   -0.51,
+   3.71
+  ],
+  "Portal to Phyrexia @ Utopia Sprawl": [
+   0.2,
+   -1.62,
+   2.02
+  ],
+  "Portal to Phyrexia @ Sylvan Library": [
+   -0.3,
+   -1.95,
+   1.35
+  ],
+  "Portal to Phyrexia @ O-Naginata": [
+   -0.7,
+   -2.57,
+   1.17
+  ],
+  "Sword of War and Peace @ Utopia Sprawl": [
+   -0.9,
+   -2.71,
+   0.91
+  ],
+  "Sword of War and Peace @ Sylvan Library": [
+   0.5,
+   -0.93,
+   1.93
+  ],
+  "Sword of War and Peace @ O-Naginata": [
+   0.5,
+   -1.57,
+   2.57
+  ],
+  "Kuldotha Forgemaster @ Utopia Sprawl": [
+   -1.0,
+   -3.06,
+   1.06
+  ],
+  "Kuldotha Forgemaster @ Sylvan Library": [
+   0.3,
+   -1.26,
+   1.86
+  ],
+  "Kuldotha Forgemaster @ O-Naginata": [
+   0.7,
+   -1.35,
+   2.75
+  ],
+  "Hulkbuster Armor @ Utopia Sprawl": [
+   0.2,
+   -2.27,
+   2.67
+  ],
+  "Hulkbuster Armor @ Sylvan Library": [
+   -1.0,
+   -2.3,
+   0.3
+  ],
+  "Hulkbuster Armor @ O-Naginata": [
+   0.9,
+   -1.11,
+   2.91
+  ],
+  "The Ten Rings @ Utopia Sprawl": [
+   -0.9,
+   -3.06,
+   1.26
+  ],
+  "The Ten Rings @ Sylvan Library": [
+   0.4,
+   -1.07,
+   1.87
+  ],
+  "The Ten Rings @ O-Naginata": [
+   -0.8,
+   -2.78,
+   1.18
+  ],
+  "Ironsoul Enforcer @ Utopia Sprawl": [
+   -1.0,
+   -2.84,
+   0.84
+  ],
+  "Ironsoul Enforcer @ Sylvan Library": [
+   0.6,
+   -0.79,
+   1.99
+  ],
+  "Ironsoul Enforcer @ O-Naginata": [
+   0.3,
+   -1.75,
+   2.35
+  ],
+  "Champion's Helm @ Utopia Sprawl": [
+   -1.3,
+   -3.17,
+   0.57
+  ],
+  "Champion's Helm @ Sylvan Library": [
+   0.4,
+   -0.81,
+   1.61
+  ],
+  "Champion's Helm @ O-Naginata": [
+   0.2,
+   -1.78,
+   2.18
+  ],
+  "Veil of Summer @ Utopia Sprawl": [
+   -0.6,
+   -2.14,
+   0.94
+  ],
+  "Veil of Summer @ Sylvan Library": [
+   0.5,
+   -0.63,
+   1.63
+  ],
+  "Veil of Summer @ O-Naginata": [
+   0.6,
+   -1.36,
+   2.56
+  ],
+  "Sword of Fire and Ice @ Utopia Sprawl": [
+   -0.8,
+   -2.64,
+   1.04
+  ],
+  "Sword of Fire and Ice @ Sylvan Library": [
+   0.8,
+   -0.67,
+   2.27
+  ],
+  "Sword of Fire and Ice @ O-Naginata": [
+   0.6,
+   -1.49,
+   2.69
+  ],
+  "Commander's Plate @ Utopia Sprawl": [
+   0.1,
+   -1.75,
+   1.95
+  ],
+  "Commander's Plate @ Sylvan Library": [
+   0.7,
+   -0.28,
+   1.68
+  ],
+  "Commander's Plate @ O-Naginata": [
+   0.2,
+   -1.42,
+   1.82
+  ],
+  "Sram, Senior Edificer @ Utopia Sprawl": [
+   -1.0,
+   -2.8,
+   0.8
+  ],
+  "Sram, Senior Edificer @ Sylvan Library": [
+   0.2,
+   -0.91,
+   1.31
+  ],
+  "Sram, Senior Edificer @ O-Naginata": [
+   1.1,
+   -1.09,
+   3.29
+  ],
+  "Batterskull @ Utopia Sprawl": [
+   -0.8,
+   -2.91,
+   1.31
+  ],
+  "Batterskull @ Sylvan Library": [
+   0.5,
+   -1.18,
+   2.18
+  ],
+  "Batterskull @ O-Naginata": [
+   0.6,
+   -1.51,
+   2.71
+  ],
+  "Force of Vigor @ Utopia Sprawl": [
+   -1.0,
+   -2.52,
+   0.52
+  ],
+  "Force of Vigor @ Sylvan Library": [
+   -0.5,
+   -1.48,
+   0.48
+  ],
+  "Force of Vigor @ O-Naginata": [
+   0.1,
+   -1.97,
+   2.17
+  ],
+  "Open the Vaults @ Utopia Sprawl": [
+   -0.4,
+   -1.92,
+   1.12
+  ],
+  "Open the Vaults @ Sylvan Library": [
+   0.4,
+   -0.87,
+   1.67
+  ],
+  "Open the Vaults @ O-Naginata": [
+   0.8,
+   -1.06,
+   2.66
+  ],
+  "Akroma's Memorial @ Utopia Sprawl": [
+   -0.6,
+   -2.44,
+   1.24
+  ],
+  "Akroma's Memorial @ Sylvan Library": [
+   0.3,
+   -1.02,
+   1.62
+  ],
+  "Akroma's Memorial @ O-Naginata": [
+   -0.1,
+   -1.99,
+   1.79
+  ],
+  "Sword of Light and Shadow @ Utopia Sprawl": [
+   -0.2,
+   -2.24,
+   1.84
+  ],
+  "Sword of Light and Shadow @ Sylvan Library": [
+   1.2,
+   -0.29,
+   2.69
+  ],
+  "Sword of Light and Shadow @ O-Naginata": [
+   1.9,
+   -0.27,
+   4.07
+  ],
+  "W'Kabi, Shield of the Nation @ Utopia Sprawl": [
+   -1.1,
+   -2.75,
+   0.55
+  ],
+  "W'Kabi, Shield of the Nation @ Sylvan Library": [
+   1.2,
+   -0.21,
+   2.61
+  ],
+  "W'Kabi, Shield of the Nation @ O-Naginata": [
+   0.9,
+   -1.22,
+   3.02
+  ],
+  "Brightglass Gearhulk @ Utopia Sprawl": [
+   -0.6,
+   -2.31,
+   1.11
+  ],
+  "Brightglass Gearhulk @ Sylvan Library": [
+   0.6,
+   -0.47,
+   1.67
+  ],
+  "Brightglass Gearhulk @ O-Naginata": [
+   1.0,
+   -0.88,
+   2.88
+  ],
+  "Shuri, the Black Panther @ Utopia Sprawl": [
+   -0.7,
+   -2.35,
+   0.95
+  ],
+  "Shuri, the Black Panther @ Sylvan Library": [
+   0.4,
+   -0.81,
+   1.61
+  ],
+  "Shuri, the Black Panther @ O-Naginata": [
+   0.6,
+   -1.58,
+   2.78
+  ],
+  "Giver of Runes @ Utopia Sprawl": [
+   -0.7,
+   -2.18,
+   0.78
+  ],
+  "Giver of Runes @ Sylvan Library": [
+   0.7,
+   -0.7,
+   2.1
+  ],
+  "Giver of Runes @ O-Naginata": [
+   1.2,
+   -0.78,
+   3.18
+  ],
+  "Clever Concealment @ Utopia Sprawl": [
+   -0.6,
+   -2.22,
+   1.02
+  ],
+  "Clever Concealment @ Sylvan Library": [
+   0.5,
+   -0.63,
+   1.63
+  ],
+  "Clever Concealment @ O-Naginata": [
+   1.0,
+   -0.82,
+   2.82
+  ]
+ },
+ "full": {
+  "Shadowspear @ O-Naginata": [
+   2.37,
+   0.7,
+   4.04
+  ],
+  "Colossus Hammer @ Sylvan Library": [
+   1.57,
+   0.17,
+   2.97
+  ],
+  "Sword of Light and Shadow @ O-Naginata": [
+   0.87,
+   -0.41,
+   2.15
+  ],
+  "Sword of Feast and Famine @ O-Naginata": [
+   0.6,
+   -0.65,
+   1.85
+  ],
+  "W'Kabi, Shield of the Nation @ Sylvan Library": [
+   1.23,
+   0.39,
+   2.08
+  ],
+  "Giver of Runes @ O-Naginata": [
+   0.57,
+   -0.61,
+   1.74
+  ],
+  "Sram, Senior Edificer @ O-Naginata": [
+   0.8,
+   -0.53,
+   2.13
+  ],
+  "Brightglass Gearhulk @ O-Naginata": [
+   0.07,
+   -1.07,
+   1.2
+  ],
+  "Clever Concealment @ O-Naginata": [
+   0.23,
+   -0.86,
+   1.33
+  ],
+  "Hulkbuster Armor @ O-Naginata": [
+   -0.07,
+   -1.3,
+   1.17
+  ],
+  "Sword of Fire and Ice @ Sylvan Library": [
+   1.07,
+   0.11,
+   2.02
+  ],
+  "Open the Vaults @ O-Naginata": [
+   -0.07,
+   -1.16,
+   1.03
+  ]
+ },
+ "pairs": {
+  "Shadowspear + Colossus Hammer": {
+   "gain": [
+    3.03,
+    1.18,
+    4.88
+   ],
+   "syn": [
+    -0.9,
+    -2.17,
+    0.37
+   ],
+   "cards": [
+    "Shadowspear",
+    "Colossus Hammer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear + W'Kabi, Shield of the Nation": {
+   "gain": [
+    3.2,
+    1.42,
+    4.98
+   ],
+   "syn": [
+    -0.4,
+    -1.09,
+    0.29
+   ],
+   "cards": [
+    "Shadowspear",
+    "W'Kabi, Shield of the Nation"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear + Sword of Fire and Ice": {
+   "gain": [
+    3.27,
+    1.44,
+    5.09
+   ],
+   "syn": [
+    -0.17,
+    -0.96,
+    0.63
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Fire and Ice"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear + Sword of Light and Shadow": {
+   "gain": [
+    3.7,
+    1.9,
+    5.5
+   ],
+   "syn": [
+    -0.4,
+    -1.19,
+    0.39
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear + Sram, Senior Edificer": {
+   "gain": [
+    3.07,
+    1.3,
+    4.83
+   ],
+   "syn": [
+    -0.17,
+    -1.08,
+    0.75
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Colossus Hammer + W'Kabi, Shield of the Nation": {
+   "gain": [
+    1.6,
+    -0.09,
+    3.29
+   ],
+   "syn": [
+    -0.47,
+    -1.39,
+    0.46
+   ],
+   "cards": [
+    "Colossus Hammer",
+    "W'Kabi, Shield of the Nation"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "Colossus Hammer + Sword of Fire and Ice": {
+   "gain": [
+    0.5,
+    -1.25,
+    2.25
+   ],
+   "syn": [
+    -0.97,
+    -1.86,
+    -0.07
+   ],
+   "cards": [
+    "Colossus Hammer",
+    "Sword of Fire and Ice"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "Colossus Hammer + Sword of Light and Shadow": {
+   "gain": [
+    1.3,
+    -0.44,
+    3.04
+   ],
+   "syn": [
+    -1.13,
+    -2.04,
+    -0.22
+   ],
+   "cards": [
+    "Colossus Hammer",
+    "Sword of Light and Shadow"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "Colossus Hammer + Sram, Senior Edificer": {
+   "gain": [
+    1.97,
+    0.16,
+    3.77
+   ],
+   "syn": [
+    -0.4,
+    -1.37,
+    0.57
+   ],
+   "cards": [
+    "Colossus Hammer",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "W'Kabi, Shield of the Nation + Sword of Fire and Ice": {
+   "gain": [
+    0.87,
+    -0.57,
+    2.3
+   ],
+   "syn": [
+    -0.27,
+    -0.9,
+    0.37
+   ],
+   "cards": [
+    "W'Kabi, Shield of the Nation",
+    "Sword of Fire and Ice"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "W'Kabi, Shield of the Nation + Sword of Light and Shadow": {
+   "gain": [
+    1.83,
+    0.39,
+    3.28
+   ],
+   "syn": [
+    -0.27,
+    -0.88,
+    0.35
+   ],
+   "cards": [
+    "W'Kabi, Shield of the Nation",
+    "Sword of Light and Shadow"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "W'Kabi, Shield of the Nation + Sram, Senior Edificer": {
+   "gain": [
+    1.57,
+    0.03,
+    3.1
+   ],
+   "syn": [
+    -0.47,
+    -1.04,
+    0.11
+   ],
+   "cards": [
+    "W'Kabi, Shield of the Nation",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "Sword of Fire and Ice + Sword of Light and Shadow": {
+   "gain": [
+    1.23,
+    -0.26,
+    2.72
+   ],
+   "syn": [
+    -0.7,
+    -1.38,
+    -0.02
+   ],
+   "cards": [
+    "Sword of Fire and Ice",
+    "Sword of Light and Shadow"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "Sword of Fire and Ice + Sram, Senior Edificer": {
+   "gain": [
+    1.47,
+    -0.11,
+    3.04
+   ],
+   "syn": [
+    -0.4,
+    -0.99,
+    0.19
+   ],
+   "cards": [
+    "Sword of Fire and Ice",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "Sylvan Library",
+    "O-Naginata"
+   ]
+  },
+  "Sword of Light and Shadow + Sram, Senior Edificer": {
+   "gain": [
+    1.47,
+    0.03,
+    2.9
+   ],
+   "syn": [
+    -0.27,
+    -0.98,
+    0.45
+   ],
+   "cards": [
+    "Sword of Light and Shadow",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  }
+ },
+ "triples": {
+  "Colossus Hammer + Shadowspear + Sword of Light and Shadow": {
+   "gain": [
+    1.87,
+    -0.09,
+    3.83
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow",
+    "Colossus Hammer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + Sword of Light and Shadow + W'Kabi, Shield of the Nation": {
+   "gain": [
+    3.27,
+    1.36,
+    5.17
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow",
+    "W'Kabi, Shield of the Nation"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + Sword of Fire and Ice + Sword of Light and Shadow": {
+   "gain": [
+    2.2,
+    0.19,
+    4.21
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow",
+    "Sword of Fire and Ice"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + Sram, Senior Edificer + Sword of Light and Shadow": {
+   "gain": [
+    3.17,
+    1.21,
+    5.13
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Colossus Hammer + Shadowspear + Sword of Fire and Ice": {
+   "gain": [
+    1.73,
+    -0.25,
+    3.72
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Fire and Ice",
+    "Colossus Hammer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + Sword of Fire and Ice + W'Kabi, Shield of the Nation": {
+   "gain": [
+    2.93,
+    1.0,
+    4.87
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Fire and Ice",
+    "W'Kabi, Shield of the Nation"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + Sram, Senior Edificer + Sword of Fire and Ice": {
+   "gain": [
+    2.93,
+    0.94,
+    4.93
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Fire and Ice",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Colossus Hammer + Shadowspear + W'Kabi, Shield of the Nation": {
+   "gain": [
+    1.33,
+    -0.6,
+    3.27
+   ],
+   "cards": [
+    "Shadowspear",
+    "W'Kabi, Shield of the Nation",
+    "Colossus Hammer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + Sram, Senior Edificer + W'Kabi, Shield of the Nation": {
+   "gain": [
+    2.77,
+    0.81,
+    4.73
+   ],
+   "cards": [
+    "Shadowspear",
+    "W'Kabi, Shield of the Nation",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  }
+ },
+ "confirm": {
+  "Shadowspear + Sword of Light and Shadow": {
+   "gain": [
+    2.17,
+    0.82,
+    3.51
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear + Sword of Fire and Ice": {
+   "gain": [
+    2.0,
+    0.64,
+    3.36
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Fire and Ice"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear + Sword of Light and Shadow + W'Kabi, Shield of the Nation": {
+   "gain": [
+    2.65,
+    1.22,
+    4.08
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow",
+    "W'Kabi, Shield of the Nation"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + W'Kabi, Shield of the Nation": {
+   "gain": [
+    1.98,
+    0.66,
+    3.31
+   ],
+   "cards": [
+    "Shadowspear",
+    "W'Kabi, Shield of the Nation"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear + Sword of Light and Shadow + Sram, Senior Edificer": {
+   "gain": [
+    2.83,
+    1.37,
+    4.3
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sword of Light and Shadow",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library",
+    "Utopia Sprawl"
+   ]
+  },
+  "Shadowspear + Sram, Senior Edificer": {
+   "gain": [
+    2.28,
+    0.93,
+    3.64
+   ],
+   "cards": [
+    "Shadowspear",
+    "Sram, Senior Edificer"
+   ],
+   "slots": [
+    "O-Naginata",
+    "Sylvan Library"
+   ]
+  },
+  "Shadowspear": {
+   "gain": [
+    1.72,
+    0.52,
+    2.91
+   ],
+   "cards": [
+    "Shadowspear"
+   ],
+   "slots": [
+    "O-Naginata"
+   ]
+  }
+ }
+}

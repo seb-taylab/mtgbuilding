@@ -1,0 +1,1564 @@
+{
+ "cuts": [
+  "Hero's Heirloom",
+  "Caravan Vigil",
+  "Flare of Fortitude",
+  "Swiftfoot Boots",
+  "Chord of Calling",
+  "Federation Resupply",
+  "Sword of Feast and Famine",
+  "Rocket-Powered Goblin Glider",
+  "W'Kabi, Shield of the Nation",
+  "Harmonize",
+  "Conqueror's Flail",
+  "Akroma's Will"
+ ],
+ "pre": {
+  "Lotus Petal": [
+   -0.33,
+   -3.95,
+   3.28
+  ],
+  "Birds of Paradise": [
+   -0.5,
+   -3.76,
+   2.76
+  ],
+  "Utopia Sprawl": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Colossus Hammer": [
+   -2.67,
+   -6.3,
+   0.96
+  ],
+  "Vibranium Strike Gauntlets": [
+   2.17,
+   -1.24,
+   5.57
+  ],
+  "Blackblade Reforged": [
+   -1.17,
+   -4.22,
+   1.88
+  ],
+  "O-Naginata": [
+   -1.33,
+   -3.18,
+   0.51
+  ],
+  "Worldly Tutor": [
+   1.33,
+   -1.66,
+   4.33
+  ],
+  "Sylvan Library": [
+   -0.83,
+   -3.74,
+   2.07
+  ],
+  "Veil of Summer": [
+   -0.67,
+   -4.03,
+   2.7
+  ],
+  "Silence": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Orim's Chant": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Swords to Plowshares": [
+   -1.5,
+   -4.37,
+   1.37
+  ],
+  "Generous Gift": [
+   -1.33,
+   -4.63,
+   1.97
+  ],
+  "Dispatch": [
+   -1.67,
+   -4.62,
+   1.29
+  ],
+  "Vanquish the Horde": [
+   -1.67,
+   -4.44,
+   1.1
+  ],
+  "Kaldra Compleat": [
+   -1.5,
+   -4.75,
+   1.75
+  ],
+  "Batterskull": [
+   -1.5,
+   -4.25,
+   1.25
+  ],
+  "Leyline Axe": [
+   -0.5,
+   -3.52,
+   2.52
+  ],
+  "Fireshrieker": [
+   -1.83,
+   -4.38,
+   0.71
+  ],
+  "Holy Avenger": [
+   -1.67,
+   -4.48,
+   1.14
+  ],
+  "Sword of Fire and Ice": [
+   -1.5,
+   -4.09,
+   1.09
+  ],
+  "Umezawa's Jitte": [
+   -0.67,
+   -2.68,
+   1.35
+  ],
+  "Commander's Plate": [
+   -1.5,
+   -4.91,
+   1.91
+  ],
+  "Hulkbuster Armor": [
+   0.83,
+   -1.88,
+   3.55
+  ],
+  "Bilbo's Ring": [
+   -0.17,
+   -2.46,
+   2.12
+  ],
+  "Forge Anew": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Armored Skyhunter": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Captain America, Liberator": [
+   -1.0,
+   -4.0,
+   2.0
+  ],
+  "Shuri, the Black Panther": [
+   -0.33,
+   -3.7,
+   3.04
+  ],
+  "Ironsoul Enforcer": [
+   -1.17,
+   -4.22,
+   1.88
+  ],
+  "Storm, Queen of Wakanda": [
+   -0.67,
+   -3.84,
+   2.5
+  ],
+  "Bast, Panther Goddess": [
+   -1.67,
+   -4.77,
+   1.43
+  ],
+  "Ardenn, Intrepid Archaeologist": [
+   -2.0,
+   -5.23,
+   1.23
+  ],
+  "Mother of Runes": [
+   -1.83,
+   -4.95,
+   1.28
+  ],
+  "+2 Mace": [
+   -0.67,
+   -3.2,
+   1.87
+  ],
+  "Accorder Paladin": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Adeline, Resplendent Cathar": [
+   -1.0,
+   -4.14,
+   2.14
+  ],
+  "Bone Saw": [
+   -0.33,
+   -3.03,
+   2.36
+  ],
+  "Bonesplitter": [
+   -1.5,
+   -3.92,
+   0.92
+  ],
+  "Bronze Sword": [
+   -1.67,
+   -4.55,
+   1.22
+  ],
+  "Cultist's Staff": [
+   -0.83,
+   -3.07,
+   1.41
+  ],
+  "Darksteel Axe": [
+   -1.0,
+   -3.62,
+   1.62
+  ],
+  "Greataxe": [
+   -2.33,
+   -5.46,
+   0.79
+  ],
+  "Greatsword": [
+   -3.17,
+   -5.78,
+   -0.55
+  ],
+  "Hero of Bladehold": [
+   -2.0,
+   -5.13,
+   1.13
+  ],
+  "Honed Khopesh": [
+   -1.5,
+   -3.92,
+   0.92
+  ],
+  "Kite Shield": [
+   -1.17,
+   -4.22,
+   1.88
+  ],
+  "Leonin Scimitar": [
+   -1.5,
+   -3.92,
+   0.92
+  ],
+  "Leonin Warleader": [
+   -1.83,
+   -4.88,
+   1.21
+  ],
+  "Loxodon Partisan": [
+   -1.67,
+   -4.83,
+   1.5
+  ],
+  "Marauder's Axe": [
+   -0.33,
+   -2.24,
+   1.57
+  ],
+  "Moonsilver Spear": [
+   -2.0,
+   -4.57,
+   0.57
+  ],
+  "Ogre's Cleaver": [
+   -1.33,
+   -4.03,
+   1.36
+  ],
+  "Riot Gear": [
+   -0.17,
+   -2.05,
+   1.71
+  ],
+  "Short Sword": [
+   -1.5,
+   -3.92,
+   0.92
+  ],
+  "Shuko": [
+   -1.17,
+   -3.88,
+   1.55
+  ],
+  "Slagwurm Armor": [
+   -2.0,
+   -4.95,
+   0.95
+  ],
+  "Snow Villiers": [
+   -1.33,
+   -4.33,
+   1.66
+  ],
+  "Torch Gauntlet": [
+   -0.33,
+   -2.24,
+   1.57
+  ],
+  "Trusty Machete": [
+   -1.0,
+   -3.62,
+   1.62
+  ],
+  "Vanquisher's Axe": [
+   -1.0,
+   -3.62,
+   1.62
+  ],
+  "Veteran's Sidearm": [
+   -0.5,
+   -2.49,
+   1.49
+  ],
+  "Vibranium Energy Daggers": [
+   -1.67,
+   -4.55,
+   1.22
+  ],
+  "Vulshok Battlegear": [
+   -3.17,
+   -5.78,
+   -0.55
+  ],
+  "Vulshok Morningstar": [
+   -0.33,
+   -2.24,
+   1.57
+  ],
+  "Warlord's Axe": [
+   -3.17,
+   -5.78,
+   -0.55
+  ],
+  "Flayer Husk": [
+   -1.0,
+   -3.62,
+   1.62
+  ],
+  "Raise the Alarm": [
+   -0.67,
+   -3.74,
+   2.4
+  ],
+  "Benevolent Bodyguard": [
+   -1.17,
+   -4.35,
+   2.02
+  ],
+  "Giver of Runes": [
+   -1.33,
+   -4.4,
+   1.73
+  ],
+  "Kuldotha Forgemaster": [
+   -0.83,
+   -4.05,
+   2.39
+  ],
+  "Shuri's Fabricator": [
+   -1.0,
+   -4.17,
+   2.17
+  ],
+  "Chrome Mox": [
+   -2.5,
+   -5.54,
+   0.54
+  ],
+  "Three Visits": [
+   0.0,
+   -3.27,
+   3.27
+  ],
+  "Path to Exile": [
+   -1.5,
+   -4.48,
+   1.48
+  ],
+  "Beast Within": [
+   -1.33,
+   -4.63,
+   1.97
+  ],
+  "Force of Vigor": [
+   -1.67,
+   -4.8,
+   1.47
+  ],
+  "Search for Glory": [
+   1.17,
+   -2.18,
+   4.52
+  ],
+  "Summoner's Pact": [
+   -2.0,
+   -5.1,
+   1.1
+  ],
+  "Clever Concealment": [
+   -1.0,
+   -4.14,
+   2.14
+  ],
+  "Inscription of Abundance": [
+   -1.33,
+   -4.29,
+   1.63
+  ],
+  "Avacyn's Pilgrim": [
+   0.0,
+   -3.4,
+   3.4
+  ],
+  "Exotic Orchard": [
+   -0.67,
+   -3.91,
+   2.57
+  ],
+  "Ranger-Captain of Eos": [
+   -2.17,
+   -5.31,
+   0.98
+  ],
+  "Aetherflux Reservoir": [
+   -1.17,
+   -4.11,
+   1.78
+  ],
+  "Hydra Omnivore": [
+   -2.17,
+   -5.31,
+   0.98
+  ],
+  "Rancor": [
+   -1.5,
+   -3.92,
+   0.92
+  ],
+  "Ethereal Armor": [
+   -2.33,
+   -5.53,
+   0.86
+  ],
+  "Danitha Capashen, Paragon": [
+   -0.67,
+   -3.91,
+   2.57
+  ],
+  "Kor Spiritdancer": [
+   -1.0,
+   -4.24,
+   2.24
+  ],
+  "Sarinth Steelseeker": [
+   -1.0,
+   -4.14,
+   2.14
+  ],
+  "Yotian Dissident": [
+   -1.5,
+   -4.78,
+   1.78
+  ],
+  "Sensei's Divining Top": [
+   -0.17,
+   -3.0,
+   2.67
+  ],
+  "The Ten Rings": [
+   0.0,
+   -3.0,
+   3.0
+  ],
+  "Portal to Phyrexia": [
+   -1.0,
+   -3.96,
+   1.96
+  ],
+  "Open the Vaults": [
+   -1.17,
+   -4.48,
+   2.15
+  ],
+  "Akroma's Memorial": [
+   2.17,
+   -0.8,
+   5.14
+  ],
+  "Eldrazi Displacer": [
+   -1.5,
+   -4.58,
+   1.58
+  ],
+  "Emiel the Blessed": [
+   -1.5,
+   -4.48,
+   1.48
+  ],
+  "Krark-Clan Ironworks": [
+   -1.83,
+   -4.91,
+   1.25
+  ],
+  "Ashnod's Altar": [
+   -2.0,
+   -5.13,
+   1.13
+  ],
+  "Roaming Throne": [
+   -1.17,
+   -4.39,
+   2.05
+  ],
+  "Anointed Procession": [
+   -2.0,
+   -5.06,
+   1.06
+  ],
+  "Myr Battlesphere": [
+   -0.83,
+   -3.95,
+   2.29
+  ],
+  "Kozilek's Predator": [
+   -1.67,
+   -4.73,
+   1.4
+  ],
+  "Walking Ballista": [
+   -0.67,
+   -4.03,
+   2.7
+  ],
+  "The Ozolith": [
+   -0.33,
+   -3.4,
+   2.74
+  ],
+  "Inspiring Statuary": [
+   -1.5,
+   -4.55,
+   1.55
+  ],
+  "Amulet of Vigor": [
+   -0.67,
+   -4.03,
+   2.7
+  ],
+  "Darksteel Colossus": [
+   0.0,
+   -2.89,
+   2.89
+  ],
+  "Unwinding Clock": [
+   -1.5,
+   -4.72,
+   1.72
+  ],
+  "Akroma's Vengeance": [
+   -1.17,
+   -4.67,
+   2.34
+  ],
+  "Bastion Protector": [
+   -1.67,
+   -4.8,
+   1.47
+  ],
+  "Champion's Helm": [
+   0.0,
+   -2.81,
+   2.81
+  ],
+  "Mithril Coat": [
+   -1.67,
+   -4.44,
+   1.1
+  ],
+  "Darksteel Plate": [
+   -2.5,
+   -5.12,
+   0.12
+  ],
+  "Shalai, Voice of Plenty": [
+   0.0,
+   -2.81,
+   2.81
+  ],
+  "Sigarda, Heron's Grace": [
+   0.17,
+   -2.67,
+   3.0
+  ],
+  "Selfless Spirit": [
+   -1.0,
+   -4.33,
+   2.33
+  ],
+  "Sword of War and Peace": [
+   -1.17,
+   -3.41,
+   1.07
+  ],
+  "Command Beacon": [
+   -0.67,
+   -4.03,
+   2.7
+  ],
+  "Maul of the Skyclaves": [
+   -1.0,
+   -3.57,
+   1.57
+  ],
+  "Steelshaper Apprentice": [
+   -1.17,
+   -4.32,
+   1.99
+  ]
+ },
+ "screen": {
+  "Vibranium Strike Gauntlets @ Hero's Heirloom": [
+   1.2,
+   -1.42,
+   3.82
+  ],
+  "Vibranium Strike Gauntlets @ Caravan Vigil": [
+   0.1,
+   -1.58,
+   1.78
+  ],
+  "Vibranium Strike Gauntlets @ Flare of Fortitude": [
+   -0.2,
+   -1.59,
+   1.19
+  ],
+  "Akroma's Memorial @ Hero's Heirloom": [
+   1.1,
+   -0.95,
+   3.15
+  ],
+  "Akroma's Memorial @ Caravan Vigil": [
+   -0.2,
+   -1.69,
+   1.29
+  ],
+  "Akroma's Memorial @ Flare of Fortitude": [
+   0.2,
+   -0.68,
+   1.08
+  ],
+  "Worldly Tutor @ Hero's Heirloom": [
+   0.3,
+   -1.79,
+   2.39
+  ],
+  "Worldly Tutor @ Caravan Vigil": [
+   0.7,
+   -0.81,
+   2.21
+  ],
+  "Worldly Tutor @ Flare of Fortitude": [
+   0.6,
+   -0.44,
+   1.64
+  ],
+  "Search for Glory @ Hero's Heirloom": [
+   0.5,
+   -1.73,
+   2.73
+  ],
+  "Search for Glory @ Caravan Vigil": [
+   0.7,
+   -0.67,
+   2.07
+  ],
+  "Search for Glory @ Flare of Fortitude": [
+   0.1,
+   -1.25,
+   1.45
+  ],
+  "Hulkbuster Armor @ Hero's Heirloom": [
+   0.0,
+   -1.94,
+   1.94
+  ],
+  "Hulkbuster Armor @ Caravan Vigil": [
+   -0.6,
+   -2.04,
+   0.84
+  ],
+  "Hulkbuster Armor @ Flare of Fortitude": [
+   -0.2,
+   -1.5,
+   1.1
+  ],
+  "Sigarda, Heron's Grace @ Hero's Heirloom": [
+   -0.5,
+   -2.68,
+   1.68
+  ],
+  "Sigarda, Heron's Grace @ Caravan Vigil": [
+   -0.2,
+   -1.47,
+   1.07
+  ],
+  "Sigarda, Heron's Grace @ Flare of Fortitude": [
+   0.0,
+   -0.55,
+   0.55
+  ],
+  "Three Visits @ Hero's Heirloom": [
+   -0.7,
+   -2.98,
+   1.58
+  ],
+  "Three Visits @ Caravan Vigil": [
+   0.5,
+   -0.52,
+   1.52
+  ],
+  "Three Visits @ Flare of Fortitude": [
+   -0.4,
+   -1.28,
+   0.48
+  ],
+  "Avacyn's Pilgrim @ Hero's Heirloom": [
+   -0.6,
+   -3.08,
+   1.88
+  ],
+  "Avacyn's Pilgrim @ Caravan Vigil": [
+   0.3,
+   -1.35,
+   1.95
+  ],
+  "Avacyn's Pilgrim @ Flare of Fortitude": [
+   -1.0,
+   -2.69,
+   0.69
+  ],
+  "The Ten Rings @ Hero's Heirloom": [
+   -0.3,
+   -2.55,
+   1.95
+  ],
+  "The Ten Rings @ Caravan Vigil": [
+   0.3,
+   -1.23,
+   1.83
+  ],
+  "The Ten Rings @ Flare of Fortitude": [
+   0.1,
+   -0.84,
+   1.04
+  ],
+  "Darksteel Colossus @ Hero's Heirloom": [
+   -1.1,
+   -3.26,
+   1.06
+  ],
+  "Darksteel Colossus @ Caravan Vigil": [
+   -0.3,
+   -1.46,
+   0.86
+  ],
+  "Darksteel Colossus @ Flare of Fortitude": [
+   -0.2,
+   -0.82,
+   0.42
+  ],
+  "Champion's Helm @ Hero's Heirloom": [
+   -0.4,
+   -2.42,
+   1.62
+  ],
+  "Champion's Helm @ Caravan Vigil": [
+   0.5,
+   -1.29,
+   2.29
+  ],
+  "Champion's Helm @ Flare of Fortitude": [
+   -0.3,
+   -1.46,
+   0.86
+  ],
+  "Shalai, Voice of Plenty @ Hero's Heirloom": [
+   -0.5,
+   -2.49,
+   1.49
+  ],
+  "Shalai, Voice of Plenty @ Caravan Vigil": [
+   -0.2,
+   -1.56,
+   1.16
+  ],
+  "Shalai, Voice of Plenty @ Flare of Fortitude": [
+   -0.7,
+   -1.92,
+   0.52
+  ],
+  "Bilbo's Ring @ Hero's Heirloom": [
+   -0.3,
+   -1.91,
+   1.31
+  ],
+  "Bilbo's Ring @ Caravan Vigil": [
+   0.7,
+   -1.25,
+   2.65
+  ],
+  "Bilbo's Ring @ Flare of Fortitude": [
+   -0.2,
+   -1.56,
+   1.16
+  ],
+  "Riot Gear @ Hero's Heirloom": [
+   -0.7,
+   -2.26,
+   0.86
+  ],
+  "Riot Gear @ Caravan Vigil": [
+   -0.7,
+   -1.95,
+   0.55
+  ],
+  "Riot Gear @ Flare of Fortitude": [
+   -1.1,
+   -2.11,
+   -0.09
+  ],
+  "Sensei's Divining Top @ Hero's Heirloom": [
+   -0.3,
+   -2.25,
+   1.65
+  ],
+  "Sensei's Divining Top @ Caravan Vigil": [
+   -0.5,
+   -1.63,
+   0.63
+  ],
+  "Sensei's Divining Top @ Flare of Fortitude": [
+   -0.8,
+   -1.67,
+   0.07
+  ],
+  "Lotus Petal @ Hero's Heirloom": [
+   -0.8,
+   -3.23,
+   1.63
+  ],
+  "Lotus Petal @ Caravan Vigil": [
+   0.1,
+   -1.55,
+   1.75
+  ],
+  "Lotus Petal @ Flare of Fortitude": [
+   0.9,
+   -1.34,
+   3.14
+  ],
+  "Shuri, the Black Panther @ Hero's Heirloom": [
+   -0.6,
+   -2.99,
+   1.79
+  ],
+  "Shuri, the Black Panther @ Caravan Vigil": [
+   1.2,
+   -0.26,
+   2.66
+  ],
+  "Shuri, the Black Panther @ Flare of Fortitude": [
+   0.3,
+   -0.86,
+   1.46
+  ],
+  "Bone Saw @ Hero's Heirloom": [
+   -0.6,
+   -2.54,
+   1.34
+  ],
+  "Bone Saw @ Caravan Vigil": [
+   -0.7,
+   -1.99,
+   0.59
+  ],
+  "Bone Saw @ Flare of Fortitude": [
+   -0.5,
+   -1.69,
+   0.69
+  ],
+  "Marauder's Axe @ Hero's Heirloom": [
+   -0.7,
+   -2.26,
+   0.86
+  ],
+  "Marauder's Axe @ Caravan Vigil": [
+   -1.2,
+   -2.3,
+   -0.1
+  ],
+  "Marauder's Axe @ Flare of Fortitude": [
+   -0.9,
+   -2.02,
+   0.22
+  ],
+  "Torch Gauntlet @ Hero's Heirloom": [
+   -0.7,
+   -2.26,
+   0.86
+  ],
+  "Torch Gauntlet @ Caravan Vigil": [
+   -1.2,
+   -2.3,
+   -0.1
+  ],
+  "Torch Gauntlet @ Flare of Fortitude": [
+   -0.9,
+   -2.02,
+   0.22
+  ]
+ },
+ "full": {
+  "Vibranium Strike Gauntlets @ Hero's Heirloom": [
+   0.93,
+   -0.46,
+   2.33
+  ],
+  "Shuri, the Black Panther @ Caravan Vigil": [
+   0.23,
+   -0.54,
+   1.0
+  ],
+  "Akroma's Memorial @ Hero's Heirloom": [
+   1.2,
+   0.02,
+   2.38
+  ],
+  "Lotus Petal @ Flare of Fortitude": [
+   0.37,
+   -0.75,
+   1.48
+  ],
+  "Worldly Tutor @ Caravan Vigil": [
+   -0.33,
+   -1.19,
+   0.52
+  ],
+  "Search for Glory @ Caravan Vigil": [
+   -0.17,
+   -0.98,
+   0.65
+  ],
+  "Bilbo's Ring @ Caravan Vigil": [
+   -0.33,
+   -1.34,
+   0.67
+  ],
+  "Three Visits @ Caravan Vigil": [
+   0.4,
+   -0.32,
+   1.12
+  ],
+  "Champion's Helm @ Caravan Vigil": [
+   -0.73,
+   -1.71,
+   0.24
+  ],
+  "Avacyn's Pilgrim @ Caravan Vigil": [
+   0.27,
+   -0.63,
+   1.16
+  ]
+ },
+ "pairs": {
+  "Akroma's Memorial + Vibranium Strike Gauntlets": {
+   "gain": [
+    0.47,
+    -1.14,
+    2.07
+   ],
+   "syn": [
+    -0.2,
+    -1.22,
+    0.82
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Vibranium Strike Gauntlets"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Akroma's Memorial + Three Visits": {
+   "gain": [
+    1.5,
+    0.17,
+    2.83
+   ],
+   "syn": [
+    -0.1,
+    -0.53,
+    0.33
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Three Visits"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Akroma's Memorial + Lotus Petal": {
+   "gain": [
+    1.13,
+    -0.4,
+    2.67
+   ],
+   "syn": [
+    -0.43,
+    -0.96,
+    0.09
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Avacyn's Pilgrim": {
+   "gain": [
+    1.47,
+    -0.02,
+    2.95
+   ],
+   "syn": [
+    0.0,
+    -0.45,
+    0.45
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Avacyn's Pilgrim"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Akroma's Memorial + Shuri, the Black Panther": {
+   "gain": [
+    1.63,
+    0.23,
+    3.04
+   ],
+   "syn": [
+    0.2,
+    -0.29,
+    0.69
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Vibranium Strike Gauntlets + Three Visits": {
+   "gain": [
+    0.67,
+    -0.79,
+    2.12
+   ],
+   "syn": [
+    -0.67,
+    -1.38,
+    0.04
+   ],
+   "cards": [
+    "Vibranium Strike Gauntlets",
+    "Three Visits"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Vibranium Strike Gauntlets + Lotus Petal": {
+   "gain": [
+    1.03,
+    -0.7,
+    2.77
+   ],
+   "syn": [
+    -0.27,
+    -0.76,
+    0.23
+   ],
+   "cards": [
+    "Vibranium Strike Gauntlets",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Flare of Fortitude"
+   ]
+  },
+  "Vibranium Strike Gauntlets + Avacyn's Pilgrim": {
+   "gain": [
+    0.87,
+    -0.73,
+    2.46
+   ],
+   "syn": [
+    -0.33,
+    -0.91,
+    0.24
+   ],
+   "cards": [
+    "Vibranium Strike Gauntlets",
+    "Avacyn's Pilgrim"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Vibranium Strike Gauntlets + Shuri, the Black Panther": {
+   "gain": [
+    0.9,
+    -0.63,
+    2.43
+   ],
+   "syn": [
+    -0.27,
+    -0.9,
+    0.37
+   ],
+   "cards": [
+    "Vibranium Strike Gauntlets",
+    "Shuri, the Black Panther"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Three Visits + Lotus Petal": {
+   "gain": [
+    0.77,
+    -0.52,
+    2.05
+   ],
+   "syn": [
+    0.0,
+    -0.52,
+    0.52
+   ],
+   "cards": [
+    "Three Visits",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Three Visits + Avacyn's Pilgrim": {
+   "gain": [
+    1.07,
+    -0.37,
+    2.5
+   ],
+   "syn": [
+    -0.23,
+    -0.66,
+    0.2
+   ],
+   "cards": [
+    "Three Visits",
+    "Avacyn's Pilgrim"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Hero's Heirloom"
+   ]
+  },
+  "Three Visits + Shuri, the Black Panther": {
+   "gain": [
+    0.2,
+    -0.86,
+    1.26
+   ],
+   "syn": [
+    0.07,
+    -0.28,
+    0.41
+   ],
+   "cards": [
+    "Three Visits",
+    "Shuri, the Black Panther"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Lotus Petal + Avacyn's Pilgrim": {
+   "gain": [
+    0.67,
+    -0.7,
+    2.04
+   ],
+   "syn": [
+    0.03,
+    -0.45,
+    0.52
+   ],
+   "cards": [
+    "Lotus Petal",
+    "Avacyn's Pilgrim"
+   ],
+   "slots": [
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Lotus Petal + Shuri, the Black Panther": {
+   "gain": [
+    0.7,
+    -0.62,
+    2.02
+   ],
+   "syn": [
+    0.1,
+    -0.3,
+    0.5
+   ],
+   "cards": [
+    "Lotus Petal",
+    "Shuri, the Black Panther"
+   ],
+   "slots": [
+    "Flare of Fortitude",
+    "Caravan Vigil"
+   ]
+  },
+  "Avacyn's Pilgrim + Shuri, the Black Panther": {
+   "gain": [
+    -0.03,
+    -1.17,
+    1.1
+   ],
+   "syn": [
+    -0.03,
+    -0.46,
+    0.4
+   ],
+   "cards": [
+    "Avacyn's Pilgrim",
+    "Shuri, the Black Panther"
+   ],
+   "slots": [
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  }
+ },
+ "triples": {
+  "Akroma's Memorial + Shuri, the Black Panther + Vibranium Strike Gauntlets": {
+   "gain": [
+    2.1,
+    0.35,
+    3.85
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther",
+    "Vibranium Strike Gauntlets"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Shuri, the Black Panther + Three Visits": {
+   "gain": [
+    1.5,
+    0.04,
+    2.96
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther",
+    "Three Visits"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Lotus Petal + Shuri, the Black Panther": {
+   "gain": [
+    1.57,
+    -0.12,
+    3.25
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Avacyn's Pilgrim + Shuri, the Black Panther": {
+   "gain": [
+    1.23,
+    -0.35,
+    2.81
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther",
+    "Avacyn's Pilgrim"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Three Visits + Vibranium Strike Gauntlets": {
+   "gain": [
+    1.67,
+    -0.01,
+    3.34
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Three Visits",
+    "Vibranium Strike Gauntlets"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Lotus Petal + Three Visits": {
+   "gain": [
+    1.53,
+    -0.09,
+    3.16
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Three Visits",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Avacyn's Pilgrim + Three Visits": {
+   "gain": [
+    1.23,
+    -0.27,
+    2.74
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Three Visits",
+    "Avacyn's Pilgrim"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Avacyn's Pilgrim + Vibranium Strike Gauntlets": {
+   "gain": [
+    2.07,
+    0.26,
+    3.87
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Avacyn's Pilgrim",
+    "Vibranium Strike Gauntlets"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Avacyn's Pilgrim + Lotus Petal": {
+   "gain": [
+    1.4,
+    -0.33,
+    3.13
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Avacyn's Pilgrim",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  }
+ },
+ "confirm": {
+  "Akroma's Memorial + Shuri, the Black Panther + Vibranium Strike Gauntlets": {
+   "gain": [
+    0.3,
+    -0.97,
+    1.57
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther",
+    "Vibranium Strike Gauntlets"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Avacyn's Pilgrim + Vibranium Strike Gauntlets": {
+   "gain": [
+    -0.4,
+    -1.73,
+    0.93
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Avacyn's Pilgrim",
+    "Vibranium Strike Gauntlets"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Three Visits + Vibranium Strike Gauntlets": {
+   "gain": [
+    0.45,
+    -0.81,
+    1.71
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Three Visits",
+    "Vibranium Strike Gauntlets"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Shuri, the Black Panther": {
+   "gain": [
+    0.5,
+    -0.5,
+    1.5
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil"
+   ]
+  },
+  "Akroma's Memorial + Shuri, the Black Panther + Lotus Petal": {
+   "gain": [
+    0.07,
+    -1.14,
+    1.27
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Shuri, the Black Panther",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial + Three Visits + Lotus Petal": {
+   "gain": [
+    0.77,
+    -0.43,
+    1.96
+   ],
+   "cards": [
+    "Akroma's Memorial",
+    "Three Visits",
+    "Lotus Petal"
+   ],
+   "slots": [
+    "Hero's Heirloom",
+    "Caravan Vigil",
+    "Flare of Fortitude"
+   ]
+  },
+  "Akroma's Memorial": {
+   "gain": [
+    0.13,
+    -0.65,
+    0.92
+   ],
+   "cards": [
+    "Akroma's Memorial"
+   ],
+   "slots": [
+    "Hero's Heirloom"
+   ]
+  }
+ }
+}

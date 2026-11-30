@@ -174,7 +174,9 @@ class Landfall(Base):
             for x in [x for x in g.gy if g.is_land(x)]:
                 g.gy.remove(x); q = g.enter(x, sick=False, tags=('land',)); q.tapped = True; g.landfall(q)
         elif n == 'Uro, Titan of Nature\'s Wrath':
-            g.gain_life(3); g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.sacrifice(p)
+            s.uro_trigger(g)
+            if getattr(g, 'uro_escaping', False): g.uro_escaping = False; g.stats['uro_escaped'] += 1   # escaped: it stays (30 Nov card audit)
+            else: g.sacrifice(p)
         elif n == 'Wood Elves': g.put_lands(1, tapped=False)
         elif n == 'Tireless Tracker': pass
         elif n == 'Scourge of Fleets' and g.pod and g.pod.v2 and g.pod.opp:   # bounce every opponent creature with toughness X or less, X = Islands we control (28 Nov: did nothing)
@@ -256,7 +258,7 @@ class Landfall(Base):
     # -------- combat --------
     def combat(s, g):
         s.reclaim(g); s.refresh(g)
-        atk = [p for p in s.attackers(g) if p.name != 'Aesi, Tyrant of Gyre Strait' or g.T >= 9]
+        atk = [p for p in s.attackers(g) if (p.name != 'Aesi, Tyrant of Gyre Strait' or g.T >= 9) and (p.name != "Uro, Titan of Nature's Wrath" or len(g.lib) > 1)]   # Uro's attack draws: not into an empty library
         atk += [p for p in g.bf if 'animated' in p.tags and not p.tapped and p not in atk]
         if not atk: return
         hit, dmg = s.swing(g, atk, s.pw)
@@ -268,6 +270,24 @@ class Landfall(Base):
         g.damage(cmd_part, cmd=True); g.damage(dmg - cmd_part)
         for p in atk:                                                    # attacking taps (28 Nov: attackers stayed untapped and blocked on their turns too) - not with vigilance
             if 'vigilance' not in s.kws(g, p): p.tapped = True
+            if p.name == "Uro, Titan of Nature's Wrath": s.uro_trigger(g); g.stats['uro_attack'] += 1   # 'enters or attacks'
+    def uro_trigger(s, g):
+        g.gain_life(3)
+        g.draw(1)                                                          # mandatory (attacking with Uro is the optional part - see combat)
+        g.put_lands(1, tapped=False, from_hand=True)
+    def uro_escape(s, g):
+        """30 Nov card audit: Escape - {G}{G}{U}{U}, exile five other cards from our graveyard: Uro is cast from the graveyard and stays.
+        Nonland cards are exiled first (lands in the graveyard feed Ramunap / Splendid Reclamation / Lumra)."""
+        u = "Uro, Titan of Nature's Wrath"
+        if u not in g.gy or g.dead() or s.low(g) or len(g.lib) <= DECK_GUARD: return
+        others = [x for x in g.gy if x != u]
+        if len(others) < 5 or not g.can_pay('{G}{G}{U}{U}'): return
+        g.pay('{G}{G}{U}{U}'); g.gy.remove(u)
+        for x in sorted(others, key=lambda x: (g.is_land(x), card(x)['mv']))[:5]: g.gy.remove(x)
+        g.uro_escaping = True; g.enter(u)
+    def main(s, g, second=False):
+        super().main(g, second)
+        s.uro_escape(g)
     def after_wipe(s, g): pass
     def engine_target(s, g):
         for n in ('Aesi, Tyrant of Gyre Strait', 'Avenger of Zendikar', 'Scute Swarm', 'Exploration', 'Azusa, Lost but Seeking'):

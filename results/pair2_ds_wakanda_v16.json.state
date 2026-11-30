@@ -1,0 +1,40 @@
+{
+ "cuts": [
+  "Hero's Heirloom",
+  "Caravan Vigil",
+  "Sword of Feast and Famine",
+  "Rocket-Powered Goblin Glider",
+  "Flare of Fortitude",
+  "Heroic Intervention",
+  "Harmonize",
+  "Grafted Exoskeleton",
+  "Adaptive Omnitool",
+  "Sram, Senior Edificer",
+  "Tezzeret, Cruel Captain",
+  "Swiftfoot Boots"
+ ],
+ "screen": {
+  "Doubling Season @ Hero's Heirloom": [
+   -2.75,
+   -4.39,
+   -1.11
+  ],
+  "Doubling Season @ Caravan Vigil": [
+   -1.0,
+   -1.92,
+   -0.08
+  ],
+  "Doubling Season @ Sword of Feast and Famine": [
+   0.33,
+   -1.11,
+   1.78
+  ]
+ },
+ "full": {
+  "Doubling Season @ Sword of Feast and Famine": [
+   -1.07,
+   -1.93,
+   -0.22
+  ]
+ }
+}

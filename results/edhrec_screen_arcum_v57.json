@@ -1,0 +1,402 @@
+[
+ [
+  2.77,
+  1.51,
+  4.02,
+  "Liquimetal Torque",
+  26,
+  1,
+  false,
+  1500
+ ],
+ [
+  2.77,
+  1.5,
+  4.03,
+  "Darksteel Citadel",
+  29,
+  0,
+  true,
+  1500
+ ],
+ [
+  2.63,
+  1.39,
+  3.88,
+  "H.E.R.B.I.E., Lovable Robot",
+  31,
+  0,
+  false,
+  1500
+ ],
+ [
+  2.57,
+  1.34,
+  3.8,
+  "Plague Myr",
+  29,
+  0,
+  false,
+  1500
+ ],
+ [
+  2.57,
+  1.31,
+  3.82,
+  "Hedron Crawler",
+  25,
+  0,
+  false,
+  1500
+ ],
+ [
+  2.47,
+  1.24,
+  3.7,
+  "Buried Ruin",
+  30,
+  1,
+  true,
+  1500
+ ],
+ [
+  2.43,
+  1.19,
+  3.67,
+  "Sink into Stupor",
+  41,
+  0,
+  true,
+  1500
+ ],
+ [
+  2.33,
+  1.23,
+  3.44,
+  "Palladium Myr",
+  26,
+  0,
+  false,
+  1500
+ ],
+ [
+  2.0,
+  1.01,
+  2.99,
+  "Foundry Inspector",
+  28,
+  0,
+  false,
+  1500
+ ],
+ [
+  1.93,
+  0.95,
+  2.92,
+  "Chromatic Orrery",
+  59,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.93,
+  0.9,
+  2.97,
+  "Filigree Sages",
+  45,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.9,
+  0.83,
+  2.97,
+  "Combat Courier",
+  44,
+  0,
+  false,
+  1500
+ ],
+ [
+  1.9,
+  0.79,
+  3.01,
+  "Rings of Brighthearth",
+  37,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.77,
+  0.67,
+  2.87,
+  "Walking Ballista",
+  43,
+  2,
+  false,
+  1500
+ ],
+ [
+  1.67,
+  0.47,
+  2.87,
+  "Hydroelectric Specimen",
+  28,
+  0,
+  true,
+  1500
+ ],
+ [
+  1.6,
+  0.55,
+  2.65,
+  "Mental Misstep",
+  38,
+  2,
+  false,
+  1500
+ ],
+ [
+  1.53,
+  0.28,
+  2.79,
+  "Staff of Domination",
+  45,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.5,
+  0.49,
+  2.51,
+  "Thousand-Year Elixir",
+  61,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.43,
+  0.46,
+  2.41,
+  "Mycosynth Lattice",
+  28,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.43,
+  0.41,
+  2.45,
+  "Fabricate",
+  32,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.43,
+  0.4,
+  2.47,
+  "Myr Sire",
+  35,
+  0,
+  false,
+  1500
+ ],
+ [
+  1.43,
+  0.4,
+  2.47,
+  "Myr Retriever",
+  43,
+  0,
+  false,
+  1500
+ ],
+ [
+  1.3,
+  0.31,
+  2.29,
+  "Deep Space 9",
+  44,
+  0,
+  false,
+  1500
+ ],
+ [
+  1.3,
+  0.31,
+  2.29,
+  "Darksteel Forge",
+  40,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.23,
+  0.19,
+  2.28,
+  "Voltaic Key",
+  48,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.23,
+  0.19,
+  2.28,
+  "Skateboard",
+  27,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.23,
+  0.19,
+  2.28,
+  "Manifold Key",
+  38,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.23,
+  0.19,
+  2.28,
+  "Lavaspur Boots",
+  29,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.17,
+  0.16,
+  2.18,
+  "Clock of Omens",
+  45,
+  2,
+  false,
+  1500
+ ],
+ [
+  1.17,
+  0.15,
+  2.19,
+  "Mind Over Matter",
+  35,
+  1,
+  true,
+  1500
+ ],
+ [
+  1.17,
+  0.15,
+  2.18,
+  "Mana Drain",
+  27,
+  0,
+  false,
+  1500
+ ],
+ [
+  1.13,
+  0.12,
+  2.15,
+  "Emry, Lurker of the Loch",
+  30,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.13,
+  0.12,
+  2.14,
+  "Pongify",
+  34,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.13,
+  0.1,
+  2.17,
+  "Isochron Scepter",
+  24,
+  2,
+  false,
+  1500
+ ],
+ [
+  1.1,
+  0.09,
+  2.11,
+  "Unwinding Clock",
+  51,
+  2,
+  false,
+  1500
+ ],
+ [
+  1.1,
+  0.08,
+  2.12,
+  "Into the Flood Maw",
+  32,
+  2,
+  false,
+  1500
+ ],
+ [
+  1.03,
+  0.02,
+  2.05,
+  "Dramatic Reversal",
+  49,
+  1,
+  false,
+  1500
+ ],
+ [
+  1.0,
+  -0.03,
+  2.03,
+  "Pact of Negation",
+  41,
+  2,
+  false,
+  1500
+ ],
+ [
+  0.87,
+  -0.16,
+  1.89,
+  "Mindbreak Trap",
+  35,
+  2,
+  false,
+  1500
+ ],
+ [
+  0.57,
+  -0.52,
+  1.66,
+  "Mystic Remora",
+  48,
+  2,
+  true,
+  1500
+ ]
+]

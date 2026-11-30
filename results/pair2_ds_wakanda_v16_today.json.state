@@ -1,0 +1,40 @@
+{
+ "cuts": [
+  "Thran Dynamo",
+  "Sword of Feast and Famine",
+  "Fellwar Stone",
+  "Blackblade Reforged",
+  "Shuri's Fabricator",
+  "Inscription of Abundance",
+  "Bast, Panther Goddess",
+  "Umezawa's Jitte",
+  "Mox Amber",
+  "Akroma's Will",
+  "Nettlecyst",
+  "Nature's Lore"
+ ],
+ "screen": {
+  "Doubling Season @ Thran Dynamo": [
+   -2.0,
+   -3.61,
+   -0.39
+  ],
+  "Doubling Season @ Sword of Feast and Famine": [
+   -1.08,
+   -2.57,
+   0.4
+  ],
+  "Doubling Season @ Fellwar Stone": [
+   0.58,
+   -0.92,
+   2.09
+  ]
+ },
+ "full": {
+  "Doubling Season @ Fellwar Stone": [
+   -0.62,
+   -1.38,
+   0.13
+  ]
+ }
+}

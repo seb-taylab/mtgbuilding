@@ -1,0 +1,879 @@
+{
+ "cuts": [
+  "Hero's Heirloom",
+  "Sword of Feast and Famine",
+  "Conqueror's Flail",
+  "Caravan Vigil",
+  "Swiftfoot Boots",
+  "Harmonize",
+  "Flare of Fortitude",
+  "Adaptive Omnitool",
+  "Rocket-Powered Goblin Glider",
+  "Heroic Intervention",
+  "Grafted Exoskeleton",
+  "Tezzeret, Cruel Captain"
+ ],
+ "pre": {
+  "Bone Saw": [
+   -2.2,
+   -4.51,
+   0.11
+  ],
+  "Kite Shield": [
+   -2.4,
+   -5.22,
+   0.42
+  ],
+  "Bronze Sword": [
+   -2.0,
+   -4.71,
+   0.71
+  ],
+  "Greataxe": [
+   -2.4,
+   -5.53,
+   0.73
+  ],
+  "Honed Khopesh": [
+   -1.8,
+   -4.37,
+   0.77
+  ],
+  "Leonin Scimitar": [
+   -1.8,
+   -4.37,
+   0.77
+  ],
+  "Short Sword": [
+   -1.8,
+   -4.37,
+   0.77
+  ],
+  "Shuko": [
+   -2.2,
+   -4.51,
+   0.11
+  ],
+  "Slagwurm Armor": [
+   -2.4,
+   -5.22,
+   0.42
+  ],
+  "Vanquisher's Axe": [
+   -1.0,
+   -3.32,
+   1.32
+  ],
+  "Vibranium Energy Daggers": [
+   -2.4,
+   -5.22,
+   0.42
+  ],
+  "Bonesplitter": [
+   0.0,
+   -2.48,
+   2.48
+  ],
+  "Darksteel Axe": [
+   -1.4,
+   -3.85,
+   1.05
+  ],
+  "Trusty Machete": [
+   -1.0,
+   -3.32,
+   1.32
+  ],
+  "+2 Mace": [
+   -1.2,
+   -3.49,
+   1.09
+  ],
+  "Cultist's Staff": [
+   -0.6,
+   -2.79,
+   1.59
+  ],
+  "Marauder's Axe": [
+   0.4,
+   -1.27,
+   2.07
+  ],
+  "Riot Gear": [
+   -0.4,
+   -2.4,
+   1.6
+  ],
+  "Torch Gauntlet": [
+   0.4,
+   -1.27,
+   2.07
+  ],
+  "Veteran's Sidearm": [
+   -0.8,
+   -2.95,
+   1.35
+  ],
+  "Vulshok Morningstar": [
+   0.4,
+   -1.27,
+   2.07
+  ],
+  "Greatsword": [
+   -1.8,
+   -4.91,
+   1.31
+  ],
+  "Vulshok Battlegear": [
+   -1.8,
+   -4.91,
+   1.31
+  ],
+  "Warlord's Axe": [
+   -2.0,
+   -5.08,
+   1.08
+  ],
+  "Ogre's Cleaver": [
+   -1.0,
+   -3.86,
+   1.86
+  ],
+  "Moonsilver Spear": [
+   -1.4,
+   -4.03,
+   1.23
+  ],
+  "Benevolent Bodyguard": [
+   -2.4,
+   -5.43,
+   0.63
+  ]
+ },
+ "screen": {
+  "Marauder's Axe @ Hero's Heirloom": [
+   -0.7,
+   -2.01,
+   0.61
+  ],
+  "Marauder's Axe @ Sword of Feast and Famine": [
+   -0.7,
+   -1.92,
+   0.52
+  ],
+  "Marauder's Axe @ Conqueror's Flail": [
+   -0.8,
+   -1.42,
+   -0.18
+  ],
+  "Torch Gauntlet @ Hero's Heirloom": [
+   -0.7,
+   -2.01,
+   0.61
+  ],
+  "Torch Gauntlet @ Sword of Feast and Famine": [
+   -0.7,
+   -1.92,
+   0.52
+  ],
+  "Torch Gauntlet @ Conqueror's Flail": [
+   -0.8,
+   -1.42,
+   -0.18
+  ],
+  "Vulshok Morningstar @ Hero's Heirloom": [
+   -0.7,
+   -2.01,
+   0.61
+  ],
+  "Vulshok Morningstar @ Sword of Feast and Famine": [
+   -0.7,
+   -1.92,
+   0.52
+  ],
+  "Vulshok Morningstar @ Conqueror's Flail": [
+   -0.8,
+   -1.42,
+   -0.18
+  ],
+  "Bonesplitter @ Hero's Heirloom": [
+   -1.4,
+   -3.15,
+   0.35
+  ],
+  "Bonesplitter @ Sword of Feast and Famine": [
+   0.3,
+   -1.18,
+   1.78
+  ],
+  "Bonesplitter @ Conqueror's Flail": [
+   -0.1,
+   -1.39,
+   1.19
+  ],
+  "Riot Gear @ Hero's Heirloom": [
+   -1.0,
+   -2.41,
+   0.41
+  ],
+  "Riot Gear @ Sword of Feast and Famine": [
+   -0.8,
+   -1.84,
+   0.24
+  ],
+  "Riot Gear @ Conqueror's Flail": [
+   -0.4,
+   -1.58,
+   0.78
+  ],
+  "Cultist's Staff @ Hero's Heirloom": [
+   -1.1,
+   -2.58,
+   0.38
+  ],
+  "Cultist's Staff @ Sword of Feast and Famine": [
+   -1.3,
+   -2.31,
+   -0.29
+  ],
+  "Cultist's Staff @ Conqueror's Flail": [
+   -0.6,
+   -1.67,
+   0.47
+  ],
+  "Veteran's Sidearm @ Hero's Heirloom": [
+   -1.2,
+   -2.64,
+   0.24
+  ],
+  "Veteran's Sidearm @ Sword of Feast and Famine": [
+   -0.4,
+   -1.67,
+   0.87
+  ],
+  "Veteran's Sidearm @ Conqueror's Flail": [
+   0.1,
+   -1.36,
+   1.56
+  ],
+  "Vanquisher's Axe @ Hero's Heirloom": [
+   -1.4,
+   -3.11,
+   0.31
+  ],
+  "Vanquisher's Axe @ Sword of Feast and Famine": [
+   -0.1,
+   -1.39,
+   1.19
+  ],
+  "Vanquisher's Axe @ Conqueror's Flail": [
+   -0.4,
+   -1.32,
+   0.52
+  ],
+  "Trusty Machete @ Hero's Heirloom": [
+   -1.4,
+   -3.11,
+   0.31
+  ],
+  "Trusty Machete @ Sword of Feast and Famine": [
+   -0.1,
+   -1.39,
+   1.19
+  ],
+  "Trusty Machete @ Conqueror's Flail": [
+   -0.4,
+   -1.32,
+   0.52
+  ],
+  "Ogre's Cleaver @ Hero's Heirloom": [
+   -1.3,
+   -3.06,
+   0.46
+  ],
+  "Ogre's Cleaver @ Sword of Feast and Famine": [
+   -0.8,
+   -2.01,
+   0.41
+  ],
+  "Ogre's Cleaver @ Conqueror's Flail": [
+   -0.1,
+   -1.53,
+   1.33
+  ],
+  "+2 Mace @ Hero's Heirloom": [
+   -1.5,
+   -3.1,
+   0.1
+  ],
+  "+2 Mace @ Sword of Feast and Famine": [
+   -1.4,
+   -2.43,
+   -0.37
+  ],
+  "+2 Mace @ Conqueror's Flail": [
+   -1.0,
+   -1.92,
+   -0.08
+  ],
+  "Darksteel Axe @ Hero's Heirloom": [
+   -1.6,
+   -3.35,
+   0.15
+  ],
+  "Darksteel Axe @ Sword of Feast and Famine": [
+   0.3,
+   -0.99,
+   1.59
+  ],
+  "Darksteel Axe @ Conqueror's Flail": [
+   -0.4,
+   -1.32,
+   0.52
+  ],
+  "Moonsilver Spear @ Hero's Heirloom": [
+   -1.8,
+   -3.61,
+   0.01
+  ],
+  "Moonsilver Spear @ Sword of Feast and Famine": [
+   0.0,
+   -1.44,
+   1.44
+  ],
+  "Moonsilver Spear @ Conqueror's Flail": [
+   -0.9,
+   -2.55,
+   0.75
+  ],
+  "Honed Khopesh @ Hero's Heirloom": [
+   -2.0,
+   -3.77,
+   -0.23
+  ],
+  "Honed Khopesh @ Sword of Feast and Famine": [
+   0.3,
+   -1.13,
+   1.73
+  ],
+  "Honed Khopesh @ Conqueror's Flail": [
+   0.2,
+   -1.46,
+   1.86
+  ],
+  "Leonin Scimitar @ Hero's Heirloom": [
+   -2.0,
+   -3.77,
+   -0.23
+  ],
+  "Leonin Scimitar @ Sword of Feast and Famine": [
+   0.3,
+   -1.13,
+   1.73
+  ],
+  "Leonin Scimitar @ Conqueror's Flail": [
+   0.2,
+   -1.46,
+   1.86
+  ],
+  "Short Sword @ Hero's Heirloom": [
+   -2.0,
+   -3.77,
+   -0.23
+  ],
+  "Short Sword @ Sword of Feast and Famine": [
+   0.3,
+   -1.13,
+   1.73
+  ],
+  "Short Sword @ Conqueror's Flail": [
+   0.2,
+   -1.46,
+   1.86
+  ],
+  "Greatsword @ Hero's Heirloom": [
+   -1.8,
+   -3.63,
+   0.03
+  ],
+  "Greatsword @ Sword of Feast and Famine": [
+   -1.4,
+   -2.35,
+   -0.45
+  ],
+  "Greatsword @ Conqueror's Flail": [
+   -0.5,
+   -2.13,
+   1.13
+  ],
+  "Vulshok Battlegear @ Hero's Heirloom": [
+   -1.8,
+   -3.63,
+   0.03
+  ],
+  "Vulshok Battlegear @ Sword of Feast and Famine": [
+   -1.4,
+   -2.35,
+   -0.45
+  ],
+  "Vulshok Battlegear @ Conqueror's Flail": [
+   -0.5,
+   -2.13,
+   1.13
+  ],
+  "Bronze Sword @ Hero's Heirloom": [
+   -1.9,
+   -3.74,
+   -0.06
+  ],
+  "Bronze Sword @ Sword of Feast and Famine": [
+   -0.7,
+   -1.89,
+   0.49
+  ],
+  "Bronze Sword @ Conqueror's Flail": [
+   0.0,
+   -1.21,
+   1.21
+  ],
+  "Warlord's Axe @ Hero's Heirloom": [
+   -1.9,
+   -3.72,
+   -0.08
+  ],
+  "Warlord's Axe @ Sword of Feast and Famine": [
+   -1.0,
+   -1.87,
+   -0.13
+  ],
+  "Warlord's Axe @ Conqueror's Flail": [
+   -0.8,
+   -2.32,
+   0.72
+  ],
+  "Bone Saw @ Hero's Heirloom": [
+   -2.0,
+   -3.72,
+   -0.28
+  ],
+  "Bone Saw @ Sword of Feast and Famine": [
+   0.6,
+   -0.89,
+   2.09
+  ],
+  "Bone Saw @ Conqueror's Flail": [
+   0.1,
+   -1.55,
+   1.75
+  ],
+  "Shuko @ Hero's Heirloom": [
+   -2.0,
+   -3.7,
+   -0.3
+  ],
+  "Shuko @ Sword of Feast and Famine": [
+   0.0,
+   -1.41,
+   1.41
+  ],
+  "Shuko @ Conqueror's Flail": [
+   0.4,
+   -1.19,
+   1.99
+  ],
+  "Kite Shield @ Hero's Heirloom": [
+   -2.5,
+   -4.4,
+   -0.6
+  ],
+  "Kite Shield @ Sword of Feast and Famine": [
+   -0.5,
+   -1.76,
+   0.76
+  ],
+  "Kite Shield @ Conqueror's Flail": [
+   -1.0,
+   -2.3,
+   0.3
+  ],
+  "Greataxe @ Hero's Heirloom": [
+   -2.3,
+   -4.34,
+   -0.26
+  ],
+  "Greataxe @ Sword of Feast and Famine": [
+   -0.8,
+   -2.27,
+   0.67
+  ],
+  "Greataxe @ Conqueror's Flail": [
+   -0.4,
+   -1.99,
+   1.19
+  ]
+ },
+ "full": {
+  "Bone Saw @ Sword of Feast and Famine": [
+   -0.57,
+   -1.5,
+   0.36
+  ],
+  "Shuko @ Conqueror's Flail": [
+   -0.23,
+   -1.05,
+   0.59
+  ],
+  "Bonesplitter @ Sword of Feast and Famine": [
+   -0.77,
+   -1.65,
+   0.12
+  ],
+  "Darksteel Axe @ Sword of Feast and Famine": [
+   -0.67,
+   -1.56,
+   0.22
+  ],
+  "Honed Khopesh @ Sword of Feast and Famine": [
+   -0.63,
+   -1.55,
+   0.28
+  ],
+  "Leonin Scimitar @ Sword of Feast and Famine": [
+   -0.63,
+   -1.55,
+   0.28
+  ],
+  "Short Sword @ Sword of Feast and Famine": [
+   -0.63,
+   -1.55,
+   0.28
+  ],
+  "Veteran's Sidearm @ Conqueror's Flail": [
+   -0.37,
+   -1.09,
+   0.35
+  ],
+  "Moonsilver Spear @ Sword of Feast and Famine": [
+   -1.13,
+   -2.11,
+   -0.15
+  ],
+  "Bronze Sword @ Conqueror's Flail": [
+   -0.37,
+   -1.05,
+   0.32
+  ],
+  "Vanquisher's Axe @ Sword of Feast and Famine": [
+   -0.9,
+   -1.76,
+   -0.04
+  ],
+  "Trusty Machete @ Sword of Feast and Famine": [
+   -0.9,
+   -1.76,
+   -0.04
+  ]
+ },
+ "pairs": {
+  "Shuko + Veteran's Sidearm": {
+   "gain": [
+    -2.0,
+    -3.2,
+    -0.8
+   ],
+   "syn": [
+    -0.47,
+    -0.84,
+    -0.1
+   ],
+   "cards": [
+    "Shuko",
+    "Veteran's Sidearm"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Shuko + Bronze Sword": {
+   "gain": [
+    -1.83,
+    -3.02,
+    -0.64
+   ],
+   "syn": [
+    -0.53,
+    -0.94,
+    -0.13
+   ],
+   "cards": [
+    "Shuko",
+    "Bronze Sword"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Shuko + Bone Saw": {
+   "gain": [
+    -1.2,
+    -2.45,
+    0.05
+   ],
+   "syn": [
+    -0.4,
+    -0.88,
+    0.08
+   ],
+   "cards": [
+    "Shuko",
+    "Bone Saw"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Shuko + Honed Khopesh": {
+   "gain": [
+    -1.2,
+    -2.45,
+    0.05
+   ],
+   "syn": [
+    -0.33,
+    -0.8,
+    0.13
+   ],
+   "cards": [
+    "Shuko",
+    "Honed Khopesh"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Shuko + Leonin Scimitar": {
+   "gain": [
+    -1.23,
+    -2.48,
+    0.01
+   ],
+   "syn": [
+    -0.37,
+    -0.82,
+    0.09
+   ],
+   "cards": [
+    "Shuko",
+    "Leonin Scimitar"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Veteran's Sidearm + Bronze Sword": {
+   "gain": [
+    -1.8,
+    -2.92,
+    -0.68
+   ],
+   "syn": [
+    -0.37,
+    -0.71,
+    -0.03
+   ],
+   "cards": [
+    "Veteran's Sidearm",
+    "Bronze Sword"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Veteran's Sidearm + Bone Saw": {
+   "gain": [
+    -1.23,
+    -2.41,
+    -0.05
+   ],
+   "syn": [
+    -0.3,
+    -0.74,
+    0.14
+   ],
+   "cards": [
+    "Veteran's Sidearm",
+    "Bone Saw"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Veteran's Sidearm + Honed Khopesh": {
+   "gain": [
+    -1.37,
+    -2.55,
+    -0.18
+   ],
+   "syn": [
+    -0.37,
+    -0.74,
+    0.01
+   ],
+   "cards": [
+    "Veteran's Sidearm",
+    "Honed Khopesh"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Veteran's Sidearm + Leonin Scimitar": {
+   "gain": [
+    -1.37,
+    -2.55,
+    -0.18
+   ],
+   "syn": [
+    -0.37,
+    -0.74,
+    0.01
+   ],
+   "cards": [
+    "Veteran's Sidearm",
+    "Leonin Scimitar"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Bronze Sword + Bone Saw": {
+   "gain": [
+    -1.17,
+    -2.34,
+    0.0
+   ],
+   "syn": [
+    -0.23,
+    -0.56,
+    0.09
+   ],
+   "cards": [
+    "Bronze Sword",
+    "Bone Saw"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Bronze Sword + Honed Khopesh": {
+   "gain": [
+    -1.23,
+    -2.38,
+    -0.09
+   ],
+   "syn": [
+    -0.23,
+    -0.53,
+    0.07
+   ],
+   "cards": [
+    "Bronze Sword",
+    "Honed Khopesh"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Bronze Sword + Leonin Scimitar": {
+   "gain": [
+    -1.27,
+    -2.41,
+    -0.13
+   ],
+   "syn": [
+    -0.27,
+    -0.56,
+    0.03
+   ],
+   "cards": [
+    "Bronze Sword",
+    "Leonin Scimitar"
+   ],
+   "slots": [
+    "Conqueror's Flail",
+    "Sword of Feast and Famine"
+   ]
+  },
+  "Bone Saw + Honed Khopesh": {
+   "gain": [
+    -0.97,
+    -2.21,
+    0.28
+   ],
+   "syn": [
+    -0.17,
+    -0.61,
+    0.28
+   ],
+   "cards": [
+    "Bone Saw",
+    "Honed Khopesh"
+   ],
+   "slots": [
+    "Sword of Feast and Famine",
+    "Conqueror's Flail"
+   ]
+  },
+  "Bone Saw + Leonin Scimitar": {
+   "gain": [
+    -0.97,
+    -2.21,
+    0.28
+   ],
+   "syn": [
+    -0.17,
+    -0.61,
+    0.28
+   ],
+   "cards": [
+    "Bone Saw",
+    "Leonin Scimitar"
+   ],
+   "slots": [
+    "Sword of Feast and Famine",
+    "Conqueror's Flail"
+   ]
+  },
+  "Honed Khopesh + Leonin Scimitar": {
+   "gain": [
+    -1.2,
+    -2.45,
+    0.05
+   ],
+   "syn": [
+    -0.33,
+    -0.71,
+    0.05
+   ],
+   "cards": [
+    "Honed Khopesh",
+    "Leonin Scimitar"
+   ],
+   "slots": [
+    "Sword of Feast and Famine",
+    "Conqueror's Flail"
+   ]
+  }
+ }
+}

@@ -109,8 +109,8 @@ C('Ramunap Excavator', [GYL], ENG, EP, ['LF-gy-lands'], inherent=BODY('LF-gy-lan
 C('Conduit of Worlds', [GYL, IN('{T}: cast a nonland permanent card from the graveyard: the pilot never activates it (understates it) - reopen if graveyard recasting is modelled')], ENG, EP, ['LF-gy-lands'])
 C('Urban Evolution', [H('base.draw_n: draw three; base EXTRA_LAND: one more land drop this turn', ['LF-urban'])], ['card draw', 'landfall'], 'base.priority', ['LF-urban'])
 C('Splendid Reclamation', [H('sim_landfall.resolve: every land card in the graveyard onto the battlefield tapped, a landfall each', ['LF-splendid'])], ['landfall burst'], 'sim_landfall.priority: 72 with 3+ lands in the graveyard', ['LF-splendid'])
-C("Uro, Titan of Nature's Wrath", [H('sim_landfall.on_enter: sacrificed (never escaped)', ['LF-uro']), H('sim_landfall.on_enter: gain 3, draw a card, a land from hand onto the battlefield - on entering (it never attacks)', ['LF-uro']),
-   IN('escape: the pilot never escapes it (legal; understates it) - reopen if graveyard-casting is modelled')], ['ramp', 'card draw'], 'base.priority', ['LF-uro'])
+C("Uro, Titan of Nature's Wrath", [H('sim_landfall.on_enter: sacrificed unless it escaped', ['LF-uro', 'LF-uro-escape']), H('sim_landfall.uro_trigger: on entering and on attacking - gain 3, draw a card (mandatory: it does not attack into an empty library), a land from hand onto the battlefield', ['LF-uro', 'LF-uro-escape']),
+   H('sim_landfall.uro_escape: {G}{G}{U}{U}, exile five other graveyard cards (nonlands first) - cast from the graveyard after the main phase, it stays', ['LF-uro-escape'])], ['ramp', 'card draw', 'threat'], 'base.priority; escape after main', ['LF-uro', 'LF-uro-escape'])
 C('Sylvan Library', [H('sim_landfall.upkeep: one extra card a turn for 4 life (the other one goes back) while life is above 20, up to turn 8', ['LF-library'])], ['card selection'], EP, ['LF-library'])
 
 # ================================================================== round 3 (28 Nov): payoffs and tutors

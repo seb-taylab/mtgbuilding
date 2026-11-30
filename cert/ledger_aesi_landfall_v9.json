@@ -2019,35 +2019,43 @@
    {
     "text": "When Uro enters, sacrifice it unless it escaped.",
     "status": "HANDLED",
-    "where": "sim_landfall.on_enter: sacrificed (never escaped)",
+    "where": "sim_landfall.on_enter: sacrificed unless it escaped",
     "fixtures": [
-     "LF-uro"
+     "LF-uro",
+     "LF-uro-escape"
     ],
     "note": ""
    },
    {
     "text": "Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.",
     "status": "HANDLED",
-    "where": "sim_landfall.on_enter: gain 3, draw a card, a land from hand onto the battlefield - on entering (it never attacks)",
+    "where": "sim_landfall.uro_trigger: on entering and on attacking - gain 3, draw a card (mandatory: it does not attack into an empty library), a land from hand onto the battlefield",
     "fixtures": [
-     "LF-uro"
+     "LF-uro",
+     "LF-uro-escape"
     ],
     "note": ""
    },
    {
     "text": "Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard.",
-    "status": "INAPPLICABLE",
-    "note": "escape: the pilot never escapes it (legal; understates it) - reopen if graveyard-casting is modelled"
+    "status": "HANDLED",
+    "where": "sim_landfall.uro_escape: {G}{G}{U}{U}, exile five other graveyard cards (nonlands first) - cast from the graveyard after the main phase, it stays",
+    "fixtures": [
+     "LF-uro-escape"
+    ],
+    "note": ""
    }
   ],
   "usage": {
    "roles": [
     "ramp",
-    "card draw"
+    "card draw",
+    "threat"
    ],
-   "pilot": "base.priority",
+   "pilot": "base.priority; escape after main",
    "fixtures": [
-    "LF-uro"
+    "LF-uro",
+    "LF-uro-escape"
    ]
   },
   "interactions": [],

@@ -1,0 +1,746 @@
+{
+ "cuts": [
+  "Ornithopter of Paradise",
+  "Soulless Jailer",
+  "Alseid of Life's Bounty",
+  "Professional Face-Breaker",
+  "Selfless Spirit",
+  "Raph & Leo, Sibling Rivals",
+  "Linvala, Keeper of Silence",
+  "Thalia, Guardian of Thraben",
+  "Mox Opal",
+  "Cathar Commando",
+  "Yuffie, Materia Hunter",
+  "Blade Historian"
+ ],
+ "singles": {
+  "Aurelia, the Warleader": [
+   [
+    -0.17,
+    -1.28,
+    0.94
+   ],
+   [
+    0.37,
+    -0.17,
+    0.9
+   ]
+  ],
+  "Port Razer": [
+   [
+    -0.2,
+    -1.35,
+    0.95
+   ],
+   [
+    0.1,
+    -0.35,
+    0.55
+   ]
+  ],
+  "Odric, Lunarch Marshal": [
+   [
+    -2.3,
+    -4.52,
+    -0.08
+   ],
+   [
+    -0.13,
+    -0.85,
+    0.58
+   ]
+  ],
+  "Th\u00e9oden, King of Rohan": [
+   [
+    -0.57,
+    -1.65,
+    0.51
+   ],
+   [
+    -0.3,
+    -0.99,
+    0.39
+   ]
+  ],
+  "Reinforcements": [
+   [
+    -2.3,
+    -4.43,
+    -0.17
+   ],
+   [
+    -0.53,
+    -1.15,
+    0.08
+   ]
+  ],
+  "Elixir of Immortality": [
+   [
+    -0.8,
+    -1.89,
+    0.29
+   ],
+   [
+    -0.8,
+    -1.58,
+    -0.02
+   ]
+  ],
+  "Smothering Tithe": [
+   [
+    -2.5,
+    -4.66,
+    -0.34
+   ],
+   [
+    -0.37,
+    -0.97,
+    0.24
+   ]
+  ],
+  "Drannith Magistrate": [
+   [
+    -0.43,
+    -1.61,
+    0.75
+   ],
+   [
+    -0.07,
+    -0.58,
+    0.45
+   ]
+  ],
+  "Solitude": [
+   [
+    -2.5,
+    -4.82,
+    -0.18
+   ],
+   [
+    -0.07,
+    -0.67,
+    0.54
+   ]
+  ],
+  "Grand Abolisher": [
+   [
+    -2.2,
+    -4.29,
+    -0.11
+   ],
+   [
+    -0.13,
+    -0.71,
+    0.44
+   ]
+  ],
+  "Imperial Recruiter": [
+   [
+    -0.87,
+    -1.97,
+    0.24
+   ],
+   [
+    -0.53,
+    -1.21,
+    0.15
+   ]
+  ],
+  "Recruiter of the Guard": [
+   [
+    -0.27,
+    -1.34,
+    0.81
+   ],
+   [
+    -0.1,
+    -0.84,
+    0.64
+   ]
+  ],
+  "Bomat Courier": [
+   [
+    0.1,
+    -1.06,
+    1.26
+   ],
+   [
+    0.4,
+    -0.24,
+    1.04
+   ]
+  ],
+  "Great Train Heist": [
+   [
+    -0.47,
+    -1.54,
+    0.6
+   ],
+   [
+    -0.2,
+    -0.81,
+    0.41
+   ]
+  ],
+  "Krenko, Tin Street Kingpin": [
+   [
+    0.6,
+    -0.45,
+    1.65
+   ],
+   [
+    0.33,
+    -0.23,
+    0.9
+   ]
+  ],
+  "Stadium Headliner": [
+   [
+    -0.23,
+    -1.3,
+    0.83
+   ],
+   [
+    0.33,
+    -0.29,
+    0.96
+   ]
+  ],
+  "Goblin Champion": [
+   [
+    0.47,
+    -0.6,
+    1.53
+   ],
+   [
+    0.5,
+    -0.1,
+    1.1
+   ]
+  ],
+  "Scourge of the Throne": [
+   [
+    -0.53,
+    -1.65,
+    0.59
+   ],
+   [
+    -0.03,
+    -0.52,
+    0.45
+   ]
+  ]
+ },
+ "pairs": {
+  "Krenko, Tin Street Kingpin + Goblin Champion": [
+   [
+    -0.3,
+    -1.43,
+    0.83
+   ],
+   -1.4,
+   [
+    "Krenko, Tin Street Kingpin",
+    "Goblin Champion"
+   ]
+  ],
+  "Krenko, Tin Street Kingpin + Bomat Courier": [
+   [
+    0.0,
+    -1.25,
+    1.25
+   ],
+   -1.0,
+   [
+    "Krenko, Tin Street Kingpin",
+    "Bomat Courier"
+   ]
+  ],
+  "Krenko, Tin Street Kingpin + Aurelia, the Warleader": [
+   [
+    -0.1,
+    -1.25,
+    1.05
+   ],
+   -1.07,
+   [
+    "Krenko, Tin Street Kingpin",
+    "Aurelia, the Warleader"
+   ]
+  ],
+  "Krenko, Tin Street Kingpin + Stadium Headliner": [
+   [
+    -0.17,
+    -1.27,
+    0.94
+   ],
+   -1.1,
+   [
+    "Krenko, Tin Street Kingpin",
+    "Stadium Headliner"
+   ]
+  ],
+  "Krenko, Tin Street Kingpin + Port Razer": [
+   [
+    -0.37,
+    -1.58,
+    0.84
+   ],
+   -1.07,
+   [
+    "Krenko, Tin Street Kingpin",
+    "Port Razer"
+   ]
+  ],
+  "Krenko, Tin Street Kingpin + Scourge of the Throne": [
+   [
+    -0.33,
+    -1.51,
+    0.84
+   ],
+   -0.9,
+   [
+    "Krenko, Tin Street Kingpin",
+    "Scourge of the Throne"
+   ]
+  ],
+  "Goblin Champion + Bomat Courier": [
+   [
+    0.37,
+    -0.92,
+    1.65
+   ],
+   -0.5,
+   [
+    "Goblin Champion",
+    "Bomat Courier"
+   ]
+  ],
+  "Goblin Champion + Aurelia, the Warleader": [
+   [
+    0.3,
+    -0.86,
+    1.46
+   ],
+   -0.54,
+   [
+    "Goblin Champion",
+    "Aurelia, the Warleader"
+   ]
+  ],
+  "Goblin Champion + Stadium Headliner": [
+   [
+    0.17,
+    -0.96,
+    1.3
+   ],
+   -0.63,
+   [
+    "Goblin Champion",
+    "Stadium Headliner"
+   ]
+  ],
+  "Goblin Champion + Port Razer": [
+   [
+    0.03,
+    -1.19,
+    1.25
+   ],
+   -0.54,
+   [
+    "Goblin Champion",
+    "Port Razer"
+   ]
+  ],
+  "Goblin Champion + Scourge of the Throne": [
+   [
+    0.07,
+    -1.12,
+    1.25
+   ],
+   -0.37,
+   [
+    "Goblin Champion",
+    "Scourge of the Throne"
+   ]
+  ],
+  "Bomat Courier + Aurelia, the Warleader": [
+   [
+    0.43,
+    -0.77,
+    1.63
+   ],
+   -0.04,
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader"
+   ]
+  ],
+  "Bomat Courier + Stadium Headliner": [
+   [
+    0.17,
+    -1.03,
+    1.36
+   ],
+   -0.26,
+   [
+    "Bomat Courier",
+    "Stadium Headliner"
+   ]
+  ],
+  "Bomat Courier + Port Razer": [
+   [
+    0.07,
+    -1.21,
+    1.34
+   ],
+   -0.13,
+   [
+    "Bomat Courier",
+    "Port Razer"
+   ]
+  ],
+  "Bomat Courier + Scourge of the Throne": [
+   [
+    0.1,
+    -1.15,
+    1.35
+   ],
+   0.03,
+   [
+    "Bomat Courier",
+    "Scourge of the Throne"
+   ]
+  ],
+  "Aurelia, the Warleader + Stadium Headliner": [
+   [
+    -0.5,
+    -1.61,
+    0.61
+   ],
+   -0.66,
+   [
+    "Aurelia, the Warleader",
+    "Stadium Headliner"
+   ]
+  ],
+  "Aurelia, the Warleader + Port Razer": [
+   [
+    -0.77,
+    -1.99,
+    0.45
+   ],
+   -0.94,
+   [
+    "Aurelia, the Warleader",
+    "Port Razer"
+   ]
+  ],
+  "Aurelia, the Warleader + Scourge of the Throne": [
+   [
+    -0.73,
+    -1.92,
+    0.45
+   ],
+   -0.57,
+   [
+    "Aurelia, the Warleader",
+    "Scourge of the Throne"
+   ]
+  ],
+  "Stadium Headliner + Port Razer": [
+   [
+    -0.6,
+    -1.8,
+    0.6
+   ],
+   -0.73,
+   [
+    "Stadium Headliner",
+    "Port Razer"
+   ]
+  ],
+  "Stadium Headliner + Scourge of the Throne": [
+   [
+    -0.57,
+    -1.74,
+    0.6
+   ],
+   -0.37,
+   [
+    "Stadium Headliner",
+    "Scourge of the Throne"
+   ]
+  ],
+  "Port Razer + Scourge of the Throne": [
+   [
+    -0.67,
+    -1.85,
+    0.52
+   ],
+   -0.44,
+   [
+    "Port Razer",
+    "Scourge of the Throne"
+   ]
+  ]
+ },
+ "triples": {
+  "Aurelia, the Warleader + Bomat Courier + Krenko, Tin Street Kingpin": [
+   [
+    0.77,
+    -0.6,
+    2.13
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Krenko, Tin Street Kingpin"
+   ]
+  ],
+  "Aurelia, the Warleader + Bomat Courier + Goblin Champion": [
+   [
+    0.7,
+    -0.57,
+    1.97
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Goblin Champion"
+   ]
+  ],
+  "Aurelia, the Warleader + Bomat Courier + Stadium Headliner": [
+   [
+    0.7,
+    -0.54,
+    1.94
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Stadium Headliner"
+   ]
+  ],
+  "Aurelia, the Warleader + Bomat Courier + Port Razer": [
+   [
+    0.27,
+    -1.09,
+    1.62
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Port Razer"
+   ]
+  ],
+  "Aurelia, the Warleader + Bomat Courier + Scourge of the Throne": [
+   [
+    0.03,
+    -1.32,
+    1.39
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Scourge of the Throne"
+   ]
+  ],
+  "Bomat Courier + Goblin Champion + Krenko, Tin Street Kingpin": [
+   [
+    1.13,
+    -0.23,
+    2.49
+   ],
+   [
+    "Goblin Champion",
+    "Bomat Courier",
+    "Krenko, Tin Street Kingpin"
+   ]
+  ],
+  "Bomat Courier + Goblin Champion + Stadium Headliner": [
+   [
+    0.6,
+    -0.67,
+    1.87
+   ],
+   [
+    "Goblin Champion",
+    "Bomat Courier",
+    "Stadium Headliner"
+   ]
+  ],
+  "Bomat Courier + Goblin Champion + Port Razer": [
+   [
+    0.57,
+    -0.79,
+    1.92
+   ],
+   [
+    "Goblin Champion",
+    "Bomat Courier",
+    "Port Razer"
+   ]
+  ],
+  "Bomat Courier + Goblin Champion + Scourge of the Throne": [
+   [
+    0.4,
+    -0.95,
+    1.75
+   ],
+   [
+    "Goblin Champion",
+    "Bomat Courier",
+    "Scourge of the Throne"
+   ]
+  ],
+  "Aurelia, the Warleader + Goblin Champion + Krenko, Tin Street Kingpin": [
+   [
+    0.77,
+    -0.56,
+    2.09
+   ],
+   [
+    "Goblin Champion",
+    "Aurelia, the Warleader",
+    "Krenko, Tin Street Kingpin"
+   ]
+  ],
+  "Aurelia, the Warleader + Goblin Champion + Stadium Headliner": [
+   [
+    0.37,
+    -0.85,
+    1.58
+   ],
+   [
+    "Goblin Champion",
+    "Aurelia, the Warleader",
+    "Stadium Headliner"
+   ]
+  ],
+  "Aurelia, the Warleader + Goblin Champion + Port Razer": [
+   [
+    0.2,
+    -1.12,
+    1.52
+   ],
+   [
+    "Goblin Champion",
+    "Aurelia, the Warleader",
+    "Port Razer"
+   ]
+  ],
+  "Aurelia, the Warleader + Goblin Champion + Scourge of the Throne": [
+   [
+    0.03,
+    -1.28,
+    1.35
+   ],
+   [
+    "Goblin Champion",
+    "Aurelia, the Warleader",
+    "Scourge of the Throne"
+   ]
+  ]
+ },
+ "confirm": {
+  "Goblin Champion + Bomat Courier + Krenko, Tin Street Kingpin": [
+   [
+    0.88,
+    -0.1,
+    1.86
+   ],
+   [
+    "Goblin Champion",
+    "Bomat Courier",
+    "Krenko, Tin Street Kingpin"
+   ],
+   [
+    "Ornithopter of Paradise",
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  ],
+  "Bomat Courier + Aurelia, the Warleader + Krenko, Tin Street Kingpin": [
+   [
+    1.12,
+    0.17,
+    2.06
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Krenko, Tin Street Kingpin"
+   ],
+   [
+    "Ornithopter of Paradise",
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  ],
+  "Goblin Champion + Aurelia, the Warleader + Krenko, Tin Street Kingpin": [
+   [
+    0.87,
+    -0.06,
+    1.79
+   ],
+   [
+    "Goblin Champion",
+    "Aurelia, the Warleader",
+    "Krenko, Tin Street Kingpin"
+   ],
+   [
+    "Ornithopter of Paradise",
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  ],
+  "Bomat Courier + Aurelia, the Warleader + Goblin Champion": [
+   [
+    0.48,
+    -0.41,
+    1.38
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Goblin Champion"
+   ],
+   [
+    "Ornithopter of Paradise",
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  ],
+  "Bomat Courier + Aurelia, the Warleader + Stadium Headliner": [
+   [
+    0.22,
+    -0.63,
+    1.06
+   ],
+   [
+    "Bomat Courier",
+    "Aurelia, the Warleader",
+    "Stadium Headliner"
+   ],
+   [
+    "Ornithopter of Paradise",
+    "Soulless Jailer",
+    "Alseid of Life's Bounty"
+   ]
+  ],
+  "Krenko, Tin Street Kingpin": [
+   [
+    0.17,
+    -0.5,
+    0.84
+   ],
+   [
+    "Krenko, Tin Street Kingpin"
+   ],
+   [
+    "Ornithopter of Paradise"
+   ]
+  ]
+ }
+}
