@@ -154,9 +154,9 @@ def _():   # Metalworker: {T}: reveal artifact cards in hand - {C}{C} each
     g = AG(hand=['Sol Ring', 'Memnite', 'Island']); perm(g, 'Metalworker'); a = g.avail() == 4
     g2 = AG(hand=['Island']); perm(g2, 'Metalworker'); return a and g2.avail() == 0
 @fx('AR-effigy')
-def _():   # Machine God's Effigy: enters as a copy of a creature (an artifact), and taps for {U}
+def _():   # Machine God's Effigy: enters as a copy of a creature, except it's an artifact - NOT a creature (30 Nov review) - and taps for {U}
     g = AG(lib=['Island'] * 5); perm(g, 'Thought Monitor'); e = perm(g, "Machine God's Effigy")
-    return 'as:Thought Monitor' in e.tags and g.is_cre_perm(e) and len(g.hand) == 4 and MO().mana_of(g, e) == ({'U'}, 1)   # the copy's ETB draws two as well
+    return 'as:Thought Monitor' in e.tags and not g.is_cre_perm(e) and len(g.hand) == 4 and MO().mana_of(g, e) == ({'U'}, 1)   # the copy's ETB draws two as well
 @fx('AR-mindstone-draw')
 def _():   # Mind Stone: {1},{T}, sacrifice: draw a card - once six lands are out
     g = AG(lib=['Memnite']); perm(g, 'Mind Stone'); isl(g, 6); MO().sinks(g); return 'Memnite' in g.hand and not on(g, 'Mind Stone')
@@ -518,3 +518,11 @@ def _():   # Rapid Hybridization: destroy target creature (no regeneration); its
     a = g2.mylife > 0 and g2.stats['combo_piece_answered'] == 1 and sh.tok == 1
     g = AG(T=6); import pod; g.pod = pod.Pod(g); o = g.pod.opp[1]; o.cmd_on = True
     return a and g.pod.answer('Rapid Hybridization') and not o.cmd_on and o.tok == 1
+
+@fx('AR-greaves-shroud-our-untaps')
+def _():   # Lightning Greaves gives Arcum SHROUD: our own Twiddle / Tezzeret / Corridor Monitor can't target him; a tapped Marvin can still be untapped
+    g = AG(hand=['Twiddle']); isl(g, 2); a = arcum(g); perm(g, 'Lightning Greaves'); a.tapped = True
+    ok1 = MO().untap_one(g) is False and a.tapped and 'Twiddle' in g.hand
+    m = perm(g, 'Marvin, Murderous Mimic'); m.tapped = True; ok2 = MO().untap_one(g) and not m.tapped and a.tapped
+    h = AG(hand=['Twiddle']); isl(h, 2); b = arcum(h); perm(h, 'Swiftfoot Boots'); h.boots_att = b; b.tapped = True; ok3 = MO().untap_one(h) and not b.tapped   # hexproof: only opponents
+    return ok1 and ok2 and ok3

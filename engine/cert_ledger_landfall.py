@@ -128,7 +128,7 @@ C('Genesis Wave', [H('sim_landfall.cost / resolve: X paid from our mana; of the 
   PAY + ['landfall burst'], 'sim_landfall.priority: only with 7+ mana (X 4+)', ['LF-genesis'])
 C('Natural Order', [H('sim_landfall.resolve: sacrifices our least useful green creature (a token first); not cast without one', ['LF-natural-order', 'LF-natural-order-needs-fodder']),
    H('sim_landfall.resolve: Craterhoof when it kills, else Avenger, onto the battlefield', ['LF-natural-order'])], ['tutor'], TP, ['LF-natural-order'])
-C("Green Sun's Zenith", [H("sim_landfall.cost / resolve: X = 7 (Avenger) or 8 (Craterhoof) paid; the creature onto the battlefield. It goes to the graveyard instead of shuffling back (understates it)", ['LF-gsz'])], ['tutor'], TP, ['LF-gsz'])
+C("Green Sun's Zenith", [H("sim_landfall.cost / resolve: X = 7 (Avenger) or 8 (Craterhoof) paid; the creature onto the battlefield; Green Sun's Zenith is shuffled back into the library", ['LF-gsz', 'LF-gsz-shuffle'])], ['tutor'], TP, ['LF-gsz', 'LF-gsz-shuffle'])
 C('Finale of Devastation', [H('sim_landfall.cost / resolve: X = 7 or 8 paid, from the library; the X 10+ pump is never reached (understates it)', ['LF-gsz'])], ['tutor'], TP, ['LF-gsz'])
 
 # ================================================================== round 4 (28 Nov): interaction

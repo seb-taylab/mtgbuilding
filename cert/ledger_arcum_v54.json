@@ -953,7 +953,7 @@
    {
     "text": "You may have this artifact enter as a copy of any creature on the battlefield, except it's an artifact and it has \"{T}: Add {U}.\"",
     "status": "HANDLED",
-    "where": "sim_arcum.on_enter: a copy of our best non-legendary creature (Battlesphere, Thought Monitor, ...), an artifact; its ETB fires",
+    "where": "sim_arcum.on_enter: a copy of our best non-legendary creature (Battlesphere, Thought Monitor, ...), an artifact and NOT a creature (no attacks, not Arcum fodder); its ETB fires",
     "fixtures": [
      "AR-effigy"
     ],
@@ -1559,9 +1559,10 @@
    {
     "text": "You may tap or untap target artifact, creature, or land.",
     "status": "HANDLED",
-    "where": "sim_arcum.untap_one: {U} - untap a tapped Arcum / Marvin for another activation",
+    "where": "sim_arcum.untap_one: {U} - untap a tapped Arcum / Marvin for another activation; it targets, so not an Arcum with shroud (Lightning Greaves)",
     "fixtures": [
-     "AR-untaps"
+     "AR-untaps",
+     "AR-greaves-shroud-our-untaps"
     ],
     "note": ""
    }
@@ -1926,11 +1927,12 @@
    {
     "text": "Equipped creature has haste and shroud.",
     "status": "HANDLED",
-    "where": "sim_arcum.kws / hasty, pod.carried: haste and shroud on Arcum - he activates at once; the pod's spot removal fails",
+    "where": "sim_arcum.kws / hasty, pod.carried: haste and shroud on Arcum - he activates at once; the pod's spot removal fails, and so do OUR targeted untaps on him (sim_arcum.our_target_ok)",
     "fixtures": [
      "AR-greaves",
      "AR-arcum-sick",
-     "POD-nocarrier-greaves"
+     "POD-nocarrier-greaves",
+     "AR-greaves-shroud-our-untaps"
     ],
     "note": ""
    },

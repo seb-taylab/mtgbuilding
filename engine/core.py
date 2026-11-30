@@ -351,8 +351,11 @@ class Game:
         if m: return int(m.group(1))
         m = re.search(r'deals (\d+) damage to you', t)
         if not m: return 0
-        if re.search(r'(^|\n)\{T\}: Add \{C\}\.', t): return int(m.group(1)) if coloured else 0     # a separate painless {C} ability
-        return int(m.group(1))
+        if re.search(r'(^|\n)\{T\}: Add \{C\}\.', t): return int(m.group(1)) * s.dmg_x() if coloured else 0     # a separate painless {C} ability
+        return int(m.group(1)) * s.dmg_x()                              # damage from a source we control: doubled by Angrath's Marauders (paying life is not)
+    def dmg_x(s):
+        """Angrath's Marauders: damage a source we control deals is doubled (two of them: x4)."""
+        return 2 ** sum(1 for p in s.bf if p.name == "Angrath's Marauders" and not p.token)
     def pay(s, cost, extra_generic=0, dry=False):
         need = pips(cost); gen = need.pop('G#', 0) + extra_generic + need.pop('C', 0)
         src = sorted(s.sources(), key=lambda x: (len(x[1]), s.pain(x[0], True) > 0, 'treasure' in x[0].tags))

@@ -64,7 +64,7 @@ C('Everflowing Chalice', [H('sim_arcum.cost: multikicker {2} - once with 2-3 spa
    H('sim_arcum.mana_of: {C} per charge counter (none: no mana)', ['AR-chalice'])], RAMP, 'sim_arcum.priority 70 with 2+ mana; never fetched into play with no counters (Saga skips it)', ['AR-chalice'])
 C('Mox Opal', [H('core.sources: metalcraft - any colour only with three or more artifacts', ['AR-opal'])], RAMP, RP, ['AR-opal'])
 C('Lotus Petal', [H('core.pay: {T}, sacrifice: one mana of any colour, once', ['AR-petal'])], RAMP, RP, ['AR-petal'])
-C("Machine God's Effigy", [H('sim_arcum.on_enter: a copy of our best non-legendary creature (Battlesphere, Thought Monitor, ...), an artifact; its ETB fires', ['AR-effigy']),
+C("Machine God's Effigy", [H('sim_arcum.on_enter: a copy of our best non-legendary creature (Battlesphere, Thought Monitor, ...), an artifact and NOT a creature (no attacks, not Arcum fodder); its ETB fires', ['AR-effigy']),
    H('sim_arcum.mana_of: {T}: {U}', ['AR-effigy'])], RAMP + ['copy'], RP, ['AR-effigy'])
 C('Manakin', [H('core.sources: {C} once not summoning sick', ['AR-rocks', 'AR-dork-sick'])], RAMP + ['fodder'], RP + '; sacrificed to Arcum once mana is plentiful', ['AR-rocks'], inherent=BODY0(['AR-rocks']))
 C('Silver Myr', [H('core.sources: {U} once not summoning sick', ['AR-rocks', 'AR-dork-sick'])], RAMP + ['fodder'], RP, ['AR-rocks'], inherent=BODY0(['AR-rocks']))
@@ -95,7 +95,7 @@ C('Simulacrum Synthesizer', [H('core.scry: scry 2 on entry', ['AR-synth']), H('s
   ENG + ['Constructs'], 'sim_arcum.fetch_order: first fetch; priority 88', ['AR-synth', 'AR-arcum-fetch'])
 C('Urza, Lord High Artificer', [H('sim_arcum.etb: a 0/0 Construct (+1/+1 per artifact)', ['AR-urza']), H('sim_arcum.urza / mana_of: tap an untapped idle noncreature artifact: {U}', ['AR-urza']),
    H('sim_arcum.sinks: {5} with spare mana - shuffle, exile the top card, play it free (a land only with a land drop left; a counterspell is wasted)', ['AR-urza'])], ENG + ['mana', 'Constructs'], 'base.priority', ['AR-urza'], inherent=BODYS(['AR-urza']))
-C('Twiddle', [H('sim_arcum.untap_one: {U} - untap a tapped Arcum / Marvin for another activation', ['AR-untaps'])], ['untap'], 'HOLD: kept for the engine; cast by untap_one when fodder and a fetch are waiting', ['AR-untaps'])
+C('Twiddle', [H('sim_arcum.untap_one: {U} - untap a tapped Arcum / Marvin for another activation; it targets, so not an Arcum with shroud (Lightning Greaves)', ['AR-untaps', 'AR-greaves-shroud-our-untaps'])], ['untap'], 'HOLD: kept for the engine; cast by untap_one when fodder and a fetch are waiting', ['AR-untaps'])
 C('Mind Over Matter', [H('sim_arcum.untap_one / discardable: discard a spare land (or the cheapest non-key card): untap Arcum / Marvin', ['AR-untaps'])], ['untap'], 'sim_arcum.priority 46', ['AR-untaps'])
 C('Tezzeret the Seeker', [H('sim_arcum.untap_one / seeker: +1 - untap Marvin (with a spent Monolith); otherwise two spent mana artifacts', ['AR-seeker', 'AR-untaps']),
    H("sim_arcum.etb / seeker: -X - Simulacrum Synthesizer on entry (X=3); Akroma's Memorial at 7+", ['AR-seeker']),
@@ -113,7 +113,7 @@ C('Whir of Invention', [H('sim_arcum.cost / improvisers: improvise - idle untapp
   ['tutor'], 'sim_arcum.priority 85 when fetch_order has an affordable target', ['AR-whir'])
 C('Transmute Artifact', [H('sim_arcum.transmute_plan / resolve: sacrifice our least useful artifact, search the best affordable artifact (Blightsteel first), pay the mana value difference', ['AR-transmute'])], ['tutor'], 'sim_arcum.priority 80 when a plan exists', ['AR-transmute'])
 C('Repurposing Bay', [H('sim_arcum.sinks (our 2nd main: sorcery speed): {2},{T}, sacrifice another artifact - one with mana value +1 onto the battlefield', ['AR-bay'])], ['tutor'], 'sim_arcum.fetch_order', ['AR-bay'])
-C('Lightning Greaves', [H('sim_arcum.kws / hasty, pod.carried: haste and shroud on Arcum - he activates at once; the pod\'s spot removal fails', ['AR-greaves', 'AR-arcum-sick', 'POD-nocarrier-greaves']),
+C('Lightning Greaves', [H('sim_arcum.kws / hasty, pod.carried: haste and shroud on Arcum - he activates at once; the pod\'s spot removal fails, and so do OUR targeted untaps on him (sim_arcum.our_target_ok)', ['AR-greaves', 'AR-arcum-sick', 'POD-nocarrier-greaves', 'AR-greaves-shroud-our-untaps']),
    H('equip {0}: always on Arcum (moved to him for free whenever he is out)', ['AR-greaves'])], ['protection', 'haste'], 'base.priority', ['AR-greaves'])
 C('Trickbind', [H('pod.stifle: split second - nothing responds', ['AR-trickbind']), H("pod.stifle / threats.Krenko.engines: counters Krenko's activation (4+ Goblins) with its 2 mana open; he can't activate again that turn", ['AR-trickbind'])],
   HELD, 'held in hand: pod.stifle on Krenko', ['AR-trickbind'])

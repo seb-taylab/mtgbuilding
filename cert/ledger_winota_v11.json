@@ -1280,9 +1280,11 @@
    {
     "text": "If a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
     "status": "HANDLED",
-    "where": "sim_winota.one_combat: combat damage x2 (mult)",
+    "where": "sim_winota.one_combat: combat damage x2 (mult); core.dmg_x: every other source we control too - pain lands / Ancient Tomb / City of Brass to us, Khan and Kreat pings (paying life is not damage)",
     "fixtures": [
-     "WN-C-blade-angrath"
+     "WN-C-blade-angrath",
+     "WR-marauders-noncombat",
+     "WR-marauders-paylife-not-doubled"
     ],
     "note": ""
    }
@@ -1330,9 +1332,10 @@
    {
     "text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase.",
     "status": "HANDLED",
-    "where": "sim_winota.one_combat: only when declared, once a turn - untap all others and one more combat",
+    "where": "sim_winota.one_combat: only when declared, once a turn - untap all others and one more combat; exerted, it stays tapped through our next untap step (sim_winota.upkeep)",
     "fixtures": [
-     "WN-C-celebrant-declared-only"
+     "WN-C-celebrant-declared-only",
+     "WR-celebrant-exert-untap"
     ],
     "note": ""
    }
@@ -2031,9 +2034,10 @@
    {
     "text": "{1}: This creature can't be blocked this turn except by creatures with haste.",
     "status": "HANDLED",
-    "where": "sim_winota.kws: treated as unblockable ({1}: only haste creatures block it)",
+    "where": "sim_winota.one_combat: {1} paid as it attacks -> only haste creatures can block it this turn; unpaid, it is blockable",
     "fixtures": [
-     "WN-C-zero-power-attacks"
+     "WN-C-zero-power-attacks",
+     "WR-gingerbrute-pays"
     ],
     "note": ""
    },
@@ -2379,12 +2383,12 @@
    {
     "text": "Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.",
     "status": "HANDLED",
-    "where": "sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step; sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
+    "where": "sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step; sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature (exiled, no dies trigger; Khan skipped if its ping would eliminate before the floor); it returns at end step (ETB again) and Phelia gets the +1/+1 counter",
     "fixtures": [
      "WN-C-phelia",
      "WN-X-phelia-own"
     ],
-    "note": "HANDLED: sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step | HANDLED: sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
+    "note": "HANDLED: sim_winota.v2_damage: attacks -> one blocker of the defending opponent is exiled until end step | HANDLED: sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature (exiled, no dies trigger; Khan skipped if its ping would eliminate before the floor); it returns at end step (ETB again) and Phelia gets the +1/+1 counter",
     "parts": [
      {
       "status": "HANDLED",
@@ -2396,7 +2400,7 @@
      },
      {
       "status": "HANDLED",
-      "where": "sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature; it returns at end step with a +1/+1 counter (ETB again)",
+      "where": "sim_winota.v2_damage / combat: no blocker to remove -> blink our best ETB creature (exiled, no dies trigger; Khan skipped if its ping would eliminate before the floor); it returns at end step (ETB again) and Phelia gets the +1/+1 counter",
       "fixtures": [
        "WN-X-phelia-own"
       ],

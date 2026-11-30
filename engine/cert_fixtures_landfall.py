@@ -476,3 +476,7 @@ def _():   # 30 Nov card audit: Uro cast from hand is sacrificed; Escape ({G}{G}
     g.gy = ["Uro, Titan of Nature's Wrath", 'Sol Ring', 'Sol Ring', 'Predict', 'Ponder', 'Brainstorm', 'Forest']; l0 = g.mylife
     MO().uro_escape(g)
     return g.on("Uro, Titan of Nature's Wrath") and g.gy == ['Forest'] and g.mylife == l0 + 3 and g.stats['uro_escaped'] == 1
+@fx('LF-gsz-shuffle')
+def _():   # Green Sun's Zenith: shuffled into its owner's library after resolving - not left in the graveyard
+    g = LG(lib=['Avenger of Zendikar', 'Forest', 'Forest']); lands(g, 9); cast(g, "Green Sun's Zenith")
+    return "Green Sun's Zenith" in g.lib and "Green Sun's Zenith" not in g.gy

@@ -124,6 +124,7 @@ class Landfall(Base):
                 fod = min((p for p in g.bf if g.is_cre_perm(p) and 'G' in s.colour(g, p)), key=lambda p: (not p.token, p.name == g.cmd, s.pw(p)), default=None)
                 if fod: g.sacrifice(fod); g.stats['natural_order_sac'] += 1
             if tgt in g.lib: g.lib.remove(tgt); g.enter(tgt)
+            if c == "Green Sun's Zenith": g.lib.insert(int(g.rng.random() * (len(g.lib) + 1)), c); return   # 30 Nov review: shuffled into the library (was put in the graveyard)
             g.gy.append(c); return
         if c == 'Growth Spiral': g.draw(1); g.put_lands(1, tapped=False, from_hand=True); g.gy.append(c); return
         if c == 'See Beyond':                                              # draw two, then shuffle a card from hand into the library (28 Nov: counted as +2)

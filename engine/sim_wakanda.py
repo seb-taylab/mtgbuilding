@@ -18,7 +18,7 @@ from base import Base, WORD
 
 CMDR = "T'Challa, the Black Panther"
 EQP = {'Colossus Hammer': 10, 'Kaldra Compleat': 5, 'Batterskull': 4, 'Vibranium Strike Gauntlets': 3, 'Hammer of Nazahn': 2, 'Grafted Exoskeleton': 2,
-       "Conqueror's Flail": 2, 'Shadowspear': 1, 'Leyline Axe': 1, 'Genji Glove': 0, 'Blackblade Reforged': 0, 'Adaptive Omnitool': 0, 'Swiftfoot Boots': 0, 'Lightning Greaves': 0}
+       'Shadowspear': 1, 'Leyline Axe': 1, 'Genji Glove': 0, 'Blackblade Reforged': 0, 'Adaptive Omnitool': 0, 'Swiftfoot Boots': 0, 'Lightning Greaves': 0}
 DORKS = ('Birds of Paradise', 'Mother of Runes', 'Giver of Runes', 'Llanowar Elves', 'Elvish Mystic', "Avacyn's Pilgrim", 'Stoneforge Mystic')
 CRE_AURAS = {'All That Glitters': 84, 'Rancor': 83, 'Ethereal Armor': 82}
 CRE_TUT = ['Stoneforge Mystic', 'Puresteel Paladin', 'Sram, Senior Edificer', 'Storm, Queen of Wakanda', 'Brightglass Gearhulk', 'Bast, Panther Goddess', 'Kuldotha Forgemaster']
@@ -42,7 +42,6 @@ def eqinfo(n):
         k = m.group(2); sc = (int(m.group(1)), 'artench' if 'enchantment' in k and 'artifact' in k else 'artifact' if 'artifact' in k else 'land' if 'land' in k else
                               ('equipment' if 'attached' in m.group(3) else 'equipment_all') if 'equipment' in k else 'creature' if 'creature' in k else 'color' if 'color' in k else None)
         if sc[1] and n not in EQP: pw = 0
-        if n == "Conqueror's Flail": sc = None
     body = ' '.join(re.sub(r'"[^"]*"', '', x) for x in re.split(r'\.|\n', L.split('equip {')[0]) if 'equipped creature' in x and not re.match(r' *(whenever|at the beginning)', x))   # what the Equipment gives its wearer - not a trigger ('whenever equipped creature attacks, create a 4/4 Angel with flying' gives no flying)
     kw = {k for k in ('double strike', 'trample', 'flying', 'infect', 'indestructible', 'hexproof', 'shroud', 'haste', 'lifelink') if re.search(r'(has|have|and|,) [^.]*' + k, body)}
     if re.search(r"equipped creature[^.]*can't be blocked", L): kw.add('unblockable')
@@ -185,9 +184,19 @@ class Wakanda(Base):
             i = eqinfo(e.name); v += i['p']
             if i['sc'] and i['sc'][1]:
                 n = {'artifact': s.n_art(g), 'artench': s.n_art(g) + sum(1 for q in g.bf if not q.token and 'Enchantment' in card(q.name)['type'] and 'Artifact' not in card(q.name)['type']),
-                     'land': g.n_lands(), 'equipment': len(s.on_carrier(g, p)), 'equipment_all': len(s.equips(g)), 'creature': g.count(g.is_cre_perm), 'color': 2}[i['sc'][1]]
+                     'land': g.n_lands(), 'equipment': len(s.on_carrier(g, p)), 'equipment_all': len(s.equips(g)), 'creature': g.count(g.is_cre_perm), 'color': s.n_colours(g)}[i['sc'][1]]
                 v += i['sc'][0] * n
         return max(0, v)
+    def n_colours(s, g):
+        """Conqueror's Flail: colours among permanents we control (30 Nov review: was a fixed 2). Nontoken permanents by their mana cost;
+        tokens by their printed colour - the living-weapon Germ is black, W'Kabi's Rhino green; Vibranium / Construct / Hero tokens are colourless."""
+        cs = set()
+        for q in g.bf:
+            if q.token:
+                if q.name == 'Germ' or 'germ' in q.tags: cs.add('B')
+                elif q.name == 'Rhino': cs.add('G')
+            elif not g.is_land(q.name): cs |= set(re.findall(r'[WUBRG]', card(q.name)['cost'] or ''))
+        return len(cs)
     def toughness(s, g, p):
         """30 Nov: our creature's toughness with Equipment / Auras (for opponents' kill-blocks). Scaled bonuses (+1/+1 for each ...) add to
         toughness like power; Hulkbuster Armor / Super State make it 9."""
@@ -200,7 +209,7 @@ class Wakanda(Base):
             i = eqinfo(e.name); v += i.get('t', 0)
             if i['sc'] and i['sc'][1]:
                 n = {'artifact': s.n_art(g), 'artench': s.n_art(g), 'land': g.n_lands(), 'equipment': len(s.on_carrier(g, p)), 'equipment_all': len(s.equips(g)),
-                     'creature': g.count(g.is_cre_perm), 'color': 2}[i['sc'][1]]
+                     'creature': g.count(g.is_cre_perm), 'color': s.n_colours(g)}[i['sc'][1]]
                 v += i['sc'][0] * n
         return max(0, v)
     def attach(s, g, e, car):
@@ -852,8 +861,8 @@ class Wakanda(Base):
                 tax = '{%d}' % (2 * n * len(atk))
                 if s.can(g, tax): s.spend(g, tax); g.stats['propaganda_paid'] += 1
                 else: g.no_hit = {2}; g.stats['propaganda_blocked'] += 1
-        if lead.name == CMDR: s.vib(g, s.throne(g, CMDR))
-        if lead.name == g.cmd and g.on("W'Kabi, Shield of the Nation") and any(not q.token and is_art(q.name) and card(q.name)['mv'] >= 4 for q in g.bf):
+        if any(p.name == CMDR for p in atk): s.vib(g, s.throne(g, CMDR))     # 30 Nov review: T'Challa attacks (not only as the lead attacker) -> a tapped Vibranium
+        if any(p.name == g.cmd for p in atk) and g.on("W'Kabi, Shield of the Nation") and any(not q.token and is_art(q.name) and card(q.name)['mv'] >= 4 for q in g.bf):
             g.make((4, 4, ('Rhino', 'trample'))); g.stats['wkabi_rhino'] += 1        # attack with our commander + an artifact of mana value 4+: a 4/4 trampling Rhino
         s.attack_triggers(g, atk, lead)
         s.tok_triggers(g, 'attack', atk)

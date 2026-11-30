@@ -399,9 +399,10 @@ def _():   # Ragavan connects: their top card is exiled; a castable red creature
     g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Ragavan, Nimble Pilferer'); [land(g, 'Mountain') for _ in range(3)]; g.pod.opp[0].lib = ['Goblin Instigator', 'Mountain']
     g.life = [20, 40, 40]; WM().one_combat(g, True); return g.on('Goblin Instigator') and g.pod.opp[0].lib == ['Mountain']
 @fx('WN-X-phelia-own')
-def _():   # Phelia attacks into an empty board: blink our Khan - it comes back with a +1/+1 counter and pings each opponent again
-    g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Phelia, Exuberant Shepherd'); k = cre(g, 'Khan, Despot by Design', sick=True); l0 = list(g.life)
-    WM().combat(g); kh = next((p for p in g.bf if p.name == 'Khan, Despot by Design'), None); return kh and kh.ctr == 1 and sum(l0) - sum(g.life) >= 3 + 2
+def _():   # Phelia attacks into an empty board: blink our Khan (exiled, not to the graveyard) - it returns and pings each opponent again; it entered under our control, so PHELIA gets the +1/+1 counter
+    g = WP(T=7); g.lib = ['Plains'] * 12; ph = cre(g, 'Phelia, Exuberant Shepherd'); k = cre(g, 'Khan, Despot by Design', sick=True); l0 = list(g.life)
+    WM().combat(g); kh = next((p for p in g.bf if p.name == 'Khan, Despot by Design'), None)
+    return kh and kh.ctr == 0 and ph.ctr == 1 and 'Khan, Despot by Design' not in g.gy and sum(l0) - sum(g.life) >= 3 + 2
 @fx('WN-X-toxic')
 def _():   # Skrelv connects: toxic 1 - a poison counter
     g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Skrelv, Defector Mite'); g.life = [20, 40, 40]; WM().one_combat(g, True); return sum(g.poison) == 1
@@ -664,3 +665,22 @@ def _():   # 30 Nov audit: White Orchid Phantom destroys She-Ra's Gaea's Cradle 
 @fx('WN-flash-eot')
 def _():   # 30 Nov card audit: a creature with flash (Cathar Commando) is cast at the end of the opponents' turn with mana left open
     g = WP(T=6); g.hand = ['Cathar Commando']; g.pool_left = 2; g.flash_eot(); return g.on('Cathar Commando') and g.pool_left == 0 and g.stats['flash_eot'] == 1
+
+# ------------------------------------------------------------------ 30 Nov semantic review (Oracle text vs engine behaviour)
+@fx('WR-celebrant-exert-untap')
+def _():   # Combat Celebrant exerted this turn: it does not untap during our next untap step (can't attack next turn)
+    g = WP(T=7); g.lib = ['Plains'] * 12; c = cre(g, 'Combat Celebrant'); WM().one_combat(g, True)
+    g.T += 1; g.untap_step(); WM().upkeep(g); return c.tapped and c not in WM().attackers(g)
+@fx('WR-gingerbrute-pays')
+def _():   # Gingerbrute: evasion only after paying {1} this turn; with no mana it is blockable
+    g = WP(T=7); g.lib = ['Plains'] * 12; b = cre(g, 'Gingerbrute'); a = 'unblockable' in WM().kws(g, b)
+    land(g, 'Plains'); WM().one_combat(g, True); paid = g.stats.get('gingerbrute_evade', 0) == 1
+    h = WP(T=7); h.lib = ['Plains'] * 12; hb = cre(h, 'Gingerbrute'); WM().one_combat(h, True)
+    return not a and paid and h.stats.get('gingerbrute_evade', 0) == 0
+@fx('WR-marauders-noncombat')
+def _():   # Angrath's Marauders doubles damage from every source we control: Ancient Tomb deals 4 to us; Khan's entry pings each opponent for 2
+    g = WN(); cre(g, "Angrath's Marauders"); land(g, 'Ancient Tomb'); g.pay('{2}'); tomb = g.mylife == 36
+    l0 = list(g.life); cre(g, 'Khan, Despot by Design'); return tomb and all(a - b == 2 for a, b in zip(l0, g.life))
+@fx('WR-marauders-paylife-not-doubled')
+def _():   # paying life is not damage: a fetch land still costs 1 life with Angrath's Marauders out
+    g = WN(); cre(g, "Angrath's Marauders"); land(g, 'Sunbaked Canyon'); g.pay('{R}'); return g.mylife == 39

@@ -5,10 +5,11 @@
    {
     "text": "Whenever T'Challa enters or attacks, create a tapped Vibranium token.",
     "status": "HANDLED",
-    "where": "sim_wakanda.on_enter (vib); one_combat lead attack -> vib",
+    "where": "sim_wakanda.on_enter (vib); one_combat: T'Challa among the attackers (lead or not) -> vib",
     "fixtures": [
      "R-vibranium",
-     "C-tchalla-attack-vib"
+     "C-tchalla-attack-vib",
+     "E-tchalla-attacks-not-lead"
     ],
     "note": ""
    },
@@ -1590,9 +1591,10 @@
    {
     "text": "Equipped creature gets +1/+1 for each color among permanents you control.",
     "status": "HANDLED",
-    "where": "fixed +2 (T'Challa: G and W; Vibranium is colourless)",
+    "where": "sim_wakanda.n_colours: +1/+1 per colour among our permanents, counted live (mana costs; Germ black, Rhino green; Vibranium / Construct / Hero colourless)",
     "fixtures": [
-     "E-flail"
+     "E-flail",
+     "E-flail-colours-counted"
     ],
     "note": ""
    },

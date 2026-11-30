@@ -62,6 +62,9 @@ class Arcum(Base):
         v = p.p + p.ctr + p.tmp
         if getattr(g, 'cyst', None) is p: v += sum(1 for q in g.bf if s.is_art(g, q) or (not q.token and 'Enchantment' in card(q.name)['type']))
         return v
+    def our_target_ok(s, g, p):
+        """Shroud (Lightning Greaves) stops OUR targeted spells and abilities too (Twiddle, Tezzeret, Corridor Monitor, Cam, Minamo); hexproof (Boots) does not."""
+        return 'shroud' not in s.kws(g, p)
     def kws(s, g, p):
         k = set()
         if p.token: k |= {x for x in ('flying', 'trample', 'infect', 'indestructible') if x in p.tags}
@@ -251,7 +254,7 @@ class Arcum(Base):
         """Untap a tapped Arcum or Marvin with the cheapest resource left this turn. True if one was untapped."""
         a = next((p for p in g.bf if p.name == ARCUM), None)
         if not a: return False
-        tapped = [p for p in g.bf if p.tapped and (p is a or p.name == MARVIN) and (not p.sick or s.hasty(g, p))]
+        tapped = [p for p in g.bf if p.tapped and (p is a or p.name == MARVIN) and (not p.sick or s.hasty(g, p)) and s.our_target_ok(g, p)]   # 30 Nov review: every untap here targets - not a shrouded (Greaves) Arcum
         if not tapped: return False
         tgt = tapped[0]; used = g.untap_used
         tz = next((p for p in g.bf if p.name == 'Tezzeret, Cruel Captain' and 'tcc0' not in used), None)
@@ -335,7 +338,7 @@ class Arcum(Base):
             x = next((x for x in pool if x in on and 'Legendary' not in card(x)['type']), None)
             if x:
                 p.tags.add('as:' + x); g.stats['copy:' + x] += 1
-                if 'Creature' in card(x)['type']: p.p, p.t = core._int(card(x)['p']), core._int(card(x)['t']); p.tags.add('creature')
+                if 'Creature' in card(x)['type'] and n != "Machine God's Effigy": p.p, p.t = core._int(card(x)['p']), core._int(card(x)['t']); p.tags.add('creature')   # 30 Nov review: Effigy's copy is not a creature
                 if n == "Machine God's Effigy": p.tags.add('effigy')
                 n = x
         s.etb(g, p, n)
@@ -376,7 +379,7 @@ class Arcum(Base):
         elif n == 'Tezzeret, Cruel Captain': g.tcc_loy = 4
     def untap_engine(s, g, src):
         """Corridor Monitor / Sewer-veillance Cam: untap a tapped Arcum or Marvin (else a spent Basalt Monolith)."""
-        t = next((q for q in g.bf if q.tapped and q.name in (ARCUM, MARVIN)), None)
+        t = next((q for q in g.bf if q.tapped and q.name in (ARCUM, MARVIN) and s.our_target_ok(g, q)), None)
         if t: t.tapped = False; g.stats['untap_' + src.split()[0].lower()] += 1; return
         b = next((q for q in g.bf if s.nm(q) == 'Basalt Monolith' and ('spent' in q.tags or q.tapped)), None)
         if b and src == 'Corridor Monitor': b.tags.discard('spent'); b.tapped = False

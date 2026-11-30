@@ -944,3 +944,14 @@ def _():   # Sephiroth's Bitterblossom Faeries fly: they chump a flying T'Challa
 @fx('V2-trample-through-chump')
 def _():   # trample: a 1-toughness chump soaks 1, the rest goes through
     g = PV(); k = g.pod.opp[0]; k.tok = 5; thru = k.block(10, {'trample'}, 30); return thru == 9 and k.tok == 4
+# ------------------------------------------------------------------ 30 Nov semantic review (Oracle text vs engine behaviour)
+@fx('E-flail-colours-counted')
+def _():   # Conqueror's Flail counts colours among our permanents: mono-white Puresteel alone = +1; add a black Germ (Nettlecyst) = G, W... counted live
+    g = W(T=6); p = perm(g, 'Puresteel Paladin'); e = perm(g, "Conqueror's Flail"); M().attach(g, e, p); a = M().power(g, p) == 2 + 1
+    h = W(T=6); t = tchalla(h); f = perm(h, "Conqueror's Flail"); M().attach(h, f, t); perm(h, 'Nettlecyst'); b = M().power(h, t) == 2 + 3
+    return a and b and M().toughness(g, p) == 2 + 1
+@fx('E-tchalla-attacks-not-lead')
+def _():   # T'Challa attacks alongside a bigger carrier: his attack trigger still makes a tapped Vibranium
+    g = W(T=6); t = tchalla(g); c = perm(g, 'Stonehewer Giant'); e = perm(g, 'Swordsman\'s Steel'); M().attach(g, e, c)
+    n0 = sum(1 for p in g.bf if 'vib' in p.tags); M().one_combat(g, c, True)
+    return t.tapped and sum(1 for p in g.bf if 'vib' in p.tags) == n0 + 1

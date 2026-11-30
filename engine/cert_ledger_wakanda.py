@@ -31,7 +31,7 @@ LAND_ROLE = ['mana', 'land drop']
 PILOT_LAND = 'base.land_drops: untapped lands first after turn 2, basics last'
 # ------------------------------------------------------------------ commander
 C("T'Challa, the Black Panther",
-  [H('sim_wakanda.on_enter (vib); one_combat lead attack -> vib', ['R-vibranium', 'C-tchalla-attack-vib']),
+  [H('sim_wakanda.on_enter (vib); one_combat: T\'Challa among the attackers (lead or not) -> vib', ['R-vibranium', 'C-tchalla-attack-vib', 'E-tchalla-attacks-not-lead']),
    H('sim_wakanda.main: artifact spell cast with mv>=4 -> +2 counters; end_step Chimil free casts count', ['C-tchalla-counters', 'C-tchalla-discover-counts'])],
   ['commander', 'primary carrier', 'mana (Vibranium)'], 'cast from turn 2 when affordable (mana for nonartifact spells only); carries every Equipment', ['C-tchalla-counters'],
   [I('Vibranium mana restriction', ['R-vibranium']), I('Chimil free cast counts as cast', ['C-tchalla-discover-counts']), I('Mox Amber colours', ['R-amber-tchalla']),
@@ -97,7 +97,7 @@ C('O-Naginata', [H('equip_pass skips a carrier with power < 3', ['E-naginata']),
 C("Hero's Heirloom", [H('+2/+1', ['E-heirloom-legendary', 'E-heirloom-nonlegendary']), H('trample and haste only on a legendary creature', ['E-heirloom-legendary', 'E-heirloom-nonlegendary']), H('equip 2', ['E-heirloom-legendary'])], EQ_ROLE + ['trample', 'haste'], 'cast; equipped', ["U-cast-Hero's Heirloom"])
 C('Grafted Exoskeleton', [H('+2/+2 infect', ['E-exoskeleton', 'E-exoskeleton-infect-poison']), H('sim_wakanda.attach: moving it sacrifices the creature it leaves', ['E-exoskeleton']), H('equip 2', ['E-exoskeleton'])], EQ_ROLE + ['poison kill (secondary route)'], 'cast; equipped to the carrier', ['U-cast-Grafted Exoskeleton'])
 C('Swiftfoot Boots', [H('hexproof (commander shield, opponent-model share of targeted removal) and haste', ['E-boots'], 'targeted share of removal is an opponent-model parameter'), H('equip 1', ['E-boots'])], EQ_ROLE + ['protection', 'haste'], 'cast; equipped', ['U-cast-Swiftfoot Boots'])
-C("Conqueror's Flail", [H('fixed +2 (T\'Challa: G and W; Vibranium is colourless)', ['E-flail']), H('core.silence via sim_wakanda.attached: only while attached', ['E-flail-silence-attached-only']), H('equip 2', ['E-flail'])], EQ_ROLE + ['silence on our turn'], 'cast; equipped', ["U-cast-Conqueror's Flail"])
+C("Conqueror's Flail", [H('sim_wakanda.n_colours: +1/+1 per colour among our permanents, counted live (mana costs; Germ black, Rhino green; Vibranium / Construct / Hero colourless)', ['E-flail', 'E-flail-colours-counted']), H('core.silence via sim_wakanda.attached: only while attached', ['E-flail-silence-attached-only']), H('equip 2', ['E-flail'])], EQ_ROLE + ['silence on our turn'], 'cast; equipped', ["U-cast-Conqueror's Flail"])
 C('Rocket-Powered Goblin Glider', [IN('only cast from the graveyard via mayhem; the deck has no discard outlet and cleanup discards leave no window - reopen if a discard outlet is added'),
    H('+2/+0 flying haste', ['E-glider']), H('equip 2', ['E-glider']), IN('mayhem needs a discard this turn: no discard outlet in the list - reopen if one is added')], EQ_ROLE + ['evasion', 'haste'], 'cast from hand; equipped', ['U-cast-Rocket-Powered Goblin Glider'])
 C("Machinist's Arsenal", [H('sim_wakanda.on_enter Job select: 1/1 Hero token, attached', ['E-arsenal-job']), H('+2/+2 per artifact', ['E-arsenal-job']), H('Machina equip 4', ['E-arsenal-job'])], EQ_ROLE + ['body', 'big damage'], 'cast; moved to the carrier', ["U-cast-Machinist's Arsenal"])

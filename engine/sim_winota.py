@@ -19,7 +19,7 @@ HIT_RANK = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Goldn
 TOKEN_EACH_COMBAT = {'Goblin Rabblemaster': 'Goblin', 'Legion Warboss': 'Goblin', 'Howlsquad Heavy': 'Goblin', 'Loyal Apprentice': 'Thopter'}
 
 def human(c): return 'Human' in card(c)['type']
-TEMP_TAGS = ('ind_t', 'ds_t', 'fs_t', 'od_flying', 'od_first strike', 'od_trample', 'od_menace', 'od_lifelink', 'od_indestructible', 'od_ds', 'od_haste', 'od_vigilance')   # until end of turn
+TEMP_TAGS = ('gb_t', 'ind_t', 'ds_t', 'fs_t', 'od_flying', 'od_first strike', 'od_trample', 'od_menace', 'od_lifelink', 'od_indestructible', 'od_ds', 'od_haste', 'od_vigilance')   # until end of turn
 
 SAGA_PICK = ['Signal Pest', 'Gingerbrute', 'Hope of Ghirapur', 'Memnite', 'Ornithopter', 'Sol Ring', 'Mana Vault', 'Springleaf Drum', 'Chrome Mox', 'Mox Opal', 'Mox Amber', 'Lotus Petal', 'Phyrexian Walker']
 class Winota(Base):
@@ -43,11 +43,11 @@ class Winota(Base):
     def dash(s, g):
         """Dash {1}{R}: Ragavan enters with haste and returns to hand at end step. Used only when Winota is out - it attacks this turn and triggers her; otherwise it is cast for {R} and stays."""
         if s.RAGAVAN in g.hand and g.on(g.cmd) and g.can_pay('{1}{R}') and s.priority(g, s.RAGAVAN) is not None:
-            g.hand.remove(s.RAGAVAN); g.pay('{1}{R}'); p = g.enter(s.RAGAVAN, sick=False); p.tags.add('dashed'); g.stats['ragavan_dash'] += 1
+            g.hand.remove(s.RAGAVAN); g.pay('{1}{R}'); p = g.enter(s.RAGAVAN, sick=False); p.tags.add('dashed'); p.tags.add('haste'); g.stats['ragavan_dash'] += 1
     HOLD_LIFE = 2                   # before turn 6 leave 2+ life: Khan (put in by Winota) pings each opponent for 1
-    def ping_cost(s, g, c): return (1 if c == 'Khan, Despot by Design' else 0) + sum(1 for q in g.bf if q.name == 'General Kreat, the Boltbringer')
+    def ping_cost(s, g, c): return ((1 if c == 'Khan, Despot by Design' else 0) + sum(1 for q in g.bf if q.name == 'General Kreat, the Boltbringer')) * g.dmg_x()   # Angrath's Marauders doubles it
     def kreat(s, g):
-        for q in [q for q in g.bf if q.name == 'General Kreat, the Boltbringer']: g.drain(1); g.stats['kreat_ping'] += 1     # another creature enters: 1 damage to each opponent (mandatory)
+        for q in [q for q in g.bf if q.name == 'General Kreat, the Boltbringer']: g.drain(g.dmg_x()); g.stats['kreat_ping'] += 1     # another creature enters: 1 damage to each opponent (mandatory)
     def odric(s, g):
         """Beginning of each combat: our creatures gain each listed keyword any of them has (flying, first strike, double strike, indestructible, lifelink, menace, trample)."""
         cre = [q for q in g.bf if g.is_cre_perm(q)]; have = set()
@@ -81,8 +81,8 @@ class Winota(Base):
             for _ in range(3): g.enter('Soldier', token=True, p=1, t=1, tags=('creature', 'soldier'))
         if p.name == 'Geist-Honored Monk':
             for _ in range(2): g.enter('Spirit', token=True, p=1, t=1, tags=('creature', 'spirit', 'flying'))
-        if p.name == 'Khan, Despot by Design':                            # 1 damage to each opponent and each creature they control
-            g.drain(1)
+        if p.name == 'Khan, Despot by Design':                            # 1 damage to each opponent and each creature they control (2 with Angrath's Marauders)
+            g.drain(g.dmg_x())
             if g.pod and g.pod.v2:
                 for o in g.pod.opp:
                     if not o.dead and o.tok: n = o.tok; o.tok = 0; o.fly_tok = 0; o.died(n); g.stats['khan_tokens'] += n
@@ -170,6 +170,8 @@ class Winota(Base):
         if not dec: return False
         for p in dec: p.tapped = not ('od_vigilance' in p.tags or (not p.token and 'Vigilance' in (card(p.name).get('kw') or [])))   # vigilance: attacks without tapping (stays a blocker)
         atk = list(dec); names = [p.name for p in dec]
+        for p in dec:
+            if p.name == 'Gingerbrute' and 'gb_t' not in p.tags and g.can_pay('{1}'): g.pay('{1}'); p.tags.add('gb_t'); g.stats['gingerbrute_evade'] += 1
         if g.on('General Kreat, the Boltbringer') and any('goblin' in p.tags or (not p.token and 'Goblin' in card(p.name)['type']) for p in dec):   # one or more Goblins attack: a 1/1 Goblin tapped and attacking
             t = g.enter('Goblin', token=True, p=1, t=1, tags=('creature', 'goblin')); t.tapped = True; atk.append(t); g.stats['kreat_goblin'] += 1   # no haste: not in an extra combat
         if g.on('Karlach, Fury of Avernus') and first:                            # whenever we attack, first combat: attackers untap, first strike, one more combat
@@ -253,6 +255,7 @@ class Winota(Base):
             g.exerted_T = g.T
             for p in g.bf:
                 if p.name != 'Combat Celebrant': p.tapped = False
+                elif p in dec: g.exerted = [p]                              # exerted: it won't untap during our next untap step (30 Nov review)
             g.stats['celebrant'] += 1; return True
         if 'Raph & Leo, Sibling Rivals' in names:                           # untap one or two target attacking creatures, one more combat
             for p in sorted([p for p in atk if p in g.bf and p.name != 'Raph & Leo, Sibling Rivals'], key=lambda p: (p.name == g.cmd, pw(p)), reverse=True)[:2]: p.tapped = False
@@ -277,7 +280,7 @@ class Winota(Base):
             for w in ('Flying', 'Trample', 'Menace', 'First strike'):
                 if w in kw: k.add(w.lower())
             if p.name == 'Signal Pest': k.add('flying')                        # can't be blocked except by fliers / reach
-            if p.name == 'Gingerbrute': k.add('unblockable')                   # {1}: only haste creatures can block it (the pod rarely has a hasty blocker untapped)
+            if p.name == 'Gingerbrute' and 'gb_t' in p.tags: k.add('unblockable')   # {1} paid this turn: only haste creatures can block it (30 Nov review: was free)
         if 'fs_t' in p.tags: k.add('first strike')
         k |= {t[3:] for t in p.tags if t.startswith('od_') and t != 'od_ds'}
         if battalion: k |= {'trample', 'no_token_block'}
@@ -291,8 +294,8 @@ class Winota(Base):
             k0 = min(al, key=lambda x: g.life[x]); o0 = g.pod.opp[k0]
             if o0.creatures() - o0.tapped_n > 0: o0.blocked_n = getattr(o0, 'blocked_n', 0) + 1; g.stats['phelia_blink'] += 1
             else:
-                own = next((q for n in ('Khan, Despot by Design', 'Solitude', 'Yuffie, Materia Hunter', 'Goblin Matron', 'Ranger-Captain of Eos', 'Pilgrim of the Ages') for q in g.bf if q.name == n and q not in atk), None)
-                if own: g.phelia_back = own.name; g.leave(own); g.stats['phelia_own'] += 1
+                own = next((q for n in ('Khan, Despot by Design', 'Solitude', 'Yuffie, Materia Hunter', 'Goblin Matron', 'Ranger-Captain of Eos', 'Pilgrim of the Ages') for q in g.bf if q.name == n and q not in atk and not (g.early() and s.ping_cost(g, n) >= min((g.life[k] for k in g.alive()), default=99))), None)
+                if own: g.phelia_back = own.name; g.leave(own, to='exile'); g.stats['phelia_own'] += 1   # 30 Nov review: exiled, not put in the graveyard (no dies trigger)
         for o in g.pod.opp: o.blocked_n = getattr(o, 'blocked_n', 0) if 'Phelia, Exuberant Shepherd' in [p.name for p in dec] else 0
         plan = {k: 0 for k in al}; cmdd = {k: 0 for k in al}
         for p in sorted(atk, key=lambda p: pw(p), reverse=True):
@@ -337,8 +340,10 @@ class Winota(Base):
     def combat(s, g):
         more = s.one_combat(g, True); n = 0
         while more and not g.dead() and n < 5: more = s.one_combat(g, False); n += 1       # extra combats chain (Celebrant / Raph, Aurelia, Karlach, Port Razer)
-        if getattr(g, 'phelia_back', None):                                # returns at the beginning of the next end step, a +1/+1 counter on it (its ETB fires again)
-            q = g.enter(g.phelia_back); q.ctr += 1; g.phelia_back = None
+        if getattr(g, 'phelia_back', None):                                # returns at the beginning of the next end step (its ETB fires again); it entered under our control -> a +1/+1 counter on PHELIA (30 Nov review: was put on the returned card)
+            g.enter(g.phelia_back); g.phelia_back = None
+            ph = next((p for p in g.bf if p.name == 'Phelia, Exuberant Shepherd'), None)
+            if ph: ph.ctr += 1
         for p in [p for p in g.bf if 'warrior' in p.tags]: g.leave(p)
     def saga(s, g):
         """Urza's Saga, precombat main: chapter II from its second turn - {2},{T}: a 0/0 Construct (+1/+1 per artifact we control, a non-Human attacker);
@@ -447,6 +452,9 @@ class Winota(Base):
             if o is not None and o.mana() - o.spent >= 2 and g.pod.rng.random() < 0.5: o.spent += 2; g.stats['tithe_paid'] += 1
             else: g.enter('Treasure', token=True, sick=False, tags=('treasure', 'artifact')); g.stats['tithe_treasure'] += 1
     def upkeep(s, g):
+        if getattr(g, 'exerted_T', -9) == g.T - 1:
+            for p in getattr(g, 'exerted', []):
+                if p in g.bf: p.tapped = True; g.stats['celebrant_exerted_skip'] += 1   # exert: stays tapped through this untap step
         if g.on('Grand Abolisher') or g.on('Myrel, Shield of Argive'): g.stop_p = 0
         else: g.stop_p = g.prof['stop']
     KEY_SPELLS = ["Angrath's Marauders", 'Blade Historian', 'Combat Celebrant', 'Captain Jean-Luc Picard', 'Myrel, Shield of Argive', 'Linvala, Keeper of Silence', 'Archon of Emeria']
