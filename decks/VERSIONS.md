@@ -1,0 +1,28 @@
+# Deck versions - what each folder is
+
+Arcum's folder names drop the dot: `arcum_v58` = **Arcum v5.8**. The other decks are numbered straight (`winota_v14` = Winota v14). The first digit is the build, the second counts tuning tries on it. Every trial gets
+the next number whether it is adopted or rejected. **Bold = the list to play.**
+
+## Arcum
+| Folder | Name | Change | Result |
+|---|---|---|---|
+| arcum_v54 | v5.4 | starting list (16 Nov tune) | superseded |
+| arcum_v55, v56 | v5.5, v5.6 | earlier trials | superseded |
+| arcum_v57 | v5.7 | earlier tuning | superseded |
+| **arcum_v58** | **v5.8** | God-Pharaoh's Statue -> Buried Ruin | **adopted** (+2.1, all 17 situations) |
+| arcum_v59 | v5.9 | Trickbind -> Walking Ballista | rejected (+0.4, negative when focused) |
+| arcum_v60 | v5.10 | Trickbind -> Rapid Hybridization | built, not gated (Revoker screened stronger) |
+| arcum_v61 | v5.11 | Trickbind -> Phyrexian Revoker | in test |
+
+## Winota
+| winota_v13 | v13 | previous list | superseded |
+| **winota_v14** | **v14** | Ornithopter of Paradise -> Ethersworn Canonist | **adopted** (owner delegated; second opinion) |
+
+## Wakanda
+| **wakanda_v16** | **v16** | current | **play** |
+| wakanda_v17 | v17 | a Plains -> Shuri, the Black Panther | rejected (worst situation +0.06) |
+
+## Landfall (Aesi)
+| **aesi_landfall_v10** | **v10** | current | **play** |
+| aesi_landfall_v11 | v11 | She-Ra night list | withdrawn |
+| aesi_landfall_v12 | v12 | Kodama's Reach -> Pongify | rejected (-1.0 vs Krenko) |
