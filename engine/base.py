@@ -75,9 +75,9 @@ class Base:
     def land_drops(s, g):
         allowed = 1 + s.extra_drops(g) + g.bonus_drops
         while g.drops_used < allowed:
-            lands = [c for c in g.hand if g.is_land(c)]
+            lands = [c for c in g.hand if g.is_land(c) and not g.hold_land(c)]
             if not lands: break
-            lands.sort(key=lambda c: (bool(re.search('enters tapped', g.text(c))) and g.T > 2, 'Basic' in card(c)['type']))
+            lands.sort(key=lambda c: ('Channel —' in g.text(c), bool(re.search('enters tapped', g.text(c))) and g.T > 2, 'Basic' in card(c)['type']))
             g.drops_used += 1; g.play_land(lands[0])
     def want_cmd(s, g): return s.CMD_EARLY
     def main(s, g, second=False):

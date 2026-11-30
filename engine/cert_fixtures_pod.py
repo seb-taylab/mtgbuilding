@@ -217,3 +217,29 @@ def _():   # 30 Nov: Pithing Needle / Phyrexian Revoker name a card. Vs She-Ra: 
     g.leave(p); c = sh.combo_live()
     g2 = NG(); k = g2.pod.opp[0]; q = g2.enter('Phyrexian Revoker'); d = ('names:' + k.CMD) in q.tags
     return a and b and c and d
+@fx('SH-window-channel-bounce')
+def _():   # 30 Nov card audit: in the window of She-Ra's combo - Boseiju (channel {1}{G}) destroys Oath of Teferi: broken; Otawara (channel)
+           # returns Ioreth to her hand: stalled; Sink into Stupor returns a piece: stalled; with no mana open nothing happens
+    def run(hand, pool, line):
+        g, sh = SH(T=7); sh.cmd_on = True; sh.cmd_sick = False
+        for n in line: sh.bf[n] = 1
+        g.hand = list(hand); g.pool_left = pool; g.mylife = 40; sh.engines(); return g, sh
+    g1, s1 = run(['Boseiju, Who Endures'], 2, ('Aminatou, the Fateshifter', 'Nicol Bolas, Dragon-God', 'Oath of Teferi'))
+    g2, s2 = run(['Otawara, Soaring City'], 4, ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'))
+    g3, s3 = run(['Sink into Stupor // Soporific Springs'], 3, ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'))
+    g4, s4 = run(['Otawara, Soaring City'], 1, ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'))
+    return (g1.mylife > 0 and g1.stats['combo_piece_channel'] == 1 and s1.bf['Oath of Teferi'] == 0 and g2.mylife > 0 and g2.stats['combo_piece_bounced'] == 1
+            and g3.mylife > 0 and g4.mylife <= 0)
+@fx('CORE-hold-channel-land')
+def _():   # a channel land is played last; from 5 lands it stays in hand as an answer
+    import cert_fixtures_landfall as L
+    g = L.LG(T=6, hand=['Otawara, Soaring City', 'Island']); g.bf = [p for p in g.bf if 'land' not in p.tags]
+    for _ in range(5): g.enter('Island', sick=False, tags=('land',)).born = 1
+    import core; old = core.HOLD_CHANNEL; core.HOLD_CHANNEL = 5; g.mod.land_drops(g); a = 'Otawara, Soaring City' in g.hand and g.hold_land('Otawara, Soaring City')
+    core.HOLD_CHANNEL = old; return a and not g.hold_land('Otawara, Soaring City')        # default: never held (measured)
+@fx('SH-window-otawara-tokens')
+def _():   # Otawara's legendary-creature discount ignores tokens (30 Nov: a token on our side crashed the cost count)
+    g, sh = SH(T=7); sh.cmd_on = True; sh.cmd_sick = False
+    for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House'): sh.bf[n] = 1
+    g.enter('Construct', token=True, p=1, t=1, tags=('creature', 'artifact', 'construct')); g.hand = ['Otawara, Soaring City']; g.pool_left = 4; g.mylife = 40; sh.engines()
+    return g.mylife > 0 and g.stats['combo_piece_bounced'] == 1

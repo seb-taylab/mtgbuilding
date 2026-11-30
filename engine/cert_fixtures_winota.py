@@ -653,3 +653,6 @@ def _():   # 30 Nov: an opponent's untapped Craw Wurm (6/4) blocks and kills our
 def _():   # 30 Nov audit: White Orchid Phantom destroys She-Ra's Gaea's Cradle (a combo piece) when she has it; otherwise a land comes back tapped
     import cert_fixtures_pod as P
     g, sh = P.SH(T=6); g.mod = WM(); sh.bf["Gaea's Cradle"] = 1; g.enter('White Orchid Phantom'); return sh.bf["Gaea's Cradle"] == 0 and g.stats['orchid_cradle'] == 1
+@fx('WN-flash-eot')
+def _():   # 30 Nov card audit: a creature with flash (Cathar Commando) is cast at the end of the opponents' turn with mana left open
+    g = WP(T=6); g.hand = ['Cathar Commando']; g.pool_left = 2; g.flash_eot(); return g.on('Cathar Commando') and g.pool_left == 0 and g.stats['flash_eot'] == 1

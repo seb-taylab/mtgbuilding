@@ -14,6 +14,7 @@ Politics: when the table focuses us (mode arch) every answer comes at us; otherw
 (and only once we are the biggest threat). Instants are held for our attack; sorceries and creatures come on their turns.
 POD=0 restores the old model."""
 import os, re, random
+from core import pips as core_pips
 GIFT_TOKEN = re.compile(r"(Its|That creature's|That permanent's) controller creates a \d+/\d+ [A-Za-z ]+ creature token")
 ANSWER_COMBO = os.environ.get('ANSWER_COMBO', '1') == '1'   # 30 Nov: our window against an activation combo (0 = old: no window)
 from core import card
@@ -288,7 +289,37 @@ class Pod:
                 g.hand.remove(c); g.gy.append(c); g.pool_left -= int(u['mv']); o.bf[n] -= 1; g.stats['combo_piece_answered'] += 1
                 if GIFT_TOKEN.search(t): o.tok += 1
                 return 'broken'
+        r = s.answer_combo_other(o, pieces)
+        if r: return r
         if s.stifle(o, True): g.stats['combo_stifled'] += 1; return 'stalled'
+        return None
+    CHANNEL = re.compile(r'Channel — ((?:\{[^}]+\})+), Discard this card: (Destroy|Return) target ([^.]*?)(?: an opponent controls| to its owner)')
+    BOUNCE = re.compile(r"Return target (creature|nonland permanent|spell or nonland permanent|artifact, creature, enchantment, or planeswalker)[^.]*to its owner's hand")
+    def answer_combo_other(s, o, pieces):
+        """30 Nov (card audit): the other instant-speed answers in the window - channel lands held in hand (Boseiju destroys an artifact /
+        enchantment / nonbasic land: Oath of Teferi, Gaea's Cradle; Otawara returns a piece) and bounce spells (Simic Charm's mode, Sink into
+        Stupor). Destroy breaks the line; a bounce stalls it (she recasts the piece later)."""
+        g = s.g
+        for c in list(g.hand):
+            t = g.text(c); u = card(c); m = s.CHANNEL.search(t)
+            if m:
+                cost = sum(core_pips(m.group(1)).values()); verb, types = m.group(2), m.group(3).lower()
+                if 'costs {1} less to activate for each legendary creature you control' in t:
+                    cost = max(sum(1 for k, v in core_pips(m.group(1)).items() if k != 'G#' for _ in range(v)), cost - sum(1 for p in g.bf if not p.token and g.is_cre_perm(p) and 'Legendary' in card(p.name)['type']))
+            elif ('Instant' in u['type'] or re.search(r'(^|\n)Flash', t)) and s.BOUNCE.search(t):
+                verb, types, cost = 'Return', s.BOUNCE.search(t).group(1).lower(), int(u['mv'])
+            else: continue
+            if g.pool_left < cost: g.stats['combo_window_no_mana'] += 1; continue
+            def fits(n):
+                ty = card(n)['type']
+                if 'nonbasic land' in types and 'Land' in ty and 'Basic' not in ty: return True
+                if 'nonland permanent' in types and 'Land' not in ty: return True
+                return any(k in types and k.capitalize() in ty for k in ('artifact', 'creature', 'enchantment', 'planeswalker'))
+            for n in sorted(pieces, key=lambda n: -card(n)['mv']):
+                if o.bf.get(n, 0) != 1 or not fits(n): continue
+                g.hand.remove(c); g.gy.append(c); g.pool_left -= cost; o.bf[n] -= 1
+                if verb == 'Destroy': g.stats['combo_piece_channel'] += 1; return 'broken'
+                o.hand.append(n); g.stats['combo_piece_bounced'] += 1; return 'stalled'
         return None
     CTR_ANY = re.compile(r'(^|\n|\. )Counter target spell\.')
     def counter_threat(s, o, c):

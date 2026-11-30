@@ -37,9 +37,9 @@ class Landfall(Base):
         while g.drops_used < allowed:
             if any(p.name in ('Oracle of Mul Daya', 'Augur of Autumn') for p in g.bf) and g.lib and g.is_land(g.lib[0]):
                 g.hand.insert(0, g.lib.pop(0))
-            lands = [c for c in g.hand if g.is_land(c)]
+            lands = [c for c in g.hand if g.is_land(c) and not g.hold_land(c)]
             if lands:
-                lands.sort(key=lambda c: (not FETCH.search(g.text(c)), bool(re.search('enters tapped', g.text(c)))))
+                lands.sort(key=lambda c: ('Channel —' in g.text(c), not FETCH.search(g.text(c)), bool(re.search('enters tapped', g.text(c)))))
                 g.drops_used += 1; g.play_land(lands[0]); continue
             fet = [c for c in g.gy if g.is_land(c) and FETCH.search(g.text(c))]
             if fet and any(p.name in RECUR for p in g.bf):

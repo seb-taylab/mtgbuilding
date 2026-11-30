@@ -106,6 +106,8 @@ WUBRG = 'WUBRG'
 
 _PROD = {}   # producer() memo: card name -> (colours, amount) or None
 _CARD = {}; _LC = {}
+HOLD_CHANNEL = int(os.environ.get('HOLD_CHANNEL', '99'))   # lands from which a channel land is kept in hand; measured 30 Nov: holding (5 or 7) costs tempo, channel answers are used in 1-2% of games - so never held (it is still played last)
+FLASH_EOT = os.environ.get('FLASH_EOT', '1') == '1'   # 30 Nov: flash creatures at the end of the opponents' turn (0 = old)
 NAMERS = ('Pithing Needle', 'Phyrexian Revoker', 'Sorcerous Spyglass')   # choose a card name: its activated abilities can't be activated
 def card(n):
     try: return _CARD[n]                                                 # memo by exact name (29 Nov: card() was the top hot spot)
@@ -214,6 +216,17 @@ class Game:
         return False
     def count(s, pred): return sum(1 for p in s.bf if pred(p))
 
+    def flash_eot(s):
+        """30 Nov (card audit): a creature with flash is cast at the end of the last opponent's turn with the mana we left open (it was only
+        ever cast in our main phase). One per turn cycle, if the deck module would cast it at all; it untaps and can attack on our turn."""
+        for c in sorted(s.hand, key=lambda c: -card(c)['mv']):
+            u = card(c)
+            if 'Creature' not in u['type'] or not re.search(r'(^|\n)Flash', u['text'] or '') or int(u['mv']) > s.pool_left: continue
+            if s.mod.priority(s, c) is None: continue
+            s.hand.remove(c); s.pool_left -= int(u['mv']); s.mod.resolve(s, c); s.stats['flash_eot'] += 1; return
+    def hold_land(s, c):
+        """30 Nov (card audit): a channel land (Boseiju, Otawara) is played last, and from 5 lands on it is kept in hand as an instant answer."""
+        return 'Channel —' in (card(c)['text'] or '') and s.n_lands() >= HOLD_CHANNEL
     def named(s):
         """Card names our Pithing Needle / Phyrexian Revoker / Sorcerous Spyglass named (30 Nov) - while they are on the battlefield."""
         return {str(t)[6:] for p in s.bf for t in p.tags if str(t).startswith('names:')}
@@ -665,6 +678,7 @@ class Game:
                 s.trace_T.append((s.T, s.mylife, sum(1 for p in s.bf if p.name == s.cmd), len(s.hand)))
             s.pool_left = s.avail()
             s.opponents_turns()
+            if FLASH_EOT and s.mylife > 0 and not s.dead(): s.flash_eot()
             if s.pod and s.pod.v2:
                 if s.mylife <= 0: s.stats['killed_by_pod'] += 1; s.stats['died_T_%d' % s.T] += 1; return 99
                 if s.dead(): s.stats['table_fell'] += 1; return s.T
