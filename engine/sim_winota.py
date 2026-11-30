@@ -39,7 +39,11 @@ class Winota(Base):
             return 60 + u['mv']
         if c == 'Own the Day': return 40
         return super().priority(g, c)
-    # Ragavan is cast for {R} and stays (dash - haste, back to hand at end of turn - is not used: a legal choice, slightly conservative)
+    RAGAVAN = 'Ragavan, Nimble Pilferer'
+    def dash(s, g):
+        """Dash {1}{R}: Ragavan enters with haste and returns to hand at end step. Used only when Winota is out - it attacks this turn and triggers her; otherwise it is cast for {R} and stays."""
+        if s.RAGAVAN in g.hand and g.on(g.cmd) and g.can_pay('{1}{R}') and s.priority(g, s.RAGAVAN) is not None:
+            g.hand.remove(s.RAGAVAN); g.pay('{1}{R}'); p = g.enter(s.RAGAVAN, sick=False); p.tags.add('dashed'); g.stats['ragavan_dash'] += 1
     HOLD_LIFE = 2                   # before turn 6 leave 2+ life: Khan (put in by Winota) pings each opponent for 1
     def ping_cost(s, g, c): return (1 if c == 'Khan, Despot by Design' else 0) + sum(1 for q in g.bf if q.name == 'General Kreat, the Boltbringer')
     def kreat(s, g):
@@ -360,6 +364,7 @@ class Winota(Base):
         for p in g.bf:                                                      # until-end-of-turn grants wear off (Winota's indestructible, Théoden's double strike, Karlach's first strike, Odric's keywords)
             if 'ind_t' in p.tags: p.tags.discard('indestructible')
             for t in TEMP_TAGS: p.tags.discard(t)
+        for p in [p for p in g.bf if 'dashed' in p.tags]: g.leave(p, to='hand'); g.stats['ragavan_dash_back'] += 1   # dash: back to its owner's hand
         s.elixir(g)
         if sum(g.lost_turn) > 0 and getattr(g, 'speed', 0) < 4 and (g.on('Howlsquad Heavy') or getattr(g, 'speed', 0) > 0):   # start your engines: speed +1 a turn when an opponent lost life
             g.speed = getattr(g, 'speed', 0) + 1; g.stats['speed_up'] += 1
@@ -392,6 +397,7 @@ class Winota(Base):
         if not second: s.reinforce(g); s.timepiece(g)
         if not second: s.max_speed(g)
         if not second: s.channel(g)                                     # before the land drop would use Sokenzan as a land
+        if not second: s.dash(g)
         super().main(g, second)
         if not second: s.saga(g); s.channel(g)
         q = next((p for p in g.bf if p.name == 'Quicksilver, Brash Blur' and 'ds' not in p.tags), None)

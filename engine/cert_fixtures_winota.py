@@ -328,6 +328,14 @@ def _():   # Ocelot Pride: a 1/1 Cat at end step if we gained life this turn
 @fx('WN-C-ragavan')
 def _():   # Ragavan connects: a Treasure
     g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Ragavan, Nimble Pilferer'); WM().one_combat(g, True); return any('treasure' in p.tags for p in g.bf)
+@fx('WN-C-ragavan-dash')
+def _():   # Winota out: Ragavan is dashed for {1}{R} (haste, attacks now), and returns to hand at end step; without Winota it is not dashed
+    g = WP(T=7); g.hand = ['Ragavan, Nimble Pilferer']; g.lib = ['Plains'] * 12; cre(g, g.cmd); land(g, 'Mountain'); land(g, 'Mountain')
+    WM().dash(g); r = next((p for p in g.bf if p.name == 'Ragavan, Nimble Pilferer'), None)
+    ok = r is not None and not r.sick and 'dashed' in r.tags
+    WM().end_step(g); ok = ok and 'Ragavan, Nimble Pilferer' in g.hand and not g.on('Ragavan, Nimble Pilferer')
+    h = WP(T=7); h.hand = ['Ragavan, Nimble Pilferer']; h.bf = [p for p in h.bf if p.name != h.cmd]; land(h, 'Mountain'); land(h, 'Mountain'); WM().dash(h)
+    return ok and 'Ragavan, Nimble Pilferer' in h.hand
 @fx('WN-C-ocelot-lifelink')
 def _():   # Ocelot Pride (first strike, lifelink) connects: we gain 1, and at end step a 1/1 Cat
     g = WP(T=7); g.lib = ['Plains'] * 12; cre(g, 'Ocelot Pride'); WM().one_combat(g, True); life = g.mylife; g.generic_end_step()

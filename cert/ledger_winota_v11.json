@@ -2317,8 +2317,12 @@
    },
    {
     "text": "Dash {1}{R}",
-    "status": "INAPPLICABLE",
-    "note": "dash: Ragavan is cast for {R} and stays (legal choice)"
+    "status": "HANDLED",
+    "where": "sim_winota.dash: Dash {1}{R} when Winota is out - haste, attacks this turn (a Winota trigger), back to hand at end step; otherwise cast for {R} and stays",
+    "fixtures": [
+     "WN-C-ragavan-dash"
+    ],
+    "note": ""
    }
   ],
   "usage": {
