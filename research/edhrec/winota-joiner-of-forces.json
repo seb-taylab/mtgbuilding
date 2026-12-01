@@ -3,1733 +3,1733 @@
 "lists": [
 "New Cards"
 ],
-"synergy": 0.09942131888231799,
-"decks": 385,
-"potential": 2585
+"synergy": 0.10204652090734696,
+"decks": 404,
+"potential": 2654
 },
 "Thalia, the Survivor": {
 "lists": [
 "New Cards"
 ],
-"synergy": 0.1212444907883633,
-"decks": 366,
-"potential": 2781
+"synergy": 0.12357058129062265,
+"decks": 382,
+"potential": 2849
 },
 "Hall of Echoes": {
 "lists": [
 "New Cards"
 ],
-"synergy": 0.018460361943691824,
-"decks": 85,
-"potential": 2585
+"synergy": 0.018277147154529765,
+"decks": 87,
+"potential": 2654
 },
 "Yuriko, Blade of the Mighty": {
 "lists": [
 "New Cards"
 ],
-"synergy": 0.01707976947031719,
-"decks": 81,
-"potential": 2781
+"synergy": 0.017988662324182024,
+"decks": 86,
+"potential": 2849
 },
 "Karn, Argent Defender": {
 "lists": [
 "New Cards"
 ],
-"synergy": 0.021935347397075464,
-"decks": 69,
-"potential": 2874
+"synergy": 0.022659238358768354,
+"decks": 73,
+"potential": 2941
 },
 "Blade Historian": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.7644165184796168,
-"decks": 12939,
-"potential": 14981
+"synergy": 0.7645237612311018,
+"decks": 12981,
+"potential": 15027
 },
 "Angrath's Marauders": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.7600155418001265,
-"decks": 11945,
-"potential": 14981
+"synergy": 0.7604094704801531,
+"decks": 11988,
+"potential": 15027
 },
 "Ornithopter": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.7491821430745756,
-"decks": 11925,
-"potential": 14981
+"synergy": 0.7494536658739891,
+"decks": 11966,
+"potential": 15027
 },
 "Loyal Apprentice": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.6632521901087786,
-"decks": 11912,
-"potential": 14981
+"synergy": 0.6633034224119718,
+"decks": 11948,
+"potential": 15027
 },
 "Swords to Plowshares": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.09461386239156278,
-"decks": 11326,
-"potential": 14981
+"synergy": 0.09460048765215945,
+"decks": 11361,
+"potential": 15027
 },
 "Combat Celebrant": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.6560564334165797,
-"decks": 11193,
-"potential": 14981
+"synergy": 0.656305102818588,
+"decks": 11231,
+"potential": 15027
 },
 "Ornithopter of Paradise": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.5679341864198961,
-"decks": 10354,
-"potential": 14981
+"synergy": 0.5676617655945553,
+"decks": 10381,
+"potential": 15027
 },
 "Lena, Selfless Champion": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.6572030003895768,
-"decks": 10276,
-"potential": 14981
+"synergy": 0.6570969063622057,
+"decks": 10306,
+"potential": 15027
 },
 "Legion Warboss": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.6151204622137241,
-"decks": 10022,
-"potential": 14981
+"synergy": 0.6147038013276558,
+"decks": 10046,
+"potential": 15027
 },
 "Gingerbrute": {
 "lists": [
 "Top Cards"
 ],
-"synergy": 0.6339741589798644,
-"decks": 9972,
-"potential": 14981
+"synergy": 0.6340451504007796,
+"decks": 10004,
+"potential": 15027
 },
 "Auratouched Mage": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.18092978669921572,
-"decks": 2823,
-"potential": 14981
+"synergy": 0.1812014850332237,
+"decks": 2836,
+"potential": 15027
 },
 "Phyrexian Revoker": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.3442952459811328,
-"decks": 5386,
-"potential": 14981
+"synergy": 0.344313979274915,
+"decks": 5403,
+"potential": 15027
 },
 "Signal Pest": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.5537031775574447,
-"decks": 8663,
-"potential": 14981
+"synergy": 0.5535908569104279,
+"decks": 8688,
+"potential": 15027
 },
 "Sanctum Prelate": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.3481035330237864,
-"decks": 5448,
-"potential": 14981
+"synergy": 0.34784169228050765,
+"decks": 5461,
+"potential": 15027
 },
 "Cavalry Pegasus": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.17859044638665447,
-"decks": 2797,
-"potential": 14981
+"synergy": 0.17829583732161058,
+"decks": 2801,
+"potential": 15027
 },
 "Spirit of the Labyrinth": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.4721639095540525,
-"decks": 7396,
-"potential": 14981
+"synergy": 0.4723665911218331,
+"decks": 7422,
+"potential": 15027
 },
 "Soulless Jailer": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.46984343782008964,
-"decks": 7360,
-"potential": 14981
+"synergy": 0.4694161032592072,
+"decks": 7376,
+"potential": 15027
 },
 "Greymond, Avacyn's Stalwart": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.36165309572752,
-"decks": 5669,
-"potential": 14981
+"synergy": 0.36193784033415016,
+"decks": 5691,
+"potential": 15027
 },
 "Geist-Honored Monk": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.3389885647829081,
-"decks": 5314,
-"potential": 14981
+"synergy": 0.3393586157580118,
+"decks": 5336,
+"potential": 15027
 },
 "Vryn Wingmare": {
 "lists": [
 "High Lift Cards"
 ],
-"synergy": 0.27685516136579075,
-"decks": 4340,
-"potential": 14981
+"synergy": 0.2764417254911094,
+"decks": 4347,
+"potential": 15027
 },
 "Archon of Emeria": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.6200936170936334,
-"decks": 9814,
-"potential": 14981
+"synergy": 0.6197959578941713,
+"decks": 9840,
+"potential": 15027
 },
 "Aven Mindcensor": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.6169541020215119,
-"decks": 9804,
-"potential": 14981
+"synergy": 0.617015643138573,
+"decks": 9835,
+"potential": 15027
 },
 "Thalia, Guardian of Thraben": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.5560811493150825,
-"decks": 8834,
-"potential": 14981
+"synergy": 0.5561260635020424,
+"decks": 8862,
+"potential": 15027
 },
 "Boromir, Warden of the Tower": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.5333266105000827,
-"decks": 8821,
-"potential": 14981
+"synergy": 0.5332617797164763,
+"decks": 8847,
+"potential": 15027
 },
 "Professional Face-Breaker": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.4413313449689763,
-"decks": 8736,
-"potential": 14981
+"synergy": 0.4414289154581913,
+"decks": 8766,
+"potential": 15027
 },
 "Grand Abolisher": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.45583173204646554,
-"decks": 8298,
-"potential": 14981
+"synergy": 0.45554330474313154,
+"decks": 8319,
+"potential": 15027
 },
 "Eidolon of Rhetoric": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.5164666105752498,
-"decks": 8127,
-"potential": 14981
+"synergy": 0.5159558069448712,
+"decks": 8144,
+"potential": 15027
 },
 "Drannith Magistrate": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.45595340790460986,
-"decks": 7451,
-"potential": 14981
+"synergy": 0.45556142522828547,
+"decks": 7468,
+"potential": 15027
 },
 "Goblin Rabblemaster": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.46800349907012834,
-"decks": 7368,
-"potential": 14981
+"synergy": 0.46762663975342333,
+"decks": 7385,
+"potential": 15027
 },
 "Rograkh, Son of Rohgahh": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.45189075348945296,
-"decks": 7241,
-"potential": 14981
+"synergy": 0.45206884524008495,
+"decks": 7266,
+"potential": 15027
 },
 "Hope of Ghirapur": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.4491999599348006,
-"decks": 7087,
-"potential": 14981
+"synergy": 0.44902145422949846,
+"decks": 7106,
+"potential": 15027
 },
 "Ethersworn Canonist": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.43928940222666724,
-"decks": 7085,
-"potential": 14981
+"synergy": 0.43876530467672664,
+"decks": 7099,
+"potential": 15027
 },
 "Rionya, Fire Dancer": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.44985292443694236,
-"decks": 7079,
-"potential": 14981
+"synergy": 0.44959870917364114,
+"decks": 7097,
+"potential": 15027
 },
 "Simian Spirit Guide": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.43135131718011727,
-"decks": 7057,
-"potential": 14981
+"synergy": 0.43110713669383516,
+"decks": 7075,
+"potential": 15027
 },
 "Esper Sentinel": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.22865920303510007,
-"decks": 6945,
-"potential": 14981
+"synergy": 0.22828094573392732,
+"decks": 6960,
+"potential": 15027
 },
 "Goldnight Commander": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.42109565891201606,
-"decks": 6893,
-"potential": 14981
+"synergy": 0.4209471704364804,
+"decks": 6912,
+"potential": 15027
 },
 "Cathar Commando": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3813365652194557,
-"decks": 6430,
-"potential": 14981
+"synergy": 0.3809214211517175,
+"decks": 6444,
+"potential": 15027
 },
 "Ragavan, Nimble Pilferer": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3507699260576531,
-"decks": 6337,
-"potential": 14981
+"synergy": 0.350464857556787,
+"decks": 6352,
+"potential": 15027
 },
 "Alseid of Life's Bounty": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3988031761839756,
-"decks": 6308,
-"potential": 14981
-},
-"Phyrexian Walker": {
-"lists": [
-"Creatures"
-],
-"synergy": 0.40050119409995844,
-"decks": 6300,
-"potential": 14981
+"synergy": 0.39858520191378033,
+"decks": 6324,
+"potential": 15027
 },
 "Thalia, Heretic Cathar": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3808258057529491,
-"decks": 6300,
-"potential": 14981
+"synergy": 0.38082600429459024,
+"decks": 6319,
+"potential": 15027
+},
+"Phyrexian Walker": {
+"lists": [
+"Creatures"
+],
+"synergy": 0.40034304294644607,
+"decks": 6317,
+"potential": 15027
 },
 "Giver of Runes": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.35263593936227977,
-"decks": 6252,
-"potential": 14981
+"synergy": 0.35247723420130816,
+"decks": 6269,
+"potential": 15027
 },
 "Mother of Runes": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.2945953164249056,
-"decks": 6222,
-"potential": 14981
+"synergy": 0.293845296086363,
+"decks": 6229,
+"potential": 15027
 },
 "Myrel, Shield of Argive": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.35807143590875257,
-"decks": 6096,
-"potential": 14981
+"synergy": 0.3578730167949602,
+"decks": 6112,
+"potential": 15027
 },
 "Witch Enchanter": {
 "lists": [
 "Creatures",
 "Lands"
 ],
-"synergy": 0.27004690605382153,
-"decks": 6020,
-"potential": 14981
-},
-"Magus of the Moon": {
-"lists": [
-"Creatures"
-],
-"synergy": 0.37987311718856887,
-"decks": 6012,
-"potential": 14981
+"synergy": 0.27056614824624886,
+"decks": 6048,
+"potential": 15027
 },
 "Skrelv, Defector Mite": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3453629211578753,
-"decks": 6005,
-"potential": 14981
+"synergy": 0.34596024761638855,
+"decks": 6033,
+"potential": 15027
+},
+"Magus of the Moon": {
+"lists": [
+"Creatures"
+],
+"synergy": 0.379570091109503,
+"decks": 6026,
+"potential": 15027
 },
 "Phoenix Chick": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3743194103217295,
-"decks": 5877,
-"potential": 14981
+"synergy": 0.37456480959523686,
+"decks": 5899,
+"potential": 15027
 },
 "Voice of Victory": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3102851493704945,
-"decks": 5249,
-"potential": 13580
+"synergy": 0.3101607037445788,
+"decks": 5272,
+"potential": 13641
 },
 "Alexios, Deimos of Kosmos": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3227153896061777,
-"decks": 5676,
-"potential": 14981
+"synergy": 0.32205887400124955,
+"decks": 5683,
+"potential": 15027
 },
 "Selfless Spirit": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.2630944097888944,
-"decks": 5558,
-"potential": 14981
+"synergy": 0.2633038572008529,
+"decks": 5579,
+"potential": 15027
 },
 "Ranger-Captain of Eos": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.33435961617508686,
-"decks": 5519,
-"potential": 14981
+"synergy": 0.3340796969344542,
+"decks": 5532,
+"potential": 15027
 },
 "Imperial Recruiter": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.28328090260599725,
-"decks": 5466,
-"potential": 14981
+"synergy": 0.28305303622337097,
+"decks": 5478,
+"potential": 15027
 },
 "Archivist of Oghma": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3088623375988626,
-"decks": 5353,
-"potential": 14981
+"synergy": 0.3085948758567695,
+"decks": 5365,
+"potential": 15027
 },
 "Skyclave Apparition": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.28847160179708736,
-"decks": 5309,
-"potential": 14981
+"synergy": 0.28810173959245383,
+"decks": 5320,
+"potential": 15027
 },
 "Captain of the Watch": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.3219188238631709,
-"decks": 5247,
-"potential": 14981
+"synergy": 0.3218002653907416,
+"decks": 5261,
+"potential": 15027
 },
 "Aven Interrupter": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.2931681881600439,
-"decks": 4729,
-"potential": 14981
+"synergy": 0.2930558124101499,
+"decks": 4742,
+"potential": 15027
 },
 "Recruiter of the Guard": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.24397672688823985,
-"decks": 4574,
-"potential": 14981
+"synergy": 0.24328747655288221,
+"decks": 4577,
+"potential": 15027
 },
 "Dauntless Dismantler": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.27855857050107996,
-"decks": 4438,
-"potential": 14981
+"synergy": 0.2778177829734427,
+"decks": 4440,
+"potential": 15027
 },
 "\u00c9omer, King of Rohan": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.27583408992120434,
-"decks": 4353,
-"potential": 14981
+"synergy": 0.27639278562314834,
+"decks": 4375,
+"potential": 15027
 },
 "Evangel of Heliod": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.2766195409680254,
-"decks": 4350,
-"potential": 14981
+"synergy": 0.2763420698448794,
+"decks": 4359,
+"potential": 15027
 },
 "Charismatic Conqueror": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.2505910974185853,
-"decks": 4320,
-"potential": 14981
+"synergy": 0.25019230951473126,
+"decks": 4327,
+"potential": 15027
 },
 "Lightning, Army of One": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.22433254533931246,
-"decks": 3571,
-"potential": 12546
+"synergy": 0.2243112441237479,
+"decks": 3589,
+"potential": 12608
 },
 "Clarion Conqueror": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.26262662115058455,
-"decks": 3729,
-"potential": 13529
+"synergy": 0.262990506140157,
+"decks": 3751,
+"potential": 13590
 },
 "Serra Ascendant": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.23808571433778103,
-"decks": 4033,
-"potential": 14981
+"synergy": 0.2385728501895506,
+"decks": 4053,
+"potential": 15027
 },
 "Hexing Squelcher": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.1872146526467154,
-"decks": 2237,
-"potential": 8684
+"synergy": 0.18729898413347407,
+"decks": 2254,
+"potential": 8747
 },
 "Zealous Conscripts": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.2089858338978009,
-"decks": 3731,
-"potential": 14981
+"synergy": 0.2084217763941521,
+"decks": 3733,
+"potential": 15027
 },
 "Goldhound": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.226597494670418,
-"decks": 3615,
-"potential": 14981
+"synergy": 0.22683080047289922,
+"decks": 3630,
+"potential": 15027
 },
 "Pia and Kiran Nalaar": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.22217368901918208,
-"decks": 3519,
-"potential": 14981
+"synergy": 0.2222527119652019,
+"decks": 3531,
+"potential": 15027
 },
 "Ocelot Pride": {
 "lists": [
 "Creatures"
 ],
-"synergy": 0.18317464976891115,
-"decks": 3509,
-"potential": 14981
+"synergy": 0.1836102147489713,
+"decks": 3527,
+"potential": 15027
 },
 "Path to Exile": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.02212220631967543,
-"decks": 8906,
-"potential": 14981
+"synergy": 0.022524390412368422,
+"decks": 8941,
+"potential": 15027
 },
 "Deflecting Swat": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.22957190356516233,
-"decks": 5949,
-"potential": 14981
+"synergy": 0.22927176101680527,
+"decks": 5963,
+"potential": 15027
 },
 "Silence": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.3407863719290861,
-"decks": 5880,
-"potential": 14981
+"synergy": 0.3405446617987675,
+"decks": 5895,
+"potential": 15027
 },
 "Flare of Fortitude": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.23466134239493608,
-"decks": 4407,
-"potential": 14981
+"synergy": 0.23470259938457155,
+"decks": 4421,
+"potential": 15027
 },
 "Boros Charm": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.1988151248828413,
-"decks": 3961,
-"potential": 14981
+"synergy": -0.19889902299172185,
+"decks": 3972,
+"potential": 15027
 },
 "Red Elemental Blast": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.21557956208672324,
-"decks": 3858,
-"potential": 14981
+"synergy": 0.21522459170966954,
+"decks": 3864,
+"potential": 15027
 },
 "Enlightened Tutor": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.09930468600613812,
-"decks": 3684,
-"potential": 14981
+"synergy": 0.09920614207635042,
+"decks": 3694,
+"potential": 15027
 },
 "Abrade": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.1197497992304763,
-"decks": 3636,
-"potential": 14981
+"synergy": 0.11966154028944406,
+"decks": 3646,
+"potential": 15027
 },
 "Flawless Maneuver": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.036264012894253295,
-"decks": 3248,
-"potential": 14981
+"synergy": 0.03631052299823981,
+"decks": 3261,
+"potential": 15027
 },
 "Raise the Alarm": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.15948819339679532,
-"decks": 2819,
-"potential": 14981
+"synergy": 0.1594519686987308,
+"decks": 2827,
+"potential": 15027
 },
 "Orim's Chant": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.16177166603665188,
-"decks": 2789,
-"potential": 14981
+"synergy": 0.16164332692430097,
+"decks": 2796,
+"potential": 15027
 },
 "Pyroblast": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.1435503989111294,
-"decks": 2724,
-"potential": 14981
+"synergy": 0.14347389453783338,
+"decks": 2731,
+"potential": 15027
 },
 "Redirect Lightning": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.11131065406812603,
-"decks": 1889,
-"potential": 11001
+"synergy": 0.1122580499658867,
+"decks": 1911,
+"potential": 11064
 },
 "Generous Gift": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.14851463933240625,
-"decks": 2144,
-"potential": 14981
+"synergy": -0.1483175223134323,
+"decks": 2150,
+"potential": 15027
 },
 "Bolt Bend": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.09435807659442719,
-"decks": 2061,
-"potential": 14981
+"synergy": 0.09444748704460199,
+"decks": 2069,
+"potential": 15027
 },
 "Chaos Warp": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.16046742829059107,
-"decks": 1993,
-"potential": 14981
+"synergy": -0.16048939678877794,
+"decks": 1999,
+"potential": 15027
 },
 "Teferi's Protection": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.023012491951193786,
-"decks": 1907,
-"potential": 14981
+"synergy": -0.023119606388246478,
+"decks": 1911,
+"potential": 15027
 },
 "Razorgrass Ambush": {
 "lists": [
 "Instants",
 "Lands"
 ],
-"synergy": 0.0857894035339949,
-"decks": 1853,
-"potential": 14981
+"synergy": 0.08585128731340823,
+"decks": 1860,
+"potential": 15027
 },
 "Wear // Tear": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.06980939562891719,
-"decks": 1714,
-"potential": 14981
+"synergy": -0.06988697855546719,
+"decks": 1718,
+"potential": 15027
 },
 "Disenchant": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.06623312547926519,
-"decks": 1707,
-"potential": 14981
+"synergy": 0.066099892213788,
+"decks": 1709,
+"potential": 15027
 },
 "Make a Stand": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.08093629285023352,
-"decks": 1516,
-"potential": 14981
+"synergy": 0.08096543178528473,
+"decks": 1521,
+"potential": 15027
 },
 "Akroma's Will": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.03594201930692434,
-"decks": 1379,
-"potential": 14981
+"synergy": -0.03605790442410017,
+"decks": 1382,
+"potential": 15027
 },
 "Unbreakable Formation": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.008284941628269551,
-"decks": 1244,
-"potential": 14981
+"synergy": 0.008349121606716137,
+"decks": 1248,
+"potential": 15027
 },
 "Lightning Bolt": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.02037181072733242,
-"decks": 1226,
-"potential": 14981
+"synergy": -0.020592006289889636,
+"decks": 1227,
+"potential": 15027
 },
 "Untimely Malfunction": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.027538687708392365,
-"decks": 1138,
-"potential": 14981
+"synergy": -0.027501509815350683,
+"decks": 1141,
+"potential": 15027
 },
 "Loran's Escape": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.0072966834179945955,
-"decks": 1122,
-"potential": 14981
+"synergy": 0.007244448704551085,
+"decks": 1124,
+"potential": 15027
 },
 "Bovine Intervention": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.05730751959655683,
-"decks": 1090,
-"potential": 14981
+"synergy": 0.05737043669555169,
+"decks": 1094,
+"potential": 15027
 },
 "Reprieve": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.03055828656123323,
-"decks": 972,
-"potential": 14981
+"synergy": -0.03060845487940339,
+"decks": 975,
+"potential": 15027
 },
 "Secure the Wastes": {
 "lists": [
 "Instants"
 ],
-"synergy": 0.014090535906731448,
-"decks": 879,
-"potential": 14981
+"synergy": 0.013833814981223762,
+"decks": 878,
+"potential": 15027
 },
 "Bilbo's Gambit": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.02236291704954082,
-"decks": 244,
-"potential": 4210
+"synergy": -0.022227902432182096,
+"decks": 247,
+"potential": 4276
 },
 "Dawn's Truce": {
 "lists": [
 "Instants"
 ],
-"synergy": -0.03619495154718297,
-"decks": 861,
-"potential": 14981
+"synergy": -0.03615239590333243,
+"decks": 864,
+"potential": 15027
 },
 "Blasphemous Act": {
 "lists": [
 "Sorceries"
 ],
-"synergy": -0.17270114559138622,
-"decks": 2443,
-"potential": 14981
+"synergy": -0.17292464206829614,
+"decks": 2450,
+"potential": 15027
 },
 "Shatterskull Smashing": {
 "lists": [
 "Sorceries",
 "Lands"
 ],
-"synergy": 0.13301368225662952,
-"decks": 2407,
-"potential": 14981
+"synergy": 0.13301817233286298,
+"decks": 2414,
+"potential": 15027
 },
 "Dragon Fodder": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.12824897534020807,
-"decks": 2289,
-"potential": 14981
+"synergy": 0.1283871634449601,
+"decks": 2298,
+"potential": 15027
 },
 "Sundering Eruption": {
 "lists": [
 "Sorceries",
 "Lands"
 ],
-"synergy": 0.062438831148241156,
-"decks": 1878,
-"potential": 14981
+"synergy": 0.06268545296421318,
+"decks": 1888,
+"potential": 15027
 },
 "Servo Exhibition": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.09714613773548401,
-"decks": 1562,
-"potential": 14981
+"synergy": 0.09728808101561491,
+"decks": 1569,
+"potential": 15027
 },
 "Krenko's Command": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.07689027232743592,
-"decks": 1455,
-"potential": 14981
+"synergy": 0.0769421036432837,
+"decks": 1460,
+"potential": 15027
 },
 "Song of Totentanz": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.06615473146651842,
-"decks": 1367,
-"potential": 14981
+"synergy": 0.06611691844771644,
+"decks": 1370,
+"potential": 15027
 },
 "Clowning Around": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.0837762669548809,
-"decks": 1359,
-"potential": 14981
+"synergy": 0.08377245010725613,
+"decks": 1363,
+"potential": 15027
 },
 "Jeska's Will": {
 "lists": [
 "Sorceries"
 ],
-"synergy": -0.05937142544289736,
-"decks": 1332,
-"potential": 14981
+"synergy": -0.05927694877297521,
+"decks": 1338,
+"potential": 15027
 },
 "Gamble": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.007300117090738079,
+"synergy": 0.007084929517929814,
 "decks": 1089,
-"potential": 14981
+"potential": 15027
 },
 "Emeria's Call": {
 "lists": [
 "Sorceries",
 "Lands"
 ],
-"synergy": 0.03423579709196391,
-"decks": 924,
-"potential": 14981
+"synergy": 0.03429679519580395,
+"decks": 928,
+"potential": 15027
 },
 "Hordeling Outburst": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.0375542115952023,
-"decks": 901,
-"potential": 14981
+"synergy": 0.03744372110647644,
+"decks": 902,
+"potential": 15027
 },
 "Vandalblast": {
 "lists": [
 "Sorceries"
 ],
-"synergy": -0.09280038264359883,
-"decks": 860,
-"potential": 14981
+"synergy": -0.0930828047053876,
+"decks": 858,
+"potential": 15027
 },
 "Relentless Assault": {
 "lists": [
 "Sorceries"
 ],
-"synergy": 0.009074888917543308,
-"decks": 801,
-"potential": 14981
+"synergy": 0.009202377401691948,
+"decks": 805,
+"potential": 15027
 },
 "Lightning Greaves": {
 "lists": [
 "Utility Artifacts"
 ],
-"synergy": -0.08391255852913512,
-"decks": 3044,
-"potential": 14981
+"synergy": -0.08396843325919146,
+"decks": 3052,
+"potential": 15027
 },
 "Swiftfoot Boots": {
 "lists": [
 "Utility Artifacts"
 ],
-"synergy": -0.25134784082545225,
-"decks": 2281,
-"potential": 14981
+"synergy": -0.2515150076489625,
+"decks": 2283,
+"potential": 15027
 },
 "Vexing Bauble": {
 "lists": [
 "Utility Artifacts"
 ],
-"synergy": 0.12341499762870749,
-"decks": 2086,
-"potential": 14981
+"synergy": 0.12306543711611564,
+"decks": 2087,
+"potential": 15027
 },
 "Thorn of Amethyst": {
 "lists": [
 "Utility Artifacts"
 ],
-"synergy": 0.11103085841952937,
-"decks": 1761,
-"potential": 14981
+"synergy": 0.11081071468651135,
+"decks": 1763,
+"potential": 15027
 },
 "Skullclamp": {
 "lists": [
 "Utility Artifacts"
 ],
-"synergy": -0.05358810585682877,
-"decks": 1269,
-"potential": 14981
+"synergy": -0.053288987183055275,
+"decks": 1278,
+"potential": 15027
 },
 "Aether Vial": {
 "lists": [
 "Utility Artifacts"
 ],
-"synergy": 0.057337332522590406,
-"decks": 941,
-"potential": 14981
+"synergy": 0.057450798820684365,
+"decks": 946,
+"potential": 15027
 },
 "Oketra's Monument": {
 "lists": [
 "Utility Artifacts"
 ],
-"synergy": 0.01514458318342557,
+"synergy": 0.014986259339726866,
 "decks": 761,
-"potential": 14981
+"potential": 15027
 },
 "Deafening Silence": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.5577057720670952,
-"decks": 8837,
-"potential": 14981
+"synergy": 0.5572474646263762,
+"decks": 8857,
+"potential": 15027
 },
 "High Noon": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.36306313417166763,
-"decks": 5818,
-"potential": 14981
+"synergy": 0.36280975389180276,
+"decks": 5832,
+"potential": 15027
 },
 "Windcrag Siege": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.19547561288199639,
-"decks": 3958,
-"potential": 13461
+"synergy": 0.19543565720509598,
+"decks": 3976,
+"potential": 13522
 },
 "Breath of Fury": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.2441894816264094,
-"decks": 3900,
-"potential": 14981
+"synergy": 0.24439400021083718,
+"decks": 3915,
+"potential": 15027
 },
 "Touch the Spirit Realm": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.20115862315176214,
-"decks": 3307,
-"potential": 14981
+"synergy": 0.20107080304358294,
+"decks": 3316,
+"potential": 15027
 },
 "Rule of Law": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.11889619869329451,
-"decks": 1920,
-"potential": 14981
+"synergy": 0.11870436625244894,
+"decks": 1923,
+"potential": 15027
 },
 "Smothering Tithe": {
 "lists": [
 "Enchantments"
 ],
-"synergy": -0.07127677787195015,
-"decks": 1681,
-"potential": 14981
+"synergy": -0.07130319723291613,
+"decks": 1685,
+"potential": 15027
 },
 "Blood Moon": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.07356843052446088,
-"decks": 1290,
-"potential": 14981
+"synergy": 0.07351124257558486,
+"decks": 1293,
+"potential": 15027
 },
 "Impact Tremors": {
 "lists": [
 "Enchantments"
 ],
-"synergy": -0.06961620016549354,
-"decks": 1113,
-"potential": 14981
+"synergy": -0.06974898044221081,
+"decks": 1114,
+"potential": 15027
 },
 "Reconnaissance": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.005030819568301675,
-"decks": 1100,
-"potential": 14981
+"synergy": 0.00531016004714871,
+"decks": 1107,
+"potential": 15027
 },
 "Blind Obedience": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.04973022028553089,
-"decks": 1071,
-"potential": 14981
+"synergy": 0.04970049759069747,
+"decks": 1074,
+"potential": 15027
 },
 "Rest in Peace": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.057397893656473305,
-"decks": 1006,
-"potential": 14981
+"synergy": 0.057394088210455614,
+"decks": 1009,
+"potential": 15027
 },
 "Cathars' Crusade": {
 "lists": [
 "Enchantments"
 ],
-"synergy": 0.006198978977472548,
-"decks": 866,
-"potential": 14981
+"synergy": 0.006088490718893627,
+"decks": 867,
+"potential": 15027
 },
 "Assemble the Legion": {
 "lists": [
 "Enchantments"
 ],
-"synergy": -0.016540544861150558,
-"decks": 862,
-"potential": 14981
+"synergy": -0.016727641045891944,
+"decks": 861,
+"potential": 15027
 },
 "Land Tax": {
 "lists": [
 "Enchantments"
 ],
-"synergy": -0.05799939630056323,
-"decks": 816,
-"potential": 14981
+"synergy": -0.05810922428967544,
+"decks": 817,
+"potential": 15027
 },
 "Warleader's Call": {
 "lists": [
 "Enchantments"
 ],
-"synergy": -0.06307284095007036,
+"synergy": -0.06330769158457245,
 "decks": 802,
-"potential": 14981
+"potential": 15027
 },
 "Chandra, Acolyte of Flame": {
 "lists": [
 "Planeswalkers"
 ],
-"synergy": 0.04613467523503313,
-"decks": 777,
-"potential": 14981
+"synergy": 0.04610068988850582,
+"decks": 779,
+"potential": 15027
 },
 "Sokenzan, Crucible of Defiance": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.4046099312109009,
-"decks": 7395,
-"potential": 14981
+"synergy": 0.4044005634848141,
+"decks": 7415,
+"potential": 15027
 },
 "Blinkmoth Nexus": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.36442566891174605,
-"decks": 5772,
-"potential": 14981
+"synergy": 0.36438013422377374,
+"decks": 5789,
+"potential": 15027
 },
 "Eiganjo, Seat of the Empire": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.21032892666090813,
-"decks": 4954,
-"potential": 14981
+"synergy": 0.21029991997858452,
+"decks": 4969,
+"potential": 15027
 },
 "Ancient Tomb": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.2347893864371122,
-"decks": 4608,
-"potential": 14981
+"synergy": 0.23471886072165032,
+"decks": 4621,
+"potential": 15027
 },
 "Mishra's Factory": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.27075011379175973,
-"decks": 4332,
-"potential": 14981
+"synergy": 0.27060607017560123,
+"decks": 4343,
+"potential": 15027
 },
 "Command Beacon": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.12736926338826726,
-"decks": 2738,
-"potential": 14981
+"synergy": 0.1276026492004742,
+"decks": 2750,
+"potential": 15027
 },
 "Urza's Saga": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.0721292181773988,
-"decks": 2614,
-"potential": 14981
+"synergy": 0.07198426354589535,
+"decks": 2620,
+"potential": 15027
 },
 "City of Traitors": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.13339368157433884,
-"decks": 2184,
-"potential": 14981
+"synergy": 0.1333938800399929,
+"decks": 2191,
+"potential": 15027
 },
 "Inkmoth Nexus": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.13133445799335366,
+"synergy": 0.1309003721443942,
 "decks": 2169,
-"potential": 14981
+"potential": 15027
 },
 "Arena of Glory": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.04901085869766807,
-"decks": 2159,
-"potential": 14981
+"synergy": 0.049050008654424215,
+"decks": 2167,
+"potential": 15027
 },
 "Kher Keep": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.08630966515371141,
-"decks": 2054,
-"potential": 14981
+"synergy": 0.08632566568652125,
+"decks": 2060,
+"potential": 15027
 },
 "Crystal Vein": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.07421400595577127,
-"decks": 1220,
-"potential": 14981
+"synergy": 0.0744235259365849,
+"decks": 1227,
+"potential": 15027
 },
 "Rogue's Passage": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": -0.22565635227201158,
-"decks": 1081,
-"potential": 14981
+"synergy": -0.22586168781078,
+"decks": 1080,
+"potential": 15027
 },
 "Restless Bivouac": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.017100666538317752,
-"decks": 1012,
-"potential": 14981
+"synergy": 0.017170227387471884,
+"decks": 1015,
+"potential": 15027
 },
 "Minas Tirith": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": -0.06245202585606732,
-"decks": 988,
-"potential": 14981
+"synergy": -0.06226414843023481,
+"decks": 994,
+"potential": 15027
 },
 "Needle Spires": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": 0.01627086125851445,
-"decks": 925,
-"potential": 14981
+"synergy": 0.01618389461250931,
+"decks": 926,
+"potential": 15027
 },
 "Slayers' Stronghold": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": -0.1380059575350294,
-"decks": 875,
-"potential": 14981
+"synergy": -0.13773674615311163,
+"decks": 880,
+"potential": 15027
 },
 "Castle Embereth": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": -0.0006567014955624687,
-"decks": 842,
-"potential": 14981
+"synergy": -0.0006560168831430749,
+"decks": 843,
+"potential": 15027
 },
 "Windbrisk Heights": {
 "lists": [
 "Utility Lands"
 ],
-"synergy": -0.009121732412551667,
+"synergy": -0.009246948485765509,
 "decks": 808,
-"potential": 14981
+"potential": 15027
 },
 "Sol Ring": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.07906309561669855,
-"decks": 13860,
-"potential": 14981
+"synergy": 0.07905472955975834,
+"decks": 13901,
+"potential": 15027
 },
 "Arcane Signet": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": -0.09460719260928807,
-"decks": 10440,
-"potential": 14981
+"synergy": -0.09465095320331296,
+"decks": 10469,
+"potential": 15027
 },
 "Talisman of Conviction": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": -0.013945830068760545,
-"decks": 7411,
-"potential": 14981
+"synergy": -0.01413826893298431,
+"decks": 7429,
+"potential": 15027
 },
 "Lotus Petal": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.2911942464342605,
-"decks": 5087,
-"potential": 14981
+"synergy": 0.29125445018541435,
+"decks": 5104,
+"potential": 15027
 },
 "Boros Signet": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": -0.14021582452944636,
-"decks": 4932,
-"potential": 14981
+"synergy": -0.14000993960677116,
+"decks": 4947,
+"potential": 15027
 },
 "Chrome Mox": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.23533840340821244,
-"decks": 4084,
-"potential": 14981
+"synergy": 0.23500933552408904,
+"decks": 4092,
+"potential": 15027
 },
 "Mana Vault": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.1988500649790056,
-"decks": 3533,
-"potential": 14981
+"synergy": 0.19865084633424063,
+"decks": 3541,
+"potential": 15027
 },
 "Fellwar Stone": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": -0.05011605073226244,
-"decks": 2964,
-"potential": 14981
+"synergy": -0.05017722477603542,
+"decks": 2972,
+"potential": 15027
 },
 "Mox Diamond": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.15631266119035223,
-"decks": 2702,
-"potential": 14981
+"synergy": 0.15627289074461792,
+"decks": 2710,
+"potential": 15027
 },
 "Mind Stone": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": -0.11569065720330957,
-"decks": 1766,
-"potential": 14981
+"synergy": -0.11589435222720885,
+"decks": 1767,
+"potential": 15027
 },
 "Mox Amber": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.016337483810883235,
-"decks": 934,
-"potential": 14981
+"synergy": 0.016262561838576932,
+"decks": 936,
+"potential": 15027
 },
 "Mox Opal": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.01832531007942327,
-"decks": 916,
-"potential": 14981
+"synergy": 0.018468604165424535,
+"decks": 921,
+"potential": 15027
 },
 "Springleaf Drum": {
 "lists": [
 "Mana Artifacts"
 ],
-"synergy": 0.029994744474066526,
-"decks": 776,
-"potential": 14981
+"synergy": 0.030427269552773303,
+"decks": 785,
+"potential": 15027
 },
 "Plains": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.0016288687247640876,
-"decks": 14720,
-"potential": 14981
+"synergy": 0.0015615007804322678,
+"decks": 14764,
+"potential": 15027
 },
 "Mountain": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.016770262132140723,
-"decks": 14403,
-"potential": 14981
+"synergy": -0.016920826141438305,
+"decks": 14445,
+"potential": 15027
 },
 "Command Tower": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.05535555010370663,
-"decks": 13659,
-"potential": 14981
+"synergy": 0.05547595607220279,
+"decks": 13702,
+"potential": 15027
 },
 "Battlefield Forge": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.1464886998992655,
-"decks": 10933,
-"potential": 14981
+"synergy": 0.14657122152925106,
+"decks": 10970,
+"potential": 15027
 },
 "Sacred Foundry": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.09312007557545576,
-"decks": 8643,
-"potential": 14981
+"synergy": 0.09279426903464,
+"decks": 8668,
+"potential": 15027
 },
 "Clifftop Retreat": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.11974241567143462,
-"decks": 8359,
-"potential": 14981
+"synergy": -0.11948412309886192,
+"decks": 8390,
+"potential": 15027
 },
 "Spectator Seating": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.09118124687823859,
-"decks": 7259,
-"potential": 14981
+"synergy": 0.09065199197571,
+"decks": 7276,
+"potential": 15027
 },
 "Arid Mesa": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.15647439914748873,
-"decks": 6644,
-"potential": 14981
+"synergy": 0.15642427335384596,
+"decks": 6665,
+"potential": 15027
 },
 "Needleverge Pathway": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.13488820145847674,
-"decks": 5764,
-"potential": 14981
+"synergy": 0.13463850063464405,
+"decks": 5778,
+"potential": 15027
 },
 "Sunbaked Canyon": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.21705863724713081,
-"decks": 5731,
-"potential": 14981
+"synergy": 0.21725071645876332,
+"decks": 5752,
+"potential": 15027
 },
 "Rugged Prairie": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.09171451563268779,
-"decks": 5502,
-"potential": 14981
+"synergy": -0.09195625825387987,
+"decks": 5518,
+"potential": 15027
 },
 "Furycalm Snarl": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.09115063215904623,
-"decks": 5277,
-"potential": 14981
+"synergy": -0.09085293411183382,
+"decks": 5297,
+"potential": 15027
 },
 "Exotic Orchard": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.04718276409481148,
-"decks": 5241,
-"potential": 14981
+"synergy": 0.04720910968909908,
+"decks": 5258,
+"potential": 15027
 },
 "Cavern of Souls": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.28211264708499334,
-"decks": 4984,
-"potential": 14981
+"synergy": 0.28197423776405706,
+"decks": 4998,
+"potential": 15027
 },
 "Windswept Heath": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.21758933923001134,
-"decks": 4240,
-"potential": 14981
+"synergy": 0.21743631253070692,
+"decks": 4252,
+"potential": 15027
 },
 "Plateau": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.15521190545749758,
-"decks": 4200,
-"potential": 14981
+"synergy": 0.1550905379944279,
+"decks": 4212,
+"potential": 15027
 },
 "City of Brass": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.2304235403550179,
-"decks": 4097,
-"potential": 14981
+"synergy": 0.23059799898267314,
+"decks": 4113,
+"potential": 15027
 },
 "Marsh Flats": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.20762302201804622,
-"decks": 4075,
-"potential": 14981
+"synergy": 0.20759327938191124,
+"decks": 4088,
+"potential": 15027
 },
 "Flooded Strand": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.2071031060908904,
-"decks": 4033,
-"potential": 14981
+"synergy": 0.2071297054765245,
+"decks": 4047,
+"potential": 15027
 },
 "Bloodstained Mire": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.19046926609352255,
-"decks": 3837,
-"potential": 14981
+"synergy": 0.19070909549902942,
+"decks": 3853,
+"potential": 15027
 },
 "Gemstone Caverns": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.21816574497313496,
-"decks": 3818,
-"potential": 14981
+"synergy": 0.21829909511080745,
+"decks": 3832,
+"potential": 15027
 },
 "Mana Confluence": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.20252328509818035,
-"decks": 3590,
-"potential": 14981
+"synergy": 0.20271681995904317,
+"decks": 3605,
+"potential": 15027
 },
 "Sundown Pass": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.19403056880598415,
-"decks": 3266,
-"potential": 14981
+"synergy": -0.19425436242489036,
+"decks": 3277,
+"potential": 15027
 },
 "Wooded Foothills": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.15013849267302465,
-"decks": 3081,
-"potential": 14981
+"synergy": 0.15032491308419807,
+"decks": 3094,
+"potential": 15027
 },
 "Scalding Tarn": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.15443135576967276,
-"decks": 3076,
-"potential": 14981
+"synergy": 0.15452261338742823,
+"decks": 3087,
+"potential": 15027
 },
 "Sunbillow Verge": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.06981075523355018,
-"decks": 2598,
-"potential": 14470
+"synergy": -0.07036023506669156,
+"decks": 2602,
+"potential": 14530
 },
 "Temple of Triumph": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.1834022946069718,
-"decks": 2543,
-"potential": 14981
+"synergy": -0.18327396259991705,
+"decks": 2549,
+"potential": 15027
 },
 "Inspiring Vantage": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.003687230399634006,
-"decks": 2515,
-"potential": 14981
+"synergy": 0.0036885634826780145,
+"decks": 2523,
+"potential": 15027
 },
 "Prismatic Vista": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.09969013527816283,
-"decks": 2340,
-"potential": 14981
+"synergy": 0.09953417989092009,
+"decks": 2345,
+"potential": 15027
 },
 "Elegant Parlor": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.0505004133204979,
-"decks": 2255,
-"potential": 14981
+"synergy": -0.05082441263262197,
+"decks": 2257,
+"potential": 15027
 },
 "Boros Garrison": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.19700318774702139,
-"decks": 2024,
-"potential": 14981
+"synergy": -0.19662333291885548,
+"decks": 2032,
+"potential": 15027
 },
 "Path of Ancestry": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.05887099386459606,
-"decks": 1683,
-"potential": 14981
+"synergy": -0.058799477072051576,
+"decks": 1690,
+"potential": 15027
 },
 "Sunscorched Divide": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.11954165269298793,
-"decks": 1632,
-"potential": 14981
+"synergy": -0.1197341107772317,
+"decks": 1634,
+"potential": 15027
 },
 "Radiant Summit": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.16694763136173518,
-"decks": 1182,
-"potential": 11518
+"synergy": -0.16672006794969202,
+"decks": 1195,
+"potential": 11581
 },
 "Evolving Wilds": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.08610706881621366,
-"decks": 1333,
-"potential": 14981
+"synergy": -0.08611980995305733,
+"decks": 1336,
+"potential": 15027
 },
 "Wind-Scarred Crag": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.08142052545083195,
-"decks": 1217,
-"potential": 14981
+"synergy": -0.08130868395653858,
+"decks": 1222,
+"potential": 15027
 },
 "Terramorphic Expanse": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.06948465527563691,
-"decks": 976,
-"potential": 14981
+"synergy": -0.06949288900344483,
+"decks": 978,
+"potential": 15027
 },
 "Fabled Passage": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.06310776726676037,
-"decks": 928,
-"potential": 14981
+"synergy": -0.06327294598246774,
+"decks": 931,
+"potential": 15027
 },
 "Talon Gates of Madara": {
 "lists": [
 "Lands"
 ],
-"synergy": 0.045647552734194415,
-"decks": 882,
-"potential": 14981
+"synergy": 0.04534535202291339,
+"decks": 880,
+"potential": 15027
 },
 "Myriad Landscape": {
 "lists": [
 "Lands"
 ],
-"synergy": -0.10528953126455404,
-"decks": 807,
-"potential": 14981
+"synergy": -0.10516327263702649,
+"decks": 808,
+"potential": 15027
 }
 }

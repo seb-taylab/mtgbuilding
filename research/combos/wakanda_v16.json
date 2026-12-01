@@ -11,7 +11,7 @@
    ],
    "identity": "C",
    "bracket": "R",
-   "popularity": 3823,
+   "popularity": 3838,
    "steps": "Deal combat damage using the creature that has Super State and Grafted Exoskeleton attached, causing the opponent it was attacking to get at least eleven poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least eleven poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
    "prereq": "An opponent cannot block the creature that has Super State and Grafted Exoskeleton attached."
   }
@@ -29,7 +29,7 @@
    ],
    "identity": "W",
    "bracket": "C",
-   "popularity": 23093,
+   "popularity": 23191,
    "steps": "Cast Approach of the Second Sun by paying {6}{W}.\nHolding priority, cast Reprieve by paying {1}{W}, returning Approach of the Second Sun to your hand and causing you to draw a card.\nCast Approach of the Second Sun by paying {6}{W}, causing you to win the game.",
    "prereq": ""
   },
@@ -44,7 +44,7 @@
    ],
    "identity": "C",
    "bracket": "O",
-   "popularity": 4079,
+   "popularity": 4087,
    "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting any creature you control except the creature that has Lightning Greaves attached.\nCrackdown Construct triggers, giving it +1/+1 until end of turn.\nResolve Lightning Greaves's equip ability.\nRepeat.",
    "prereq": "You control another creature."
   },
@@ -59,7 +59,7 @@
    ],
    "identity": "W",
    "bracket": "O",
-   "popularity": 1381,
+   "popularity": 1386,
    "steps": "Activate the Equipment by paying {0}, targeting Crackdown Construct.\nCrackdown Construct triggers, giving itself +1/+1 until end of turn.\nResolve the equip ability, attaching the Equipment to Crackdown Construct.\nRepeat.",
    "prereq": "You control an Equipment.\nYou control at least three artifacts."
   },
@@ -74,7 +74,7 @@
    ],
    "identity": "G",
    "bracket": "R",
-   "popularity": 1308,
+   "popularity": 1323,
    "steps": "Cast Triumph of the Hordes by paying {2}{G}{G}, giving creatures you control +1/+1, trample and infect until end of turn.\nDeal combat damage using the creature that has Super State and Triumph of the Hordes attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
    "prereq": "An opponent cannot block the creature that has Super State attached."
   },
@@ -91,7 +91,7 @@
    ],
    "identity": "W",
    "bracket": "S",
-   "popularity": 1094,
+   "popularity": 1093,
    "steps": "Activate Meticulous Excavation by paying {2}{W}, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
    "prereq": ""
   },
@@ -106,7 +106,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 824,
+   "popularity": 825,
    "steps": "Deal damage to Apex Altisaur, triggering its enrage ability, causing it to fight an opponent's creature with power one or greater.\nApex Altisaur is dealt damage by the creature, triggering its enrage ability, causing it to fight an opponent's creature with power one or greater.\nRepeat step 2.",
    "prereq": "Hammer of Nazahn attached to Apex Altisaur.\nYou have a way to deal damage to Apex Altisaur."
   },
@@ -121,7 +121,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 762,
+   "popularity": 761,
    "steps": "Deal combat damage to an opponent using Hydra Omnivore, causing them to get at least eight poison counters.\nThe opponent loses the game as a state-based action due to having ten or more poison counters.\nHydra Omnivore triggers, causing each other opponent to get at least eight poison counters.\nEach remaining opponent loses the game as a state-based action due to having ten or more poison counters.",
    "prereq": "Grafted Exoskeleton attached to Hydra Omnivore."
   },
@@ -138,7 +138,7 @@
    ],
    "identity": "W",
    "bracket": "S",
-   "popularity": 338,
+   "popularity": 340,
    "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Essence Reliquary.\nRepeat each turn.",
    "prereq": ""
   },
@@ -155,7 +155,7 @@
    ],
    "identity": "C",
    "bracket": "S",
-   "popularity": 319,
+   "popularity": 323,
    "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Umbilicus.\nRepeat each turn.",
    "prereq": ""
   },
@@ -172,7 +172,7 @@
    ],
    "identity": "C",
    "bracket": "S",
-   "popularity": 301,
+   "popularity": 302,
    "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Blood Clock.\nRepeat each turn.",
    "prereq": ""
   },
@@ -189,7 +189,7 @@
    ],
    "identity": "C",
    "bracket": "S",
-   "popularity": 36,
+   "popularity": 37,
    "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Obelisk of Undoing.\nRepeat each turn.",
    "prereq": ""
   },
@@ -223,7 +223,7 @@
    ],
    "identity": "U",
    "bracket": "E",
-   "popularity": 373178,
+   "popularity": 374243,
    "steps": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be cast using {C} by paying its mana cost.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}. \nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.\nIf the permanent can be cast by paying {0}, this combo nets infinite colorless mana.",
    "prereq": ""
   },
@@ -241,7 +241,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 68845,
+   "popularity": 69082,
    "steps": "Activate Mox Amber by tapping it, adding {1}.\nCast the permanent by paying at most one colored mana.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Mox Amber by paying {0}\nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.",
    "prereq": "You control a legendary creature that has a color that matches the mana symbol in the other permanent's mana cost."
   },
@@ -257,7 +257,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 38408,
+   "popularity": 38482,
    "steps": "Cast Sol Ring by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using {C} from the battlefield to your hand.\nActivate Sol Ring by tapping it, adding {C}{C}.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Sol Ring from the battlefield to your hand.\nRepeat.",
    "prereq": "You control a nontoken permanent that can be cast using {C}."
   },
@@ -272,7 +272,7 @@
    ],
    "identity": "R",
    "bracket": "S",
-   "popularity": 38094,
+   "popularity": 38221,
    "steps": "Deal combat damage to an opponent with the creature that has Sword of Feast and Famine attached.\nSword of Feast and Famine triggers, causing that opponent to discard a card, and you to untap all lands you control.\nProceed to your postcombat main phase.\nActivate all mana producing lands you control by tapping them, adding at least {3}{R}{R}.\nActivate Aggravated Assault by paying {3}{R}{R}, untapping all creatures you control and causing you to get an additional combat and main phase after this phase.\nRepeat.",
    "prereq": "Sword of Feast and Famine attached to a creature that can attack this turn.\nAn opponent is unable to block and kill the creature with Sword of Feast and Famine attached.\nLands you control can tap to produce at least {3}{R}{R}."
   },
@@ -287,7 +287,7 @@
    ],
    "identity": "U",
    "bracket": "E",
-   "popularity": 12772,
+   "popularity": 12777,
    "steps": "Cast Mox Amber by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent from the battlefield to your hand.\nActivate Mox Amber by tapping it, adding one mana of any color among legendary creatures and planeswalkers you control.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Mox Amber from the battlefield to your hand.\nRepeat.",
    "prereq": "You control at least one colored legendary creature or planeswalker.\nYou control a nontoken permanent that can be cast using one mana that can be generated by Mox Amber."
   },
@@ -302,7 +302,7 @@
    ],
    "identity": "U",
    "bracket": "E",
-   "popularity": 12087,
+   "popularity": 12098,
    "steps": "Cast Mox Opal by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using one colored mana from the battlefield to your hand.\nActivate Mox Opal by tapping it, adding one mana of any color.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Mox Opal from the battlefield to your hand.\nRepeat.",
    "prereq": "You control at least three artifacts.\nYou control a nontoken permanent that can be cast using one colored mana."
   },
@@ -319,7 +319,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 10118,
+   "popularity": 10158,
    "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Master Transmuter.\nRepeat each turn.",
    "prereq": ""
   },
@@ -339,7 +339,7 @@
    ],
    "identity": "U",
    "bracket": "R",
-   "popularity": 7328,
+   "popularity": 7357,
    "steps": "Activate The One Ring by tapping it, putting a burden counter on it and then causing you to draw a card for each burden counter on it.\nActivate Mind Over Matter by discarding a card, untapping The One Ring.\nRepeat.",
    "prereq": ""
   },
@@ -354,7 +354,7 @@
    ],
    "identity": "R",
    "bracket": "S",
-   "popularity": 5279,
+   "popularity": 5301,
    "steps": "Deal combat damage to an opponent using your commander, which will get at least ten poison counters due to its infect. This will cause the opponent to lose the game due to having ten or more poison counters.\nKediss triggers, causing your commander to give each other opponent at least ten poison counters due to its infect. This will cause each opponent to lose the game due to having ten or more poison counters.",
    "prereq": "Your commander is on the battlefield and doesn't have summoning sickness.\nGrafted Exoskeleton is attached to your commander."
   },
@@ -374,7 +374,7 @@
    ],
    "identity": "R",
    "bracket": "S",
-   "popularity": 4018,
+   "popularity": 4040,
    "steps": "Declare Hellkite Charger as an attacker.\nHellkite Charger triggers.\nIn response, activate lands you control by tapping them, adding at least {5}{R}{R}.\nResolve Hellkite Charger's trigger, paying {5}{R}{R} to gain an extra combat phase and untap all attacking creatures you control.\nWhen Hellkite Charger deals combat damage, Sword of Feast and Famine triggers, untapping all lands you control and causing the defending player to discard a card.\nRepeat.",
    "prereq": "Sword of Feast and Famine attached to Hellkite Charger.\nYou control lands that can produce at least {5}{R}{R}.\nOpponents cannot block Hellkite Charger."
   },
@@ -391,7 +391,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 3338,
+   "popularity": 3341,
    "steps": "Activate Drafna's first ability by paying {1}{U}, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
    "prereq": ""
   },
@@ -411,7 +411,7 @@
    ],
    "identity": "WUBRG",
    "bracket": "S",
-   "popularity": 2799,
+   "popularity": 2807,
    "steps": "Declare Najeela as an attacker, attacking an opponent unable to block and kill it.\nNajeela triggers, creating a 1/1 Warrior creature token that is tapped and attacking.\nDeal combat damage with Najeela.\nSword of Feast and Famine triggers, causing the defending player to discard a card and you to untap all lands you control.\nActivate all lands you control by tapping them, adding {W}{U}{B}{R}{G}.\nActivate Najeela by paying {W}{U}{B}{R}{G}, untapping all attacking creatures, giving them trample, lifelink and haste, and gaining an additional combat phase after this one.\nRepeat each combat phase.",
    "prereq": "Sword of Feast and Famine attached to Najeela.\nNajeela does not have summoning sickness.\nAn opponent is unable to block and kill Najeela.\nLands you control can tap to produce at least {W}{U}{B}{R}{G}."
   },
@@ -426,7 +426,7 @@
    ],
    "identity": "U",
    "bracket": "R",
-   "popularity": 2278,
+   "popularity": 2277,
    "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting Cephalid Illusionist.\nCephalid Illusionist triggers, causing you to mill three cards.\nResolve the Lightning Greaves ability, attaching it to Cephalid Illusionist.\nRepeat.",
    "prereq": ""
   },
@@ -441,7 +441,7 @@
    ],
    "identity": "B",
    "bracket": "R",
-   "popularity": 1978,
+   "popularity": 1991,
    "steps": "Cast Tainted Strike by paying {B}, giving the creature that has Super State attached +1/+0 and infect until end of turn.\nDeal combat damage using the creature that has Super State attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
    "prereq": "An opponent cannot block the creature that has Super State attached."
   },
@@ -456,7 +456,7 @@
    ],
    "identity": "WB",
    "bracket": "R",
-   "popularity": 1782,
+   "popularity": 1788,
    "steps": "Cast Flare of Fortitude by paying {2}{W}{W} or by sacrificing a nontoken white creature, causing your life total to be unable to change until end of turn.\nCast Ad Nauseam by paying {3}{B}{B}.\nResolve Ad Nauseam, revealing the top card of your library, putting that card into your hand and losing no life due to Flare of Fortitude\nRepeat the process in step 2 as many times as desired.",
    "prereq": "You have an additional {2}{W}{W} available or control a nontoken white creature that can be sacrificed"
   },
@@ -471,7 +471,7 @@
    ],
    "identity": "B",
    "bracket": "R",
-   "popularity": 1743,
+   "popularity": 1759,
    "steps": "Deal combat damage using the creature that has Super State and Phyresis attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
    "prereq": "An opponent cannot block the creature that has Super State and Phyresis attached.\nThe creature with Super State and Phyresis attached has power 10 or greater, or each opponent has at least one poison counter"
   },
@@ -486,7 +486,7 @@
    ],
    "identity": "R",
    "bracket": "S",
-   "popularity": 1727,
+   "popularity": 1730,
    "steps": "Activate Heartless Hidetsugu by tapping it, causing each player to get a number of poison counters equal to half their life total, rounded down.\nEach opponent loses the game due to having ten or more poison counters.",
    "prereq": "Heartless Hidetsugu does not have summoning sickness.\nGrafted Exoskeleton attached to Heartless Hidetsugu.\nYour opponents have a life total of twenty or greater, minus two for each poison counter they have.\nYour life total is no greater than nineteen, minus two for each poison counter you have."
   },
@@ -501,7 +501,7 @@
    ],
    "identity": "U",
    "bracket": "R",
-   "popularity": 1363,
+   "popularity": 1374,
    "steps": "Deal combat damage using the creature that has Super State and Corrupted Conscience attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
    "prereq": "An opponent cannot block the creature that has Super State and Corrupted Conscience attached. The creature with Super State and Corrupted Conscience attached has power 10 or greater, or each opponent has at least one poison counter."
   },
@@ -516,7 +516,7 @@
    ],
    "identity": "B",
    "bracket": "R",
-   "popularity": 631,
+   "popularity": 637,
    "steps": "Deal combat damage using the creature that has Super State and Glistening Oil attached, causing the opponent it was attacking to get at least ten poison counters. The opponent loses the game as a state-based action due to having ten or more poison counters.\nSuper State triggers, causing the creature to cause each opponent to get at least ten poison counters. The opponents lose the game as a state-based action due to having ten or more poison counters.",
    "prereq": "An opponent cannot block the creature that has Super State and Glistening Oil attached.\nThe creature with Super State and Glistening Oil attached has power 10 or greater, or each opponent has at least one poison counter."
   },
@@ -533,7 +533,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 377,
+   "popularity": 380,
    "steps": "Activate Vedalken Mastermind by paying {U} and tapping it, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
    "prereq": "Vedalken Mastermind does not have summoning sickness."
   },
@@ -550,7 +550,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 303,
+   "popularity": 304,
    "steps": "Activate Keeper of the Nine Gales by tapping it and two other untapped Birds you control, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
    "prereq": "Keeper of the Nine Gales does not have summoning sickness.\nYou control at least two other untapped Birds."
   },
@@ -597,9 +597,26 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 114,
+   "popularity": 117,
    "steps": "Activate Heidar by paying {2} and tapping it, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
    "prereq": "Heidar does not have summoning sickness.\nYou control at least four snow permanents."
+  },
+  {
+   "id": "3363-8186",
+   "cards": [
+    "The One Ring",
+    "Esperzoa"
+   ],
+   "produces": [
+    "Lock",
+    "Prevent all damage that would be dealt to you",
+    "You have protection from everything"
+   ],
+   "identity": "U",
+   "bracket": "S",
+   "popularity": 99,
+   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Esperzoa.\nRepeat each turn.",
+   "prereq": ""
   },
   {
    "id": "1363-3363",
@@ -617,23 +634,6 @@
    "popularity": 99,
    "steps": "Activate Tradewind Rider by tapping it and two other untapped creatures you control, returning The One Ring from the battlefield to your hand.\nCast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat each turn.",
    "prereq": "Tradewind Rider does not have summoning sickness.\nYou control at least two other untapped creatures."
-  },
-  {
-   "id": "3363-8186",
-   "cards": [
-    "The One Ring",
-    "Esperzoa"
-   ],
-   "produces": [
-    "Lock",
-    "Prevent all damage that would be dealt to you",
-    "You have protection from everything"
-   ],
-   "identity": "U",
-   "bracket": "S",
-   "popularity": 97,
-   "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nDuring your next upkeep, return The One Ring to your hand using Esperzoa.\nRepeat each turn.",
-   "prereq": ""
   },
   {
    "id": "1111-3363",
@@ -682,7 +682,7 @@
    ],
    "identity": "UB",
    "bracket": "S",
-   "popularity": 35,
+   "popularity": 36,
    "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Phenomenon Investigators.\nRepeat each turn.",
    "prereq": "Phenomenon Investigators has \"Doubt\" chosen."
   },
@@ -714,7 +714,7 @@
    ],
    "identity": "WU",
    "bracket": "S",
-   "popularity": 28,
+   "popularity": 29,
    "steps": "Activate an Equipment's equip ability by paying {0}, targeting Cephalid Illusionist.\nCephalid Illusionist triggers, causing you to mill three cards.\nResolve the Equipment's ability, attaching it to Cephalid Illusionist.\nRepeat.",
    "prereq": "You control three or more artifacts including an Equipment."
   },
@@ -731,7 +731,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 18,
+   "popularity": 19,
    "steps": "Cast The One Ring by paying {4}.\nThe One Ring triggers, giving you protection from everything until your next turn.\nReturn The One Ring to your hand using Shi'ar Soldier.\nRepeat each turn.",
    "prereq": "Shi'ar Soldier doesn't have summoning sickness."
   },
@@ -801,5 +801,1952 @@
    "prereq": ""
   }
  ],
- "with_commander": []
+ "with_commander": [],
+ "edhrec": [
+  {
+   "id": "4131-4547",
+   "cards": [
+    "Basalt Monolith",
+    "Forsaken Monument"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 68622,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 68622,
+   "missing": [
+    "Basalt Monolith",
+    "Forsaken Monument"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1575-4321",
+   "cards": [
+    "Peregrin Took",
+    "Nuka-Cola Vending Machine"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite tapped Treasure tokens"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 62864,
+   "steps": "Activate Peregrin Took by sacrificing three Foods.\nNuka-Cola Vending Machine triggers three times, creating three tapped Treasure and three tapped Food tokens.\nResolve the Peregrin Took ability, causing you to draw a card.\nRepeat.",
+   "prereq": "You control at least three Foods.",
+   "edhrec_decks": 62864,
+   "missing": [
+    "Peregrin Took",
+    "Nuka-Cola Vending Machine"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1090-2781",
+   "cards": [
+    "Restoration Angel",
+    "Felidar Guardian"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB"
+   ],
+   "identity": "W",
+   "bracket": "E",
+   "popularity": 56962,
+   "steps": "Cast Felidar Guardian by paying its mana cost.\nWhen Felidar Guardian enters, it triggers, blinking Restoration Angel.\nWhen Restoration Angel enters, it triggers, blinking Felidar Guardian.\nRepeat from step 2.",
+   "prereq": "",
+   "edhrec_decks": 56962,
+   "missing": [
+    "Restoration Angel",
+    "Felidar Guardian"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4131-4235",
+   "cards": [
+    "Rings of Brighthearth",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 55098,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nActivate Basalt Monolith's last ability by paying {3}.\nRings of Brighthearth triggers, causing you to pay {2} to copy Basalt Monolith's last ability.\nResolve the copy of Basalt Monolith's last ability, untapping it.\nActivate Basalt Monolith's first ability by tapping it, adding {C}{C}{C}.\nResolve the Basalt Monolith ability from step 2, untapping it.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 55098,
+   "missing": [
+    "Rings of Brighthearth",
+    "Basalt Monolith"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1274-3693",
+   "cards": [
+    "Heliod, Sun-Crowned",
+    "Walking Ballista"
+   ],
+   "produces": [
+    "Infinite damage",
+    "Infinite lifegain",
+    "Infinite lifegain triggers"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 54346,
+   "steps": "Activate Heliod by paying {1}{W}, giving Walking Ballista lifelink until end of turn.\nActivate Walking Ballista's second ability by removing a +1/+1 counter, dealing 1 damage to any target.\nWalking Ballista's lifelink triggers, causing you to gain 1 life.\nHeliod triggers, putting a +1/+1 counter on Walking Ballista.\nRepeat from step 2.",
+   "prereq": "Walking Ballista has at least two +1/+1 counters on it.",
+   "edhrec_decks": 54346,
+   "missing": [
+    "Heliod, Sun-Crowned",
+    "Walking Ballista"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2034-5003--73",
+   "cards": [
+    "Nim Deathmantle",
+    "Ashnod's Altar"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite creature sacrifice triggers",
+    "Infinite death triggers"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 31205,
+   "steps": "Activate Ashnod's Altar by sacrificing the persist or undying creature, adding {C}{C}.\nWhen the persist or undying creature dies, its persist or undying ability and Nim Deathmantle trigger.\nResolve the Nim Deathmantle trigger, choosing not to pay.\nResolve the creature's trigger, returning it from your graveyard to the battlefield with a +1/+1 or -1/-1 counter on it.\nActivate Ashnod's Altar by sacrificing the persist or undying creature, adding {C}{C}.\nWhen the persist or undying creature dies, Nim Deathmantle triggers, causing you to pay {4} to return the persist or undying creature from your ",
+   "prereq": "",
+   "edhrec_decks": 31205,
+   "missing": [
+    "Nim Deathmantle",
+    "Ashnod's Altar"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2850-4186",
+   "cards": [
+    "Scurry Oak",
+    "Ivy Lane Denizen"
+   ],
+   "produces": [
+    "Infinite +1/+1 counters on a creature",
+    "Infinite creature tokens",
+    "Infinite creature ETB"
+   ],
+   "identity": "G",
+   "bracket": "R",
+   "popularity": 29917,
+   "steps": "Cast Scurry Oak by paying {2}{G}.\nIvy Lane Denizen triggers, putting a +1/+1 counter on Scurry Oak.\nScurry Oak's last ability triggers, allowing you to create a 1/1 Squirrel token.\nRepeat from step 2.",
+   "prereq": "",
+   "edhrec_decks": 29917,
+   "missing": [
+    "Scurry Oak",
+    "Ivy Lane Denizen"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "527-2645",
+   "cards": [
+    "Staff of Domination",
+    "Selvala, Heart of the Wilds"
+   ],
+   "produces": [
+    "Tap all creatures opponents control",
+    "Infinite card draw",
+    "Infinite colored mana",
+    "Infinite draw triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite mana creatures you control can produce",
+    "Infinite untap of creatures you control"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 24801,
+   "steps": "Activate Selvala by paying {G} and tapping it, adding at least {5}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Selvala.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+   "prereq": "Selvala does not have summoning sickness. You control a creature with power 6 or greater.",
+   "edhrec_decks": 24801,
+   "missing": [
+    "Staff of Domination",
+    "Selvala, Heart of the Wilds"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2433-5641",
+   "cards": [
+    "Rosie Cotton of South Lane",
+    "Basking Broodscale"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite creature tokens",
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers",
+    "Infinite +1/+1 counters on a creature"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 24422,
+   "steps": "Cast Rosie Cotton by paying {2}{W}.\nWhen Rosie Cotton enters the battlefield, its first ability triggers, creating a Food token.\nRosie Cotton's second ability triggers, putting a +1/+1 counter on Basking Broodscale.\nBasking Broodscale triggers, creating a creature token.\nRepeat from step 3.",
+   "prereq": "",
+   "edhrec_decks": 24422,
+   "missing": [
+    "Rosie Cotton of South Lane",
+    "Basking Broodscale"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3263-5089",
+   "cards": [
+    "Karn, the Great Creator",
+    "Mycosynth Lattice"
+   ],
+   "produces": [
+    "Activated abilities of permanents your opponents control can't be activated",
+    "Activated abilities can't be activated",
+    "Lock",
+    "Mass Land Denial"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 23170,
+   "steps": "Mycosynth Lattice turns all permanents into artifacts.\nActivated abilities of permanents your opponent control can not be activated due to Karn, the Great Creator.",
+   "prereq": "",
+   "edhrec_decks": 23170,
+   "missing": [
+    "Karn, the Great Creator",
+    "Mycosynth Lattice"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2433-4186",
+   "cards": [
+    "Rosie Cotton of South Lane",
+    "Scurry Oak"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite +1/+1 counters on a creature"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 19439,
+   "steps": "Cast Rosie Cotton by paying {2}{W}.\nWhen Rosie Cotton enters the battlefield, its first ability triggers, creating a Food token.\nRosie Cotton's second ability triggers, putting a +1/+1 counter on Scurry Oak.\nScurry Oak triggers, creating a creature token.\nRepeat from step 3.",
+   "prereq": "",
+   "edhrec_decks": 19439,
+   "missing": [
+    "Rosie Cotton of South Lane",
+    "Scurry Oak"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "181-1571",
+   "cards": [
+    "Cybermen Squadron",
+    "Blightsteel Colossus"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 19418,
+   "steps": "Declare Blightsteel Colossus as an attacker.\nBlightsteel Colossus' myriad ability triggers, creating a token copy of it attacking each other opponent.\nDeal combat damage using Blightsteel Colossus and the Blightsteel Colossus tokens.\nEach opponent loses the game as a state-based action due to having ten or more poison counters.",
+   "prereq": "Blightsteel Colossus does not have summoning sickness. Opponents are unable to block creatures you control.",
+   "edhrec_decks": 19418,
+   "missing": [
+    "Cybermen Squadron",
+    "Blightsteel Colossus"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3807-4762",
+   "cards": [
+    "Devoted Druid",
+    "Swift Reconfiguration"
+   ],
+   "produces": [
+    "Infinite green mana"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 19172,
+   "steps": "Activate Devoted Druid's first ability by tapping it, adding {G}.\nActivate Devoted Druid's second ability by putting a -1/-1 counter on it, untapping itself.\nRepeat.",
+   "prereq": "Swift Reconfiguration attached to Devoted Druid.",
+   "edhrec_decks": 19172,
+   "missing": [
+    "Devoted Druid",
+    "Swift Reconfiguration"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4499-6006--85--92",
+   "cards": [
+    "Emiel the Blessed",
+    "Enduring Vitality"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite colored mana",
+    "Infinite creature tokens with haste",
+    "Infinite blinking"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 19112,
+   "steps": "Activate Emiel by paying {3}, blinking the creature that creates creature tokens upon entering the battlefield.\nWhen the creature enters, it triggers, creating at least two creature tokens.\nActivate the creature and two tokens by tapping them, adding at least {3}.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 19112,
+   "missing": [
+    "Emiel the Blessed",
+    "Enduring Vitality"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2034-3139--5",
+   "cards": [
+    "Ashnod's Altar",
+    "The Great Henge"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite colorless mana",
+    "Infinite death triggers",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 17910,
+   "steps": "Activate Ashnod's Altar by sacrificing the persist creature, adding {C}{C}.\nThe sacrificed creature's persist ability triggers, returning it from your graveyard to the battlefield with a -1/-1 counter on it.\nThe Great Henge triggers, putting a +1/+1 counter on the persist creature and causing you to draw a card.\nThe -1/-1 and +1/+1 counters are removed as a state-based action.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 17910,
+   "missing": [
+    "Ashnod's Altar",
+    "The Great Henge"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "6843-6899",
+   "cards": [
+    "Anti-Venom, Horrifying Healer",
+    "With Great Power . . ."
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 17327,
+   "steps": "Whenever damage would be dealt to you, With Great Power... causes that damage to be redirected to Anti-Venom.\nAnti-Venom will then prevent the damage and put that many +1/+1 counters on it instead.",
+   "prereq": "",
+   "edhrec_decks": 17327,
+   "missing": [
+    "Anti-Venom, Horrifying Healer",
+    "With Great Power . . ."
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3430-4131",
+   "cards": [
+    "Basalt Monolith",
+    "Nyxbloom Ancient"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "G",
+   "bracket": "R",
+   "popularity": 15379,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {9}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 15379,
+   "missing": [
+    "Basalt Monolith",
+    "Nyxbloom Ancient"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1640-3799",
+   "cards": [
+    "Stuffy Doll",
+    "Pariah's Shield"
+   ],
+   "produces": [
+    "Draw the game"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 15155,
+   "steps": "Deal damage to Stuffy Doll, either using its ability or another method.\nStuffy Doll triggers, attempting to deal damage to you, but dealing damage to Stuffy Doll instead due to Pariah's Shield.\nRepeat step 2 in an infinite loop, causing the game to end in a draw.",
+   "prereq": "You have a way to deal damage to Stuffy Doll if it has summoning sickness.",
+   "edhrec_decks": 15155,
+   "missing": [
+    "Stuffy Doll",
+    "Pariah's Shield"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3799-6758",
+   "cards": [
+    "Dawnsire, Sunstar Dreadnought",
+    "Stuffy Doll"
+   ],
+   "produces": [
+    "Near-infinite damage to target player"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 14298,
+   "steps": "Declare any creature as an attacker. Dawnsire triggers, dealing 100 damage to  Stuffy Doll.\nStuffy Doll triggers, dealing 100 damage to the named player.",
+   "prereq": "You control a creature that can attack this turn.",
+   "edhrec_decks": 14298,
+   "missing": [
+    "Dawnsire, Sunstar Dreadnought",
+    "Stuffy Doll"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1640-6843",
+   "cards": [
+    "Anti-Venom, Horrifying Healer",
+    "Pariah's Shield"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 13853,
+   "steps": "Whenever damage would be dealt to you, Pariah's Shield causes that damage to be redirected to Anti-Venom.\nAnti-Venom will then prevent the damage and put that many +1/+1 counters on it instead.",
+   "prereq": "",
+   "edhrec_decks": 13853,
+   "missing": [
+    "Anti-Venom, Horrifying Healer",
+    "Pariah's Shield"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2919-3693",
+   "cards": [
+    "Archangel of Thune",
+    "Walking Ballista"
+   ],
+   "produces": [
+    "Infinite damage",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite +1/+1 counters on creatures you control"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 13314,
+   "steps": "Give Walking Ballista lifelink.\nActivate Walking Ballista's second ability by removing a +1/+1 counter from it, dealing 1 damage to any target and causing you to gain 1 life.\nArchangel of Thune triggers, putting a +1/+1 counter on each creature you control.\nRepeat from step 2.",
+   "prereq": "Walking Ballista has at least two +1/+1 counters on it.\nYou have a way to give Walking Ballista lifelink.",
+   "edhrec_decks": 13314,
+   "missing": [
+    "Archangel of Thune",
+    "Walking Ballista"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3779-6323",
+   "cards": [
+    "Swords to Plowshares",
+    "Jumbo Cactuar"
+   ],
+   "produces": [
+    "Near-infinite lifegain"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 12700,
+   "steps": "Declare Jumbo Cactuar as an attacker, triggering its ability, giving it +9999/+0 until end of turn.\nCast Swords to Plowshares by paying {W}, exiling Jumbo Cactuar and causing you to gain 10,000 life.",
+   "prereq": "Jumbo Cactuar does not have summoning sickness.",
+   "edhrec_decks": 12700,
+   "missing": [
+    "Swords to Plowshares",
+    "Jumbo Cactuar"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "578-2645",
+   "cards": [
+    "Staff of Domination",
+    "Metalworker"
+   ],
+   "produces": [
+    "Tap all creatures opponents control",
+    "Infinite card draw",
+    "Infinite colorless mana",
+    "Infinite draw triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 12334,
+   "steps": "Activate Metalworker by tapping it, adding at least six {C}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Metalworker.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+   "prereq": "Metalworker does not have summoning sickness. You have at least three artifact cards in hand.",
+   "edhrec_decks": 12334,
+   "missing": [
+    "Staff of Domination",
+    "Metalworker"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2744-5641",
+   "cards": [
+    "Basking Broodscale",
+    "Cathars' Crusade"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite creature tokens",
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers",
+    "Infinite +1/+1 counters on creatures you control"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 12098,
+   "steps": "Activate Basking Broodscale's adapt ability by paying {1}{G}, putting a +1/+1 counter on it.\nBasking Broodscale triggers, creating a 0/1 Eldrazi Spawn creature token.\nWhen the Eldrazi Spawn enters the battlefield, Cathars' Crusade triggers, putting a +1/+1 counter on each creature you control.\nRepeat from step 2.",
+   "prereq": "Basking Broodscale does not have a +1/+1 counter on it.",
+   "edhrec_decks": 12098,
+   "missing": [
+    "Basking Broodscale",
+    "Cathars' Crusade"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "5158-5612",
+   "cards": [
+    "Kudo, King Among Bears",
+    "Elesh Norn, Grand Cenobite"
+   ],
+   "produces": [
+    "Destroy all creatures opponents control",
+    "Destroy each creature that enters the battlefield under an opponent's control",
+    "Lock"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 10783,
+   "steps": "Kudo causes all creatures to have base power and toughness 2/2.\nBecause Elesh Norn gives creatures your opponents control -2/-2, they will be 0/0 creatures and die as a state-based action due to having zero toughness.\nThis is also true for any creature that enters the battlefield under an opponent's control.",
+   "prereq": "",
+   "edhrec_decks": 10783,
+   "missing": [
+    "Kudo, King Among Bears",
+    "Elesh Norn, Grand Cenobite"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4740-5089",
+   "cards": [
+    "Karn, the Great Creator",
+    "Aetherflux Reservoir"
+   ],
+   "produces": [
+    "Infinite damage",
+    "Infinite lifegain triggers"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 10116,
+   "steps": "Activate Karn's first loyalty ability by putting a loyalty counter on it, causing Aetherflux Reservoir to become an artifact creature until end of turn.\nGive Aetherflux Reservoir lifelink.\nActivate Aetherflux Reservoir by paying 50 life, dealing 50 damage to any target and causing you to gain 50 life.\nRepeat step 3.",
+   "prereq": "You have a way to give Aetherflux Reservoir lifelink.\nYour life total is at least 51.",
+   "edhrec_decks": 10116,
+   "missing": [
+    "Karn, the Great Creator",
+    "Aetherflux Reservoir"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2744-4186",
+   "cards": [
+    "Scurry Oak",
+    "Cathars' Crusade"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite +1/+1 counters on creatures you control"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 9795,
+   "steps": "Cast Scurry Oak by paying {2}{G}.\nWhen Scurry Oak enters the battlefield, Cathars' Crusade triggers, putting a +1/+1 counter on each creature you control.\nScurry Oak's last ability triggers, allowing you to create a 1/1/ Squirrel token.\nWhen the Squirrel token enters the battlefield, Cathars' Crusade triggers, putting a +1/+1 counter on each creature you control.\nRepeat from step 3 until you end the loop by declining to create a Squirrel token.",
+   "prereq": "",
+   "edhrec_decks": 9795,
+   "missing": [
+    "Scurry Oak",
+    "Cathars' Crusade"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "876-7070--141",
+   "cards": [
+    "Monk Gyatso",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite storm count"
+   ],
+   "identity": "W",
+   "bracket": "E",
+   "popularity": 9461,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting the affinity creature.\nMonk Gyatso triggers, airbending the targeted creature.\nThe Lightning Greaves ability fizzles due to no longer having a legal target.\nCast the creature from exile by paying {0} due to its affinity ability.\nRepeat.",
+   "prereq": "You are able to reduce the affinity creature's cost by {2} or more.",
+   "edhrec_decks": 9461,
+   "missing": [
+    "Monk Gyatso"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2433-3197",
+   "cards": [
+    "Rosie Cotton of South Lane",
+    "Herd Baloth"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite +1/+1 counters on a creature"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 8988,
+   "steps": "Cast Rosie Cotton by paying {2}{W}.\nWhen Rosie Cotton enters the battlefield, its first ability triggers, creating a Food token.\nRosie Cotton's second ability triggers, putting a +1/+1 counter on Herd Baloth.\nHerd Baloth triggers, creating a 4/4 Beast creature token.\nRepeat from step 3.",
+   "prereq": "",
+   "edhrec_decks": 8988,
+   "missing": [
+    "Rosie Cotton of South Lane",
+    "Herd Baloth"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2585-3430",
+   "cards": [
+    "Grim Monolith",
+    "Nyxbloom Ancient"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "G",
+   "bracket": "R",
+   "popularity": 8762,
+   "steps": "Activate Grim Monolith's first ability by tapping it, adding {9}.\nActivate Grim Monolith's last ability by paying {4}, untapping it.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 8762,
+   "missing": [
+    "Grim Monolith",
+    "Nyxbloom Ancient"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1478-3293",
+   "cards": [
+    "Emeria Shepherd",
+    "Sakura-Tribe Elder"
+   ],
+   "produces": [
+    "Put all basic Plains from your library onto the battlefield"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 7565,
+   "steps": "Activate Sakura-Tribe Elder by sacrificing it, searching your library for a basic Plains and put it onto the battlefield tapped.\nThe Plains enters the battlefield, triggering Emeria Shepherd, returning Sakura-Tribe Elder from your graveyard to the battlefield.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 7565,
+   "missing": [
+    "Emeria Shepherd",
+    "Sakura-Tribe Elder"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1996-4013",
+   "cards": [
+    "Eldrazi Displacer",
+    "Brood Monitor"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 6864,
+   "steps": "Activate Eldrazi Displacer's ability by paying {2}{C}, blinking Brood Monitor.\nBrood Monitor enters the battlefield tapped, triggering itself, creating three 1/1 Eldrazi Scion tokens.\nActivate three Eldrazi Scions by sacrificing them, adding {C}{C}{C}.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 6864,
+   "missing": [
+    "Eldrazi Displacer",
+    "Brood Monitor"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1274-1495",
+   "cards": [
+    "Heliod, Sun-Crowned",
+    "Triskelion"
+   ],
+   "produces": [
+    "Infinite damage",
+    "Infinite lifegain",
+    "Infinite lifegain triggers"
+   ],
+   "identity": "W",
+   "bracket": "R",
+   "popularity": 6399,
+   "steps": "Activate Heliod targeting Triskelion, giving it lifelink until end of turn.\nActivate Triskelion by removing a +1/+1 counter from it to deal 1 damage to any target, gaining you 1 life.\nHeliod triggers, putting a +1/+1 counter on Triskelion.\nRepeat from step 2 for infinite damage and lifegain.",
+   "prereq": "",
+   "edhrec_decks": 6399,
+   "missing": [
+    "Heliod, Sun-Crowned",
+    "Triskelion"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4365-5702--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Mondrak, Glory Dominus"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 6300,
+   "steps": "Earthbend a land that can tap to produce at least {G}, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko triggers, causing you to pay {1}{G} to create two token copies of the land it is attached to due to Mondrak.\nWhen the land tokens enter the battlefield, Springheart Nantuko triggers twice.\nHolding priority, activate the two land tokens by tapping them, adding at least {G}{G}.\nResolve the first Springheart Nantuko trigger, choosing not to pay and create ",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.\nYou control a land that doesn't have summoning sickness and that can tap to produce at least {G}.",
+   "edhrec_decks": 6300,
+   "missing": [
+    "Springheart Nantuko",
+    "Mondrak, Glory Dominus"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4289-4499--85--92",
+   "cards": [
+    "Emiel the Blessed",
+    "Cryptolith Rite"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite colored mana",
+    "Infinite creature tokens with haste",
+    "Infinite blinking"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 6184,
+   "steps": "Activate Emiel by paying {3}, blinking the creature that creates creature tokens upon entering the battlefield.\nWhen the creature enters, it triggers, creating at least two creature tokens.\nActivate the creature and two tokens by tapping them, adding at least {3}.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 6184,
+   "missing": [
+    "Emiel the Blessed",
+    "Cryptolith Rite"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1651-3609",
+   "cards": [
+    "Magistrate's Scepter",
+    "Clock of Omens"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "C",
+   "bracket": "R",
+   "popularity": 6089,
+   "steps": "Activate Magistrate's Scepter's first ability by paying {4} and tapping it, putting a charge counter on Magistrate's Scepter.\nActivate Clock of Omens by tapping two artifacts you control, untapping Magistrate's Scepter.\nRepeat two additional times.\nActivate Magistrate's Scepter's second ability by tapping it and removing three charge counters from it, causing you to take an extra turn after this one.\nRepeat.",
+   "prereq": "You control at least five additional artifacts.",
+   "edhrec_decks": 6089,
+   "missing": [
+    "Magistrate's Scepter",
+    "Clock of Omens"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1308-5702--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Anointed Procession"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 6074,
+   "steps": "Earthbend a land that can tap to produce at least {G}, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko triggers, causing you to pay {1}{G} to create two token copies of the land it is attached to due to Anointed Procession.\nWhen the land tokens enter the battlefield, Springheart Nantuko triggers twice.\nHolding priority, activate the two land tokens by tapping them, adding at least {G}{G}.\nResolve the first Springheart Nantuko trigger, choosing not to pay",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.\nYou control a land that doesn't have summoning sickness and that can tap to produce at least {G}.",
+   "edhrec_decks": 6074,
+   "missing": [
+    "Springheart Nantuko",
+    "Anointed Procession"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2744-3197",
+   "cards": [
+    "Herd Baloth",
+    "Cathars' Crusade"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite +1/+1 counters on creatures you control"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 5987,
+   "steps": "Cast Herd Baloth by paying {3}{G}{G}.\nCathars' Crusade triggers, putting a +1/+1 counter each creature you control.\nHerd Baloth triggers, putting a green Beast token onto the battlefield.\nRepeat from step 2.",
+   "prereq": "",
+   "edhrec_decks": 5987,
+   "missing": [
+    "Herd Baloth",
+    "Cathars' Crusade"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1274-2290",
+   "cards": [
+    "Spike Feeder",
+    "Heliod, Sun-Crowned"
+   ],
+   "produces": [
+    "Infinite lifegain",
+    "Infinite lifegain triggers"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 5970,
+   "steps": "Activate Spike Feeder's second ability, removing a +1/+1 counter from Spike Feeder and gaining 2 life.\nTarget Spike Feeder with Heliod, Sun-Crown's ability, putting a +1/+1 counter on it.\nRepeat for infinite lifegain.",
+   "prereq": "Spike feeder has at least two +1/+1 counters on it.",
+   "edhrec_decks": 5970,
+   "missing": [
+    "Spike Feeder",
+    "Heliod, Sun-Crowned"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2034-4535--5",
+   "cards": [
+    "Ashnod's Altar",
+    "Good-Fortune Unicorn"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite colorless mana",
+    "Infinite death triggers",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 5622,
+   "steps": "Activate Ashnod's Altar by sacrificing the persist creature.\nWhen the persist creature dies, its persist ability triggers, returning it from your graveyard to the battlefield with a -1/-1 counter on it.\nWhen the persist creature enters, Good-Fortune Unicorn triggers, putting a +1/+1 counter on the persist creature.\nRepeat",
+   "prereq": "",
+   "edhrec_decks": 5622,
+   "missing": [
+    "Ashnod's Altar",
+    "Good-Fortune Unicorn"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2290-2919",
+   "cards": [
+    "Spike Feeder",
+    "Archangel of Thune"
+   ],
+   "produces": [
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite +1/+1 counters on creatures you control"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 5414,
+   "steps": "Remove a +1/+1 counter from Spike Feeder to gain 1 life.\nArchangel of Thune triggers, putting a +1/+1 counter on each creature you control, including Spike Feeder.\nRepeat for infinite life and infinite +1/+1 counters on all creatures you control, other than Spike Feeder.",
+   "prereq": "Spike Feeder has at least two +1/+1 counters on it.",
+   "edhrec_decks": 5414,
+   "missing": [
+    "Spike Feeder",
+    "Archangel of Thune"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "978-4762",
+   "cards": [
+    "Devoted Druid",
+    "Vizier of Remedies"
+   ],
+   "produces": [
+    "Infinite green mana"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 5195,
+   "steps": "Activate Devoted Druid by tapping it, adding {G}.\nActivate Devoted Druid by putting a zero -1/-1 counter on it due to Vizier of Remedies, untapping it.\nRepeat.",
+   "prereq": "Devoted Druid does not have summoning sickness.",
+   "edhrec_decks": 5195,
+   "missing": [
+    "Devoted Druid",
+    "Vizier of Remedies"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2059-4499",
+   "cards": [
+    "Village Bell-Ringer",
+    "Emiel the Blessed"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite mana creatures you control can produce",
+    "Infinite untap of creatures you control"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 5155,
+   "steps": "Activate all mana-producing creatures you control by tapping them, adding at least {4}.\nActivate Emiel by paying {3}, blinking Village Bell-Ringer.\nVillage Bell-Ringer enters the battlefield, untapping all creatures you control.\nRepeat.",
+   "prereq": "Creatures you control can tap to produce at least {4}.",
+   "edhrec_decks": 5155,
+   "missing": [
+    "Village Bell-Ringer",
+    "Emiel the Blessed"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "432-1687",
+   "cards": [
+    "Siona, Captain of the Pyleas",
+    "Shielded by Faith"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 4927,
+   "steps": "Cast Shielded by faith by paying {1}{W}{W}, targeting Siona.\nSiona triggers, creating a 1/1 Human Soldier token.\nShielded by Faith triggers, causing you to attach it to the new token.\nRepeat from step 2.",
+   "prereq": "",
+   "edhrec_decks": 4927,
+   "missing": [
+    "Siona, Captain of the Pyleas",
+    "Shielded by Faith"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1571-3851",
+   "cards": [
+    "Blightsteel Colossus",
+    "Blade of Selves"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 4780,
+   "steps": "Declare Blightsteel Colossus as an attacker.\nBlightsteel Colossus' myriad ability triggers, creating a token copy of itself attacking each other opponent.\nDeal combat damage with each Blightsteel Colossus, giving each opponent eleven poison counters.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Blade of Selves attached to Blightsteel Colossus.\nBlightsteel Colossus does not have summoning sickness.\nOpponents are unable to block and kill your creatures.",
+   "edhrec_decks": 4780,
+   "missing": [
+    "Blightsteel Colossus",
+    "Blade of Selves"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "5702-6441--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Elspeth, Storm Slayer"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 4743,
+   "steps": "Earthbend a land that can tap to produce at least {G}, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko triggers, causing you to pay {1}{G} to create two token copies of the land it is attached to due to Elspeth, Storm Slayer.\nWhen the land tokens enter the battlefield, Springheart Nantuko triggers twice.\nHolding priority, activate the two land tokens by tapping them, adding at least {G}{G}.\nResolve the first Springheart Nantuko trigger, choosing not to p",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.\nYou control a land that doesn't have summoning sickness and that can tap to produce at least {G}.",
+   "edhrec_decks": 4743,
+   "missing": [
+    "Springheart Nantuko",
+    "Elspeth, Storm Slayer"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "104-2290",
+   "cards": [
+    "Spike Feeder",
+    "Cleric Class"
+   ],
+   "produces": [
+    "Infinite lifegain",
+    "Infinite lifegain triggers"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 4503,
+   "steps": "Activate Spike Feeder by removing a +1/+1 counter from it to gain two life.\nCleric Class triggers, putting a +1/+1 counter on Spike Feeder.\nRepeat.",
+   "prereq": "Spike Feeder has at least two +1/+1 counters on it.\nCleric Class is at least level two.",
+   "edhrec_decks": 4503,
+   "missing": [
+    "Spike Feeder",
+    "Cleric Class"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "570-2645",
+   "cards": [
+    "Staff of Domination",
+    "Faeburrow Elder"
+   ],
+   "produces": [
+    "Tap all creatures opponents control",
+    "Infinite lifegain triggers",
+    "Infinite lifegain",
+    "Infinite card draw",
+    "Infinite untap of creatures you control",
+    "Infinite draw triggers",
+    "Infinite mana creatures you control can produce",
+    "Infinite colored mana"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 4137,
+   "steps": "Activate Faeburrow Elder by tapping it, adding {W}{U}{B}{R}{G}.\nActivate Staff of Domination's third ability by paying {3} and tapping it, untapping Faeburrow Elder.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+   "prereq": "Faeburrow Elder does not have summoning sickness. You control a permanent of each color.",
+   "edhrec_decks": 4137,
+   "missing": [
+    "Staff of Domination",
+    "Faeburrow Elder"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "876-4944",
+   "cards": [
+    "Crackdown Construct",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinitely large creature until end of turn"
+   ],
+   "identity": "C",
+   "bracket": "O",
+   "popularity": 4087,
+   "steps": "Activate Lightning Greaves's equip ability by paying {0}, targeting any creature you control except the creature that has Lightning Greaves attached.\nCrackdown Construct triggers, giving it +1/+1 until end of turn.\nResolve Lightning Greaves's equip ability.\nRepeat.",
+   "prereq": "You control another creature.",
+   "edhrec_decks": 4087,
+   "missing": [
+    "Crackdown Construct"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4191-4770",
+   "cards": [
+    "Aluren",
+    "Whitemane Lion"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 3581,
+   "steps": "Cast Whitemane Lion without paying its mana cost due to Aluren.\nWhen Whitemane Lion enters, it triggers, returning itself from the battlefield to your hand.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 3581,
+   "missing": [
+    "Aluren",
+    "Whitemane Lion"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "579-4131",
+   "cards": [
+    "Basalt Monolith",
+    "Mana Reflection"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "G",
+   "bracket": "R",
+   "popularity": 3559,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {6}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 3559,
+   "missing": [
+    "Basalt Monolith",
+    "Mana Reflection"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1640-5739",
+   "cards": [
+    "Caduceus, Staff of Hermes",
+    "Pariah's Shield"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 3390,
+   "steps": "Whenever damage would be dealt to you, Pariah's Shield causes that damage to be redirected to the creature it is attached to.\nSince Caduceus grants an ability to the creature preventing damage being dealt to it, no damage is dealt to you or to that creature.",
+   "prereq": "Caduceus and Pariah's Shield are attached to the same creature.",
+   "edhrec_decks": 3390,
+   "missing": [
+    "Caduceus, Staff of Hermes",
+    "Pariah's Shield"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1424-2617",
+   "cards": [
+    "Midnight Guard",
+    "Presence of Gond"
+   ],
+   "produces": [
+    "Infinite creature tokens"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 3236,
+   "steps": "Tap Midnight Guard to create a 1/1 elf.\nMidnight Guard triggers, untapping itself because due to the creature ETB trigger.\nRepeat to make infinite elves.",
+   "prereq": "Presence of Gond attached to Midnight Guard.\nMidnight Guard does not have summoning sickness.",
+   "edhrec_decks": 3236,
+   "missing": [
+    "Midnight Guard",
+    "Presence of Gond"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "5702-6753--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Exalted Sunborn"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 3236,
+   "steps": "Earthbend a land that can tap to produce at least {G}, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko triggers, causing you to pay {1}{G} to create two token copies of the land it is attached to due to Exalted Sunborn.\nWhen the land tokens enter the battlefield, Springheart Nantuko triggers twice.\nHolding priority, activate the two land tokens by tapping them, adding at least {G}{G}.\nResolve the first Springheart Nantuko trigger, choosing not to pay and",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.\nYou control a land that doesn't have summoning sickness and that can tap to produce at least {G}.",
+   "edhrec_decks": 3236,
+   "missing": [
+    "Springheart Nantuko",
+    "Exalted Sunborn"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1355-1995",
+   "cards": [
+    "Sanctum Weaver",
+    "Gauntlets of Light"
+   ],
+   "produces": [
+    "Infinite colored mana"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 2918,
+   "steps": "Activate Sanctum Weaver by tapping it, adding at least {W}{W}{W}{W}.\nActivate Sanctum Weaver by paying {2}{W}, untapping it.\nRepeat.",
+   "prereq": "Gauntlets of Light attached to Sanctum Weaver.\nYou control at least two other enchantments.\nSanctum Weaver does not have summoning sickness.",
+   "edhrec_decks": 2918,
+   "missing": [
+    "Sanctum Weaver",
+    "Gauntlets of Light"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2645-7203",
+   "cards": [
+    "Staff of Domination",
+    "Brigid, Clachan's Heart // Brigid, Doun's Mind"
+   ],
+   "produces": [
+    "Tap all creatures opponents control",
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Infinite green mana",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite mana creatures you control can produce",
+    "Infinite untap of creatures you control",
+    "Infinite white mana"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 2581,
+   "steps": "Activate Brigid by tapping it, adding at least {G}{G}{G}{G}{G} or {W}{W}{W}{W}{W}\nActivate Staff of Domination's third ability by paying {3}, untapping Brigid.\nActivate Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+   "prereq": "You control at least five other creatures",
+   "edhrec_decks": 2581,
+   "missing": [
+    "Staff of Domination",
+    "Brigid, Clachan's Heart"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1027-2808",
+   "cards": [
+    "Wildwood Scourge",
+    "Enduring Scalelord"
+   ],
+   "produces": [
+    "Infinite +1/+1 counters on certain creatures"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 2578,
+   "steps": "Cast Wildwood Scourge by paying {1}{G}, causing it to enter with a +1/+1 counter on it.\nEnduring Scalelord triggers, putting a +1/+1 counter on itself.\nWildwood Scourge triggers, putting a +1/+1 counter on itself.\nRepeat from step 2.",
+   "prereq": "",
+   "edhrec_decks": 2578,
+   "missing": [
+    "Wildwood Scourge",
+    "Enduring Scalelord"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "570-876-4499",
+   "cards": [
+    "Emiel the Blessed",
+    "Faeburrow Elder",
+    "Lightning Greaves"
+   ],
+   "produces": [
+    "Infinite blinking",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite mana of colors among permanents you control"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 2380,
+   "steps": "Activate Lightning Greaves' equip ability by paying {0}, attaching it to Faeburrow Elder.\nActivate Faeburrow Elder by tapping it, adding at least {3}.\nActivate Lightning Greaves' equip ability by paying {0}, attaching it to Emiel.\nActivate Emiel by paying {3}, blinking Faeburrow Elder.\nRepeat.",
+   "prereq": "There are at least four colors among permanents you control.",
+   "edhrec_decks": 2380,
+   "missing": [
+    "Emiel the Blessed",
+    "Faeburrow Elder"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "4050-4535--5",
+   "cards": [
+    "Phyrexian Altar",
+    "Good-Fortune Unicorn"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite colored mana",
+    "Infinite death triggers",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 2242,
+   "steps": "Activate Phyrexian Altar by sacrificing the persist creature.\nWhen the persist creature dies, its persist ability triggers, returning it from your graveyard to the battlefield with a -1/-1 counter on it.\nWhen the persist creature enters, Good-Fortune Unicorn triggers, putting a +1/+1 counter on the persist creature.\nRepeat",
+   "prereq": "",
+   "edhrec_decks": 2242,
+   "missing": [
+    "Phyrexian Altar",
+    "Good-Fortune Unicorn"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "215-2059",
+   "cards": [
+    "Village Bell-Ringer",
+    "Temur Sabertooth"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite mana creatures you control can produce",
+    "Infinite storm count",
+    "Infinite untap of creatures you control"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 2182,
+   "steps": "Activate all mana-producing creatures you control by tapping them, adding at least {3}{G}{W}.\nCast Village Bell-Ringer by paying {2}{W}.\nWhen Village Bell-Ringer enters the battlefield, it triggers, untapping all creatures you control.\nActivate Temur Sabertooth by paying {1}{G}, returning Village Bell-Ringer to your hand from the battlefield.\nRepeat.\nIf creatures you control can tap to produce at least {4}{G}{W}, this combo nets infinite mana.",
+   "prereq": "Creatures you control can tap to produce at least {3}{G}{W}.",
+   "edhrec_decks": 2182,
+   "missing": [
+    "Village Bell-Ringer",
+    "Temur Sabertooth"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2348-5158",
+   "cards": [
+    "Elesh Norn, Grand Cenobite",
+    "Nature's Revolt"
+   ],
+   "produces": [
+    "Opponents can't have lands on the battlefield",
+    "Lock",
+    "Mass Land Denial"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 1978,
+   "steps": "Nature's Revolt turns all lands into creatures.\nElesh Norn causes opponent' creatures to get -2/-2, killing all opponent' lands.\n",
+   "prereq": "",
+   "edhrec_decks": 1978,
+   "missing": [
+    "Elesh Norn, Grand Cenobite",
+    "Nature's Revolt"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "372-4499",
+   "cards": [
+    "Abdel Adrian, Gorion's Ward",
+    "Emiel the Blessed"
+   ],
+   "produces": [
+    "Infinite blinking",
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite mana nonland permanents you control can produce",
+    "Infinite blinking of nonland permanents"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 1939,
+   "steps": "Activate Emiel by paying {3}, blinking Abdel Adrian.\nAbdel Adrian leaves and enters the battlefield, causing all cards exiled with it to return to the battlefield from exile, and triggering Abdel Adrian's enters-the-battlefield ability.\nHolding priority, activate the nonland mana-producing permanent(s) by tapping them, adding at least {4}.\nResolve the Abdel Adrian trigger, exiling the nonland mana-producing permanent(s) and creating that many 1/1 Soldier creature tokens.\nRepeat.",
+   "prereq": "Nonland permanent card(s) you own that can produce at least {4} exiled by Abdel Adrian.",
+   "edhrec_decks": 1939,
+   "missing": [
+    "Abdel Adrian, Gorion's Ward",
+    "Emiel the Blessed"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1350-1355--85",
+   "cards": [
+    "Meticulous Excavation",
+    "Sanctum Weaver"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite colored mana",
+    "Infinite storm count"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 1838,
+   "steps": "Activate Sanctum Weaver by tapping it, adding at least {G}{G}{G}{G}{G} or {W}{W}{W}{W}{W}.\nActivate Meticulous Excavation by paying {2}{W}, returning Sanctum Weaver from the battlefield to your hand.\nCast Sanctum Weaver by paying its mana cost.\nRepeat.",
+   "prereq": "You control at least five enchantments.",
+   "edhrec_decks": 1838,
+   "missing": [
+    "Meticulous Excavation",
+    "Sanctum Weaver"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1355-2024",
+   "cards": [
+    "Sanctum Weaver",
+    "Seedcradle Witch"
+   ],
+   "produces": [
+    "Infinitely large creatures you control until end of turn",
+    "Infinite colored mana",
+    "Infinitely large creature until end of turn",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "GW",
+   "bracket": "S",
+   "popularity": 1791,
+   "steps": "Activate Sanctum Weaver by tapping it, adding at least {G}{G}{G}{G}{G} or {W}{W}{W}{W}{W}.\nActivate Seedcradle Witch by paying {2}{W}{G}, untapping Sanctum Weaver and giving it +3/+3 until end of turn.\nRepeat.",
+   "prereq": "Sanctum Weaver does not have summoning sickness.\nYou control at least five enchantments.",
+   "edhrec_decks": 1791,
+   "missing": [
+    "Sanctum Weaver",
+    "Seedcradle Witch"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "338-2290",
+   "cards": [
+    "Spike Feeder",
+    "Light of Promise"
+   ],
+   "produces": [
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite +1/+1 counters on creatures you control"
+   ],
+   "identity": "GW",
+   "bracket": "R",
+   "popularity": 1715,
+   "steps": "Activate Spike Feeder's last ability by removing a +1/+1 counter from it, gaining 2 life.\nLight of Promise triggers, putting two +1/+1 counters on Spike Feeder.\nRepeat.",
+   "prereq": "Spike Feeder has at least two +1/+1 counters on it.",
+   "edhrec_decks": 1715,
+   "missing": [
+    "Spike Feeder",
+    "Light of Promise"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "7282-7826",
+   "cards": [
+    "Chrome Dome",
+    "Bag End Banquet"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite Food tokens",
+    "Infinite creature LTB",
+    "Infinite colorless mana",
+    "Infinite copies of artifacts you control with haste",
+    "Infinite creature tokens with haste",
+    "Infinite death triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite creature sacrifice triggers",
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens"
+   ],
+   "identity": "C",
+   "bracket": "P",
+   "popularity": 1679,
+   "steps": "Activate Chrome Dome by paying {5}, creating a token copy of Bag End Banquet.\nWhen the Bag End Banquet token enters, it triggers, creating three Food tokens.\nActivate the Bag End Banquet token by tapping it, adding {C} for each Food you control.\nRepeat",
+   "prereq": "",
+   "edhrec_decks": 1679,
+   "missing": [
+    "Chrome Dome",
+    "Bag End Banquet"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2781-4605-7261",
+   "cards": [
+    "Preston, the Vanisher",
+    "Felidar Guardian",
+    "Chord of Calling"
+   ],
+   "produces": [
+    "Exile all nonland permanents opponents control",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite blinking of permanents",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite mana lands you control can produce",
+    "Infinite mana lands you control that enter the battlefield untapped can produce"
+   ],
+   "identity": "GW",
+   "bracket": "P",
+   "popularity": 1672,
+   "steps": "Cast Chord of Calling by paying at most {4}{G}{G}{G}, searching your library for Felidar Guardian and putting it onto the battlefield.\nWhen Felidar Guardian enters, Felidar Guardian and Preston trigger.\nResolve the Felidar Guardian trigger, blinking another permanent you control.\nResolve the Preston trigger, creating a token copy of Felidar Guardian that is a 0/1 Illusion.\nWhen the Felidar Guardian token enters the battlefield, it triggers, blinking the nontoken Felidar Guardian.\nRepeat from step 2.",
+   "prereq": "",
+   "edhrec_decks": 1672,
+   "missing": [
+    "Preston, the Vanisher",
+    "Felidar Guardian"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2281-2533",
+   "cards": [
+    "Loyal Retainers",
+    "Saffi Eriksdotter"
+   ],
+   "produces": [
+    "Infinite death triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 1629,
+   "steps": "Sacrifice Saffi Eriksdotter targeting Loyal Retainers.\nSacrifice Loyal Retainers to return Saffi to the battlefield.\nReturn Loyal Retainers to the battlefield.\nRepeat.",
+   "prereq": "It is your precombat main phase.",
+   "edhrec_decks": 1629,
+   "missing": [
+    "Loyal Retainers",
+    "Saffi Eriksdotter"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3755-4499--85--92",
+   "cards": [
+    "Emiel the Blessed",
+    "Elven Chorus"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite colored mana",
+    "Infinite creature tokens with haste",
+    "Infinite blinking"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 1577,
+   "steps": "Activate Emiel by paying {3}, blinking the creature that creates creature tokens upon entering the battlefield.\nWhen the creature enters, it triggers, creating at least two creature tokens.\nActivate the creature and two tokens by tapping them, adding at least {3}.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 1577,
+   "missing": [
+    "Emiel the Blessed",
+    "Elven Chorus"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1640-4120",
+   "cards": [
+    "Vigor",
+    "Pariah's Shield"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 1477,
+   "steps": "Whenever damage would be dealt to you, Pariah's Shield causes that damage to be redirected to the creature it's attached to.\nVigor will then prevent the damage and put that many +1/+1 counters on that creature instead.",
+   "prereq": "",
+   "edhrec_decks": 1477,
+   "missing": [
+    "Vigor",
+    "Pariah's Shield"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1069-4944",
+   "cards": [
+    "Crackdown Construct",
+    "Puresteel Paladin"
+   ],
+   "produces": [
+    "Infinitely large creature until end of turn"
+   ],
+   "identity": "W",
+   "bracket": "O",
+   "popularity": 1386,
+   "steps": "Activate the Equipment by paying {0}, targeting Crackdown Construct.\nCrackdown Construct triggers, giving itself +1/+1 until end of turn.\nResolve the equip ability, attaching the Equipment to Crackdown Construct.\nRepeat.",
+   "prereq": "You control an Equipment.\nYou control at least three artifacts.",
+   "edhrec_decks": 1386,
+   "missing": [
+    "Crackdown Construct"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "6758-7872",
+   "cards": [
+    "Dawnsire, Sunstar Dreadnought",
+    "Black Panther, Most Dangerous"
+   ],
+   "produces": [
+    "Near-infinite damage to target player"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 1073,
+   "steps": "Declare any creature as an attacker. Dawnsire triggers, dealing 100 damage to  Black Panther.\nBlack Panther triggers, dealing 100 damage to target opponent.",
+   "prereq": "You control a creature that can attack this turn.",
+   "edhrec_decks": 1073,
+   "missing": [
+    "Dawnsire, Sunstar Dreadnought",
+    "Black Panther, Most Dangerous"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2488-4546",
+   "cards": [
+    "Apex Altisaur",
+    "Hammer of Nazahn"
+   ],
+   "produces": [
+    "Infinite damage to most creatures"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 825,
+   "steps": "Deal damage to Apex Altisaur, triggering its enrage ability, causing it to fight an opponent's creature with power one or greater.\nApex Altisaur is dealt damage by the creature, triggering its enrage ability, causing it to fight an opponent's creature with power one or greater.\nRepeat step 2.",
+   "prereq": "Hammer of Nazahn attached to Apex Altisaur.\nYou have a way to deal damage to Apex Altisaur.",
+   "edhrec_decks": 825,
+   "missing": [
+    "Apex Altisaur"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1766-1978-7714",
+   "cards": [
+    "Ultron, Artificial Malevolence",
+    "Voltaic Construct",
+    "Thran Dynamo"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "C",
+   "bracket": "S",
+   "popularity": 754,
+   "steps": "Cast Thran Dynamo by paying its mana cost.\nWhen Thran Dynamo enters, Ultron triggers.\nHolding priority, activate Thran Dynamo by tapping it, adding {C}{C}{C}\nResolve the Ultron trigger, causing you to pay {2} to create a copy of Thran Dynamo that is a 2/2 Robot Villain creature.\nDuring your next turn, activate the Thran Dynamo token by tapping it, adding {C}{C}{C}\nActivate Voltaic Construct by paying {2}, untapping the Thran Dynamo token.\nRepeat from step 5.",
+   "prereq": "",
+   "edhrec_decks": 754,
+   "missing": [
+    "Ultron, Artificial Malevolence",
+    "Voltaic Construct"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2-3003",
+   "cards": [
+    "Mycosynth Golem",
+    "Ancestral Statue"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "C",
+   "bracket": "E",
+   "popularity": 709,
+   "steps": "Cast Ancestral Statue by paying {0}.\nAncestral Statue enters the battlefield, returning itself from the battlefield to your hand.\nRepeat.",
+   "prereq": "You control at least four artifacts.",
+   "edhrec_decks": 709,
+   "missing": [
+    "Mycosynth Golem",
+    "Ancestral Statue"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1571-4711",
+   "cards": [
+    "Blightsteel Colossus",
+    "Legion Loyalty"
+   ],
+   "produces": [
+    "Each opponent loses the game"
+   ],
+   "identity": "W",
+   "bracket": "S",
+   "popularity": 551,
+   "steps": "Declare Blightsteel Colossus as an attacker.\nBlightsteel Colossus' myriad ability triggers, creating a token copy of itself attacking each other opponent.\nDeal combat damage with each Blightsteel Colossus, giving each opponent eleven poison counters.\nEach opponent loses the game due to having ten or more poison counters.",
+   "prereq": "Blightsteel Colossus does not have summoning sickness.\nOpponents are unable to block and kill your creatures.",
+   "edhrec_decks": 551,
+   "missing": [
+    "Blightsteel Colossus",
+    "Legion Loyalty"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4295-7282",
+   "cards": [
+    "Chrome Dome",
+    "Powerstone Shard"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite colorless mana",
+    "Infinite copies of artifacts you control with haste",
+    "Infinite creature tokens with haste",
+    "Infinite death triggers",
+    "Infinite creature sacrifice triggers"
+   ],
+   "identity": "C",
+   "bracket": "P",
+   "popularity": 455,
+   "steps": "Activate Chrome Dome by paying {5}, creating a token copy of Powerstone Shard.\nActivate a Powerstone Shard by tapping it, adding {C} for each Powerstone Shard you control.\nActivate Chrome Dome by paying {5}, creating a token copy of Powerstone Shard.\nActivate two Powerstone Shards by tapping them, adding {C}{C} for each Powerstone Shard you control.\nRepeat steps 1 and 2 infinitely.",
+   "prereq": "",
+   "edhrec_decks": 455,
+   "missing": [
+    "Chrome Dome",
+    "Powerstone Shard"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1692-2808",
+   "cards": [
+    "Enduring Scalelord",
+    "Helm of the Host"
+   ],
+   "produces": [
+    "Infinite +1/+1 counters on a creature token with haste",
+    "Infinite +1/+1 counters on a creature"
+   ],
+   "identity": "GW",
+   "bracket": "O",
+   "popularity": 176,
+   "steps": "At the beginning of your combat phase, Helm of the Host triggers, creating a token copy of Enduring Scalelord with haste.\nPut a +1/+1 counter on either Enduring Scalelord.\nThe Enduring Scalelord who didn't have the counter put on it triggers, putting a +1/+1 counter on itself.\nRepeat step 3.",
+   "prereq": "You have a way to put a +1/+1 counter on Enduring Scalelord.\nHelm of the Host attached to Enduring Scalelord.",
+   "edhrec_decks": 176,
+   "missing": [
+    "Enduring Scalelord",
+    "Helm of the Host"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3363-4659-4935",
+   "cards": [
+    "The One Ring",
+    "Conduit of Worlds",
+    "Krark-Clan Ironworks"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "You can't cast spells",
+    "You have protection from everything",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 145,
+   "steps": "Activate Krark-Clan Ironworks by sacrificing The One Ring, adding {C}{C}.\nActivate Conduit of Worlds by tapping it, causing you to pay {4} to cast The One Ring from your graveyard.\nThe One Ring triggers, giving you protection from everything until your next turn.\nRepeat during each of your turns.",
+   "prereq": "You have not cast a spell this turn.",
+   "edhrec_decks": 145,
+   "missing": [
+    "Conduit of Worlds",
+    "Krark-Clan Ironworks"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2808-3094",
+   "cards": [
+    "Enduring Scalelord",
+    "Lithoform Engine"
+   ],
+   "produces": [
+    "Infinite +1/+1 counters on a creature",
+    "Infinite +1/+1 counters on a creature token"
+   ],
+   "identity": "GW",
+   "bracket": "E",
+   "popularity": 51,
+   "steps": "Cast Enduring Scalelord by paying {4}{G}{W}.\nHolding priority, activate Lithoform Engine's third ability by paying {4} and tapping it, copying the Enduring Scalelord spell.\nResolve both Enduring Scalelord spells.\nPut a +1/+1 counter on either Enduring Scalelord.\nThe Enduring Scalelord who didn't have the counter put on it triggers, putting a +1/+1 counter on itself.\nRepeat step 5.",
+   "prereq": "You have a way to put a +1/+1 counter on Enduring Scalelord.",
+   "edhrec_decks": 51,
+   "missing": [
+    "Enduring Scalelord",
+    "Lithoform Engine"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  }
+ ]
 }

@@ -537,3 +537,17 @@ def _():   # Thousand-Year Elixir: a summoning-sick Arcum can activate at once (
     ok1 = MO().act_hasty(g, a) and not MO().hasty(g, a)
     a.tapped = True; ok2 = MO().untap_one(g) and not a.tapped and g.stats.get('untap_elixir', 0) == 1
     return ok1 and ok2
+
+@fx('C2-edhrec-registered')
+def _():   # EDHREC combo lines are in the combo registry; Galvanizer + Clock + Silver Myr is live only with two more Myr AND another mana Myr (Myr Convert), Urza as the sink
+    import combo2
+    g = AG(); isl(g, 3); arcum(g)
+    for n in ('Myr Galvanizer', 'Clock of Omens', 'Silver Myr', 'Urza, Lord High Artificer'): perm(g, n)
+    g.c2_lines = None; del g.c2_lines; g.lib = ['Island'] * 5 + ['Myr Galvanizer', 'Clock of Omens', 'Silver Myr']
+    v = next((v for v in combo2.lines_for(g) if set(v['cards']) == {'Myr Galvanizer', 'Clock of Omens', 'Silver Myr'}), None)
+    if v is None: return False
+    a = combo2.prereq_ok(g, v)                                            # no extra Myr: not live
+    for _ in range(2): g.enter('Myr', token=True, sick=False, p=1, t=1, tags=('creature', 'artifact', 'myr'))
+    b = combo2.prereq_ok(g, v)                                            # two token Myr but no other mana Myr: still not live
+    perm(g, 'Myr Convert'); c = combo2.prereq_ok(g, v) and combo2.payoff(g, v) == 'direct'
+    return not a and not b and c

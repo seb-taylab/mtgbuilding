@@ -1579,6 +1579,63 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Myr Galvanizer": {
+  "oracle_hash": "994461c8f66883a8",
+  "clauses": [
+   {
+    "text": "Other Myr creatures you control get +1/+1.",
+    "status": "INAPPLICABLE",
+    "note": "other Myr get +1/+1: not applied (understates the Myr)"
+   },
+   {
+    "text": "{1}, {T}: Untap each other Myr you control.",
+    "status": "HANDLED",
+    "where": "combo2: {1},{T} untap each other Myr - the Spellbook / EDHREC loop with Clock of Omens and Silver Myr (needs two more Myr; Urza is the mana sink)",
+    "fixtures": [
+     "C2-edhrec-registered"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo piece",
+    "Arcum fodder (a 3-mana artifact creature)"
+   ],
+   "pilot": "base.priority",
+   "fixtures": [
+    "C2-edhrec-registered"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Clock of Omens": {
+  "oracle_hash": "131f1f80fa424fe6",
+  "clauses": [
+   {
+    "text": "Tap two untapped artifacts you control: Untap target artifact.",
+    "status": "HANDLED",
+    "where": "combo2: tap two untapped artifacts: untap target artifact - the loop with Myr Galvanizer and Silver Myr; outside the loop the pilot does not use it (legal; understates it)",
+    "fixtures": [
+     "C2-edhrec-registered"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "combo piece",
+    "untap"
+   ],
+   "pilot": "base.priority (an Arcum fetch target)",
+   "fixtures": [
+    "C2-edhrec-registered"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Thousand-Year Elixir": {
   "oracle_hash": "67ba575249e02a1d",
   "clauses": [

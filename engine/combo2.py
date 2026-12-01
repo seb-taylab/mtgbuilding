@@ -31,7 +31,7 @@ def registry():
         seen = {}
         for f in glob.glob(os.path.join(HERE, '..', 'research', 'combos', '*.json')):
             R = json.load(open(f))
-            for k in ('included', 'almostIncluded', 'with_commander', 'includedByChangingCommanders'):
+            for k in ('included', 'almostIncluded', 'with_commander', 'includedByChangingCommanders', 'edhrec'):
                 for v in R.get(k, []): seen[v['id']] = v
         _REG = list(seen.values())
     return _REG
@@ -65,6 +65,16 @@ def prereq_ok(g, v):
         n = {'three': 3, 'four': 4, 'five': 5}[m.group(1)]
         isl = sum(1 for p in g.bf if 'land' in p.tags and not p.token and 'Island' in g.ltype(p)) + sum(1 for c in g.hand + g.gy if 'Island' in card(c)['type'])
         if isl < n: return False
+    m = re.search(r'at least (two|three|four) additional ([A-Z][a-z]+)', t)        # 1 Dec: 'You control at least two additional Myr ...'
+    if m:
+        need = {'two': 2, 'three': 3, 'four': 4}[m.group(1)]; sub = m.group(2)
+        extra = sum(1 for p in g.bf if p.name not in v['cards'] and (sub.lower() in p.tags or sub.lower() in p.name.lower() if p.token else sub in card(p.name)['type']))
+        if extra < need: return False
+    st = v.get('steps') or ''
+    m = re.search(r'If you control another ([A-Z][a-z]+) that can tap to produce', st)    # the loop only nets mana with one more mana-making creature of that type
+    if m and re.search(r'nets infinite', st):
+        sub = m.group(1)
+        if not any(p.name not in v['cards'] and not p.token and sub in card(p.name)['type'] and re.search(r'\{T\}[^:]*: Add', card(p.name)['text'] or '') and not p.sick for p in g.bf): return False
     for c in v['cards']:                                                   # a spell piece must be castable now (its own cost; extra costs such as buyback are not charged)
         if not is_perm(c) and not g.can_pay(card(c)['cost']): return False
     for m in re.finditer(r'([A-Z][^.]*?) does not have summoning sickness', t):

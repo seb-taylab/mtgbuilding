@@ -14,7 +14,7 @@
    ],
    "identity": "U",
    "bracket": "E",
-   "popularity": 373178,
+   "popularity": 374243,
    "steps": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be cast using {C} by paying its mana cost.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}. \nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.\nIf the permanent can be cast by paying {0}, this combo nets infinite colorless mana.",
    "prereq": ""
   },
@@ -30,7 +30,7 @@
    ],
    "identity": "U",
    "bracket": "S",
-   "popularity": 38408,
+   "popularity": 38482,
    "steps": "Cast Sol Ring by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using {C} from the battlefield to your hand.\nActivate Sol Ring by tapping it, adding {C}{C}.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Sol Ring from the battlefield to your hand.\nRepeat.",
    "prereq": "You control a nontoken permanent that can be cast using {C}."
   },
@@ -48,7 +48,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 29021,
+   "popularity": 29110,
    "steps": "Activate any nontoken creature you control except Quirion Ranger by tapping it, adding {G}.\nActivate Quirion Ranger by returning itself from the battlefield to your hand, untapping the creature tapped for mana.\nCast Quirion Ranger by paying {G}.\nRepeat.",
    "prereq": "You control a nontoken creature other than Quirion Ranger that does not have summoning sickness."
   },
@@ -65,7 +65,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 23738,
+   "popularity": 23774,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -82,7 +82,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 21297,
+   "popularity": 21341,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -99,7 +99,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 21034,
+   "popularity": 21071,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -117,7 +117,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 20713,
+   "popularity": 20747,
    "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Scute Swarm, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Scute Swarm trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Scute Swarm trigger.\nRepeat from step ",
    "prereq": "You are able to play a land this turn."
   },
@@ -134,7 +134,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 20102,
+   "popularity": 20145,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -159,7 +159,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 19697,
+   "popularity": 19744,
    "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Tireless Provisioner, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Tireless Provisioner trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Tireless Provisioner",
    "prereq": "You are able to play a land this turn."
   },
@@ -176,7 +176,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 17609,
+   "popularity": 17616,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -193,7 +193,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 16899,
+   "popularity": 16924,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -210,7 +210,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 15552,
+   "popularity": 15573,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -231,7 +231,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 15257,
+   "popularity": 15301,
    "steps": "Play any land from your hand.\nWhen the land enters the battlefield, Springheart Nantuko, Tireless Provisioner and Lotus Cobra trigger.\nResolve the Lotus Cobra trigger, adding {1}.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nHolding priority, activate the Treasure by tapping and sacrificing it, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of Dryad Arbor.\nWhen the Dryad Arbor token enters the battlefield, Springheart Nantuko, Tireless Provisioner and Lotus Cobra trigger.\nRepeat from step 3.",
    "prereq": "Springheart Nantuko attached to Dryad Arbor."
   },
@@ -248,7 +248,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 14686,
+   "popularity": 14717,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -265,7 +265,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 12911,
+   "popularity": 12925,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -286,7 +286,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 10540,
+   "popularity": 10574,
    "steps": "Play any land from your hand.\nWhen the land enters the battlefield, Springheart Nantuko, Lotus Cobra and Nissa trigger.\nResolve the Lotus Cobra and Nissa triggers, adding {1}{G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of Dryad Arbor.\nWhen the Dryad Arbor token enters the battlefield, Springheart Nantuko, Lotus Cobra and Nissa trigger.\nRepeat from step 3.",
    "prereq": "Springheart Nantuko attached to Dryad Arbor."
   },
@@ -307,7 +307,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 9841,
+   "popularity": 9878,
    "steps": "Play Vesuva, and choose to have it enter the battlefield as a copy of Lumra.\nPut Vesuva into your graveyard due to the legend rule.\nVesuva's ETB ability triggers, causing you to mill four cards and return all land cards from your graveyard to the battlefield tapped.\nAs Vesuva enters the battlefield, choose to have it become a copy of Lumra.\nRepeat from step 2.",
    "prereq": "You are able to play a land this turn."
   },
@@ -328,7 +328,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 8971,
+   "popularity": 8998,
    "steps": "Play any land from your hand.\nWhen the land enters the battlefield, Springheart Nantuko, Tireless Provisioner and Nissa trigger.\nResolve the Nissa trigger, adding {1}.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nHolding priority, activate the Treasure by tapping and sacrificing it, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of Dryad Arbor.\nWhen the Dryad Arbor token enters the battlefield, Springheart Nantuko, Tireless Provisioner and Nissa trigger.\nRepeat from step 3.",
    "prereq": "Springheart Nantuko attached to Dryad Arbor."
   },
@@ -346,7 +346,7 @@
    ],
    "identity": "GU",
    "bracket": "P",
-   "popularity": 8699,
+   "popularity": 8729,
    "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Field of the Dead, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Field of the Dead trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Field of the Dead trigger.",
    "prereq": "You control seven or more lands with different names.\nYou are able to play a land this turn."
   },
@@ -366,7 +366,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 6014,
+   "popularity": 6031,
    "steps": "Activate Argothian Elder by tapping it, untapping itself and any other land.\nActivate the land by tapping it, adding one mana of any color that land can produce.\nRepeat.",
    "prereq": "Argothian Elder does not have summoning sickness."
   },
@@ -383,7 +383,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 4639,
+   "popularity": 4649,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -401,7 +401,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 4521,
+   "popularity": 4540,
    "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Lotus Cobra and each Scute Swarm you control trigger.\nResolve the Lotus Cobra trigger, adding {1}.\nResolve the Scute Swarm trigger(s), creating that many creature tokens.\nRepeat.",
    "prereq": "You control an additional creature."
   },
@@ -419,7 +419,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 4303,
+   "popularity": 4318,
    "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Tireless Provisioner and each Scute Swarm you control trigger.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nActivate the Treasure by tapping and sacrificing it, adding {1}.\nResolve the Scute Swarm trigger(s), creating that many creature token(s).\nRepeat.",
    "prereq": "You control an additional creature."
   },
@@ -436,7 +436,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 4136,
+   "popularity": 4140,
    "steps": "Play Islands from your graveyard until you control at least three Islands.\nCast Walk the Aeons for its buyback cost by paying {4}{U}{U} and sacrificing three Islands, taking an extra turn after this one.\nPass the turn.\nRepeat.",
    "prereq": "You have at least three Islands between your hand, battlefield, and graveyard."
   },
@@ -453,7 +453,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 3999,
+   "popularity": 4012,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -470,7 +470,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 3364,
+   "popularity": 3373,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -490,7 +490,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 2937,
+   "popularity": 2939,
    "steps": "Activate Ley Weaver by tapping it, untapping itself and any other land.\nActivate the land by tapping it, adding one mana of any color that land can produce.\nRepeat.",
    "prereq": "Ley Weaver does not have summoning sickness."
   },
@@ -507,7 +507,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 2672,
+   "popularity": 2677,
    "steps": "Play Islands from your graveyard until you control at least three Islands.\nCast Walk the Aeons for its buyback cost by paying {4}{U}{U} and sacrificing three Islands, taking an extra turn after this one.\nPass the turn.\nRepeat.",
    "prereq": "You have at least three Islands between your hand, battlefield, and graveyard."
   },
@@ -539,7 +539,7 @@
    ],
    "identity": "G",
    "bracket": "S",
-   "popularity": 1696,
+   "popularity": 1697,
    "steps": "Activate Krosan Restorer by tapping it, untapping itself at least one other nonsummoning sick land.\nActivate the land, adding {1}.\nRepeat.",
    "prereq": "You have at least seven cards in your graveyard.\nKrosan Restorer does not have summoning sickness.\nYou control at least one additional land without summoning sickness."
   },
@@ -555,7 +555,7 @@
    ],
    "identity": "G",
    "bracket": "P",
-   "popularity": 1472,
+   "popularity": 1475,
    "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Lotus Cobra and Field of the Dead trigger.\nResolve the Lotus Cobra trigger, adding {1}.\nResolve the Field of the Dead trigger, creating a creature token.\nRepeat.",
    "prereq": "You control seven or more lands with different names.\nYou control an additional creature."
   },
@@ -571,7 +571,7 @@
    ],
    "identity": "G",
    "bracket": "P",
-   "popularity": 1335,
+   "popularity": 1343,
    "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Tireless Provisioner and Field of the Dead trigger.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nActivate the Treasure by tapping and sacrificing it, adding {1}.\nResolve the Field of the Dead trigger, creating a creature token.\nRepeat.",
    "prereq": "You control seven or more lands with different names.\nYou control an additional creature."
   },
@@ -605,7 +605,7 @@
    ],
    "identity": "G",
    "bracket": "E",
-   "popularity": 1018,
+   "popularity": 1021,
    "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Nissa and each Scute Swarm you control trigger.\nResolve the Nissa trigger, adding {1}.\nResolve the Scute Swarm trigger(s), creating that many creature token(s).\nRepeat.",
    "prereq": "You control an additional creature."
   },
@@ -627,7 +627,7 @@
    ],
    "identity": "GU",
    "bracket": "C",
-   "popularity": 765,
+   "popularity": 777,
    "steps": "Cast Gandalf by paying {5}{U}{U}.\nWhen Gandalf enters, its first ability triggers, as well as its second ability since it's a land due to Ashaya.\nResolve the second trigger, drawing a card and putting a +1/+1 counter on Gandalf.\nResolve the first trigger, blinking Gandalf and up to two other lands you control.\nWhen Gandalf and the lands enter, Gandalf's first ability triggers once and Gandalf's second abilities trigger that many times.\nResolve all triggers from the second ability, drawing that many cards and putting that many +1/+1 counters on Gandalf.\nRepeat from step 4.",
    "prereq": ""
   },
@@ -643,7 +643,7 @@
    ],
    "identity": "G",
    "bracket": "P",
-   "popularity": 534,
+   "popularity": 533,
    "steps": "Activate Perilous Forays by paying {1} and sacrificing a creature, causing you to search your library for a land card with a basic land type and put it onto the battlefield tapped.\nWhen the land enters the battlefield Nissa and Field of the Dead trigger.\nResolve the Nissa trigger, adding {1}.\nResolve the Field of the Dead trigger, creating a creature token.\nRepeat.",
    "prereq": "You control seven or more lands with different names.\nYou control an additional creature."
   },
@@ -681,7 +681,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 367,
+   "popularity": 366,
    "steps": "Cast the creature card by paying its mana cost.\nThe creature enters the battlefield, triggering Tireless Provisioner, creating a Treasure token.\nActivate the Treasure token by tapping and sacrificing it, adding one mana of any color.\nActivate Trench Behemoth by returning the creature from the battlefield to your hand, untapping Trench Behemoth.\nRepeat.",
    "prereq": "You have a creature card in hand that can be cast using no more than one colored mana.\nYou have enough mana to cast the creature card in hand."
   },
@@ -697,7 +697,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 300,
+   "popularity": 299,
    "steps": "Activate Patron of the Moon by paying {1}, putting Simic Growth Chamber from your hand onto the battlefield tapped.\nWhen Simic Growth Chamber enters the battlefield, it and Nissa trigger.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Nissa trigger, adding {1}.\nRepeat.",
    "prereq": ""
   },
@@ -715,7 +715,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 154,
+   "popularity": 153,
    "steps": "Cause a land you control to become a creature.\nCast Exchange of Words by paying {1}{U}{U}, exchanging the text boxes of the land creature and Scute Swarm.\nPlay a land.\nThe land enters the battlefield, triggering the land creature's Scute Swarm ability, creating a copy of itself with its original text.\nStep 4 repeats in a mandatory loop unless interrupted, drawing the game.",
    "prereq": "You have a way to cause a land to become a creature.\nYou have a land card in hand.\nYou control at least five lands."
   },
@@ -751,7 +751,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 55,
+   "popularity": 56,
    "steps": "At the beginning of your upkeep, Second Chance triggers, causing you to sacrifice it and take an extra turn after this one.\nActivate Conduit of Worlds by tapping it, allowing you to cast Second Chance from your graveyard this turn.\nCast Second Chance by paying {2}{U}.\nRepeat each turn.",
    "prereq": "Your life total is five or less."
   },
@@ -824,7 +824,7 @@
    ],
    "identity": "RG",
    "bracket": "S",
-   "popularity": 20399,
+   "popularity": 20476,
    "steps": "Deal combat damage to an opponent. Bumi triggers, untapping all lands and nontoken creatures you control, as they are Forest lands due to Ashaya, and causing you to get an additional combat phase after this one.\nRepeat each combat phase.",
    "prereq": "An opponent cannot block Bumi."
   },
@@ -839,7 +839,7 @@
    ],
    "identity": "GW",
    "bracket": "E",
-   "popularity": 7550,
+   "popularity": 7565,
    "steps": "Activate Sakura-Tribe Elder by sacrificing it, searching your library for a basic Plains and put it onto the battlefield tapped.\nThe Plains enters the battlefield, triggering Emeria Shepherd, returning Sakura-Tribe Elder from your graveyard to the battlefield.\nRepeat.",
    "prereq": ""
   },
@@ -856,7 +856,7 @@
    ],
    "identity": "BG",
    "bracket": "E",
-   "popularity": 6320,
+   "popularity": 6332,
    "steps": "Activate a Food using Sakura-Tribe Elder's ability by sacrificing it, searching your library for a basic land card and putting it onto the battlefield tapped.\nWhen the land enters, Tireless Provisioner triggers, creating a Food token\nRepeat.",
    "prereq": "You control a Food."
   },
@@ -911,7 +911,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 4639,
+   "popularity": 4649,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -928,7 +928,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 3999,
+   "popularity": 4012,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -945,7 +945,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 3364,
+   "popularity": 3373,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -962,7 +962,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 2110,
+   "popularity": 2113,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -980,7 +980,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 1913,
+   "popularity": 1917,
    "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
    "prereq": "You control at least four Islands."
   },
@@ -998,7 +998,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 1608,
+   "popularity": 1611,
    "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers twice, allowing you to draw two cards.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers twice, allowing you to draw two car",
    "prereq": "You control at least four Islands."
   },
@@ -1022,26 +1022,9 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 1551,
+   "popularity": 1555,
    "steps": "Cast Doppelgang by paying {12}{G}{U}, creating four token copies of Mystic Sanctuary and three other permanents that enter the battlefield untapped and can collectively tap to produce at least {2}{G}.\nWhen the tokens enter the battlefield untapped, each Mystic Sanctuary token triggers, and Aesi triggers for each land token that entered the battlefield.\nResolve all Mystic Sanctuary triggers, putting Doppelgang on top of your library from your graveyard.\nResolve all Aesi triggers, causing you to Doppelgang, and optionally allowing you to draw a card for each remaining trigger.\nActivate the four ",
    "prereq": "You control at least two additional Islands.\nYou control at least three additional permanents that enter the battlefield untapped and can collectively tap to produce at least {2}{G}."
-  },
-  {
-   "id": "224-1525-1637-3177",
-   "cards": [
-    "Aesi, Tyrant of Gyre Strait",
-    "Abundance",
-    "Retreat to Coralhelm",
-    "Sakura-Tribe Scout"
-   ],
-   "produces": [
-    "Put all lands from your hand and library onto the battlefield"
-   ],
-   "identity": "GU",
-   "bracket": "E",
-   "popularity": 1270,
-   "steps": "Activate Sakura-Tribe Scout by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Sakura-Tribe Scout.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
-   "prereq": "Sakura-Tribe Scout does not have summoning sickness.\nYou have a land card in hand."
   },
   {
    "id": "1637-2573-4377-4423",
@@ -1057,9 +1040,26 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 1267,
+   "popularity": 1270,
    "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
    "prereq": "You control at least four Islands."
+  },
+  {
+   "id": "224-1525-1637-3177",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Abundance",
+    "Retreat to Coralhelm",
+    "Sakura-Tribe Scout"
+   ],
+   "produces": [
+    "Put all lands from your hand and library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 1268,
+   "steps": "Activate Sakura-Tribe Scout by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Sakura-Tribe Scout.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
+   "prereq": "Sakura-Tribe Scout does not have summoning sickness.\nYou have a land card in hand."
   },
   {
    "id": "1637-4377-4423-4935",
@@ -1075,7 +1075,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 941,
+   "popularity": 945,
    "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
    "prereq": "You control at least four Islands."
   },
@@ -1109,7 +1109,7 @@
    ],
    "identity": "GU",
    "bracket": "S",
-   "popularity": 693,
+   "popularity": 703,
    "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
    "prereq": "You control another land."
   },
@@ -1145,7 +1145,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 520,
+   "popularity": 519,
    "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
    "prereq": "Walk-in Closet is unlocked.\nYou control at least four Islands."
   },
@@ -1162,7 +1162,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 504,
+   "popularity": 503,
    "steps": "Activate Scaled Herbalist by tapping it, putting a land card from your hand onto the battlefield.\nWhen the land enters the battlefield, Aesi and Retreat to Coralhelm trigger.\nResolve the Retreat to Coralhelm trigger, untapping Scaled Herbalist.\nResolve the Aesi trigger, causing you to reveal cards from the top of your library until you reveal a land card and put it into your hand.\nRepeat.",
    "prereq": "Scaled Herbalist does not have summoning sickness.\nYou have a land card in hand."
   },
@@ -1217,7 +1217,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 364,
+   "popularity": 365,
    "steps": "Activate Temple of the False God and Mystic Sanctuary by tapping them, adding {C}{C}{U}.\nCast Ghostly Flicker by paying {2}{U}, blinking Temple of the False God and Mystic Sanctuary.\nWhen Temple of the False God and Mystic Sanctuary enter the battlefield, Aesi triggers twice and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Ghostly Flicker on top of your library from your graveyard.\nResolve both Aesi triggers, causing you to draw two cards.\nRepeat.",
    "prereq": "You control at least three other Islands."
   },
@@ -1298,7 +1298,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 182,
+   "popularity": 183,
    "steps": "Activate all basic lands you control by tapping them, adding at least {3}{G}{G}.\nStorm Cauldron triggers, returning the basic lands from the battlefield to your hand.\nCast Journey to the Oracle either from your hand or from the command zone by paying {2}{G}{G} and commander tax, if applicable.\nResolve Journey to the Oracle, putting all land cards from your hand onto the battlefield, and then discarding a card to return Journey to the Oracle to your hand.\nThe lands enter the battlefield, triggering Aesi that many times, causing you to draw that many cards.\nRepeat.",
    "prereq": "You control at least eight lands.\nYou control at least five basic lands, two of which must be Forests.\nYou have at least one card in hand.\nYou have enough mana to pay for commander tax, if applicable."
   },
@@ -1323,7 +1323,7 @@
    ],
    "identity": "BGU",
    "bracket": "E",
-   "popularity": 92,
+   "popularity": 91,
    "steps": "Activate Mystic Sanctuary, a Forest and three other lands by tapping them, adding at least {3}{G}{U}.\nActivate Zuran Orb by sacrificing Mystic Sanctuary, a Forest and three other lands, causing you to gain ten life.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nEach land enters the battlefield, triggering Aesi that many times, and Mystic Sanctuary.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nResolve the Aesi triggers, causing you to draw tha",
    "prereq": "You control at least one Forest and three additional lands.\nArchelos is untapped."
   },
@@ -1348,7 +1348,7 @@
    ],
    "identity": "BGU",
    "bracket": "E",
-   "popularity": 68,
+   "popularity": 69,
    "steps": "Activate Squandered Resources by sacrificing Mystic Sanctuary, a Forest and two other lands, adding {2}{G}{U}.\nCast Splendid Reclamation by paying {3}{G}, returning all land cards from your graveyard to the battlefield untapped due to Archelos.\nEach land enters the battlefield, triggering Aesi that many times, and Mystic Sanctuary.\nResolve the Mystic Sanctuary trigger, putting Splendid Reclamation on top of your library from your graveyard.\nResolve the Aesi triggers, causing you to draw that many cards.\nActivate Mystic Sanctuary by tapping it, adding {U}.\n Repeat.",
    "prereq": "You control at least one Forest and two additional lands.\nArchelos is untapped."
   },
@@ -1366,7 +1366,7 @@
    ],
    "identity": "GU",
    "bracket": "R",
-   "popularity": 63,
+   "popularity": 62,
    "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
    "prereq": "You control at least four Islands."
   },
@@ -1387,7 +1387,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 53,
+   "popularity": 52,
    "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Sakura-Tribe Scout.\nActivate Sakura-Tribe Scout by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
    "prereq": "Sakura-Tribe Scout does not have summoning sickness.\nYou control at least three other Islands."
   },
@@ -1409,27 +1409,6 @@
    "prereq": "You control another land."
   },
   {
-   "id": "959-1257-1637-4423",
-   "cards": [
-    "Aesi, Tyrant of Gyre Strait",
-    "Mystic Sanctuary",
-    "Tidal Bore",
-    "Walking Atlas"
-   ],
-   "produces": [
-    "Infinite blue mana",
-    "Infinite draw triggers",
-    "Infinite landfall triggers",
-    "Infinite magecraft triggers",
-    "Infinite storm count"
-   ],
-   "identity": "GU",
-   "bracket": "E",
-   "popularity": 25,
-   "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Walking Atlas.\nActivate Walking Atlas by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
-   "prereq": "Walking Atlas does not have summoning sickness.\nYou control at least three other Islands."
-  },
-  {
    "id": "1401-1637-2051-4377",
    "cards": [
     "Jadzi, Oracle of Arcavios // Journey to the Oracle",
@@ -1448,6 +1427,27 @@
    "prereq": "You control at least eight lands, three of which are Islands."
   },
   {
+   "id": "959-1257-1637-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Mystic Sanctuary",
+    "Tidal Bore",
+    "Walking Atlas"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite draw triggers",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 24,
+   "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Walking Atlas.\nActivate Walking Atlas by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
+   "prereq": "Walking Atlas does not have summoning sickness.\nYou control at least three other Islands."
+  },
+  {
    "id": "433-959-1637-4423",
    "cards": [
     "Aesi, Tyrant of Gyre Strait",
@@ -1464,7 +1464,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 21,
+   "popularity": 20,
    "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Llanowar Scout.\nActivate Llanowar Scout by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nWhen Mystic Sanctuary enters the battlefield, it and Aesi trigger.\nResolve the Mystic Sanctuary trigger, putting Tidal Bore on top of your library from your graveyard.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
    "prereq": "Llanowar Scout does not have summoning sickness.\nYou control at least four Islands."
   },
@@ -1485,7 +1485,7 @@
    ],
    "identity": "GU",
    "bracket": "E",
-   "popularity": 19,
+   "popularity": 18,
    "steps": "Cast Tidal Bore by returning Mystic Sanctuary from the battlefield to your hand, untapping Scaled Herbalist.\nActivate Scaled Herbalist by tapping it, putting Mystic Sanctuary from your hand onto the battlefield.\nMystic Sanctuary enters the battlefield untapped, triggering itself and Aesi.\nResolve the Mystic Sanctuary trigger, returning Tidal Bore from your graveyard to the top of your library.\nResolve the Aesi trigger, causing you to draw Tidal Bore from the top of your library.\nActivate Mystic Sanctuary by tapping it, adding {U}.\nRepeat.",
    "prereq": "Scaled Herbalist does not have summoning sickness.\nYou control at least three other Islands."
   },
@@ -1746,6 +1746,2682 @@
    "popularity": 0,
    "steps": "Activate Mystic Sanctuary and two Plains by tapping them, adding at least {1}{W}{W}.\nActivate Lithatog's second ability three times by sacrificing Mystic Sanctuary and two Plains, giving Lithatog +3/+3 until end of turn.\nCast Second Sunrise by paying {1}{W}{W}, returning all land cards put into your graveyard this turn to the battlefield untapped due to Archelos.\nWhen each land enters the battlefield, Aesi triggers that many times, and Mystic Sanctuary triggers once.\nResolve the Mystic Sanctuary trigger, putting Second Sunrise on top of your library from your graveyard.\nResolve the Aesi trigge",
    "prereq": "You control at least two Plains.\nArchelos is untapped."
+  }
+ ],
+ "edhrec": [
+  {
+   "id": "513-5034--46",
+   "cards": [
+    "Hullbreaker Horror",
+    "Sol Ring"
+   ],
+   "produces": [
+    "Infinite colorless mana",
+    "Infinite storm count"
+   ],
+   "identity": "U",
+   "bracket": "E",
+   "popularity": 374243,
+   "steps": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be cast using {C} by paying its mana cost.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}. \nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.\nIf the permanent can be cast by paying {0}, this combo nets infinite colorless mana.",
+   "prereq": "",
+   "edhrec_decks": 374243,
+   "missing": [
+    "Hullbreaker Horror"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3875-5702--131",
+   "cards": [
+    "Springheart Nantuko",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 96698,
+   "steps": "Animate the land.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko and Tireless Provisioner trigger.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nActivate the Treasure by tapping and sacrificing it, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of the land it is attached to.\nWhen the land token enters the battlefield, Tireless Provisioner and Springheart Nantuko trigger.\nHolding priority, activa",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.",
+   "edhrec_decks": 96698,
+   "missing": [
+    "Springheart Nantuko"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3875-5702--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 96698,
+   "steps": "Earthbend a land, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko and Tireless Provisioner trigger.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nHolding priority, activate the Treasure by tapping and sacrificing it, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of the land it is attached to.\nWhen the land token enters the battlefield, Tireless Provisioner and Springheart Nant",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.",
+   "edhrec_decks": 96698,
+   "missing": [
+    "Springheart Nantuko"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3470-5702--131",
+   "cards": [
+    "Springheart Nantuko",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 93533,
+   "steps": "Animate the land.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko and Lotus Cobra trigger.\nResolve the Lotus Cobra trigger, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of the land it is attached to.\nWhen the land token enters the battlefield, Lotus Cobra and Springheart Nantuko trigger.\nHolding priority, activate the land token by tapping it, adding at least {1}.\nRepeat from step 5.",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.",
+   "edhrec_decks": 93533,
+   "missing": [
+    "Springheart Nantuko"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3470-5702--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 93533,
+   "steps": "Earthbend a land, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko and Lotus Cobra trigger.\nResolve the Lotus Cobra trigger, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of the land it is attached to.\nWhen the land token enters the battlefield, Lotus Cobra and Springheart Nantuko trigger.\nHolding priority, activate the land token by tapping it, adding at least {1}.\nRepeat from step 5.",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.",
+   "edhrec_decks": 93533,
+   "missing": [
+    "Springheart Nantuko"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "129-4131",
+   "cards": [
+    "Kinnan, Bonder Prodigy",
+    "Basalt Monolith"
+   ],
+   "produces": [
+    "Infinite colorless mana"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 47165,
+   "steps": "Activate Basalt Monolith's first ability by tapping it, adding {4}.\nActivate Basalt Monolith's last ability by paying {3}, untapping it.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 47165,
+   "missing": [
+    "Kinnan, Bonder Prodigy",
+    "Basalt Monolith"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2653-5702--131",
+   "cards": [
+    "Springheart Nantuko",
+    "Nissa, Resurgent Animist"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 34298,
+   "steps": "Animate the land.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko and Nissa trigger.\nResolve the Nissa trigger, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of the land it is attached to.\nWhen the land token enters the battlefield, Nissa and Springheart Nantuko trigger.\nHolding priority, activate the land token by tapping it, adding at least {1}.\nRepeat from step 5.",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.",
+   "edhrec_decks": 34298,
+   "missing": [
+    "Springheart Nantuko"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2653-5702--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Nissa, Resurgent Animist"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 34298,
+   "steps": "Earthbend a land, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko and Nissa trigger.\nResolve the Nissa trigger, adding {G}.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of the land it is attached to.\nWhen the land token enters the battlefield, Nissa and Springheart Nantuko trigger.\nHolding priority, activate the land token by tapping it, adding at least {1}.\nRepeat from step 5.",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.",
+   "edhrec_decks": 34298,
+   "missing": [
+    "Springheart Nantuko"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "539-2900",
+   "cards": [
+    "Ashaya, Soul of the Wild",
+    "Quirion Ranger"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 29110,
+   "steps": "Activate any nontoken creature you control except Quirion Ranger by tapping it, adding {G}.\nActivate Quirion Ranger by returning itself from the battlefield to your hand, untapping the creature tapped for mana.\nCast Quirion Ranger by paying {G}.\nRepeat.",
+   "prereq": "You control a nontoken creature other than Quirion Ranger that does not have summoning sickness.",
+   "edhrec_decks": 29110,
+   "missing": [
+    "Quirion Ranger"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4222-5168",
+   "cards": [
+    "Bloom Tender",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite non-blue mana of colors among permanents you control",
+    "Infinite mana of colors among permanents you control"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 24832,
+   "steps": "Activate Bloom Tender by tapping it, adding at least {G}{U}.\nActivate Freed from the Real's second ability by paying {U}, untapping Bloom Tender.\nRepeat.",
+   "prereq": "Freed from the Real attached to Bloom Tender.\nBloom Tender does not have summoning sickness.",
+   "edhrec_decks": 24832,
+   "missing": [
+    "Bloom Tender",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3946-4011-4426",
+   "cards": [
+    "Glacial Chasm",
+    "Azusa, Lost but Seeking",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 23774,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 23774,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2573-3946-4011",
+   "cards": [
+    "Glacial Chasm",
+    "Crucible of Worlds",
+    "Azusa, Lost but Seeking"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 21341,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 21341,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "3946-4426-5155",
+   "cards": [
+    "Glacial Chasm",
+    "Ramunap Excavator",
+    "Exploration"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 21071,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 21071,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-1671-2907",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Scute Swarm"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite creature ETB"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 20747,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Scute Swarm, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Scute Swarm trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Scute Swarm trigger.\nRepeat from step ",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 20747,
+   "missing": [
+    "Kodama of the East Tree"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2573-3946-5155",
+   "cards": [
+    "Glacial Chasm",
+    "Crucible of Worlds",
+    "Exploration"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 20145,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 20145,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "129-4222--140",
+   "cards": [
+    "Kinnan, Bonder Prodigy",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite mana a specific creature can produce",
+    "Put most creature cards from your library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 19813,
+   "steps": "Activate the mana dork by tapping it, adding at least {U}.\nKinnan triggers, adding {1}.\nActivate Freed from the Real by paying {U}, untapping the mana dork.\nRepeat.",
+   "prereq": "Freed from the Real is attached to the mana dork.\nThe mana dork doesn't have summoning sickness.",
+   "edhrec_decks": 19813,
+   "missing": [
+    "Kinnan, Bonder Prodigy",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1479-1671-3875",
+   "cards": [
+    "Kodama of the East Tree",
+    "Tireless Provisioner",
+    "Simic Growth Chamber"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens",
+    "Infinite colored mana",
+    "Infinite Food tokens",
+    "Infinite landfall triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite Treasure tokens"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 19744,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Tireless Provisioner, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Tireless Provisioner trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Tireless Provisioner",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 19744,
+   "missing": [
+    "Kodama of the East Tree"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "3946-4426-4572",
+   "cards": [
+    "Glacial Chasm",
+    "Ramunap Excavator",
+    "Dryad of the Ilysian Grove"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 18245,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 18245,
+   "missing": [
+    "Glacial Chasm",
+    "Dryad of the Ilysian Grove"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "3946-4426-5449",
+   "cards": [
+    "Glacial Chasm",
+    "Ramunap Excavator",
+    "Oracle of Mul Daya"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 17616,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 17616,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "5283-5660--57",
+   "cards": [
+    "Inexorable Tide",
+    "Evolution Witness"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite death triggers",
+    "Infinite storm count",
+    "Infinite proliferate",
+    "Infinite +1/+1 counters on a creature"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 17382,
+   "steps": "Cast the creature with mana value 0 from your hand by paying {0}.\nInexorable Tide triggers, putting a +1/+1 counter on Evolution Witness.\nEvolution Witness triggers, returning the other creature with mana value 0 from your graveyard to your hand.\nResolve the creature spell cast in step 1.\nThe creature enters the battlefield and dies as a state-based action due to having 0 toughness.\nRepeat.",
+   "prereq": "Evolution Witness has a +1/+1 counter on it.\nOne of the creatures with mana value 0 must be in your hand, with the other in your graveyard.",
+   "edhrec_decks": 17382,
+   "missing": [
+    "Inexorable Tide",
+    "Evolution Witness"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1525-3819",
+   "cards": [
+    "Cultivator Colossus",
+    "Abundance"
+   ],
+   "produces": [
+    "Arrange your library in any order",
+    "Put all lands from your hand and library onto the battlefield"
+   ],
+   "identity": "G",
+   "bracket": "O",
+   "popularity": 17264,
+   "steps": "Cast Cultivator Colossus by paying {4}{G}{G}{G}.\nCultivator Colossus enters the battlefield, putting a land card from your hand onto the battlefield tapped, then revealing cards from the top of your library until you reveal a land card, putting it in your hand and the rest of the revealed cards on the bottom of your library in any order.\nRepeat this process, putting a land card from your hand onto the battlefield tapped.\nRepeat from step 3.",
+   "prereq": "You have a land card in hand.",
+   "edhrec_decks": 17264,
+   "missing": [
+    "Cultivator Colossus",
+    "Abundance"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2573-3946-4572",
+   "cards": [
+    "Glacial Chasm",
+    "Crucible of Worlds",
+    "Dryad of the Ilysian Grove"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 16235,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 16235,
+   "missing": [
+    "Glacial Chasm",
+    "Dryad of the Ilysian Grove"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-1671-4488",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Rampaging Baloths"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 16032,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Rampaging Baloths, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Rampaging Baloths trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Rampaging Baloths trigger.",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 16032,
+   "missing": [
+    "Kodama of the East Tree",
+    "Rampaging Baloths"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2573-3946-5449",
+   "cards": [
+    "Glacial Chasm",
+    "Crucible of Worlds",
+    "Oracle of Mul Daya"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "G",
+   "bracket": "S",
+   "popularity": 15573,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 15573,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "3525-5168",
+   "cards": [
+    "Bloom Tender",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite non-blue mana of colors among permanents you control",
+    "Infinite mana of colors among permanents you control"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 15059,
+   "steps": "Activate Bloom Tender by tapping it, adding at least {G}{U}.\nActivate Pemmin's Aura's first ability by paying {U}, untapping Bloom Tender.\nRepeat.",
+   "prereq": "Pemmin's Aura attached to Bloom Tender.\nBloom Tender does not have summoning sickness.",
+   "edhrec_decks": 15059,
+   "missing": [
+    "Bloom Tender",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3990-4222",
+   "cards": [
+    "Incubation Druid",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite mana lands you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 14445,
+   "steps": "Activate Incubation Druid's first ability by tapping it, adding {U}{U}{U}.\nActivate Freed from the Real's second ability by paying {U}, untapping Incubation Druid.\nRepeat.",
+   "prereq": "Freed from the Real attached to Incubation Druid.\nIncubation Druid does not have summoning sickness.\nIncubation Druid has at least one +1/+1 counter on it.\nYou control a land that can produce {U}.",
+   "edhrec_decks": 14445,
+   "missing": [
+    "Incubation Druid",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3519-4347",
+   "cards": [
+    "Food Chain",
+    "Misthollow Griffin"
+   ],
+   "produces": [
+    "Infinite colored mana that can only be spent to cast creature spells",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 14193,
+   "steps": "Activate Food Chain by exiling Misthollow Griffin, adding {U}{U}{U}{U}{U} that can only be spent to cast creature spells.\nCast Misthollow Griffin from exile by paying its mana cost, leaving one mana of that color unspent.\nRepeat, altering the color of mana added in Step 1 every few loops as desired.",
+   "prereq": "",
+   "edhrec_decks": 14193,
+   "missing": [
+    "Food Chain",
+    "Misthollow Griffin"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "116-1432--80",
+   "cards": [
+    "Ioreth of the Healing House",
+    "Kiora's Follower"
+   ],
+   "produces": [
+    "Infinite untap of legendary creatures you control",
+    "Infinite mana legendary creatures you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 13457,
+   "steps": "If Kiora's Follower is not your Ring-bearer, use the card that causes the Ring to tempt you to cause Kiora's Follower to become your Ring-bearer, thus making it legendary.\nActivate Ioreth's second ability by tapping it, untapping Kiora's Follower and another legendary creature.\nActivate Kiora's Follower by tapping it, untapping Ioreth.\nRepeat from step 2.",
+   "prereq": "Ioreth and Kiora's Follower do not have summoning sickness.\nThere is another legendary creature on the battlefield.",
+   "edhrec_decks": 13457,
+   "missing": [
+    "Ioreth of the Healing House",
+    "Kiora's Follower"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1562-4762",
+   "cards": [
+    "Machine God's Effigy",
+    "Devoted Druid"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite green mana"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 12908,
+   "steps": "Activate Machine God's Effigy by tapping it, adding {G} or {U}.\nActivate Machine God's Effigy by putting a -1/-1 counter on it, untapping it.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 12908,
+   "missing": [
+    "Machine God's Effigy",
+    "Devoted Druid"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "864-5352",
+   "cards": [
+    "Doppelgang",
+    "Eternal Witness"
+   ],
+   "produces": [
+    "Infinite copies of all permanents",
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite magecraft triggers",
+    "Infinite mana permanents you control can produce",
+    "Infinite storm count",
+    "Return all cards from your graveyard to your hand",
+    "Infinite casts of instants and sorceries in your hand and graveyard"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 12753,
+   "steps": "Cast Doppelgang by paying {15}{G}{U}, creating five token copies of Eternal Witness and of the four mana-producing permanents.\nWhen the Eternal Witness tokens enter the battlefield, they trigger, returning Doppelgang and up to four other cards from your graveyard to your hand.\nActivate seventeen of the mana-producing permanent tokens by tapping them, adding at least {15}{G}{U}.\nRepeat.\nOnce you have infinite tokens and mana, you may instead target any other permanents using Doppelgang.",
+   "prereq": "There are four permanents on the battlefield that can collectively tap to produce at least {2}{G}{U}.",
+   "edhrec_decks": 12753,
+   "missing": [
+    "Doppelgang",
+    "Eternal Witness"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "129-3525--140",
+   "cards": [
+    "Kinnan, Bonder Prodigy",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite mana a specific creature can produce",
+    "Put most creature cards from your library onto the battlefield"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 12514,
+   "steps": "Activate the mana dork by tapping it, adding at least {U}.\nKinnan triggers, adding {1}.\nActivate Pemmin's Aura by paying {U}, untapping the mana dork.\nRepeat.",
+   "prereq": "Pemmin's Aura is attached to the mana dork.\nThe mana dork doesn't have summoning sickness.",
+   "edhrec_decks": 12514,
+   "missing": [
+    "Kinnan, Bonder Prodigy",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "224-1671-3177",
+   "cards": [
+    "Retreat to Coralhelm",
+    "Simic Growth Chamber",
+    "Sakura-Tribe Scout"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 12475,
+   "steps": "Activate Sakura-Tribe Scout by tapping it, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Retreat to Coralhelm trigger.\nResolve the Simic Growth Chamber trigger, returning itself from the battlefield to your hand.\nResolve the Retreat to Coralhelm trigger, untapping Sakura-Tribe Scout.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 12475,
+   "missing": [
+    "Retreat to Coralhelm",
+    "Sakura-Tribe Scout"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "575-1478-5971",
+   "cards": [
+    "Zimone, Mystery Unraveler",
+    "Yedora, Grave Gardener",
+    "Sakura-Tribe Elder"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature sacrifice triggers",
+    "Infinite death triggers",
+    "Infinite green mana",
+    "Infinite landfall triggers",
+    "Put all basic lands from your library onto the battlefield tapped"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 11837,
+   "steps": "Activate Sakura-Tribe Elder by sacrificing it.\nWhen Sakura-Tribe Elder dies, Yedora triggers, returning Sakura-Tribe Elder from your graveyard to the battlefield face-down as a Forest land.\nWhen Sakura-Tribe Elder enters the battlefield as a Forest land, Zimone triggers.\nHolding priority, activate Sakura-Tribe Elder by tapping it, adding {G}.\nResolve the Zimone trigger, turning Sakura-Tribe Elder face-up if its not the first time the ability has resolved this turn, or causing you to manifest dread otherwise.\nResolve the Sakura-Tribe Elder ability from step 1, allowing you to search your librar",
+   "prereq": "",
+   "edhrec_decks": 11837,
+   "missing": [
+    "Zimone, Mystery Unraveler",
+    "Yedora, Grave Gardener"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "527-4222",
+   "cards": [
+    "Selvala, Heart of the Wilds",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite colored mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 10879,
+   "steps": "Activate Selvala by paying {G} and tapping it, adding at least {1}{G}{U}.\nActivate Freed from the Real's second ability by paying {U}, untapping Selvala.\nRepeat.",
+   "prereq": "Freed from the Real attached to Selvala.\nSelvala does not have summoning sickness.\nYou control a creature with power three or greater.",
+   "edhrec_decks": 10879,
+   "missing": [
+    "Selvala, Heart of the Wilds",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1295-4400",
+   "cards": [
+    "Hermit Druid",
+    "Thassa's Oracle"
+   ],
+   "produces": [
+    "Win the game"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 10540,
+   "steps": "Activate Hermit Druid by paying {G} and tapping it, reveal cards from the top of your library and then putting them into your graveyard.\nCast Thassa's Oracle by paying {U}{U}.\nThassa's Oracle enters the battlefield, winning you the game.",
+   "prereq": "Hermit Druid does not have summoning sickness.\nYou have no basic lands in library.",
+   "edhrec_decks": 10540,
+   "missing": [
+    "Hermit Druid",
+    "Thassa's Oracle"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "589-1017",
+   "cards": [
+    "Fathom Mage",
+    "Wizard Class"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite +1/+1 counters on a creature"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 10318,
+   "steps": "Draw a card.\nWizard Class triggers, putting a +1/+1 counter on Fathom Mage.\nFathom Mage triggers, causing you to draw a card.\nRepeat from step 2.",
+   "prereq": "You have a way to draw a card.",
+   "edhrec_decks": 10318,
+   "missing": [
+    "Fathom Mage",
+    "Wizard Class"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "81-4222",
+   "cards": [
+    "Kami of Whispered Hopes",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite colored mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 10264,
+   "steps": "Activate Kami of Whispered Hopes by tapping it, adding at least {U}{U}.\nActivate Freed from the Real's second ability by paying {U}, untapping Kami of Whispered Hopes.\nRepeat.",
+   "prereq": "Freed from the Real attached to Kami of Whispered Hopes.\nKami of Whispered Hopes does not have summoning sickness and has a power of at least two.",
+   "edhrec_decks": 10264,
+   "missing": [
+    "Kami of Whispered Hopes",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1744-2743",
+   "cards": [
+    "Biovisionary",
+    "Rite of Replication"
+   ],
+   "produces": [
+    "Win the game"
+   ],
+   "identity": "GU",
+   "bracket": "C",
+   "popularity": 9710,
+   "steps": "Cast Rite of Replication with kicker by paying {7}{U}{U}, creating five token copies of Biovisionary.\nAt the beginning of your end step, each Biovisionary triggers.\nResolve the first Biovisionary trigger, causing you to win the game",
+   "prereq": "",
+   "edhrec_decks": 9710,
+   "missing": [
+    "Biovisionary",
+    "Rite of Replication"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3525-3990",
+   "cards": [
+    "Incubation Druid",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite mana lands you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 9582,
+   "steps": "Activate Incubation Druid's first ability by tapping it, adding {U}{U}{U}.\nActivate Pemmin's Aura's first ability by paying {U}, untapping Incubation Druid.\nRepeat.",
+   "prereq": "Pemmin's Aura attached to Incubation Druid.\nIncubation Druid does not have summoning sickness.\nIncubation Druid has at least one +1/+1 counter on it.\nYou control a land that can produce {U}.",
+   "edhrec_decks": 9582,
+   "missing": [
+    "Incubation Druid",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1355-4222",
+   "cards": [
+    "Sanctum Weaver",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite colored mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 9483,
+   "steps": "Activate Sanctum Weaver by tapping it, adding {U}{U}.\nActivate Freed from the Real's second ability by paying {U}, untapping Sanctum Weaver.\nRepeat for infinite blue mana.\nOnce you have infinite blue mana, you may activate Sanctum Weaver an infinitely large number of times, adding infinite colored mana.",
+   "prereq": "Freed from the Real attached to Sanctum Weaver.\nSanctum Weaver does not have summoning sickness.",
+   "edhrec_decks": 9483,
+   "missing": [
+    "Sanctum Weaver",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3430-4222",
+   "cards": [
+    "Nyxbloom Ancient",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 9019,
+   "steps": "Activate the mana-producing creature by tapping it, adding at least {U}{U}{U} due to Nyxbloom Ancient.\nActivate Freed from the Real by paying {U}, untapping the creature.\nRepeat.",
+   "prereq": "You control a creature that can tap to produce at least {U}, and Freed from the Real is attached to that creature.",
+   "edhrec_decks": 9019,
+   "missing": [
+    "Nyxbloom Ancient",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "765-1479-3875",
+   "cards": [
+    "Kodama of the East Tree",
+    "Tireless Provisioner",
+    "Guildless Commons"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens",
+    "Infinite colored mana",
+    "Infinite Food tokens",
+    "Infinite landfall triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite Treasure tokens"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 8813,
+   "steps": "Play Guildless Commons.\nWhen Guildless Commons enters the battlefield, it, Tireless Provisioner, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Guildless Commons trigger, returning it from the battlefield to your hand.\nResolve the Tireless Provisioner trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Guildless Commons from your hand onto the battlefield.\nWhen Guildless Commons enters the battlefield, it and Tireless Provisioner trigger.\nRepea",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 8813,
+   "missing": [
+    "Kodama of the East Tree",
+    "Guildless Commons"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-1671-3534",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Field of the Dead"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "P",
+   "popularity": 8729,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Field of the Dead, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Field of the Dead trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Field of the Dead trigger.",
+   "prereq": "You control seven or more lands with different names.\nYou are able to play a land this turn.",
+   "edhrec_decks": 8729,
+   "missing": [
+    "Kodama of the East Tree"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "765-1479-2907",
+   "cards": [
+    "Kodama of the East Tree",
+    "Guildless Commons",
+    "Scute Swarm"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite creature ETB"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 8651,
+   "steps": "Play Guildless Commons.\nWhen Guildless Commons enters the battlefield, it, Scute Swarm, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Guildless Commons trigger, returning it from the battlefield to your hand.\nResolve the Scute Swarm trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Guildless Commons from your hand onto the battlefield.\nWhen Guildless Commons enters the battlefield, it and Scute Swarm trigger.\nRepeat from step 4.",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 8651,
+   "missing": [
+    "Kodama of the East Tree",
+    "Guildless Commons"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-1671-5702",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Springheart Nantuko"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 8478,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Springheart Nantuko, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Springheart Nantuko trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Springheart Nantuko tr",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 8478,
+   "missing": [
+    "Kodama of the East Tree",
+    "Springheart Nantuko"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "224-433-1671",
+   "cards": [
+    "Retreat to Coralhelm",
+    "Llanowar Scout",
+    "Simic Growth Chamber"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 8268,
+   "steps": "Activate Llanowar Scout by tapping it, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Retreat to Coralhelm trigger.\nResolve the Simic Growth Chamber trigger, returning itself from the battlefield to your hand.\nResolve the Retreat to Coralhelm trigger, untapping Llanowar Scout.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 8268,
+   "missing": [
+    "Retreat to Coralhelm",
+    "Llanowar Scout"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-4300",
+   "cards": [
+    "Kodama of the East Tree",
+    "Meloku the Clouded Mirror"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 7993,
+   "steps": "Activate Meloku the Clouded Mirror by paying {1} and returning a land from the battlefield to your hand, creating a 1/1 blue Illusion creature token with flying.\nWhen the Illusion enters the battlefield, Kodama of the East Tree triggers, allowing you to put the same land from your hand onto the battlefield.\nActivate the land by tapping it, adding {1}.\nRepeat.",
+   "prereq": "You control a land that enters the battlefield untapped.",
+   "edhrec_decks": 7993,
+   "missing": [
+    "Kodama of the East Tree",
+    "Meloku the Clouded Mirror"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3821-5900",
+   "cards": [
+    "Peregrine Drake",
+    "Lilysplash Mentor"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite creature ETB",
+    "Infinite mana lands you control can produce",
+    "Infinite blinking"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 7492,
+   "steps": "Activate up to five lands by tapping them, adding at least {1}{G}{U}.\nActivate Lilysplash Mentor by paying {1}{G}{U}, blinking Peregrine Drake.\nWhen Peregrine Drake enters the battlefield, it triggers, untapping up to five lands.\nRepeat.",
+   "prereq": "You control up to five lands that can tap to produce at least {1}{G}{U}.",
+   "edhrec_decks": 7492,
+   "missing": [
+    "Peregrine Drake",
+    "Lilysplash Mentor"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2836-4400",
+   "cards": [
+    "Hermit Druid",
+    "Laboratory Maniac"
+   ],
+   "produces": [
+    "Win the game"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 7475,
+   "steps": "At the beginning of your upkeep, activate Hermit Druid by paying {G} and tapping it, reveal cards from the top of your library and then putting them into your graveyard.\nLaboratory Maniac triggers, winning you the game.",
+   "prereq": "Hermit Druid does not have summoning sickness.\nYou have no basic lands in library.",
+   "edhrec_decks": 7475,
+   "missing": [
+    "Hermit Druid",
+    "Laboratory Maniac"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "527-3525",
+   "cards": [
+    "Selvala, Heart of the Wilds",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite colored mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 7300,
+   "steps": "Activate Selvala by paying {G} and tapping it, adding at least {1}{G}{U}.\nActivate Pemmin's Aura's first ability by paying {U}, untapping Selvala.\nRepeat.",
+   "prereq": "Pemmin's Aura attached to Selvala.\nSelvala does not have summoning sickness.\nYou control a creature with power three or greater.",
+   "edhrec_decks": 7300,
+   "missing": [
+    "Selvala, Heart of the Wilds",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1479-1671-4677",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Zendikar's Roil"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 6682,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Zendikar's Roil, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Zendikar's Roil trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Zendikar's Roil trigger.\nRepea",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 6682,
+   "missing": [
+    "Kodama of the East Tree",
+    "Zendikar's Roil"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "81-3525",
+   "cards": [
+    "Kami of Whispered Hopes",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite colored mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 6414,
+   "steps": "Activate Kami of Whispered Hopes by tapping it, adding at least {U}{U}.\nActivate Pemmin's Aura's first ability by paying {U}, untapping Kami of Whispered Hopes.\nRepeat.",
+   "prereq": "Pemmin's Aura attached to Kami of Whispered Hopes.\nKami of Whispered Hopes does not have summoning sickness and has a power of at least two.",
+   "edhrec_decks": 6414,
+   "missing": [
+    "Kami of Whispered Hopes",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1355-3525",
+   "cards": [
+    "Sanctum Weaver",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite colored mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 6292,
+   "steps": "Activate Sanctum Weaver by tapping it, adding {U}{U}.\nActivate Pemmin's Aura's first ability by paying {U}, untapping Sanctum Weaver.\nRepeat for infinite blue mana.\nOnce you have infinite blue mana, you may activate Sanctum Weaver an infinitely large number of times, adding infinite colored mana.",
+   "prereq": "Pemmin's Aura attached to Sanctum Weaver.\nSanctum Weaver does not have summoning sickness.",
+   "edhrec_decks": 6292,
+   "missing": [
+    "Sanctum Weaver",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3430-3525",
+   "cards": [
+    "Nyxbloom Ancient",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 6050,
+   "steps": "Activate the mana-producing creature by tapping it, adding at least {U}{U}{U} due to Nyxbloom Ancient.\nActivate Pemmin's Aura by paying {U}, untapping the creature.\nRepeat.",
+   "prereq": "You control a creature that can tap to produce at least {U}, and Pemmin's Aura is attached to that creature.",
+   "edhrec_decks": 6050,
+   "missing": [
+    "Nyxbloom Ancient",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1479-1671-2638",
+   "cards": [
+    "Kodama of the East Tree",
+    "Tireless Tracker",
+    "Simic Growth Chamber"
+   ],
+   "produces": [
+    "Infinite artifact tokens",
+    "Infinite Clue tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 5877,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Tireless Tracker, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Tireless Tracker trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Tireless Tracker trigger.\nRe",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 5877,
+   "missing": [
+    "Kodama of the East Tree",
+    "Tireless Tracker"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "851-5702--143",
+   "cards": [
+    "Springheart Nantuko",
+    "Adrix and Nev, Twincasters"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite tapped land tokens"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 5648,
+   "steps": "Earthbend a land that can tap to produce at least {G}, thus animating it.\nCast Springheart Nantuko for its bestow cost by paying {1}{G}, attaching it to the animated land.\nPlay any land.\nWhen the land enters the battlefield, Springheart Nantuko triggers, causing you to pay {1}{G} to create two token copies of the land it is attached to due to Adrix and Nev.\nWhen the land tokens enter the battlefield, Springheart Nantuko triggers twice.\nHolding priority, activate the two land tokens by tapping them, adding at least {G}{G}.\nResolve the first Springheart Nantuko trigger, choosing not to pay and c",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.\nYou control a land that doesn't have summoning sickness and that can tap to produce at least {G}.",
+   "edhrec_decks": 5648,
+   "missing": [
+    "Springheart Nantuko",
+    "Adrix and Nev, Twincasters"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1479-3875-5621",
+   "cards": [
+    "Kodama of the East Tree",
+    "Tireless Provisioner",
+    "Arid Archway"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens",
+    "Infinite colored mana",
+    "Infinite lifegain triggers",
+    "Infinite lifegain",
+    "Infinite Treasure tokens",
+    "Infinite landfall triggers",
+    "Infinite Food tokens"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 5281,
+   "steps": "Play Arid Archway.\nWhen Arid Archway enters the battlefield, it, Tireless Provisioner, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Arid Archway trigger, returning it from the battlefield to your hand.\nResolve the Tireless Provisioner trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Arid Archway from your hand onto the battlefield.\nWhen Arid Archway enters the battlefield, it and Tireless Provisioner trigger.\nRepeat from step 4.",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 5281,
+   "missing": [
+    "Kodama of the East Tree",
+    "Arid Archway"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "224-1257-1671",
+   "cards": [
+    "Retreat to Coralhelm",
+    "Walking Atlas",
+    "Simic Growth Chamber"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 5196,
+   "steps": "Activate Walking Atlas by tapping it, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Retreat to Coralhelm trigger.\nResolve the Simic Growth Chamber trigger, returning itself from the battlefield to your hand.\nResolve the Retreat to Coralhelm trigger, untapping Walking Atlas.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 5196,
+   "missing": [
+    "Retreat to Coralhelm",
+    "Walking Atlas"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "4222-7008",
+   "cards": [
+    "Badgermole Cub",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite green mana"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 5037,
+   "steps": "Cast Badgermole Cub by paying {1}{G}, When it enters, its first ability triggers, earthbending a land that can produce at least {U}.\nCast Freed from the Real by paying its mana cost, attaching it to the earthbent land.\nActivate the land by tapping it, adding at least {U}.\nBadgermole Cub's second ability triggers, adding {G}.\nActivate Freed from the Real by paying {U}, untapping the land.\nRepeat from step 3.",
+   "prereq": "You control an untapped land that can tap to produce at least {U}.",
+   "edhrec_decks": 5037,
+   "missing": [
+    "Badgermole Cub",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "224-872-1671",
+   "cards": [
+    "Retreat to Coralhelm",
+    "Scaled Herbalist",
+    "Simic Growth Chamber"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 5016,
+   "steps": "Activate Scaled Herbalist by tapping it, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Retreat to Coralhelm trigger.\nResolve the Simic Growth Chamber trigger, returning itself from the battlefield to your hand.\nResolve the Retreat to Coralhelm trigger, untapping Scaled Herbalist.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 5016,
+   "missing": [
+    "Retreat to Coralhelm",
+    "Scaled Herbalist"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-2907-5621",
+   "cards": [
+    "Kodama of the East Tree",
+    "Scute Swarm",
+    "Arid Archway"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "G",
+   "bracket": "E",
+   "popularity": 4870,
+   "steps": "Play Arid Archway.\nWhen Arid Archway enters the battlefield, it, Scute Swarm, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Arid Archway trigger, returning it from the battlefield to your hand.\nResolve the Scute Swarm trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Arid Archway from your hand onto the battlefield.\nWhen Arid Archway enters the battlefield, it and Scute Swarm trigger.\nRepeat from step 4.",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 4870,
+   "missing": [
+    "Kodama of the East Tree",
+    "Arid Archway"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "3096-4400",
+   "cards": [
+    "Hermit Druid",
+    "Jace, Wielder of Mysteries"
+   ],
+   "produces": [
+    "Win the game"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4856,
+   "steps": "Activate Hermit Druid by paying {G} and tapping it, reveal cards from the top of your library and then putting them into your graveyard.\nActivate Jace's first loyalty ability by putting a loyalty counter on it, causing target player to mill two and drawing you a card.\nJace triggers, winning you the game.",
+   "prereq": "Hermit Druid does not have summoning sickness.\nYou have no basic lands in library.",
+   "edhrec_decks": 4856,
+   "missing": [
+    "Hermit Druid",
+    "Jace, Wielder of Mysteries"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "224-1671-2248",
+   "cards": [
+    "Retreat to Coralhelm",
+    "Simic Growth Chamber",
+    "Skyshroud Ranger"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 4792,
+   "steps": "Activate Skyshroud Ranger by tapping it, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Retreat to Coralhelm trigger.\nResolve the Simic Growth Chamber trigger, returning itself from the battlefield to your hand.\nResolve the Retreat to Coralhelm trigger, untapping Skyshroud Ranger.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 4792,
+   "missing": [
+    "Retreat to Coralhelm",
+    "Skyshroud Ranger"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1637-3946-4426",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4649,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 4649,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1362-1479-3875",
+   "cards": [
+    "Kodama of the East Tree",
+    "Tireless Provisioner",
+    "Oboro, Palace in the Clouds"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens",
+    "Infinite Food tokens",
+    "Infinite Treasure tokens",
+    "Infinite colored mana",
+    "Infinite landfall triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4595,
+   "steps": "Play Oboro, Palace in the Clouds.\nWhen Oboro, Palace in the Clouds enters the battlefield, Tireless Provisioner and Kodama of the East Tree trigger.\nIn response, activate Oboro's first ability by tapping it, adding {U}.\nActivate Oboro's last ability by paying {1}, returning it from the battlefield to your hand.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Tireless Provisioner trigger, creating a token.\nWhen the token enters the battlefield, Kodama of the East Tree triggers, putting Oboro from your hand onto the battl",
+   "prereq": "",
+   "edhrec_decks": 4595,
+   "missing": [
+    "Kodama of the East Tree",
+    "Oboro, Palace in the Clouds"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1362-1479-2907",
+   "cards": [
+    "Kodama of the East Tree",
+    "Oboro, Palace in the Clouds",
+    "Scute Swarm"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4310,
+   "steps": "Play Oboro, Palace in the Clouds.\nWhen Oboro, Palace in the Clouds enters the battlefield, Scute Swarm and Kodama of the East Tree trigger.\nIn response, activate Oboro's first ability by tapping it, adding {U}.\nActivate Oboro's last ability by paying {1}, returning it from the battlefield to your hand.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Scute Swarm trigger, creating a token.\nWhen the token enters the battlefield, Kodama of the East Tree triggers, putting Oboro from your hand onto the battlefield.\nWhen Oboro",
+   "prereq": "",
+   "edhrec_decks": 4310,
+   "missing": [
+    "Kodama of the East Tree",
+    "Oboro, Palace in the Clouds"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2743-5352",
+   "cards": [
+    "Doppelgang",
+    "Biovisionary"
+   ],
+   "produces": [
+    "Win the game"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 4205,
+   "steps": "Cast Doppelgang by paying {9}{G}{U}, creating three token copies of Biovisionary and three token copies of two other permanents.\nAt the beginning of your end step, each Biovisionary triggers.\nResolve the first tirgger, causing you to win the game.",
+   "prereq": "There are at least two other permanents on the battlefield.",
+   "edhrec_decks": 4205,
+   "missing": [
+    "Doppelgang",
+    "Biovisionary"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "648-2021",
+   "cards": [
+    "Body of Research",
+    "Simic Ascendancy"
+   ],
+   "produces": [
+    "Win the game at the beginning of your next upkeep"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4203,
+   "steps": "Cast Body of Research by paying {G}{G}{G}{U}{U}{U}, creating a 0/0 Fractal creature token, then putting a +1/+1 counter on it for each card in your library.\nSimic Ascendancy triggers, putting that many growth counters on itself.\nAt the beginning of your next upkeep, Simic Ascendancy triggers, causing you to win the game.",
+   "prereq": "Your library size is at least twenty.",
+   "edhrec_decks": 4203,
+   "missing": [
+    "Body of Research",
+    "Simic Ascendancy"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4011-4377-4426",
+   "cards": [
+    "Walk the Aeons",
+    "Azusa, Lost but Seeking",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 4140,
+   "steps": "Play Islands from your graveyard until you control at least three Islands.\nCast Walk the Aeons for its buyback cost by paying {4}{U}{U} and sacrificing three Islands, taking an extra turn after this one.\nPass the turn.\nRepeat.",
+   "prereq": "You have at least three Islands between your hand, battlefield, and graveyard.",
+   "edhrec_decks": 4140,
+   "missing": [
+    "Walk the Aeons"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1494-2356",
+   "cards": [
+    "Sage of Hours",
+    "Ezuri, Claw of Progress"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 4125,
+   "steps": "At the beginning of your combat phase, Ezuri triggers, putting at least five +1/+1 counters on Sage of Hours.\nActivate Sage of Hours by removing all +1/+1 counters from it, causing you to take at least one extra turn after this one.\nRepeat each turn.",
+   "prereq": "You have at least 5 experience counters.",
+   "edhrec_decks": 4125,
+   "missing": [
+    "Sage of Hours",
+    "Ezuri, Claw of Progress"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1637-2573-3946",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Crucible of Worlds"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4012,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 4012,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1636-2205",
+   "cards": [
+    "Intruder Alarm",
+    "Imperious Perfect"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite untap of creatures you control",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 4007,
+   "steps": "Pay {G} and tap Imperious Perfect to create a 1/1 Elf.\nThe Elf enters untapping all creatures you control.\nRepeat.",
+   "prereq": "Imperious Perfect does not have summoning sickness.",
+   "edhrec_decks": 4007,
+   "missing": [
+    "Intruder Alarm",
+    "Imperious Perfect"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1883-4772",
+   "cards": [
+    "Replication Technique",
+    "Doubling Season"
+   ],
+   "produces": [
+    "Near-infinite creature tokens",
+    "Near-infinite creature ETB"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3843,
+   "steps": "Cast Replication Technique by paying {4}{U}, targeting Doubling Season.\nReplication Technique's demonstrate ability triggers, causing you to copy it, with the copy targeting Doubling Season.\nResolve the copy of Replcation Technique, creating two token copies of Doubling Season.\nResolve the original Replication Technique, creating eight token copies of Doubling Season.\nCreate a creature token, causing you to instead create 2,048 creature tokens.",
+   "prereq": "You have a way to create a creature token.",
+   "edhrec_decks": 3843,
+   "missing": [
+    "Replication Technique",
+    "Doubling Season"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3201-4222",
+   "cards": [
+    "Arixmethes, Slumbering Isle",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite green mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3750,
+   "steps": "Activate Arixmethes, adding {U}{G}.\nActivate Freed from the Real, untapping Arixmethes.\nRepeat.",
+   "prereq": "Arixmethes does not have summoning sickness.\nArixmethes has no slumber counters on it.\nFreed from the Real attached to Arixmethes.",
+   "edhrec_decks": 3750,
+   "missing": [
+    "Arixmethes, Slumbering Isle",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4823-5352",
+   "cards": [
+    "Doppelgang",
+    "Timeless Witness"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite storm count",
+    "Infinite creature tokens",
+    "Infinite magecraft triggers",
+    "Infinite landfall triggers",
+    "Infinite copies of all permanents",
+    "Infinite mana permanents you control can produce",
+    "Return all cards from your graveyard to your hand"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 3736,
+   "steps": "Cast Doppelgang by paying {15}{G}{U}, creating five token copies of Timeless Witness and of the four mana-producing permanents.\nWhen the Timeless Witness tokens enter the battlefield, they trigger, returning Doppelgang and up to four other instant or sorcery cards from your graveyard to your hand.\nActivate seventeen of the mana-producing permanent tokens by tapping them, adding at least {15}{G}{U}.\nRepeat.\nOnce you have infinite tokens and mana, you may instead target any other permanents using Doppelgang.",
+   "prereq": "There are four permanents on the battlefield that can collectively tap to produce at least {2}{G}{U}.",
+   "edhrec_decks": 3736,
+   "missing": [
+    "Doppelgang",
+    "Timeless Witness"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "751-4191",
+   "cards": [
+    "Aluren",
+    "Shrieking Drake"
+   ],
+   "produces": [
+    "Infinite creature LTB",
+    "Infinite storm count",
+    "Infinite creature ETB"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 3733,
+   "steps": "Cast Shrieking Drake without paying its mana cost due to Aluren.\nWhen Shrieking Drake enters, it triggers, returning itself from the battlefield to your hand.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 3733,
+   "missing": [
+    "Aluren",
+    "Shrieking Drake"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "430-2567-2743",
+   "cards": [
+    "Esix, Fractal Bloom",
+    "Biovisionary",
+    "Avenger of Zendikar"
+   ],
+   "produces": [
+    "Win the game"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 3723,
+   "steps": "Cast Avenger of Zendikar by paying {5}{G}{G}.\nAvenger of Zendikar enters the battlefield, creating at least three token copies of Biovisionary due to Esix.\nAt the beginning of your end step, each Biovisionary triggers.\nResolve the first Biovisionary trigger, causing you to win the game.",
+   "prereq": "You have not created any tokens this turn.\nYou control at least three lands.",
+   "edhrec_decks": 3723,
+   "missing": [
+    "Esix, Fractal Bloom",
+    "Biovisionary"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-1671-3585",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Greensleeves, Maro-Sorcerer"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 3671,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Greensleeves, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Greensleeves trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Greensleeves trigger.\nRepeat from st",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 3671,
+   "missing": [
+    "Kodama of the East Tree",
+    "Greensleeves, Maro-Sorcerer"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2047-3340",
+   "cards": [
+    "Bootleggers' Stash",
+    "Mechanized Production"
+   ],
+   "produces": [
+    "Win the game at the beginning of your next upkeep"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3660,
+   "steps": "On the end step before your turn, activate all lands you control by tapping them, creating that many Treasure tokens.\nAt the beginning of your upkeep, Mechanized Production triggers, creating a token copy of the artifact it is attached to and causing you to win the game.",
+   "prereq": "You control at least eight in any combination of lands and/or Treasure tokens.",
+   "edhrec_decks": 3660,
+   "missing": [
+    "Bootleggers' Stash",
+    "Mechanized Production"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1494-6755",
+   "cards": [
+    "Ouroboroid",
+    "Sage of Hours"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 3585,
+   "steps": "At the beginning of your combat phase, Ouroboroid triggers, putting at least five +1/+1 counters on each creature you control.\nActivate Sage of Hours by removing all +1/+1 counters from it, causing you to take at least one extra turn after this one.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 3585,
+   "missing": [
+    "Ouroboroid",
+    "Sage of Hours"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1636-5900",
+   "cards": [
+    "Intruder Alarm",
+    "Lilysplash Mentor"
+   ],
+   "produces": [
+    "Infinite blinking",
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite mana creatures you control can produce",
+    "Infinite untap of most creatures you control"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3570,
+   "steps": "Activate all mana-producing creatures you control by tapping them, adding at least enough mana to activate Lilysplash Mentor.\nPay the mana cost to activate Lilysplash Mentor's ability, exiling another creature you control and returning it to the battlefield with a +1/+1 counter.\nIntruder Alarm triggers, untapping all creatures.\nRepeat.",
+   "prereq": "Creatures you control can tap for at least enough mana to activate your blink effect.",
+   "edhrec_decks": 3570,
+   "missing": [
+    "Intruder Alarm",
+    "Lilysplash Mentor"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1883-2557",
+   "cards": [
+    "Replication Technique",
+    "Parallel Lives"
+   ],
+   "produces": [
+    "Near-infinite creature tokens",
+    "Near-infinite creature ETB"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3550,
+   "steps": "Cast Replication Technique by paying {4}{U}, targeting Parallel Lives.\nReplication Technique's demonstrate ability triggers, causing you to copy it, with the copy targeting Parallel Lives.\nResolve the copy of Replcation Technique, creating two token copies of Parallel Lives.\nResolve the original Replication Technique, creating eight token copies of Parallel Lives.\nCreate a creature token, causing you to instead create 2,048 creature tokens.",
+   "prereq": "You have a way to create a creature token.",
+   "edhrec_decks": 3550,
+   "missing": [
+    "Replication Technique",
+    "Parallel Lives"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "3990-4019",
+   "cards": [
+    "Vigean Graftmage",
+    "Incubation Druid"
+   ],
+   "produces": [
+    "Infinite mana lands you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3453,
+   "steps": "Activate Incubation Druid's first ability by tapping it, adding {U}{U}{U}.\nActivate Vigean Graftmage by paying {1}{U}, untapping Incubation Druid.\nRepeat.",
+   "prereq": "Incubation Druid does not have summoning sickness.\nIncubation Druid has at least one +1/+1 counter on it.\nYou control a land that can produce {U}.",
+   "edhrec_decks": 3453,
+   "missing": [
+    "Vigean Graftmage",
+    "Incubation Druid"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1637-3946-4935",
+   "cards": [
+    "Glacial Chasm",
+    "Aesi, Tyrant of Gyre Strait",
+    "Conduit of Worlds"
+   ],
+   "produces": [
+    "Prevent all damage that would be dealt to you",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3373,
+   "steps": "Play Glacial Chasm either from your hand or from your graveyard.\nWhen Glacial Chasm enters the battlefield, its second ability triggers, causing you to sacrifice another land you control.\nPlay any land from your graveyard.\nAt the beginning of your next upkeep, Glacial Chasm's cumulative upkeep ability triggers, allowing you to choose not to pay the cost and sacrifice it instead.\nRepeat.",
+   "prereq": "You control another land.",
+   "edhrec_decks": 3373,
+   "missing": [
+    "Glacial Chasm"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1744-3430",
+   "cards": [
+    "Nyxbloom Ancient",
+    "Rite of Replication"
+   ],
+   "produces": [
+    "Near-infinite mana permanents you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "C",
+   "popularity": 3298,
+   "steps": "Cast Rite of Replication with kicker by paying {7}{U}{U}, creating five token copies of Nyxbloom Ancient.\nWhenever you tap a permanent for mana, you will add 729 times as much mana due to the Nyxbloom Ancients.",
+   "prereq": "",
+   "edhrec_decks": 3298,
+   "missing": [
+    "Nyxbloom Ancient",
+    "Rite of Replication"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "224-1671-6628",
+   "cards": [
+    "Retreat to Coralhelm",
+    "Simic Growth Chamber",
+    "PuPu UFO"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 3268,
+   "steps": "Activate PuPu UFO by tapping it, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Retreat to Coralhelm trigger.\nResolve the Simic Growth Chamber trigger, returning itself from the battlefield to your hand.\nResolve the Retreat to Coralhelm trigger, untapping PuPu UFO.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 3268,
+   "missing": [
+    "Retreat to Coralhelm",
+    "PuPu UFO"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "579-4222",
+   "cards": [
+    "Mana Reflection",
+    "Freed from the Real"
+   ],
+   "produces": [
+    "Infinite blue mana",
+    "Infinite mana creatures you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3267,
+   "steps": "Activate the mana-producing creature by tapping it, adding at least {U}{U} due to Mana Reflection.\nActivate Freed from the Real by paying {U}, untapping the creature.\nRepeat.",
+   "prereq": "You control a creature that can tap to produce at least {U}, and Freed from the Real is attached to that creature.",
+   "edhrec_decks": 3267,
+   "missing": [
+    "Mana Reflection",
+    "Freed from the Real"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1671-5449-5478-5702",
+   "cards": [
+    "Springheart Nantuko",
+    "Spelunking",
+    "Simic Growth Chamber",
+    "Oracle of Mul Daya"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite landfall triggers",
+    "Infinite creature ETB",
+    "Infinite blue mana",
+    "Infinite green mana"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 3214,
+   "steps": "Play Simic Growth Chamber. When it enters untapped due to Spelunking, Simic Growth Chamber and Springheart Nantuko trigger.\nHolding priority, activate Simic Growth Chamber by tapping it, adding {G}{U}.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Springheart Nantuko trigger, causing you to pay {1}{G} to create a token copy of Oracle of Mul Daya.\nBecause of the additional Oracle of Mul Daya token, you can play an additional land this turn. \nRepeat.",
+   "prereq": "You are able to play a land this turn",
+   "edhrec_decks": 3214,
+   "missing": [
+    "Springheart Nantuko",
+    "Spelunking"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 4
+  },
+  {
+   "id": "1362-1479-3534",
+   "cards": [
+    "Kodama of the East Tree",
+    "Oboro, Palace in the Clouds",
+    "Field of the Dead"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "P",
+   "popularity": 3206,
+   "steps": "If Oboro is on the battlefield, tap it for {U}.\nActivate Oboro for {U}, returning it to your hand.\nPlay Oboro.\nField of the Dead and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, not putting anything onto the battlefield from your hand.\nResolve the Field of the Dead trigger, creating a 2/2 black Zombie creature token.\nKodama of the East Tree triggers.\nIn response to the Kodama of the East Tree trigger, tap Oboro for {U}.\nActivate Oboro, returning it to your hand.\nResolve the Kodama of the East Tree trigger, putting Oboro onto the battlefield from your hand.\nFiel",
+   "prereq": "You have not played a land this turn.\nYou control at least six differently named lands.",
+   "edhrec_decks": 3206,
+   "missing": [
+    "Kodama of the East Tree",
+    "Oboro, Palace in the Clouds"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "3525-7008",
+   "cards": [
+    "Badgermole Cub",
+    "Pemmin's Aura"
+   ],
+   "produces": [
+    "Infinite green mana"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 3203,
+   "steps": "Cast Badgermole Cub by paying {1}{G}, When it enters, its first ability triggers, earthbending a land that can produce at least {U}.\nCast Pemmin's Aura by paying its mana cost, attaching it to the earthbent land.\nActivate the land by tapping it, adding at least {U}.\nBadgermole Cub's second ability triggers, adding {G}.\nActivate Pemmin's Aura by paying {U}, untapping the land.\nRepeat from step 3.",
+   "prereq": "You control an untapped land that can tap to produce at least {U}.",
+   "edhrec_decks": 3203,
+   "missing": [
+    "Badgermole Cub",
+    "Pemmin's Aura"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "4011-4377-4482",
+   "cards": [
+    "Walk the Aeons",
+    "Azusa, Lost but Seeking",
+    "Ancient Greenwarden"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 3187,
+   "steps": "Play Islands from your graveyard until you control at least three Islands.\nCast Walk the Aeons for its buyback cost by paying {4}{U}{U} and sacrificing three Islands, taking an extra turn after this one.\nPass the turn.\nRepeat.",
+   "prereq": "You have at least three Islands between your hand, battlefield, and graveyard.",
+   "edhrec_decks": 3187,
+   "missing": [
+    "Walk the Aeons",
+    "Ancient Greenwarden"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "765-1479-3534",
+   "cards": [
+    "Kodama of the East Tree",
+    "Guildless Commons",
+    "Field of the Dead"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature tokens",
+    "Infinite landfall triggers"
+   ],
+   "identity": "G",
+   "bracket": "P",
+   "popularity": 3146,
+   "steps": "Play Guildless Commons.\nWhen Guildless Commons enters the battlefield, it, Field of the Dead, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Guildless Commons trigger, returning it from the battlefield to your hand.\nResolve the Field of the Dead trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Guildless Commons from your hand onto the battlefield.\nWhen Guildless Commons enters the battlefield, it and Field of the Dead trigger.\nRepeat from st",
+   "prereq": "You control seven or more lands with different names.\nYou are able to play a land this turn.",
+   "edhrec_decks": 3146,
+   "missing": [
+    "Kodama of the East Tree",
+    "Guildless Commons"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1253-4222",
+   "cards": [
+    "Freed from the Real",
+    "Gyre Engineer"
+   ],
+   "produces": [
+    "Infinite green mana"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 3037,
+   "steps": "Activate Gyre Engineer by tapping it, adding {U}{G}.\nActivate Freed from the Real by paying {U}, untapping Gyre Engineer.\nRepeat.",
+   "prereq": "Freed from the Real attached to Gyre Engineer.\nGyre Engineer does not have summoning sickness.",
+   "edhrec_decks": 3037,
+   "missing": [
+    "Freed from the Real",
+    "Gyre Engineer"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "589-6822",
+   "cards": [
+    "Fathom Mage",
+    "Lyla, Holographic Assistant"
+   ],
+   "produces": [
+    "Infinite card draw",
+    "Infinite draw triggers",
+    "Near-infinite +1/+1 counters on a creature"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 3011,
+   "steps": "Draw a card.\nLyla triggers, putting a +1/+1 counter on Fathom Mage.\nFathom Mage triggers, causing you to draw a card.\nRepeat from step 2.",
+   "prereq": "You have a way to draw a card.",
+   "edhrec_decks": 3011,
+   "missing": [
+    "Fathom Mage",
+    "Lyla, Holographic Assistant"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1432-3457--80",
+   "cards": [
+    "Ioreth of the Healing House",
+    "Seeker of Skybreak"
+   ],
+   "produces": [
+    "Infinite untap of legendary creatures you control",
+    "Infinite mana legendary creatures you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 2995,
+   "steps": "If Seeker of Skybreak is not your Ring-bearer, use the card that causes the Ring to tempt you to cause Seeker of Skybreak to become your Ring-bearer, thus making it legendary.\nActivate Ioreth's second ability by tapping it, untapping Seeker of Skybreak and another legendary creature.\nActivate Seeker of Skybreak by tapping it, untapping Ioreth.\nRepeat from step 2.",
+   "prereq": "Ioreth and Seeker of Skybreak do not have summoning sickness.\nThere is another legendary creature on the battlefield.",
+   "edhrec_decks": 2995,
+   "missing": [
+    "Ioreth of the Healing House",
+    "Seeker of Skybreak"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "81-4019",
+   "cards": [
+    "Kami of Whispered Hopes",
+    "Vigean Graftmage"
+   ],
+   "produces": [
+    "Infinite colored mana",
+    "Infinite untap of creatures you control that have a +1/+1 counter on them"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 2829,
+   "steps": "Activate Kami of Whispered Hopes by tapping it, adding at least {U}{U}{U}.\nActivate Vigean Graftmage by paying {1}{U}, untapping Kami of Whispered Hopes.\nRepeat.",
+   "prereq": "Kami of Whispered Hopes has at least one +1/+1 counter on it, has power 3 or greater, and does not have summoning sickness.",
+   "edhrec_decks": 2829,
+   "missing": [
+    "Kami of Whispered Hopes",
+    "Vigean Graftmage"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "1479-1671-2719",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Sakashima of a Thousand Faces"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 2757,
+   "steps": "Play Simic Growth Chamber.\nKodama of the East Tree, Sakashima of a Thousand Faces, and Simic Growth Chamber trigger.\nResolve the Sakashima of a Thousand Faces trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it to your hand.\nResolve the Kodama of the East Tree trigger, putting Simic Growth Chamber onto the battlefield.\nSakashima of a Thousand Faces and Simic Growth Chamber trigger.\nResolve the Simic Growth Chamber trigger, returning it to your hand.\nResolve the Sakashima of a Thousand Faces token's trigger, putting S",
+   "prereq": "",
+   "edhrec_decks": 2757,
+   "missing": [
+    "Kodama of the East Tree",
+    "Sakashima of a Thousand Faces"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "3430-3542",
+   "cards": [
+    "Palinchron",
+    "Nyxbloom Ancient"
+   ],
+   "produces": [
+    "Infinite creature ETB",
+    "Infinite creature LTB",
+    "Infinite mana lands you control can produce",
+    "Infinite storm count"
+   ],
+   "identity": "GU",
+   "bracket": "O",
+   "popularity": 2692,
+   "steps": "Cast Palinchron for {5}{U}{U}.\nPalinchron enters the battlefield, untapping up to seven lands you control that can tap to produce at least {2}{U}{U}.\nActivate up to seven lands you control by tapping them, adding at least {6} and six {U}.\nActivate Palinchron by paying {2}{U}{U}, returning it to your hand.\nRepeat.",
+   "prereq": "You control up to seven lands that can tap to produce at least {2}{U}{U}.",
+   "edhrec_decks": 2692,
+   "missing": [
+    "Palinchron",
+    "Nyxbloom Ancient"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 2
+  },
+  {
+   "id": "2573-4011-4377",
+   "cards": [
+    "Walk the Aeons",
+    "Azusa, Lost but Seeking",
+    "Crucible of Worlds"
+   ],
+   "produces": [
+    "Lock",
+    "Infinite turns"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 2677,
+   "steps": "Play Islands from your graveyard until you control at least three Islands.\nCast Walk the Aeons for its buyback cost by paying {4}{U}{U} and sacrificing three Islands, taking an extra turn after this one.\nPass the turn.\nRepeat.",
+   "prereq": "You have at least three Islands between your hand, battlefield, and graveyard.",
+   "edhrec_decks": 2677,
+   "missing": [
+    "Walk the Aeons"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-3875-4270",
+   "cards": [
+    "Kodama of the East Tree",
+    "Trade Routes",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens",
+    "Infinite colored mana",
+    "Infinite lifegain triggers",
+    "Infinite lifegain",
+    "Infinite Treasure tokens",
+    "Infinite landfall triggers",
+    "Infinite Food tokens"
+   ],
+   "identity": "GU",
+   "bracket": "S",
+   "popularity": 2639,
+   "steps": "Play any land.\nWhen the land enters the battlefield, Kodama and Tireless Provisioner trigger.\nResolve the Kodama trigger, putting nothing from your hand onto the battlefield.\nResolve the Tireless Provisioner trigger, creating a Treasure token.\nWhen the Treasure enters the battlefield, Kodama triggers.\nHolding priority, activate the Treasure by tapping and sacrificing it, adding {1}.\nActivate Trade Routes' first ability by paying {1}, returning a land from the battlefield to your hand.\nResolve the Kodama trigger, putting a land from your hand onto the battlefield.\nWhen the land enters the battl",
+   "prereq": "You have a land card in hand.\nYou are able to play a land this turn.",
+   "edhrec_decks": 2639,
+   "missing": [
+    "Kodama of the East Tree",
+    "Trade Routes"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-1671-3908",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Spark Double"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 2569,
+   "steps": "Play Simic Growth Chamber.\nKodama of the East Tree, Spark Double, and Simic Growth Chamber trigger.\nResolve the Spark Double trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it to your hand.\nResolve the Kodama of the East Tree trigger, putting Simic Growth Chamber onto the battlefield.\nSpark Double and Simic Growth Chamber trigger.\nResolve the Simic Growth Chamber trigger, returning it to your hand.\nResolve the Spark Double token's trigger, putting Simic Growth Chamber onto the battlefield.\nKodama of the East Tree an",
+   "prereq": "",
+   "edhrec_decks": 2569,
+   "missing": [
+    "Kodama of the East Tree",
+    "Spark Double"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "774-1671-3470",
+   "cards": [
+    "Patron of the Moon",
+    "Simic Growth Chamber",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 2125,
+   "steps": "Activate Patron of the Moon by paying {1}, putting Simic Growth Chamber from your hand onto the battlefield tapped.\nWhen Simic Growth Chamber enters the battlefield, it and Lotus Cobra trigger.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Lotus Cobra trigger, adding {1}.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 2125,
+   "missing": [
+    "Patron of the Moon"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1637-4377-4423-4426",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Ramunap Excavator"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 1917,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands.",
+   "edhrec_decks": 1917,
+   "missing": [
+    "Walk the Aeons",
+    "Mystic Sanctuary"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 4
+  },
+  {
+   "id": "224-1671-1993",
+   "cards": [
+    "Retreat to Coralhelm",
+    "Simic Growth Chamber",
+    "Budoka Gardener // Dokai, Weaver of Life"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 1895,
+   "steps": "Activate Budoka Gardener by tapping it, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Retreat to Coralhelm trigger.\nResolve the Simic Growth Chamber trigger, returning itself from the battlefield to your hand.\nResolve the Retreat to Coralhelm trigger, untapping Budoka Gardener\nRepeat.",
+   "prereq": "You control fewer than nine lands.",
+   "edhrec_decks": 1895,
+   "missing": [
+    "Retreat to Coralhelm",
+    "Budoka Gardener"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "2573-4377-4423-5155",
+   "cards": [
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Crucible of Worlds",
+    "Exploration"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 1411,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard, then play Mystic Sanctuary from your graveyard.\nWhen Mystic Sanctuary enters the battlefield, it triggers, putting Walk the Aeons on top of your library from your graveyard.\nMove",
+   "prereq": "You control at least four Islands.",
+   "edhrec_decks": 1411,
+   "missing": [
+    "Walk the Aeons",
+    "Mystic Sanctuary"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 4
+  },
+  {
+   "id": "1637-2573-4377-4423",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Crucible of Worlds"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 1270,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands.",
+   "edhrec_decks": 1270,
+   "missing": [
+    "Walk the Aeons",
+    "Mystic Sanctuary"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 4
+  },
+  {
+   "id": "1479-1671-3703",
+   "cards": [
+    "Kodama of the East Tree",
+    "Simic Growth Chamber",
+    "Sporemound"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 1269,
+   "steps": "Play Simic Growth Chamber.\nWhen Simic Growth Chamber enters the battlefield, it, Sporemound, and Kodama of the East Tree trigger.\nResolve the Kodama of the East Tree trigger, choosing not to put anything from your hand onto the battlefield.\nResolve the Simic Growth Chamber trigger, returning it from the battlefield to your hand.\nResolve the Sporemound trigger, creating a token.\nWhen the token enters the battlefield, Kodama triggers, putting Simic Growth Chamber from your hand onto the battlefield.\nWhen Simic Growth Chamber enters the battlefield, it and Sporemound trigger.\nRepeat from step 4.",
+   "prereq": "You are able to play a land this turn.",
+   "edhrec_decks": 1269,
+   "missing": [
+    "Kodama of the East Tree",
+    "Sporemound"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1637-4377-4423-4935",
+   "cards": [
+    "Aesi, Tyrant of Gyre Strait",
+    "Walk the Aeons",
+    "Mystic Sanctuary",
+    "Conduit of Worlds"
+   ],
+   "produces": [
+    "Infinite turns",
+    "Lock"
+   ],
+   "identity": "GU",
+   "bracket": "R",
+   "popularity": 945,
+   "steps": "Cast Walk the Aeons by paying {4}{U}{U}, sacrificing Mystic Sanctuary and two other Islands, causing you to take an extra turn after this one and returning Walk the Aeons to your hand.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nMove to your next turn.\nCast Walk the Aeons by paying {4}{U}{U}, causing you to take an extra turn after this one.\nPlay any Island except Mystic Sanctuary from your graveyard.\nWhen the land enters the battlefield, Aesi triggers, allowing you to draw a card.\nPlay Mystic Sa",
+   "prereq": "You control at least four Islands.",
+   "edhrec_decks": 945,
+   "missing": [
+    "Walk the Aeons",
+    "Mystic Sanctuary"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 4
+  },
+  {
+   "id": "774-1362-3470",
+   "cards": [
+    "Patron of the Moon",
+    "Oboro, Palace in the Clouds",
+    "Lotus Cobra"
+   ],
+   "produces": [
+    "Infinite landfall triggers"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 895,
+   "steps": "Activate Patron of the Moon by paying {1}, putting Oboro, Palace in the Clouds from your hand onto the battlefield tapped.\nWhen Oboro, Palace in the Clouds enters the battlefield, Lotus Cobra triggers, adding one mana of any color.\nActivate Oboro's first ability by tapping it, adding {U}.\nActivate Oboro's last ability by paying {1}, returning it from the battlefield to your hand.\nRepeat.",
+   "prereq": "",
+   "edhrec_decks": 895,
+   "missing": [
+    "Patron of the Moon",
+    "Oboro, Palace in the Clouds"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-2907-4543",
+   "cards": [
+    "Kodama of the East Tree",
+    "Trench Behemoth",
+    "Scute Swarm"
+   ],
+   "produces": [
+    "Infinite creature tokens",
+    "Infinite creature ETB",
+    "Infinite landfall triggers",
+    "Infinite mana basic lands you control can produce"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 704,
+   "steps": "Play a land card from your hand.\nKodama, Trench Behemoth and each Scute Swarm trigger.\nIf the land played was a basic land, you may activate it by tapping it, adding at least {1}.\nResolve the Kodama trigger, choosing to put nothing onto the battlefield from your hand.\nResolve the Trench Behemoth trigger, targeting any creature an opponent controls.\nResolve a Scute Swarm trigger, creating either a 1/1 Insect creature token or a token copy of Scute Swarm.\nThe creature token enters the battlefield, triggering Kodama.\nHolding priority, activate Trench Behemoth by returning a land from the battlefi",
+   "prereq": "You have a land card in hand.",
+   "edhrec_decks": 704,
+   "missing": [
+    "Kodama of the East Tree",
+    "Trench Behemoth"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
+  },
+  {
+   "id": "1479-3875-4543",
+   "cards": [
+    "Kodama of the East Tree",
+    "Trench Behemoth",
+    "Tireless Provisioner"
+   ],
+   "produces": [
+    "Infinite artifact ETB",
+    "Infinite artifact LTB",
+    "Infinite artifact sacrifice triggers",
+    "Infinite artifact tokens",
+    "Infinite colored mana",
+    "Infinite creature ETB",
+    "Infinite Food tokens",
+    "Infinite landfall triggers",
+    "Infinite lifegain",
+    "Infinite lifegain triggers",
+    "Infinite Treasure tokens"
+   ],
+   "identity": "GU",
+   "bracket": "E",
+   "popularity": 634,
+   "steps": "Play a land card from your hand.\nKodama, Trench Behemoth and Tireless Provisioner trigger.\nResolve the Kodama trigger, choosing to put nothing onto the battlefield from your hand.\nResolve the Trench Behemoth trigger, targeting any creature an opponent controls.\nResolve the Tireless Provisioner trigger, creating a Food or a Treasure artifact token.\nThe Food or Treasure enters the battlefield, triggering Kodama.\nHolding priority, activate Trench Behemoth by returning a land from the battlefield to your hand, untapping Trench Behemoth.\nResolve the Kodama trigger, putting a land onto the battlefie",
+   "prereq": "You have a land card in hand.",
+   "edhrec_decks": 634,
+   "missing": [
+    "Kodama of the East Tree",
+    "Trench Behemoth"
+   ],
+   "source": "edhrec:pages",
+   "n_cards": 3
   }
  ]
 }
