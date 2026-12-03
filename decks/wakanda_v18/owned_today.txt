@@ -1,0 +1,96 @@
+# Wakanda - owned-only list (3 Dec 2026)
+# Commander
+1 T'Challa, the Black Panther
+
+# Creatures (8)
+1 Bast, Panther Goddess  (swapped in)
+1 Brightglass Gearhulk
+1 Eternal Witness  (swapped in)
+1 Kuldotha Forgemaster  (swapped in)
+1 Puresteel Paladin
+1 Sram, Senior Edificer
+1 Stoneforge Mystic
+1 W'Kabi, Shield of the Nation
+
+# Equipment (18)
+1 Batterskull  (swapped in)
+1 Blackblade Reforged  (swapped in)
+1 Colossus Hammer  (swapped in)
+1 Commander's Plate  (swapped in)
+1 Conqueror's Flail
+1 Genji Glove
+1 Grafted Exoskeleton
+1 Hammer of Nazahn
+1 Kaldra Compleat  (swapped in)
+1 Lightning Greaves
+1 Mithril Coat  (swapped in)
+1 Nettlecyst
+1 Shadowspear
+1 Swiftfoot Boots
+1 Sword of Feast and Famine
+1 Sword of Fire and Ice  (swapped in)
+1 Umezawa's Jitte  (swapped in)
+1 Vibranium Strike Gauntlets  (swapped in)
+
+# Artifacts (11)
+1 Arcane Signet
+1 Chimil, the Inner Sun
+1 Commander's Sphere  (swapped in)
+1 Fellwar Stone
+1 Mox Amber
+1 Mox Opal
+1 Shuri's Fabricator  (swapped in)
+1 Sol Ring
+1 Talisman of Unity
+1 The One Ring
+1 Thran Dynamo
+
+# Enchantments (3)
+1 Sigarda's Aid
+1 Utopia Sprawl  (swapped in)
+1 Wild Growth  (swapped in)
+
+# Instants & sorceries (19)
+1 Akroma's Will
+1 Chord of Calling
+1 Eladamri's Call
+1 Enlightened Tutor  (swapped in)
+1 Flawless Maneuver
+1 Generous Gift  (swapped in)
+1 Harmonize
+1 Heroic Intervention
+1 Nature's Lore
+1 Nature's Rhythm
+1 Open the Armory
+1 Path to Exile  (swapped in)
+1 Steelshaper's Gift
+1 Summoner's Pact  (swapped in)
+1 Swords to Plowshares  (swapped in)
+1 Sylvan Tutor
+1 Tamiyo's Safekeeping
+1 Valorous Stance  (swapped in)
+1 Veil of Summer  (swapped in)
+
+# Planeswalker (1)
+1 Tezzeret, Cruel Captain
+
+# Lands (39)
+1 Ancient Den
+1 Ancient Tomb
+1 Boseiju, Who Endures
+1 Brushland
+1 Command Tower
+1 Eiganjo, Seat of the Empire
+1 Horizon Canopy
+1 Inventors' Fair
+1 Lush Portico
+1 Mutavault  (swapped in)
+1 Savannah
+1 Sunpetal Grove
+1 Temple Garden
+1 The Great Mound
+1 Tree of Tales
+1 Urza's Saga
+1 Windswept Heath
+11 Forest
+11 Plains
