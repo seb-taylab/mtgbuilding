@@ -1,0 +1,5 @@
+CUT: ['Goldnight Commander']
+ADD: ['Exotic Orchard']
+  Exotic Orchard | None | Land | {T}: Add one mana of any color that a land an opponent controls could produce.
+ANSWERS (removal, counters, locks): 9 -> 9
+LEGALITY / GC / COMBOS: PASS
