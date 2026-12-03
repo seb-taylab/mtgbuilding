@@ -3,7 +3,7 @@ compared field by field against the latest Scryfall Oracle bulk file (Scryfall =
 Usage: python3 tools/oracle_check.py <oracle-cards.jsonl.gz>"""
 import json, gzip, re, sys, glob, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DECKS = ['wakanda_v16', 'winota_v14', 'aesi_landfall_v10', 'arcum_v63', 'pod_shera_assumed']
+DECKS = ['wakanda_v16', 'winota_v14', 'aesi_landfall_v10', 'arcum_v64', 'pod_shera_assumed']
 def rec(c):
     f = c.get('card_faces', [c])
     return dict(name=c['name'], type=c['type_line'], mv=float(c.get('cmc', 0)), cost=f[0].get('mana_cost', '') or c.get('mana_cost', ''),

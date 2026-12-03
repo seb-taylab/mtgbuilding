@@ -14,7 +14,9 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 | arcum_v60 | v5.10 | Trickbind -> Rapid Hybridization | built, not gated (Revoker screened stronger) |
 | arcum_v61 | v5.11 | Trickbind -> Phyrexian Revoker | adopted (+0.84, all 17 situations), then superseded by v5.12 |
 | arcum_v62 | v5.12 | Lightning Greaves -> Thousand-Year Elixir (proxy - not owned) | adopted (+1.45, all 17 situations), then superseded by v5.13 |
-| **arcum_v63** | **v5.13** | Tezzeret the Seeker + Colossal Whale -> Myr Galvanizer + Clock of Omens (EDHREC combo pieces; Galvanizer not owned) | **adopted** (+1.18, all 17 situations; owner delegated) |
+| arcum_v63 | v5.13 | Tezzeret the Seeker + Colossal Whale -> Myr Galvanizer + Clock of Omens (EDHREC combo pieces; Galvanizer not owned) | adopted (+1.18, all 17 situations; owner delegated), then superseded by v5.14 |
+| **arcum_v64** | **v5.14** | Crystalline Entity -> Sink into Stupor (played as an untapped Island for 3 life; not owned) | **adopted** (+1.06, all 17 situations; owner delegated) |
+| winota_v15 | - | Goldnight Commander -> Exotic Orchard | rejected (+0.84 [-0.15], not clear in every situation) |
 
 ## Winota
 | winota_v13 | v13 | previous list | superseded |

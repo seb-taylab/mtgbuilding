@@ -7,7 +7,7 @@ import core
 from core import card
 COMBAT = {'flying', 'first strike', 'double strike', 'trample', 'menace', 'vigilance', 'deathtouch', 'lifelink', 'reach', 'haste', 'indestructible',
           'hexproof', 'shroud', 'infect', 'toxic', 'ward', 'protection', 'flash', 'defender', 'skulk', 'shadow', 'horsemanship', 'fear', 'intimidate', 'exalted', 'prowess', 'annihilator', 'afflict', 'battalion', 'mobilize'}
-DECKS = [('sim_wakanda', 'wakanda_v16'), ('sim_winota', 'winota_v14'), ('sim_landfall', 'aesi_landfall_v10'), ('sim_arcum', 'arcum_v63')]
+DECKS = [('sim_wakanda', 'wakanda_v16'), ('sim_winota', 'winota_v14'), ('sim_landfall', 'aesi_landfall_v10'), ('sim_arcum', 'arcum_v64')]
 seen = set()
 for modn, deck in DECKS:
     m = importlib.import_module(modn); D, C = core.load('../decks/' + deck)

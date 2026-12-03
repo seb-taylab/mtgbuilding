@@ -1,0 +1,22 @@
+CUT: ['Crystalline Entity']
+ADD: ['Sink into Stupor // Soporific Springs']
+  Sink into Stupor // Soporific Springs | {1}{U}{U} | Instant // Land | Return target spell or nonland permanent an opponent controls to its owner's hand. / // / As this land enters, you may pay 3 life. If you don't, it enters tapped. / {T}: Add {U}.
+ANSWERS (removal, counters, locks): 9 -> 9
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   1.06 [  0.46,  1.67]  A T8/pw [14.6, 37.9]  B T8/pw [14.9, 39.2]
+answers worth less                     gain   0.97 [  0.37,  1.58]  A T8/pw [14.6, 37.4]  B T8/pw [15.0, 38.5]
+answers worth more                     gain   1.06 [  0.46,  1.67]  A T8/pw [14.6, 37.9]  B T8/pw [14.9, 39.2]
+locks worth less                       gain   1.06 [  0.46,  1.67]  A T8/pw [14.6, 37.9]  B T8/pw [14.9, 39.2]
+locks worth more                       gain   1.06 [  0.46,  1.67]  A T8/pw [14.6, 37.9]  B T8/pw [14.9, 39.2]
+few must-answer threats                gain   1.16 [  0.55,  1.78]  A T8/pw [14.7, 38.2]  B T8/pw [15.2, 39.4]
+many must-answer threats               gain   1.43 [  0.81,  2.04]  A T8/pw [14.1, 37.5]  B T8/pw [14.7, 39.1]
+no control value at all                gain   0.88 [  0.25,  1.50]  A T8/pw [14.5, 37.1]  B T8/pw [14.9, 38.0]
+pilot holds answer mana                gain   1.18 [  0.57,  1.78]  A T8/pw [14.3, 37.3]  B T8/pw [14.8, 38.8]
+fast pod (they kill 1 turn sooner)     gain   0.72 [  0.14,  1.31]  A T8/pw [12.0, 25.6]  B T8/pw [12.3, 26.4]
+slow pod (1 turn later)                gain   0.97 [  0.35,  1.60]  A T8/pw [15.3, 41.4]  B T8/pw [15.7, 42.5]
+table always focuses us                gain   0.81 [  0.27,  1.35]  A T8/pw [10.6, 26.8]  B T8/pw [11.0, 27.6]
+table ignores us                       gain   1.77 [  1.15,  2.40]  A T8/pw [17.1, 48.6]  B T8/pw [17.9, 50.6]
+threat-heavy pod, answers matter       gain   1.43 [  0.81,  2.04]  A T8/pw [14.1, 37.5]  B T8/pw [14.7, 39.1]
+SECOND OPINION: PASS (base +1.06 [+0.46], worst fast pod (they kill 1 turn sooner) +0.72, clearly negative: none)
+ROBUST ../decks/arcum_v63 -> ../decks/arcum_v64
+VERDICT: ADOPT ../decks/arcum_v63 -> ../decks/arcum_v64
