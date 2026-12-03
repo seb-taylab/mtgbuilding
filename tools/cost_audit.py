@@ -5,7 +5,7 @@ import sys, os, random, importlib, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'engine')); os.chdir(os.path.join(HERE, '..', 'engine'))
 import core
 from core import card
-DECKS = {'wakanda_v16': 'sim_wakanda', 'winota_v14': 'sim_winota', 'aesi_landfall_v10': 'sim_landfall', 'arcum_v64': 'sim_arcum'}
+DECKS = {'wakanda_v16': 'sim_wakanda', 'winota_v14': 'sim_winota', 'aesi_landfall_v11': 'sim_landfall', 'arcum_v64': 'sim_arcum'}
 CLUE = re.compile(r'\{X\}|Affinity|Improvise|Convoke|rather than pay|without paying|costs? \{\d\} less|Delve|Emerge|Evoke|Dash|Ninjutsu|Escape|Harmonize|Mayhem|Cleave', re.I)
 for deck, modn in DECKS.items():
     m = importlib.import_module(modn); D, C = core.load('../decks/' + deck); out = []
