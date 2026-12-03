@@ -52,6 +52,8 @@ C('Flooded Grove', [TAP_C, H('core.land_colours: with another untapped G/U sourc
 # ------------------------------------------------------------------ fetches
 for n in ('Flooded Strand', 'Misty Rainforest', 'Polluted Delta', 'Scalding Tarn', 'Verdant Catacombs', 'Windswept Heath', 'Wooded Foothills'):
     C(n, [H('core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls', ['LF-fetch', 'LF-fetch-types'])], LAND, PILOT, ['LF-fetch'])
+C('Yavimaya Coast', [TAP_C, H('core.sources + core.pain: {G} or {U} costs 1 damage; the {C} ability is painless', ['LF-yavcoast'])], LAND, PILOT, ['LF-yavcoast'])
+C('Blighted Woodland', [TAP_C, IN('{3}{G},{T}, sacrifice: two basics tapped - the pilot never activates it (legal; understates it: two landfall triggers)')], LAND, PILOT, ['LF-colourless'])
 C('Fabled Passage', [H('core.fetch_crack: sacrifice, a basic land tapped - untapped if we then control four or more lands; two landfalls', ['LF-fabled'])], LAND, PILOT, ['LF-fabled'])
 C('Prismatic Vista', [H('core.fetch_crack: pay 1 life, a basic land untapped; two landfalls', ['LF-vista'])], LAND, PILOT, ['LF-vista'])
 for n in ('Evolving Wilds', 'Terramorphic Expanse'):

@@ -835,6 +835,74 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Yavimaya Coast": {
+  "oracle_hash": "a28e9620ba1736d8",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "LF-colourless"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {U}. This land deals 1 damage to you.",
+    "status": "HANDLED",
+    "where": "core.sources + core.pain: {G} or {U} costs 1 damage; the {C} ability is painless",
+    "fixtures": [
+     "LF-yavcoast"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-yavcoast"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
+ "Blighted Woodland": {
+  "oracle_hash": "79e769d48adb50bd",
+  "clauses": [
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.sources: {C}",
+    "fixtures": [
+     "LF-colourless"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{3}{G}, {T}, Sacrifice this land: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+    "status": "INAPPLICABLE",
+    "note": "{3}{G},{T}, sacrifice: two basics tapped - the pilot never activates it (legal; understates it: two landfall triggers)"
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-colourless"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Fabled Passage": {
   "oracle_hash": "9e270cedfa6077b5",
   "clauses": [

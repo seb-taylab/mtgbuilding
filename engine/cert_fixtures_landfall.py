@@ -486,3 +486,8 @@ def _():   # Fabled Passage: the basic enters tapped with 3 or fewer lands, unta
     g = LG(lib=['Forest', 'Island']); lands(g, 2); p = g.enter('Fabled Passage', sick=False, tags=('land',)); g.fetch_crack(p); a = any(q.tapped for q in g.bf if q.name in ('Forest', 'Island') and q not in g.bf[:2])
     h = LG(lib=['Forest', 'Island']); lands(h, 4); q = h.enter('Fabled Passage', sick=False, tags=('land',)); n0 = len(h.bf); h.fetch_crack(q); new = h.bf[-1]
     return a and new.name in ('Forest', 'Island') and not new.tapped
+
+@fx('LF-yavcoast')
+def _():   # Yavimaya Coast: {C} painless; {G} or {U} deals 1 damage to us
+    g = LG(lib=['Forest']); p = g.enter('Yavimaya Coast', sick=False, tags=('land',)); l0 = g.mylife
+    a = g.can_pay('{U}'); g.pay('{U}'); return a and g.mylife == l0 - 1

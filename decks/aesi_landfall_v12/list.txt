@@ -24,14 +24,14 @@ Aesi, Tyrant of Gyre Strait
 1 Dryad Arbor
 1 Birds of Paradise
 9 Forest
-1 Inspired Idea
+1 Blighted Woodland
 1 Evolving Wilds
 1 Exploration
 1 Field of the Dead
 1 Finale of Devastation
 1 Flooded Grove
 1 Flooded Strand
-1 Genesis Wave
+1 Yavimaya Coast
 1 Green Sun's Zenith
 1 Growth Spiral
 1 Harrow
@@ -40,7 +40,7 @@ Aesi, Tyrant of Gyre Strait
 1 Manglehorn
 1 Simic Charm
 9 Island
-1 Pongify
+1 Kodama's Reach
 1 Arcane Signet
 1 Otawara, Soaring City
 1 Lotus Cobra
@@ -69,7 +69,7 @@ Aesi, Tyrant of Gyre Strait
 1 Splendid Reclamation
 1 Urban Evolution
 1 Sylvan Library
-1 Tatyova, Benthic Druid
+1 Fabled Passage
 1 Entish Restoration
 1 Terramorphic Expanse
 1 Prismatic Vista
