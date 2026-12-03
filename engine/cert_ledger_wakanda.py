@@ -30,6 +30,7 @@ def I(w, fx): return {'with': w, 'status': 'HANDLED', 'fixtures': fx}
 LAND_ROLE = ['mana', 'land drop']
 PILOT_LAND = 'base.land_drops: untapped lands first after turn 2, basics last'
 # ------------------------------------------------------------------ commander
+C('Bountiful Promenade', [H('core.enters_tapped: untapped - a 4-player table always has two or more opponents', ['E-promenade']), H('core.sources: {G} or {W}', ['E-promenade'])], LAND_ROLE, PILOT_LAND, ['E-promenade'])
 C("T'Challa, the Black Panther",
   [H('sim_wakanda.on_enter (vib); one_combat: T\'Challa among the attackers (lead or not) -> vib', ['R-vibranium', 'C-tchalla-attack-vib', 'E-tchalla-attacks-not-lead']),
    H('sim_wakanda.main: artifact spell cast with mv>=4 -> +2 counters; end_step Chimil free casts count', ['C-tchalla-counters', 'C-tchalla-discover-counts'])],

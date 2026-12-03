@@ -500,6 +500,7 @@ class Game:
         tgt = max(pool, key=lambda c: (len(s.land_colours(c) - have - {'C'}), not s.enters_tapped_peek(c), len(s.land_colours(c))), default=None)
         if tgt:
             tap = bool(re.search(r'put it onto the battlefield tapped', t))             # Evolving Wilds / Terramorphic Expanse (28 Nov: entered untapped)
+            if tap and re.search(r'if you control four or more lands, untap that land', t) and s.n_lands() >= 3: tap = False   # Fabled Passage: four or more lands (counting the fetched one) -> untapped (3 Dec)
             s.lib.remove(tgt); tp = tap or s.enters_tapped(tgt); p = s.enter(tgt, sick=False, tags=('land',)); p.tapped = tp and not s.on('Amulet of Vigor'); s.land_etb(p); s.landfall(p)   # tapped decided before it enters (29 Nov)
     def enters_tapped_peek(s, c):
         t = s.text(c)

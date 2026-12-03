@@ -23,7 +23,7 @@ Aesi, Tyrant of Gyre Strait
 1 Dreamroot Cascade
 1 Dryad Arbor
 1 Birds of Paradise
-7 Forest
+9 Forest
 1 Inspired Idea
 1 Evolving Wilds
 1 Exploration
@@ -39,7 +39,7 @@ Aesi, Tyrant of Gyre Strait
 1 Hinterland Harbor
 1 Manglehorn
 1 Simic Charm
-7 Island
+9 Island
 1 Kodama's Reach
 1 Arcane Signet
 1 Otawara, Soaring City
@@ -69,7 +69,7 @@ Aesi, Tyrant of Gyre Strait
 1 Splendid Reclamation
 1 Urban Evolution
 1 Sylvan Library
-1 Tatyova, Benthic Druid
+1 Fabled Passage
 1 Entish Restoration
 1 Terramorphic Expanse
 1 Prismatic Vista
@@ -84,7 +84,3 @@ Aesi, Tyrant of Gyre Strait
 1 Windswept Heath
 1 Wooded Foothills
 1 Yavimaya, Cradle of Growth
-1 Negate
-1 Swan Song
-1 Force of Negation
-1 Fierce Guardianship

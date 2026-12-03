@@ -49,8 +49,7 @@ T'Challa, the Black Panther
 1 Open the Armory
 1 Reprieve
 1 Hero's Heirloom
-10 Plains
-1 Shuri, the Black Panther
+11 Plains
 1 Puresteel Paladin
 1 Rogue's Passage
 1 Savannah
@@ -65,7 +64,7 @@ T'Challa, the Black Panther
 1 Flare of Fortitude
 1 Sunpetal Grove
 1 All That Glitters
-1 Idyllic Tutor
+1 Bountiful Promenade
 1 Sword of Light and Shadow
 1 Sylvan Tutor
 1 Talisman of Unity

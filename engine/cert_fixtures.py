@@ -955,3 +955,7 @@ def _():   # T'Challa attacks alongside a bigger carrier: his attack trigger sti
     g = W(T=6); t = tchalla(g); c = perm(g, 'Stonehewer Giant'); e = perm(g, 'Swordsman\'s Steel'); M().attach(g, e, c)
     n0 = sum(1 for p in g.bf if 'vib' in p.tags); M().one_combat(g, c, True)
     return t.tapped and sum(1 for p in g.bf if 'vib' in p.tags) == n0 + 1
+
+@fx('E-promenade')
+def _():   # Bountiful Promenade: untapped (three opponents), taps for G or W
+    g = W(T=6); p = g.enter('Bountiful Promenade', sick=False, tags=('land',)); return g.enters_tapped('Bountiful Promenade') is False and g.can_pay('{G}') and g.can_pay('{W}')

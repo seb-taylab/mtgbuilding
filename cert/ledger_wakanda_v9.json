@@ -1,4 +1,39 @@
 {
+ "Bountiful Promenade": {
+  "oracle_hash": "5c187f5910be6f08",
+  "clauses": [
+   {
+    "text": "This land enters tapped unless you have two or more opponents.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: untapped - a 4-player table always has two or more opponents",
+    "fixtures": [
+     "E-promenade"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {G} or {W}.",
+    "status": "HANDLED",
+    "where": "core.sources: {G} or {W}",
+    "fixtures": [
+     "E-promenade"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "E-promenade"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "T'Challa, the Black Panther": {
   "oracle_hash": "85491cbfea68341c",
   "clauses": [
@@ -4739,7 +4774,7 @@
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
  "Slagwurm Armor": {
-  "oracle_hash": "806b83fbd19b4e9e",
+  "oracle_hash": "60a1aad7c1623bcb",
   "clauses": [
    {
     "text": "Equipped creature gets +0/+6.",

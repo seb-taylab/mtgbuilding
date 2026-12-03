@@ -52,6 +52,7 @@ C('Flooded Grove', [TAP_C, H('core.land_colours: with another untapped G/U sourc
 # ------------------------------------------------------------------ fetches
 for n in ('Flooded Strand', 'Misty Rainforest', 'Polluted Delta', 'Scalding Tarn', 'Verdant Catacombs', 'Windswept Heath', 'Wooded Foothills'):
     C(n, [H('core.fetch_crack: pay 1 life, sacrifice, a land with either named type (duals included), untapped, its own enters-tapped rule applies; two landfalls', ['LF-fetch', 'LF-fetch-types'])], LAND, PILOT, ['LF-fetch'])
+C('Fabled Passage', [H('core.fetch_crack: sacrifice, a basic land tapped - untapped if we then control four or more lands; two landfalls', ['LF-fabled'])], LAND, PILOT, ['LF-fabled'])
 C('Prismatic Vista', [H('core.fetch_crack: pay 1 life, a basic land untapped; two landfalls', ['LF-vista'])], LAND, PILOT, ['LF-vista'])
 for n in ('Evolving Wilds', 'Terramorphic Expanse'):
     C(n, [H('core.fetch_crack: a basic land onto the battlefield tapped, no life; two landfalls', ['LF-fetch-basic-tapped'])], LAND, PILOT, ['LF-fetch-basic-tapped'])

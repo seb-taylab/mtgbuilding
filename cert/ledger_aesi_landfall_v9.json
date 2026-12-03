@@ -835,6 +835,33 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Fabled Passage": {
+  "oracle_hash": "9e270cedfa6077b5",
+  "clauses": [
+   {
+    "text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land.",
+    "status": "HANDLED",
+    "where": "core.fetch_crack: sacrifice, a basic land tapped - untapped if we then control four or more lands; two landfalls",
+    "fixtures": [
+     "LF-fabled"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop",
+    "landfall"
+   ],
+   "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
+   "fixtures": [
+    "LF-fabled"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Prismatic Vista": {
   "oracle_hash": "49b369dde643f581",
   "clauses": [
