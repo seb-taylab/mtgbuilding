@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 os.environ['SHERA'] = '1'; os.environ['POD'] = '1'
 import core, sim_landfall as M, pod
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 400
-D, C = core.load('../decks/aesi_landfall_v11'); live = collections.Counter(); first = collections.Counter()
+D, C = core.load('../decks/aesi_landfall_v12'); live = collections.Counter(); first = collections.Counter()
 for i in range(N):
     g = core.Game(D, C, M.MOD, random.Random(i), 'pod'); g.hand = []; g.lib = []        # we do nothing: an empty seat
     o = g.pod.opp[0]

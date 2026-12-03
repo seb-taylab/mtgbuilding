@@ -14,7 +14,7 @@ os.environ['AUDIT'] = '1'; os.environ.setdefault('POD', '1')
 import core
 LOG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'games', 'game_log.csv'); N = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
 # 29 Nov audit: current adopted lists, all four decks, and which deck the Krenko player brought ('opponent' column: krenko / shera)
-DECKS = {'wakanda': ('wakanda_v16', 'sim_wakanda'), 'winota': ('winota_v14', 'sim_winota'), 'landfall': ('aesi_landfall_v11', 'sim_landfall'), 'arcum': ('arcum_v64', 'sim_arcum')}
+DECKS = {'wakanda': ('wakanda_v16', 'sim_wakanda'), 'winota': ('winota_v14', 'sim_winota'), 'landfall': ('aesi_landfall_v12', 'sim_landfall'), 'arcum': ('arcum_v64', 'sim_arcum')}
 TABLE = os.environ.get('CAL_TABLE')
 rows = [r for r in csv.DictReader(open(LOG)) if r.get('deck', '').strip()] if os.path.exists(LOG) else []
 tables = sorted({(r.get('opponent') or 'krenko').strip().lower() for r in rows})

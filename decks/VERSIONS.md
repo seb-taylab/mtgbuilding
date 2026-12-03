@@ -29,6 +29,7 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 
 ## Landfall (Aesi)
 | aesi_landfall_v10 | v10 | superseded by v11 | - |
-| **aesi_landfall_v11** | **v11** | Tatyova -> Fabled Passage (Tatyova's forced draws decked the deck; not owned) | **adopted** (+2.04, all 17 situations; owner delegated) |
+| aesi_landfall_v11 | v11 | Tatyova -> Fabled Passage (Tatyova's forced draws decked the deck; not owned) | adopted (+2.04, all 17 situations), then superseded by v12 |
+| **aesi_landfall_v12** | **v12** | Genesis Wave + Inspired Idea -> Yavimaya Coast + Blighted Woodland (neither owned) | **adopted** (+5.51, all 17 situations; owner delegated) |
 | aesi_landfall_v11 | v11 | She-Ra night list | withdrawn |
 | aesi_landfall_v12 | v12 | Kodama's Reach -> Pongify | rejected (-1.0 vs Krenko) |

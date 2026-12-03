@@ -4,7 +4,7 @@ python3 tools/regress.py           compare (exit 1 on drift)
 python3 tools/regress.py --update  accept the current numbers as the new baseline"""
 import sys, os, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
-DECKS = [('sim_wakanda', 'wakanda_v16'), ('sim_winota', 'winota_v14'), ('sim_landfall', 'aesi_landfall_v11'), ('sim_arcum', 'arcum_v64')]
+DECKS = [('sim_wakanda', 'wakanda_v16'), ('sim_winota', 'winota_v14'), ('sim_landfall', 'aesi_landfall_v12'), ('sim_arcum', 'arcum_v64')]
 TABLES = {'krenko': {'SHERA': '0'}, 'shera': {'SHERA': '1'}}
 N = 1000; TOL = 3.0
 code = r'''
