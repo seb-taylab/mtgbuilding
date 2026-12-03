@@ -33,7 +33,7 @@ ATK_ARCH, ATK_THREAT, ATK_BASE = (float(x) for x in os.environ.get('ATKUS', '0.6
 POL = os.environ.get('POL', 'seb')                 # seb = owner's account of real games (26 Nov): Krenko is handicapped early, Sephiroth is left to build and never answers Krenko | open = everyone answers everyone
 KHANDI = float(os.environ.get('KHANDI', '0.7'))    # POL=seb: chance the table answers Krenko the first time he lands on turn 6 or earlier
 SEPH_FREE_T = int(os.environ.get('SEPHFREE', '9')) # POL=seb: nobody touches Sephiroth's pieces before this turn unless his loop is live
-DECKS = '/root/.forge/decks/commander/'
+DECKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'decks', 'pod_forge') + '/'   # 3 Dec: in the repo (the ~/.forge copy was lost with a container); Krenko / Sephiroth / Y'shtola rebuilt from EDHREC's Bracket-3 (upgraded) average decks
 SHERA_GUAR = float(os.environ.get('SHERAGUAR', '0'))   # world: chance her (unknown, tuned) list has both lock pieces in the opening hand - 1 = 'guaranteed by turn 6' as the owner says
 BLOCK_FLOOR = int(__import__('os').environ.get('BLOCK_FLOOR', '15'))   # chump / trade only when unblocked damage would leave us at this life or less
 SHERA = os.environ.get('SHERA', '0') == '1'        # 29 Nov (owner): the Krenko player's alternate deck - She-Ra (Sisay, Weatherlight Captain), a turn-6 combo. ASSUMED list until the real one arrives
