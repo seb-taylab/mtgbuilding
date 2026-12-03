@@ -1,0 +1,538 @@
+[
+ [
+  "Goldnight Commander",
+  [
+   -0.15,
+   -1.51,
+   1.21
+  ]
+ ],
+ [
+  "Gingerbrute",
+  [
+   -0.15,
+   -1.21,
+   0.91
+  ]
+ ],
+ [
+  "White Orchid Phantom",
+  [
+   0.05,
+   -0.75,
+   0.85
+  ]
+ ],
+ [
+  "Ranger-Captain of Eos",
+  [
+   0.1,
+   -1.02,
+   1.22
+  ]
+ ],
+ [
+  "Phelia, Exuberant Shepherd",
+  [
+   0.2,
+   -0.73,
+   1.13
+  ]
+ ],
+ [
+  "Kira Nerys, Firebrand",
+  [
+   0.2,
+   -0.65,
+   1.05
+  ]
+ ],
+ [
+  "Thalia, Guardian of Thraben",
+  [
+   0.35,
+   -0.97,
+   1.67
+  ]
+ ],
+ [
+  "Khan, Despot by Design",
+  [
+   0.35,
+   -0.89,
+   1.59
+  ]
+ ],
+ [
+  "F\u00edli and K\u00edli, Joyous",
+  [
+   0.45,
+   -0.48,
+   1.38
+  ]
+ ],
+ [
+  "Chrome Mox",
+  [
+   0.5,
+   -0.95,
+   1.95
+  ]
+ ],
+ [
+  "Giver of Runes",
+  [
+   0.5,
+   -0.48,
+   1.48
+  ]
+ ],
+ [
+  "Scout's Warning",
+  [
+   0.6,
+   -0.55,
+   1.75
+  ]
+ ],
+ [
+  "Talisman of Conviction",
+  [
+   0.65,
+   -0.79,
+   2.09
+  ]
+ ],
+ [
+  "Voice of Victory",
+  [
+   0.65,
+   -0.77,
+   2.07
+  ]
+ ],
+ [
+  "Combat Celebrant",
+  [
+   0.65,
+   -0.56,
+   1.86
+  ]
+ ],
+ [
+  "Skrelv, Defector Mite",
+  [
+   0.65,
+   -0.38,
+   1.68
+  ]
+ ],
+ [
+  "Test of Conviction",
+  [
+   0.65,
+   -0.21,
+   1.51
+  ]
+ ],
+ [
+  "Mother of Runes",
+  [
+   0.65,
+   -0.09,
+   1.39
+  ]
+ ],
+ [
+  "Linvala, Keeper of Silence",
+  [
+   0.65,
+   -0.08,
+   1.38
+  ]
+ ],
+ [
+  "Aurelia, the Warleader",
+  [
+   0.75,
+   0.08,
+   1.42
+  ]
+ ],
+ [
+  "Myrel, Shield of Argive",
+  [
+   0.85,
+   -0.71,
+   2.41
+  ]
+ ],
+ [
+  "Signal Pest",
+  [
+   0.85,
+   -0.65,
+   2.35
+  ]
+ ],
+ [
+  "Kobolds of Kher Keep",
+  [
+   0.85,
+   -0.3,
+   2.0
+  ]
+ ],
+ [
+  "Mox Opal",
+  [
+   0.9,
+   -0.41,
+   2.21
+  ]
+ ],
+ [
+  "Pilgrim of the Ages",
+  [
+   0.9,
+   -0.38,
+   2.18
+  ]
+ ],
+ [
+  "Alseid of Life's Bounty",
+  [
+   0.9,
+   -0.37,
+   2.17
+  ]
+ ],
+ [
+  "Goblin Matron",
+  [
+   0.9,
+   -0.15,
+   1.95
+  ]
+ ],
+ [
+  "Boros Signet",
+  [
+   0.95,
+   -0.61,
+   2.51
+  ]
+ ],
+ [
+  "Phoenix Chick",
+  [
+   0.95,
+   -0.21,
+   2.11
+  ]
+ ],
+ [
+  "Sunset Strikemaster",
+  [
+   1.0,
+   -0.34,
+   2.34
+  ]
+ ],
+ [
+  "Greymond, Avacyn's Stalwart",
+  [
+   1.0,
+   -0.17,
+   2.17
+  ]
+ ],
+ [
+  "Memnite",
+  [
+   1.1,
+   0.12,
+   2.08
+  ]
+ ],
+ [
+  "Springleaf Drum",
+  [
+   1.25,
+   -0.2,
+   2.7
+  ]
+ ],
+ [
+  "Raph & Leo, Sibling Rivals",
+  [
+   1.25,
+   0.1,
+   2.4
+  ]
+ ],
+ [
+  "Yuffie, Materia Hunter",
+  [
+   1.3,
+   0.18,
+   2.42
+  ]
+ ],
+ [
+  "Geist-Honored Monk",
+  [
+   1.3,
+   0.38,
+   2.22
+  ]
+ ],
+ [
+  "Karlach, Fury of Avernus",
+  [
+   1.3,
+   0.42,
+   2.18
+  ]
+ ],
+ [
+  "Cathar Commando",
+  [
+   1.35,
+   0.49,
+   2.21
+  ]
+ ],
+ [
+  "Mox Amber",
+  [
+   1.45,
+   -0.08,
+   2.98
+  ]
+ ],
+ [
+  "Captain Jean-Luc Picard",
+  [
+   1.45,
+   0.18,
+   2.72
+  ]
+ ],
+ [
+  "Rograkh, Son of Rohgahh",
+  [
+   1.45,
+   0.26,
+   2.64
+  ]
+ ],
+ [
+  "Hope of Ghirapur",
+  [
+   1.5,
+   0.25,
+   2.75
+  ]
+ ],
+ [
+  "Crookshank Kobolds",
+  [
+   1.5,
+   0.37,
+   2.63
+  ]
+ ],
+ [
+  "Archivist of Oghma",
+  [
+   1.55,
+   0.23,
+   2.87
+  ]
+ ],
+ [
+  "Esper Sentinel",
+  [
+   1.55,
+   0.25,
+   2.85
+  ]
+ ],
+ [
+  "Ragavan, Nimble Pilferer",
+  [
+   1.55,
+   0.33,
+   2.77
+  ]
+ ],
+ [
+  "Angrath's Marauders",
+  [
+   1.65,
+   0.21,
+   3.09
+  ]
+ ],
+ [
+  "Professional Face-Breaker",
+  [
+   1.65,
+   0.4,
+   2.9
+  ]
+ ],
+ [
+  "Ornithopter",
+  [
+   1.65,
+   0.47,
+   2.83
+  ]
+ ],
+ [
+  "Boromir, Warden of the Tower",
+  [
+   1.65,
+   0.56,
+   2.74
+  ]
+ ],
+ [
+  "Legion Loyalist",
+  [
+   1.8,
+   0.7,
+   2.9
+  ]
+ ],
+ [
+  "Ocelot Pride",
+  [
+   1.85,
+   0.53,
+   3.17
+  ]
+ ],
+ [
+  "Archon of Emeria",
+  [
+   2.05,
+   0.8,
+   3.3
+  ]
+ ],
+ [
+  "Captain of the Watch",
+  [
+   2.1,
+   1.05,
+   3.15
+  ]
+ ],
+ [
+  "Quicksilver, Brash Blur",
+  [
+   2.2,
+   0.97,
+   3.43
+  ]
+ ],
+ [
+  "Phyrexian Walker",
+  [
+   2.3,
+   1.04,
+   3.56
+  ]
+ ],
+ [
+  "Bomat Courier",
+  [
+   2.55,
+   1.17,
+   3.93
+  ]
+ ],
+ [
+  "Howlsquad Heavy",
+  [
+   2.55,
+   1.21,
+   3.89
+  ]
+ ],
+ [
+  "Ethersworn Canonist",
+  [
+   2.6,
+   1.11,
+   4.09
+  ]
+ ],
+ [
+  "Eidolon of Rhetoric",
+  [
+   2.6,
+   1.27,
+   3.93
+  ]
+ ],
+ [
+  "Legion Warboss",
+  [
+   2.6,
+   1.3,
+   3.9
+  ]
+ ],
+ [
+  "Loyal Apprentice",
+  [
+   2.75,
+   1.41,
+   4.09
+  ]
+ ],
+ [
+  "Blade Historian",
+  [
+   2.8,
+   1.51,
+   4.09
+  ]
+ ],
+ [
+  "Needleverge Pathway // Pillarverge Pathway",
+  [
+   2.95,
+   1.47,
+   4.43
+  ]
+ ],
+ [
+  "Goblin Rabblemaster",
+  [
+   2.95,
+   1.67,
+   4.23
+  ]
+ ],
+ [
+  "Lena, Selfless Champion",
+  [
+   3.1,
+   1.77,
+   4.43
+  ]
+ ],
+ [
+  "Sol Ring",
+  [
+   4.65,
+   2.86,
+   6.44
+  ]
+ ]
+]
