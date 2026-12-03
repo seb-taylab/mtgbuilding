@@ -1,0 +1,410 @@
+[
+ [
+  "Tatyova, Benthic Druid",
+  [
+   -1.45,
+   -3.18,
+   0.28
+  ]
+ ],
+ [
+  "Genesis Wave",
+  [
+   -1.0,
+   -2.03,
+   0.03
+  ]
+ ],
+ [
+  "Inspired Idea",
+  [
+   -0.95,
+   -2.37,
+   0.47
+  ]
+ ],
+ [
+  "Harrow",
+  [
+   -0.85,
+   -2.58,
+   0.88
+  ]
+ ],
+ [
+  "Kodama's Reach",
+  [
+   -0.8,
+   -2.42,
+   0.82
+  ]
+ ],
+ [
+  "Lumra, Bellow of the Woods",
+  [
+   -0.4,
+   -1.76,
+   0.96
+  ]
+ ],
+ [
+  "Roiling Regrowth",
+  [
+   -0.3,
+   -2.0,
+   1.4
+  ]
+ ],
+ [
+  "Urban Evolution",
+  [
+   -0.3,
+   -1.69,
+   1.09
+  ]
+ ],
+ [
+  "L\u00f3rien Revealed",
+  [
+   -0.25,
+   -1.09,
+   0.59
+  ]
+ ],
+ [
+  "Rampant Growth",
+  [
+   -0.2,
+   -1.87,
+   1.47
+  ]
+ ],
+ [
+  "Sink into Stupor // Soporific Springs",
+  [
+   -0.2,
+   -1.84,
+   1.44
+  ]
+ ],
+ [
+  "Oracle of Mul Daya",
+  [
+   -0.15,
+   -1.91,
+   1.61
+  ]
+ ],
+ [
+  "Sakura-Tribe Elder",
+  [
+   -0.1,
+   -1.73,
+   1.53
+  ]
+ ],
+ [
+  "Search for Tomorrow",
+  [
+   -0.05,
+   -1.81,
+   1.71
+  ]
+ ],
+ [
+  "Predict",
+  [
+   -0.05,
+   -1.5,
+   1.4
+  ]
+ ],
+ [
+  "Cultivate",
+  [
+   0.0,
+   -1.9,
+   1.9
+  ]
+ ],
+ [
+  "Arcane Signet",
+  [
+   0.1,
+   -1.73,
+   1.93
+  ]
+ ],
+ [
+  "Beast Within",
+  [
+   0.1,
+   -0.77,
+   0.97
+  ]
+ ],
+ [
+  "Entish Restoration",
+  [
+   0.25,
+   -1.7,
+   2.2
+  ]
+ ],
+ [
+  "Ashaya, Soul of the Wild",
+  [
+   0.35,
+   -1.13,
+   1.83
+  ]
+ ],
+ [
+  "Simic Signet",
+  [
+   0.4,
+   -1.28,
+   2.08
+  ]
+ ],
+ [
+  "Sylvan Library",
+  [
+   0.4,
+   -0.89,
+   1.69
+  ]
+ ],
+ [
+  "Burgeoning",
+  [
+   0.6,
+   -1.22,
+   2.42
+  ]
+ ],
+ [
+  "Tireless Provisioner",
+  [
+   0.6,
+   -1.05,
+   2.25
+  ]
+ ],
+ [
+  "Splendid Reclamation",
+  [
+   0.65,
+   -0.75,
+   2.05
+  ]
+ ],
+ [
+  "Augur of Autumn",
+  [
+   0.65,
+   -0.23,
+   1.53
+  ]
+ ],
+ [
+  "Azusa, Lost but Seeking",
+  [
+   0.75,
+   -0.99,
+   2.49
+  ]
+ ],
+ [
+  "Conduit of Worlds",
+  [
+   0.75,
+   -0.51,
+   2.01
+  ]
+ ],
+ [
+  "Crucible of Worlds",
+  [
+   0.75,
+   -0.24,
+   1.74
+  ]
+ ],
+ [
+  "Manglehorn",
+  [
+   0.75,
+   -0.05,
+   1.55
+  ]
+ ],
+ [
+  "Growth Spiral",
+  [
+   0.85,
+   -0.63,
+   2.33
+  ]
+ ],
+ [
+  "Birds of Paradise",
+  [
+   0.9,
+   -0.68,
+   2.48
+  ]
+ ],
+ [
+  "Simic Charm",
+  [
+   1.0,
+   0.0,
+   2.0
+  ]
+ ],
+ [
+  "Scourge of Fleets",
+  [
+   1.0,
+   0.1,
+   1.9
+  ]
+ ],
+ [
+  "Heroic Intervention",
+  [
+   1.0,
+   0.14,
+   1.86
+  ]
+ ],
+ [
+  "Natural Order",
+  [
+   1.1,
+   -0.63,
+   2.83
+  ]
+ ],
+ [
+  "See Beyond",
+  [
+   1.2,
+   -0.34,
+   2.74
+  ]
+ ],
+ [
+  "Caravan Vigil",
+  [
+   1.3,
+   -0.1,
+   2.7
+  ]
+ ],
+ [
+  "Nissa, Resurgent Animist",
+  [
+   1.3,
+   0.04,
+   2.56
+  ]
+ ],
+ [
+  "Exploration",
+  [
+   1.35,
+   -0.12,
+   2.82
+  ]
+ ],
+ [
+  "Three Visits",
+  [
+   1.35,
+   -0.12,
+   2.82
+  ]
+ ],
+ [
+  "Scute Swarm",
+  [
+   1.6,
+   -0.24,
+   3.44
+  ]
+ ],
+ [
+  "Ramunap Excavator",
+  [
+   1.6,
+   0.44,
+   2.76
+  ]
+ ],
+ [
+  "Coiling Oracle",
+  [
+   1.9,
+   0.48,
+   3.32
+  ]
+ ],
+ [
+  "Uro, Titan of Nature's Wrath",
+  [
+   1.95,
+   0.72,
+   3.18
+  ]
+ ],
+ [
+  "Lotus Cobra",
+  [
+   2.25,
+   0.51,
+   3.99
+  ]
+ ],
+ [
+  "Green Sun's Zenith",
+  [
+   2.85,
+   1.54,
+   4.16
+  ]
+ ],
+ [
+  "Finale of Devastation",
+  [
+   3.0,
+   1.63,
+   4.37
+  ]
+ ],
+ [
+  "Sol Ring",
+  [
+   5.7,
+   3.75,
+   7.65
+  ]
+ ],
+ [
+  "Craterhoof Behemoth",
+  [
+   8.25,
+   6.18,
+   10.32
+  ]
+ ],
+ [
+  "Avenger of Zendikar",
+  [
+   20.85,
+   18.01,
+   23.69
+  ]
+ ]
+]
