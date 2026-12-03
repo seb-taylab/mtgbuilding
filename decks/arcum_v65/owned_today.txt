@@ -1,0 +1,104 @@
+# Arcum - owned-only list (3 Dec 2026)
+# Commander
+1 Arcum Dagsson
+
+# Creatures (33)
+1 Barkform Harvester
+1 Colossal Whale  (swapped in)
+1 Corridor Monitor
+1 Crashing Drawbridge
+1 Cybernetic Specialist
+1 Dross Scorpion
+1 Etherium Sculptor
+1 Faerie Mastermind
+1 Filigree Sages  (swapped in)
+1 Hangarback Walker
+1 Liberator, Urza's Battlethopter
+1 Manakin
+1 Marvin, Murderous Mimic
+1 Metalwork Colossus
+1 Metalworker
+1 Myr Convert
+1 Ornithopter
+1 Ornithopter of Paradise
+1 Padeem, Consul of Innovation
+1 Panther Robot
+1 Phyrexian Metamorph
+1 Phyrexian Revoker
+1 Phyrexian Walker
+1 Shield Sphere
+1 Silver Myr
+1 Solemn Simulacrum  (swapped in)
+1 Spellskite
+1 Tomb Trawler
+1 Trinket Mage  (swapped in)
+1 Universal Automaton  (swapped in)
+1 Urza, Lord High Artificer
+1 Voltaic Servant
+1 Walking Ballista  (swapped in)
+
+# Artifacts (22)
+1 Arcane Signet
+1 Basalt Monolith
+1 Clock of Omens
+1 Encroaching Mycosynth
+1 God-Pharaoh's Statue  (swapped in)
+1 Invasion Submersible
+1 Lotus Petal
+1 Machine God's Effigy
+1 Mind Stone
+1 Mox Opal
+1 Nexus of Becoming
+1 Portal to Phyrexia
+1 Repurposing Bay
+1 Sculpting Steel
+1 Sewer-veillance Cam
+1 Simulacrum Synthesizer
+1 Sol Ring
+1 Swiftfoot Boots
+1 Thought Vessel  (swapped in)
+1 Thousand-Year Elixir
+1 Thran Dynamo
+1 Unwinding Clock  (swapped in)
+
+# Enchantments (2)
+1 Mind Over Matter  (swapped in)
+1 Mystic Remora  (swapped in)
+
+# Planeswalkers (2)
+1 Tezzeret the Seeker  (swapped in)
+1 Tezzeret, Cruel Captain
+
+# Instants & sorceries (10)
+1 An Offer You Can't Refuse
+1 Fierce Guardianship
+1 Flusterstorm
+1 Force of Negation
+1 Force of Will
+1 Pact of Negation  (swapped in)
+1 Swan Song
+1 Transmute Artifact
+1 Twiddle
+1 Whir of Invention
+
+# Lands (30)
+1 Academy Ruins
+1 Ancient Tomb
+1 Blinkmoth Nexus
+1 Buried Ruin
+1 Cavern of Souls
+1 City of Traitors
+1 Crystal Vein
+1 Gemstone Caverns
+1 Hall of the Bandit Lord
+1 Inkmoth Nexus
+1 Inventors' Fair
+1 Minamo, School at Water's Edge
+1 Mishra's Factory
+1 Otawara, Soaring City
+1 Saprazzan Skerry
+1 Seat of the Synod
+1 Sink into Stupor // Soporific Springs
+1 The Mycosynth Gardens
+1 Urza's Saga
+11 Island
