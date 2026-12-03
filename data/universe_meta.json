@@ -1,0 +1,6 @@
+{
+ "pulled": "2026-12-03",
+ "cards": 32652,
+ "query": "legal:commander",
+ "note": "GC flag and legality per oracle card; Gate 8 re-checks every printing (strictest wins) for the final list"
+}
