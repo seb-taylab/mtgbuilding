@@ -55,6 +55,7 @@ C('Chrome Mox', [H('core: imprint the least useful nonartifact nonland card on e
 C('City of Brass', [H('core.pain: 1 damage whenever tapped', ['WN-L-city-brass']), H('core.sources: any colour', ['WN-L-city-brass'])], LR, PL, UL('City of Brass'))
 C('City of Traitors', [H('core.play_land: sacrificed when we play another land', ['WN-L-traitors']), H('core.sources {C}{C}', ['WN-L-traitors'])], LR, PL, UL('City of Traitors'))
 C('Clifftop Retreat', [H('core.enters_tapped: unless a Mountain or a Plains', ['WN-L-clifftop']), H('core.sources: R or W', ['WN-L-clifftop'])], LR, PL, UL('Clifftop Retreat'))
+C('Exotic Orchard', [H("core.land_colours: any colour a land an opponent controls could produce - the pod's lands make R, W, U and B, so R or W for us", ['WN-L-orchard'])], LR, PL, ['WN-L-orchard'])
 C('Command Tower', [H('core.land_colours: commander identity R/W only', ['WN-L-tower'])], LR, PL, UL('Command Tower'))
 C('Eiganjo, Seat of the Empire', [H('core.sources: {W}', ['WN-L-eiganjo']), IN('channel (4 damage to an attacking or blocking creature): the pilot keeps Eiganjo as a land (legal choice). Reopen if their blockers become the bottleneck')],
   LR, PL, UL('Eiganjo, Seat of the Empire'))

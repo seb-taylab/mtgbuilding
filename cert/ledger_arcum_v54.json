@@ -296,6 +296,51 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Sink into Stupor // Soporific Springs": {
+  "oracle_hash": "374af3fd4d2c4c39",
+  "clauses": [
+   {
+    "text": "Return target spell or nonland permanent an opponent controls to its owner's hand.",
+    "status": "INAPPLICABLE",
+    "note": "spell face (bounce a spell or nonland permanent): never cast - played as its land face (legal; understates it)"
+   },
+   {
+    "text": "//",
+    "status": "INAPPLICABLE",
+    "note": "// (modal double-faced card)"
+   },
+   {
+    "text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.",
+    "status": "HANDLED",
+    "where": "core.enters_tapped: pay 3 life to have it enter untapped from turn 2 with 11+ life, else tapped",
+    "fixtures": [
+     "AR-sink-land"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {U}.",
+    "status": "HANDLED",
+    "where": "core.sources: {U}",
+    "fixtures": [
+     "AR-blue-lands"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first; one a turn",
+   "fixtures": [
+    "AR-sink-land"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Hall of the Bandit Lord": {
   "oracle_hash": "021bd15607af49dd",
   "clauses": [

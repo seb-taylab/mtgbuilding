@@ -551,3 +551,9 @@ def _():   # EDHREC combo lines are in the combo registry; Galvanizer + Clock + 
     b = combo2.prereq_ok(g, v)                                            # two token Myr but no other mana Myr: still not live
     perm(g, 'Myr Convert'); c = combo2.prereq_ok(g, v) and combo2.payoff(g, v) == 'direct'
     return not a and not b and c
+
+@fx('AR-sink-land')
+def _():   # Sink into Stupor // Soporific Springs: played as a land - untapped for 3 life (turn 2+, 11+ life), taps for {U}
+    g = AG(T=4); p = land(g, 'Sink into Stupor'); un = g.enters_tapped('Sink into Stupor') is False
+    g.mylife = 8; t = g.enters_tapped('Sink into Stupor') is True
+    return un and t and g.is_land('Sink into Stupor') and g.can_pay('{U}')

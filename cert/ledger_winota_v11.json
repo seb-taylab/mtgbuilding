@@ -595,6 +595,32 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Exotic Orchard": {
+  "oracle_hash": "f725b046005962b6",
+  "clauses": [
+   {
+    "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+    "status": "HANDLED",
+    "where": "core.land_colours: any colour a land an opponent controls could produce - the pod's lands make R, W, U and B, so R or W for us",
+    "fixtures": [
+     "WN-L-orchard"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "land drop"
+   ],
+   "pilot": "base.land_drops: untapped lands first after turn 2, basics last",
+   "fixtures": [
+    "WN-L-orchard"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Command Tower": {
   "oracle_hash": "66c16441c3cc0bda",
   "clauses": [

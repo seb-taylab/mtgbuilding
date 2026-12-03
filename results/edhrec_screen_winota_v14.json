@@ -1,228 +1,8 @@
 [
  [
-  0.13,
-  -0.58,
-  0.85,
-  "Spirit of the Labyrinth",
-  49,
-  1,
-  false,
-  1500
- ],
- [
-  0.1,
-  -1.11,
-  1.31,
-  "Needleverge Pathway",
-  38,
-  0,
-  true,
-  1500
- ],
- [
-  0.1,
-  -1.11,
-  1.31,
-  "Exotic Orchard",
-  35,
-  4,
-  true,
-  1500
- ],
- [
-  0.07,
-  -0.5,
-  0.63,
-  "Charismatic Conqueror",
-  29,
-  0,
-  false,
-  1500
- ],
- [
-  0.07,
-  -0.63,
-  0.76,
-  "Selfless Spirit",
-  37,
-  1,
-  false,
-  1500
- ],
- [
-  0.07,
-  -0.85,
-  0.99,
-  "Drannith Magistrate",
-  50,
-  1,
-  false,
-  1500
- ],
- [
-  0.03,
-  -1.21,
-  1.28,
-  "Arcane Signet",
-  70,
-  4,
-  false,
-  1500
- ],
- [
-  0.0,
-  -0.65,
-  0.65,
-  "Phyrexian Revoker",
-  36,
-  1,
-  false,
-  1500
- ],
- [
-  -0.03,
-  -0.88,
-  0.81,
-  "Deafening Silence",
-  59,
-  1,
-  false,
-  1500
- ],
- [
-  -0.03,
-  -0.97,
-  0.9,
-  "Recruiter of the Guard",
-  31,
-  1,
-  true,
-  1500
- ],
- [
-  -0.17,
-  -0.77,
-  0.44,
-  "Aven Interrupter",
-  32,
-  1,
-  false,
-  1500
- ],
- [
-  -0.2,
-  -0.85,
-  0.45,
-  "Soulless Jailer",
-  49,
-  1,
-  false,
-  1500
- ],
- [
-  -0.23,
-  -1.08,
-  0.62,
-  "Flare of Fortitude",
-  29,
-  0,
-  false,
-  1500
- ],
- [
-  -0.23,
-  -1.25,
-  0.78,
-  "Thalia, Heretic Cathar",
-  42,
-  1,
-  true,
-  1500
- ],
- [
-  -0.23,
-  -1.37,
-  0.9,
-  "Furycalm Snarl",
-  35,
-  0,
-  true,
-  1500
- ],
- [
-  -0.27,
-  -0.89,
-  0.36,
-  "Skyclave Apparition",
-  35,
-  0,
-  false,
-  1500
- ],
- [
-  -0.27,
-  -0.94,
-  0.41,
-  "Aven Mindcensor",
-  65,
-  1,
-  false,
-  1500
- ],
- [
-  -0.27,
-  -1.07,
-  0.53,
-  "Sanctum Prelate",
-  36,
-  1,
-  false,
-  1500
- ],
- [
-  -0.33,
-  -1.0,
-  0.33,
-  "Vryn Wingmare",
-  29,
-  1,
-  false,
-  1500
- ],
- [
-  -0.33,
-  -1.57,
-  0.91,
-  "Witch Enchanter",
-  40,
-  0,
-  true,
-  1500
- ],
- [
-  -0.37,
-  -1.16,
-  0.43,
-  "Evangel of Heliod",
-  29,
-  0,
-  false,
-  1500
- ],
- [
-  -0.37,
-  -1.2,
-  0.46,
-  "Dauntless Dismantler",
-  30,
-  0,
-  false,
-  1500
- ],
- [
-  -0.37,
-  -1.61,
-  0.87,
+  1.8,
+  0.21,
+  3.39,
   "Rugged Prairie",
   37,
   0,
@@ -230,129 +10,29 @@
   1500
  ],
  [
-  -0.4,
-  -1.21,
-  0.41,
-  "Magus of the Moon",
-  40,
-  1,
-  false,
-  1500
- ],
- [
-  -0.43,
-  -1.07,
-  0.2,
-  "Simian Spirit Guide",
-  47,
-  2,
-  false,
-  1500
- ],
- [
-  -0.43,
-  -1.2,
-  0.33,
-  "Path to Exile",
-  59,
-  2,
-  false,
-  1500
- ],
- [
-  -0.43,
-  -1.21,
-  0.34,
-  "Swords to Plowshares",
-  76,
-  2,
-  false,
-  1500
- ],
- [
-  -0.43,
-  -1.4,
-  0.54,
-  "Imperial Recruiter",
-  36,
-  1,
-  true,
-  1500
- ],
- [
-  -0.43,
-  -1.61,
-  0.74,
-  "Lotus Petal",
-  34,
-  5,
-  true,
-  1500
- ],
- [
-  -0.53,
-  -1.25,
-  0.19,
-  "Windcrag Siege",
-  29,
+  1.63,
+  0.05,
+  3.21,
+  "Needleverge Pathway",
+  38,
   0,
-  false,
-  1500
- ],
- [
-  -0.53,
-  -1.25,
-  0.19,
-  "Deflecting Swat",
-  40,
-  3,
-  false,
-  1500
- ],
- [
-  -0.57,
-  -1.32,
-  0.19,
-  "Silence",
-  39,
-  2,
   true,
   1500
  ],
  [
-  -0.6,
-  -1.76,
-  0.56,
-  "Ornithopter of Paradise",
-  69,
-  1,
-  false,
-  1500
- ],
- [
-  -0.7,
-  -1.59,
-  0.19,
-  "\u00c9omer, King of Rohan",
-  29,
-  0,
-  false,
-  1500
- ],
- [
-  -0.7,
-  -1.92,
-  0.52,
-  "Mishra's Factory",
-  29,
-  1,
+  1.63,
+  0.05,
+  3.21,
+  "Exotic Orchard",
+  35,
+  4,
   true,
   1500
  ],
  [
-  -0.7,
-  -1.92,
-  0.52,
+  1.53,
+  0.01,
+  3.06,
   "Blinkmoth Nexus",
   39,
   1,
@@ -360,9 +40,89 @@
   1500
  ],
  [
-  -0.73,
-  -1.76,
-  0.29,
+  0.97,
+  -0.56,
+  2.49,
+  "Witch Enchanter",
+  40,
+  0,
+  true,
+  1500
+ ],
+ [
+  0.9,
+  -0.61,
+  2.41,
+  "Furycalm Snarl",
+  35,
+  0,
+  true,
+  1500
+ ],
+ [
+  0.8,
+  -0.75,
+  2.35,
+  "Arcane Signet",
+  70,
+  4,
+  false,
+  1500
+ ],
+ [
+  0.77,
+  -0.55,
+  2.08,
+  "Soulless Jailer",
+  49,
+  1,
+  false,
+  1500
+ ],
+ [
+  0.7,
+  -0.53,
+  1.93,
+  "Drannith Magistrate",
+  50,
+  1,
+  false,
+  1500
+ ],
+ [
+  0.6,
+  -0.79,
+  1.99,
+  "Selfless Spirit",
+  37,
+  1,
+  false,
+  1500
+ ],
+ [
+  0.4,
+  -0.75,
+  1.55,
+  "Thalia, Heretic Cathar",
+  42,
+  1,
+  true,
+  1500
+ ],
+ [
+  0.33,
+  -0.9,
+  1.57,
+  "Imperial Recruiter",
+  36,
+  1,
+  true,
+  1500
+ ],
+ [
+  0.27,
+  -0.88,
+  1.41,
   "Grand Abolisher",
   55,
   2,
@@ -370,9 +130,29 @@
   1500
  ],
  [
-  -0.77,
-  -1.62,
-  0.08,
+  0.27,
+  -0.96,
+  1.5,
+  "Deafening Silence",
+  59,
+  1,
+  false,
+  1500
+ ],
+ [
+  0.27,
+  -1.24,
+  1.77,
+  "Ornithopter of Paradise",
+  69,
+  1,
+  false,
+  1500
+ ],
+ [
+  0.23,
+  -0.81,
+  1.28,
   "Alexios, Deimos of Kosmos",
   38,
   0,
@@ -380,22 +160,142 @@
   1500
  ],
  [
-  -1.05,
-  -2.03,
-  -0.07,
-  "High Noon",
-  39,
-  0,
+  0.23,
+  -0.85,
+  1.32,
+  "Sanctum Prelate",
+  36,
+  1,
   false,
-  1000
+  1500
  ],
  [
-  -1.57,
-  -2.99,
-  -0.15,
+  0.2,
+  -0.89,
+  1.29,
+  "Magus of the Moon",
+  40,
+  1,
+  false,
+  1500
+ ],
+ [
+  0.17,
+  -1.03,
+  1.37,
+  "Simian Spirit Guide",
+  47,
+  2,
+  false,
+  1500
+ ],
+ [
+  0.13,
+  -1.03,
+  1.3,
+  "Path to Exile",
+  59,
+  2,
+  false,
+  1500
+ ],
+ [
+  0.13,
+  -1.24,
+  1.5,
+  "Phyrexian Revoker",
+  36,
+  1,
+  false,
+  1500
+ ],
+ [
+  -0.07,
+  -1.16,
+  1.03,
+  "Deflecting Swat",
+  40,
+  3,
+  false,
+  1500
+ ],
+ [
+  -0.07,
+  -1.25,
+  1.12,
+  "Swords to Plowshares",
+  76,
+  2,
+  false,
+  1500
+ ],
+ [
+  -0.07,
+  -1.33,
+  1.19,
+  "Skyclave Apparition",
+  35,
+  0,
+  false,
+  1500
+ ],
+ [
+  -0.1,
+  -1.46,
+  1.26,
+  "Spirit of the Labyrinth",
+  49,
+  1,
+  false,
+  1500
+ ],
+ [
+  -0.1,
+  -1.48,
+  1.28,
   "Rionya, Fire Dancer",
   47,
   1,
+  false,
+  1500
+ ],
+ [
+  -0.1,
+  -1.66,
+  1.46,
+  "Lotus Petal",
+  34,
+  5,
+  true,
+  1500
+ ],
+ [
+  -0.13,
+  -1.31,
+  1.05,
+  "Aven Mindcensor",
+  65,
+  1,
+  false,
+  1500
+ ],
+ [
+  -0.2,
+  -1.34,
+  0.94,
+  "Silence",
+  39,
+  2,
+  true,
+  1500
+ ],
+ [
+  -1.1,
+  -2.29,
+  0.09,
+  "High Noon",
+  39,
+  0,
   false,
   1500
  ]

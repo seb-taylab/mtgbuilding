@@ -684,3 +684,7 @@ def _():   # Angrath's Marauders doubles damage from every source we control: An
 @fx('WR-marauders-paylife-not-doubled')
 def _():   # paying life is not damage: a fetch land still costs 1 life with Angrath's Marauders out
     g = WN(); cre(g, "Angrath's Marauders"); land(g, 'Sunbaked Canyon'); g.pay('{R}'); return g.mylife == 39
+
+@fx('WN-L-orchard')
+def _():   # Exotic Orchard: R or W (the pod's lands make both); never a colour outside what opponents' lands make
+    g = WN(); land(g, 'Exotic Orchard'); return g.can_pay('{R}') and g.can_pay('{W}') and not g.can_pay('{G}')
