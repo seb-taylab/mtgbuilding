@@ -498,3 +498,7 @@ def _():   # Blighted Woodland: {3}{G},{T}, sacrifice -> two basics tapped, two 
     MO().woodland(g); ok = w not in g.bf and g.n_lands() == n0 + 1 and g.stats.get('landfall', 0) == f0 + 2
     h = LG(lib=['Forest'] * 16); lands(h, 2); x = h.enter('Blighted Woodland', sick=False, tags=('land',)); MO().woodland(h)
     return ok and x in h.bf and not x.tapped
+
+@fx('LF-vessel')
+def _():   # Thought Vessel: taps for {C}; no maximum hand size - cleanup discards nothing
+    g = LG(lib=['Forest'] * 12); g.enter('Thought Vessel', sick=False); g.hand = ['Forest'] * 11; a = g.can_pay('{1}'); g.cleanup(); return a and len(g.hand) == 11

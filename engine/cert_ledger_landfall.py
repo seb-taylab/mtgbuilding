@@ -81,6 +81,7 @@ C('Growth Spiral', [H('sim_landfall.resolve: draw a card, then a land from hand 
 C('Sakura-Tribe Elder', [H('sim_landfall.on_enter: sacrificed at once for a basic land, tapped (legal; it never chump-blocks first - understates it)', ['LF-ste'])], RAMP, RP, ['LF-ste'])
 C('Sol Ring', [H('core.producer: {C}{C}', ['LF-rocks'])], ['mana'], RP, ['LF-rocks'])
 C('Arcane Signet', [H("core.producer: any colour of the commander's identity (G, U)", ['LF-rocks'])], ['mana'], RP, ['LF-rocks'])
+C('Thought Vessel', [H('core.cleanup: no discard to hand size while it is on the battlefield', ['LF-vessel']), H('core.producer / core.sources: {T}: {C}', ['LF-vessel'])], ['mana', 'hand size'], RP, ['LF-vessel'])
 C('Simic Signet', [H('core.producer / core.sources: {1}, {T}: {G}{U} - needs mana from another source, one net mana', ['LF-rocks'])], ['mana'], RP, ['LF-rocks'])
 C('Birds of Paradise', [H('base.evasive: flying', ['LF-birds']), H('core.producer: any colour (here G or U), not while summoning sick', ['LF-birds'])], ['mana'], RP, ['LF-birds'])
 C('Yavimaya, Cradle of Growth', [H('core.ltype / core.land_colours: every land is also a Forest - check lands see it, every land can tap for {G}', ['LF-yavimaya'])], LAND, PILOT, ['LF-yavimaya'],

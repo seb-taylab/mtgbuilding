@@ -1467,6 +1467,41 @@
   "interactions": [],
   "adjudicator": "Claude (same author as the engine - not independent)"
  },
+ "Thought Vessel": {
+  "oracle_hash": "f170c294818aedcc",
+  "clauses": [
+   {
+    "text": "You have no maximum hand size.",
+    "status": "HANDLED",
+    "where": "core.cleanup: no discard to hand size while it is on the battlefield",
+    "fixtures": [
+     "LF-vessel"
+    ],
+    "note": ""
+   },
+   {
+    "text": "{T}: Add {C}.",
+    "status": "HANDLED",
+    "where": "core.producer / core.sources: {T}: {C}",
+    "fixtures": [
+     "LF-vessel"
+    ],
+    "note": ""
+   }
+  ],
+  "usage": {
+   "roles": [
+    "mana",
+    "hand size"
+   ],
+   "pilot": "base.priority: ramp early; the cost is paid by the casting loop",
+   "fixtures": [
+    "LF-vessel"
+   ]
+  },
+  "interactions": [],
+  "adjudicator": "Claude (same author as the engine - not independent)"
+ },
  "Simic Signet": {
   "oracle_hash": "c8be4f83ea233148",
   "clauses": [
