@@ -1,0 +1,22 @@
+CUT: ['See Beyond']
+ADD: ['Thought Vessel']
+  Thought Vessel | {2} | Artifact | You have no maximum hand size. / {T}: Add {C}.
+ANSWERS (removal, counters, locks): 5 -> 5
+LEGALITY / GC / COMBOS: PASS
+base                                   gain   0.90 [  0.12,  1.68]  A T8/pw [29.7, 68.6]  B T8/pw [30.1, 69.5]
+answers worth less                     gain   0.91 [  0.14,  1.68]  A T8/pw [29.6, 68.0]  B T8/pw [30.1, 68.8]
+answers worth more                     gain   0.90 [  0.12,  1.68]  A T8/pw [29.7, 68.6]  B T8/pw [30.1, 69.5]
+locks worth less                       gain   0.90 [  0.12,  1.68]  A T8/pw [29.7, 68.6]  B T8/pw [30.1, 69.5]
+locks worth more                       gain   0.90 [  0.12,  1.68]  A T8/pw [29.7, 68.6]  B T8/pw [30.1, 69.5]
+few must-answer threats                gain   0.89 [  0.11,  1.67]  A T8/pw [28.9, 67.1]  B T8/pw [29.3, 68.2]
+many must-answer threats               gain   0.56 [ -0.26,  1.39]  A T8/pw [30.2, 68.1]  B T8/pw [30.5, 68.6]
+no control value at all                gain   0.97 [  0.23,  1.72]  A T8/pw [29.5, 67.2]  B T8/pw [29.9, 68.2]
+pilot holds answer mana                gain   0.55 [ -0.21,  1.31]  A T8/pw [29.2, 68.5]  B T8/pw [29.5, 69.0]
+fast pod (they kill 1 turn sooner)     gain   0.78 [ -0.05,  1.60]  A T8/pw [24.5, 47.5]  B T8/pw [25.0, 48.0]
+slow pod (1 turn later)                gain   0.47 [ -0.31,  1.26]  A T8/pw [31.5, 74.4]  B T8/pw [31.7, 75.0]
+table always focuses us                gain   0.80 [  0.05,  1.55]  A T8/pw [23.3, 56.9]  B T8/pw [23.9, 57.1]
+table ignores us                       gain   0.82 [ -0.00,  1.65]  A T8/pw [34.5, 77.0]  B T8/pw [35.1, 77.4]
+threat-heavy pod, answers matter       gain   0.56 [ -0.26,  1.39]  A T8/pw [30.2, 68.1]  B T8/pw [30.5, 68.6]
+SECOND OPINION: PASS (base +0.90 [+0.12], worst slow pod (1 turn later) +0.47, clearly negative: none)
+NOT ROBUST in every world ../decks/aesi_landfall_v12 -> ../decks/aesi_landfall_v13
+VERDICT: REJECT: gain not above zero in every situation ../decks/aesi_landfall_v12 -> ../decks/aesi_landfall_v13
