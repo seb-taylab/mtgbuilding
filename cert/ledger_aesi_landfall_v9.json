@@ -885,8 +885,12 @@
    },
    {
     "text": "{3}{G}, {T}, Sacrifice this land: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
-    "status": "INAPPLICABLE",
-    "note": "{3}{G},{T}, sacrifice: two basics tapped - the pilot never activates it (legal; understates it: two landfall triggers)"
+    "status": "HANDLED",
+    "where": "sim_landfall.woodland: {3}{G},{T}, sacrifice - two basics tapped, two landfalls; with mana left in the second main phase",
+    "fixtures": [
+     "LF-woodland"
+    ],
+    "note": ""
    }
   ],
   "usage": {
@@ -897,7 +901,8 @@
    ],
    "pilot": "sim_landfall.land_drops: fetches first, tapped lands last; fetches crack at once (two landfalls)",
    "fixtures": [
-    "LF-colourless"
+    "LF-colourless",
+    "LF-woodland"
    ]
   },
   "interactions": [],

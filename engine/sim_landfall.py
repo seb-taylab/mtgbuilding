@@ -289,6 +289,14 @@ class Landfall(Base):
     def main(s, g, second=False):
         super().main(g, second)
         s.uro_escape(g)
+        if second: s.woodland(g)
+    def woodland(s, g):
+        """Blighted Woodland - {3}{G}, {T}, sacrifice: two basic lands onto the battlefield tapped (two landfalls). Used with mana left over after the turn's spells (4 Dec)."""
+        p = next((p for p in g.bf if p.name == 'Blighted Woodland' and not p.tapped), None)
+        if p is None or s.low(g) or len(g.lib) <= DECK_GUARD or sum(1 for c in g.lib if 'Basic' in card(c)['type']) < 2: return
+        p.tapped = True
+        if not g.can_pay('{3}{G}'): p.tapped = False; return
+        g.pay('{3}{G}'); g.sacrifice(p); g.put_lands(2, tapped=True, types=('Basic',)); g.stats['woodland'] += 1
     def after_wipe(s, g): pass
     def engine_target(s, g):
         for n in ('Aesi, Tyrant of Gyre Strait', 'Avenger of Zendikar', 'Scute Swarm', 'Exploration', 'Azusa, Lost but Seeking'):
