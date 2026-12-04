@@ -36,7 +36,7 @@ def eqinfo(n):
     """power, per-thing scaling, keywords, equip cost, auto-attach - printed table first, parsed from the text otherwise."""
     if n in _EQ: return _EQ[n]
     t = card(n)['text'] or ''; L = t.lower()
-    m = re.search(r'equipped creature gets \+(\d+)/[+-](\d+)', L); pw = EQP.get(n, int(m.group(1)) if m else 0)
+    m = re.search(r'equipped creature gets \+(\d+)/[+-](\d+)(?! until end of turn)', L); pw = EQP.get(n, int(m.group(1)) if m else 0)   # 4 Dec: not Jitte's activated '+2/+2 until end of turn'
     sc = None; m = re.search(r'equipped creature gets \+(\d+)/\+\d+ for each ([a-z /]+?)( you control| attached|\.)', L)
     if m:
         k = m.group(2); sc = (int(m.group(1)), 'artench' if 'enchantment' in k and 'artifact' in k else 'artifact' if 'artifact' in k else 'land' if 'land' in k else
@@ -50,8 +50,8 @@ def eqinfo(n):
     auto = bool(re.search(r'when (this equipment|' + re.escape(n.lower()) + r') enters[^.]*attach it to target (legendary )?creature you control', L))
     sub = {}                                                                 # restricted equip costs: Equip legendary creature {3}, Equip commander {3}, Equip Hero {3}, Equip Halfling {1}
     for kind, x in re.findall(r'equip (legendary creature|commander|hero|halfling) \{(\d+)\}', L): sub[kind] = int(x)
-    mt = re.search(r'equipped creature gets [+-]\d+/([+-]\d+)', L); tg = int(mt.group(1)) if mt else 0                 # toughness bonus (30 Nov: kill-blocks)
-    _EQ[n] = dict(p=pw, t=(0 if sc and sc[1] and n not in EQP else tg), sc=sc, kw=kw, cost=(min(ec) if ec else 2), leg=sub.get('legendary creature'), sub=sub, auto=auto, germ='living weapon' in L)
+    mt = re.search(r'equipped creature gets [+-]\d+/([+-]\d+)(?! until end of turn)', L); tg = int(mt.group(1)) if mt else 0                 # toughness bonus (30 Nov: kill-blocks)
+    _EQ[n] = dict(p=pw, t=(0 if sc and sc[1] else tg), sc=sc, kw=kw, cost=(min(ec) if ec else 2), leg=sub.get('legendary creature'), sub=sub, auto=auto, germ='living weapon' in L)
     return _EQ[n]
 def is_eq(c): return 'Equipment' in card(c)['type']
 def is_art(c): return 'Artifact' in card(c)['type']

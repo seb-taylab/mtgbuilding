@@ -959,3 +959,7 @@ def _():   # T'Challa attacks alongside a bigger carrier: his attack trigger sti
 @fx('E-promenade')
 def _():   # Bountiful Promenade: untapped (three opponents), taps for G or W
     g = W(T=6); p = g.enter('Bountiful Promenade', sick=False, tags=('land',)); return g.enters_tapped('Bountiful Promenade') is False and g.can_pay('{G}') and g.can_pay('{W}')
+@fx('E-jitte-no-static')
+def _():   # Umezawa's Jitte gives no static bonus (its +2/+2 is an activated, until-end-of-turn pump); Blackblade is +1/+1 per land, nothing flat
+    import sim_wakanda as S
+    j = S.eqinfo("Umezawa's Jitte"); b = S.eqinfo('Blackblade Reforged'); return (j['p'], j['t']) == (0, 0) and (b['p'], b['t']) == (0, 0) and b['sc'] == (1, 'land')
