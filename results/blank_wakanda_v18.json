@@ -1,0 +1,482 @@
+[
+ [
+  "Umezawa's Jitte",
+  [
+   -0.2,
+   -0.93,
+   0.53
+  ]
+ ],
+ [
+  "Mithril Coat",
+  [
+   -0.15,
+   -0.79,
+   0.49
+  ]
+ ],
+ [
+  "Colossus Hammer",
+  [
+   -0.1,
+   -1.49,
+   1.29
+  ]
+ ],
+ [
+  "Swords to Plowshares",
+  [
+   -0.1,
+   -0.64,
+   0.44
+  ]
+ ],
+ [
+  "Blackblade Reforged",
+  [
+   -0.05,
+   -0.88,
+   0.78
+  ]
+ ],
+ [
+  "Eternal Witness",
+  [
+   -0.05,
+   -0.43,
+   0.33
+  ]
+ ],
+ [
+  "Commander's Sphere",
+  [
+   0.15,
+   -0.73,
+   1.03
+  ]
+ ],
+ [
+  "Bast, Panther Goddess",
+  [
+   0.15,
+   -0.48,
+   0.78
+  ]
+ ],
+ [
+  "Valorous Stance",
+  [
+   0.15,
+   -0.36,
+   0.66
+  ]
+ ],
+ [
+  "Sigarda's Aid",
+  [
+   0.2,
+   -0.91,
+   1.31
+  ]
+ ],
+ [
+  "Path to Exile",
+  [
+   0.2,
+   -0.44,
+   0.84
+  ]
+ ],
+ [
+  "Flawless Maneuver",
+  [
+   0.25,
+   -0.31,
+   0.81
+  ]
+ ],
+ [
+  "Hammer of Nazahn",
+  [
+   0.35,
+   -0.55,
+   1.25
+  ]
+ ],
+ [
+  "Tamiyo's Safekeeping",
+  [
+   0.35,
+   -0.31,
+   1.01
+  ]
+ ],
+ [
+  "Harmonize",
+  [
+   0.4,
+   -0.56,
+   1.36
+  ]
+ ],
+ [
+  "Commander's Plate",
+  [
+   0.4,
+   -0.29,
+   1.09
+  ]
+ ],
+ [
+  "Generous Gift",
+  [
+   0.4,
+   0.06,
+   0.74
+  ]
+ ],
+ [
+  "Sword of Fire and Ice",
+  [
+   0.45,
+   -0.28,
+   1.18
+  ]
+ ],
+ [
+  "Akroma's Will",
+  [
+   0.45,
+   0.1,
+   0.8
+  ]
+ ],
+ [
+  "Utopia Sprawl",
+  [
+   0.5,
+   -0.53,
+   1.53
+  ]
+ ],
+ [
+  "Talisman of Unity",
+  [
+   0.5,
+   -0.47,
+   1.47
+  ]
+ ],
+ [
+  "Veil of Summer",
+  [
+   0.5,
+   -0.04,
+   1.04
+  ]
+ ],
+ [
+  "Mox Amber",
+  [
+   0.55,
+   -0.41,
+   1.51
+  ]
+ ],
+ [
+  "Shuri's Fabricator",
+  [
+   0.55,
+   -0.18,
+   1.28
+  ]
+ ],
+ [
+  "Nature's Lore",
+  [
+   0.6,
+   -0.4,
+   1.6
+  ]
+ ],
+ [
+  "Grafted Exoskeleton",
+  [
+   0.6,
+   -0.39,
+   1.59
+  ]
+ ],
+ [
+  "Thran Dynamo",
+  [
+   0.6,
+   -0.37,
+   1.57
+  ]
+ ],
+ [
+  "Enlightened Tutor",
+  [
+   0.6,
+   -0.3,
+   1.5
+  ]
+ ],
+ [
+  "Kaldra Compleat",
+  [
+   0.65,
+   -0.79,
+   2.09
+  ]
+ ],
+ [
+  "Conqueror's Flail",
+  [
+   0.65,
+   -0.22,
+   1.52
+  ]
+ ],
+ [
+  "Heroic Intervention",
+  [
+   0.65,
+   0.16,
+   1.14
+  ]
+ ],
+ [
+  "Kuldotha Forgemaster",
+  [
+   0.7,
+   -0.2,
+   1.6
+  ]
+ ],
+ [
+  "Wild Growth",
+  [
+   0.75,
+   -0.26,
+   1.76
+  ]
+ ],
+ [
+  "Batterskull",
+  [
+   0.75,
+   -0.04,
+   1.54
+  ]
+ ],
+ [
+  "Open the Armory",
+  [
+   0.8,
+   -0.23,
+   1.83
+  ]
+ ],
+ [
+  "Sylvan Tutor",
+  [
+   0.8,
+   -0.13,
+   1.73
+  ]
+ ],
+ [
+  "Summoner's Pact",
+  [
+   0.8,
+   -0.12,
+   1.72
+  ]
+ ],
+ [
+  "Sram, Senior Edificer",
+  [
+   0.95,
+   -0.0,
+   1.9
+  ]
+ ],
+ [
+  "W'Kabi, Shield of the Nation",
+  [
+   0.95,
+   0.09,
+   1.81
+  ]
+ ],
+ [
+  "Vibranium Strike Gauntlets",
+  [
+   1.0,
+   0.02,
+   1.98
+  ]
+ ],
+ [
+  "Arcane Signet",
+  [
+   1.0,
+   0.1,
+   1.9
+  ]
+ ],
+ [
+  "Sword of Feast and Famine",
+  [
+   1.05,
+   0.12,
+   1.98
+  ]
+ ],
+ [
+  "Chord of Calling",
+  [
+   1.15,
+   0.39,
+   1.91
+  ]
+ ],
+ [
+  "Fellwar Stone",
+  [
+   1.2,
+   0.22,
+   2.18
+  ]
+ ],
+ [
+  "Swiftfoot Boots",
+  [
+   1.2,
+   0.26,
+   2.14
+  ]
+ ],
+ [
+  "Nature's Rhythm",
+  [
+   1.35,
+   0.49,
+   2.21
+  ]
+ ],
+ [
+  "Eladamri's Call",
+  [
+   1.4,
+   0.56,
+   2.24
+  ]
+ ],
+ [
+  "Nettlecyst",
+  [
+   1.45,
+   0.41,
+   2.49
+  ]
+ ],
+ [
+  "Mox Opal",
+  [
+   1.75,
+   0.66,
+   2.84
+  ]
+ ],
+ [
+  "Sol Ring",
+  [
+   1.9,
+   0.66,
+   3.14
+  ]
+ ],
+ [
+  "The One Ring",
+  [
+   1.9,
+   0.77,
+   3.03
+  ]
+ ],
+ [
+  "Steelshaper's Gift",
+  [
+   1.9,
+   0.81,
+   2.99
+  ]
+ ],
+ [
+  "Lightning Greaves",
+  [
+   2.0,
+   0.81,
+   3.19
+  ]
+ ],
+ [
+  "Chimil, the Inner Sun",
+  [
+   2.0,
+   0.97,
+   3.03
+  ]
+ ],
+ [
+  "Tezzeret, Cruel Captain",
+  [
+   2.05,
+   1.03,
+   3.07
+  ]
+ ],
+ [
+  "Puresteel Paladin",
+  [
+   3.35,
+   1.97,
+   4.73
+  ]
+ ],
+ [
+  "Brightglass Gearhulk",
+  [
+   3.7,
+   2.57,
+   4.83
+  ]
+ ],
+ [
+  "Stoneforge Mystic",
+  [
+   4.05,
+   2.04,
+   6.06
+  ]
+ ],
+ [
+  "Shadowspear",
+  [
+   7.65,
+   5.8,
+   9.5
+  ]
+ ],
+ [
+  "Genji Glove",
+  [
+   11.55,
+   9.2,
+   13.9
+  ]
+ ]
+]
