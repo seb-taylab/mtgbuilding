@@ -5,7 +5,7 @@ Commander Spellbook combos (2-card infinites = FAIL under house rules)."""
 import sys, os, re, json, glob, urllib.request, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import decklist as DL
 ROOT = DL.ROOT; BASICS = {'Plains', 'Island', 'Swamp', 'Mountain', 'Forest', 'Wastes'}
-HOUSE = dict(max_gc=3, red_lines=('monarch', 'initiative'), max_combo_pieces_infinite=2)
+HOUSE = dict(max_gc=3, max_fast_mana_gc=0, red_lines=('monarch', 'initiative'), max_combo_pieces_infinite=2)   # Bracket 3 'Clash' as of the 14 Dec 2026 update: <=3 Game Changers, none from the Permanent Fast Mana category
 def can_command(c):
     t = c['type'].split(' // ')[0]; tx = (c['text'] or '').lower()
     return ('Legendary' in t and 'Creature' in t) or 'can be your commander' in tx
@@ -45,6 +45,8 @@ def check(name, U, idx, do_combos):
         if card['gc']: gcs.append(n)
         if re.search(r'monarch|the initiative', (card['text'] or '').lower()): probs.append(f'red line (monarch/initiative): {n}')
     if len(gcs) > HOUSE['max_gc']: probs.append(f'{len(gcs)} Game Changers > {HOUSE["max_gc"]}: {gcs}')
+    fast = [n for q, n, c in items if U[idx[n.lower()]].get('gc_cat') == 'Permanent Fast Mana']
+    if len(fast) > HOUSE['max_fast_mana_gc']: probs.append(f'fast-mana Game Changers not allowed in Bracket 3 (14 Dec 2026): {fast}')
     if do_combos:
         try:
             n_c, bad = combos([n for q, n, c in items if not c], cmds)

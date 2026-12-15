@@ -108,8 +108,9 @@ def check(deck, quiet=True):
     slots = [C] + [d for d in D if d != C]
     ok_slots = sum(1 for s in slots if per[s][0] == 'CERTIFIED')
     gc = sum(1 for n in dict.fromkeys(slots) if card(n).get('gc'))
-    lines = ['%s: %d/%d slots certified, %d/%d distinct cards; Game Changers %d/3; fixtures %d/%d passing' % (
-        os.path.basename(deck.rstrip('/')), ok_slots, len(slots), sum(1 for v in per.values() if v[0] == 'CERTIFIED'), len(per), gc,
+    fast = sum(1 for n in dict.fromkeys(slots) if card(n).get('gc_cat') == 'Permanent Fast Mana')   # 14 Dec 2026 brackets update: none allowed in Bracket 3
+    lines = ['%s: %d/%d slots certified, %d/%d distinct cards; Game Changers %d/3 (fast mana %d/0); fixtures %d/%d passing' % (
+        os.path.basename(deck.rstrip('/')), ok_slots, len(slots), sum(1 for v in per.values() if v[0] == 'CERTIFIED'), len(per), gc, fast,
         sum(1 for v in fx.values() if v[0]), len(fx))]
     import subprocess
     r = subprocess.run([sys.executable, os.path.join(HERE, '..', 'tools', 'check_all.py'), deck, '--combos'], capture_output=True, text=True).stdout

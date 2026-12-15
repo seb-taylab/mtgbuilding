@@ -1,6 +1,7 @@
 {
- "pulled": "2026-12-03",
- "cards": 32652,
+ "pulled": "2026-12-15",
+ "cards": 32654,
  "query": "legal:commander",
+ "brackets": "data/brackets_2026-12-14.json",
  "note": "GC flag and legality per oracle card; Gate 8 re-checks every printing (strictest wins) for the final list"
 }
