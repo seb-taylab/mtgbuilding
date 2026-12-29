@@ -6,3 +6,5 @@ __pycache__/
 engine/oneoff_wakanda/*.json
 !engine/oneoff_wakanda/db.json
 cache/
+# code map, rebuilt with: graphify update .
+graphify-out/

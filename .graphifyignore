@@ -1,0 +1,20 @@
+# Old engine snapshots kept for comparison: same function names as the live files
+*_pre_*.py
+library/parse_v15.py
+# Data, decklists and run output, not code
+data/
+decks/
+results/
+cert/
+games/
+inventory/
+owned/
+logs/
+library/cardlib.json
+engine/**/*.json
+engine/**/*.log
+# Tool folders
+.agents/
+.serena/
+.claude/
+graphify-out/

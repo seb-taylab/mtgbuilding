@@ -39,8 +39,13 @@ def policy_fixtures():
     out.append(('T3: readiness recorded as turn 3, not a win', g.ready_T == 3))
     g = fresh(T=5); g.damage(500, cmd=True)
     out.append(('T5: commander damage stops at 20', max(g.cdmg) <= 20 and len(g.alive()) == 3))
-    g = fresh(T=6); g.damage(500)
-    out.append(('T6: lethal damage eliminates everyone', g.dead()))
+    # owner rule of 26 Nov (cert/owner_policy.json, t6_boundary): on turn 6 only the last seat may kill; earlier seats wait for turn 7
+    g = fresh(T=6); g.seat = 4; g.damage(500)
+    out.append(('T6, last seat: lethal damage eliminates everyone', g.dead()))
+    g = fresh(T=6); g.seat = 1; g.damage(500)
+    out.append(('T6, first seat: held back, nobody eliminated', len(g.alive()) == 3))
+    g = fresh(T=7); g.seat = 1; g.damage(500)
+    out.append(('T7, first seat: lethal damage eliminates everyone', g.dead()))
     g = fresh(T=4); g.life = [3, 40, 40]; g.drain(3)
     out.append(('T4: mandatory lethal drain is NOT suppressed, flagged as a violation', g.life[0] <= 0 and g.stats['early_elim'] == 1))
     g = fresh(T=4); g.life = [1, 1, 1]
