@@ -33,6 +33,6 @@ A card that is on order in the repo and not in the app is listed and stays on or
 
 ## Going online
 
-Settings in Vercel: `DATABASE_URL` (added by connecting Neon) and `SETUP_TOKEN` (at least 16 characters). Root folder: `web`. The link is `https://<address>/#setup=<SETUP_TOKEN>`.
+Settings in Vercel: `DATABASE_URL` (added by connecting Neon) and `SETUP_TOKEN` (at least 16 characters). Root folder: `web`. Until a password is chosen, the first page asks for the set-up word. To choose a new password later, save a new word, deploy, and open `https://<address>/#setup=<SETUP_TOKEN>`.
 
 Card pictures come from Scryfall and belong to Wizards of the Coast and the named artists. This is an unofficial fan project.

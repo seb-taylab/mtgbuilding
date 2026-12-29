@@ -69,15 +69,15 @@ const flat = r => JSON.stringify(r && Object.fromEntries(Object.entries(r).sort(
 const open = {
   async 'GET me'(req) { return { in: await signedIn(req), new: !(await q('select 1 from owner')).length }; },
   async 'POST login'(req, res, b) {
-    await count(req); const o = (await q('select pass from owner'))[0]; need(o, 400, 'The app is not set up yet. Open the set-up link.');
+    await count(req); const o = (await q('select pass from owner'))[0]; need(o, 400, 'The app is not set up yet. Reload the page.');
     need(typeof b.password === 'string' && b.password.length <= 200 && await matches(b.password, o.pass), 401, 'That password is not right.'); await signIn(req, res); return { ok: true };
   },
   // The set-up word works once. To choose a new password, put a new SETUP_TOKEN in Vercel and open the link again: that also signs every phone out.
   async 'POST setup'(req, res, b) {
-    await count(req); const word = process.env.SETUP_TOKEN || ''; need(word.length >= 16 && typeof b.token === 'string' && same(b.token, word), 403, 'This set-up link is not valid.');
+    await count(req); const word = process.env.SETUP_TOKEN || ''; need(word.length >= 16, 403, 'The set-up word saved in Vercel is missing or too short. It needs at least 16 characters.'); need(typeof b.token === 'string' && same(b.token, word), 403, 'That set-up word is not right.');
     need(typeof b.password === 'string' && b.password.length >= 10 && b.password.length <= 200, 400, 'Use at least 10 characters.'); const pass = await hash(b.password);
     await tx(async c => {
-      await c.query('select pg_advisory_xact_lock(105)'); const o = (await c.query('select setup from owner')).rows[0]; need(!o || o.setup !== sha(word), 403, 'This set-up link was already used. Sign in instead.');
+      await c.query('select pg_advisory_xact_lock(105)'); const o = (await c.query('select setup from owner')).rows[0]; need(!o || o.setup !== sha(word), 403, 'This set-up word was already used. Sign in instead.');
       await c.query('insert into owner (pass, setup) values ($1, $2) on conflict (one) do update set pass = excluded.pass, setup = excluded.setup', [pass, sha(word)]); await c.query('delete from sessions');
       if (!o) await c.query('insert into box select * from unnest($1::text[], $2::int[], $3::int[], $4::int[]) on conflict do nothing', [0, 1, 2, 3].map(i => BOX.map(r => r[i])));
       await signIn(req, res, c);

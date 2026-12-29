@@ -8,6 +8,7 @@ test('the server', async t => {
   try {
     await t.test('nothing without a login, and the set-up word is needed', async () => {
       for (const p of ['data', 'games.csv', 'box.csv']) assert.equal((await stranger(p)).s, 401, p); assert.equal((await stranger('do', { act: 'game', key: id(), ...game })).s, 401); assert.equal((await stranger('undo', { id: 'x' })).s, 401);
+      const saved = process.env.SETUP_TOKEN; process.env.SETUP_TOKEN = 'fifteen-letters'; const short = await stranger('setup', { token: 'fifteen-letters', password: PASS }); assert.equal(short.s, 403); assert.match(short.b.error, /too short/); process.env.SETUP_TOKEN = saved;
       assert.equal((await stranger('setup', { token: 'wrong', password: PASS })).s, 403); assert.equal((await me('setup', { token: process.env.SETUP_TOKEN, password: 'short' })).s, 400);
     });
     await t.test('set-up opens the app once and reads the box', async () => {

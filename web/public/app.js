@@ -88,7 +88,7 @@ function draw() {
   if (page.dataset.at === location.hash) for (const s of page.querySelectorAll('details > summary')) if (opened.includes(s.textContent.replace(/[\d ,]+/g, ''))) s.parentElement.open = true;
   page.dataset.at = location.hash; if (had !== false && !sheet.open) (had && page.querySelector(had) || page).focus({ preventScroll: true }); if (caret && $('#q')) $('#q').setSelectionRange(...caret);
 }
-addEventListener('hashchange', () => { if (/^#setup=/.test(location.hash)) return door(); if (!D) return; view = {}; if (sheet.open) sheet.close(); draw(); scrollTo(0, 0); page.focus({ preventScroll: true }); });
+addEventListener('hashchange', () => { if (/^#setup=/.test(location.hash)) return start(); if (!D) return; view = {}; if (sheet.open) sheet.close(); draw(); scrollTo(0, 0); page.focus({ preventScroll: true }); });
 
 // ---- sheets
 function open(title, body, foot = '') { view.card = null; sheet.innerHTML = `<div class="head"><h2 id="sheet-title" tabindex="-1">${h(title)}</h2><button class="close" data-do="close" aria-label="Close">×</button></div>${body}${foot}`; if (toast.innerHTML) sheet.append(toast); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; $('#sheet-title').focus(); }
@@ -150,12 +150,12 @@ async function press(b, x) {
 
 // ---- the door
 function door(first) {
-  bar.innerHTML = ''; toast.innerHTML = ''; if (sheet.open) sheet.close(); const word = new URLSearchParams(location.hash.slice(1)).get('setup'); view.word = word; if (word) D = null;
-  page.innerHTML = `<form class="door stack" id="door"><h1>${word ? 'Choose your password' : 'Game night'}</h1><p class="mute">${word ? 'At least 10 characters. Three or four words work well.' : first ? 'Not set up yet. Open the set-up link.' : waiting().length ? 'Sign in. Your game waits on this phone.' : 'Your decks, cards and games.'}</p><input type="text" autocomplete="username" value="owner" hidden><label class="f"><span>Password</span><input type="password" name="password" autocomplete="${word ? 'new-password' : 'current-password'}" required ${word ? 'minlength="10"' : ''}></label><p class="error" role="alert"></p><button class="btn main">${word ? 'Save and open' : 'Sign in'}</button></form>`;
+  bar.innerHTML = ''; toast.innerHTML = ''; if (sheet.open) sheet.close(); const word = new URLSearchParams(location.hash.slice(1)).get('setup'); const setup = !!word || first; view.setup = setup; view.word = word; if (setup) D = null;
+  page.innerHTML = `<form class="door stack" id="door"><h1>${setup ? 'Choose your password' : 'Game night'}</h1><p class="mute">${setup ? 'At least 10 characters. Three or four words work well.' : waiting().length ? 'Sign in. Your game waits on this phone.' : 'Your decks, cards and games.'}</p><input type="text" autocomplete="username" value="owner" hidden>${setup && !word ? '<label class="f"><span>Set-up word, as saved in Vercel</span><input type="text" name="word" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>' : ''}<label class="f"><span>${setup ? 'New password' : 'Password'}</span><input type="password" name="password" autocomplete="${setup ? 'new-password' : 'current-password'}" required ${setup ? 'minlength="10"' : ''}></label><p class="error" role="alert"></p><button class="btn main">${setup ? 'Save and open' : 'Sign in'}</button></form>`;
 }
 document.addEventListener('submit', async e => {
   e.preventDefault(); if (e.target.id !== 'door') return; const b = e.target.querySelector('button'), bad = e.target.querySelector('.error'); b.disabled = true; bad.textContent = '';
-  try { await call(view.word ? 'setup' : 'login', { password: e.target.password.value, ...(view.word ? { token: view.word } : {}) }); history.replaceState(null, '', '#decks'); await load(); } catch (x) { bad.textContent = x.message; b.disabled = false; }
+  try { await call(view.setup ? 'setup' : 'login', { password: e.target.password.value, ...(view.setup ? { token: view.word || e.target.word.value.trim() } : {}) }); history.replaceState(null, '', '#decks'); await load(); } catch (x) { bad.textContent = x.message; b.disabled = false; }
 });
 async function load() {
   try { got(await call('data')); tries.clear(); send(); }
@@ -164,5 +164,5 @@ async function load() {
 does.again = start;
 navigator.serviceWorker?.register('sw.js').catch(() => {});
 addEventListener('pagehide', () => { if ($('#game')) collect(); });
-async function start() { if (/^#setup=/.test(location.hash)) return door(); try { const me = await call('me'); if (me.in) return load(); forget(); door(me.new); } catch { if (seen()) return load(); load(); } }
+async function start() { if (/^#setup=./.test(location.hash)) return door(); try { const me = await call('me'); if (me.in) return load(); forget(); door(me.new); } catch { if (seen()) return load(); load(); } }
 start();
