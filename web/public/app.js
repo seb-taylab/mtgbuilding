@@ -145,7 +145,7 @@ document.addEventListener('click', async e => {
 
 // ---- the door
 function door(first) {
-  bar.innerHTML = ''; if (sheet.open) sheet.close(); const word = new URLSearchParams(location.hash.slice(1)).get('setup'); view.word = word;
+  bar.innerHTML = ''; toast.innerHTML = ''; if (sheet.open) sheet.close(); const word = new URLSearchParams(location.hash.slice(1)).get('setup'); view.word = word;
   page.innerHTML = `<form class="door stack" id="door"><h1>${word ? 'Choose your password' : 'Game night'}</h1><p class="mute">${word ? 'At least 10 characters. Three or four words work well.' : first ? 'Not set up yet. Open the set-up link.' : waiting().length ? 'Sign in. Your game waits on this phone.' : 'Your decks, cards and games.'}</p><input type="text" autocomplete="username" value="owner" hidden><label class="f"><span>Password</span><input type="password" name="password" autocomplete="${word ? 'new-password' : 'current-password'}" required ${word ? 'minlength="10"' : ''}></label><p class="error" role="alert"></p><button class="btn main">${word ? 'Save and open' : 'Sign in'}</button></form>`;
 }
 document.addEventListener('submit', async e => {
