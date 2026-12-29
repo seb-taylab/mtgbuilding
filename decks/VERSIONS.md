@@ -16,6 +16,7 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 | arcum_v62 | v5.12 | Lightning Greaves -> Thousand-Year Elixir (proxy - not owned) | adopted (+1.45, all 17 situations), then superseded by v5.13 |
 | arcum_v63 | v5.13 | Tezzeret the Seeker + Colossal Whale -> Myr Galvanizer + Clock of Omens (EDHREC combo pieces; Galvanizer not owned) | adopted (+1.18, all 17 situations; owner delegated), then superseded by v5.14 |
 | **arcum_v64** | **v5.14** | Crystalline Entity -> Sink into Stupor (played as an untapped Island for 3 life; not owned) | **adopted** (+1.06, all 17 situations; owner delegated) |
+| arcum_v66 | v5.16 | v5.15 (owned-only) with Ancient Tomb, Gemstone Caverns, Mox Opal -> 3 Island | play-now list: owned-only, legal under the 14 Dec 2026 Bracket 3 rules; pod win Krenko / She-Ra (1000 games, fixed seeds): 37.3 / 33.0 (v5.15: 34.6 / 33.0) |
 | aesi_landfall_v13 | - | See Beyond -> Thought Vessel (owned) | strict gate: not adopted (+0.90, positive everywhere but not clear in every situation); second opinion PASS - owner's call |
 | wakanda_v17 | - | Idyllic Tutor -> Bountiful Promenade | rejected (-0.42) |
 | winota_v15 | - | Goldnight Commander -> Exotic Orchard | rejected (+0.84 [-0.15], not clear in every situation) |
@@ -23,10 +24,12 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 ## Winota
 | winota_v13 | v13 | previous list | superseded |
 | **winota_v14** | **v14** | Ornithopter of Paradise -> Ethersworn Canonist | **adopted** (owner delegated; second opinion) |
+| winota_v17 | v17 | v16 (owned-only) with Ancient Tomb, Chrome Mox, Gemstone Caverns, Mox Amber, Mox Opal -> Arcane Signet, Fellwar Stone, 2 Plains, Mountain | play-now list: owned-only, legal under the 14 Dec 2026 Bracket 3 rules; pod win Krenko / She-Ra (1000 games, fixed seeds): 71.2 / 56.7 (v16: 71.9 / 56.2). Six cards come from the Hobbit welcome deck and are not in the inventory |
 
 ## Wakanda
 | **wakanda_v16** | **v16** | current | **play** |
 | wakanda_v17 | v17 | a Plains -> Shuri, the Black Panther | rejected (worst situation +0.06) |
+| wakanda_v20 | v20 | v19 (owned-only) with Ancient Tomb, Mox Amber, Mox Opal -> Mind Stone, Plains, Forest | play-now list: owned-only, legal under the 14 Dec 2026 Bracket 3 rules; pod win Krenko / She-Ra (1000 games, fixed seeds): 64.7 / 49.3 (v19: 63.8 / 46.1) |
 
 ## Landfall (Aesi)
 | aesi_landfall_v10 | v10 | superseded by v11 | - |
