@@ -1,10 +1,10 @@
-# Roadmap status — 2026-11-09
+# Roadmap status — 2026-12-29
 
-Universe: **32,643** Commander-legal cards (31,408 non-land, 1,223 non-basic lands).
+Universe: **32,654** Commander-legal cards (31,408 non-land, 1,223 non-basic lands).
 
 | Layer | Done when | Status |
 |---|---|---|
-| L1 Card-effect library | **Non-land cards playable ≥70%**: ≥1 handler-backed primitive from a class that passed its 20-card spot-check (tags, keyword-only bodies and lands don't count); full clause-level coverage measured once L2 handlers exist | **Parser 1.8: 21,868 / 31,146 = 70.2% playable ✅ (bar met, thin margin: ~60 cards).** Any tag or effect: 71.7%. Lands: 1,132 mana-coded, 412 with a utility effect. Per-face modes for 840+ multi-face cards. Not yet spot-checked (coded, not counted): vehicle, copy_spell, proliferate. Next L1 gate is clause-level coverage once L2 handlers exist. The old 71% figure counted tags and lands — retired |
+| L1 Card-effect library | **Non-land cards playable ≥70%**: ≥1 handler-backed primitive from a class that passed its 20-card spot-check (tags, keyword-only bodies and lands don't count); full clause-level coverage measured once L2 handlers exist | **Parser 1.8: 21,876 / 31,157 = 70.2% playable ✅ (bar met, thin margin: ~60 cards).** Any tag or effect: 71.7%. Lands: 1,132 mana-coded, 412 with a utility effect. Per-face modes for 840+ multi-face cards. Not yet spot-checked (coded, not counted): vehicle, copy_spell, proliferate. Next L1 gate is clause-level coverage once L2 handlers exist. The old 71% figure counted tags and lands — retired |
 | L2 Generic engine | Reproduces every regression deck within the noise bar | Not started. Stopgap: `engine/oneoff_wakanda` |
 | L3 Win-route modules | Voltron · tokens · drain · spellslinger · combo · alt-win | Voltron (one-off) |
 | L4 Opponent agents | Pod win from agents | Archetype curves (`opp_sim.py`); removal unvalued |
@@ -112,3 +112,4 @@ No tag present in 1.7 was lost; 2 multi-face records now show the front face's n
 - 3 Dec 2026 - **aesi_landfall_v12 ADOPTED** (Genesis Wave + Inspired Idea -> Yavimaya Coast + Blighted Woodland): +5.51 [+4.30, +6.72], all 17 worlds, worst fast pod +3.51. Landfall was over-loaded with big draw/ramp spells and short of lands. Harrow also cut screened worse (+3.17 vs +4.53) - kept.
 - 4 Dec 2026 - Blighted Woodland's ability modelled; Jitte / Blackblade stat parsing fixed; tools/have_need.py; owned-only lists wakanda_v19, arcum_v65. aesi_landfall_v13 (See Beyond -> Thought Vessel): strict gate REJECT (+0.90 [+0.12], worst +0.47 [-0.31]); second opinion PASS - left to the owner.
 - 15 Dec 2026 - **Commander Brackets update (14 Dec 2026) applied.** data/brackets_2026-12-14.json is the authoritative Game Changers list (59 cards, by category; Scryfall agrees). Bracket 3 ('Clash'): <=3 Game Changers, NONE from Permanent Fast Mana (Ancient Tomb, Chrome Mox, Mox Amber, Mox Opal, Gemstone Caverns, ...), no 2-card combos at any turn. check_all + cert enforce it. wakanda_v16, winota_v14, arcum_v64 and the owned-only lists FAIL the new rule; landfall_v12 passes. Compliant base lists cost about 0-1.5 points.
+- 29 Dec 2026 - Lines joined: parser 1.7/1.8 and the Windows UTF-8 fixes (made on the 9 Nov `main`) replayed onto `engine-2026-11-29`. Card data re-pulled (32,654 cards, 59 Game Changers, Scryfall and the brackets file agree). One-off Wakanda regression exact; certification fixtures 1242/1242. tools/regress.py NOT run on this machine (needs numpy).

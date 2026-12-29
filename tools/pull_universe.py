@@ -37,4 +37,4 @@ if BR:
     missing = [n for n in cat if n not in {v['name'].split(' // ')[0] for v in out.values()}]
     print('brackets file', BR[-1], '| Game Changers', sum(1 for v in out.values() if v['gc']), '| Scryfall disagreed on', diff, '| not found', missing, file=sys.stderr)
 json.dump(out, open('data/universe.json', 'w'))
-json.dump(dict(pulled=datetime.date.today().isoformat(), cards=len(out), query=q, brackets=(BR[-1] if BR else None), note='GC flag and legality per oracle card; Gate 8 re-checks every printing (strictest wins) for the final list'), open('data/universe_meta.json', 'w'), indent=1); print('oracle cards', len(out))
+json.dump(dict(pulled=datetime.date.today().isoformat(), cards=len(out), query=q, brackets=(BR[-1].replace('\\', '/') if BR else None), note='GC flag and legality per oracle card; Gate 8 re-checks every printing (strictest wins) for the final list'), open('data/universe_meta.json', 'w'), indent=1); print('oracle cards', len(out))
