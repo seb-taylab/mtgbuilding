@@ -7,8 +7,8 @@ import sys, os, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 DECKS = [('sim_wakanda', 'wakanda_v16'), ('sim_winota', 'winota_v14'), ('sim_landfall', 'aesi_landfall_v12'), ('sim_arcum', 'arcum_v64'),
          # legal under the 14 Dec 2026 Bracket 3 rules: the full lists, then the ones playable from cards in hand. The app shows these numbers.
-         ('sim_wakanda', 'wakanda_b3base'), ('sim_winota', 'winota_b3base'), ('sim_arcum', 'arcum_b3base'),
-         ('sim_wakanda', 'wakanda_v20'), ('sim_winota', 'winota_v17'), ('sim_arcum', 'arcum_v66')]
+         ('sim_wakanda', 'wakanda_b3base'), ('sim_winota', 'winota_v18'), ('sim_arcum', 'arcum_v68'),
+         ('sim_wakanda', 'wakanda_v20'), ('sim_winota', 'winota_v17'), ('sim_arcum', 'arcum_v67')]
 TABLES = {'krenko': {'SHERA': '0'}, 'shera': {'SHERA': '1'}}
 N = 1000; TOL = 3.0
 code = r'''

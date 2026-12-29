@@ -89,8 +89,8 @@
 "Mind Stone": 1
 },
 "sim": {
-"krenko": 64.7,
-"shera": 49.3
+"krenko": 65.1,
+"shera": 42.7
 }
 },
 {
@@ -179,8 +179,8 @@
 "Windswept Heath": 1
 },
 "sim": {
-"krenko": 69.5,
-"shera": 49.0
+"krenko": 70.1,
+"shera": 41.3
 }
 }
 ],
@@ -289,12 +289,12 @@
 "Fellwar Stone": 1
 },
 "sim": {
-"krenko": 71.2,
-"shera": 56.7
+"krenko": 72.4,
+"shera": 48.4
 }
 },
 {
-"id": "winota_b3base",
+"id": "winota_v18",
 "label": "Full list",
 "cards": {
 "Winota, Joiner of Forces": 1,
@@ -309,12 +309,10 @@
 "Blade Historian": 1,
 "Bloodstained Mire": 1,
 "Boromir, Warden of the Tower": 1,
-"Boros Signet": 1,
 "Captain Jean-Luc Picard": 1,
 "Captain of the Watch": 1,
 "Cathar Commando": 1,
 "Cavern of Souls": 1,
-"Arcane Signet": 1,
 "City of Brass": 1,
 "City of Traitors": 1,
 "Clifftop Retreat": 1,
@@ -348,9 +346,7 @@
 "Marsh Flats": 1,
 "Memnite": 1,
 "Mother of Runes": 1,
-"Mountain": 1,
-"Fellwar Stone": 1,
-"Mind Stone": 1,
+"Mountain": 3,
 "Myrel, Shield of Argive": 1,
 "Needleverge Pathway // Pillarverge Pathway": 1,
 "Ocelot Pride": 1,
@@ -360,7 +356,7 @@
 "Phoenix Chick": 1,
 "Phyrexian Walker": 1,
 "Pilgrim of the Ages": 1,
-"Plains": 8,
+"Plains": 11,
 "Plateau": 1,
 "Professional Face-Breaker": 1,
 "Quicksilver, Brash Blur": 1,
@@ -382,7 +378,6 @@
 "Sunbaked Canyon": 1,
 "Sundown Pass": 1,
 "Sunset Strikemaster": 1,
-"Talisman of Conviction": 1,
 "Test of Conviction": 1,
 "Thalia, Guardian of Thraben": 1,
 "Urza's Saga": 1,
@@ -392,8 +387,8 @@
 "Yuffie, Materia Hunter": 1
 },
 "sim": {
-"krenko": 87.4,
-"shera": 74.8
+"krenko": 89.9,
+"shera": 63.1
 }
 }
 ],
@@ -406,22 +401,18 @@
 "commander": "Arcum Dagsson",
 "lists": [
 {
-"id": "arcum_v66",
+"id": "arcum_v67",
 "label": "Play now",
 "cards": {
 "Arcum Dagsson": 1,
 "Academy Ruins": 1,
-"Tezzeret the Seeker": 1,
 "An Offer You Can't Refuse": 1,
 "Arcane Signet": 1,
 "Barkform Harvester": 1,
-"Basalt Monolith": 1,
 "God-Pharaoh's Statue": 1,
 "Blinkmoth Nexus": 1,
 "Cavern of Souls": 1,
 "City of Traitors": 1,
-"Clock of Omens": 1,
-"Mind Over Matter": 1,
 "Corridor Monitor": 1,
 "Pact of Negation": 1,
 "Crashing Drawbridge": 1,
@@ -442,7 +433,7 @@
 "Inkmoth Nexus": 1,
 "Invasion Submersible": 1,
 "Inventors' Fair": 1,
-"Island": 14,
+"Island": 20,
 "Liberator, Urza's Battlethopter": 1,
 "Thousand-Year Elixir": 1,
 "Lotus Petal": 1,
@@ -459,7 +450,6 @@
 "Walking Ballista": 1,
 "Myr Convert": 1,
 "Fierce Guardianship": 1,
-"Swiftfoot Boots": 1,
 "Nexus of Becoming": 1,
 "Ornithopter": 1,
 "Ornithopter of Paradise": 1,
@@ -485,7 +475,6 @@
 "Tezzeret, Cruel Captain": 1,
 "The Mycosynth Gardens": 1,
 "Unwinding Clock": 1,
-"Mystic Remora": 1,
 "Thran Dynamo": 1,
 "Tomb Trawler": 1,
 "Transmute Artifact": 1,
@@ -498,12 +487,12 @@
 "Colossal Whale": 1
 },
 "sim": {
-"krenko": 37.3,
-"shera": 33.0
+"krenko": 40.3,
+"shera": 32.6
 }
 },
 {
-"id": "arcum_b3base",
+"id": "arcum_v68",
 "label": "Full list",
 "cards": {
 "Arcum Dagsson": 1,
@@ -513,7 +502,6 @@
 "Darksteel Citadel": 1,
 "Arcane Signet": 1,
 "Barkform Harvester": 1,
-"Basalt Monolith": 1,
 "Blightsteel Colossus": 1,
 "Blinkmoth Nexus": 1,
 "Cavern of Souls": 1,
@@ -540,7 +528,7 @@
 "Inkmoth Nexus": 1,
 "Invasion Submersible": 1,
 "Inventors' Fair": 1,
-"Island": 12,
+"Island": 17,
 "Liberator, Urza's Battlethopter": 1,
 "Thousand-Year Elixir": 1,
 "Lotus Petal": 1,
@@ -551,15 +539,12 @@
 "Metalwork Colossus": 1,
 "Metalworker": 1,
 "Minamo, School at Water's Edge": 1,
-"The Peregrine Dynamo": 1,
 "Mind Stone": 1,
 "Mishra's Factory": 1,
 "Thought Vessel": 1,
 "Myr Battlesphere": 1,
 "Myr Convert": 1,
 "Fierce Guardianship": 1,
-"Swiftfoot Boots": 1,
-"Nexus of Becoming": 1,
 "Ornithopter": 1,
 "Ornithopter of Paradise": 1,
 "Otawara, Soaring City": 1,
@@ -568,7 +553,6 @@
 "Phyrexian Metamorph": 1,
 "Phyrexian Walker": 1,
 "Portal to Phyrexia": 1,
-"Repurposing Bay": 1,
 "Sai, Master Thopterist": 1,
 "Saprazzan Skerry": 1,
 "Sculpting Steel": 1,
@@ -597,8 +581,8 @@
 "Whirler Rogue": 1
 },
 "sim": {
-"krenko": 49.7,
-"shera": 39.7
+"krenko": 53.6,
+"shera": 37.8
 }
 }
 ],
@@ -700,8 +684,8 @@
 "Yavimaya, Cradle of Growth": 1
 },
 "sim": {
-"krenko": 75.3,
-"shera": 51.6
+"krenko": 75.7,
+"shera": 42.9
 }
 }
 ],
@@ -860,12 +844,6 @@
 "img": "https://cards.scryfall.io/normal/front/f/7/f77049a6-0f22-415b-bc89-20bcb32accf6.jpg?1783910787",
 "gc": false
 },
-"Basalt Monolith": {
-"kind": "Artifact",
-"mv": 3.0,
-"img": "https://cards.scryfall.io/normal/front/f/7/f79de5e7-1545-420c-bfe1-ee2444fca85b.jpg?1783930120",
-"gc": false
-},
 "Bast, Panther Goddess": {
 "kind": "Creature",
 "mv": 4.0,
@@ -948,12 +926,6 @@
 "kind": "Creature",
 "mv": 3.0,
 "img": "https://cards.scryfall.io/normal/front/f/6/f6bc3720-2892-4dda-8f30-079a1ac8e1e2.jpg?1783916338",
-"gc": false
-},
-"Boros Signet": {
-"kind": "Artifact",
-"mv": 2.0,
-"img": "https://cards.scryfall.io/normal/front/4/9/49c37c0e-d363-4033-a069-710241cd9923.jpg?1783907016",
 "gc": false
 },
 "Boseiju, Who Endures": {
@@ -1880,12 +1852,6 @@
 "img": "https://cards.scryfall.io/normal/front/7/5/7536292c-da25-41c8-ba28-1e35758a7f3d.jpg?1783944273",
 "gc": false
 },
-"Mind Over Matter": {
-"kind": "Enchantment",
-"mv": 6.0,
-"img": "https://cards.scryfall.io/normal/front/6/e/6e091dd6-149f-46ea-bae0-224e79e3aacb.jpg?1783946523",
-"gc": false
-},
 "Mind Stone": {
 "kind": "Artifact",
 "mv": 2.0,
@@ -1950,12 +1916,6 @@
 "kind": "Creature",
 "mv": 4.0,
 "img": "https://cards.scryfall.io/normal/front/e/6/e632ed57-bb00-4493-adef-7b4805edd7ea.jpg?1783920129",
-"gc": false
-},
-"Mystic Remora": {
-"kind": "Enchantment",
-"mv": 1.0,
-"img": "https://cards.scryfall.io/normal/front/4/0/40140991-cffa-4b52-9a25-37e9a8aa9ddd.jpg?1783918491",
 "gc": false
 },
 "Natural Order": {
@@ -2654,12 +2614,6 @@
 "img": "https://cards.scryfall.io/normal/front/8/3/837d7cec-f3f8-4555-86f2-c5ea1849d7d1.jpg?1792668317",
 "gc": false
 },
-"Tezzeret the Seeker": {
-"kind": "Planeswalker",
-"mv": 5.0,
-"img": "https://cards.scryfall.io/normal/front/c/f/cf339735-eb1a-46f0-8c3e-eae06f278eca.jpg?1783938417",
-"gc": false
-},
 "Tezzeret, Cruel Captain": {
 "kind": "Planeswalker",
 "mv": 3.0,
@@ -2695,12 +2649,6 @@
 "mv": 4.0,
 "img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
 "gc": true
-},
-"The Peregrine Dynamo": {
-"kind": "Creature",
-"mv": 3.0,
-"img": "https://cards.scryfall.io/normal/front/2/e/2e474c23-22d3-4249-b678-254b178ddf6f.jpg?1783921470",
-"gc": false
 },
 "Thopter Spy Network": {
 "kind": "Enchantment",

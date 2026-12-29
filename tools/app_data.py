@@ -6,8 +6,8 @@ import sys, os, json, csv, time, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, os.path.join(ROOT, 'engine')); os.chdir(os.path.join(ROOT, 'engine'))
 import core
 DECKS = [('wakanda', 'Wakanda', [('wakanda_v20', 'Play now'), ('wakanda_b3base', 'Full list')]),
-         ('winota', 'Winota', [('winota_v17', 'Play now'), ('winota_b3base', 'Full list')]),
-         ('arcum', 'Arcum', [('arcum_v66', 'Play now'), ('arcum_b3base', 'Full list')]),
+         ('winota', 'Winota', [('winota_v17', 'Play now'), ('winota_v18', 'Full list')]),
+         ('arcum', 'Arcum', [('arcum_v67', 'Play now'), ('arcum_v68', 'Full list')]),
          ('landfall', 'Landfall', [('aesi_landfall_v12', 'Full list')])]
 KINDS = ['Land', 'Creature', 'Planeswalker', 'Instant', 'Sorcery', 'Artifact', 'Enchantment']   # first match wins
 base = json.load(open('../results/baseline_numbers.json'))
