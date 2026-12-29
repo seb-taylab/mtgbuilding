@@ -17,6 +17,8 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 | arcum_v63 | v5.13 | Tezzeret the Seeker + Colossal Whale -> Myr Galvanizer + Clock of Omens (EDHREC combo pieces; Galvanizer not owned) | adopted (+1.18, all 17 situations; owner delegated), then superseded by v5.14 |
 | **arcum_v64** | **v5.14** | Crystalline Entity -> Sink into Stupor (played as an untapped Island for 3 life; not owned) | **adopted** (+1.06, all 17 situations; owner delegated) |
 | arcum_v66 | v5.16 | v5.15 (owned-only) with Ancient Tomb, Gemstone Caverns, Mox Opal -> 3 Island | play-now list: owned-only, legal under the 14 Dec 2026 Bracket 3 rules; pod win Krenko / She-Ra (1000 games, fixed seeds): 37.3 / 33.0 (v5.15: 34.6 / 33.0) |
+| arcum_v67 | v5.17 | v66 with Basalt Monolith, Clock of Omens, Mystic Remora, Mind Over Matter, Tezzeret the Seeker, Swiftfoot Boots -> 6 Island | play-now list; strict gate at 4000 games: gain above zero in all 17 situations on both tables (diagnostic run: some cards shared by both lists have no certificate). Proposed 29 Dec 2026, waiting for the owner |
+| arcum_v68 | v5.18 | arcum_b3base with Basalt Monolith, The Peregrine Dynamo, Repurposing Bay, Swiftfoot Boots, Nexus of Becoming -> 5 Island | full list; strict gate at 4000 games: gain above zero in all 17 situations on both tables (diagnostic run: some cards shared by both lists have no certificate). Proposed 29 Dec 2026, waiting for the owner |
 | aesi_landfall_v13 | - | See Beyond -> Thought Vessel (owned) | strict gate: not adopted (+0.90, positive everywhere but not clear in every situation); second opinion PASS - owner's call |
 | wakanda_v17 | - | Idyllic Tutor -> Bountiful Promenade | rejected (-0.42) |
 | winota_v15 | - | Goldnight Commander -> Exotic Orchard | rejected (+0.84 [-0.15], not clear in every situation) |
@@ -25,6 +27,8 @@ the next number whether it is adopted or rejected. **Bold = the list to play.**
 | winota_v13 | v13 | previous list | superseded |
 | **winota_v14** | **v14** | Ornithopter of Paradise -> Ethersworn Canonist | **adopted** (owner delegated; second opinion) |
 | winota_v17 | v17 | v16 (owned-only) with Ancient Tomb, Chrome Mox, Gemstone Caverns, Mox Amber, Mox Opal -> Arcane Signet, Fellwar Stone, 2 Plains, Mountain | play-now list: owned-only, legal under the 14 Dec 2026 Bracket 3 rules; pod win Krenko / She-Ra (1000 games, fixed seeds): 71.2 / 56.7 (v16: 71.9 / 56.2). Six cards come from the Hobbit welcome deck and are not in the inventory |
+| winota_v18 | v18 | winota_b3base with Talisman of Conviction, Mind Stone, Fellwar Stone, Arcane Signet, Boros Signet -> 3 Plains, 2 Mountain | full list; strict gate at 4000 games: gain above zero in all 17 situations on both tables (diagnostic run: the old list has no certificate). Proposed 29 Dec 2026, waiting for the owner |
+| winota_v19 | v19 | v17 with Liquimetal Torque, Talisman of Conviction, Fellwar Stone, Arcane Signet -> 2 Plains, 2 Mountain | rejected (Krenko +2.77 [+0.27], She-Ra +1.91 [-0.58]; not above zero in every situation) |
 
 ## Wakanda
 | **wakanda_v16** | **v16** | current | **play** |
