@@ -24,6 +24,7 @@ test('the server', async t => {
       const before = (await me('data')).b.box, names = Object.keys(before).filter(n => before[n][2]); assert.ok(names.length > 20); const r = await act('arrived', { names }); for (const n of names) assert.deepEqual(r.b.box[n], [before[n][0], before[n][1] + before[n][2], 0]);
       assert.deepEqual((await me('undo', { id: r.b.last.id })).b.box, before);
     });
+    await t.test('the same thing done twice is not a second change', async () => { const a = await act('sleeve', { deck: 'arcum', list: 'arcum_v66' }); assert.equal((await act('sleeve', { deck: 'arcum', list: 'arcum_v66' })).s, 409); assert.equal((await me('data')).b.last.id, a.b.last.id); await me('undo', { id: a.b.last.id }); });
     await t.test('an older change is not taken back over a newer one', async () => {
       const a = await act('card', { name: 'Mind Stone', field: 'own', by: 1 }), b = await act('card', { name: 'Mind Stone', field: 'own', by: 1 }); assert.equal((await me('undo', { id: a.b.last.id })).s, 409); assert.deepEqual((await me('data')).b.box['Mind Stone'], b.b.box['Mind Stone']);
     });

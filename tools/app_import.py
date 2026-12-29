@@ -30,6 +30,8 @@ if __name__ == '__main__':
     if b is not None:
         p = os.path.join(ROOT, 'inventory', 'collection.csv'); rows, ch, add = merge_box(load(p), b, '--orders-app' in sys.argv); todo.append((p, text(BOX, rows)))
         print('cards: %d changed, %d new' % (len(ch), len(add))); [print('  ', n) for n in (ch + add)[:20]]
+        kept = [] if '--orders-app' in sys.argv else [r['card'] for r in rows if any(n['card'] == r['card'] and int(n['proxy_pending'] or 0) < int(r['proxy_pending'] or 0) for n in b)]
+        if kept: print('still on order here, not in the app (--orders-app takes the app\'s word):', ', '.join(kept))
     if g is not None:
         p = os.path.join(ROOT, 'games', 'game_log.csv'); old = load(p) or []; rows = merge_games(old, g); todo.append((p, text(GAMES, rows))); print('games: %d -> %d' % (len(old), len(rows)))
     if write: [open(p, 'w', encoding='utf-8', newline='\n').write(t) for p, t in todo]; print('written')

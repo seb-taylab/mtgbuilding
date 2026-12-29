@@ -22,6 +22,8 @@ Games > Files and sign out: download both files, then
     python tools/app_import.py <folder> --write
     python tools/calibrate.py
 
+A card that is on order in the repo and not in the app is listed and stays on order. Cancelled those orders in the app? Add `--orders-app`.
+
 ## Try it here
 
     npm install

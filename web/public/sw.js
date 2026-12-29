@@ -4,5 +4,6 @@ addEventListener('install', e => { e.waitUntil(caches.open(KEEP).then(c => c.add
 addEventListener('activate', e => e.waitUntil(clients.claim()));
 addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !FILES.includes(u.pathname)) return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(KEEP).then(c => c.put(u.pathname, copy))); } return r; }, () => caches.match(u.pathname)));
+  const kept = () => caches.match(u.pathname), slow = new Promise(ok => setTimeout(async () => { const r = await kept(); if (r) ok(r); }, 3000)); // weak signal: after 3 seconds the kept file opens
+  e.respondWith(Promise.race([slow, fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(KEEP).then(c => c.put(u.pathname, copy))); } return r; }, kept)]));
 });

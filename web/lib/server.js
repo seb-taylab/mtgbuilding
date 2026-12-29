@@ -95,6 +95,7 @@ const closed = {
     await tx(async c => {
       await c.query('select pg_advisory_xact_lock(106)'); if ((await c.query('select 1 from changes where id = $1', [b.key])).rows[0]) return; // the same save sent twice counts once
       const was = [], now = []; for (const [t, k, fn] of set) { const old = await read(c, t, k), row = fn(old && { ...old }); await write(c, t, k, row); was.push([t, k, old]); now.push([t, k, row]); }
+      need(was.some((w, i) => flat(w[2]) !== flat(now[i][2])), 409, 'This was already done.');
       await c.query('insert into changes (id, what, was, now) values ($1, $2, $3, $4)', [b.key, what, JSON.stringify(was), JSON.stringify(now)]); await c.query('delete from changes where n <= (select max(n) - 200 from changes)');
     }); return { what, ...await all() };
   },

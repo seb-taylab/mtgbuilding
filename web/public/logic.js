@@ -11,7 +11,8 @@
     for (const n of Object.keys(list.cards)) { if (basic(data.cards, n)) continue; out.total++; (have(data.box, n) > 0 ? out.hand : coming(data.box, n) > 0 ? out.coming : out.missing).push(n); }
     return out;
   }
-  const listIn = (data, deck) => { const d = data.decks.find(d => d.id === deck); return d?.lists.find(l => l.id === data.sleeved[deck]); };
+  // An older sleeved list is not in the app any more. The newest one is close to it, so its cards still count as in use.
+  const listIn = (data, deck) => { const d = data.decks.find(d => d.id === deck); return data.sleeved[deck] ? d?.lists.find(l => l.id === data.sleeved[deck]) || d?.lists[0] : undefined; };
   // Cards this list needs that now sit in another sleeved deck, because there are fewer copies than decks.
   function borrow(deck, list, data) {
     const out = [];

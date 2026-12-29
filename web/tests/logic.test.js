@@ -11,6 +11,7 @@ test('one copy in another sleeved deck has to move; a second copy does not', () 
   assert.deepEqual(L.borrow('one', l1, data({ B: [1, 0, 0] }, { two: 'l2' })), [{ name: 'B', from: ['Two'] }]);
   assert.deepEqual(L.borrow('one', l1, data({ B: [1, 1, 0] }, { two: 'l2' })), []); assert.deepEqual(L.borrow('one', l1, data({ B: [1, 0, 0] })), []);
 });
+test('an older sleeved list still holds its cards', () => assert.deepEqual(L.borrow('one', l1, data({ B: [1, 0, 0] }, { two: 'gone' })), [{ name: 'B', from: ['Two'] }]));
 test('files: commas and quotes survive, a note can not become a formula', () => {
   const g = { day: '2026-12-30', deck: 'wakanda', foe: 'krenko', won: true, turn: 8, removed: null, died: null, note: '=1+1, "hi"', list: 'wakanda_v20', fun: 4, id: 'abc' };
   assert.equal(L.gamesCsv([g]).split('\n')[1], `2026-12-30,wakanda,krenko,y,8,,,,"'=1+1, ""hi""",wakanda_v20,4,abc`); assert.match(L.boxCsv({ "Akroma, X": [1, 0, 0] }), /"Akroma, X",1,0,0,/);

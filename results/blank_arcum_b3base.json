@@ -1,0 +1,562 @@
+[
+ [
+  "Force of Will",
+  [
+   -0.5,
+   -1.05,
+   0.05
+  ]
+ ],
+ [
+  "Force of Negation",
+  [
+   -0.1,
+   -0.58,
+   0.38
+  ]
+ ],
+ [
+  "Basalt Monolith",
+  [
+   0.0,
+   -0.99,
+   0.99
+  ]
+ ],
+ [
+  "The Peregrine Dynamo",
+  [
+   0.0,
+   -0.6,
+   0.6
+  ]
+ ],
+ [
+  "Clock of Omens",
+  [
+   0.1,
+   -0.61,
+   0.81
+  ]
+ ],
+ [
+  "Swiftfoot Boots",
+  [
+   0.1,
+   -0.44,
+   0.64
+  ]
+ ],
+ [
+  "Repurposing Bay",
+  [
+   0.2,
+   -0.51,
+   0.91
+  ]
+ ],
+ [
+  "Swan Song",
+  [
+   0.2,
+   -0.28,
+   0.68
+  ]
+ ],
+ [
+  "Arcane Signet",
+  [
+   0.25,
+   -0.78,
+   1.28
+  ]
+ ],
+ [
+  "Blightsteel Colossus",
+  [
+   0.25,
+   -0.38,
+   0.88
+  ]
+ ],
+ [
+  "Phyrexian Revoker",
+  [
+   0.3,
+   -0.32,
+   0.92
+  ]
+ ],
+ [
+  "An Offer You Can't Refuse",
+  [
+   0.3,
+   -0.16,
+   0.76
+  ]
+ ],
+ [
+  "Mind Stone",
+  [
+   0.35,
+   -0.66,
+   1.36
+  ]
+ ],
+ [
+  "Whirler Rogue",
+  [
+   0.35,
+   -0.25,
+   0.95
+  ]
+ ],
+ [
+  "Flusterstorm",
+  [
+   0.35,
+   -0.03,
+   0.73
+  ]
+ ],
+ [
+  "Myr Convert",
+  [
+   0.4,
+   -0.38,
+   1.18
+  ]
+ ],
+ [
+  "Nexus of Becoming",
+  [
+   0.45,
+   -0.57,
+   1.47
+  ]
+ ],
+ [
+  "Ornithopter",
+  [
+   0.45,
+   -0.15,
+   1.05
+  ]
+ ],
+ [
+  "Counterspell",
+  [
+   0.45,
+   0.07,
+   0.83
+  ]
+ ],
+ [
+  "Phyrexian Walker",
+  [
+   0.5,
+   -0.26,
+   1.26
+  ]
+ ],
+ [
+  "Panther Robot",
+  [
+   0.5,
+   -0.07,
+   1.07
+  ]
+ ],
+ [
+  "Sai, Master Thopterist",
+  [
+   0.55,
+   -0.14,
+   1.24
+  ]
+ ],
+ [
+  "Etherium Sculptor",
+  [
+   0.6,
+   -0.09,
+   1.29
+  ]
+ ],
+ [
+  "Padeem, Consul of Innovation",
+  [
+   0.65,
+   -0.04,
+   1.34
+  ]
+ ],
+ [
+  "Fierce Guardianship",
+  [
+   0.65,
+   0.11,
+   1.19
+  ]
+ ],
+ [
+  "Myr Galvanizer",
+  [
+   0.65,
+   0.12,
+   1.18
+  ]
+ ],
+ [
+  "Faerie Mastermind",
+  [
+   0.7,
+   -0.03,
+   1.43
+  ]
+ ],
+ [
+  "Sewer-veillance Cam",
+  [
+   0.7,
+   0.11,
+   1.29
+  ]
+ ],
+ [
+  "Liberator, Urza's Battlethopter",
+  [
+   0.7,
+   0.13,
+   1.27
+  ]
+ ],
+ [
+  "Cybernetic Specialist",
+  [
+   0.7,
+   0.2,
+   1.2
+  ]
+ ],
+ [
+  "Machine God's Effigy",
+  [
+   0.75,
+   -0.06,
+   1.56
+  ]
+ ],
+ [
+  "Tomb Trawler",
+  [
+   0.75,
+   0.08,
+   1.42
+  ]
+ ],
+ [
+  "Thousand-Year Elixir",
+  [
+   0.8,
+   0.03,
+   1.57
+  ]
+ ],
+ [
+  "Hangarback Walker",
+  [
+   0.8,
+   0.18,
+   1.42
+  ]
+ ],
+ [
+  "Whir of Invention",
+  [
+   0.85,
+   0.01,
+   1.69
+  ]
+ ],
+ [
+  "Everflowing Chalice",
+  [
+   0.9,
+   -0.11,
+   1.91
+  ]
+ ],
+ [
+  "Encroaching Mycosynth",
+  [
+   0.9,
+   -0.02,
+   1.82
+  ]
+ ],
+ [
+  "Barkform Harvester",
+  [
+   0.9,
+   0.18,
+   1.62
+  ]
+ ],
+ [
+  "Lotus Petal",
+  [
+   0.95,
+   -0.25,
+   2.15
+  ]
+ ],
+ [
+  "Thopter Spy Network",
+  [
+   0.95,
+   0.24,
+   1.66
+  ]
+ ],
+ [
+  "Myr Battlesphere",
+  [
+   0.95,
+   0.37,
+   1.53
+  ]
+ ],
+ [
+  "Silver Myr",
+  [
+   1.0,
+   -0.17,
+   2.17
+  ]
+ ],
+ [
+  "Transmute Artifact",
+  [
+   1.0,
+   0.21,
+   1.79
+  ]
+ ],
+ [
+  "Dross Scorpion",
+  [
+   1.0,
+   0.26,
+   1.74
+  ]
+ ],
+ [
+  "Ornithopter of Paradise",
+  [
+   1.05,
+   0.06,
+   2.04
+  ]
+ ],
+ [
+  "Urza, Lord High Artificer",
+  [
+   1.05,
+   0.08,
+   2.02
+  ]
+ ],
+ [
+  "Memnite",
+  [
+   1.1,
+   0.27,
+   1.93
+  ]
+ ],
+ [
+  "Twiddle",
+  [
+   1.1,
+   0.42,
+   1.78
+  ]
+ ],
+ [
+  "Command Chair",
+  [
+   1.15,
+   0.1,
+   2.2
+  ]
+ ],
+ [
+  "Sink into Stupor // Soporific Springs",
+  [
+   1.2,
+   0.09,
+   2.31
+  ]
+ ],
+ [
+  "Spellskite",
+  [
+   1.2,
+   0.5,
+   1.9
+  ]
+ ],
+ [
+  "Metalwork Colossus",
+  [
+   1.2,
+   0.55,
+   1.85
+  ]
+ ],
+ [
+  "Voltaic Servant",
+  [
+   1.25,
+   0.53,
+   1.97
+  ]
+ ],
+ [
+  "Corridor Monitor",
+  [
+   1.25,
+   0.58,
+   1.92
+  ]
+ ],
+ [
+  "Marvin, Murderous Mimic",
+  [
+   1.3,
+   0.35,
+   2.25
+  ]
+ ],
+ [
+  "Invasion Submersible",
+  [
+   1.3,
+   0.61,
+   1.99
+  ]
+ ],
+ [
+  "Phyrexian Metamorph",
+  [
+   1.4,
+   0.65,
+   2.15
+  ]
+ ],
+ [
+  "Manakin",
+  [
+   1.5,
+   0.53,
+   2.47
+  ]
+ ],
+ [
+  "Thought Vessel",
+  [
+   1.65,
+   0.26,
+   3.04
+  ]
+ ],
+ [
+  "Shield Sphere",
+  [
+   1.65,
+   0.67,
+   2.63
+  ]
+ ],
+ [
+  "Metalworker",
+  [
+   1.65,
+   0.77,
+   2.53
+  ]
+ ],
+ [
+  "Crashing Drawbridge",
+  [
+   1.7,
+   0.71,
+   2.69
+  ]
+ ],
+ [
+  "Tezzeret, Cruel Captain",
+  [
+   1.8,
+   0.89,
+   2.71
+  ]
+ ],
+ [
+  "Thought Monitor",
+  [
+   2.05,
+   1.21,
+   2.89
+  ]
+ ],
+ [
+  "Sculpting Steel",
+  [
+   2.25,
+   1.24,
+   3.26
+  ]
+ ],
+ [
+  "Portal to Phyrexia",
+  [
+   2.5,
+   1.09,
+   3.91
+  ]
+ ],
+ [
+  "Thran Dynamo",
+  [
+   2.95,
+   1.29,
+   4.61
+  ]
+ ],
+ [
+  "Sol Ring",
+  [
+   7.15,
+   5.05,
+   9.25
+  ]
+ ],
+ [
+  "Akroma's Memorial",
+  [
+   11.5,
+   9.55,
+   13.45
+  ]
+ ],
+ [
+  "Simulacrum Synthesizer",
+  [
+   21.05,
+   18.34,
+   23.76
+  ]
+ ]
+]
