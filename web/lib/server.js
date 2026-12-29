@@ -46,8 +46,8 @@ async function write(c, t, k, row) {
 const known = name => Object.hasOwn(DATA.cards, name);
 const ACTS = {
   async game(b) {
-    const d = deckOf(b.deck), l = listOf(d, b.list); need(isDay(b.day), 400, 'Choose the day of the game.'); need(typeof b.won === 'boolean', 400, 'Choose Won or Lost.');
-    const row = { id: b.key, day: b.day, deck: d.id, list: l.id, foe: oneOf(b.foe, Logic.FOES.map(f => f[0])), won: b.won, turn: number(b.turn, 1, 60), removed: number(b.removed, 0, 30), died: b.won ? null : b.died ? oneOf(b.died, Logic.ENDS.map(e => e[0])) : null, fun: number(b.fun, 1, 5), note: text(b.note, 400) };
+    const d = deckOf(b.deck); need(typeof b.list === 'string' && /^[\w-]{1,60}$/.test(b.list), 400, BAD); /* a game that waited on a phone may name a list that is gone by now */ need(isDay(b.day), 400, 'Choose the day of the game.'); need(typeof b.won === 'boolean', 400, 'Choose Won or Lost.');
+    const row = { id: b.key, day: b.day, deck: d.id, list: b.list, foe: oneOf(b.foe, Logic.FOES.map(f => f[0])), won: b.won, turn: number(b.turn, 1, 60), removed: number(b.removed, 0, 30), died: b.won ? null : b.died ? oneOf(b.died, Logic.ENDS.map(e => e[0])) : null, fun: number(b.fun, 1, 5), note: text(b.note, 400) };
     return { what: `${d.name}: ${b.won ? 'won' : 'lost'}`, set: [['games', row.id, () => row]] };
   },
   async ungame(b) { return { what: 'Game deleted', set: [['games', text(b.id, 60), r => { need(r, 404, 'This game was already deleted.'); return null; }]] }; },
@@ -58,9 +58,9 @@ const ACTS = {
     return { what: names.length === 1 ? `${names[0]} arrived` : `${names.length} cards arrived`, set: names.map(n => ['box', n, r => { need(r, 400, BAD); return { ...r, printed: r.printed + r.coming, coming: 0 }; }]) };
   },
   async card(b) {
-    need(known(b.name), 400, BAD); const by = oneOf(b.by, [1, -1]), f = oneOf(b.field, ['own', 'coming']);
+    need(typeof b.name === 'string' && b.name.length < 200, 400, BAD); const by = oneOf(b.by, [1, -1]), f = oneOf(b.field, ['own', 'coming']);
     return { what: `${b.name}: ${f === 'own' ? by > 0 ? 'one more in hand' : 'one less in hand' : by > 0 ? 'on order' : 'order cancelled'}`, set: [['box', b.name, r => {
-      r ||= { name: b.name, own: 0, printed: 0, coming: 0 }; const at = f === 'own' && by < 0 && !r.own ? 'printed' : f; need(r[at] + by >= 0 && r[at] + by < 1000, 400, 'There is none left to take away.'); return { ...r, [at]: r[at] + by };
+      need(r || known(b.name), 400, BAD); r ||= { name: b.name, own: 0, printed: 0, coming: 0 }; const at = f === 'own' && by < 0 && !r.own ? 'printed' : f; need(r[at] + by >= 0 && r[at] + by < 1000, 400, 'There is none left to take away.'); return { ...r, [at]: r[at] + by };
     }]] };
   },
 };

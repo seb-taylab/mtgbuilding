@@ -12,8 +12,8 @@ test('one copy in another sleeved deck has to move; a second copy does not', () 
   assert.deepEqual(L.borrow('one', l1, data({ B: [1, 1, 0] }, { two: 'l2' })), []); assert.deepEqual(L.borrow('one', l1, data({ B: [1, 0, 0] })), []);
 });
 test('files: commas and quotes survive, a note can not become a formula', () => {
-  const g = { day: '2026-12-30', deck: 'wakanda', foe: 'krenko', won: true, turn: 8, removed: null, died: null, note: '=1+1, "hi"', list: 'wakanda_v20', fun: 4 };
-  assert.equal(L.gamesCsv([g]).split('\n')[1], `2026-12-30,wakanda,krenko,y,8,,,,"'=1+1, ""hi""",wakanda_v20,4`); assert.match(L.boxCsv({ "Akroma, X": [1, 0, 0] }), /"Akroma, X",1,0,0,/);
+  const g = { day: '2026-12-30', deck: 'wakanda', foe: 'krenko', won: true, turn: 8, removed: null, died: null, note: '=1+1, "hi"', list: 'wakanda_v20', fun: 4, id: 'abc' };
+  assert.equal(L.gamesCsv([g]).split('\n')[1], `2026-12-30,wakanda,krenko,y,8,,,,"'=1+1, ""hi""",wakanda_v20,4,abc`); assert.match(L.boxCsv({ "Akroma, X": [1, 0, 0] }), /"Akroma, X",1,0,0,/);
 });
 test('every list in the app has 100 cards and at most 3 Game Changers', () => {
   for (const d of DATA.decks) for (const l of d.lists) { assert.equal(Object.values(l.cards).reduce((a, b) => a + b), 100, l.id); assert.ok(Object.keys(l.cards).filter(n => DATA.cards[n].gc).length <= 3, l.id); assert.ok(l.cards[d.commander], l.id); assert.ok(l.sim.krenko > 0 && l.sim.shera > 0); for (const n of Object.keys(l.cards)) assert.match(DATA.cards[n].img, /^https:\/\/cards\.scryfall\.io\//, n); }

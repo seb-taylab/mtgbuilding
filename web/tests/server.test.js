@@ -16,7 +16,7 @@ test('the server', async t => {
     });
     await t.test('another site can not save', async () => { assert.equal((await me('do', { act: 'game', key: id(), ...game }, { origin: 'https://evil.example' })).s, 403); assert.equal((await me('do', { act: 'game', key: id(), ...game }, { origin: '' })).s, 403); });
     await t.test('a game sent twice counts once, and Undo takes it back', async () => {
-      const key = id(); await act('game', game, key); const r = await act('game', game, key); assert.equal(r.b.games.length, 1); assert.equal(r.b.games[0].day, '2026-12-29'); assert.match((await me('games.csv')).b, /2026-12-29,wakanda,krenko,y,8,1,,,close one,wakanda_v20,5/);
+      const key = id(); await act('game', game, key); const r = await act('game', game, key); assert.equal(r.b.games.length, 1); assert.equal(r.b.games[0].day, '2026-12-29'); assert.match((await me('games.csv')).b, /2026-12-29,wakanda,krenko,y,8,1,,,close one,wakanda_v20,5,/);
       assert.equal((await me('undo', { id: r.b.last.id })).b.games.length, 0); assert.equal((await me('undo', { id: key })).s, 404);
     });
     await t.test('a deleted game comes back whole', async () => { const key = id(), a = await act('game', game, key), d = await act('ungame', { id: key }); assert.equal(d.b.games.length, 0); assert.deepEqual((await me('undo', { id: d.b.last.id })).b.games, a.b.games); });
@@ -27,12 +27,16 @@ test('the server', async t => {
     await t.test('an older change is not taken back over a newer one', async () => {
       const a = await act('card', { name: 'Mind Stone', field: 'own', by: 1 }), b = await act('card', { name: 'Mind Stone', field: 'own', by: 1 }); assert.equal((await me('undo', { id: a.b.last.id })).s, 409); assert.deepEqual((await me('data')).b.box['Mind Stone'], b.b.box['Mind Stone']);
     });
+    await t.test('a closed idle connection does not end the server', async () => {
+      await Promise.all([me('data'), me('data')]); const c = new (require('pg').Client)(pg.url); await c.connect(); await c.query("select pg_terminate_backend(pid) from pg_stat_activity where pid <> pg_backend_pid() and backend_type = 'client backend'"); await c.end(); await new Promise(ok => setTimeout(ok, 200)); assert.equal((await me('data')).s, 200);
+    });
+    await t.test('a game that names a list from an older version is kept', async () => { const r = await act('game', { ...game, list: 'wakanda_v19' }); assert.equal(r.b.games[0].list, 'wakanda_v19'); await me('undo', { id: r.b.last.id }); });
     await t.test('two taps at once both count, and nothing goes below zero', async () => {
       const n = (await me('data')).b.box['Sol Ring'] || [0, 0, 0]; await Promise.all([1, 1, 1].map(by => act('card', { name: 'Sol Ring', field: 'own', by }))); assert.equal((await me('data')).b.box['Sol Ring'][0], n[0] + 3);
       const m = (await me('data')).b, none = Object.keys(m.cards).find(c => !m.box[c]); assert.equal((await act('card', { name: none, field: 'own', by: -1 })).s, 400);
     });
     await t.test('badly shaped saves are refused', async () => {
-      for (const x of [{ deck: 'x' }, { list: 'winota_v17' }, { won: 'y' }, { turn: 1.5 }, { turn: 999 }, { day: '2026-02-31' }, { foe: '__proto__' }, { note: 'a'.repeat(401) }, { fun: 6 }]) assert.equal((await act('game', { ...game, ...x })).s, 400, JSON.stringify(x));
+      for (const x of [{ deck: 'x' }, { list: '../x' }, { won: 'y' }, { turn: 1.5 }, { turn: 999 }, { day: '2026-02-31' }, { foe: '__proto__' }, { note: 'a'.repeat(401) }, { fun: 6 }]) assert.equal((await act('game', { ...game, ...x })).s, 400, JSON.stringify(x));
       assert.equal((await act('toString', {})).s, 400); assert.equal((await act('card', { name: 'constructor', field: 'own', by: 1 })).s, 400); assert.equal((await act('arrived', { names: ['No such card'] })).s, 400); assert.equal((await me('constructor')).s, 404); assert.equal((await act('sleeve', { deck: 'winota', list: 'wakanda_v20' })).s, 400);
     });
     await t.test('guessing is stopped, a phone that is signed in keeps working', async () => {

@@ -33,7 +33,7 @@
   // A note is free text: a leading sign must not turn into a formula in a spreadsheet.
   const plain = s => /^[=+\-@\t]/.test(s) ? "'" + s : s;
   const csv = rows => rows.map(r => r.map(cell).join(',')).join('\n') + '\n';
-  const gamesCsv = games => csv([['date', 'deck', 'opponent', 'won', 'ended_turn', 'cmd_removed', 'removed_by', 'died_to', 'notes', 'list', 'fun'], ...[...games].reverse().map(g => [g.day, g.deck, g.foe, g.won ? 'y' : 'n', g.turn, g.removed, '', g.died, plain(g.note), g.list, g.fun])]);
+  const gamesCsv = games => csv([['date', 'deck', 'opponent', 'won', 'ended_turn', 'cmd_removed', 'removed_by', 'died_to', 'notes', 'list', 'fun', 'id'], ...[...games].reverse().map(g => [g.day, g.deck, g.foe, g.won ? 'y' : 'n', g.turn, g.removed, '', g.died, plain(g.note), g.list, g.fun, g.id])]);
   const boxCsv = box => csv([['card', 'real', 'proxy_printed', 'proxy_pending', 'note'], ...Object.keys(box).sort().map(n => [n, ...box[n], ''])]);
   const api = { FOES, ENDS, have, coming, basic, ready, borrow, pick, record, orders, gamesCsv, boxCsv };
   if (typeof module === 'object') module.exports = api; else root.Logic = api;

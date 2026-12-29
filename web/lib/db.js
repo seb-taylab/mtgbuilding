@@ -12,7 +12,10 @@ create table if not exists games (id text primary key, day date not null, deck t
 create table if not exists changes (id text primary key, n bigserial, made timestamptz not null default now(), what text not null, was jsonb not null, now jsonb not null, undone timestamptz);`;
 // Says in full what pg does today for these modes: check the server's certificate and name.
 const address = s => s?.replace(/([?&]sslmode=)(prefer|require|verify-ca)(?=&|$)/, '$1verify-full');
-const getPool = () => pool ||= new Pool({ connectionString: address(process.env.DATABASE_URL), max: 3, idleTimeoutMillis: 5000 });
+function getPool() {
+  if (!pool) { pool = new Pool({ connectionString: address(process.env.DATABASE_URL), max: 3, idleTimeoutMillis: 5000 }); pool.on('error', e => console.error('idle connection closed', e.message)); } // Neon closes idle connections when it sleeps; unheard, that error ends the whole server
+  return pool;
+}
 async function tx(fn, raw) {
   if (!raw) await setup();
   const c = await getPool().connect();
