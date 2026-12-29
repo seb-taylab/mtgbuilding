@@ -18,3 +18,4 @@ engine/**/*.log
 .serena/
 .claude/
 graphify-out/
+web/node_modules/

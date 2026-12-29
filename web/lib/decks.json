@@ -1,0 +1,2952 @@
+{
+"decks": [
+{
+"id": "wakanda",
+"name": "Wakanda",
+"commander": "T'Challa, the Black Panther",
+"lists": [
+{
+"id": "wakanda_v20",
+"label": "Play now",
+"cards": {
+"T'Challa, the Black Panther": 1,
+"Commander's Plate": 1,
+"Kaldra Compleat": 1,
+"Akroma's Will": 1,
+"Ancient Den": 1,
+"Arcane Signet": 1,
+"Enlightened Tutor": 1,
+"Razorverge Thicket": 1,
+"Bountiful Promenade": 1,
+"W'Kabi, Shield of the Nation": 1,
+"Summoner's Pact": 1,
+"Boseiju, Who Endures": 1,
+"Colossus Hammer": 1,
+"Brushland": 1,
+"Chimil, the Inner Sun": 1,
+"Chord of Calling": 1,
+"Fellwar Stone": 1,
+"Lightning Greaves": 1,
+"Command Tower": 1,
+"Conqueror's Flail": 1,
+"Nettlecyst": 1,
+"Eiganjo, Seat of the Empire": 1,
+"Eladamri's Call": 1,
+"Flawless Maneuver": 1,
+"Utopia Sprawl": 1,
+"Forest": 12,
+"Brightglass Gearhulk": 1,
+"Genji Glove": 1,
+"Veil of Summer": 1,
+"Grafted Exoskeleton": 1,
+"Hammer of Nazahn": 1,
+"Harmonize": 1,
+"Heroic Intervention": 1,
+"Horizon Canopy": 1,
+"Swords to Plowshares": 1,
+"Inventors' Fair": 1,
+"Kuldotha Forgemaster": 1,
+"Valorous Stance": 1,
+"Commander's Sphere": 1,
+"Lush Portico": 1,
+"Batterskull": 1,
+"Nature's Lore": 1,
+"Nature's Rhythm": 1,
+"Open the Armory": 1,
+"Path to Exile": 1,
+"Vibranium Strike Gauntlets": 1,
+"Plains": 12,
+"Puresteel Paladin": 1,
+"Mutavault": 1,
+"Savannah": 1,
+"Shadowspear": 1,
+"Shuri, the Black Panther": 1,
+"Swiftfoot Boots": 1,
+"Sol Ring": 1,
+"Bast, Panther Goddess": 1,
+"Steelshaper's Gift": 1,
+"Stoneforge Mystic": 1,
+"Sigarda's Aid": 1,
+"Eternal Witness": 1,
+"Sunpetal Grove": 1,
+"Generous Gift": 1,
+"Wild Growth": 1,
+"Sword of Fire and Ice": 1,
+"Sylvan Tutor": 1,
+"Talisman of Unity": 1,
+"Tamiyo's Safekeeping": 1,
+"Temple Garden": 1,
+"Tezzeret, Cruel Captain": 1,
+"The Great Mound": 1,
+"The One Ring": 1,
+"Thran Dynamo": 1,
+"Tree of Tales": 1,
+"Urza's Saga": 1,
+"Sram, Senior Edificer": 1,
+"Shuri's Fabricator": 1,
+"Sword of Feast and Famine": 1,
+"Windswept Heath": 1,
+"Mind Stone": 1
+},
+"sim": {
+"krenko": 64.7,
+"shera": 49.3
+}
+},
+{
+"id": "wakanda_b3base",
+"label": "Full list",
+"cards": {
+"T'Challa, the Black Panther": 1,
+"Adaptive Omnitool": 1,
+"Super State": 1,
+"Akroma's Will": 1,
+"Ancient Den": 1,
+"Bountiful Promenade": 1,
+"Arcane Signet": 1,
+"Federation Resupply": 1,
+"Loran's Escape": 1,
+"Rocket-Powered Goblin Glider": 1,
+"W'Kabi, Shield of the Nation": 1,
+"Three Dreams": 1,
+"Boseiju, Who Endures": 1,
+"Swordsman's Steel": 1,
+"Brushland": 1,
+"Chimil, the Inner Sun": 1,
+"Chord of Calling": 1,
+"Fellwar Stone": 1,
+"Lightning Greaves": 1,
+"Command Tower": 1,
+"Conqueror's Flail": 1,
+"Nettlecyst": 1,
+"Eiganjo, Seat of the Empire": 1,
+"Eladamri's Call": 1,
+"Flawless Maneuver": 1,
+"Caravan Vigil": 1,
+"Forest": 11,
+"Brightglass Gearhulk": 1,
+"Genji Glove": 1,
+"Invisible Force Field": 1,
+"Grafted Exoskeleton": 1,
+"Hammer of Nazahn": 1,
+"Harmonize": 1,
+"Heroic Intervention": 1,
+"Horizon Canopy": 1,
+"Reverent Mantra": 1,
+"Inventors' Fair": 1,
+"Stonehewer Giant": 1,
+"Tyvar's Stand": 1,
+"Selesnya Signet": 1,
+"Lush Portico": 1,
+"Machinist's Arsenal": 1,
+"Mind Stone": 1,
+"Commander's Sphere": 1,
+"Nature's Lore": 1,
+"Nature's Rhythm": 1,
+"Open the Armory": 1,
+"Reprieve": 1,
+"Hero's Heirloom": 1,
+"Plains": 11,
+"Puresteel Paladin": 1,
+"Rogue's Passage": 1,
+"Savannah": 1,
+"Shadowspear": 1,
+"Cosmic Cube": 1,
+"Swiftfoot Boots": 1,
+"Sol Ring": 1,
+"Cloud, Midgar Mercenary": 1,
+"Steelshaper's Gift": 1,
+"Stoneforge Mystic": 1,
+"Sigarda's Aid": 1,
+"Flare of Fortitude": 1,
+"Sunpetal Grove": 1,
+"All That Glitters": 1,
+"Idyllic Tutor": 1,
+"Sword of Light and Shadow": 1,
+"Sylvan Tutor": 1,
+"Talisman of Unity": 1,
+"Tamiyo's Safekeeping": 1,
+"Temple Garden": 1,
+"Tezzeret, Cruel Captain": 1,
+"The Great Mound": 1,
+"The One Ring": 1,
+"Thran Dynamo": 1,
+"Tree of Tales": 1,
+"Urza's Saga": 1,
+"Sram, Senior Edificer": 1,
+"Kutzil, Malamet Exemplar": 1,
+"Sword of Feast and Famine": 1,
+"Windswept Heath": 1
+},
+"sim": {
+"krenko": 69.5,
+"shera": 49.0
+}
+}
+],
+"art": "https://cards.scryfall.io/art_crop/front/d/7/d72c4452-b4f2-45a8-9127-42368a23ac6a.jpg?1796614520",
+"artist": "Nino Is"
+},
+{
+"id": "winota",
+"name": "Winota",
+"commander": "Winota, Joiner of Forces",
+"lists": [
+{
+"id": "winota_v17",
+"label": "Play now",
+"cards": {
+"Winota, Joiner of Forces": 1,
+"Selfless Spirit": 1,
+"Angrath's Marauders": 1,
+"Archivist of Oghma": 1,
+"Archon of Emeria": 1,
+"Arena of Glory": 1,
+"Arid Mesa": 1,
+"Exotic Orchard": 1,
+"Blade Historian": 1,
+"Bloodstained Mire": 1,
+"Boromir, Warden of the Tower": 1,
+"Liquimetal Torque": 1,
+"Imperial Recruiter": 1,
+"Recruiter of the Guard": 1,
+"Cathar Commando": 1,
+"Cavern of Souls": 1,
+"City of Brass": 1,
+"City of Traitors": 1,
+"Clifftop Retreat": 1,
+"Combat Celebrant": 1,
+"Command Tower": 1,
+"Dwarven Trader": 1,
+"Eidolon of Rhetoric": 1,
+"Eiganjo, Seat of the Empire": 1,
+"Esper Sentinel": 1,
+"Flooded Strand": 1,
+"Fíli and Kíli, Joyous": 1,
+"Serra Ascendant": 1,
+"Gingerbrute": 1,
+"Giver of Runes": 1,
+"Goblin Cratermaker": 1,
+"Orcish Siegemaster": 1,
+"Drannith Magistrate": 1,
+"Greymond, Avacyn's Stalwart": 1,
+"Spark Mage": 1,
+"Howlsquad Heavy": 1,
+"Inspiring Vantage": 1,
+"Thalia, Heretic Cathar": 1,
+"Black Widow, Agile Avenger": 1,
+"Liberated Dwarf": 1,
+"Battle-Scarred Goblin": 1,
+"Magda, Brazen Outlaw": 1,
+"Errand-Rider of Gondor": 1,
+"Aven Mindcensor": 1,
+"Loyal Apprentice": 1,
+"Mana Confluence": 1,
+"Marsh Flats": 1,
+"Goblin Welder": 1,
+"Mother of Runes": 1,
+"Mountain": 2,
+"Myrel, Shield of Argive": 1,
+"Needleverge Pathway // Pillarverge Pathway": 1,
+"Ocelot Pride": 1,
+"Ornithopter": 1,
+"Ethersworn Canonist": 1,
+"Phelia, Exuberant Shepherd": 1,
+"Goblin Fireleaper": 1,
+"Phyrexian Walker": 1,
+"Goblin Engineer": 1,
+"Plains": 9,
+"Plateau": 1,
+"Professional Face-Breaker": 1,
+"Quicksilver, Brash Blur": 1,
+"Ragavan, Nimble Pilferer": 1,
+"Ranger-Captain of Eos": 1,
+"Raph & Leo, Sibling Rivals": 1,
+"Dwarven Grunt": 1,
+"Sacred Foundry": 1,
+"Aether Vial": 1,
+"Solitude": 1,
+"Signal Pest": 1,
+"Skrelv, Defector Mite": 1,
+"Sokenzan, Crucible of Defiance": 1,
+"Sol Ring": 1,
+"Heliod, Sun-Crowned": 1,
+"Spirit of the Labyrinth": 1,
+"Spectator Seating": 1,
+"Springleaf Drum": 1,
+"Sunbaked Canyon": 1,
+"Sundown Pass": 1,
+"Mentor of the Meek": 1,
+"Talisman of Conviction": 1,
+"Lightning Bolt": 1,
+"Thalia, Guardian of Thraben": 1,
+"Urza's Saga": 1,
+"Voice of Victory": 1,
+"White Orchid Phantom": 1,
+"Windswept Heath": 1,
+"Yuffie, Materia Hunter": 1,
+"Arcane Signet": 1,
+"Fellwar Stone": 1
+},
+"sim": {
+"krenko": 71.2,
+"shera": 56.7
+}
+},
+{
+"id": "winota_b3base",
+"label": "Full list",
+"cards": {
+"Winota, Joiner of Forces": 1,
+"Alseid of Life's Bounty": 1,
+"Exotic Orchard": 1,
+"Angrath's Marauders": 1,
+"Archivist of Oghma": 1,
+"Archon of Emeria": 1,
+"Arena of Glory": 1,
+"Arid Mesa": 1,
+"Battlefield Forge": 1,
+"Blade Historian": 1,
+"Bloodstained Mire": 1,
+"Boromir, Warden of the Tower": 1,
+"Boros Signet": 1,
+"Captain Jean-Luc Picard": 1,
+"Captain of the Watch": 1,
+"Cathar Commando": 1,
+"Cavern of Souls": 1,
+"Arcane Signet": 1,
+"City of Brass": 1,
+"City of Traitors": 1,
+"Clifftop Retreat": 1,
+"Combat Celebrant": 1,
+"Command Tower": 1,
+"Crookshank Kobolds": 1,
+"Eidolon of Rhetoric": 1,
+"Eiganjo, Seat of the Empire": 1,
+"Esper Sentinel": 1,
+"Flooded Strand": 1,
+"Fíli and Kíli, Joyous": 1,
+"Geist-Honored Monk": 1,
+"Gingerbrute": 1,
+"Giver of Runes": 1,
+"Goblin Matron": 1,
+"Goblin Rabblemaster": 1,
+"Goldnight Commander": 1,
+"Greymond, Avacyn's Stalwart": 1,
+"Hope of Ghirapur": 1,
+"Howlsquad Heavy": 1,
+"Inspiring Vantage": 1,
+"Khan, Despot by Design": 1,
+"Kira Nerys, Firebrand": 1,
+"Kobolds of Kher Keep": 1,
+"Legion Loyalist": 1,
+"Legion Warboss": 1,
+"Lena, Selfless Champion": 1,
+"Linvala, Keeper of Silence": 1,
+"Loyal Apprentice": 1,
+"Mana Confluence": 1,
+"Marsh Flats": 1,
+"Memnite": 1,
+"Mother of Runes": 1,
+"Mountain": 1,
+"Fellwar Stone": 1,
+"Mind Stone": 1,
+"Myrel, Shield of Argive": 1,
+"Needleverge Pathway // Pillarverge Pathway": 1,
+"Ocelot Pride": 1,
+"Ornithopter": 1,
+"Ethersworn Canonist": 1,
+"Phelia, Exuberant Shepherd": 1,
+"Phoenix Chick": 1,
+"Phyrexian Walker": 1,
+"Pilgrim of the Ages": 1,
+"Plains": 8,
+"Plateau": 1,
+"Professional Face-Breaker": 1,
+"Quicksilver, Brash Blur": 1,
+"Ragavan, Nimble Pilferer": 1,
+"Ranger-Captain of Eos": 1,
+"Raph & Leo, Sibling Rivals": 1,
+"Rograkh, Son of Rohgahh": 1,
+"Sacred Foundry": 1,
+"Scout's Warning": 1,
+"Aurelia, the Warleader": 1,
+"Signal Pest": 1,
+"Skrelv, Defector Mite": 1,
+"Sokenzan, Crucible of Defiance": 1,
+"Sol Ring": 1,
+"Karlach, Fury of Avernus": 1,
+"Bomat Courier": 1,
+"Spectator Seating": 1,
+"Springleaf Drum": 1,
+"Sunbaked Canyon": 1,
+"Sundown Pass": 1,
+"Sunset Strikemaster": 1,
+"Talisman of Conviction": 1,
+"Test of Conviction": 1,
+"Thalia, Guardian of Thraben": 1,
+"Urza's Saga": 1,
+"Voice of Victory": 1,
+"White Orchid Phantom": 1,
+"Windswept Heath": 1,
+"Yuffie, Materia Hunter": 1
+},
+"sim": {
+"krenko": 87.4,
+"shera": 74.8
+}
+}
+],
+"art": "https://cards.scryfall.io/art_crop/front/5/d/5dd13a6c-23d3-44ce-a628-cb1c19d777c4.jpg?1783931014",
+"artist": "Magali Villeneuve"
+},
+{
+"id": "arcum",
+"name": "Arcum",
+"commander": "Arcum Dagsson",
+"lists": [
+{
+"id": "arcum_v66",
+"label": "Play now",
+"cards": {
+"Arcum Dagsson": 1,
+"Academy Ruins": 1,
+"Tezzeret the Seeker": 1,
+"An Offer You Can't Refuse": 1,
+"Arcane Signet": 1,
+"Barkform Harvester": 1,
+"Basalt Monolith": 1,
+"God-Pharaoh's Statue": 1,
+"Blinkmoth Nexus": 1,
+"Cavern of Souls": 1,
+"City of Traitors": 1,
+"Clock of Omens": 1,
+"Mind Over Matter": 1,
+"Corridor Monitor": 1,
+"Pact of Negation": 1,
+"Crashing Drawbridge": 1,
+"Crystal Vein": 1,
+"Sink into Stupor // Soporific Springs": 1,
+"Cybernetic Specialist": 1,
+"Dross Scorpion": 1,
+"Encroaching Mycosynth": 1,
+"Etherium Sculptor": 1,
+"Thought Vessel": 1,
+"Faerie Mastermind": 1,
+"Flusterstorm": 1,
+"Force of Negation": 1,
+"Force of Will": 1,
+"Buried Ruin": 1,
+"Hall of the Bandit Lord": 1,
+"Hangarback Walker": 1,
+"Inkmoth Nexus": 1,
+"Invasion Submersible": 1,
+"Inventors' Fair": 1,
+"Island": 14,
+"Liberator, Urza's Battlethopter": 1,
+"Thousand-Year Elixir": 1,
+"Lotus Petal": 1,
+"Machine God's Effigy": 1,
+"Manakin": 1,
+"Marvin, Murderous Mimic": 1,
+"Universal Automaton": 1,
+"Metalwork Colossus": 1,
+"Metalworker": 1,
+"Minamo, School at Water's Edge": 1,
+"Solemn Simulacrum": 1,
+"Mind Stone": 1,
+"Mishra's Factory": 1,
+"Walking Ballista": 1,
+"Myr Convert": 1,
+"Fierce Guardianship": 1,
+"Swiftfoot Boots": 1,
+"Nexus of Becoming": 1,
+"Ornithopter": 1,
+"Ornithopter of Paradise": 1,
+"Otawara, Soaring City": 1,
+"Padeem, Consul of Innovation": 1,
+"Panther Robot": 1,
+"Phyrexian Metamorph": 1,
+"Phyrexian Walker": 1,
+"Portal to Phyrexia": 1,
+"Repurposing Bay": 1,
+"Trinket Mage": 1,
+"Saprazzan Skerry": 1,
+"Sculpting Steel": 1,
+"Seat of the Synod": 1,
+"Sewer-veillance Cam": 1,
+"Shield Sphere": 1,
+"Silver Myr": 1,
+"Simulacrum Synthesizer": 1,
+"Sol Ring": 1,
+"Spellskite": 1,
+"Swan Song": 1,
+"Filigree Sages": 1,
+"Tezzeret, Cruel Captain": 1,
+"The Mycosynth Gardens": 1,
+"Unwinding Clock": 1,
+"Mystic Remora": 1,
+"Thran Dynamo": 1,
+"Tomb Trawler": 1,
+"Transmute Artifact": 1,
+"Phyrexian Revoker": 1,
+"Twiddle": 1,
+"Urza's Saga": 1,
+"Urza, Lord High Artificer": 1,
+"Voltaic Servant": 1,
+"Whir of Invention": 1,
+"Colossal Whale": 1
+},
+"sim": {
+"krenko": 37.3,
+"shera": 33.0
+}
+},
+{
+"id": "arcum_b3base",
+"label": "Full list",
+"cards": {
+"Arcum Dagsson": 1,
+"Academy Ruins": 1,
+"Akroma's Memorial": 1,
+"An Offer You Can't Refuse": 1,
+"Darksteel Citadel": 1,
+"Arcane Signet": 1,
+"Barkform Harvester": 1,
+"Basalt Monolith": 1,
+"Blightsteel Colossus": 1,
+"Blinkmoth Nexus": 1,
+"Cavern of Souls": 1,
+"City of Traitors": 1,
+"Clock of Omens": 1,
+"Command Chair": 1,
+"Corridor Monitor": 1,
+"Counterspell": 1,
+"Crashing Drawbridge": 1,
+"Crystal Vein": 1,
+"Sink into Stupor // Soporific Springs": 1,
+"Cybernetic Specialist": 1,
+"Dross Scorpion": 1,
+"Encroaching Mycosynth": 1,
+"Etherium Sculptor": 1,
+"Everflowing Chalice": 1,
+"Faerie Mastermind": 1,
+"Flusterstorm": 1,
+"Force of Negation": 1,
+"Force of Will": 1,
+"Buried Ruin": 1,
+"Hall of the Bandit Lord": 1,
+"Hangarback Walker": 1,
+"Inkmoth Nexus": 1,
+"Invasion Submersible": 1,
+"Inventors' Fair": 1,
+"Island": 12,
+"Liberator, Urza's Battlethopter": 1,
+"Thousand-Year Elixir": 1,
+"Lotus Petal": 1,
+"Machine God's Effigy": 1,
+"Manakin": 1,
+"Marvin, Murderous Mimic": 1,
+"Memnite": 1,
+"Metalwork Colossus": 1,
+"Metalworker": 1,
+"Minamo, School at Water's Edge": 1,
+"The Peregrine Dynamo": 1,
+"Mind Stone": 1,
+"Mishra's Factory": 1,
+"Thought Vessel": 1,
+"Myr Battlesphere": 1,
+"Myr Convert": 1,
+"Fierce Guardianship": 1,
+"Swiftfoot Boots": 1,
+"Nexus of Becoming": 1,
+"Ornithopter": 1,
+"Ornithopter of Paradise": 1,
+"Otawara, Soaring City": 1,
+"Padeem, Consul of Innovation": 1,
+"Panther Robot": 1,
+"Phyrexian Metamorph": 1,
+"Phyrexian Walker": 1,
+"Portal to Phyrexia": 1,
+"Repurposing Bay": 1,
+"Sai, Master Thopterist": 1,
+"Saprazzan Skerry": 1,
+"Sculpting Steel": 1,
+"Seat of the Synod": 1,
+"Sewer-veillance Cam": 1,
+"Shield Sphere": 1,
+"Silver Myr": 1,
+"Simulacrum Synthesizer": 1,
+"Sol Ring": 1,
+"Spellskite": 1,
+"Swan Song": 1,
+"Myr Galvanizer": 1,
+"Tezzeret, Cruel Captain": 1,
+"The Mycosynth Gardens": 1,
+"Thopter Spy Network": 1,
+"Thought Monitor": 1,
+"Thran Dynamo": 1,
+"Tomb Trawler": 1,
+"Transmute Artifact": 1,
+"Phyrexian Revoker": 1,
+"Twiddle": 1,
+"Urza's Saga": 1,
+"Urza, Lord High Artificer": 1,
+"Voltaic Servant": 1,
+"Whir of Invention": 1,
+"Whirler Rogue": 1
+},
+"sim": {
+"krenko": 49.7,
+"shera": 39.7
+}
+}
+],
+"art": "https://cards.scryfall.io/art_crop/front/f/5/f5ecf811-2efc-4fa6-9af8-ef09f559ec1a.jpg?1783930205",
+"artist": "Pete Venters"
+},
+{
+"id": "landfall",
+"name": "Landfall",
+"commander": "Aesi, Tyrant of Gyre Strait",
+"lists": [
+{
+"id": "aesi_landfall_v12",
+"label": "Full list",
+"cards": {
+"Aesi, Tyrant of Gyre Strait": 1,
+"Search for Tomorrow": 1,
+"Ash Barrens": 1,
+"Ashaya, Soul of the Wild": 1,
+"Augur of Autumn": 1,
+"Avenger of Zendikar": 1,
+"Azusa, Lost but Seeking": 1,
+"Beast Within": 1,
+"Boseiju, Who Endures": 1,
+"Botanical Sanctum": 1,
+"Breeding Pool": 1,
+"Burgeoning": 1,
+"Castle Garenbrig": 1,
+"Coiling Oracle": 1,
+"Command Tower": 1,
+"Conduit of Worlds": 1,
+"See Beyond": 1,
+"Craterhoof Behemoth": 1,
+"Crucible of Worlds": 1,
+"Cultivate": 1,
+"Dreamroot Cascade": 1,
+"Dryad Arbor": 1,
+"Birds of Paradise": 1,
+"Forest": 9,
+"Blighted Woodland": 1,
+"Evolving Wilds": 1,
+"Exploration": 1,
+"Field of the Dead": 1,
+"Finale of Devastation": 1,
+"Flooded Grove": 1,
+"Flooded Strand": 1,
+"Yavimaya Coast": 1,
+"Green Sun's Zenith": 1,
+"Growth Spiral": 1,
+"Harrow": 1,
+"Heroic Intervention": 1,
+"Hinterland Harbor": 1,
+"Manglehorn": 1,
+"Simic Charm": 1,
+"Island": 9,
+"Kodama's Reach": 1,
+"Arcane Signet": 1,
+"Otawara, Soaring City": 1,
+"Lotus Cobra": 1,
+"Lumra, Bellow of the Woods": 1,
+"Lórien Revealed": 1,
+"Misty Rainforest": 1,
+"Natural Order": 1,
+"Nissa, Resurgent Animist": 1,
+"Oracle of Mul Daya": 1,
+"Polluted Delta": 1,
+"Rampant Growth": 1,
+"Ramunap Excavator": 1,
+"Caravan Vigil": 1,
+"Rejuvenating Springs": 1,
+"Reliquary Tower": 1,
+"Scourge of Fleets": 1,
+"Roiling Regrowth": 1,
+"Sakura-Tribe Elder": 1,
+"Scalding Tarn": 1,
+"Scute Swarm": 1,
+"Shifting Woodland": 1,
+"Simic Growth Chamber": 1,
+"Simic Signet": 1,
+"Sink into Stupor // Soporific Springs": 1,
+"Sol Ring": 1,
+"Splendid Reclamation": 1,
+"Urban Evolution": 1,
+"Sylvan Library": 1,
+"Fabled Passage": 1,
+"Entish Restoration": 1,
+"Terramorphic Expanse": 1,
+"Prismatic Vista": 1,
+"Three Visits": 1,
+"Tireless Provisioner": 1,
+"Mistrise Village": 1,
+"Tropical Island": 1,
+"Uro, Titan of Nature's Wrath": 1,
+"Predict": 1,
+"Verdant Catacombs": 1,
+"Vineglimmer Snarl": 1,
+"Windswept Heath": 1,
+"Wooded Foothills": 1,
+"Yavimaya, Cradle of Growth": 1
+},
+"sim": {
+"krenko": 75.3,
+"shera": 51.6
+}
+}
+],
+"art": "https://cards.scryfall.io/art_crop/front/6/7/673c21f8-02b6-4ac4-b2fc-df065b4ac662.jpg?1783909597",
+"artist": "Viktor Titov"
+}
+],
+"cards": {
+"Academy Ruins": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/a/9/a95b7645-154f-4904-bf71-db7eb24d4df2.jpg?1783930087",
+"gc": false
+},
+"Adaptive Omnitool": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/e/9e84f840-d7c6-4a82-8891-3d12281020ee.jpg?1789753307",
+"gc": false
+},
+"Aesi, Tyrant of Gyre Strait": {
+"kind": "Creature",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/6/7/673c21f8-02b6-4ac4-b2fc-df065b4ac662.jpg?1783909597",
+"gc": false
+},
+"Aether Vial": {
+"kind": "Artifact",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/1/1/11e8d2fd-b132-4807-9410-8edeffa519ed.jpg?1783921794",
+"gc": false
+},
+"Akroma's Memorial": {
+"kind": "Artifact",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/9/5/950ee61d-0bc1-4d7b-ba68-157061aa98eb.jpg?1783927758",
+"gc": false
+},
+"Akroma's Will": {
+"kind": "Instant",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/6/0/608cdbdb-6f7e-438a-bab0-0e7782435f0f.jpg?1783913897",
+"gc": false
+},
+"All That Glitters": {
+"kind": "Enchantment",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/5/f/5fc0b82a-f943-4330-b9e7-bb4527354bfd.jpg?1783915728",
+"gc": false
+},
+"Alseid of Life's Bounty": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/3/6/36c8c075-9597-412e-9fc4-9d73b4405d12.jpg?1783931603",
+"gc": false
+},
+"An Offer You Can't Refuse": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/a/8/a829747f-cf9b-4d81-ba66-9f0630ed4565.jpg?1783909078",
+"gc": false
+},
+"Ancient Den": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/d/9/d9a7b0f6-97f9-4937-865c-e25c142c3ed7.jpg?1783906017",
+"gc": false
+},
+"Angrath's Marauders": {
+"kind": "Creature",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/c/f/cf0a0bef-ed72-4fdf-9799-6f6430c8a8a7.jpg?1783911923",
+"gc": false
+},
+"Arcane Signet": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/c/6/c6b6117c-faab-4bbb-b851-07bd8061ef03.jpg?1789644435",
+"gc": false
+},
+"Archivist of Oghma": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/f/6/f6589e02-8c84-4069-88d1-ebcc8520cae1.jpg?1783922823",
+"gc": false
+},
+"Archon of Emeria": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/2/2/228c1650-da3c-4099-91b6-18e3873c9cdb.jpg?1783929424",
+"gc": false
+},
+"Arcum Dagsson": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/f/5/f5ecf811-2efc-4fa6-9af8-ef09f559ec1a.jpg?1783930205",
+"gc": false
+},
+"Arena of Glory": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/d/d/dd148edc-9e43-41aa-bb50-f912115d3e72.jpg?1783911241",
+"gc": false
+},
+"Arid Mesa": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/2/5/25ac5405-df7b-4097-914a-022cb18e20d4.jpg?1783926797",
+"gc": false
+},
+"Ash Barrens": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/8/e8510205-4baa-4f1c-bf64-5d931e2ddf48.jpg?1783904155",
+"gc": false
+},
+"Ashaya, Soul of the Wild": {
+"kind": "Creature",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/0/a/0a74b4e6-f6c9-4fef-a83c-a285a541e720.jpg?1783909609",
+"gc": false
+},
+"Augur of Autumn": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/0/c09f0e1b-c13b-4e53-ab0e-c8b8a6151d82.jpg?1783906036",
+"gc": false
+},
+"Aurelia, the Warleader": {
+"kind": "Creature",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/b/c/bc6ffc1c-575b-4116-83c9-d13b29886c35.jpg?1783908915",
+"gc": false
+},
+"Aven Mindcensor": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/d/4/d4cf468f-4e9d-4551-a0ed-10bd6a2316ad.jpg?1783922493",
+"gc": false
+},
+"Avenger of Zendikar": {
+"kind": "Creature",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/c/6/c6f1e60f-a195-4590-80b0-86767de6c423.jpg?1783904552",
+"gc": false
+},
+"Azusa, Lost but Seeking": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/2/f/2fe97fbe-a6d6-4e96-8c26-f81bcdf579a1.jpg?1783915637",
+"gc": false
+},
+"Barkform Harvester": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/f/7/f77049a6-0f22-415b-bc89-20bcb32accf6.jpg?1783910787",
+"gc": false
+},
+"Basalt Monolith": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/f/7/f79de5e7-1545-420c-bfe1-ee2444fca85b.jpg?1783930120",
+"gc": false
+},
+"Bast, Panther Goddess": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/c/5/c53a05f1-8e95-4a39-b2a3-a21d3d19b5b3.jpg?1783903277",
+"gc": false
+},
+"Batterskull": {
+"kind": "Artifact",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/b/7/b7f16fdf-a3f5-462d-a64a-789d893b6ef5.jpg?1783930118",
+"gc": false
+},
+"Battle-Scarred Goblin": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/2/8/289d3d6c-8f7b-42d9-be9c-59c93128d207.jpg?1785497535",
+"gc": false
+},
+"Battlefield Forge": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/f/ef7d3676-b1db-4329-9201-18f8a6c54ea6.jpg?1789599856",
+"gc": false
+},
+"Beast Within": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/4/0/400b43aa-c1d2-4435-b863-061f43889422.jpg?1783903232",
+"gc": false
+},
+"Birds of Paradise": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/4/9/492c2f9a-51e7-4e0f-9899-23bf43ea988b.jpg?1783903230",
+"gc": false
+},
+"Black Widow, Agile Avenger": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/8/c/8c2bf77c-9acf-4e2c-9cad-e74546f26070.jpg?1783903270",
+"gc": false
+},
+"Blade Historian": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/a/4/a46d64ec-aca4-428e-bce6-66cd755c8cc3.jpg?1783927324",
+"gc": false
+},
+"Blighted Woodland": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/9/4/94e0ad38-31b3-46ba-9999-9b6ff57906ae.jpg?1783922381",
+"gc": false
+},
+"Blightsteel Colossus": {
+"kind": "Creature",
+"mv": 12.0,
+"img": "https://cards.scryfall.io/normal/front/1/8/18adbda4-8d36-47cd-afbc-c785aaa8ed80.jpg?1783930118",
+"gc": false
+},
+"Blinkmoth Nexus": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/3/a/3ac535c1-9ef3-45b5-8959-7e79589d47ad.jpg?1783930087",
+"gc": false
+},
+"Bloodstained Mire": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/5/7/579743fe-f71e-4cb2-8629-d6b02ed1591d.jpg?1783911241",
+"gc": false
+},
+"Bomat Courier": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/4/2/425bff89-ad15-4d22-bce9-a4a07dbafd87.jpg?1783937162",
+"gc": false
+},
+"Boromir, Warden of the Tower": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/f/6/f6bc3720-2892-4dda-8f30-079a1ac8e1e2.jpg?1783916338",
+"gc": false
+},
+"Boros Signet": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/4/9/49c37c0e-d363-4033-a069-710241cd9923.jpg?1783907016",
+"gc": false
+},
+"Boseiju, Who Endures": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/2/1/2135ac5a-187b-4dc9-8f82-34e8d1603416.jpg?1783923818",
+"gc": false
+},
+"Botanical Sanctum": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/c/cc18d5f4-a56a-4f7d-9f56-ccc92cbfb7f7.jpg?1783911772",
+"gc": false
+},
+"Bountiful Promenade": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/f/0/f0b11ba3-68ba-4067-af40-2a55e31b395e.jpg?1783903209",
+"gc": false
+},
+"Breeding Pool": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/6/3/63e4dc07-c742-41bd-8301-861637908fd1.jpg?1784036820",
+"gc": false
+},
+"Brightglass Gearhulk": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/3/d/3dea5b45-925c-4732-8e9d-fa8232792736.jpg?1783907862",
+"gc": false
+},
+"Brushland": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/1/8/18d236ce-3b78-403a-b5f9-4fb44123d85b.jpg?1783920007",
+"gc": false
+},
+"Burgeoning": {
+"kind": "Enchantment",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/6/d/6da045f8-6278-4c84-9d39-025adf0789c1.jpg?1783937061",
+"gc": false
+},
+"Buried Ruin": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/7/a/7ab1a074-9d92-4125-9200-84cd035f8f53.jpg?1783906016",
+"gc": false
+},
+"Captain Jean-Luc Picard": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/b/7/b7114271-eb05-41e2-ad96-a34f53492312.jpg?1792508148",
+"gc": false
+},
+"Captain of the Watch": {
+"kind": "Creature",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.jpg?1783938638",
+"gc": false
+},
+"Caravan Vigil": {
+"kind": "Sorcery",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/9/a/9a8dfb98-a975-41bf-8aac-c0001c9ddaa7.jpg?1783940922",
+"gc": false
+},
+"Castle Garenbrig": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/3/e3c2c66c-f7f0-41d5-a805-a129aeaf1b75.jpg?1783932578",
+"gc": false
+},
+"Cathar Commando": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/7/c/7cd21530-ca72-4986-a0f2-142b9f23c413.jpg?1783908185",
+"gc": false
+},
+"Cavern of Souls": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/3/a/3aad15a2-8a1b-4460-9b06-e85863081878.jpg?1783913719",
+"gc": false
+},
+"Chimil, the Inner Sun": {
+"kind": "Artifact",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/7/b/7b696878-bf6c-4323-baa5-93c44dde075e.jpg?1783904531",
+"gc": false
+},
+"Chord of Calling": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/b/1/b18fe7e0-8344-40cc-b242-83f01c6be7a6.jpg?1783913306",
+"gc": false
+},
+"City of Brass": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/2/c21565d0-fc40-4d89-9b27-87c03385e0af.jpg?1783904153",
+"gc": false
+},
+"City of Traitors": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/7/1/71624139-a255-48be-93ca-594a4beba487.jpg?1783938443",
+"gc": false
+},
+"Clifftop Retreat": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/d/cd112d5c-102f-45a6-b26c-f80cc97d4df2.jpg?1789599889",
+"gc": false
+},
+"Clock of Omens": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/5/b/5b087992-9c30-4434-acb3-a12ee6f207b3.jpg?1783940471",
+"gc": false
+},
+"Cloud, Midgar Mercenary": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/2/c/2cf7e8a3-fad7-413d-b17c-7519a9cf5fb5.jpg?1783906652",
+"gc": false
+},
+"Coiling Oracle": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/5/5/559ff1b1-018c-4e08-9531-8af20af47d05.jpg?1783913292",
+"gc": false
+},
+"Colossal Whale": {
+"kind": "Creature",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/a/4/a4d35a18-1c3c-4882-a318-5cf323350417.jpg?1785497416",
+"gc": false
+},
+"Colossus Hammer": {
+"kind": "Artifact",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/8/9/897a134e-7e61-4fe1-bbae-23ef1fe5c0cf.jpg?1783926175",
+"gc": false
+},
+"Combat Celebrant": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/b/9/b943300e-e6af-4e7f-b936-62ef9c314916.jpg?1783908696",
+"gc": false
+},
+"Command Chair": {
+"kind": "Artifact",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/e/4/e46c4bbc-d4b3-44ae-bf91-cad01a66f302.jpg?1792507982",
+"gc": false
+},
+"Command Tower": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/1/a/1ac6cb62-45da-4e9a-84c6-09e6eacf0664.jpg?1789644465",
+"gc": false
+},
+"Commander's Plate": {
+"kind": "Artifact",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/1/9/19992dbd-7a6a-43d3-b1db-01716b2eed27.jpg?1783928762",
+"gc": false
+},
+"Commander's Sphere": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/a/0/a0d50603-e31f-4cd7-b4b6-49847d99eb2e.jpg?1783904531",
+"gc": false
+},
+"Conduit of Worlds": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/8/3/8380eb8d-d1c3-4f96-b3b9-54845188c1d1.jpg?1783903232",
+"gc": false
+},
+"Conqueror's Flail": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/d/5/d5f5399a-26c6-4ecd-9715-f6440f6958f1.jpg?1783921792",
+"gc": false
+},
+"Corridor Monitor": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/d/f/df3f6598-18a7-472d-8d05-715203379089.jpg?1783930201",
+"gc": false
+},
+"Cosmic Cube": {
+"kind": "Artifact",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/d/1/d1cf1ead-fe91-4328-89ab-6d0bc9ff6cbe.jpg?1783902891",
+"gc": false
+},
+"Counterspell": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg?1783909630",
+"gc": false
+},
+"Crashing Drawbridge": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/0/1/018257cf-8981-4691-92ab-6a33f77c9680.jpg?1783907014",
+"gc": false
+},
+"Craterhoof Behemoth": {
+"kind": "Creature",
+"mv": 8.0,
+"img": "https://cards.scryfall.io/normal/front/2/7/276f5cee-a501-4658-bd4d-7a044bf1ccbc.jpg?1783907345",
+"gc": false
+},
+"Crookshank Kobolds": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/f/5/f51d9dde-536b-4314-8de1-2c05a9bf3dbc.jpg?1783942946",
+"gc": false
+},
+"Crucible of Worlds": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/7/f/7f4893ef-f983-418b-b7a4-5f073c844545.jpg?1783921793",
+"gc": false
+},
+"Crystal Vein": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/1/c/1c28ab69-1a46-45af-a331-1f52f99a9da3.jpg?1783936203",
+"gc": false
+},
+"Cultivate": {
+"kind": "Sorcery",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/e/6/e60deb92-f7dd-4f4e-9036-e47dd586f985.jpg?1783903229",
+"gc": false
+},
+"Cybernetic Specialist": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/1/b147f16e-a2d6-4d43-9213-9a2723b0d3ef.jpg?1786005495",
+"gc": false
+},
+"Darksteel Citadel": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/2/b/2ba7597d-6d76-45b8-b172-342999e401bd.jpg?1783927495",
+"gc": false
+},
+"Drannith Magistrate": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/8/98b0a4a8-9319-451b-9b79-b0bca7a41e91.jpg?1783931091",
+"gc": true
+},
+"Dreamroot Cascade": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/f/ef662b92-5a7f-48c9-bcc1-14b55e091aef.jpg?1783903621",
+"gc": false
+},
+"Dross Scorpion": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/2/7/27c5381c-2e79-41fa-b1d7-2cf0c6dc1808.jpg?1783944523",
+"gc": false
+},
+"Dryad Arbor": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/3/e3ddbebf-72cd-4d1b-ba0d-d94934654ab7.jpg?1783909577",
+"gc": false
+},
+"Dwarven Grunt": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/6/f/6f00d726-4289-48ff-8c14-6a5080a00fda.jpg?1783945233",
+"gc": false
+},
+"Dwarven Trader": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/4/d/4db9aa47-f42b-41e9-948c-8b012c3809fb.jpg?1783947283",
+"gc": false
+},
+"Eidolon of Rhetoric": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/3/c3bc8b9e-4d22-41ba-b593-d383fd301ef9.jpg?1783939461",
+"gc": false
+},
+"Eiganjo, Seat of the Empire": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/3/c375a022-5b57-496d-a802-e4ea8376e9e4.jpg?1783923818",
+"gc": false
+},
+"Eladamri's Call": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/e/a/ea751fe2-b64a-4265-8885-a9016b29b5b3.jpg?1783933086",
+"gc": false
+},
+"Encroaching Mycosynth": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/6/5/65a2fcc9-2317-48a1-a5eb-234fb3300364.jpg?1783918066",
+"gc": false
+},
+"Enlightened Tutor": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/1/c/1c9675fb-1a89-420f-aea8-50e0642f549c.jpg?1783918516",
+"gc": true
+},
+"Entish Restoration": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/d/cd4dbf80-187b-40e3-9e0b-526f78d9a34e.jpg?1783916269",
+"gc": false
+},
+"Errand-Rider of Gondor": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/e/6/e675d492-ffec-4234-9793-a16de3221f50.jpg?1785497374",
+"gc": false
+},
+"Esper Sentinel": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/f/3/f3537373-ef54-4578-9d05-6216420ee349.jpg?1783926893",
+"gc": false
+},
+"Eternal Witness": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/3/9/39704000-65d3-4d39-849e-a3b617376bbc.jpg?1783915632",
+"gc": false
+},
+"Etherium Sculptor": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/0/b0556f20-1ea8-4ab5-9a09-dec9959f017b.jpg?1783906043",
+"gc": false
+},
+"Ethersworn Canonist": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/a/b/abc8e0f8-fdb9-4f24-a3e3-439f6cc3ebdc.jpg?1783930216",
+"gc": false
+},
+"Everflowing Chalice": {
+"kind": "Artifact",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/4/e4ed0052-d6dd-4f69-8313-10863baefac9.jpg?1783906021",
+"gc": false
+},
+"Evolving Wilds": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/0/c0318a48-30e4-4ef7-be3d-5e561c5ce428.jpg?1783903203",
+"gc": false
+},
+"Exotic Orchard": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/c/cc14b1ee-5def-42df-8ef6-0d91dba39e3a.jpg?1789599911",
+"gc": false
+},
+"Exploration": {
+"kind": "Enchantment",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/5/b/5b372045-a4a0-44c8-96ec-1e201d61ed26.jpg?1783918444",
+"gc": false
+},
+"Fabled Passage": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/7/6/76edd22f-808e-4a7c-b941-13c0f5e30418.jpg?1789599905",
+"gc": false
+},
+"Faerie Mastermind": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/c/bc9a7599-3c7d-4b83-bff3-e3d1f20f1b0f.jpg?1783903820",
+"gc": false
+},
+"Federation Resupply": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/5/6/5626c58f-9245-437a-9844-b023320cf709.jpg?1793273787",
+"gc": false
+},
+"Fellwar Stone": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/c/bc99f300-29c0-44e7-9560-7bbd1dda7556.jpg?1789599840",
+"gc": false
+},
+"Field of the Dead": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/7/470ca3f4-29aa-4c4c-8ff2-8cdd70c69943.jpg?1797251270",
+"gc": true
+},
+"Fierce Guardianship": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/f/7/f7f3dd95-bd14-4e0f-a388-444f9cf1b0dc.jpg?1783915698",
+"gc": true
+},
+"Filigree Sages": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/0/8/08790aaf-0142-4b20-89cf-cdaffeea4582.jpg?1783942574",
+"gc": false
+},
+"Finale of Devastation": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/1/b10d99bf-b2ce-4443-b924-ff0eb8be1033.jpg?1783915632",
+"gc": false
+},
+"Flare of Fortitude": {
+"kind": "Instant",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/3/7/37b41b59-0296-443b-8a62-8d5c4641ef66.jpg?1783911302",
+"gc": false
+},
+"Flawless Maneuver": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/3/f/3ffe82a4-584e-4ebd-9551-a745bed01e26.jpg?1789599786",
+"gc": false
+},
+"Flooded Grove": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/d/f/df797e0d-8ae2-4fdb-a33d-4ba7852b0172.jpg?1783903731",
+"gc": false
+},
+"Flooded Strand": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/8/f/8f85e12c-196b-4459-b81f-0c9c854e9f57.jpg?1783911240",
+"gc": false
+},
+"Flusterstorm": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/f/9/f900eeb7-7c45-44bc-ad3a-0bbe594ecf50.jpg?1783935548",
+"gc": false
+},
+"Force of Negation": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/1/8/1825a719-1b2a-4af9-9cd2-7cb497cd0317.jpg?1783921916",
+"gc": false
+},
+"Force of Will": {
+"kind": "Instant",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/8/9/89f612d6-7c59-4a7b-a87d-45f789e88ba5.jpg?1789015964",
+"gc": true
+},
+"Forest": {
+"kind": "Basic land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/2/e/2e781bfd-f8cb-4d20-b977-4359f3a21311.jpg?1791578317",
+"gc": false
+},
+"Fíli and Kíli, Joyous": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/e/1/e1d12200-ae0b-4155-9853-3ffaf490c84c.jpg?1784377185",
+"gc": false
+},
+"Geist-Honored Monk": {
+"kind": "Creature",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/4/d/4d09ef1d-3552-43a3-91c7-0d14c0f06780.jpg?1783928331",
+"gc": false
+},
+"Generous Gift": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/f/c/fc70e127-ffc8-45ed-9ca3-7f9f926ac4d5.jpg?1783913897",
+"gc": false
+},
+"Genji Glove": {
+"kind": "Artifact",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/f/7/f724dde1-84b0-4e3b-a9b8-44cd22bb9f79.jpg?1783906558",
+"gc": false
+},
+"Gingerbrute": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/8/1/81ff4bca-f552-4e89-affe-31d6c91c82fc.jpg?1783908607",
+"gc": false
+},
+"Giver of Runes": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/4/e/4e117771-5a8b-4812-b487-32ba34b7f724.jpg?1783933162",
+"gc": false
+},
+"Goblin Cratermaker": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/e/3/e37ae38f-ef93-4861-9a3a-49378a4d50b4.jpg?1785497545",
+"gc": false
+},
+"Goblin Engineer": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/a/5/a55c4d47-5252-40af-961d-c08bc688028a.jpg?1783933112",
+"gc": false
+},
+"Goblin Fireleaper": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/f/2/f238d6c0-80fb-44f8-855b-55720fcff07f.jpg?1785497550",
+"gc": false
+},
+"Goblin Matron": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/8/e/8ee0fdd4-1fb5-4160-b408-2c51ef4f85d0.jpg?1783903458",
+"gc": false
+},
+"Goblin Rabblemaster": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/9/9/9962cf82-a8ed-4984-adeb-b08b7c54751b.jpg?1783908690",
+"gc": false
+},
+"Goblin Welder": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/1/7/17cd920a-de09-454a-a9da-c84512e3aff1.jpg?1783934742",
+"gc": false
+},
+"God-Pharaoh's Statue": {
+"kind": "Artifact",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/7/d/7dce06ba-c1e1-45ec-82a7-fc10b0fa8870.jpg?1783933372",
+"gc": false
+},
+"Goldnight Commander": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/8/5/854ee15f-bf36-4b80-9717-6e6f02da790e.jpg?1783907127",
+"gc": false
+},
+"Grafted Exoskeleton": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/f/8/f86a9d3f-43a8-4da3-9eed-353582986140.jpg?1783941266",
+"gc": false
+},
+"Green Sun's Zenith": {
+"kind": "Sorcery",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/7/0/70291c7b-a86f-4466-8502-c28765a89b2a.jpg?1783921868",
+"gc": false
+},
+"Greymond, Avacyn's Stalwart": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/b/7/b7848325-c46e-4e63-90d0-c9524380eb63.jpg?1783915139",
+"gc": false
+},
+"Growth Spiral": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/1/e/1e10e2b4-9639-41ae-8b8e-253224d3d513.jpg?1783909637",
+"gc": false
+},
+"Hall of the Bandit Lord": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/5/9/59fa5bab-8626-4b45-a3a3-621f6d9509ab.jpg?1783944274",
+"gc": false
+},
+"Hammer of Nazahn": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/e/7/e77a8ac1-f40d-423e-a0b3-0a8e236a6c1e.jpg?1783915599",
+"gc": false
+},
+"Hangarback Walker": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/c/cc387ccf-f746-4855-81e5-64f5a5e0fdda.jpg?1783903740",
+"gc": false
+},
+"Harmonize": {
+"kind": "Sorcery",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/b/d/bd7138fb-6aa7-455e-b1f7-ca08d747277d.jpg?1783903229",
+"gc": false
+},
+"Harrow": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/3/e/3e76be46-cf81-4fef-bc5b-f87666cb0413.jpg?1783906034",
+"gc": false
+},
+"Heliod, Sun-Crowned": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/3/2/3245ff74-1f9c-4518-a23f-1579f338f232.jpg?1783915722",
+"gc": false
+},
+"Hero's Heirloom": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/5/b/5b7c0d2d-7107-4599-8d49-c7c57d21e467.jpg?1783921268",
+"gc": false
+},
+"Heroic Intervention": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/e/3/e32c67d1-187f-40df-b3b3-6036f5c92834.jpg?1783915629",
+"gc": false
+},
+"Hinterland Harbor": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/8/9/892451a1-5527-4857-84f8-62028d147489.jpg?1783903199",
+"gc": false
+},
+"Hope of Ghirapur": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/6/f/6f4bcadd-7eff-4294-94d5-52482a734d5b.jpg?1783936726",
+"gc": false
+},
+"Horizon Canopy": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/9/3/93f7c880-9bae-4d29-b7b6-b6be6b2ffa89.jpg?1783935503",
+"gc": false
+},
+"Howlsquad Heavy": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/d/f/df582f80-7b9a-4f71-95a9-70548ec7d2d7.jpg?1783907881",
+"gc": false
+},
+"Idyllic Tutor": {
+"kind": "Sorcery",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/f/0/f06edd53-f3ac-44b0-a087-5670ba8f0fa5.jpg?1783931595",
+"gc": false
+},
+"Imperial Recruiter": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/5/05bd329b-5707-42fc-af1c-084cc604e805.jpg?1783926783",
+"gc": false
+},
+"Inkmoth Nexus": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/c/ec50c1c3-885e-47d3-ada7-cc0edbf09df1.jpg?1783941359",
+"gc": false
+},
+"Inspiring Vantage": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/8/5/85df6b6a-2dcf-4828-a4a8-e07d52e1fddd.jpg?1783911772",
+"gc": false
+},
+"Invasion Submersible": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/a/f/af5299f5-1633-4c07-ade5-fd47e29ea4aa.jpg?1783904986",
+"gc": false
+},
+"Inventors' Fair": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/2/7/275471e3-ded1-40ac-91ef-369dce5764d9.jpg?1783937144",
+"gc": false
+},
+"Invisible Force Field": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/7/b/7b05925b-ac8f-4ca5-9c9d-5e4e408c9f1d.jpg?1783903298",
+"gc": false
+},
+"Island": {
+"kind": "Basic land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+"gc": false
+},
+"Kaldra Compleat": {
+"kind": "Artifact",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/5/7/572fb0dc-d876-4e1b-91d1-9c595f6f6f04.jpg?1783915404",
+"gc": false
+},
+"Karlach, Fury of Avernus": {
+"kind": "Creature",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/7/7/775480ed-f574-40cb-bd9b-21102eaaff63.jpg?1783922734",
+"gc": false
+},
+"Khan, Despot by Design": {
+"kind": "Creature",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/f/d/fd283ef1-fd8c-4288-8efa-6e81c92b3415.jpg?1793013585",
+"gc": false
+},
+"Kira Nerys, Firebrand": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/8/1/81ad6427-e730-47c9-8310-6d3ca4b10c82.jpg?1793013295",
+"gc": false
+},
+"Kobolds of Kher Keep": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/a/6/a6797542-0781-43d6-aa8e-b55e5c1e08c0.jpg?1783942216",
+"gc": false
+},
+"Kodama's Reach": {
+"kind": "Sorcery",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/9/0/90c423cc-1264-4067-9c50-e7c88c68ef2d.jpg?1783904544",
+"gc": false
+},
+"Kuldotha Forgemaster": {
+"kind": "Creature",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/c/7/c768267f-5ad2-4f4d-bbc7-6639325401c7.jpg?1783930105",
+"gc": false
+},
+"Kutzil, Malamet Exemplar": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/9/c9f88a40-a6ed-4c1f-a309-011aca1acddd.jpg?1783913732",
+"gc": false
+},
+"Legion Loyalist": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/b/4/b47f639e-4635-4c26-bb2a-4925f0582c21.jpg?1783940123",
+"gc": false
+},
+"Legion Warboss": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/3/d/3d726dff-2904-4a82-adaa-29c57a5c2aed.jpg?1783907068",
+"gc": false
+},
+"Lena, Selfless Champion": {
+"kind": "Creature",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/d/a/da1fb1a6-7f64-45a6-9fc0-a325b7600afa.jpg?1783930469",
+"gc": false
+},
+"Liberated Dwarf": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/e/2/e2c07842-9b70-40b1-9b97-9a9279b7ebc4.jpg?1783945116",
+"gc": false
+},
+"Liberator, Urza's Battlethopter": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/3/c31e6768-bcab-43c4-bfc1-76e961689ae9.jpg?1783920018",
+"gc": false
+},
+"Lightning Bolt": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008",
+"gc": false
+},
+"Lightning Greaves": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/0/8/08005be9-fbf4-43e6-a742-b1fb8196c4a5.jpg?1783903738",
+"gc": false
+},
+"Linvala, Keeper of Silence": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/d/d/dded98c3-17cb-4a43-a209-289ceb11df39.jpg?1783930467",
+"gc": false
+},
+"Liquimetal Torque": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/1/3/13c6101a-da40-4785-8ccb-4e779bbbdb55.jpg?1783926804",
+"gc": false
+},
+"Loran's Escape": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/3/7/3765610d-a0c1-4de9-a81b-ffa3eb06454b.jpg?1783920128",
+"gc": false
+},
+"Lotus Cobra": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/c/9c3f861f-0f46-4360-970e-a5cfc5ef194b.jpg?1783908637",
+"gc": false
+},
+"Lotus Petal": {
+"kind": "Artifact",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/f/8/f85ab5f9-508e-45de-8fa1-ce1f16552ffc.jpg?1783938446",
+"gc": false
+},
+"Loyal Apprentice": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/d/4/d4d469ea-824b-4eff-82e8-2a0b9b4c0e2d.jpg?1783907066",
+"gc": false
+},
+"Lumra, Bellow of the Woods": {
+"kind": "Creature",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/a/e/ae4f3aaf-3960-48cd-b34b-32e4ae5ae088.jpg?1785161492",
+"gc": false
+},
+"Lush Portico": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/1/c17816e8-28b1-4295-a637-efb0e5c18873.jpg?1783912824",
+"gc": false
+},
+"Lórien Revealed": {
+"kind": "Sorcery",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/2/0/209204c7-aae5-4768-91b8-89c8c4d4a97f.jpg?1785497454",
+"gc": false
+},
+"Machine God's Effigy": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/6/3/637f69c2-ba24-42d1-9345-8ebdb04b6904.jpg?1783919719",
+"gc": false
+},
+"Machinist's Arsenal": {
+"kind": "Artifact",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/f/f/ff976428-2145-4630-aab1-08870b90b2f0.jpg?1783906647",
+"gc": false
+},
+"Magda, Brazen Outlaw": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/0/7/079e6263-e54c-4899-a336-5315909b9322.jpg?1783928229",
+"gc": false
+},
+"Mana Confluence": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/5/0/504a69eb-3c2d-4bb1-b117-252b15acf0c2.jpg?1783939402",
+"gc": false
+},
+"Manakin": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/f/9f91e78e-9297-4ae3-b55f-d73e79d0d21a.jpg?1783935507",
+"gc": false
+},
+"Manglehorn": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/a/0aa3a844-97e6-4f5d-a36f-56fea4e06932.jpg?1783936473",
+"gc": false
+},
+"Marsh Flats": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/9/d/9db3ba6d-eb7f-4f5b-9a3b-c6239c3baa42.jpg?1783926796",
+"gc": false
+},
+"Marvin, Murderous Mimic": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/6/6/66898970-b99b-48f2-9240-68c301c95500.jpg?1783909431",
+"gc": false
+},
+"Memnite": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/6/469cc4e0-49c0-4009-97ea-28e44addec69.jpg?1783941703",
+"gc": false
+},
+"Mentor of the Meek": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/5/05b6a101-4d12-4f50-8f02-5c778e08b149.jpg?1785497406",
+"gc": false
+},
+"Metalwork Colossus": {
+"kind": "Creature",
+"mv": 11.0,
+"img": "https://cards.scryfall.io/normal/front/d/7/d7e2d686-1fbc-449a-9af4-f00a71ff7911.jpg?1783903217",
+"gc": false
+},
+"Metalworker": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/2/0/2050d414-71c7-4c42-a1ff-4c04068ba7f2.jpg?1783946056",
+"gc": false
+},
+"Minamo, School at Water's Edge": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/7/5/7536292c-da25-41c8-ba28-1e35758a7f3d.jpg?1783944273",
+"gc": false
+},
+"Mind Over Matter": {
+"kind": "Enchantment",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/6/e/6e091dd6-149f-46ea-bae0-224e79e3aacb.jpg?1783946523",
+"gc": false
+},
+"Mind Stone": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/a/d/ad881aa0-decc-447b-8c8a-983546a9a55a.jpg?1783903738",
+"gc": false
+},
+"Mishra's Factory": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/6/e/6e9fec20-a52c-42c0-9928-c572d9e1b21f.jpg?1783918402",
+"gc": false
+},
+"Mistrise Village": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/d/4/d44bccbf-6fab-46e4-8ddb-6577e27ec6e8.jpg?1783907277",
+"gc": false
+},
+"Misty Rainforest": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/8/8/88231c0d-0cc8-44ec-bf95-81d1710ac141.jpg?1783926795",
+"gc": false
+},
+"Mother of Runes": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/a/5/a5e19147-e459-43a6-8ef0-e37968a462e3.jpg?1783922485",
+"gc": false
+},
+"Mountain": {
+"kind": "Basic land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/8/5/85177bd7-6c50-48da-b692-ae5fe7bd357c.jpg?1791578439",
+"gc": false
+},
+"Mutavault": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/5/2/52cc2f10-142d-4e6a-984e-b25f566cc960.jpg?1783922371",
+"gc": false
+},
+"Myr Battlesphere": {
+"kind": "Creature",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/7/1/71e7ef4a-2032-4571-afc6-5207d4b40c3d.jpg?1783907008",
+"gc": false
+},
+"Myr Convert": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/d/9df0adcf-7ad0-4d70-8dcd-28f69471495b.jpg?1783917989",
+"gc": false
+},
+"Myr Galvanizer": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/e/5/e55ca835-b7f3-497c-b0bc-50a182cabecf.jpg?1783941702",
+"gc": false
+},
+"Myrel, Shield of Argive": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/e/6/e632ed57-bb00-4493-adef-7b4805edd7ea.jpg?1783920129",
+"gc": false
+},
+"Mystic Remora": {
+"kind": "Enchantment",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/4/0/40140991-cffa-4b52-9a25-37e9a8aa9ddd.jpg?1783918491",
+"gc": false
+},
+"Natural Order": {
+"kind": "Sorcery",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/b/f/bfe3329c-7faa-4925-b9d2-075a1ab27e80.jpg?1797249492",
+"gc": true
+},
+"Nature's Lore": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/7/a/7afc4a15-5ff8-457a-aa62-803b2d78d912.jpg?1783903228",
+"gc": false
+},
+"Nature's Rhythm": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/1/3/1397d904-c51d-451e-8505-7f3118acc1f6.jpg?1783907340",
+"gc": false
+},
+"Needleverge Pathway // Pillarverge Pathway": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/6/5/6559047e-6ede-4815-a3a0-389062094f9d.jpg?1783929311",
+"gc": false
+},
+"Nettlecyst": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/a/0a7cb0f8-2946-4b00-a192-0b31c8e1ec5c.jpg?1783912971",
+"gc": false
+},
+"Nexus of Becoming": {
+"kind": "Artifact",
+"mv": 6.0,
+"img": "https://cards.scryfall.io/normal/front/b/0/b0f61742-522c-4b36-97db-41d0c412a072.jpg?1783911995",
+"gc": false
+},
+"Nissa, Resurgent Animist": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/2/4/248c76d3-b5cb-4582-be17-7cd1d0cb0f58.jpg?1783916520",
+"gc": false
+},
+"Ocelot Pride": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/8/9/89cf6f57-230f-497e-a14e-ad1e8737fd42.jpg?1783911298",
+"gc": false
+},
+"Open the Armory": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/6/d/6db45698-9da9-4cea-b9bf-0f84ab276b51.jpg?1783928877",
+"gc": false
+},
+"Oracle of Mul Daya": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/a/b/ab19808f-a5b8-4dfd-800e-2064cd6538c8.jpg?1783906033",
+"gc": false
+},
+"Orcish Siegemaster": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/d/b/dbce4474-7485-4ab7-8016-04f03bc90dc5.jpg?1785497580",
+"gc": false
+},
+"Ornithopter": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/3/0/305078a5-ac18-4721-bba2-3434eba5b1cf.jpg?1783918410",
+"gc": false
+},
+"Ornithopter of Paradise": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/3/5/35e7c881-23a9-4703-b29f-a9e7a600e9e4.jpg?1783908822",
+"gc": false
+},
+"Otawara, Soaring City": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/8/486d7edc-d983-41f0-8b78-c99aecd72996.jpg?1783923816",
+"gc": false
+},
+"Pact of Negation": {
+"kind": "Instant",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/1/e/1ed4c0bb-b710-44a1-b8bc-6bd11c27b8b8.jpg?1783927843",
+"gc": false
+},
+"Padeem, Consul of Innovation": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/3/a/3aae2ff2-5bd3-4f8f-9726-c81035c16137.jpg?1783908850",
+"gc": false
+},
+"Panther Robot": {
+"kind": "Creature",
+"mv": 10.0,
+"img": "https://cards.scryfall.io/normal/front/8/b/8bb7185d-fc07-4f2f-9762-aa7e7c287cba.jpg?1783903257",
+"gc": false
+},
+"Path to Exile": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/2/2/22e08a78-55b7-46b0-bd1a-a51548fc1861.jpg?1789599789",
+"gc": false
+},
+"Phelia, Exuberant Shepherd": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/5/5/55707746-da6e-46e5-a5ca-7ac843fdc38e.jpg?1783911298",
+"gc": false
+},
+"Phoenix Chick": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/7/6/76bdc912-61da-428d-b0d7-3a38676a402a.jpg?1783921312",
+"gc": false
+},
+"Phyrexian Metamorph": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/a/5/a564c2e8-f49f-4ed7-850f-7c8bc92e4926.jpg?1783906041",
+"gc": false
+},
+"Phyrexian Revoker": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/d/5/d5ef9f3b-d6f8-4795-ba96-2f92b8792360.jpg?1783922390",
+"gc": false
+},
+"Phyrexian Walker": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/9/f/9f8a3979-2947-4692-8b2f-d4c07c534777.jpg?1783946973",
+"gc": false
+},
+"Pilgrim of the Ages": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/8/c86714f5-e909-413f-8eb6-99dbea4d1897.jpg?1783927388",
+"gc": false
+},
+"Plains": {
+"kind": "Basic land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/0/9/09ac862f-0a51-44dd-b86f-9412b8218b13.jpg?1791578423",
+"gc": false
+},
+"Plateau": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/b/b/bb979a96-a57d-4fb5-8ebe-0bd398272abe.jpg?1783939220",
+"gc": false
+},
+"Polluted Delta": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/6/e/6e288374-2b71-4ace-b1d2-a19fee6cb4af.jpg?1783911240",
+"gc": false
+},
+"Portal to Phyrexia": {
+"kind": "Artifact",
+"mv": 9.0,
+"img": "https://cards.scryfall.io/normal/front/5/f/5f608efc-0dbc-4cc3-aadd-ed473bfc29ab.jpg?1783920015",
+"gc": false
+},
+"Predict": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/3/4/349ac7e6-af38-4dc3-abfe-369564c75630.jpg?1783934305",
+"gc": false
+},
+"Prismatic Vista": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/3/e37da81e-be12-45a2-9128-376f1ad7b3e8.jpg?1783933066",
+"gc": false
+},
+"Professional Face-Breaker": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/4/2/42acbf52-b137-44f0-a815-2817fe8d2da2.jpg?1783923119",
+"gc": false
+},
+"Puresteel Paladin": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/d/8/d8f8a324-006d-4cb8-9816-620a603b4229.jpg?1783915714",
+"gc": false
+},
+"Quicksilver, Brash Blur": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/2/d/2d5819ca-165d-4f4c-9500-3ac206994880.jpg?1783902925",
+"gc": false
+},
+"Ragavan, Nimble Pilferer": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/a/9/a9738cda-adb1-47fb-9f4c-ecd930228c4d.jpg?1791803835",
+"gc": false
+},
+"Rampant Growth": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/7/b7c47024-5e08-4b17-b41a-7647f8b814b9.jpg?1783907042",
+"gc": false
+},
+"Ramunap Excavator": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/3/f/3f8a0a0e-81f7-40a2-b393-bdc1423549f6.jpg?1783911907",
+"gc": false
+},
+"Ranger-Captain of Eos": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/a/f/af3928b4-813a-4120-8799-de34235d60ac.jpg?1783933158",
+"gc": false
+},
+"Raph & Leo, Sibling Rivals": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/4/9/49293f77-5d7b-4106-b485-db6ce0ed37e6.jpg?1783904072",
+"gc": false
+},
+"Razorverge Thicket": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/d/f/df1233de-4449-4c32-944b-e19bed666324.jpg?1783903196",
+"gc": false
+},
+"Recruiter of the Guard": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/8/e/8e4c6ba1-1abc-478f-9b7c-97e9e3c92fb0.jpg?1783911218",
+"gc": false
+},
+"Rejuvenating Springs": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/4/c4565a7b-a0ed-4a7f-ad48-7745c56d141b.jpg?1783903196",
+"gc": false
+},
+"Reliquary Tower": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/2/e2a27742-08c1-4153-af7f-25a7a98f585e.jpg?1783903721",
+"gc": false
+},
+"Reprieve": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/1/b/1bd3fa8a-6c50-4f7f-9ae3-0810eec5e3db.jpg?1783916330",
+"gc": false
+},
+"Repurposing Bay": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/c/0cf1ace1-b7f5-4bd9-a494-ee7cb6c1f854.jpg?1783907906",
+"gc": false
+},
+"Reverent Mantra": {
+"kind": "Instant",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/4/8/48364e19-a3ea-4980-925f-7918e57315f1.jpg?1783945974",
+"gc": false
+},
+"Rocket-Powered Goblin Glider": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/e/0ef5f6c4-04af-47ff-ba50-8343166aa12b.jpg?1783903001",
+"gc": false
+},
+"Rograkh, Son of Rohgahh": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/a/4/a4fab67f-00c2-4125-9262-d21a29411797.jpg?1783928807",
+"gc": false
+},
+"Rogue's Passage": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/4/4493b62b-f354-47ff-9dcf-cc6e29de77c6.jpg?1785497634",
+"gc": false
+},
+"Roiling Regrowth": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/2/c/2c446dbb-b883-47e9-aab3-ac921ff218f8.jpg?1783906032",
+"gc": false
+},
+"Sacred Foundry": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/a/7/a7758cc6-4e18-48a5-8720-5f42b5cd9d31.jpg?1784036842",
+"gc": false
+},
+"Sai, Master Thopterist": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/a/1/a1091e0e-a179-4241-8be0-ea92d86f4c08.jpg?1783908851",
+"gc": false
+},
+"Sakura-Tribe Elder": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/7/a/7a8b1c49-8594-426d-b585-41140235bb0e.jpg?1783903761",
+"gc": false
+},
+"Saprazzan Skerry": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/0/0/006871fd-2641-42cb-a2ac-a33d05fc5a35.jpg?1783945904",
+"gc": false
+},
+"Savannah": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/b/0/b0d161fc-4a2a-4f1d-82b4-a746552552df.jpg?1783939219",
+"gc": false
+},
+"Scalding Tarn": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/7/1/71e491c5-8c07-449b-b2f1-ffa052e6d311.jpg?1783926793",
+"gc": false
+},
+"Scourge of Fleets": {
+"kind": "Creature",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/a/7/a79471f9-5cc0-48f5-9fa4-1f1374993825.jpg?1783928720",
+"gc": false
+},
+"Scout's Warning": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/e/6/e6639e3d-b0c4-4c08-83d5-f3fc58fac9b2.jpg?1783943127",
+"gc": false
+},
+"Sculpting Steel": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/d/1/d1958f01-77e9-4976-b7f8-f9b62aa78edc.jpg?1783917109",
+"gc": false
+},
+"Scute Swarm": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/e/a/ea630ba1-22f9-4a10-bdc6-0d03128214f4.jpg?1783909601",
+"gc": false
+},
+"Search for Tomorrow": {
+"kind": "Sorcery",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/4/a/4a0c73a9-38a2-4a3d-938e-b81ba166f0ff.jpg?1783921420",
+"gc": false
+},
+"Seat of the Synod": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/5/7/57a194b3-2899-4dee-977a-c77df0b94dfe.jpg?1783906005",
+"gc": false
+},
+"See Beyond": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/6/f/6f3b8171-8bf0-40eb-8ea1-9519b9d9425d.jpg?1783936838",
+"gc": false
+},
+"Selesnya Signet": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/4/3/43b5b24f-316a-406d-b30a-0f6252f6590d.jpg?1793497998",
+"gc": false
+},
+"Selfless Spirit": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/c/9cd16dac-3bf9-4a71-a906-0cfbf98cdca5.jpg?1783903802",
+"gc": false
+},
+"Serra Ascendant": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/0/a/0a22ee47-fc56-436d-8570-88fbff421027.jpg?1783935554",
+"gc": false
+},
+"Sewer-veillance Cam": {
+"kind": "Artifact",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/a/b/ab47a37b-b66d-4f70-9bf0-4d5ed6b518f3.jpg?1783904112",
+"gc": false
+},
+"Shadowspear": {
+"kind": "Artifact",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/9/3/939c6e19-4b27-4023-bb9c-ae440f91e21c.jpg?1783931515",
+"gc": false
+},
+"Shield Sphere": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/7/a/7a76a97e-a857-4593-ae7c-e393d8a868ac.jpg?1783942926",
+"gc": false
+},
+"Shifting Woodland": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/0/5/059164e1-894d-4586-9800-e60d6fbd6eb6.jpg?1783911237",
+"gc": false
+},
+"Shuri's Fabricator": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/a/c/ace834f0-7f64-4716-8599-f96f674e61a1.jpg?1783903257",
+"gc": false
+},
+"Shuri, the Black Panther": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/b/bb9efb2e-3fe8-4f21-82c5-e089d835bdd5.jpg?1783903265",
+"gc": false
+},
+"Sigarda's Aid": {
+"kind": "Enchantment",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/5/3/531da950-dc96-4050-94a8-e01b73ddd965.jpg?1783928726",
+"gc": false
+},
+"Signal Pest": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/b/e/be065962-f2ed-4ab9-be6b-bfc66d63ff4e.jpg?1783941363",
+"gc": false
+},
+"Silver Myr": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/3/e/3ebcc053-21c6-4708-b9fc-532e3749962f.jpg?1783923938",
+"gc": false
+},
+"Simic Charm": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/3/3/3384ee4e-738f-4442-bccd-4f96022b7219.jpg?1783928696",
+"gc": false
+},
+"Simic Growth Chamber": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/2/1/212d97c5-c144-483b-b42e-00623477e928.jpg?1783909568",
+"gc": false
+},
+"Simic Signet": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/b/f/bf222c78-f12e-4857-93da-fade99c740b8.jpg?1783909583",
+"gc": false
+},
+"Simulacrum Synthesizer": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/a/a/aaa05ad1-5cda-4edd-b6bf-562ae3e5011a.jpg?1783912002",
+"gc": false
+},
+"Sink into Stupor // Soporific Springs": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/5/3/5358b87a-1a29-426d-b165-40c97da2c14d.jpg?1783911236",
+"gc": false
+},
+"Skrelv, Defector Mite": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/6/0/60b565da-a49b-479c-b0c4-8ff3dd20cc0b.jpg?1783918072",
+"gc": false
+},
+"Sokenzan, Crucible of Defiance": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/a/a/aa548dcd-c1dd-492d-a69f-c65dfeef0633.jpg?1783923814",
+"gc": false
+},
+"Sol Ring": {
+"kind": "Artifact",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/8/e/8ee443cc-e17a-493b-9c93-1f9e141a30e4.jpg?1789644446",
+"gc": false
+},
+"Solemn Simulacrum": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/d/a/daafd816-f7c1-4630-9e5c-a1e5db570a35.jpg?1783903212",
+"gc": false
+},
+"Solitude": {
+"kind": "Creature",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/4/7/47a6234f-309f-4e03-9263-66da48b57153.jpg?1783926885",
+"gc": false
+},
+"Spark Mage": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/c/f/cff5902e-2ca1-43bb-b636-c860b3d0b3f2.jpg?1783945224",
+"gc": false
+},
+"Spectator Seating": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/c/4c62dcfc-4bc8-4551-b3c7-9eec26be3362.jpg?1783903192",
+"gc": false
+},
+"Spellskite": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/7/2/72204934-f5aa-4559-8f7e-7b0b223580d0.jpg?1783922383",
+"gc": false
+},
+"Spirit of the Labyrinth": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/f/4/f44e5128-e146-4e46-b313-a40d82719d1d.jpg?1783939575",
+"gc": false
+},
+"Splendid Reclamation": {
+"kind": "Sorcery",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/6/3/63c7f172-0aec-4629-967c-37253aed0f0d.jpg?1783906030",
+"gc": false
+},
+"Springleaf Drum": {
+"kind": "Artifact",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/e/1/e15ab0aa-4059-4923-9816-6f7a9e5b5a18.jpg?1783904399",
+"gc": false
+},
+"Sram, Senior Edificer": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/8/f/8fbd18ce-0ac3-4b52-9cd0-0af7e0244207.jpg?1783903797",
+"gc": false
+},
+"Steelshaper's Gift": {
+"kind": "Sorcery",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/5/5/55d61383-b739-4422-a76c-d8cbca13c5b2.jpg?1783915711",
+"gc": false
+},
+"Stoneforge Mystic": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/4/d/4d3473d0-b46f-41f5-ac1e-ba217f7747d4.jpg?1783930209",
+"gc": false
+},
+"Stonehewer Giant": {
+"kind": "Creature",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/0/e/0efda05d-01ea-4478-b075-00a31d7037f8.jpg?1783930208",
+"gc": false
+},
+"Summoner's Pact": {
+"kind": "Instant",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/e/ee0f88ac-8a90-4057-b0e6-c15fbd02da38.jpg?1783927768",
+"gc": false
+},
+"Sunbaked Canyon": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/3/c36820fa-ee86-4206-9a0d-737a67cf5208.jpg?1783933065",
+"gc": false
+},
+"Sundown Pass": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/b/3/b34000e9-ff20-4fb4-9d0b-03a172a92457.jpg?1783903618",
+"gc": false
+},
+"Sunpetal Grove": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/e/8/e83092ee-4a90-4eac-915f-3fd01b7d9bd0.jpg?1783903191",
+"gc": false
+},
+"Sunset Strikemaster": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/f/8/f8f1a2f2-526d-4b2c-985b-0acfdc21a2ee.jpg?1783907352",
+"gc": false
+},
+"Super State": {
+"kind": "Enchantment",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/a/6/a6a39919-a521-4e96-a47a-e09ac4d783bf.jpg?1783906091",
+"gc": false
+},
+"Swan Song": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/8/3/83d0b761-d694-4232-9f40-5bd8c82a05f1.jpg?1783906053",
+"gc": false
+},
+"Swiftfoot Boots": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/6/6/6675632d-d74a-4b1e-8539-ac678d5545a5.jpg?1783903212",
+"gc": false
+},
+"Sword of Feast and Famine": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/7/c7710eb5-c56a-437b-8847-2a829c404d47.jpg?1783930094",
+"gc": false
+},
+"Sword of Fire and Ice": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/2/6/2626d4c9-fcef-4057-a154-7d987a4a4b84.jpg?1783930092",
+"gc": false
+},
+"Sword of Light and Shadow": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/b/3/b378c8bf-85ed-4d28-aec9-4925d12bca4a.jpg?1783930094",
+"gc": false
+},
+"Swords to Plowshares": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/f/7/f7e12477-d59f-442b-a678-1be746d0b7be.jpg?1789599810",
+"gc": false
+},
+"Swordsman's Steel": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/a/e/ae4ab04b-a3bd-40ea-9a71-df221cde4496.jpg?1783903028",
+"gc": false
+},
+"Sylvan Library": {
+"kind": "Enchantment",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/6/a/6ada256f-2e55-4c1f-b4d3-d7b10b498956.jpg?1783918436",
+"gc": false
+},
+"Sylvan Tutor": {
+"kind": "Sorcery",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/9/d/9dcad208-cbea-458f-af8d-6f5e9ec32df7.jpg?1783941423",
+"gc": false
+},
+"T'Challa, the Black Panther": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/d/7/d72c4452-b4f2-45a8-9127-42368a23ac6a.jpg?1796614520",
+"gc": false
+},
+"Talisman of Conviction": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/a/3/a365885c-f7d9-4ea1-9125-5265055e5570.jpg?1783903211",
+"gc": false
+},
+"Talisman of Unity": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/8/9/89e8443d-daf4-4cef-9080-d7568b5c540e.jpg?1783912968",
+"gc": false
+},
+"Tamiyo's Safekeeping": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/f/d/fd4b7ee2-de65-4288-872d-486065a4f226.jpg?1783923839",
+"gc": false
+},
+"Temple Garden": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/b/9/b9b0589d-f327-46a7-8bac-06b7654c547a.jpg?1784036854",
+"gc": false
+},
+"Terramorphic Expanse": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/a/8/a81f924b-0527-4311-8120-9bfff71524f6.jpg?1783903191",
+"gc": false
+},
+"Test of Conviction": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/8/3/837d7cec-f3f8-4555-86f2-c5ea1849d7d1.jpg?1792668317",
+"gc": false
+},
+"Tezzeret the Seeker": {
+"kind": "Planeswalker",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/c/f/cf339735-eb1a-46f0-8c3e-eae06f278eca.jpg?1783938417",
+"gc": false
+},
+"Tezzeret, Cruel Captain": {
+"kind": "Planeswalker",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/2/02e8e540-8aa3-4e6a-9a11-c3949cab5f0f.jpg?1783906001",
+"gc": false
+},
+"Thalia, Guardian of Thraben": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/c/9/c9f8b8fb-1cd8-450e-a1fe-892e7a323479.jpg?1783924909",
+"gc": false
+},
+"Thalia, Heretic Cathar": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.jpg?1783908172",
+"gc": false
+},
+"The Great Mound": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/1/1/11b3f96c-138e-431e-a1d6-5ebae4cb6b2f.jpg?1783903254",
+"gc": false
+},
+"The Mycosynth Gardens": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/0/a/0a6f0408-6758-495f-9d6c-7686a1542fbd.jpg?1783906009",
+"gc": false
+},
+"The One Ring": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
+"gc": true
+},
+"The Peregrine Dynamo": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/2/e/2e474c23-22d3-4249-b678-254b178ddf6f.jpg?1783921470",
+"gc": false
+},
+"Thopter Spy Network": {
+"kind": "Enchantment",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/b/a/babc5799-31f3-452e-a61d-5c11f9f81bf9.jpg?1783917163",
+"gc": false
+},
+"Thought Monitor": {
+"kind": "Creature",
+"mv": 7.0,
+"img": "https://cards.scryfall.io/normal/front/1/8/18a6ea89-417c-4ee0-a410-8a0067b92967.jpg?1783906042",
+"gc": false
+},
+"Thought Vessel": {
+"kind": "Artifact",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/6/e/6ec6a910-f6d0-4225-8b55-d329dc788c64.jpg?1783903209",
+"gc": false
+},
+"Thousand-Year Elixir": {
+"kind": "Artifact",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/9/5/95c2d832-5244-4236-81d5-2920aa2e281e.jpg?1783927502",
+"gc": false
+},
+"Thran Dynamo": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/7/c/7ce5f12e-fc02-42f8-a5ca-b523050d4650.jpg?1783915588",
+"gc": false
+},
+"Three Dreams": {
+"kind": "Sorcery",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/4/c/4c06b86e-c3fc-4703-affa-0ee2d9613854.jpg?1783936842",
+"gc": false
+},
+"Three Visits": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/9/99bf792f-963e-4509-8d3c-7db129c6a77f.jpg?1783903227",
+"gc": false
+},
+"Tireless Provisioner": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/5/d/5dbc2162-238d-492b-b629-94f771230d92.jpg?1783908616",
+"gc": false
+},
+"Tomb Trawler": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/3/6/36e61cb8-219a-4fe6-a2e6-307665ffa38f.jpg?1783911779",
+"gc": false
+},
+"Transmute Artifact": {
+"kind": "Sorcery",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/2/8/2888553d-5ed0-4e47-8cc2-1491b5557c53.jpg?1783941448",
+"gc": false
+},
+"Tree of Tales": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/3/b/3b3134b3-1bad-4b41-9e56-700125ff31fa.jpg?1783909556",
+"gc": false
+},
+"Trinket Mage": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/9/a/9a7800f7-95cd-4f5c-b054-4afad8924367.jpg?1783935075",
+"gc": false
+},
+"Tropical Island": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/7/47033ba4-8f26-4a6b-97bd-5b366327325e.jpg?1783939216",
+"gc": false
+},
+"Twiddle": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/1/b/1b25858a-ab2d-441a-a3fe-6d5ecd7f05be.jpg?1783944779",
+"gc": false
+},
+"Tyvar's Stand": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/b/6/b6ab0855-782a-498c-a885-b3ab3d1bb362.jpg?1783903758",
+"gc": false
+},
+"Universal Automaton": {
+"kind": "Creature",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/5/3/53c682e2-c90f-4f4b-9010-00b099e85518.jpg?1783933069",
+"gc": false
+},
+"Unwinding Clock": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/c/3/c3fd1a59-4ade-459f-90d2-1fc67d6d1384.jpg?1783934255",
+"gc": false
+},
+"Urban Evolution": {
+"kind": "Sorcery",
+"mv": 5.0,
+"img": "https://cards.scryfall.io/normal/front/8/5/85df7b1b-7cd6-499d-aa9d-5599a79a3512.jpg?1783923221",
+"gc": false
+},
+"Uro, Titan of Nature's Wrath": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/a/0/a0b6a71e-56cb-4d25-8f2b-7a4f1b60900d.jpg?1796047338",
+"gc": false
+},
+"Urza's Saga": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/c/1/c1e0f201-42cb-46a1-901a-65bb4fc18f6c.jpg?1783926791",
+"gc": false
+},
+"Urza, Lord High Artificer": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/7/b/7b7a348a-51f7-4dc5-8fe7-1c70fea5e050.jpg?1783915686",
+"gc": false
+},
+"Utopia Sprawl": {
+"kind": "Enchantment",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/5/e/5ea568df-04a1-4012-98ec-ba75e189e0ca.jpg?1783913297",
+"gc": false
+},
+"Valorous Stance": {
+"kind": "Instant",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/f/7/f726d332-6961-403d-83f8-25c997f4dffc.jpg?1783903241",
+"gc": false
+},
+"Veil of Summer": {
+"kind": "Instant",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/a/a/aa686c34-1c11-469f-93c2-f9891aea521f.jpg?1783932955",
+"gc": false
+},
+"Verdant Catacombs": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/9/4/94c229ea-90da-4aa0-bfda-b162fb3b5b8b.jpg?1783926791",
+"gc": false
+},
+"Vibranium Strike Gauntlets": {
+"kind": "Artifact",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/2/b/2b47e8b0-471c-4429-8273-d114fdf95e13.jpg?1783903253",
+"gc": false
+},
+"Vineglimmer Snarl": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/4/445bd162-b523-45f4-83d0-ffc702fc1fac.jpg?1783903715",
+"gc": false
+},
+"Voice of Victory": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/e/c/ec3de5f4-bb55-4ab9-995f-f3e0dc22c1bb.jpg?1783907401",
+"gc": false
+},
+"Voltaic Servant": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/2/8/28564ac6-8b9b-4b99-9630-8fb3158d354c.jpg?1783934952",
+"gc": false
+},
+"W'Kabi, Shield of the Nation": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/9/f/9fb292a4-cf71-4aeb-b92e-eab2e3177653.jpg?1783903276",
+"gc": false
+},
+"Walking Ballista": {
+"kind": "Creature",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/5/2/5272436e-74f0-44c4-a291-ea8ebc3f1525.jpg?1783930088",
+"gc": false
+},
+"Whir of Invention": {
+"kind": "Instant",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/0/2/0279fd3c-9252-4958-9d7a-5f33aa25907e.jpg?1783936767",
+"gc": false
+},
+"Whirler Rogue": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/d/1/d1054d2b-a424-466d-8ec6-36f014849e43.jpg?1783911934",
+"gc": false
+},
+"White Orchid Phantom": {
+"kind": "Creature",
+"mv": 2.0,
+"img": "https://cards.scryfall.io/normal/front/e/6/e6cebc57-d7b0-4e86-bc9e-ebb1de58f932.jpg?1783903796",
+"gc": false
+},
+"Wild Growth": {
+"kind": "Enchantment",
+"mv": 1.0,
+"img": "https://cards.scryfall.io/normal/front/4/7/47260e7c-29bf-46f1-a029-9da7bbb418b5.jpg?1783912983",
+"gc": false
+},
+"Windswept Heath": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/b/d/bd1d13f7-fd38-4f0b-a8e0-1eac78668117.jpg?1783911233",
+"gc": false
+},
+"Winota, Joiner of Forces": {
+"kind": "Creature",
+"mv": 4.0,
+"img": "https://cards.scryfall.io/normal/front/5/d/5dd13a6c-23d3-44ce-a628-cb1c19d777c4.jpg?1783931014",
+"gc": false
+},
+"Wooded Foothills": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/e/4e11ea8a-f895-438d-a3b7-f070238e4161.jpg?1783911232",
+"gc": false
+},
+"Yavimaya Coast": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/f/4/f4c1500b-1f4c-4d33-810c-25e3bb0a4666.jpg?1783903712",
+"gc": false
+},
+"Yavimaya, Cradle of Growth": {
+"kind": "Land",
+"mv": 0.0,
+"img": "https://cards.scryfall.io/normal/front/4/e/4e4b6e22-93b2-4896-bba5-0ceaa5d8ea3c.jpg?1783926791",
+"gc": false
+},
+"Yuffie, Materia Hunter": {
+"kind": "Creature",
+"mv": 3.0,
+"img": "https://cards.scryfall.io/normal/front/1/1/117bb5db-4a1c-4704-b0b5-c67b45ac2f52.jpg?1783906353",
+"gc": false
+}
+}
+}

@@ -16,7 +16,9 @@ LOG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'games', 'g
 # 29 Nov audit: current adopted lists, all four decks, and which deck the Krenko player brought ('opponent' column: krenko / shera)
 DECKS = {'wakanda': ('wakanda_v16', 'sim_wakanda'), 'winota': ('winota_v14', 'sim_winota'), 'landfall': ('aesi_landfall_v12', 'sim_landfall'), 'arcum': ('arcum_v64', 'sim_arcum')}
 TABLE = os.environ.get('CAL_TABLE')
-rows = [r for r in csv.DictReader(open(LOG)) if r.get('deck', '').strip()] if os.path.exists(LOG) else []
+rows = [r for r in csv.DictReader(open(LOG, encoding='utf-8')) if r.get('deck', '').strip()] if os.path.exists(LOG) else []
+other = [r for r in rows if (r.get('opponent') or 'krenko').strip().lower() not in ('krenko', 'shera')]      # the app also logs other tables; the model has no such pod
+if other: rows = [r for r in rows if r not in other]; print('%d game(s) against another table left out: the model only knows krenko and shera' % len(other)) if TABLE is None else None
 tables = sorted({(r.get('opponent') or 'krenko').strip().lower() for r in rows})
 if rows and TABLE is None:                                           # one pass per table: the pod model reads SHERA at import
     import subprocess
@@ -29,10 +31,12 @@ def rng(p, n):
     """The 95% range of a share the model says is p, seen over n real games."""
     h = 1.96 * math.sqrt(max(p * (1 - p), 1e-9) / n); return max(0, p - h), min(1, p + h)
 by = collections.defaultdict(list)
-for r in rows: by[r['deck'].strip().lower()].append(r)
-for dk, games in by.items():
+for r in rows: by[(r['deck'].strip().lower(), (r.get('list') or '').strip())].append(r)       # the app says which list was played; older lines do not
+for (dk, played), games in by.items():
     if dk not in DECKS: print('unknown deck %r (known: %s)' % (dk, ', '.join(DECKS))); continue
-    name, modn = DECKS[dk]; mod = importlib.import_module(modn); D, C = core.load(os.path.join(HERE, '..', 'decks', name))
+    name, modn = DECKS[dk]; name = played or name
+    if not os.path.isdir(os.path.join(HERE, '..', 'decks', name)): print('unknown list %r' % name); continue
+    mod = importlib.import_module(modn); D, C = core.load(os.path.join(HERE, '..', 'decks', name))
     R, _ = core.run(D, C, mod.MOD, N, 777, 'pod'); A = R.audit; n = len(games)
     yes = lambda r, k: r.get(k, '').strip().lower() in ('y', 'yes', '1', 'won', 'w')
     real, model = collections.OrderedDict(), collections.OrderedDict()
