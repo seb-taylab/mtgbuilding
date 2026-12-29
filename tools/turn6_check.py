@@ -1,4 +1,4 @@
-"""House-rule audit: nobody is eliminated before every player has had turn 6. Plays pod games and records the first elimination (an opponent
+"""Audit of the OLD house rule (26 Nov - 29 Dec 2026; run it with FLOOR=6 set - the current rule has no turn limit): nobody is eliminated before every player has had turn 6. Plays pod games and records the first elimination (an opponent
 at 0 life or poisoned out, or us at 0) with the turn it happened and whose turn it was. python3 tools/turn6_check.py <deck> <module> [games]"""
 import sys, os, random, importlib, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'engine')); os.chdir(os.path.join(HERE, '..', 'engine'))

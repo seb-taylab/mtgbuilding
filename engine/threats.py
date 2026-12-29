@@ -19,7 +19,8 @@ Limits (stated, not hidden): Propaganda / Ghostly Prison attack tax not modelled
 their blocks against us stay the abstract blocker count.
 """
 import os, re, random, collections
-from core import card, FLOOR, POLICY
+import core
+from core import card
 
 POD2 = os.environ.get('POD2', '1') == '1'
 DMGUS = float(os.environ.get('DMGUS', '1'))        # (27 Nov) the pod's damage / life loss at us, scaled: 2.5 = the pressure Forge's AIs put on us (gate situation 15)
@@ -175,7 +176,7 @@ class Opp:
             g.stats['ring_prevented'] += n; return
         if DMGUS != 1:                                                    # scaled pressure: fractions carried, so 2.5 x (1, 1) = 2 + 3
             x = n * DMGUS + getattr(g, 'dmg_frac', 0.0); n = int(x); g.dmg_frac = x - n
-        if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)): n = min(n, max(0, g.mylife - 1))
+        if g.early(): n = min(n, max(0, g.mylife - 1))
         g.mylife -= n; g.stats['opp_dmg_' + 'KSY'[s.k]] += n
     def hit_others(s, n):
         """The same damage to the other two opponents (each-opponent effects, or an attack pointed elsewhere)."""
@@ -183,7 +184,7 @@ class Opp:
         g = s.g
         for j in range(3):
             if j == s.k or g.life[j] <= 0: continue
-            if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)): g.life[j] = max(1, g.life[j] - n)
+            if g.early(): g.life[j] = max(1, g.life[j] - n)
             else: g.life[j] -= n
     def each(s, n):
         """'Each opponent' damage / life loss: us and the two others."""
@@ -197,7 +198,7 @@ class Opp:
         g = s.g; al = [j for j in range(3) if j != s.k and g.life[j] > 0]
         if not al: return
         j = max(al, key=lambda j: g.life[j]); g.stats['xdmg_' + 'KSY'[s.k]] += n
-        g.life[j] = max(1, g.life[j] - n) if POLICY and (g.T < FLOOR or (g.T == FLOOR and g.seat < 4)) else g.life[j] - n
+        g.life[j] = max(1, g.life[j] - n) if g.early() else g.life[j] - n
     def atk_us(s):
         """Is this turn's attack pointed at us? Focus mode 0.6 (they still swing at whoever they can kill); otherwise 0.5 once we are the biggest threat, else about our share (1 in 4)."""
         p = ATK_ARCH if s.pod.arch else (ATK_THREAT if s.pod.threat() else ATK_BASE)
@@ -602,7 +603,7 @@ TUT_FIELD = {'Chord of Calling': 'creature', 'Finale of Devastation': 'creature'
 class Shera(Opp):
     """She-Ra, Princess of Power (Oracle: Sisay, Weatherlight Captain): {W}{U}{B}{R}{G} - a legendary permanent with mana value less than her power
     (2 + colours among her other legendaries) onto the battlefield. She assembles one of the Spellbook lines above (draws, tutors, her own fetch);
-    a live line wins on her turn from turn 6 (house rule). Infinite-mana lines need She-Ra on the battlefield (she then fetches the rest)."""
+    a live line wins on her turn (with FLOOR=6: from turn 6). Infinite-mana lines need She-Ra on the battlefield (she then fetches the rest)."""
     CMD = 'Sisay, Weatherlight Captain'; LIST = 'B3_shera_sample'
     KEY = dict({n: 8 for n in PIECES}, **{DRANA: 9, 'Teferi, Time Raveler': 5, 'Rhystic Study': 4, 'Smothering Tithe': 4})
     def __init__(s, *a):
@@ -673,7 +674,7 @@ class Shera(Opp):
             if pick: s.spent += 5; s.lib.remove(pick); g.stats['shera_fetch'] += 1; s.resolve(pick)
         if s.combo_live():
             g.stats['shera_lock_live'] += 1
-            if g.T >= 6 and not g.dead():
+            if g.T >= core.FLOOR and not g.dead():
                 line = next(p for p, r in LINES if all(s.on(n) for n in sorted(p)) and (r == 'win' or s.cmd_on))
                 if s.pod.answer_combo(s, sorted(line)): return                  # we answered in the window (a piece removed, or the activation stifled)
                 g.stats['shera_lock_win'] += 1; g.mylife = 0                    # her combo wins: counted as the table's loss

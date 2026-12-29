@@ -8,7 +8,10 @@ REG = {}
 def fx(i):
     def d(f): REG[i] = f; return f
     return d
+# These check the turn-6 rule of 26 Nov - 29 Dec 2026, which stays available as FLOOR=6. Everything else runs under the current rule: no turn limit.
+OLD_RULE = {'POLICY-seat-turn6-hold', 'V2-floor-holds-damage', 'H-hydra-early-hold', 'CB-waits-before-floor', 'CB-seat-turn6', 'AR-poison-floor', 'AR-dynamo-combo', 'SH-wins-from-6', 'ROUTE2-kaldra-hold-early', 'WN-C-khan-skip-early', 'WR-kreat-ping', 'WN-khan-floor'}
 def run_all():
+    import core
     import cert_fixtures_winota                       # registers the Winota fixtures
     import cert_fixtures_combo                        # the infinite-combo model and the Wakanda combo pieces
     import cert_fixtures_limits                       # model-limit probes and the combat keywords that replaced stale limits
@@ -20,8 +23,10 @@ def run_all():
     out = {}
     try:
         for i, f in REG.items():
+            floor = core.FLOOR; core.FLOOR = 6 if i in OLD_RULE else 0
             try: r = f(); out[i] = (bool(r), '' if r else 'expected result not met')
             except Exception as e: out[i] = (False, 'error: %r' % e)
+            finally: core.FLOOR = floor
     finally: threats.DMGUS, threats.YCARDS = keep
     return out
 
@@ -840,6 +845,13 @@ def _():   # when the table is not focusing us, a targeted answer is pointed at 
 @fx('POLICY-seat-turn6-hold')
 def _():   # owner rule 26 Nov: nobody is eliminated until every player has had turn 6 - in seat 3 our turn 6 comes before seat 4's, so we hold back
     g = W(T=6); g.seat = 3; g.life = [5, 5, 5]; g.damage(30); return len(g.alive()) == 3
+@fx('POLICY-no-limit-us')
+def _():   # owner rule 29 Dec: no turn limit - a lethal hit on turn 1 from the first seat ends the game, and it is not a policy failure
+    g = W(T=1); g.seat = 1; g.life = [5, 5, 5]; g.damage(30); g2 = W(T=2); g2.seat = 1; g2.life = [2, 2, 2]; g2.drain(2)
+    return g.dead() and g2.dead() and g2.stats['early_elim'] == 0
+@fx('POLICY-no-limit-them')
+def _():   # the opponents are as free as we are: a lethal swing on turn 3 kills us, and one opponent may finish another
+    g = PV(T=3, seat=1); g.mylife = 5; g.pod.opp[0].hit_us(30); return g.mylife <= 0
 @fx('POLICY-seat-turn6-last')
 def _():   # in seat 4 everyone has had turn 6 by our turn 6: the kill is allowed
     g = W(T=6); g.seat = 4; g.life = [5, 5, 5]; g.damage(30); return g.dead()

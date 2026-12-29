@@ -111,6 +111,9 @@ def _():   # her Spellbook lines: Derevi + Emiel + Bloom Tender (infinite mana) 
     g, s = SH(); [s.bf.update({n: 1}) for n in ('Derevi, Empyrial Tactician', 'Emiel the Blessed', 'Bloom Tender')]; a = not s.combo_live(); s.cmd_on = True; b = s.combo_live()
     g2, s2 = SH(); [s2.bf.update({n: 1}) for n in ('Aminatou, the Fateshifter', 'Nicol Bolas, Dragon-God')]; c = not s2.combo_live(); s2.bf['Oath of Teferi'] = 1
     return a and b and c and s2.combo_live()
+@fx('SH-wins-any-turn')
+def _():   # owner rule 29 Dec: her live line wins on turn 4 too
+    g, s = SH(T=4); s.cmd_on = True; [s.bf.update({n: 1}) for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House')]; s.engines(); return g.mylife <= 0
 @fx('SH-wins-from-6')
 def _():   # a live line on her turn wins (our life 0) from turn 6 - not before (house rule)
     g, s = SH(T=5); s.cmd_on = True; [s.bf.update({n: 1}) for n in ('Marvin, Murderous Mimic', 'Ioreth of the Healing House')]; s.engines(); a = g.mylife > 0

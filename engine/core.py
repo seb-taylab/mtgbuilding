@@ -529,7 +529,7 @@ class Game:
     def gain_life(s, n):
         if n > 0: s.gained_T = s.T
         if n > 0: s.mylife += n; s.stats['life_gain'] += n
-    def early(s): return POLICY and (s.T < FLOOR or (s.T == FLOOR and s.seat < 4))   # house rule (owner, 26 Nov): no elimination until every player has had turn FLOOR - on turn FLOOR only the last seat may kill
+    def early(s): return POLICY and (s.T < FLOOR or (s.T == FLOOR and s.seat < 4))   # never true under the current rule (FLOOR 0). FLOOR=6 plays the old one: no elimination until every player has had turn FLOOR, on turn FLOOR only the last seat may kill
     def drain(s, n):
         """Each opponent loses n: a mandatory effect - never held back. Before the floor a lethal drain is a recorded policy violation."""
         for k in s.alive():
@@ -923,7 +923,7 @@ OPP_COLOURS = set(os.environ.get('OPPCOL', 'RBWU'))   # colours the pod's lands 
 NOUNTAP = re.compile(r"(this artifact|this permanent|~|it) doesn't untap during your untap step", re.I)
 class KDist(dict): pw = None; games = None
 HANDMAX = int(os.environ.get('HANDMAX', '1'))    # 1 = discard to hand size at cleanup | 0 = old behaviour (no hand limit)
-FLOOR = int(os.environ.get('FLOOR', '6'))   # house rule: everybody plays a turn 6 - earlier kills are held back to turn 6
+FLOOR = int(os.environ.get('FLOOR', '0'))   # house rule (owner, 29 Dec 2026): no turn limit - anyone may eliminate anyone on any turn. 6 = the rule of 26 Nov - 29 Dec: nobody is eliminated until every player has had turn 6
 POLICY = os.environ.get('POLICY', '1') == '1'   # 1 = elimination policy enforced in play (nobody eliminated before FLOOR, opponents too) | 0 = legacy: early kill re-timed to FLOOR, no waiting turns
 SEATRULE = os.environ.get('SEATRULE', 'all6')   # all6 = owner rule: kill on our turn FLOOR only from seat 4, else turn FLOOR+1 | old = any seat kills on turn FLOOR
 SEATFIX = int(os.environ.get('SEATFIX', '0'))   # diagnostic: force our seat (1-4)

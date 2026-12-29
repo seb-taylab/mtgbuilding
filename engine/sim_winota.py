@@ -207,10 +207,10 @@ class Winota(Base):
         if not g.cmd_zone and any(p.name == g.cmd for p in g.bf):
             for _ in trig: s.winota_trigger(g, atk)
         if g.pod and g.pod.v2:
-            if 'Silence' in g.hand and g.T >= 6 and g.pod.threat() and not g.pod.our_lock() and g.can_pay('{W}'):     # Silence on the swing that matters
+            if 'Silence' in g.hand and g.T >= core.FLOOR and g.pod.threat() and not g.pod.our_lock() and g.can_pay('{W}'):     # Silence on the swing that matters
                 g.pay('{W}'); g.hand.remove('Silence'); g.gy.append('Silence'); g.silence_T = g.T; g.stats['silence_cast'] += 1
             rc = next((p for p in g.bf if p.name == 'Ranger-Captain of Eos'), None)
-            if rc and g.T >= 6 and g.pod.threat() and not g.pod.our_lock():      # the swing that matters: sacrifice for 'no noncreature spells this turn'
+            if rc and g.T >= core.FLOOR and g.pod.threat() and not g.pod.our_lock():      # the swing that matters: sacrifice for 'no noncreature spells this turn'
                 g.leave(rc); g.ranger_T = g.T; g.stats['ranger_sac'] += 1; atk = [p for p in atk if p is not rc]
             lead = next((p for p in atk if p.name == g.cmd), None) or max(atk, key=lambda p: s.token_power(g, p), default=None)
             if lead: g.pod.combat_window(lead)                                  # they answer the attack with held instants

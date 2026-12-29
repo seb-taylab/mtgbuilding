@@ -33,6 +33,15 @@ def vault_fixtures():
     return out
 
 def policy_fixtures():
+    """The current rule (29 Dec 2026: no turn limit), then the turn-6 rule it replaced, which stays available as FLOOR=6."""
+    out = []; keep = core.FLOOR
+    try:
+        g = fresh(T=1); g.seat = 1; g.damage(500); out.append(('No limit: T1, first seat, lethal damage eliminates everyone', g.dead()))
+        g = fresh(T=4); g.life = [3, 40, 40]; g.drain(3); out.append(('No limit: a lethal drain on T4 is an ordinary kill', g.life[0] <= 0 and g.stats['early_elim'] == 0))
+        core.FLOOR = 6; core._PW.clear(); return out + old_policy_fixtures()
+    finally: core.FLOOR = keep; core._PW.clear()
+
+def old_policy_fixtures():
     out = []
     g = fresh(T=3); g.damage(500)
     out.append(('T3: 500 damage, nobody eliminated (held back)', len(g.alive()) == 3 and g.stats['held_dmg'] > 0))
@@ -66,8 +75,10 @@ def mutate(name):
         old = core.NOUNTAP; core.NOUNTAP = re.compile(r'(?!x)x'); return lambda: setattr(core, 'NOUNTAP', old)
     if name == 'no elimination policy':
         old = core.POLICY; core.POLICY = False; core._PW.clear(); return lambda: (setattr(core, 'POLICY', old), core._PW.clear())
-    if name == 'floor miscounted (0)':
-        old = core.FLOOR; core.FLOOR = 0; core._PW.clear(); return lambda: (setattr(core, 'FLOOR', old), core._PW.clear())
+    if name == 'old rule: floor ignored':
+        old = core.Game.early; core.Game.early = lambda s: False; return lambda: setattr(core.Game, 'early', old)
+    if name == 'turn limit still on':
+        old = core.FLOOR; core.FLOOR = 6; core._PW.clear(); return lambda: (setattr(core, 'FLOOR', old), core._PW.clear())
     if name == 'colourless is wild':
         old = core.Game.can_pay; core.Game.can_pay = lambda s, cost, extra=0: s.avail() >= sum(core.pips(cost).values()) + extra
         return lambda: setattr(core.Game, 'can_pay', old)
@@ -76,7 +87,7 @@ if __name__ == '__main__':
     rows, ok = run_all()
     for n, r in rows: print(('PASS ' if r else 'FAIL ') + n)
     print('REAL ENGINE:', 'ALL PASS' if ok else 'FAILURES'); bad = not ok
-    for m in ['vault untaps every turn', 'no elimination policy', 'floor miscounted (0)', 'colourless is wild']:
+    for m in ['vault untaps every turn', 'no elimination policy', 'old rule: floor ignored', 'turn limit still on', 'colourless is wild']:
         undo = mutate(m); r2, ok2 = run_all(); undo()
         caught = [n for n, r in r2 if not r]
         print(f"MUTATION {m:26s} {'caught by: ' + '; '.join(caught) if caught else 'NOT CAUGHT - fixtures too weak'}")
